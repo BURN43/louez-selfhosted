@@ -30,6 +30,8 @@ type LoginStep =
 interface LoginFormProps {
   mode: AuthMode;
   methods: SignInMethods;
+  /** False where registration has closed: nothing offers to create an account. */
+  canSignUp: boolean;
   /** Read on the server from Better Auth's last-used cookie: the first render already knows it. */
   lastMethod: LastSignInMethod | null;
   passkeyOrigin: string | null;
@@ -40,6 +42,7 @@ interface LoginFormProps {
 export const LoginForm = ({
   mode,
   methods,
+  canSignUp,
   lastMethod,
   passkeyOrigin,
   signupOrigin,
@@ -47,7 +50,7 @@ export const LoginForm = ({
   // Null until the visitor navigates: the entry step follows the door and the last method.
   const [selectedStep, setSelectedStep] = useState<LoginStep | null>(null);
   const step = selectedStep ?? { name: resolveInitialLoginStep(mode, methods, lastMethod) };
-  const entry = { mode, methods, lastMethod, passkeyOrigin, signupOrigin };
+  const entry = { mode, methods, canSignUp, lastMethod, passkeyOrigin, signupOrigin };
 
   // A code already sent outlives a reload, or the phone closing the app while the person
   // reads their e-mail: the form opens on it again instead of asking for a new one.

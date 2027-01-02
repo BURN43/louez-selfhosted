@@ -29,6 +29,8 @@ import type { LastSignInMethod } from "./util.last-sign-in-method";
 interface LoginEmailStepProps {
   mode: AuthMode;
   methods: SignInMethods;
+  /** False where registration has closed: nothing offers to create an account. */
+  canSignUp: boolean;
   /** This browser's last sign-in method (read on the server): its control wears a badge on /login. */
   lastMethod: LastSignInMethod | null;
   /** AUTH_URL's origin: passkeys are offered there only. */
@@ -43,6 +45,7 @@ interface LoginEmailStepProps {
 export const LoginEmailStep = ({
   mode,
   methods,
+  canSignUp,
   lastMethod,
   passkeyOrigin,
   signupOrigin,
@@ -171,7 +174,7 @@ export const LoginEmailStep = ({
 
         <LoginErrorAlert message={step.rootError ?? google.error ?? autofill.error} />
 
-        <LoginSwitchLink mode={mode} />
+        {mode === "signup" || canSignUp ? <LoginSwitchLink mode={mode} /> : null}
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 
-import { LAST_LOGIN_METHOD_COOKIE, PASSKEY_ORIGIN } from "@louez/auth";
+import { LAST_LOGIN_METHOD_COOKIE, PASSKEY_ORIGIN, isRegistrationOpen } from "@louez/auth";
 import { getMarketplaceCohortStatus } from "@louez/api/services";
 
 import { env } from "@/env";
@@ -31,13 +31,20 @@ async function loadReeentCohort(): Promise<ReeentLaunchCohort | null> {
  * What both doors (/login, /signup) need before their first render: the referral, the visitor's
  * origin, the instance's methods, this browser's last method (so the right step and badge are in
  * the server HTML), the origin passkeys work on, the visit's sky and, for visitors sent by
- * reeent, reeent's launch cohort.
+ * reeent, reeent's launch cohort. `canSignUp` is false where registration has closed.
  */
-export async function loadAuthEntry(searchParams: Promise<{ from?: string | string[] }>) {
-  const [referral, signupOrigin, cookieStore] = await Promise.all([
+export async function loadAuthEntry(
+  searchParams: Promise<{ from?: string | string[]; callbackUrl?: string | string[] }>,
+) {
+  const [referral, signupOrigin, cookieStore, canSignUp] = await Promise.all([
     getReferralInviteContext(),
     searchParams.then(({ from }) => resolveSignupOrigin(from)),
     cookies(),
+    // An invited teammate signs up after the registration has closed.
+    searchParams.then(
+      async ({ callbackUrl }) =>
+        [callbackUrl].flat()[0]?.startsWith("/invitation/") || (await isRegistrationOpen()),
+    ),
   ]);
   const instanceMethods = resolveSignInMethods(getInstanceConfig());
   // Google refuses to sign in inside an app's web view: the Louez app offers
@@ -55,6 +62,7 @@ export async function loadAuthEntry(searchParams: Promise<{ from?: string | stri
     referral,
     signupOrigin,
     signInMethods,
+    canSignUp,
     lastMethod,
     passkeyOrigin: PASSKEY_ORIGIN,
     sky: pickLoginSky(),

@@ -37,6 +37,7 @@ import { shouldRememberLoginMethod } from "./last-login-method";
 import { sendPasswordChangedNotice } from "./password-notice";
 import { MAX_PASSWORD_LENGTH, MIN_PASSWORD_LENGTH } from "./password-policy";
 import { authIpAddressOptions, authRateLimitOptionsBehind } from "./rate-limit";
+import { isRegistrationOpen } from "./registration";
 import { getLocaleFromHeaders } from "./request-locale";
 import { currentGrantId, isGrantActive } from "./grant-lineage";
 import { authTables } from "./tables";
@@ -409,12 +410,7 @@ export const authInstance = betterAuth({
         // working: a pending, unexpired store invitation for the email
         // reopens the door. Applies to every provider, Google included.
         before: async (user) => {
-          if (!isStandaloneMode) return;
-
-          const existingUser = await db.query.users.findFirst({
-            columns: { id: true },
-          });
-          if (!existingUser) return;
+          if (await isRegistrationOpen()) return;
 
           const invitation = await db.query.storeInvitations.findFirst({
             columns: { id: true },
@@ -573,4 +569,4 @@ export async function passwordChangeSession(): Promise<AuthSession | null> {
 }
 
 // Re-export for route handler convenience
-export { toNextJsHandler };
+export { isRegistrationOpen, toNextJsHandler };

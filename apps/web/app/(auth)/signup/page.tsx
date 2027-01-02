@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
 
 import { loadAuthEntry } from "../login/_components/load-auth-entry";
@@ -21,14 +22,16 @@ export async function generateMetadata(): Promise<Metadata> {
 /**
  * The sign-up door: the same flow as /login (an e-mail code creates the account on the
  * platform), opened on creating a store. On a standalone instance it opens the password
- * sign-up; REGISTRATION_CLOSED stays the server's guard there.
+ * sign-up, until its first account exists: then it leads to /login, and
+ * REGISTRATION_CLOSED stays the server's guard.
  */
 export default async function SignupPage({
   searchParams,
 }: {
-  searchParams: Promise<{ from?: string | string[] }>;
+  searchParams: Promise<{ from?: string | string[]; callbackUrl?: string | string[] }>;
 }) {
   const entry = await loadAuthEntry(searchParams);
+  if (!entry.canSignUp) redirect("/login");
 
   return (
     <Suspense>

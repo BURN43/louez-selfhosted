@@ -30,6 +30,8 @@ interface LoginPasswordStepProps {
    */
   passwordMode: PasswordMode;
   methods: SignInMethods;
+  /** False where registration has closed: nothing offers to create an account. */
+  canSignUp: boolean;
   lastMethod: LastSignInMethod | null;
   passkeyOrigin: string | null;
   signupOrigin: SignupOrigin | null;
@@ -41,6 +43,7 @@ export const LoginPasswordStep = ({
   mode,
   passwordMode,
   methods,
+  canSignUp,
   lastMethod,
   passkeyOrigin,
   signupOrigin,
@@ -209,7 +212,7 @@ export const LoginPasswordStep = ({
 
         <LoginErrorAlert message={rootError ?? google.error ?? autofill.error} />
 
-        <LoginSwitchLink mode={mode} />
+        {mode === "signup" || canSignUp ? <LoginSwitchLink mode={mode} /> : null}
       </div>
     </div>
   );

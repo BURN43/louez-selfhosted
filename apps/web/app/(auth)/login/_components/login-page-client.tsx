@@ -36,6 +36,8 @@ interface LoginPageClientProps {
   /** Where the visitor came from, so the entry step can greet them for it. */
   signupOrigin: SignupOrigin | null;
   signInMethods: SignInMethods;
+  /** False where registration has closed: nothing offers to create an account. */
+  canSignUp: boolean;
   lastMethod: LastSignInMethod | null;
   passkeyOrigin: string | null;
   /** The visit's sky, drawn on the server. */
@@ -49,6 +51,7 @@ export const LoginPageClient = ({
   referral,
   signupOrigin,
   signInMethods,
+  canSignUp,
   lastMethod,
   passkeyOrigin,
   sky,
@@ -87,6 +90,7 @@ export const LoginPageClient = ({
     <LoginForm
       mode={mode}
       methods={signInMethods}
+      canSignUp={canSignUp}
       lastMethod={lastMethod}
       passkeyOrigin={passkeyOrigin}
       signupOrigin={signupOrigin}
