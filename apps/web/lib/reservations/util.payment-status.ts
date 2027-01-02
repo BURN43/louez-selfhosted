@@ -30,6 +30,8 @@ export interface PaymentLike {
   currency?: string | null;
   /** On a hold Louez decided against, until the provider released it. */
   releaseOwedAt?: Date | string | null;
+  /** On a payment recorded by hand that the store cancelled: it never was one. */
+  cancelledAt?: Date | string | null;
 }
 
 /**
@@ -372,6 +374,8 @@ export const getCustomerPaymentRows = <T extends PaymentLike>(
     (payment) => payment.type === "deposit_capture" && payment.status === "completed",
   );
   return payments.filter((payment) => {
+    // The store's own mistake, set right: nothing the customer paid or got back.
+    if (payment.cancelledAt) return false;
     // A refund that gave nothing back is no money given back to the customer: its row
     // failed, or the operation that asked for it did (`readPaymentRow`).
     const read = readPaymentRow(payment, refundStatuses);

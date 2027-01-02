@@ -24,7 +24,6 @@ import {
   excludeTestReservations,
   getBlockingReservationStatuses,
   findStoreTestReservation,
-  insertReservation,
   isDemoStore,
   isPaymentReceiptSql,
   lockReservationOnlyInTransaction,
@@ -106,7 +105,7 @@ import {
   type ReservationTotals,
 } from "@louez/api/services/price-cart";
 import { freeDeliverySubtotal } from "@louez/api/services/reservation-totals";
-import { generateUniqueReservationNumber } from "@louez/api/services/reservation-number";
+import { insertNumberedReservation } from "@louez/api/services/reservation-number";
 import { failReservation, type ReservationFailure } from "@louez/api/services/reservation-failure";
 
 import type {
@@ -438,8 +437,7 @@ const prepareReservation = async (
   // Whether the pickup day is billed is the store's rule, never the
   // customer's; a marketplace booking, made by the marketplace or through the
   // storefront it links to, bills its pickup day.
-  const pickupDayUnbilled =
-    !isMarketplaceBooking(input) && storePickupDayUnbilled(items, settings);
+  const pickupDayUnbilled = !isMarketplaceBooking(input) && storePickupDayUnbilled(items, settings);
   const priced = priceCart({
     catalog,
     lines: items.map((item) => ({ ...item, pickupDayUnbilled })),
@@ -1239,19 +1237,18 @@ const writeReservation = async (
     }
 
     const reservationId = request.reservationId ?? nanoid();
-    const reservationNumber = await generateUniqueReservationNumber({
-      storeId: store.id,
-      timezone: store.settings?.timezone,
-    });
-
-    const inserted = await insertReservation(tx, {
-      locale: request.locale ?? null,
-      id: reservationId,
-      number: reservationNumber,
-      ...reservationValues,
-      // A second one in the store fails on `reservations_one_test_per_store`.
-      ...(request.testMode ? { isTest: true } : {}),
-    });
+    const inserted = await insertNumberedReservation(
+      tx,
+      {
+        locale: request.locale ?? null,
+        id: reservationId,
+        ...reservationValues,
+        // A second one in the store fails on `reservations_one_test_per_store`.
+        ...(request.testMode ? { isTest: true } : {}),
+      },
+      store.settings?.timezone,
+    );
+    const reservationNumber = inserted.number;
     effects.push(...inserted.effects);
 
     // Ids are set here so each cart line's unit details can point at its row.

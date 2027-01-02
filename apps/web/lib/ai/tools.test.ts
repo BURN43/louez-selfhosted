@@ -167,12 +167,12 @@ function proceduresOf(router: object, path: string[] = []): [string, { meta?: un
  * and why each is safe for it.
  */
 const HELD_PAYMENT_WRITES: Record<string, string> = {
-  // Called by record_payment, delete_payment and return_deposit: each
+  // Called by record_payment, cancel_payment and return_deposit: each
   // declares `money`, which asks the person's approval of a session marked
   // as the assistant's, whatever any option.
   "dashboard.payments.record": "asks the person",
   "dashboard.payments.recordDepositReturn": "asks the person",
-  "dashboard.payments.delete": "asks the person",
+  "dashboard.payments.cancel": "asks the person",
   // Session-only (`actors`), so refused to the assistant's session; no tool calls it.
   "dashboard.reservations.resolveDepositAttempt": "not called",
   // A refund given by hand: it declares `money`, so it asks the person's

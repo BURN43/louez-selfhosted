@@ -59,7 +59,7 @@ describe("approvalIdentity", () => {
       { ...request, credential: { kind: "oauth", id: "key_1" } },
       { ...request, credential: { kind: "api_key", id: "key_2" } },
       { ...request, storeId: "store_2" },
-      { ...request, procedure: "dashboard.payments.delete" },
+      { ...request, procedure: "dashboard.payments.cancel" },
       { ...request, facts: { ...request.facts, amount: "41.00" } },
       { ...request, facts: { ...request.facts, currency: "USD" } },
       { ...request, facts: { ...request.facts, reservationId: "r2" } },

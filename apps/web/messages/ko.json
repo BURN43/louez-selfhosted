@@ -3961,8 +3961,14 @@
         "amountExceedsDeposit": "금액이 수령한 보증금을 초과합니다.",
         "amountTooPrecise": "{decimals, plural, =0 {{currency} 금액에는 소수점이 없습니다. 정수로 입력하세요.} other {{currency} 금액은 소수점 이하 최대 #자리입니다.}}",
         "currencyNotSupported": "{currency} 결제는 기록할 수 없습니다. Louez는 소수점 세 자리 통화를 지원하지 않습니다.",
-        "deleteConfirmTitle": "이 결제를 삭제하시겠습니까?",
-        "deleteConfirmDescription": "이 작업은 되돌릴 수 없습니다. 결제 내역에서 영구적으로 삭제됩니다.",
+        "cancelAction": "결제 취소",
+        "cancelTitle": "이 결제를 취소할까요?",
+        "cancelDescription": "결제는 취소선이 그어진 채 내역에 남으며 더 이상 합산되지 않습니다. 이 작업은 되돌릴 수 없습니다.",
+        "cancelReason": "사유",
+        "cancelReasonPlaceholder": "예: 두 번 기록됨",
+        "cancelled": "결제가 취소되었습니다",
+        "cancelledOn": "{date}에 취소됨",
+        "cancelledOnBy": "{date}에 {name} 님이 취소함",
         "allPaid": "모든 결제가 완료되었습니다.",
         "allPaidBadge": "결제 완료",
         "pendingBadge": "보류 중",
@@ -8539,7 +8545,7 @@
       "approval": {
         "title": {
           "record_payment": "이 결제를 기록할까요?",
-          "delete_payment": "이 결제를 삭제할까요?",
+          "cancel_payment": "이 결제를 취소할까요?",
           "return_deposit": "이 보증금 반환을 기록할까요?"
         },
         "amount": "금액",
@@ -8590,7 +8596,7 @@
           "categoryDeleted": "카테고리 삭제됨",
           "storeInfo": "매장 정보",
           "paymentRecorded": "#{number}에 결제 기록됨",
-          "paymentDeleted": "#{number}의 결제 삭제됨",
+          "paymentCancelled": "#{number}의 결제 취소됨",
           "depositReturned": "#{number}의 보증금 반환됨"
         }
       },
@@ -11849,7 +11855,12 @@
     "notFound": "페이지를 찾을 수 없습니다",
     "notFoundDescription": "찾으시는 페이지가 존재하지 않거나 이동되었습니다.",
     "unauthorized": "승인되지 않은",
-    "paymentInvoiced": "이 결제는 인보이스가 발행되었으므로 삭제할 수 없습니다.",
+    "paymentInvoiced": "이 결제는 인보이스에 포함되어 있어 취소할 수 없습니다. 대신 환불을 기록하세요.",
+    "paymentAlreadyCancelled": "이 결제는 이미 취소되었습니다. 페이지를 새로고침하세요.",
+    "paymentNotCancellable": "이 결제는 취소할 수 없습니다.",
+    "paymentHasRefund": "이 결제에 대한 환불이 기록되어 있습니다. 먼저 환불을 취소하세요.",
+    "paymentDepositReturned": "이 보증금은 이미 전부 또는 일부 반환되었습니다. 먼저 반환을 취소하세요.",
+    "cancellationReasonRequired": "사유를 입력하세요.",
     "unauthenticated": "인증되지 않음",
     "passwordChangeRequired": "계속하려면 임시 비밀번호를 변경하세요.",
     "invalidData": "잘못된 데이터",
@@ -12274,7 +12285,7 @@
     },
     "confirm": {
       "label": "민감한 작업 전에 확인 요청",
-      "description": "삭제나 고객에게 보내는 메시지 전에 에이전트는 먼저 미리보기를 받고 확인해야 하며, 먼저 보여 드리도록 안내받습니다. 결제 내역이나 이미 완료된 보증금 반환 내역의 기록, 결제 내역 삭제, 결제 환불이나 이미 완료된 환불 내역의 기록, 가용 재고를 초과하거나 대여 사이의 간격이 턴오버 버퍼보다 짧은 예약의 생성·확정·날짜 변경, 멤버 제거, 초대 취소는 이 설정이 꺼져 있어도 승인이 필요합니다. 에이전트가 링크를 드리면 내 계정으로 로그인한 Louez 페이지에서 승인하거나 거절합니다. AI 크레딧 사용은 이 설정이 꺼져 있어도 항상 확인을 요청합니다."
+      "description": "삭제나 고객에게 보내는 메시지 전에 에이전트는 먼저 미리보기를 받고 확인해야 하며, 먼저 보여 드리도록 안내받습니다. 결제 내역이나 이미 완료된 보증금 반환 내역의 기록, 기록된 결제 취소, 결제 환불이나 이미 완료된 환불 내역의 기록, 가용 재고를 초과하거나 대여 사이의 간격이 턴오버 버퍼보다 짧은 예약의 생성·확정·날짜 변경, 멤버 제거, 초대 취소는 이 설정이 꺼져 있어도 승인이 필요합니다. 에이전트가 링크를 드리면 내 계정으로 로그인한 Louez 페이지에서 승인하거나 거절합니다. AI 크레딧 사용은 이 설정이 꺼져 있어도 항상 확인을 요청합니다."
     },
     "bundlesTitle": "표시되는 도구",
     "bundlesHint": "에이전트에게 이 도구 묶음이 표시됩니다. 나중에 더 추가할 수 있습니다.",
@@ -12648,7 +12659,7 @@
           "returnDeposit": "돌려준 보증금을 기록할까요?",
           "recordRefund": "직접 처리한 환불을 기록할까요?",
           "refundOnline": "온라인 결제를 환불할까요?",
-          "deletePayment": "기록된 결제를 삭제할까요?",
+          "cancelPayment": "기록된 결제를 취소할까요?",
           "removeMember": "팀에서 멤버를 내보낼까요?",
           "cancelInvitation": "팀 초대를 취소할까요?",
           "confirmWithinRules": "예약을 확정할까요?",
@@ -12687,7 +12698,8 @@
           "refundGiven": "환불: <v>{amount}</v>, 고객에게 돌려줌 · <v>{method}</v>",
           "refundOf": "환불 대상 결제: <v>{type}</v>, <v>{amount}</v> (<v>{atDate}</v>) · <v>{method}</v>",
           "refundBalance": "이미 환불됨: <v>{refunded}</v> · 이후에도 환불 가능: <v>{left}</v>",
-          "deleted": "<v>{type}</v>: <v>{amount}</v> · <v>{method}</v> 결제",
+          "cancelled": "<v>{type}</v>: <v>{amount}</v> · <v>{method}</v> 결제",
+          "cancelReason": "사유: <v>{reason}</v>",
           "recordedOn": "<v>{atDate}</v> <v>{atTime}</v>에 기록됨",
           "leavesBalance": "예약 잔액과 매장 수치에서 빠집니다.",
           "member": "<v>{name}</v> · <v>{email}</v>",

@@ -3961,8 +3961,14 @@
         "amountExceedsDeposit": "金额超过收取押金",
         "amountTooPrecise": "{decimals, plural, =0 {{currency} 金额没有小数，请输入整数。} other {{currency} 金额最多 # 位小数。}}",
         "currencyNotSupported": "无法记录 {currency} 付款：Louez 不支持三位小数的货币。",
-        "deleteConfirmTitle": "删除这笔付款吗？",
-        "deleteConfirmDescription": "此操作是不可逆转的。该付款将从历史记录中永久删除。",
+        "cancelAction": "取消付款",
+        "cancelTitle": "取消这笔付款吗？",
+        "cancelDescription": "该付款会以删除线保留在历史记录中，不再计入金额。此操作无法撤销。",
+        "cancelReason": "原因",
+        "cancelReasonPlaceholder": "例如：重复记录",
+        "cancelled": "付款已取消",
+        "cancelledOn": "已于 {date} 取消",
+        "cancelledOnBy": "{name} 已于 {date} 取消",
         "allPaid": "所有款项均已支付",
         "allPaidBadge": "已付款",
         "pendingBadge": "待定",
@@ -8539,7 +8545,7 @@
       "approval": {
         "title": {
           "record_payment": "记录这笔付款？",
-          "delete_payment": "删除这笔付款？",
+          "cancel_payment": "取消这笔付款吗？",
           "return_deposit": "记录这笔押金退还？"
         },
         "amount": "金额",
@@ -8590,7 +8596,7 @@
           "categoryDeleted": "类别已删除",
           "storeInfo": "店铺信息",
           "paymentRecorded": "已为 #{number} 记录付款",
-          "paymentDeleted": "已删除 #{number} 的付款",
+          "paymentCancelled": "已取消 #{number} 的付款",
           "depositReturned": "已退还 #{number} 的押金"
         }
       },
@@ -11849,7 +11855,12 @@
     "notFound": "找不到页面",
     "notFoundDescription": "您要查找的页面不存在或已被移动。",
     "unauthorized": "未经授权",
-    "paymentInvoiced": "该付款已开具发票且无法删除。",
+    "paymentInvoiced": "该付款已列入发票，无法取消。请改为记录退款。",
+    "paymentAlreadyCancelled": "该付款已取消。请重新加载页面。",
+    "paymentNotCancellable": "该付款无法取消。",
+    "paymentHasRefund": "该付款已有退款记录。请先取消退款。",
+    "paymentDepositReturned": "该押金已全部或部分退还。请先取消押金退还。",
+    "cancellationReasonRequired": "请填写原因。",
     "unauthenticated": "未经过验证",
     "passwordChangeRequired": "请更改临时密码以继续。",
     "invalidData": "无效数据",
@@ -12274,7 +12285,7 @@
     },
     "confirm": {
       "label": "敏感操作前请求确认",
-      "description": "在删除或给客户发消息之前，智能体会先收到预览，并且必须确认；它会被要求先把预览给您看。记录付款或已完成的押金退还、删除付款、退还付款或记录已完成的退款、在超出可用库存或两次租赁之间的间隔短于周转缓冲时间的情况下创建、确认预订或更改其日期、移除成员和取消邀请，即使关闭此项也仍需您的批准：智能体会给您一个链接，您登录自己的账户后在 Louez 页面上批准或拒绝。消耗 AI 积分即使关闭此项也始终需要确认。"
+      "description": "在删除或给客户发消息之前，智能体会先收到预览，并且必须确认；它会被要求先把预览给您看。记录付款或已完成的押金退还、取消已记录的付款、退还付款或记录已完成的退款、在超出可用库存或两次租赁之间的间隔短于周转缓冲时间的情况下创建、确认预订或更改其日期、移除成员和取消邀请，即使关闭此项也仍需您的批准：智能体会给您一个链接，您登录自己的账户后在 Louez 页面上批准或拒绝。消耗 AI 积分即使关闭此项也始终需要确认。"
     },
     "bundlesTitle": "显示的工具",
     "bundlesHint": "智能体会看到这些工具组。您以后可以添加更多。",
@@ -12648,7 +12659,7 @@
           "returnDeposit": "记录已退还的押金？",
           "recordRefund": "记录一笔手动完成的退款？",
           "refundOnline": "退还一笔在线付款？",
-          "deletePayment": "删除一笔已记录的款项？",
+          "cancelPayment": "取消一笔已记录的款项？",
           "removeMember": "将某人移出你的团队？",
           "cancelInvitation": "取消一份团队邀请？",
           "confirmWithinRules": "确认这笔预订？",
@@ -12687,7 +12698,8 @@
           "refundGiven": "退款：<v>{amount}</v>，已退还给客户 · <v>{method}</v>",
           "refundOf": "被退款的付款：<v>{type}</v>，<v>{amount}</v>（<v>{atDate}</v>） · <v>{method}</v>",
           "refundBalance": "已退款：<v>{refunded}</v> · 此后仍可退款：<v>{left}</v>",
-          "deleted": "<v>{type}</v>：<v>{amount}</v> · <v>{method}</v>",
+          "cancelled": "<v>{type}</v>：<v>{amount}</v> · <v>{method}</v>",
+          "cancelReason": "原因：<v>{reason}</v>",
           "recordedOn": "记录于 <v>{atDate}</v> <v>{atTime}</v>",
           "leavesBalance": "它将从预订余额和你的数据中移除。",
           "member": "<v>{name}</v> · <v>{email}</v>",

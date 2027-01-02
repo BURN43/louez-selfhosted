@@ -5571,24 +5571,35 @@ export const manifest: Manifest = {
       "confirmation": false
     },
     {
-      "id": "delete_payment",
+      "id": "cancel_payment",
       "group": "payments",
-      "action": "delete",
-      "method": "DELETE",
-      "path": "/payments/{paymentId}",
-      "summary": "Delete Payment",
-      "description": "Deletes a payment recorded on a reservation: it leaves the reservation's balance and the billing figures. A payment made through Stripe is refused: refund it with `POST /payments/{paymentId}/refunds` instead. It needs the approval of the key's owner, whatever the key's confirmation setting: the first call changes nothing and answers 412 `APPROVAL_REQUIRED` with a preview of the payment and `data.details.approval.url`, a Louez page where the key's owner, signed in, approves or refuses within 24 hours. `GET /handoffs/{id}`, with the approval's id, says where it stands; read it every 30 seconds or more. Once it is approved, the same request with the approval's id in `Louez-Confirmation` carries it out, once, within an hour and while the store is still as the preview showed. The operation's own refusals (a record not found, a balance exceeded) answer first, so an approval error comes only for a request that is otherwise still valid. A refusal answers 409 `APPROVAL_DECLINED`. For 412 `APPROVAL_INVALID`, check `details.reason` before retrying: `used` means the action already ran; `approver_not_allowed` means someone allowed must act in Louez; `expired` or `state_changed` requires a new preview, requested without `Louez-Confirmation`; `other_request` requires this request's approval, or a new approval. Too many approval requests answers 429 `APPROVALS_FULL`, with `Retry-After`. The guide's \"Approvals\" section describes each answer. Returns the reservation's number and, with a key that can read reservations, its `links.dashboard`.",
+      "action": "cancel",
+      "method": "POST",
+      "path": "/payments/{paymentId}/cancellation",
+      "summary": "Cancel Payment",
+      "description": "Cancels a payment, a deposit return or a refund recorded by hand by mistake on a reservation, with the `reason`. It is not deleted: it stays among the reservation's payments, its amount unchanged, with the status `cancelled` and its `cancellation` (when, by whom, why), and no longer counts in the balance, the deposit or the figures. It cannot be undone: record the right payment as a new one. It moves no money: for money given back, use `POST /payments/{paymentId}/refund-records`. Refused, before anything is asked, for a payment the store does not have (`PAYMENT_NOT_FOUND`); one taken through Stripe (`PAYMENT_STRIPE_NOT_CANCELLABLE`), which is refunded instead; one already cancelled (`PAYMENT_ALREADY_CANCELLED`) or not completed (`PAYMENT_NOT_CANCELLABLE`); one on an invoice or a credit note (`PAYMENT_INVOICED`); one with a recorded refund (`PAYMENT_HAS_REFUND`) and a deposit already given back (`PAYMENT_DEPOSIT_RETURNED`), where that refund or return is cancelled first; and a payment of an archived reservation (`RESERVATION_ARCHIVED`). It needs the approval of the key's owner, whatever the key's confirmation setting: the first call changes nothing and answers 412 `APPROVAL_REQUIRED` with a preview of the payment and `data.details.approval.url`, a Louez page where the key's owner, signed in, approves or refuses within 24 hours. `GET /handoffs/{id}`, with the approval's id, says where it stands; read it every 30 seconds or more. Once it is approved, the same request with the approval's id in `Louez-Confirmation` carries it out, once, within an hour and while the store is still as the preview showed. The operation's own refusals (a record not found, a balance exceeded) answer first, so an approval error comes only for a request that is otherwise still valid. A refusal answers 409 `APPROVAL_DECLINED`. For 412 `APPROVAL_INVALID`, check `details.reason` before retrying: `used` means the action already ran; `approver_not_allowed` means someone allowed must act in Louez; `expired` or `state_changed` requires a new preview, requested without `Louez-Confirmation`; `other_request` requires this request's approval, or a new approval. Too many approval requests answers 429 `APPROVALS_FULL`, with `Retry-After`. The guide's \"Approvals\" section describes each answer. Returns the reservation's number and, with a key that can read reservations, its `links.dashboard`.",
       "pathParams": [
         {
           "name": "paymentId",
           "flag": "payment-id",
           "kind": "string",
           "required": true,
-          "description": "The payment ID to delete"
+          "description": "The ID of the payment to cancel"
         }
       ],
       "query": [],
-      "body": null,
+      "body": {
+        "required": true,
+        "fields": [
+          {
+            "name": "reason",
+            "flag": "reason",
+            "kind": "string",
+            "required": true,
+            "description": "Why it is cancelled, kept with the payment (e.g. \"Entered twice\")"
+          }
+        ]
+      },
       "idempotent": true,
       "confirmation": true
     },

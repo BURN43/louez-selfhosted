@@ -320,9 +320,16 @@ export function refundOnlinePresentation(
   };
 }
 
-/** A recorded payment deleted (`dashboard.payments.delete`). */
-export function deletePaymentPresentation(
-  details: { paymentId: string; number: string; type: string; amount: string; method: string },
+/** A recorded payment cancelled (`dashboard.payments.cancel`). */
+export function cancelPaymentPresentation(
+  details: {
+    paymentId: string;
+    number: string;
+    type: string;
+    amount: string;
+    method: string;
+    reason: string;
+  },
   record: { reservationId: string; currency: string; recordedAt: Date },
 ): ApprovalPresentation | null {
   // Read from its row: the amount it holds.
@@ -333,11 +340,11 @@ export function deletePaymentPresentation(
   if (!isChoice("paymentMethod", method)) return null;
   return {
     display: {
-      headline: headline("deletePayment", {}),
+      headline: headline("cancelPayment", {}),
       facts: [
         bookingNumber(record.reservationId, details.number),
         fact(
-          "deleted",
+          "cancelled",
           {
             type: choice("paymentType", type),
             amount: money(amount, currency),
@@ -346,10 +353,16 @@ export function deletePaymentPresentation(
           details.paymentId,
         ),
         fact("recordedOn", { at: dateTime(record.recordedAt) }),
+        fact("cancelReason", { reason: text(details.reason) }),
         fact("leavesBalance", {}),
       ],
     },
-    facts: { payment: details.paymentId, amount, currency: currency.toUpperCase() },
+    facts: {
+      payment: details.paymentId,
+      amount,
+      currency: currency.toUpperCase(),
+      reason: details.reason,
+    },
   };
 }
 
@@ -753,7 +766,10 @@ export function createReservationPresentation(
   const shown: DisplayFact[] =
     departures.length > 1
       ? [departures[0]!, fact("moreLines", { count: count(departures.length - 1) })]
-      : [what, ...(departures.length === 1 ? departures : flagged ? [fact("withinRules", {})] : [])];
+      : [
+          what,
+          ...(departures.length === 1 ? departures : flagged ? [fact("withinRules", {})] : []),
+        ];
 
   const said = message.kind === "quote" ? "quote_sent" : "booking_confirmed";
   const told =
@@ -774,8 +790,8 @@ export function createReservationPresentation(
         : pastBuffer.length > 0
           ? "PastBuffer"
           : "";
-  const key = `${preview.status === "quote" ? "createQuote" : "createBooking"}${departs}` as
-    keyof typeof CREATION_OVERRIDES_SAID;
+  const key =
+    `${preview.status === "quote" ? "createQuote" : "createBooking"}${departs}` as keyof typeof CREATION_OVERRIDES_SAID;
 
   return {
     display: {

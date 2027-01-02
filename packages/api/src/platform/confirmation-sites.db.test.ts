@@ -103,7 +103,7 @@ const STAND_INS: Record<string, string[]> = {
     "recordPayment",
     "recordDepositReturn",
     "recordPaymentRefund",
-    "deletePayment",
+    "cancelPayment",
   ],
 };
 
@@ -115,7 +115,7 @@ const TRANSACTION_FIRST = new Set([
   "recordPayment",
   "recordDepositReturn",
   "recordPaymentRefund",
-  "deletePayment",
+  "cancelPayment",
 ]);
 
 let captured: Confirm | null = null;
@@ -280,7 +280,15 @@ const datesPreview = (overrides: Record<string, unknown>) => ({
     difference: "20.00",
   },
   customer: { name: "Ann Lee", email: "ann@cs.test" },
-  lines: [{ id: "cs_item_000000000001", product: "City bike", quantity: 1, previousTotal: "80.00", total: "100.00" }],
+  lines: [
+    {
+      id: "cs_item_000000000001",
+      product: "City bike",
+      quantity: 1,
+      previousTotal: "80.00",
+      total: "100.00",
+    },
+  ],
   capacity: { overbooked: false, shortfalls: [] },
   overbooking: null,
   turnoverBuffer: null,
@@ -336,7 +344,13 @@ const createPreview = (overrides: Record<string, unknown>) => ({
       promotion: false,
     },
   ],
-  totals: { subtotal: "80.00", taxAmount: null, taxIncluded: true, total: "80.00", deposit: "0.00" },
+  totals: {
+    subtotal: "80.00",
+    taxAmount: null,
+    taxIncluded: true,
+    total: "80.00",
+    deposit: "0.00",
+  },
   overbooking: null,
   turnoverBuffer: null,
   message: { sends: false, kind: null, channel: null, to: null, reason: "not_asked" },
@@ -443,25 +457,23 @@ const SITES: Site[] = [
       },
     ],
   },
-  ...(["declareDowntime", "updateDowntime", "retireUnit"] as const).map(
-    (name): Site => ({
-      path: ["dashboard", "products", name],
-      input: { unitId: unit.id, downtimeId: "cs_downtime_00000001", reason: "repair" },
-      branches: [
-        {
-          name: "conflicts",
-          preview: {
-            summary: "Bike 1 leaves the stock.",
-            unit,
-            product,
-            window: { start: AT, end: UNTIL },
-            conflicts: [],
-          },
-          asksWithOptionOff: false,
+  ...(["declareDowntime", "updateDowntime", "retireUnit"] as const).map((name): Site => ({
+    path: ["dashboard", "products", name],
+    input: { unitId: unit.id, downtimeId: "cs_downtime_00000001", reason: "repair" },
+    branches: [
+      {
+        name: "conflicts",
+        preview: {
+          summary: "Bike 1 leaves the stock.",
+          unit,
+          product,
+          window: { start: AT, end: UNTIL },
+          conflicts: [],
         },
-      ],
-    }),
-  ),
+        asksWithOptionOff: false,
+      },
+    ],
+  })),
   {
     path: ["dashboard", "products", "deleteDowntime"],
     input: { downtimeId: "cs_downtime_00000001" },
@@ -679,51 +691,49 @@ const SITES: Site[] = [
       ["updateStatus", { id: "cs_reservation_00001", status: "confirmed" }],
       ["cancel", { id: "cs_reservation_00001" }],
     ] as const
-  ).map(
-    ([name, input]): Site => ({
-      path: ["dashboard", "reservations", name],
-      input,
-      // A cancellation takes no stock: the service never sets an override on
-      // its preview, so it has the message branches only.
-      branches: [
-        {
-          name: "a message goes",
-          preview: statusPreview({ messages: [{ message: "accepted", channel: "email" }] }),
-          asksWithOptionOff: false,
+  ).map(([name, input]): Site => ({
+    path: ["dashboard", "reservations", name],
+    input,
+    // A cancellation takes no stock: the service never sets an override on
+    // its preview, so it has the message branches only.
+    branches: [
+      {
+        name: "a message goes",
+        preview: statusPreview({ messages: [{ message: "accepted", channel: "email" }] }),
+        asksWithOptionOff: false,
+      },
+      {
+        name: "no message",
+        preview: statusPreview({}),
+        asksWithOptionOff: false,
+      },
+      {
+        name: "booked over the stock, nothing short",
+        preview: statusPreview({ overbooking: { shortfalls: [] } }),
+        asksWithOptionOff: true,
+        presentation: { facts: { reservation: "cs_reservation_00001", overrides: [] } },
+      },
+      {
+        name: "booked over the stock, a message goes",
+        preview: statusPreview({
+          overbooking: { shortfalls: [shortfall] },
+          messages: [{ message: "accepted", channel: "email" }],
+        }),
+        asksWithOptionOff: true,
+        presentation: { facts: { reservation: "cs_reservation_00001", overrides: ["stock"] } },
+      },
+      {
+        name: "past the turnover buffer",
+        preview: statusPreview({
+          turnoverBuffer: { shortfalls: [shortfall], turnoverBufferMinutes: 60 },
+        }),
+        asksWithOptionOff: true,
+        presentation: {
+          facts: { reservation: "cs_reservation_00001", overrides: ["turnover_buffer"] },
         },
-        {
-          name: "no message",
-          preview: statusPreview({}),
-          asksWithOptionOff: false,
-        },
-        {
-          name: "booked over the stock, nothing short",
-          preview: statusPreview({ overbooking: { shortfalls: [] } }),
-          asksWithOptionOff: true,
-          presentation: { facts: { reservation: "cs_reservation_00001", overrides: [] } },
-        },
-        {
-          name: "booked over the stock, a message goes",
-          preview: statusPreview({
-            overbooking: { shortfalls: [shortfall] },
-            messages: [{ message: "accepted", channel: "email" }],
-          }),
-          asksWithOptionOff: true,
-          presentation: { facts: { reservation: "cs_reservation_00001", overrides: ["stock"] } },
-        },
-        {
-          name: "past the turnover buffer",
-          preview: statusPreview({
-            turnoverBuffer: { shortfalls: [shortfall], turnoverBufferMinutes: 60 },
-          }),
-          asksWithOptionOff: true,
-          presentation: {
-            facts: { reservation: "cs_reservation_00001", overrides: ["turnover_buffer"] },
-          },
-        },
-      ].slice(0, name === "cancel" ? 2 : undefined),
-    }),
-  ),
+      },
+    ].slice(0, name === "cancel" ? 2 : undefined),
+  })),
   // A delivery fee: a change always, a message when one goes.
   {
     path: ["dashboard", "reservations", "updateDeliveryFee"],
@@ -792,7 +802,13 @@ const SITES: Site[] = [
       {
         name: "a message goes",
         preview: createPreview({
-          message: { sends: true, kind: "quote", channel: "email", to: "ann@cs.test", reason: null },
+          message: {
+            sends: true,
+            kind: "quote",
+            channel: "email",
+            to: "ann@cs.test",
+            reason: null,
+          },
         }),
         asksWithOptionOff: false,
       },
@@ -806,7 +822,13 @@ const SITES: Site[] = [
         name: "past the turnover buffer, a message goes",
         preview: createPreview({
           turnoverBuffer: { shortfalls: [createShortfall], turnoverBufferMinutes: 60 },
-          message: { sends: true, kind: "quote", channel: "email", to: "ann@cs.test", reason: null },
+          message: {
+            sends: true,
+            kind: "quote",
+            channel: "email",
+            to: "ann@cs.test",
+            reason: null,
+          },
         }),
         asksWithOptionOff: true,
         presentation: {
@@ -904,20 +926,22 @@ const SITES: Site[] = [
     ],
   },
   {
-    path: ["dashboard", "payments", "delete"],
-    input: { paymentId: "cs_payment_000000001" },
+    path: ["dashboard", "payments", "cancel"],
+    input: { paymentId: "cs_payment_000000001", reason: "Entered twice" },
     branches: [
       {
-        name: "deletes",
+        name: "cancels",
         preview: {
           preview: {
-            summary: "Delete the deposit payment of €50.00 (cash) on reservation #R-1.",
+            summary:
+              "Cancel the deposit payment of €50.00 (cash) on reservation #R-1. Reason: Entered twice",
             details: {
               paymentId: "cs_payment_000000001",
               number: "R-1",
               type: "deposit",
               amount: "50.00",
               method: "cash",
+              reason: "Entered twice",
             },
           },
           state: { amount: "50.00", status: "completed" },
@@ -941,17 +965,15 @@ const SITES: Site[] = [
     runsForReal: true,
     branches: [{ name: "creates", asksWithOptionOff: false }],
   },
-  ...(["enhanceImage", "removeImageBackground"] as const).map(
-    (name): Site => ({
-      path: ["dashboard", "products", name],
-      input: { id: PRODUCT, imageUrl: PHOTO },
-      runsForReal: true,
-      branches: [
-        { name: "priced", asksWithOptionOff: true },
-        { name: "free", asksWithOptionOff: false, neverAsks: true },
-      ],
-    }),
-  ),
+  ...(["enhanceImage", "removeImageBackground"] as const).map((name): Site => ({
+    path: ["dashboard", "products", name],
+    input: { id: PRODUCT, imageUrl: PHOTO },
+    runsForReal: true,
+    branches: [
+      { name: "priced", asksWithOptionOff: true },
+      { name: "free", asksWithOptionOff: false, neverAsks: true },
+    ],
+  })),
   {
     path: ["fixture", "notes", "remove"],
     input: { id: "note_1" },
@@ -1056,8 +1078,8 @@ const FINGERPRINTS: Record<string, string> = {
     "83c6191808fff5376d85199787c8949c427393f9f2e68b45c0a682aa440304da",
   "dashboard.payments.recordRefund, records a refund":
     "85bc0c8ee2e05311f207f575ab9b8b1b632e42cae9b3c53c34c8c2d7cc877b0e",
-  "dashboard.payments.delete, deletes":
-    "b9d4c93529b32260d7e4cae338d168da7ab86e9448f83051aa1fe2aa84bf46d4",
+  "dashboard.payments.cancel, cancels":
+    "64c3353658fb0e6861a2951877d5ed25baeed0158379263c628717d349a2a3e5",
   "dashboard.stores.create, creates":
     "577b463848b564fa06f3197445da5a661385f5ccf9c2529644084b3077352978",
   "dashboard.products.enhanceImage, priced":
@@ -1137,7 +1159,7 @@ const CONSEQUENCES: Record<string, readonly Consequence[] | null> = {
   "dashboard.payments.record, records a payment": ["money"],
   "dashboard.payments.recordDepositReturn, records a return": ["money"],
   "dashboard.payments.recordRefund, records a refund": ["money"],
-  "dashboard.payments.delete, deletes": ["money"],
+  "dashboard.payments.cancel, cancels": ["money"],
   "dashboard.stores.create, creates": ["change"],
   "dashboard.products.enhanceImage, priced": ["credits"],
   "dashboard.products.enhanceImage, free": null,
@@ -1440,7 +1462,10 @@ describe(
         insert: async () => {
           throw new Error("the refund writer is not reached");
         },
-        creditNote: async () => ({ status: "not_applicable" as const, reason: "invoicing_disabled" }),
+        creditNote: async () => ({
+          status: "not_applicable" as const,
+          reason: "invoicing_disabled",
+        }),
       },
     };
 
@@ -1723,7 +1748,11 @@ describe(
               );
               const second = await attempt(site, branch, kind, confirmSensitive, approval.id);
               assert.equal(second, null, `${label}: the approval lets the call go on`);
-              assert.deepEqual(emitted, [declared], `${label}: the approved call declares the same`);
+              assert.deepEqual(
+                emitted,
+                [declared],
+                `${label}: the approved call declares the same`,
+              );
               const third = await attempt(site, branch, kind, confirmSensitive, approval.id);
               assert.equal(errorData(third)?.code, "APPROVAL_INVALID", `${label}: once only`);
               assert.deepEqual(errorData(third)?.details, { reason: "used" });

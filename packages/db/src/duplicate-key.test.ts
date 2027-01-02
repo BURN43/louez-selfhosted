@@ -47,6 +47,12 @@ test("the driver's own error, or one wrapped again, is a duplicate too", () => {
   assert.equal(isDuplicateKeyError(Object.assign(new Error("dup"), { errno: 1062 })), true);
 });
 
+test("with a key, only a duplicate of that key", () => {
+  const error = failedQuery(duplicate());
+  assert.equal(isDuplicateKeyError(error, "platform_fee_dedup_key_unique"), true);
+  assert.equal(isDuplicateKeyError(error, "reservations_store_number_unique"), false);
+});
+
 test("any other error is not, even when its message says Duplicate", () => {
   const lockTimeout = mysqlError("ER_LOCK_WAIT_TIMEOUT", 1205, "Lock wait timeout exceeded");
   assert.equal(isDuplicateKeyError(failedQuery(lockTimeout)), false);

@@ -19,10 +19,13 @@ const {
   refundAmount,
   refusedWhateverTheCurrency,
 } = await import("./payment-amount");
-const { money, moneyIn } = await import("./payment-records");
+const { moneyIn } = await import("./payment-records");
+
+const euros = (amount: string) =>
+  new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" }).format(Number(amount));
 
 // A payment recorded and a deposit return write their amount in the
-// reservation's currency (`moneyIn`), where they wrote euros (`money`): a
+// reservation's currency (`moneyIn`), where they wrote euros: a
 // euro amount, as the write accepts it, reads byte for byte as it did.
 describe("the amount of a payment recorded, as its preview writes it", () => {
   test("in euros, every amount the write accepts reads as it did", () => {
@@ -44,11 +47,11 @@ describe("the amount of a payment recorded, as its preview writes it", () => {
     for (const raw of amounts) {
       const amount = paymentAmount(raw);
       assert.ok(amount, raw);
-      assert.equal(moneyIn(amount, "EUR"), money(raw), raw);
+      assert.equal(moneyIn(amount, "EUR"), euros(raw), raw);
     }
     // And a balance, written with two decimals by the deposit return's refusal.
     for (const balance of [0, 0.5, 30, 1234.56, -5]) {
-      assert.equal(moneyIn(balance.toFixed(2), "EUR"), money(balance.toFixed(2)), String(balance));
+      assert.equal(moneyIn(balance.toFixed(2), "EUR"), euros(balance.toFixed(2)), String(balance));
     }
   });
 

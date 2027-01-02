@@ -19,12 +19,12 @@ import { apiDependencyUrl } from "./testing/cjs-named-exports";
 // Who the four payment writes ask, by kind of credential and the
 // connection's option: an API key and an assistant's connection (OAuth),
 // option on or off, need the user's approval before each of record_payment,
-// record_deposit_return, record_refund and delete_payment, through the real
+// record_deposit_return, record_refund and cancel_payment, through the real
 // MCP handler, and
 // the approval, once the user approved it, lets the call run once; a
 // dashboard session, through the
 // dashboard's RPC handler, runs directly. Each call declares money, the
-// deletion included, as the rule receives it. The procedures' other facts
+// cancellation included, as the rule receives it. The procedures' other facts
 // (previews, bindings, refusals, the REST API) are in payments.db.test.ts.
 
 // A dashboard session, read from a test header; OAuth access tokens signed
@@ -86,7 +86,7 @@ const RPC_NAME: Record<string, string> = {
   record_payment: "record",
   record_deposit_return: "recordDepositReturn",
   record_refund: "recordRefund",
-  delete_payment: "delete",
+  cancel_payment: "cancel",
 };
 
 describe(
@@ -340,7 +340,7 @@ describe(
         depositAmount: "50.00",
         totalAmount: "80.00",
       });
-      const [deposit] = await louezDb.db
+      await louezDb.db
         .insert(louezDb.payments)
         .values({
           reservationId: id,
@@ -360,15 +360,30 @@ describe(
           status: "completed",
         })
         .$returningId();
-      return { id, depositId: deposit.id, rentalId: rental.id };
+      const [damage] = await louezDb.db
+        .insert(louezDb.payments)
+        .values({
+          reservationId: id,
+          amount: "15.00",
+          type: "damage",
+          method: "cash",
+          status: "completed",
+        })
+        .$returningId();
+      return { id, damageId: damage.id, rentalId: rental.id };
     }
 
-    const typesOf = async (reservationId: string) =>
+    const countedOf = async (reservationId: string) =>
       (
         await louezDb.db
           .select({ type: louezDb.payments.type })
           .from(louezDb.payments)
-          .where(orm.eq(louezDb.payments.reservationId, reservationId))
+          .where(
+            orm.and(
+              orm.eq(louezDb.payments.reservationId, reservationId),
+              orm.eq(louezDb.payments.status, "completed"),
+            ),
+          )
           .orderBy(louezDb.payments.type)
       ).map((row) => row.type);
 
@@ -377,7 +392,7 @@ describe(
         const auth = kind === "session" ? null : await authorization(kind, confirmSensitive);
         const send = (name: string, args: Json) =>
           auth === null ? sessionCall(name, args) : mcpCall(auth, name, args);
-        const { id, depositId, rentalId } = await reservationWithDeposit();
+        const { id, damageId, rentalId } = await reservationWithDeposit();
         const calls = [
           {
             name: "record_payment",
@@ -398,11 +413,11 @@ describe(
             arguments: { paymentId: rentalId, amount: "30.00", method: "cash" },
             replay: "APPROVAL_INVALID",
           },
-          // Once deleted, the payment is not found: refused before anything is asked.
+          // Once cancelled, the payment cannot be again: refused before anything is asked.
           {
-            name: "delete_payment",
-            arguments: { paymentId: depositId },
-            replay: "PAYMENT_NOT_FOUND",
+            name: "cancel_payment",
+            arguments: { paymentId: damageId, reason: "Entered twice" },
+            replay: "PAYMENT_ALREADY_CANCELLED",
           },
         ];
         for (const { replay, ...call } of calls) {
@@ -446,8 +461,14 @@ describe(
           assert.equal(again.error?.code, replay, `${call.name}: an approval works once`);
           if (replay === "APPROVAL_INVALID") assert.equal(again.error?.details?.reason, "used");
         }
-        // Each ran once: the payment, the return, the refund, and the deposit deleted.
-        assert.deepEqual(await typesOf(id), ["rental", "rental", "rental", "deposit_return"]);
+        // Each ran once: the payment, the return, the refund, and the damage cancelled.
+        assert.deepEqual(await countedOf(id), [
+          "rental",
+          "rental",
+          "rental",
+          "deposit",
+          "deposit_return",
+        ]);
       });
     }
   },

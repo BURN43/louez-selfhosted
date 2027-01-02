@@ -183,7 +183,7 @@ describe("handoff tools (database)", { skip: skipWithoutTestDatabase() }, () => 
     // The payments recorded by hand, the refund of one taken online and the deposits
     // still owed are a day's work.
     assert.deepEqual(names("dashboard.payments."), [
-      ["delete_payment", "daily"],
+      ["cancel_payment", "daily"],
       ["get_refund", "daily"],
       ["payments_list_overdue_deposit_returns", "daily"],
       ["payments_open_stripe_dashboard", "settings"],

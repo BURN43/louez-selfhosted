@@ -497,6 +497,10 @@ export function ActivityTimelineV2({
       isDamage && typeof activity.metadata?.notes === "string" && activity.metadata.notes.trim()
         ? activity.metadata.notes.trim()
         : null;
+    const cancellationReason =
+      paymentDisplay.title === "cancelled" && typeof activity.metadata?.reason === "string"
+        ? activity.metadata.reason
+        : null;
     const isPickupWithoutSignature =
       activity.activityType === "picked_up" && activity.metadata?.contractUnsigned === true;
     // Closed long after its end without the inspection the store requires.
@@ -541,9 +545,11 @@ export function ActivityTimelineV2({
                 ? t("payment.types.depositReturn")
                 : paymentDisplay.title === "refund"
                   ? t("payment.refundBadge")
-                  : paymentDisplay.title === "deleted"
-                    ? t("payment.deleted")
-                    : t(`activity.${activity.activityType}`);
+                  : paymentDisplay.title === "cancelled"
+                    ? t("payment.cancelled")
+                    : paymentDisplay.title === "deleted"
+                      ? t("payment.deleted")
+                      : t(`activity.${activity.activityType}`);
     const paymentTypeLabel =
       !isDamage && activity.activityType === "payment_added" && paymentDisplay.paymentType
         ? t(`payment.types.${paymentDisplay.paymentType}`)
@@ -683,6 +689,13 @@ export function ActivityTimelineV2({
           {/* What was damaged, as typed when declaring it */}
           {damageNotes && (
             <p className="text-body-s whitespace-pre-line text-muted-foreground">{damageNotes}</p>
+          )}
+
+          {/* Why the payment was cancelled, as typed when cancelling it */}
+          {cancellationReason && (
+            <p className="text-body-s whitespace-pre-line break-words text-muted-foreground">
+              {cancellationReason}
+            </p>
           )}
 
           {/* Who the signature link went to */}

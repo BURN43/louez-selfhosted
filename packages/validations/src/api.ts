@@ -293,8 +293,9 @@ export const dashboardReservationRefundManualPaymentInputSchema = z.object({
   }),
 });
 
-export const dashboardReservationDeletePaymentInputSchema = z.object({
+export const dashboardReservationCancelPaymentInputSchema = z.object({
   paymentId: z.string().length(21),
+  reason: z.string().trim().min(1).max(500),
 });
 
 export const dashboardReservationReturnDepositInputSchema = z.object({
@@ -951,8 +952,8 @@ export type DashboardReservationRecordPaymentInput = z.infer<
 export type DashboardReservationRefundManualPaymentInput = z.infer<
   typeof dashboardReservationRefundManualPaymentInputSchema
 >;
-export type DashboardReservationDeletePaymentInput = z.infer<
-  typeof dashboardReservationDeletePaymentInputSchema
+export type DashboardReservationCancelPaymentInput = z.infer<
+  typeof dashboardReservationCancelPaymentInputSchema
 >;
 export type DashboardReservationReturnDepositInput = z.infer<
   typeof dashboardReservationReturnDepositInputSchema

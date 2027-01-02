@@ -548,8 +548,8 @@ export const capabilities = [
     plan: { lot: "2c" },
   },
   {
-    id: "reservations.deletePayment",
-    sources: [procedure("reservations", "deletePayment"), procedure("payments", "delete")],
+    id: "reservations.cancelPayment",
+    sources: [procedure("reservations", "cancelPayment"), procedure("payments", "cancel")],
     kind: "write",
     sensitive: "destructive",
     plan: { lot: "2c" },

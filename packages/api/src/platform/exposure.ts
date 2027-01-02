@@ -140,7 +140,7 @@ export const EXPOSED_PROCEDURES: readonly string[] = [
   "dashboard.payments.recordRefund",
   "dashboard.payments.refund",
   "dashboard.payments.getRefund",
-  "dashboard.payments.delete",
+  "dashboard.payments.cancel",
   "dashboard.payments.startStripeOnboarding",
   "dashboard.payments.openStripeDashboard",
   "dashboard.payments.syncStripeStatus",

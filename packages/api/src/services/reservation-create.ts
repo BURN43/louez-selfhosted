@@ -8,7 +8,6 @@ import {
   db,
   excludeTestCustomers,
   getBlockingReservationStatuses,
-  insertReservation,
   isReservationChangeBusyError,
   isStoreNotAcceptingReservationsError,
   lockCustomerRow,
@@ -84,7 +83,7 @@ import {
   type LineShortfall,
   type StockDemandLine,
 } from "./reservation-inventory";
-import { generateUniqueReservationNumber } from "./reservation-number";
+import { insertNumberedReservation } from "./reservation-number";
 
 /**
  * The store's creation of a reservation, for its agents and its members
@@ -820,48 +819,48 @@ export async function createStoreReservation(
         if (step === "token") throw platformErrors.confirmationInvalid();
       }
       const reservationId = nanoid();
-      const number = await generateUniqueReservationNumber(
-        { storeId, timezone: settings?.timezone },
-        tx,
-      );
       const primary = buildPrimaryLocationSnapshot(store);
-      const inserted = await insertReservation(tx, {
-        id: reservationId,
-        storeId,
-        customerId: resolved.row.id,
-        number,
-        status,
-        source: "manual",
-        startDate: start,
-        endDate: end,
-        pickupDayUnbilled,
-        // The zone its days were priced in: a store that changes its own changes no price.
-        pricingTimezone: storeTimezone(settings?.timezone),
-        subtotalAmount: money(totals.subtotal),
-        depositAmount: money(totals.deposit),
-        totalAmount: money(totals.total),
-        subtotalExclTax: totals.subtotalExclTax === null ? null : money(totals.subtotalExclTax),
-        taxAmount: totals.taxAmount === null ? null : money(totals.taxAmount),
-        taxRate: totals.taxRate === null ? null : money(totals.taxRate),
-        // The facts it was priced with (slice 9), as the checkout records them.
-        taxDisplayMode: totals.displayMode,
-        discountAmount: money(totals.discount),
-        deliveryFee: money(totals.deliveryFee),
-        // Frozen at creation, as the checkout writes it.
-        currency,
-        internalNotes: input.internalNotes || null,
-        // Staff books on the customer's behalf: the profile's identity bills it.
-        billingSnapshot: billingFromCustomer(resolved.row),
-        tulipInsuranceOptIn: false,
-        tulipInsuranceAmount: null,
-        outboundMethod: "store",
-        returnMethod: "store",
-        deliveryOption: "pickup",
-        pickupLocationId: null,
-        returnLocationId: null,
-        pickupLocationSnapshot: primary,
-        returnLocationSnapshot: primary,
-      });
+      const inserted = await insertNumberedReservation(
+        tx,
+        {
+          id: reservationId,
+          storeId,
+          customerId: resolved.row.id,
+          status,
+          source: "manual",
+          startDate: start,
+          endDate: end,
+          pickupDayUnbilled,
+          // The zone its days were priced in: a store that changes its own changes no price.
+          pricingTimezone: storeTimezone(settings?.timezone),
+          subtotalAmount: money(totals.subtotal),
+          depositAmount: money(totals.deposit),
+          totalAmount: money(totals.total),
+          subtotalExclTax: totals.subtotalExclTax === null ? null : money(totals.subtotalExclTax),
+          taxAmount: totals.taxAmount === null ? null : money(totals.taxAmount),
+          taxRate: totals.taxRate === null ? null : money(totals.taxRate),
+          // The facts it was priced with (slice 9), as the checkout records them.
+          taxDisplayMode: totals.displayMode,
+          discountAmount: money(totals.discount),
+          deliveryFee: money(totals.deliveryFee),
+          // Frozen at creation, as the checkout writes it.
+          currency,
+          internalNotes: input.internalNotes || null,
+          // Staff books on the customer's behalf: the profile's identity bills it.
+          billingSnapshot: billingFromCustomer(resolved.row),
+          tulipInsuranceOptIn: false,
+          tulipInsuranceAmount: null,
+          outboundMethod: "store",
+          returnMethod: "store",
+          deliveryOption: "pickup",
+          pickupLocationId: null,
+          returnLocationId: null,
+          pickupLocationSnapshot: primary,
+          returnLocationSnapshot: primary,
+        },
+        settings?.timezone,
+      );
+      const { number } = inserted;
 
       for (const [index, line] of cart.lines.entries()) {
         const choice = choices[index]!;
@@ -943,14 +942,12 @@ export async function createStoreReservation(
             ]
           : []),
         // The platform's notice of a new reservation, as the dashboard's creation sends it.
-        ...(["discord", "fromhello"] as const).map(
-          (channel): ApiEffect => ({
-            type: "reservation.createdPlatformNotification",
-            orderingKey: `reservation:${reservationId}:platform:${channel}`,
-            reservationId,
-            payload: { channel, storeId, reservationId, totalAmount: money(totals.total) },
-          }),
-        ),
+        ...(["discord", "fromhello"] as const).map((channel): ApiEffect => ({
+          type: "reservation.createdPlatformNotification",
+          orderingKey: `reservation:${reservationId}:platform:${channel}`,
+          reservationId,
+          payload: { channel, storeId, reservationId, totalAmount: money(totals.total) },
+        })),
       ];
       const effectIds = await enqueueEffects(tx, storeId, effects);
 

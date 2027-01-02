@@ -3961,8 +3961,14 @@
         "amountExceedsDeposit": "Jumlah melebihi deposit yang dikumpulkan",
         "amountTooPrecise": "{decimals, plural, =0 {Jumlah dalam {currency} tidak memiliki desimal: masukkan satuan bulat.} other {Jumlah dalam {currency} memiliki paling banyak # desimal.}}",
         "currencyNotSupported": "Pembayaran dalam {currency} tidak dapat dicatat: Louez tidak mendukung mata uang dengan tiga desimal.",
-        "deleteConfirmTitle": "Hapus pembayaran ini?",
-        "deleteConfirmDescription": "Tindakan ini tidak dapat diubah. Pembayaran akan dihapus secara permanen dari riwayat.",
+        "cancelAction": "Batalkan pembayaran",
+        "cancelTitle": "Batalkan pembayaran ini?",
+        "cancelDescription": "Pembayaran tetap ada di riwayat dengan tanda coret dan tidak lagi dihitung. Tindakan ini tidak dapat diurungkan.",
+        "cancelReason": "Alasan",
+        "cancelReasonPlaceholder": "Misalnya: tercatat dua kali",
+        "cancelled": "Pembayaran dibatalkan",
+        "cancelledOn": "Dibatalkan pada {date}",
+        "cancelledOnBy": "Dibatalkan pada {date} oleh {name}",
         "allPaid": "Semua pembayaran telah dilakukan",
         "allPaidBadge": "Sudah dibayar",
         "pendingBadge": "Tertunda",
@@ -8539,7 +8545,7 @@
       "approval": {
         "title": {
           "record_payment": "Catat pembayaran ini?",
-          "delete_payment": "Hapus pembayaran ini?",
+          "cancel_payment": "Batalkan pembayaran ini?",
           "return_deposit": "Catat pengembalian deposit ini?"
         },
         "amount": "Jumlah",
@@ -8590,7 +8596,7 @@
           "categoryDeleted": "kategori dihapus",
           "storeInfo": "info toko",
           "paymentRecorded": "pembayaran dicatat pada #{number}",
-          "paymentDeleted": "pembayaran dihapus pada #{number}",
+          "paymentCancelled": "pembayaran dibatalkan pada #{number}",
           "depositReturned": "uang jaminan dikembalikan pada #{number}"
         }
       },
@@ -11849,7 +11855,12 @@
     "notFound": "Halaman tidak ditemukan",
     "notFoundDescription": "Halaman yang Anda cari tidak ada atau telah dipindahkan.",
     "unauthorized": "Tidak sah",
-    "paymentInvoiced": "Pembayaran ini telah ditagih dan tidak dapat dihapus.",
+    "paymentInvoiced": "Pembayaran ini ada di faktur dan tidak dapat dibatalkan. Catat pengembalian dana sebagai gantinya.",
+    "paymentAlreadyCancelled": "Pembayaran ini sudah dibatalkan. Muat ulang halaman.",
+    "paymentNotCancellable": "Pembayaran ini tidak dapat dibatalkan.",
+    "paymentHasRefund": "Pengembalian dana untuk pembayaran ini sudah tercatat. Batalkan pengembalian dana itu lebih dulu.",
+    "paymentDepositReturned": "Deposit ini sudah dikembalikan, seluruhnya atau sebagian. Batalkan pengembaliannya lebih dulu.",
+    "cancellationReasonRequired": "Masukkan alasan.",
     "unauthenticated": "Tidak diautentikasi",
     "passwordChangeRequired": "Ganti kata sandi sementara Anda untuk melanjutkan.",
     "invalidData": "Data tidak valid",
@@ -12274,7 +12285,7 @@
     },
     "confirm": {
       "label": "Minta konfirmasi sebelum tindakan sensitif",
-      "description": "Sebelum penghapusan atau pesan ke pelanggan, agen terlebih dahulu menerima pratinjau dan harus mengonfirmasi; agen diminta menunjukkannya kepada Anda lebih dulu. Mencatat pembayaran atau pengembalian deposit yang sudah dilakukan, menghapus pembayaran, mengembalikan dana pembayaran atau mencatat pengembalian dana yang sudah dilakukan, membuat atau mengonfirmasi reservasi, atau mengubah tanggalnya, melebihi stok yang tersedia atau tanpa memenuhi buffer turnover, mengeluarkan anggota, dan membatalkan undangan memerlukan persetujuan Anda, meskipun pengaturan ini dimatikan: agen memberi Anda tautan, lalu Anda menyetujui atau menolaknya di halaman Louez setelah masuk ke akun Anda. Memakai kredit AI selalu meminta konfirmasi, meski ini dimatikan."
+      "description": "Sebelum penghapusan atau pesan ke pelanggan, agen terlebih dahulu menerima pratinjau dan harus mengonfirmasi; agen diminta menunjukkannya kepada Anda lebih dulu. Mencatat pembayaran atau pengembalian deposit yang sudah dilakukan, membatalkan pembayaran yang tercatat, mengembalikan dana pembayaran atau mencatat pengembalian dana yang sudah dilakukan, membuat atau mengonfirmasi reservasi, atau mengubah tanggalnya, melebihi stok yang tersedia atau tanpa memenuhi buffer turnover, mengeluarkan anggota, dan membatalkan undangan memerlukan persetujuan Anda, meskipun pengaturan ini dimatikan: agen memberi Anda tautan, lalu Anda menyetujui atau menolaknya di halaman Louez setelah masuk ke akun Anda. Memakai kredit AI selalu meminta konfirmasi, meski ini dimatikan."
     },
     "bundlesTitle": "Alat yang ditampilkan",
     "bundlesHint": "Agen melihat kumpulan alat ini. Anda dapat menambahkan lainnya nanti.",
@@ -12648,7 +12659,7 @@
           "returnDeposit": "Catat uang jaminan yang dikembalikan?",
           "recordRefund": "Catat pengembalian dana yang dilakukan secara manual?",
           "refundOnline": "Kembalikan dana pembayaran online?",
-          "deletePayment": "Hapus pembayaran yang tercatat?",
+          "cancelPayment": "Batalkan pembayaran yang tercatat?",
           "removeMember": "Keluarkan seseorang dari tim Anda?",
           "cancelInvitation": "Batalkan undangan ke tim Anda?",
           "confirmWithinRules": "Konfirmasi pemesanan?",
@@ -12687,7 +12698,8 @@
           "refundGiven": "Pengembalian dana: <v>{amount}</v>, dikembalikan ke pelanggan · <v>{method}</v>",
           "refundOf": "Pembayaran yang dikembalikan: <v>{type}</v>, <v>{amount}</v> pada <v>{atDate}</v> · <v>{method}</v>",
           "refundBalance": "Sudah dikembalikan: <v>{refunded}</v> · Masih bisa dikembalikan setelah ini: <v>{left}</v>",
-          "deleted": "<v>{type}</v>: <v>{amount}</v> · <v>{method}</v>",
+          "cancelled": "<v>{type}</v>: <v>{amount}</v> · <v>{method}</v>",
+          "cancelReason": "Alasan: <v>{reason}</v>",
           "recordedOn": "Dicatat pada <v>{atDate}</v> pukul <v>{atTime}</v>",
           "leavesBalance": "Pembayaran ini keluar dari saldo pemesanan dan angka toko Anda.",
           "member": "<v>{name}</v> · <v>{email}</v>",

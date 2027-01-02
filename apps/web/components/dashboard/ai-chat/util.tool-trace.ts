@@ -53,7 +53,7 @@ export type WriteKind =
   | "categoryDeleted"
   | "storeInfo"
   | "paymentRecorded"
-  | "paymentDeleted"
+  | "paymentCancelled"
   | "depositReturned";
 
 /** Each write tool of `createAITools`, by the change it makes. */
@@ -70,7 +70,7 @@ const WRITE_TOOLS: Readonly<Record<string, WriteKind>> = {
   delete_category: "categoryDeleted",
   update_store_info: "storeInfo",
   record_payment: "paymentRecorded",
-  delete_payment: "paymentDeleted",
+  cancel_payment: "paymentCancelled",
   return_deposit: "depositReturned",
 };
 
@@ -116,7 +116,7 @@ const isTraceStatus = (value: unknown): value is TraceReservationStatus =>
 /** The write a successful tool output describes, or null when it changed nothing. */
 function writeOf(kind: WriteKind, output: Record<string, unknown>): WriteTrace | null {
   const isPayment =
-    kind === "paymentRecorded" || kind === "paymentDeleted" || kind === "depositReturned";
+    kind === "paymentRecorded" || kind === "paymentCancelled" || kind === "depositReturned";
   // A payment tool changes money only once approved: its other answers
   // (approval_required, pending, declined…) changed nothing.
   if (isPayment && output.status !== "done") return null;

@@ -1,13 +1,11 @@
 import { and, eq } from "drizzle-orm";
 
-import { enqueueRentalSessionsExpiry } from "@louez/api/services/rental-sessions";
 import {
   type Transaction,
   markReservation,
   payments,
   reservationItems,
   reservations,
-  runReservationOnlyChange,
 } from "@louez/db";
 import type { StoreSettings } from "@louez/types";
 
@@ -181,47 +179,4 @@ export async function insertManualRefund(tx: Transaction, input: ManualRefundInp
     updatedAt: input.paidAt,
   });
   await markReservation(tx, { id: input.reservationId, storeId: input.storeId });
-}
-
-/**
- * Deletes a recorded payment, under the reservation's lock; its lines go back to 0
- * in the service (fees.md §10.1). A refund deleted no longer gives its money back:
- * the customer owes less, and the rental's open Checkout Sessions are expired
- * (`enqueueRentalSessionsExpiry`). Returns the outbox rows to dispatch. An archived
- * reservation keeps its payments (`archived`, nothing deleted): the archive never
- * hides money owed, so it is restored first.
- */
-export async function deleteRecordedPayment(
-  input: ReservationRef & { readonly paymentId: string },
-): Promise<
-  { readonly archived: true } | { readonly archived: false; readonly effectIds: string[] }
-> {
-  return runReservationOnlyChange(
-    { reservationId: input.reservationId, storeId: input.storeId },
-    async (tx) => {
-      const [reservation] = await tx
-        .select({ archivedAt: reservations.archivedAt })
-        .from(reservations)
-        .where(
-          and(eq(reservations.id, input.reservationId), eq(reservations.storeId, input.storeId)),
-        );
-      if (reservation?.archivedAt) return { archived: true as const };
-      const [deleted] = await tx
-        .select({ refundOfPaymentId: payments.refundOfPaymentId })
-        .from(payments)
-        .where(
-          and(eq(payments.id, input.paymentId), eq(payments.reservationId, input.reservationId)),
-        );
-      await tx
-        .delete(payments)
-        .where(
-          and(eq(payments.id, input.paymentId), eq(payments.reservationId, input.reservationId)),
-        );
-      await markReservation(tx, { id: input.reservationId, storeId: input.storeId });
-      const effectIds = deleted?.refundOfPaymentId
-        ? await enqueueRentalSessionsExpiry(tx, input.storeId, input.reservationId)
-        : [];
-      return { archived: false as const, effectIds };
-    },
-  );
 }

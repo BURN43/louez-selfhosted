@@ -3968,8 +3968,14 @@
         "amountExceedsDeposit": "Amount exceeds collected deposit",
         "amountTooPrecise": "{decimals, plural, =0 {A {currency} amount has no decimals: enter whole units.} other {A {currency} amount has at most # decimals.}}",
         "currencyNotSupported": "Payments in {currency} cannot be recorded: Louez does not count three-decimal currencies.",
-        "deleteConfirmTitle": "Delete this payment?",
-        "deleteConfirmDescription": "This action is irreversible. The payment will be permanently deleted from history.",
+        "cancelAction": "Cancel payment",
+        "cancelTitle": "Cancel this payment?",
+        "cancelDescription": "The payment stays in the history, crossed out, and no longer counts. This can’t be undone.",
+        "cancelReason": "Reason",
+        "cancelReasonPlaceholder": "For example: entered twice",
+        "cancelled": "Payment cancelled",
+        "cancelledOn": "Cancelled on {date}",
+        "cancelledOnBy": "Cancelled on {date} by {name}",
         "allPaid": "All payments have been made",
         "allPaidBadge": "Paid",
         "pendingBadge": "Pending",
@@ -8541,7 +8547,7 @@
           "categoryDeleted": "category deleted",
           "storeInfo": "store details",
           "paymentRecorded": "payment recorded on #{number}",
-          "paymentDeleted": "payment deleted on #{number}",
+          "paymentCancelled": "payment cancelled on #{number}",
           "depositReturned": "deposit returned on #{number}"
         }
       },
@@ -8575,7 +8581,7 @@
       "approval": {
         "title": {
           "record_payment": "Record this payment?",
-          "delete_payment": "Delete this payment?",
+          "cancel_payment": "Cancel this payment?",
           "return_deposit": "Record this deposit return?"
         },
         "amount": "Amount",
@@ -11849,7 +11855,12 @@
     "notFound": "Page not found",
     "notFoundDescription": "The page you're looking for doesn't exist or has been moved.",
     "unauthorized": "Unauthorized",
-    "paymentInvoiced": "This payment has been invoiced and cannot be deleted.",
+    "paymentInvoiced": "This payment is on an invoice and cannot be cancelled. Record a refund instead.",
+    "paymentAlreadyCancelled": "This payment is already cancelled. Reload the page.",
+    "paymentNotCancellable": "This payment cannot be cancelled.",
+    "paymentHasRefund": "A refund of this payment is recorded. Cancel the refund first.",
+    "paymentDepositReturned": "This deposit was already given back, in whole or in part. Cancel the return first.",
+    "cancellationReasonRequired": "Enter a reason.",
     "unauthenticated": "Not authenticated",
     "passwordChangeRequired": "Change your temporary password to continue.",
     "invalidData": "Invalid data",
@@ -12274,7 +12285,7 @@
     },
     "confirm": {
       "label": "Ask for confirmation before sensitive actions",
-      "description": "Before a deletion or a message to a customer, the agent first gets a preview and has to confirm; it is told to show it to you first. Recording a payment or a deposit return you have already made, deleting a payment, refunding a payment or recording a refund you have already given, creating or confirming a reservation, or changing its dates, beyond the available stock or past the turnover buffer, removing a member and cancelling an invitation wait for your approval, even with this off: the agent gives you a link, and you approve or refuse on a Louez page, signed in to your account. Spending AI credits always asks for a confirmation, even with this off."
+      "description": "Before a deletion or a message to a customer, the agent first gets a preview and has to confirm; it is told to show it to you first. Recording a payment or a deposit return you have already made, cancelling a recorded payment, refunding a payment or recording a refund you have already given, creating or confirming a reservation, or changing its dates, beyond the available stock or past the turnover buffer, removing a member and cancelling an invitation wait for your approval, even with this off: the agent gives you a link, and you approve or refuse on a Louez page, signed in to your account. Spending AI credits always asks for a confirmation, even with this off."
     },
     "bundlesTitle": "Tools shown",
     "bundlesHint": "The agent sees these tool sets. You can add more later.",
@@ -12648,7 +12659,7 @@
           "returnDeposit": "Record a deposit given back?",
           "recordRefund": "Record a refund given by hand?",
           "refundOnline": "Refund an online payment?",
-          "deletePayment": "Delete a recorded payment?",
+          "cancelPayment": "Cancel a recorded payment?",
           "removeMember": "Remove someone from your team?",
           "cancelInvitation": "Cancel an invitation to your team?",
           "confirmWithinRules": "Confirm the booking?",
@@ -12687,7 +12698,8 @@
           "refundGiven": "Refund: <v>{amount}</v>, given back to the customer · <v>{method}</v>",
           "refundOf": "Payment refunded: <v>{type}</v>, <v>{amount}</v> on <v>{atDate}</v> · <v>{method}</v>",
           "refundBalance": "Already refunded: <v>{refunded}</v> · Still refundable after this: <v>{left}</v>",
-          "deleted": "<v>{type}</v>: <v>{amount}</v> · <v>{method}</v>",
+          "cancelled": "<v>{type}</v>: <v>{amount}</v> · <v>{method}</v>",
+          "cancelReason": "Reason: <v>{reason}</v>",
           "recordedOn": "Recorded on <v>{atDate}</v> at <v>{atTime}</v>",
           "leavesBalance": "It leaves the booking’s balance and your figures.",
           "member": "<v>{name}</v> · <v>{email}</v>",

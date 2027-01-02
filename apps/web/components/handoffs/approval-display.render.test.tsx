@@ -20,7 +20,7 @@ import {
   confirmOverridePresentation,
   createReservationPresentation,
   moveDatesPresentation,
-  deletePaymentPresentation,
+  cancelPaymentPresentation,
   recordDepositReturnPresentation,
   recordPaymentPresentation,
   recordRefundPresentation,
@@ -316,15 +316,17 @@ const BRANCHES: Array<{
     ),
   },
   {
-    name: "a payment deleted",
-    summary: "Delete the rental payment of €80.00 (cash) on reservation #R-00094.",
-    presentation: deletePaymentPresentation(
+    name: "a payment cancelled",
+    summary:
+      "Cancel the rental payment of €80.00 (cash) on reservation #R-00094. Reason: Entered twice",
+    presentation: cancelPaymentPresentation(
       {
         paymentId: "pay_Qm3nB8vX2kL9pR4tY6wZ",
         number: "R-00094",
         type: "rental",
         amount: "80.00",
         method: "cash",
+        reason: "Entered twice",
       },
       {
         reservationId: RESERVATION,
@@ -766,19 +768,21 @@ const SCREENS: Record<string, { en: string[]; fr: string[] }> = {
       "Louez l’enregistre seulement : aucun argent n’est prélevé ni remboursé.",
     ],
   },
-  "a payment deleted": {
+  "a payment cancelled": {
     en: [
-      "Delete a recorded payment?",
+      "Cancel a recorded payment?",
       "Booking #R-00094",
       "Rental: €80.00 · Cash",
       "Recorded on Nov 12, 2026 at 4:30 PM",
+      "Reason: Entered twice",
       "It leaves the booking’s balance and your figures.",
     ],
     fr: [
-      "Supprimer un paiement enregistré ?",
+      "Annuler un paiement enregistré ?",
       "Réservation #R-00094",
       "Location : 80,00 € · Espèces",
       "Enregistré le 12 nov. 2026 à 16:30",
+      "Motif : Entered twice",
       "Il sort du solde de la réservation et de vos chiffres.",
     ],
   },
@@ -1427,7 +1431,7 @@ describe("a payment recorded through the generic write says what the writer reco
     );
     // The identity holds the same amount as the row.
     assert.equal(recorded("rental", "1.2")?.facts.amount, "1.20");
-    // A deposit's balance, a deleted payment's amount and a booking's total are read from their rows: shown as held.
+    // A deposit's balance, a cancelled payment's amount and a booking's total are read from their rows: shown as held.
     const held = recordDepositReturnPresentation(
       {
         reservationId: RESERVATION,
@@ -1443,15 +1447,22 @@ describe("a payment recorded through the generic write says what the writer reco
       "Deposit given back: ¥1 · Cash",
       "Deposit still held before this: ¥3.50",
     ]);
-    const deleted = deletePaymentPresentation(
-      { paymentId: "pay_1", number: "R-00094", type: "rental", amount: "0.75", method: "cash" },
+    const cancelled = cancelPaymentPresentation(
+      {
+        paymentId: "pay_1",
+        number: "R-00094",
+        type: "rental",
+        amount: "0.75",
+        method: "cash",
+        reason: "Typo",
+      },
       {
         reservationId: RESERVATION,
         currency: "JPY",
         recordedAt: new Date("2026-11-12T15:30:00.000Z"),
       },
     );
-    assert.equal(screenOf(deleted)[2], "Rental: ¥0.75 · Cash");
+    assert.equal(screenOf(cancelled)[2], "Rental: ¥0.75 · Cash");
     const booking = confirmed(
       statusPreview({
         reservation: { ...statusPreview().reservation, totalAmount: "9800.50", currency: "JPY" },

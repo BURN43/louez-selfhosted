@@ -3915,8 +3915,14 @@
         "amountExceedsDeposit": "Kwota przekracza pobraną kaucję",
         "amountTooPrecise": "{decimals, plural, =0 {Kwota w {currency} nie ma miejsc po przecinku: wpisz pełne jednostki.} other {Kwota w {currency} ma najwyżej # miejsca po przecinku.}}",
         "currencyNotSupported": "Nie można rejestrować płatności w {currency}: Louez nie obsługuje walut z trzema miejscami po przecinku.",
-        "deleteConfirmTitle": "Usunąć tę płatność?",
-        "deleteConfirmDescription": "Ta akcja jest nieodwracalna. Płatność zostanie trwale usunięta z historii.",
+        "cancelAction": "Anuluj płatność",
+        "cancelTitle": "Anulować tę płatność?",
+        "cancelDescription": "Płatność pozostanie przekreślona w historii i nie będzie już liczona. Tej operacji nie można cofnąć.",
+        "cancelReason": "Powód",
+        "cancelReasonPlaceholder": "Na przykład: zapisana dwa razy",
+        "cancelled": "Płatność anulowana",
+        "cancelledOn": "Anulowano {date}",
+        "cancelledOnBy": "Anulowano {date}, {name}",
         "allPaid": "Wszystkie płatności zostały dokonane",
         "allPaidBadge": "Opłacone",
         "pendingBadge": "Oczekujące",
@@ -8539,7 +8545,7 @@
       "approval": {
         "title": {
           "record_payment": "Zarejestrować tę płatność?",
-          "delete_payment": "Usunąć tę płatność?",
+          "cancel_payment": "Anulować tę płatność?",
           "return_deposit": "Zarejestrować ten zwrot kaucji?"
         },
         "amount": "Kwota",
@@ -8590,7 +8596,7 @@
           "categoryDeleted": "kategoria usunięta",
           "storeInfo": "informacje o sklepie",
           "paymentRecorded": "płatność zarejestrowana dla #{number}",
-          "paymentDeleted": "płatność usunięta dla #{number}",
+          "paymentCancelled": "płatność anulowana dla #{number}",
           "depositReturned": "kaucja zwrócona dla #{number}"
         }
       },
@@ -11849,7 +11855,12 @@
     "notFound": "Nie znaleziono strony",
     "notFoundDescription": "Strona, której szukasz, nie istnieje lub została przeniesiona.",
     "unauthorized": "Nieautoryzowany",
-    "paymentInvoiced": "Ta płatność została zafakturowana i nie można jej usunąć.",
+    "paymentInvoiced": "Ta płatność jest na fakturze i nie można jej anulować. Zamiast tego zapisz zwrot.",
+    "paymentAlreadyCancelled": "Ta płatność jest już anulowana. Odśwież stronę.",
+    "paymentNotCancellable": "Tej płatności nie można anulować.",
+    "paymentHasRefund": "Zapisano zwrot tej płatności. Najpierw anuluj zwrot.",
+    "paymentDepositReturned": "Ta kaucja została już zwrócona w całości lub w części. Najpierw anuluj jej zwrot.",
+    "cancellationReasonRequired": "Podaj powód.",
     "unauthenticated": "Nieuwierzytelniony",
     "passwordChangeRequired": "Zmień hasło tymczasowe, aby kontynuować.",
     "invalidData": "Nieprawidłowe dane",
@@ -12274,7 +12285,7 @@
     },
     "confirm": {
       "label": "Proś o potwierdzenie przed działaniami wrażliwymi",
-      "description": "Przed usunięciem lub wiadomością do klienta agent najpierw dostaje podgląd i musi potwierdzić; ma polecenie najpierw Ci go pokazać. Zapisanie płatności lub już dokonanego zwrotu kaucji, usunięcie płatności, zwrot płatności lub zapisanie już dokonanego zwrotu, utworzenie lub potwierdzenie rezerwacji albo zmiana jej dat ponad dostępny stan lub z pominięciem bufora rotacji, usunięcie członka i anulowanie zaproszenia wymagają Twojej zgody, nawet gdy to ustawienie jest wyłączone: agent daje Ci link, a Ty zatwierdzasz lub odrzucasz działanie na stronie Louez, po zalogowaniu się na swoje konto. Wydanie kredytów AI zawsze wymaga potwierdzenia, nawet gdy to jest wyłączone."
+      "description": "Przed usunięciem lub wiadomością do klienta agent najpierw dostaje podgląd i musi potwierdzić; ma polecenie najpierw Ci go pokazać. Zapisanie płatności lub już dokonanego zwrotu kaucji, anulowanie zapisanej płatności, zwrot płatności lub zapisanie już dokonanego zwrotu, utworzenie lub potwierdzenie rezerwacji albo zmiana jej dat ponad dostępny stan lub z pominięciem bufora rotacji, usunięcie członka i anulowanie zaproszenia wymagają Twojej zgody, nawet gdy to ustawienie jest wyłączone: agent daje Ci link, a Ty zatwierdzasz lub odrzucasz działanie na stronie Louez, po zalogowaniu się na swoje konto. Wydanie kredytów AI zawsze wymaga potwierdzenia, nawet gdy to jest wyłączone."
     },
     "bundlesTitle": "Wyświetlane narzędzia",
     "bundlesHint": "Agent widzi te zestawy narzędzi. Później możesz dodać kolejne.",
@@ -12648,7 +12659,7 @@
           "returnDeposit": "Zapisać zwróconą kaucję?",
           "recordRefund": "Zapisać zwrot wykonany ręcznie?",
           "refundOnline": "Zwrócić płatność online?",
-          "deletePayment": "Usunąć zapisaną płatność?",
+          "cancelPayment": "Anulować zapisaną płatność?",
           "removeMember": "Usunąć kogoś z zespołu?",
           "cancelInvitation": "Anulować zaproszenie do zespołu?",
           "confirmWithinRules": "Potwierdzić rezerwację?",
@@ -12687,7 +12698,8 @@
           "refundGiven": "Zwrot: <v>{amount}</v>, oddane klientowi · <v>{method}</v>",
           "refundOf": "Zwracana płatność: <v>{type}</v>, <v>{amount}</v> z dnia <v>{atDate}</v> · <v>{method}</v>",
           "refundBalance": "Już zwrócono: <v>{refunded}</v> · Po tym zwrocie pozostaje do zwrotu: <v>{left}</v>",
-          "deleted": "<v>{type}</v>: <v>{amount}</v> · <v>{method}</v>",
+          "cancelled": "<v>{type}</v>: <v>{amount}</v> · <v>{method}</v>",
+          "cancelReason": "Powód: <v>{reason}</v>",
           "recordedOn": "Zapisano <v>{atDate}</v> o <v>{atTime}</v>",
           "leavesBalance": "Znika z salda rezerwacji i z twoich wyników.",
           "member": "<v>{name}</v> · <v>{email}</v>",

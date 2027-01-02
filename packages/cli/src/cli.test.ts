@@ -161,7 +161,7 @@ describe("a call", () => {
   test("writes an API error's JSON and one line on stderr, nothing on stdout, and exits 1", async () => {
     const error = apiErrorBody(404, "PAYMENT_NOT_FOUND", "No payment with this id.");
     await serve((_, response) => sendJson(response, 404, error));
-    const run = await louez(["payments", "delete", "p1"]);
+    const run = await louez(["payments", "cancel", "p1", "--reason", "Typo"]);
     assert.equal(run.code, EXIT.api);
     assert.equal(run.out(), "");
     assert.equal(

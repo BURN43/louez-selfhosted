@@ -81,7 +81,7 @@ describe(
     let database: TestDatabase;
     let louezDb: typeof import("@louez/db");
     let record: Call;
-    let remove: Call;
+    let cancel: Call;
     let decide: (id: string) => Promise<void>;
     let counter = 0;
     /** The outbox rows the procedure dispatched once committed. */
@@ -152,7 +152,7 @@ describe(
           },
           path: ["dashboard", "payments"],
         }).record(input as never);
-      remove = (input, confirmation) =>
+      cancel = (input, confirmation) =>
         createRouterClient(appRouter.dashboard.payments, {
           context: {
             headers: new Headers({
@@ -164,7 +164,7 @@ describe(
             receipt: {},
           },
           path: ["dashboard", "payments"],
-        }).delete(input as never);
+        }).cancel(input as never);
       const handoffs = createRouterClient(appRouter.dashboard.handoffs, {
         context: {
           headers: new Headers({ [SESSION_HEADER]: OWNER, [STORE_HEADER]: STORE }),
@@ -309,10 +309,10 @@ describe(
       assert.deepEqual(await sessionExpiriesOf(depositPaid), []);
     });
 
-    test("a refund given by hand deleted expires the rental's open sessions; a payment deleted queues none", async () => {
-      const refundDeleted = await reservation();
-      const paymentDeleted = await reservation();
-      const rows = [refundDeleted, paymentDeleted].map((reservationId) => ({
+    test("a refund given by hand cancelled expires the rental's open sessions; a payment cancelled queues none", async () => {
+      const refundCancelled = await reservation();
+      const paymentCancelled = await reservation();
+      const rows = [refundCancelled, paymentCancelled].map((reservationId) => ({
         paid: `pay_cash_${++counter}`,
         refund: `pay_back_${++counter}`,
         reservationId,
@@ -334,25 +334,26 @@ describe(
             amount: "20.00",
             type: "rental",
             method: "cash",
-            status: "completed",
+            // A completed refund holds its payment: the second one's failed.
+            status: reservationId === refundCancelled ? "completed" : "failed",
             refundOfPaymentId: paid,
             currency: "EUR",
           },
         ]);
       }
-      const open = await openRentalSession(refundDeleted);
-      await openRentalSession(paymentDeleted);
+      const open = await openRentalSession(refundCancelled);
+      await openRentalSession(paymentCancelled);
 
-      await approved(remove, { paymentId: rows[0]?.refund });
-      await approved(remove, { paymentId: rows[1]?.paid });
+      await approved(cancel, { paymentId: rows[0]?.refund, reason: "Typo" });
+      await approved(cancel, { paymentId: rows[1]?.paid, reason: "Typo" });
 
-      const queued = await sessionExpiriesOf(refundDeleted);
+      const queued = await sessionExpiriesOf(refundCancelled);
       assert.deepEqual(
         queued.map((row) => row.payload),
-        [{ reservationId: refundDeleted, paymentIds: [open] }],
+        [{ reservationId: refundCancelled, paymentIds: [open] }],
       );
       assert.ok(dispatched.includes(String(queued[0]?.id)), "dispatched once committed");
-      assert.deepEqual(await sessionExpiriesOf(paymentDeleted), []);
+      assert.deepEqual(await sessionExpiriesOf(paymentCancelled), []);
     });
 
     test("unchanged, the row takes the facts bound with the preview", async () => {

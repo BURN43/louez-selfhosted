@@ -104,7 +104,6 @@ import {
   customers,
   findBusyUnitIds,
   getBlockingReservationStatuses,
-  invoicePayments,
   paymentRequests,
   payments,
   productSeasonalPricing,
@@ -212,10 +211,10 @@ import {
   deliveryRefusalKey,
   toLegMethod,
 } from "@/lib/reservations/util.delivery-policy";
+import { isApiError } from "@louez/api/platform/errors";
 import { paymentErrorKey } from "@/lib/reservations/util.payment-error-key";
 import { typedAmount } from "@/lib/reservations/util.typed-amount";
 import {
-  deleteRecordedPayment,
   insertRecordedPayment,
   insertRecordedPaymentWithFacts,
 } from "@/lib/reservations/dashboard-payment-writes";
@@ -283,7 +282,12 @@ import {
   recordedPaymentAmount,
   type RecordedAmountVerdict,
 } from "@louez/api/services/payment-amount";
-import { recordDepositReturn, recordPaymentRefund } from "@louez/api/services/payment-records";
+import { cancelPaymentInput } from "@louez/api/contracts/payment-records";
+import {
+  cancelPayment as cancelRecordedPayment,
+  recordDepositReturn,
+  recordPaymentRefund,
+} from "@louez/api/services/payment-records";
 import { buildUnitEvent } from "@louez/api/services/unit-mutations";
 import {
   resolveUnitAssignmentScope,
@@ -527,12 +531,18 @@ async function logReservationActivity(
   });
 }
 
-async function generateReservationNumber(
+/**
+ * The store's next number, `YYYY-NNNN`. Read under the store's lock, which two
+ * creations of one store take in turn: the second reads the number the first one
+ * took.
+ */
+async function nextReservationNumber(
+  tx: Transaction,
   storeId: string,
   timezone: string | null | undefined,
 ): Promise<string> {
   const numbers = yearlyNumbers(reservations.number, timezone);
-  const [last] = await db
+  const [last] = await tx
     .select({ sequence: numbers.highest })
     .from(reservations)
     .where(and(eq(reservations.storeId, storeId), numbers.given));
@@ -1069,9 +1079,6 @@ export async function createManualReservation(data: CreateReservationData) {
     }
   }
 
-  // Generate reservation number
-  const reservationNumber = await generateReservationNumber(store.id, store.settings?.timezone);
-
   if (
     data.depositOverride != null &&
     Number.isFinite(data.depositOverride) &&
@@ -1361,6 +1368,7 @@ export async function createManualReservation(data: CreateReservationData) {
         bookedCustomerId = booked.id;
       }
 
+      const reservationNumber = await nextReservationNumber(tx, store.id, store.settings?.timezone);
       const reservationValues = {
         id: reservationId,
         storeId: store.id,
@@ -1537,6 +1545,7 @@ export async function createManualReservation(data: CreateReservationData) {
 
       return {
         ok: true as const,
+        reservationNumber,
         effects,
         totalAmount: totals.total,
         subtotalAmount: totals.subtotal,
@@ -1566,7 +1575,7 @@ export async function createManualReservation(data: CreateReservationData) {
     };
   }
   // The total the tax engine gave, as written.
-  const { totalAmount } = reservationWriteResult;
+  const { totalAmount, reservationNumber } = reservationWriteResult;
 
   // Right after commit: a reservation created as confirmed records its
   // pay-as-you-go fee. A quote records it when it is accepted.
@@ -4827,65 +4836,49 @@ export async function refundManualPayment(reservationId: string, data: RefundMan
   };
 }
 
-export async function deletePayment(paymentId: string) {
+/**
+ * Cancels a payment recorded by hand, with the reason: it stays in the history,
+ * crossed out, and counts for nothing. Nothing here deletes a payment.
+ */
+export async function cancelPayment(paymentId: string, reason: string) {
   const store = await getStoreForUser();
   if (!store) {
     return { error: "errors.unauthorized" };
   }
   if (!isRecordId(paymentId)) return { error: "errors.paymentNotFound" };
+  const input = cancelPaymentInput.safeParse({ paymentId, reason });
+  if (!input.success) return { error: "errors.cancellationReasonRequired" };
 
-  // Get payment with reservation to verify ownership
-  const payment = await db.query.payments.findFirst({
-    where: eq(payments.id, paymentId),
-    with: {
-      reservation: true,
-    },
-  });
-
-  if (!payment || payment.reservation.storeId !== store.id) {
-    return { error: "errors.paymentNotFound" };
+  // The one writer of a cancellation, the agents' too: the person clicked, so
+  // nothing is asked.
+  let cancelled: Awaited<ReturnType<typeof cancelRecordedPayment>>;
+  try {
+    cancelled = await cancelRecordedPayment(
+      {
+        storeId: store.id,
+        storeSettings: store.settings ?? null,
+        userId: await getActorUserId(),
+        credential: null,
+        confirm: async () => null,
+        dispatchEffects: dispatchApiEffects,
+      },
+      input.data,
+    );
+  } catch (error) {
+    if (!isApiError(error)) throw error;
+    return { error: paymentErrorKey(error) };
   }
-
-  const [invoiceLink] = await db
-    .select({ id: invoicePayments.id })
-    .from(invoicePayments)
-    .where(eq(invoicePayments.paymentId, paymentId))
-    .limit(1);
-  if (invoiceLink) {
-    return { error: "errors.paymentInvoiced" };
-  }
-
-  // Cannot delete Stripe payments
-  if (payment.method === "stripe") {
-    return { error: "errors.cannotDeleteStripePayment" };
-  }
-
-  const deleted = await deleteRecordedPayment({
-    paymentId,
-    reservationId: payment.reservationId,
-    storeId: store.id,
-  });
-  if (deleted.archived) return { error: "errors.reservationArchived" };
-  dispatchApiEffects(deleted.effectIds);
-
-  // Log activity
-  await logReservationActivity(payment.reservationId, "payment_updated", {
-    paymentId,
-    type: payment.type,
-    amount: payment.amount,
-    action: "deleted",
-  });
 
   revalidatePath("/dashboard/reservations");
-  revalidatePath(`/dashboard/reservations/${payment.reservationId}`);
+  revalidatePath(`/dashboard/reservations/${cancelled.reservationId}`);
   await captureReservationActionSucceeded({
     distinctId: store.userId,
     storeId: store.id,
-    reservationId: payment.reservationId,
-    action: reservationAnalyticsActions.deletePayment,
+    reservationId: cancelled.reservationId,
+    action: reservationAnalyticsActions.cancelPayment,
     properties: {
-      payment_type: payment.type,
-      payment_method: payment.method,
+      payment_type: cancelled.type,
+      payment_method: cancelled.method,
     },
   });
   return { success: true };

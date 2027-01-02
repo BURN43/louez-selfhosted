@@ -10,7 +10,7 @@ import {
   dashboardReservationCaptureDepositHoldInputSchema,
   dashboardReservationCreateDepositHoldInputSchema,
   dashboardReservationCreateManualReservationInputSchema,
-  dashboardReservationDeletePaymentInputSchema,
+  dashboardReservationCancelPaymentInputSchema,
   dashboardReservationGetAvailableUnitsInputSchema,
   dashboardReservationGetByIdInputSchema,
   dashboardReservationGetPaymentMethodInputSchema,
@@ -405,17 +405,17 @@ const refundManualPayment = requirePermission("write")
     }
   });
 
-const deletePayment = requirePermission("write")
-  .input(dashboardReservationDeletePaymentInputSchema)
+const cancelPayment = requirePermission("write")
+  .input(dashboardReservationCancelPaymentInputSchema)
   .handler(async ({ context, input }) => {
     try {
-      const fn = context.dashboardReservationActions?.deletePayment;
+      const fn = context.dashboardReservationActions?.cancelPayment;
       if (!fn) {
         throw new ORPCError("INTERNAL_SERVER_ERROR", {
-          message: "dashboardReservationActions.deletePayment not provided",
+          message: "dashboardReservationActions.cancelPayment not provided",
         });
       }
-      const result = await fn(input.paymentId);
+      const result = await fn(input.paymentId, input.reason);
       if (result.error) {
         throw new ORPCError("BAD_REQUEST", { message: result.error });
       }
@@ -828,7 +828,7 @@ export const dashboardReservationsRouter = {
   updateBilling,
   recordPayment,
   refundManualPayment,
-  deletePayment,
+  cancelPayment,
   returnDeposit,
   recordDamage,
   createDepositHold,

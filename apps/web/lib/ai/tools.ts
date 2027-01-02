@@ -148,7 +148,7 @@ const PAYMENT_REFUSALS: Record<string, (details: Record<string, unknown>) => str
     `Cannot record payment on a ${String(details.status)} reservation`,
   RESERVATION_ARCHIVED: () =>
     "This reservation is archived: its money stays as it is. Restore it first, then try again",
-  PAYMENT_STRIPE_NOT_DELETABLE: () =>
+  PAYMENT_STRIPE_NOT_CANCELLABLE: () =>
     "Cannot delete a Stripe payment. Refund it from the reservation's payment history in Louez.",
   DEPOSIT_RETURN_AMOUNT_INVALID: (details) =>
     details.currency
@@ -852,22 +852,23 @@ export function createAITools(ctx: AIChatContext) {
       },
     }),
 
-    delete_payment: tool({
+    cancel_payment: tool({
       description:
-        "Prepare the deletion of a manual payment record for the person's approval (never a Stripe payment); once they approved it, carry it out. Nothing is deleted until this returns success.",
+        "Prepare the cancellation of a manual payment record for the person's approval (never a Stripe payment), with the reason; once they approved it, carry it out. The record stays, marked cancelled. Nothing is cancelled until this returns success.",
       inputSchema: z.object({
-        paymentId: z.string().describe("The payment ID to delete"),
+        paymentId: z.string().describe("The payment ID to cancel"),
+        reason: z.string().min(1).max(500).describe("Why it is cancelled, as the person said it"),
         approvalId: approvalIdArgument,
       }),
-      execute: async ({ approvalId, paymentId }) => {
+      execute: async ({ approvalId, ...input }) => {
         requirePermission(ctx, "payments", "write");
         return paymentAnswer(async (context) => {
-          const deleted = await assistantApi(ctx).payments.delete({ paymentId }, { context });
+          const cancelled = await assistantApi(ctx).payments.cancel(input, { context });
           return {
             status: "done" as const,
             success: true,
-            reservationNumber: deleted.number,
-            ...(deleted.links ? { links: deleted.links } : {}),
+            reservationNumber: cancelled.number,
+            ...(cancelled.links ? { links: cancelled.links } : {}),
           };
         }, approvalId);
       },

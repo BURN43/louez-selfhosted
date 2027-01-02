@@ -44,6 +44,8 @@ const PAYMENT_HEADERS = [
   "Paid At",
   "Created At",
   "Notes",
+  "Cancelled At",
+  "Cancellation Reason",
 ];
 
 async function queryPaymentsData(storeId: string, params: ExportParams) {
@@ -63,6 +65,8 @@ async function queryPaymentsData(storeId: string, params: ExportParams) {
       paidAt: payments.paidAt,
       createdAt: payments.createdAt,
       notes: payments.notes,
+      cancelledAt: payments.cancelledAt,
+      cancellationReason: payments.cancellationReason,
     })
     .from(payments)
     .innerJoin(reservations, eq(payments.reservationId, reservations.id))
@@ -101,6 +105,8 @@ function paymentsToRows(data: Awaited<ReturnType<typeof queryPaymentsData>>): st
     formatIsoDate(row.paidAt),
     formatIsoDate(row.createdAt),
     str(row.notes),
+    formatIsoDate(row.cancelledAt),
+    str(row.cancellationReason),
   ]);
 }
 

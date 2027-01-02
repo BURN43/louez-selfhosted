@@ -65,21 +65,21 @@ describe(
     ) => Promise<unknown>;
     /** The fixture's routers as each transport serves them: `money` is a person's, as Louez serves it. */
     let serve: {
-        openApi: (
-          method: string,
-          path: string,
-          body: object | null,
-          headers: Record<string, string>,
-          origin?: string,
-        ) => Promise<Response>;
-        mcp: (
-          authorization: string,
-          name: string,
-          args: object,
-          headers?: Record<string, string>,
-          origin?: string,
-        ) => Promise<ToolResult>;
-        tools: (authorization: string) => Promise<Array<{ name: string; inputSchema: Json }>>;
+      openApi: (
+        method: string,
+        path: string,
+        body: object | null,
+        headers: Record<string, string>,
+        origin?: string,
+      ) => Promise<Response>;
+      mcp: (
+        authorization: string,
+        name: string,
+        args: object,
+        headers?: Record<string, string>,
+        origin?: string,
+      ) => Promise<ToolResult>;
+      tools: (authorization: string) => Promise<Array<{ name: string; inputSchema: Json }>>;
     };
 
     const ports = {
@@ -495,15 +495,16 @@ describe(
       const approving: string[] = [];
       for (const [path, operations] of Object.entries(document.paths)) {
         for (const [method, operation] of Object.entries(operations)) {
-          if (operation.responses["409"]?.$ref !== "#/components/responses/ApprovalDeclined") continue;
+          if (operation.responses["409"]?.$ref !== "#/components/responses/ApprovalDeclined")
+            continue;
           approving.push(`${method.toUpperCase()} ${path}`);
           assert.equal(operation.responses["412"]?.$ref, "#/components/responses/ApprovalRequired");
           assert.equal(operation.responses["429"]?.$ref, "#/components/responses/ApprovalsFull");
         }
       }
       assert.deepEqual(approving.sort(), [
-        "DELETE /payments/{paymentId}",
         "DELETE /team/members/{id}",
+        "POST /payments/{paymentId}/cancellation",
         "POST /payments/{paymentId}/refund-records",
         "POST /payments/{paymentId}/refunds",
         "POST /reservations",
@@ -519,7 +520,10 @@ describe(
       });
       assert.ok(document.components.headers.RetryAfter);
       for (const code of ["APPROVAL_REQUIRED", "APPROVAL_PENDING", "APPROVAL_INVALID"]) {
-        assert.match(String(document.components.responses.ApprovalRequired.description), new RegExp(code));
+        assert.match(
+          String(document.components.responses.ApprovalRequired.description),
+          new RegExp(code),
+        );
       }
       // The header carries a token or an approval's id.
       assert.deepEqual(document.components.parameters.LouezConfirmation, {

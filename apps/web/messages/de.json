@@ -3961,8 +3961,14 @@
         "amountExceedsDeposit": "Betrag übersteigt eingezogene Kaution",
         "amountTooPrecise": "{decimals, plural, =0 {Ein Betrag in {currency} hat keine Nachkommastellen: Geben Sie ganze Einheiten ein.} other {Ein Betrag in {currency} hat höchstens # Nachkommastellen.}}",
         "currencyNotSupported": "Zahlungen in {currency} können nicht erfasst werden: Louez unterstützt keine Währungen mit drei Nachkommastellen.",
-        "deleteConfirmTitle": "Diese Zahlung löschen?",
-        "deleteConfirmDescription": "Diese Aktion ist unwiderruflich. Die Zahlung wird dauerhaft aus dem Verlauf gelöscht.",
+        "cancelAction": "Stornieren",
+        "cancelTitle": "Diese Zahlung stornieren?",
+        "cancelDescription": "Die Zahlung bleibt durchgestrichen im Verlauf stehen und zählt nicht mehr mit. Das lässt sich nicht rückgängig machen.",
+        "cancelReason": "Grund",
+        "cancelReasonPlaceholder": "Zum Beispiel: doppelt erfasst",
+        "cancelled": "Zahlung storniert",
+        "cancelledOn": "Storniert am {date}",
+        "cancelledOnBy": "Storniert am {date} von {name}",
         "allPaid": "Alle Zahlungen wurden geleistet",
         "allPaidBadge": "Bezahlt",
         "pendingBadge": "Ausstehend",
@@ -8539,7 +8545,7 @@
       "approval": {
         "title": {
           "record_payment": "Diese Zahlung erfassen?",
-          "delete_payment": "Diese Zahlung löschen?",
+          "cancel_payment": "Diese Zahlung stornieren?",
           "return_deposit": "Diese Kautionsrückgabe erfassen?"
         },
         "amount": "Betrag",
@@ -8590,7 +8596,7 @@
           "categoryDeleted": "Kategorie gelöscht",
           "storeInfo": "Shop-Infos",
           "paymentRecorded": "Zahlung erfasst für #{number}",
-          "paymentDeleted": "Zahlung gelöscht für #{number}",
+          "paymentCancelled": "Zahlung storniert für #{number}",
           "depositReturned": "Kaution zurückgegeben für #{number}"
         }
       },
@@ -11849,7 +11855,12 @@
     "notFound": "Seite nicht gefunden",
     "notFoundDescription": "Die gesuchte Seite existiert nicht oder wurde verschoben.",
     "unauthorized": "Nicht autorisiert",
-    "paymentInvoiced": "Diese Zahlung wurde in Rechnung gestellt und kann nicht gelöscht werden.",
+    "paymentInvoiced": "Diese Zahlung steht auf einer Rechnung und kann nicht storniert werden. Erfassen Sie stattdessen eine Rückerstattung.",
+    "paymentAlreadyCancelled": "Diese Zahlung ist bereits storniert. Laden Sie die Seite neu.",
+    "paymentNotCancellable": "Diese Zahlung kann nicht storniert werden.",
+    "paymentHasRefund": "Zu dieser Zahlung ist eine Rückerstattung erfasst. Stornieren Sie zuerst die Rückerstattung.",
+    "paymentDepositReturned": "Diese Kaution wurde bereits ganz oder teilweise zurückgegeben. Stornieren Sie zuerst die Rückgabe.",
+    "cancellationReasonRequired": "Geben Sie einen Grund an.",
     "unauthenticated": "Nicht authentifiziert",
     "passwordChangeRequired": "Ändern Sie Ihr vorläufiges Passwort, um fortzufahren.",
     "invalidData": "Ungültige Daten",
@@ -12274,7 +12285,7 @@
     },
     "confirm": {
       "label": "Vor sensiblen Aktionen um Bestätigung bitten",
-      "description": "Vor einer Löschung oder einer Nachricht an einen Kunden erhält der Agent zuerst eine Vorschau und muss bestätigen; er ist angewiesen, sie Ihnen zuerst zu zeigen. Das Erfassen einer Zahlung oder einer bereits erfolgten Kautionsrückzahlung, das Löschen einer Zahlung, das Erstatten einer Zahlung oder das Erfassen einer bereits geleisteten Erstattung, das Anlegen oder Bestätigen einer Buchung oder das Ändern ihrer Daten trotz unzureichenden Bestands oder mit unterschrittenem Umschlagspuffer, das Entfernen eines Mitglieds und das Zurückziehen einer Einladung erfordern Ihre Freigabe, auch wenn diese Einstellung deaktiviert ist: Der Agent gibt Ihnen einen Link, und Sie geben die Aktion auf einer Louez-Seite in Ihrem Konto frei oder lehnen sie ab. Das Ausgeben von KI-Guthaben verlangt immer eine Bestätigung, auch wenn dies aus ist."
+      "description": "Vor einer Löschung oder einer Nachricht an einen Kunden erhält der Agent zuerst eine Vorschau und muss bestätigen; er ist angewiesen, sie Ihnen zuerst zu zeigen. Das Erfassen einer Zahlung oder einer bereits erfolgten Kautionsrückzahlung, das Stornieren einer erfassten Zahlung, das Erstatten einer Zahlung oder das Erfassen einer bereits geleisteten Erstattung, das Anlegen oder Bestätigen einer Buchung oder das Ändern ihrer Daten trotz unzureichenden Bestands oder mit unterschrittenem Umschlagspuffer, das Entfernen eines Mitglieds und das Zurückziehen einer Einladung erfordern Ihre Freigabe, auch wenn diese Einstellung deaktiviert ist: Der Agent gibt Ihnen einen Link, und Sie geben die Aktion auf einer Louez-Seite in Ihrem Konto frei oder lehnen sie ab. Das Ausgeben von KI-Guthaben verlangt immer eine Bestätigung, auch wenn dies aus ist."
     },
     "bundlesTitle": "Angezeigte Tools",
     "bundlesHint": "Der Agent sieht diese Tool-Pakete. Sie können später weitere hinzufügen.",
@@ -12648,7 +12659,7 @@
           "returnDeposit": "Eine zurückgegebene Kaution erfassen?",
           "recordRefund": "Eine von Hand geleistete Erstattung erfassen?",
           "refundOnline": "Eine Online-Zahlung erstatten?",
-          "deletePayment": "Eine erfasste Zahlung löschen?",
+          "cancelPayment": "Eine erfasste Zahlung stornieren?",
           "removeMember": "Jemanden aus Ihrem Team entfernen?",
           "cancelInvitation": "Eine Einladung in Ihr Team zurückziehen?",
           "confirmWithinRules": "Die Buchung bestätigen?",
@@ -12687,7 +12698,8 @@
           "refundGiven": "Erstattung: <v>{amount}</v>, an den Kunden zurückgegeben · <v>{method}</v>",
           "refundOf": "Erstattete Zahlung: <v>{type}</v>, <v>{amount}</v> am <v>{atDate}</v> · <v>{method}</v>",
           "refundBalance": "Bereits erstattet: <v>{refunded}</v> · Danach noch erstattbar: <v>{left}</v>",
-          "deleted": "<v>{type}</v>: <v>{amount}</v> · <v>{method}</v>",
+          "cancelled": "<v>{type}</v>: <v>{amount}</v> · <v>{method}</v>",
+          "cancelReason": "Grund: <v>{reason}</v>",
           "recordedOn": "Erfasst am <v>{atDate}</v> um <v>{atTime}</v>",
           "leavesBalance": "Sie verschwindet aus dem Saldo der Buchung und aus Ihren Zahlen.",
           "member": "<v>{name}</v> · <v>{email}</v>",

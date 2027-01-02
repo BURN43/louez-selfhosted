@@ -67,7 +67,11 @@ const RULES = {
 const STORE_STOCK_CHECK = "checkStoreConfirmationInventory";
 
 const FORBIDDEN_KEYS = new Set(["status", "billableAt", "withdrawnAt"]);
-const STATUS_HELPERS = new Set(["changeReservationStatus", "insertReservation"]);
+const STATUS_HELPERS = new Set([
+  "changeReservationStatus",
+  "insertReservation",
+  "insertNumberedReservation",
+]);
 // Helper → how its call names the lock: a `lock` key in its input, or a second argument.
 const LOCKED_HELPERS = new Map([
   ["changeReservationStatus", "inputKey"],
@@ -106,6 +110,15 @@ function passesLock(call, form) {
  * list cannot go stale.
  */
 const ALLOWLIST = [
+  {
+    rule: "R5",
+    file: "packages/api/src/services/reservation-number.ts",
+    expression: "insertReservation",
+    count: 1,
+    reason:
+      "insertNumberedReservation hands the insertion's effects to its caller, which R5 " +
+      "holds to running them as for insertReservation",
+  },
   {
     rule: "R1",
     file: "apps/web/scripts/seed/index.ts",

@@ -3915,8 +3915,14 @@
         "amountExceedsDeposit": "Bedrag overschrijdt geïnde borg",
         "amountTooPrecise": "{decimals, plural, =0 {Een bedrag in {currency} heeft geen decimalen: voer hele eenheden in.} other {Een bedrag in {currency} heeft hoogstens # decimalen.}}",
         "currencyNotSupported": "Betalingen in {currency} kunnen niet worden geregistreerd: Louez ondersteunt geen valuta met drie decimalen.",
-        "deleteConfirmTitle": "Deze betaling verwijderen?",
-        "deleteConfirmDescription": "Deze actie is onomkeerbaar. De betaling wordt permanent uit de geschiedenis verwijderd.",
+        "cancelAction": "Betaling annuleren",
+        "cancelTitle": "Deze betaling annuleren?",
+        "cancelDescription": "De betaling blijft doorgestreept in de geschiedenis staan en telt niet meer mee. Dit kan niet ongedaan worden gemaakt.",
+        "cancelReason": "Reden",
+        "cancelReasonPlaceholder": "Bijvoorbeeld: dubbel geregistreerd",
+        "cancelled": "Betaling geannuleerd",
+        "cancelledOn": "Geannuleerd op {date}",
+        "cancelledOnBy": "Geannuleerd op {date} door {name}",
         "allPaid": "Alle betalingen zijn voldaan",
         "allPaidBadge": "Betaald",
         "pendingBadge": "In behandeling",
@@ -8539,7 +8545,7 @@
       "approval": {
         "title": {
           "record_payment": "Deze betaling registreren?",
-          "delete_payment": "Deze betaling verwijderen?",
+          "cancel_payment": "Deze betaling annuleren?",
           "return_deposit": "Deze terugbetaling van de borg registreren?"
         },
         "amount": "Bedrag",
@@ -8590,7 +8596,7 @@
           "categoryDeleted": "categorie verwijderd",
           "storeInfo": "winkelgegevens",
           "paymentRecorded": "betaling geregistreerd op #{number}",
-          "paymentDeleted": "betaling verwijderd op #{number}",
+          "paymentCancelled": "betaling geannuleerd op #{number}",
           "depositReturned": "borg terugbetaald op #{number}"
         }
       },
@@ -11849,7 +11855,12 @@
     "notFound": "Pagina niet gevonden",
     "notFoundDescription": "De pagina die u zoekt bestaat niet of is verplaatst.",
     "unauthorized": "Niet geautoriseerd",
-    "paymentInvoiced": "Deze betaling is gefactureerd en kan niet worden verwijderd.",
+    "paymentInvoiced": "Deze betaling staat op een factuur en kan niet worden geannuleerd. Registreer in plaats daarvan een terugbetaling.",
+    "paymentAlreadyCancelled": "Deze betaling is al geannuleerd. Laad de pagina opnieuw.",
+    "paymentNotCancellable": "Deze betaling kan niet worden geannuleerd.",
+    "paymentHasRefund": "Er is een terugbetaling van deze betaling geregistreerd. Annuleer eerst de terugbetaling.",
+    "paymentDepositReturned": "Deze borg is al geheel of gedeeltelijk teruggegeven. Annuleer eerst de teruggave.",
+    "cancellationReasonRequired": "Geef een reden op.",
     "unauthenticated": "Niet geauthenticeerd",
     "passwordChangeRequired": "Wijzig uw tijdelijke wachtwoord om verder te gaan.",
     "invalidData": "Ongeldige gegevens",
@@ -12274,7 +12285,7 @@
     },
     "confirm": {
       "label": "Om bevestiging vragen vóór gevoelige acties",
-      "description": "Vóór een verwijdering of een bericht aan een klant krijgt de agent eerst een voorbeeld en moet hij bevestigen; hij is gevraagd het u eerst te tonen. Een betaling of een al uitgevoerde terugbetaling van de borg registreren, een betaling verwijderen, een betaling terugbetalen of een al uitgevoerde terugbetaling registreren, een reservering aanmaken of bevestigen, of de datums ervan wijzigen, boven de beschikbare voorraad of binnen de omlooptijdbuffer, een lid verwijderen en een uitnodiging intrekken vereisen uw goedkeuring, ook als deze instelling uit staat: de agent geeft u een link, en u keurt de actie goed of wijst deze af op een Louez-pagina, ingelogd op uw account. AI-tegoed uitgeven vraagt altijd om bevestiging, ook als dit uit staat."
+      "description": "Vóór een verwijdering of een bericht aan een klant krijgt de agent eerst een voorbeeld en moet hij bevestigen; hij is gevraagd het u eerst te tonen. Een betaling of een al uitgevoerde terugbetaling van de borg registreren, een geregistreerde betaling annuleren, een betaling terugbetalen of een al uitgevoerde terugbetaling registreren, een reservering aanmaken of bevestigen, of de datums ervan wijzigen, boven de beschikbare voorraad of binnen de omlooptijdbuffer, een lid verwijderen en een uitnodiging intrekken vereisen uw goedkeuring, ook als deze instelling uit staat: de agent geeft u een link, en u keurt de actie goed of wijst deze af op een Louez-pagina, ingelogd op uw account. AI-tegoed uitgeven vraagt altijd om bevestiging, ook als dit uit staat."
     },
     "bundlesTitle": "Getoonde tools",
     "bundlesHint": "De agent ziet deze toolpakketten. U kunt er later meer toevoegen.",
@@ -12648,7 +12659,7 @@
           "returnDeposit": "Een teruggegeven borg registreren?",
           "recordRefund": "Een terugbetaling registreren die je zelf hebt gedaan?",
           "refundOnline": "Een online betaling terugbetalen?",
-          "deletePayment": "Een geregistreerde betaling verwijderen?",
+          "cancelPayment": "Een geregistreerde betaling annuleren?",
           "removeMember": "Iemand uit je team verwijderen?",
           "cancelInvitation": "Een uitnodiging voor je team intrekken?",
           "confirmWithinRules": "De boeking bevestigen?",
@@ -12687,7 +12698,8 @@
           "refundGiven": "Terugbetaling: <v>{amount}</v>, teruggegeven aan de klant · <v>{method}</v>",
           "refundOf": "Terugbetaalde betaling: <v>{type}</v>, <v>{amount}</v> op <v>{atDate}</v> · <v>{method}</v>",
           "refundBalance": "Al terugbetaald: <v>{refunded}</v> · Hierna nog terug te betalen: <v>{left}</v>",
-          "deleted": "<v>{type}</v>: <v>{amount}</v> · <v>{method}</v>",
+          "cancelled": "<v>{type}</v>: <v>{amount}</v> · <v>{method}</v>",
+          "cancelReason": "Reden: <v>{reason}</v>",
           "recordedOn": "Geregistreerd op <v>{atDate}</v> om <v>{atTime}</v>",
           "leavesBalance": "Het verdwijnt uit het saldo van de boeking en uit je cijfers.",
           "member": "<v>{name}</v> · <v>{email}</v>",

@@ -3,8 +3,10 @@ import {
   isReservationChangeBusyError,
   type Database,
   type DatabaseOnConnection,
+  invoicePayments,
   markReservation,
   payments,
+  reservationActivity,
   reservations,
   runReservationOnlyChange,
   type Transaction,
@@ -13,14 +15,16 @@ import type { StoreSettings } from "@louez/types";
 import {
   currencyMinorDigits,
   exactMoneyDecimals,
+  isPaymentInCurrency,
   isStripeRefundRow,
   normalizeCurrency,
 } from "@louez/utils";
 import { and, asc, eq } from "drizzle-orm";
+import { nanoid } from "nanoid";
 
 import {
   paymentRecordErrors,
-  type DeletePaymentInput,
+  type CancelPaymentInput,
   type RecordDepositReturnInput,
   type RecordPaymentInput,
   type RecordRefundInput,
@@ -43,7 +47,7 @@ import type {
 } from "../platform/ports";
 import type { ApprovalPresentation } from "./approval-display";
 import {
-  deletePaymentPresentation,
+  cancelPaymentPresentation,
   recordDepositReturnPresentation,
   recordPaymentPresentation,
   recordRefundPresentation,
@@ -63,7 +67,8 @@ import {
 /**
  * The payments a store records by hand, as an agent or the in-app assistant
  * asks: `record`, `recordDepositReturn`, `recordPaymentRefund` (the
- * dashboard's refund dialog too) and `remove`. Each runs in one
+ * dashboard's refund dialog too) and `cancelPayment` (the dashboard's
+ * dialog too). Each runs in one
  * transaction under the reservation's lock (`runReservationOnlyChange`,
  * packages/db): it reads what its preview shows and binds, asks for the
  * confirmation in that transaction, then writes. Two writes of one
@@ -75,10 +80,13 @@ import {
  * it asks, so nobody is asked to approve what cannot happen, and once it has
  * asked it only writes: a refusal never follows an approval carried out.
  *
- * Kept as the hand-written tools had it: no history line, and the refusals'
- * messages. A payment recorded, a deposit return and a refund write their
- * amounts in their own currency (`moneyIn`): the reservation's, or the
- * payment's for a refund. A deletion's preview still writes euros (`money`).
+ * A recorded payment is never deleted nor given another amount: it is
+ * cancelled, and stays with its cancellation beside it.
+ *
+ * Kept as the hand-written tools had it: no history line but a cancellation's,
+ * and the refusals' messages. Each writes its amounts in their own currency
+ * (`moneyIn`): the reservation's, or the payment's for a refund and a
+ * cancellation.
  */
 
 /** Who writes, on which store, with which of the app's writers, and how the confirmation is asked. */
@@ -108,20 +116,11 @@ export type PaymentRecordsCaller = PaymentWriteCaller<PaymentRecordsPort>;
 
 /**
  * A payment's writer, with the outbox's dispatch: a rental payment recorded, or
- * a refund deleted, expires the rental's open sessions.
+ * a refund cancelled, expires the rental's open sessions.
  */
 export interface PaymentRecordCaller extends PaymentRecordsCaller {
   /** Sends committed outbox rows (`ApiPorts.dispatchEffects`). Never throws. */
   dispatchEffects: (ids: readonly string[]) => void;
-}
-
-/**
- * An amount as the deletion's preview writes it: in euros, whatever the
- * payment's currency, as the hand-written tools did.
- */
-export function money(amount: string | number): string {
-  const value = typeof amount === "string" ? parseFloat(amount) : amount;
-  return new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" }).format(value);
 }
 
 export type Outcome<T> =
@@ -192,7 +191,7 @@ async function lockedReservation(tx: Transaction, storeId: string, id: string) {
 
 /**
  * The reservation's currency, frozen when it was created; the store's for a
- * reservation older than its own (`reservations.currency`): what a deleted
+ * reservation older than its own (`reservations.currency`): what a cancelled
  * payment without a currency of its own is shown in.
  */
 const currencyOf = (
@@ -460,6 +459,7 @@ function selectStorePayment(executor: Database | Transaction, storeId: string, i
       amount: payments.amount,
       method: payments.method,
       status: payments.status,
+      cancelledAt: payments.cancelledAt,
       currency: payments.currency,
       paidAt: payments.paidAt,
       createdAt: payments.createdAt,
@@ -485,28 +485,97 @@ export async function storePayment(executor: Database | Transaction, storeId: st
 
 type StorePayment = NonNullable<Awaited<ReturnType<typeof storePayment>>>;
 
+/** Who cancels a payment, and how the history names them. */
+export interface PaymentCancelCaller extends Pick<
+  PaymentRecordCaller,
+  "storeId" | "storeSettings" | "confirm" | "dispatchEffects"
+> {
+  /** The person who cancels, or whose key or agent does; null when none is known. */
+  userId: string | null;
+  /** The key, the agent or the assistant it came through; null for the person in the dashboard. */
+  credential: { kind: string; id: string | null } | null;
+}
+
 /**
- * Deletes a payment recorded by hand, and marks its reservation for the
- * billing service in the same transaction. A Stripe payment is refused. A
- * refund deleted no longer gives its money back: the customer owes less, and
+ * Why a payment cannot be cancelled, whatever anyone answers, read under its
+ * reservation's lock: taken through Stripe, already cancelled, not
+ * completed, on an invoice or a credit note, or holding up another record. A
+ * payment whose refund is recorded, and a deposit already given back, wait for
+ * that record to be cancelled first: the other way round, the reservation would
+ * have given back money it never received.
+ */
+async function cancellationRefusal(
+  tx: Transaction,
+  caller: PaymentCancelCaller,
+  payment: StorePayment,
+): Promise<Error | null> {
+  if (payment.method === "stripe") return paymentRecordErrors.stripePaymentNotCancellable();
+  // The archive never hides money owed: the reservation is restored first.
+  if (payment.reservationArchivedAt !== null) {
+    return paymentRecordErrors.reservationArchived(payment.reservationId, "cancel");
+  }
+  if (payment.cancelledAt !== null) return paymentRecordErrors.alreadyCancelled(payment.id);
+  if (payment.status !== "completed") return paymentRecordErrors.notCancellable(payment.status);
+
+  const [invoiced] = await tx
+    .select({ id: invoicePayments.id })
+    .from(invoicePayments)
+    .where(eq(invoicePayments.paymentId, payment.id))
+    .limit(1);
+  if (invoiced) return paymentRecordErrors.invoicedNotCancellable();
+
+  const [refund] = await tx
+    .select({ id: payments.id })
+    .from(payments)
+    .where(and(eq(payments.refundOfPaymentId, payment.id), eq(payments.status, "completed")))
+    .limit(1);
+  if (refund) return paymentRecordErrors.refundedNotCancellable(refund.id);
+
+  if (payment.type === "deposit") {
+    const currency = currencyOf(caller, { currency: payment.reservationCurrency });
+    const balance = await readDepositBalance(tx, { id: payment.reservationId, currency });
+    if (
+      isPaymentInCurrency(payment, currency) &&
+      hundredthsOf(payment.amount) > balance.returnable
+    ) {
+      return paymentRecordErrors.depositReturnedNotCancellable();
+    }
+  }
+  return null;
+}
+
+/**
+ * Cancels a payment recorded by hand: the one writer, the dashboard's too. The
+ * row stays, its amount as recorded, with the status `cancelled`, when, by
+ * whom and why; every sum reads completed rows alone, so it leaves them all.
+ * The history line, and the reservation's mark for the billing service, are
+ * written in the same transaction. Under the reservation's lock a payment is
+ * cancelled once: the second of two calls reads the first one's cancellation.
+ * A refund cancelled no longer gives its money back: the customer owes less, and
  * the rental's open Checkout Sessions are expired (`enqueueRentalSessionsExpiry`).
  */
-export async function deletePayment(caller: PaymentRecordCaller, input: DeletePaymentInput) {
+export async function cancelPayment(caller: PaymentCancelCaller, input: CancelPaymentInput) {
   const { storeId } = caller;
+  const { reason } = input;
   // Which reservation to lock; read again under its lock.
   const found = await storePayment(db, storeId, input.paymentId);
   if (!found) throw paymentRecordErrors.paymentNotFound(input.paymentId);
 
-  const deleted = await underReservationLock(storeId, found.reservationId, async (tx) => {
-    const payment = await storePayment(tx, storeId, input.paymentId);
-    if (!payment) return refused(paymentRecordErrors.paymentNotFound(input.paymentId));
+  const cancelled = await underReservationLock(storeId, found.reservationId, async (tx) => {
+    // The reservation's lock, then the payment's row: the order of every writer.
+    const [payment] = await selectStorePayment(tx, storeId, input.paymentId).for("update");
+    if (!payment || payment.reservationId !== found.reservationId) {
+      return refused(paymentRecordErrors.paymentNotFound(input.paymentId));
+    }
     // Refused whatever anyone answers: before asking.
-    if (payment.method === "stripe")
-      return refused(paymentRecordErrors.stripePaymentNotDeletable());
-    // The archive never hides money owed: the reservation is restored first.
-    if (payment.reservationArchivedAt !== null)
-      return refused(paymentRecordErrors.reservationArchived(payment.reservationId, "delete"));
+    const refusedFor = await cancellationRefusal(tx, caller, payment);
+    if (refusedFor) return refused(refusedFor);
 
+    // The payment's own currency, else its reservation's, else the store's.
+    const currency = normalizeCurrency(
+      payment.currency,
+      currencyOf(caller, { currency: payment.reservationCurrency }),
+    );
     // The payment as read: one record, whatever case its id was sent in.
     const details = {
       paymentId: payment.id,
@@ -514,28 +583,50 @@ export async function deletePayment(caller: PaymentRecordCaller, input: DeletePa
       type: payment.type,
       amount: payment.amount,
       method: payment.method,
+      reason,
     };
     const refusal = await caller.confirm(tx, {
       preview: {
-        summary: `Delete the ${payment.type} payment of ${money(payment.amount)} (${payment.method}) on reservation #${payment.number}.`,
+        summary: `Cancel the ${payment.type} payment of ${moneyIn(payment.amount, currency)} (${payment.method}) on reservation #${payment.number}. Reason: ${reason}`,
         details,
       },
       state: { amount: payment.amount, status: payment.status },
-      presentation: deletePaymentPresentation(details, {
+      presentation: cancelPaymentPresentation(details, {
         reservationId: payment.reservationId,
-        // The payment's own currency, else its reservation's, else the store's.
-        currency: normalizeCurrency(
-          payment.currency,
-          currencyOf(caller, { currency: payment.reservationCurrency }),
-        ),
+        currency,
         recordedAt: payment.paidAt ?? payment.createdAt,
       }),
     });
     if (refusal) return unconfirmed(refusal);
 
+    const now = new Date();
     await tx
-      .delete(payments)
+      .update(payments)
+      .set({
+        status: "cancelled",
+        cancelledAt: now,
+        cancelledBy: caller.userId,
+        cancellationReason: reason,
+        updatedAt: now,
+      })
       .where(and(eq(payments.id, payment.id), eq(payments.reservationId, payment.reservationId)));
+    await tx.insert(reservationActivity).values({
+      id: nanoid(),
+      reservationId: payment.reservationId,
+      userId: caller.userId,
+      activityType: "payment_updated",
+      metadata: {
+        action: "cancelled",
+        paymentId: payment.id,
+        type: payment.type,
+        method: payment.method,
+        amount: payment.amount,
+        currency,
+        reason,
+        ...(caller.credential ? { credential: caller.credential } : {}),
+      },
+      createdAt: now,
+    });
     await markReservation(tx, { id: payment.reservationId, storeId });
     const effectIds = payment.refundOfPaymentId
       ? await enqueueRentalSessionsExpiry(tx, storeId, payment.reservationId)
@@ -548,12 +639,14 @@ export async function deletePayment(caller: PaymentRecordCaller, input: DeletePa
           paymentId: payment.id,
           reservationId: payment.reservationId,
           number: payment.number,
+          type: payment.type,
+          method: payment.method,
         },
       },
     };
   });
-  caller.dispatchEffects(deleted.effectIds);
-  return deleted.payment;
+  caller.dispatchEffects(cancelled.effectIds);
+  return cancelled.payment;
 }
 
 // --- A refund given by hand ------------------------------------------------------
@@ -573,8 +666,7 @@ const MANUAL_METHODS: ReadonlySet<string> = new Set(["cash", "card", "transfer",
  * An amount in its own currency, as the previews and refusals of a payment
  * recorded, a deposit return and a refund write it (`£30.00`, `¥1,500`):
  * with exactly the digits it holds (`exactMoneyDecimals`), as the
- * approval's page writes it, so the two never disagree. A euro amount with
- * its two decimals (`paymentAmount`) reads as `money` wrote it.
+ * approval's page writes it, so the two never disagree.
  */
 export function moneyIn(amount: string, currency: string): string {
   const decimals = exactMoneyDecimals(amount, currency);

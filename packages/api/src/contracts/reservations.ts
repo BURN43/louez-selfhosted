@@ -717,6 +717,16 @@ export const reservationSchema = z.object({
         .describe(
           "On a rental payment's Checkout Session: when Louez learnt from Stripe that it can no longer be paid. Null while that is not known, and on every other row.",
         ),
+      cancellation: z
+        .object({
+          at: z.date(),
+          by: z.string().nullable().describe("The team member's name, else their email."),
+          reason: z.string().nullable().describe("Null without customers read, as the notes."),
+        })
+        .nullable()
+        .describe(
+          "On a payment recorded by hand and cancelled since (`cancelled`): when, by whom and why. It counts for nothing. Null on every other row.",
+        ),
     }),
   ),
   /**

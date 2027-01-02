@@ -54,6 +54,7 @@ const paid = (patch: Partial<ReservationPayment> = {}): ReservationPayment => ({
   stripeCheckoutSessionId: "cs_1",
   stripeAccountId: null,
   sessionSettledAt: null,
+  cancellation: null,
   ...patch,
 });
 const operation = (patch: Partial<StripeRefundOperation> = {}): StripeRefundOperation => ({
@@ -105,6 +106,7 @@ describe("stripeRefundAvailability", () => {
       stripeCheckoutSessionId: "cs_real",
       stripeAccountId: null,
       sessionSettledAt: null,
+      cancellation: null,
     };
     assert.deepEqual(availability(fromTheRead), { state: "available" });
     assert.equal(opensInStripe(fromTheRead), true);

@@ -12,7 +12,7 @@ import { STEP_READ_REFUSALS } from "@louez/api/platform/read-refusals";
 /** The payment tools that need the person's approval, by the name the chat shows them under. */
 export const PAYMENT_APPROVAL_TOOLS = [
   "record_payment",
-  "delete_payment",
+  "cancel_payment",
   "return_deposit",
 ] as const;
 export type PaymentApprovalTool = (typeof PAYMENT_APPROVAL_TOOLS)[number];

@@ -62,7 +62,7 @@ export function asRefusal(error: unknown): ORPCError<string, unknown> | null {
 export const LOGGED_ID_PATHS: ReadonlySet<string> = new Set([
   // The record a preview is about, as the procedure read it under its locks.
   "preview.details.reservationId", // record_payment, record_deposit_return, record_refund, refund_payment
-  "preview.details.paymentId", // delete_payment, record_refund, refund_payment
+  "preview.details.paymentId", // cancel_payment, record_refund, refund_payment
   "preview.details.reservation.id", // a status change, a date change
   "preview.details.customer.id", // a reservation's creation
   "preview.details.product.id", // a product image's AI operation

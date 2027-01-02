@@ -2215,7 +2215,7 @@ export const reservations = mysqlTable(
 
     locale: varchar("locale", { length: 10 }),
 
-    // Reservation number (auto-incremented per store)
+    // Reservation number, unique in its store
     number: varchar("number", { length: 50 }).notNull(),
 
     // Status
@@ -2419,6 +2419,8 @@ export const reservations = mysqlTable(
     // The store's reservations in or out of its archive.
     storeArchivedIdx: index("reservations_store_archived_idx").on(table.storeId, table.archivedAt),
     oneTestPerStore: unique("reservations_one_test_per_store").on(table.testStoreId),
+    // Two bookings of one store never share a number, whoever writes them.
+    storeNumberUnique: unique("reservations_store_number_unique").on(table.storeId, table.number),
   }),
 );
 
@@ -2643,6 +2645,13 @@ export const payments = mysqlTable(
 
     // Notes
     notes: text("notes"),
+
+    // A payment recorded by hand is never deleted: cancelled, its row stays as it was
+    // recorded, with the status `cancelled`, when, by whom (`users.id`) and why. All
+    // null on every other row, a cancelled Stripe attempt included.
+    cancelledAt: timestamp("cancelled_at", { mode: "date" }),
+    cancelledBy: varchar("cancelled_by", { length: 21 }),
+    cancellationReason: varchar("cancellation_reason", { length: 500 }),
 
     // Metadata
     paidAt: timestamp("paid_at", { mode: "date" }),
@@ -4434,6 +4443,10 @@ export const paymentsRelations = relations(payments, ({ one, many }) => ({
   reservation: one(reservations, {
     fields: [payments.reservationId],
     references: [reservations.id],
+  }),
+  cancelledByUser: one(users, {
+    fields: [payments.cancelledBy],
+    references: [users.id],
   }),
   invoiceLinks: many(invoicePayments),
 }));

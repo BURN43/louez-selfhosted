@@ -259,27 +259,6 @@ describe("dashboard payment writes (database)", { skip: skipWithoutTestDatabase(
     const reservationId = await createReservation();
     const paymentId = await createPayment(reservationId, { type: "rental", method: "cash" });
 
-    assert.deepEqual(
-      await writes.deleteRecordedPayment({ paymentId, reservationId, storeId: STORE }),
-      { archived: false, effectIds: [] },
-    );
-
-    assert.equal(await readPayment(paymentId), undefined);
-    assert.equal(await readMark(reservationId), null);
-  });
-
-  test("an archived reservation keeps its payment: the deletion is refused under its lock", async () => {
-    const reservationId = await createReservation();
-    const paymentId = await createPayment(reservationId, { type: "rental", method: "cash" });
-    await louezDb.db
-      .update(louezDb.reservations)
-      .set({ archivedAt: NOW })
-      .where(eq(louezDb.reservations.id, reservationId));
-
-    assert.deepEqual(
-      await writes.deleteRecordedPayment({ paymentId, reservationId, storeId: STORE }),
-      { archived: true },
-    );
     assert.notEqual(await readPayment(paymentId), undefined);
     assert.equal(await readMark(reservationId), null);
   });

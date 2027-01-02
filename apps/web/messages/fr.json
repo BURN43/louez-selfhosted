@@ -3979,8 +3979,14 @@
         "amountExceedsDeposit": "Le montant dépasse la caution encaissée",
         "amountTooPrecise": "{decimals, plural, =0 {Un montant en {currency} n’a pas de décimales : saisissez des unités entières.} other {Un montant en {currency} a au plus # décimales.}}",
         "currencyNotSupported": "Les paiements en {currency} ne peuvent pas être enregistrés : Louez ne gère pas les devises à trois décimales.",
-        "deleteConfirmTitle": "Supprimer ce paiement ?",
-        "deleteConfirmDescription": "Cette action est irréversible. Le paiement sera définitivement supprimé de l'historique.",
+        "cancelAction": "Annuler le paiement",
+        "cancelTitle": "Annuler ce paiement ?",
+        "cancelDescription": "Le paiement reste barré dans l’historique et ne compte plus. Cette action est irréversible.",
+        "cancelReason": "Motif",
+        "cancelReasonPlaceholder": "Par exemple : saisi deux fois",
+        "cancelled": "Paiement annulé",
+        "cancelledOn": "Annulé le {date}",
+        "cancelledOnBy": "Annulé le {date} par {name}",
         "allPaid": "Tous les paiements ont été effectués",
         "allPaidBadge": "Payé",
         "pendingBadge": "En attente",
@@ -8541,7 +8547,7 @@
           "categoryDeleted": "catégorie supprimée",
           "storeInfo": "infos de la boutique",
           "paymentRecorded": "paiement enregistré sur #{number}",
-          "paymentDeleted": "paiement supprimé sur #{number}",
+          "paymentCancelled": "paiement annulé sur #{number}",
           "depositReturned": "caution rendue sur #{number}"
         }
       },
@@ -8575,7 +8581,7 @@
       "approval": {
         "title": {
           "record_payment": "Enregistrer ce paiement ?",
-          "delete_payment": "Supprimer ce paiement ?",
+          "cancel_payment": "Annuler ce paiement ?",
           "return_deposit": "Enregistrer ce retour de caution ?"
         },
         "amount": "Montant",
@@ -11849,7 +11855,12 @@
     "notFound": "Page introuvable",
     "notFoundDescription": "La page que vous recherchez n'existe pas ou a été déplacée.",
     "unauthorized": "Non autorisé",
-    "paymentInvoiced": "Ce paiement a été facturé et ne peut pas être supprimé.",
+    "paymentInvoiced": "Ce paiement figure sur une facture et ne peut pas être annulé. Enregistrez plutôt un remboursement.",
+    "paymentAlreadyCancelled": "Ce paiement est déjà annulé. Rechargez la page.",
+    "paymentNotCancellable": "Ce paiement ne peut pas être annulé.",
+    "paymentHasRefund": "Un remboursement de ce paiement est enregistré. Annulez d’abord le remboursement.",
+    "paymentDepositReturned": "Cette caution a déjà été restituée, en tout ou partie. Annulez d’abord la restitution.",
+    "cancellationReasonRequired": "Indiquez un motif.",
     "unauthenticated": "Non authentifié",
     "passwordChangeRequired": "Changez votre mot de passe temporaire pour continuer.",
     "invalidData": "Données invalides",
@@ -12274,7 +12285,7 @@
     },
     "confirm": {
       "label": "Demander une confirmation avant les actions sensibles",
-      "description": "Avant une suppression ou un message à un client, l’agent reçoit d’abord un aperçu et doit confirmer ; il a pour consigne de vous le montrer d’abord. Enregistrer un paiement ou une restitution de caution déjà effectuée, supprimer un paiement, rembourser un paiement ou enregistrer un remboursement déjà effectué, créer ou confirmer une réservation, ou changer ses dates, au-delà du stock disponible ou malgré la marge de rotation, retirer un membre et annuler une invitation nécessitent votre approbation, même si cette option est désactivée : l’agent vous donne un lien, et vous approuvez ou refusez sur une page Louez, depuis votre compte. Dépenser des crédits IA demande toujours une confirmation, même désactivé."
+      "description": "Avant une suppression ou un message à un client, l’agent reçoit d’abord un aperçu et doit confirmer ; il a pour consigne de vous le montrer d’abord. Enregistrer un paiement ou une restitution de caution déjà effectuée, annuler un paiement enregistré, rembourser un paiement ou enregistrer un remboursement déjà effectué, créer ou confirmer une réservation, ou changer ses dates, au-delà du stock disponible ou malgré la marge de rotation, retirer un membre et annuler une invitation nécessitent votre approbation, même si cette option est désactivée : l’agent vous donne un lien, et vous approuvez ou refusez sur une page Louez, depuis votre compte. Dépenser des crédits IA demande toujours une confirmation, même désactivé."
     },
     "bundlesTitle": "Outils affichés",
     "bundlesHint": "L’agent voit ces ensembles d’outils. Vous pourrez en ajouter plus tard.",
@@ -12648,7 +12659,7 @@
           "returnDeposit": "Enregistrer une caution rendue ?",
           "recordRefund": "Enregistrer un remboursement fait à la main ?",
           "refundOnline": "Rembourser un paiement en ligne ?",
-          "deletePayment": "Supprimer un paiement enregistré ?",
+          "cancelPayment": "Annuler un paiement enregistré ?",
           "removeMember": "Retirer quelqu’un de votre équipe ?",
           "cancelInvitation": "Annuler une invitation à votre équipe ?",
           "confirmWithinRules": "Confirmer la réservation ?",
@@ -12687,7 +12698,8 @@
           "refundGiven": "Remboursement : <v>{amount}</v>, rendus au client · <v>{method}</v>",
           "refundOf": "Paiement remboursé : <v>{type}</v>, <v>{amount}</v> le <v>{atDate}</v> · <v>{method}</v>",
           "refundBalance": "Déjà remboursé : <v>{refunded}</v> · Encore remboursable après cela : <v>{left}</v>",
-          "deleted": "<v>{type}</v> : <v>{amount}</v> · <v>{method}</v>",
+          "cancelled": "<v>{type}</v> : <v>{amount}</v> · <v>{method}</v>",
+          "cancelReason": "Motif : <v>{reason}</v>",
           "recordedOn": "Enregistré le <v>{atDate}</v> à <v>{atTime}</v>",
           "leavesBalance": "Il sort du solde de la réservation et de vos chiffres.",
           "member": "<v>{name}</v> · <v>{email}</v>",

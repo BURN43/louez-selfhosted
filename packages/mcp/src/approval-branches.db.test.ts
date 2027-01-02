@@ -406,7 +406,11 @@ describe(
 
     const paymentsOf = (seed: Seed, type: string) =>
       louezDb.db
-        .select({ id: louezDb.payments.id, amount: louezDb.payments.amount })
+        .select({
+          id: louezDb.payments.id,
+          amount: louezDb.payments.amount,
+          status: louezDb.payments.status,
+        })
         .from(louezDb.payments)
         .where(
           orm.and(
@@ -469,15 +473,24 @@ describe(
         written: async (seed) => (await paymentsOf(seed, "deposit_return")).length,
       },
       {
-        name: "A3, a payment deleted",
+        name: "A3, a payment cancelled",
         family: "payments",
-        procedure: "dashboard.payments.delete",
-        tool: "delete_payment",
-        rest: (seed) => ({ method: "DELETE", path: `/payments/${seed.payment}`, body: null }),
-        args: (seed) => ({ paymentId: seed.payment }),
-        facts: (seed) => ({ payment: seed.payment, amount: "80.00", currency: "EUR" }),
+        procedure: "dashboard.payments.cancel",
+        tool: "cancel_payment",
+        rest: (seed) => ({
+          method: "POST",
+          path: `/payments/${seed.payment}/cancellation`,
+          body: { reason: "Entered twice" },
+        }),
+        args: (seed) => ({ paymentId: seed.payment, reason: "Entered twice" }),
+        facts: (seed) => ({
+          payment: seed.payment,
+          amount: "80.00",
+          currency: "EUR",
+          reason: "Entered twice",
+        }),
         written: async (seed) =>
-          (await paymentsOf(seed, "rental")).some((row) => row.id === seed.payment) ? 0 : 1,
+          (await paymentsOf(seed, "rental")).filter((row) => row.status === "cancelled").length,
       },
       {
         name: "A4, a member removed",
@@ -735,7 +748,7 @@ describe(
           // Presented again: nothing more is written, and the approval stays completed.
           const again = await send(transport, each, seed, id);
           assert.equal(again.ok, false);
-          if (each.family === "payments" && each.tool !== "delete_payment") {
+          if (each.family === "payments" && each.tool !== "cancel_payment") {
             assert.equal(again.code, "APPROVAL_INVALID");
             assert.deepEqual(again.details, { reason: "used" });
           }
@@ -1051,7 +1064,7 @@ describe(
     const UPPER: Array<[string, (seed: Seed) => string]> = [
       ["A1", (seed) => `/reservations/${seed.open.toUpperCase()}/payments`],
       ["A2", (seed) => `/reservations/${seed.open.toUpperCase()}/deposit-returns`],
-      ["A3", (seed) => `/payments/${seed.payment.toUpperCase()}`],
+      ["A3", (seed) => `/payments/${seed.payment.toUpperCase()}/cancellation`],
     ];
     for (const [name, path] of UPPER) {
       test(`${name}: refused, then asked again with the id in another case: the same request, cooled down`, async () => {
@@ -1178,7 +1191,7 @@ describe(
       const calls: Array<[string, string, object]> = [
         ["A1", "dashboard.payments.record", branch("A1").args(seed)],
         ["A2", "dashboard.payments.recordDepositReturn", branch("A2").args(seed)],
-        ["A3", "dashboard.payments.delete", branch("A3").args(seed)],
+        ["A3", "dashboard.payments.cancel", branch("A3").args(seed)],
         ["A4", "dashboard.team.removeMember", branch("A4").args(seed)],
         ["A5", "dashboard.team.cancelInvitation", branch("A5").args(seed)],
         ["A6", "dashboard.reservations.updateStatus", branch("A6").args(seed)],

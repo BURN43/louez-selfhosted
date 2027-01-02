@@ -169,13 +169,13 @@ describe("dashboard reservation actions (database)", { skip: skipWithoutTestData
     return result.paymentId;
   }
 
-  describe("deletePayment", () => {
-    test("a refund given by hand deleted expires the rental's open sessions, dispatched once committed; a payment deleted queues none", async () => {
+  describe("cancelPayment", () => {
+    test("a refund given by hand cancelled expires the rental's open sessions, dispatched once committed; a payment cancelled queues none", async () => {
       const dispatched: string[] = [];
       Reflect.set(globalThis, DISPATCHED_KEY, dispatched);
-      const refundDeleted = await createReservation();
-      const paymentDeleted = await createReservation();
-      const ids = [refundDeleted, paymentDeleted].map((reservationId) => ({
+      const refundCancelled = await createReservation();
+      const paymentCancelled = await createReservation();
+      const ids = [refundCancelled, paymentCancelled].map((reservationId) => ({
         reservationId,
         paid: nextId("pay"),
         refund: nextId("pay"),
@@ -198,7 +198,8 @@ describe("dashboard reservation actions (database)", { skip: skipWithoutTestData
             amount: "20.00",
             type: "rental",
             method: "cash",
-            status: "completed",
+            // A completed refund holds its payment: the second one's failed.
+            status: reservationId === refundCancelled ? "completed" : "failed",
             refundOfPaymentId: paid,
             currency: "USD",
           },
@@ -216,8 +217,12 @@ describe("dashboard reservation actions (database)", { skip: skipWithoutTestData
         ]);
       }
 
-      assert.deepEqual(await actions.deletePayment(String(ids[0]?.refund)), { success: true });
-      assert.deepEqual(await actions.deletePayment(String(ids[1]?.paid)), { success: true });
+      assert.deepEqual(await actions.cancelPayment(String(ids[0]?.refund), "Typo"), {
+        success: true,
+      });
+      assert.deepEqual(await actions.cancelPayment(String(ids[1]?.paid), "Typo"), {
+        success: true,
+      });
 
       const queued = await louezDb.db
         .select({
@@ -228,11 +233,11 @@ describe("dashboard reservation actions (database)", { skip: skipWithoutTestData
         .from(louezDb.apiEffects)
         .where(eq(louezDb.apiEffects.type, "payment.rentalSessionsExpiry"));
       const mine = queued.filter((row) =>
-        [refundDeleted, paymentDeleted].includes(String(row.reservationId)),
+        [refundCancelled, paymentCancelled].includes(String(row.reservationId)),
       );
       assert.deepEqual(
         mine.map((row) => row.payload),
-        [{ reservationId: refundDeleted, paymentIds: [ids[0]?.open] }],
+        [{ reservationId: refundCancelled, paymentIds: [ids[0]?.open] }],
       );
       assert.deepEqual(dispatched, [mine[0]?.id]);
       Reflect.deleteProperty(globalThis, DISPATCHED_KEY);
@@ -878,7 +883,7 @@ describe("dashboard reservation actions (database)", { skip: skipWithoutTestData
               }),
               paymentNotFound,
             ],
-            ["deletePayment", actions.deletePayment(id), paymentNotFound],
+            ["cancelPayment", actions.cancelPayment(id, "x"), paymentNotFound],
             [
               "requestPayment",
               actions.requestPayment(id, {
@@ -921,55 +926,183 @@ describe("dashboard reservation actions (database)", { skip: skipWithoutTestData
     });
   });
 
-  describe("deletePayment", () => {
-    test("deletes the payment and marks the reservation", async () => {
-      const reservationId = await createReservation();
-      const paymentId = paymentIdOf(
-        await actions.recordPayment(reservationId, { type: "damage", amount: "5", method: "cash" }),
-      );
+  describe("cancelPayment", () => {
+    const REASON = "Entered twice";
 
-      assert.deepEqual(await actions.deletePayment(paymentId), { success: true });
-
-      assert.equal(await readPayment(paymentId), undefined);
-      assert.equal(await readMarkVersion(reservationId), 2);
-    });
-
-    test("a Stripe payment is not deleted and nothing is marked", async () => {
-      const reservationId = await createReservation();
-      const paymentId = nextId("pay");
+    const cashPayment = async (
+      reservationId: string,
+      patch: Partial<typeof louezDb.payments.$inferInsert> = {},
+    ) => {
+      const id = nextId("pay");
       await louezDb.db.insert(louezDb.payments).values({
-        id: paymentId,
+        id,
         reservationId,
         amount: "20.00",
         type: "rental",
-        method: "stripe",
+        method: "cash",
         status: "completed",
+        currency: "USD",
+        ...patch,
       });
+      return id;
+    };
+    const cancellationOf = async (id: string) => {
+      const p = louezDb.payments;
+      const [row] = await louezDb.db
+        .select({
+          amount: p.amount,
+          status: p.status,
+          at: p.cancelledAt,
+          reason: p.cancellationReason,
+        })
+        .from(p)
+        .where(eq(p.id, id));
+      return row;
+    };
+    const historyOf = async (reservationId: string) => {
+      const a = louezDb.reservationActivity;
+      const rows = await louezDb.db
+        .select({ type: a.activityType, metadata: a.metadata })
+        .from(a)
+        .where(eq(a.reservationId, reservationId));
+      return rows.filter((row) => row.type === "payment_updated").map((row) => row.metadata);
+    };
+    const refusedAs = async (paymentId: string, error: string) => {
+      const before = await cancellationOf(paymentId);
+      assert.deepEqual(await actions.cancelPayment(paymentId, REASON), { error });
+      assert.deepEqual(await cancellationOf(paymentId), before, "nothing is written");
+    };
 
-      assert.deepEqual(await actions.deletePayment(paymentId), {
-        error: "errors.cannotDeleteStripePayment",
-      });
-      assert.equal(await countPayments(reservationId), 1);
-      assert.equal(await readMarkVersion(reservationId), null);
-    });
-
-    test("a payment of an archived reservation is not deleted, and nothing is marked", async () => {
+    test("the payment stays with its amount, its cancellation and a history line, and the reservation is marked", async () => {
       const reservationId = await createReservation();
       const paymentId = paymentIdOf(
         await actions.recordPayment(reservationId, { type: "damage", amount: "5", method: "cash" }),
       );
-      const marked = await readMarkVersion(reservationId);
-      // The archive never hides money owed: a deletion waits for the restore.
+
+      assert.deepEqual(await actions.cancelPayment(paymentId, `  ${REASON} `), { success: true });
+
+      const row = await cancellationOf(paymentId);
+      assert.ok(row?.at instanceof Date);
+      assert.deepEqual(
+        { ...row, at: null },
+        { amount: "5.00", status: "cancelled", at: null, reason: REASON },
+      );
+      assert.deepEqual(await historyOf(reservationId), [
+        {
+          action: "cancelled",
+          paymentId,
+          type: "damage",
+          method: "cash",
+          amount: "5.00",
+          currency: "USD",
+          reason: REASON,
+        },
+      ]);
+      assert.equal(await readMarkVersion(reservationId), 2);
+    });
+
+    test("without a reason, nothing is cancelled", async () => {
+      const paymentId = await cashPayment(await createReservation());
+      for (const reason of ["", "   ", "x".repeat(501), null, undefined, 5]) {
+        assert.deepEqual(await actions.cancelPayment(paymentId, reason as string), {
+          error: "errors.cancellationReasonRequired",
+        });
+      }
+      assert.equal((await cancellationOf(paymentId))?.status, "completed");
+    });
+
+    test("cancelled twice, one after the other or at once, it is cancelled once", async () => {
+      const reservationId = await createReservation();
+      const paymentId = await cashPayment(reservationId);
+
+      const answers = await Promise.all(
+        ["One", "Two", "Three"].map((reason) => actions.cancelPayment(paymentId, reason)),
+      );
+      assert.equal(answers.filter((answer) => "success" in answer).length, 1);
+      assert.equal(
+        answers.filter((answer) => answer.error === "errors.paymentAlreadyCancelled").length,
+        2,
+      );
+      await refusedAs(paymentId, "errors.paymentAlreadyCancelled");
+      assert.equal((await historyOf(reservationId)).length, 1);
+    });
+
+    test("another store's payment is not found", async () => {
+      const reservationId = await createReservation();
+      await louezDb.db
+        .update(louezDb.reservations)
+        .set({ storeId: "store_someone_else" })
+        .where(eq(louezDb.reservations.id, reservationId));
+      await refusedAs(await cashPayment(reservationId), "errors.paymentNotFound");
+    });
+
+    test("a Stripe payment is refused and nothing is marked", async () => {
+      const reservationId = await createReservation();
+      await refusedAs(
+        await cashPayment(reservationId, { method: "stripe" }),
+        "errors.paymentNotCancellable",
+      );
+      assert.equal(await readMarkVersion(reservationId), null);
+    });
+
+    test("a payment on an invoice is refused", async () => {
+      const paymentId = await cashPayment(await createReservation());
+      await louezDb.db
+        .insert(louezDb.invoicePayments)
+        .values({ id: nextId("ipa"), invoiceId: nextId("inv"), paymentId });
+      await refusedAs(paymentId, "errors.paymentInvoiced");
+    });
+
+    test("a refunded payment waits for its refund to be cancelled", async () => {
+      const reservationId = await createReservation();
+      const paymentId = await cashPayment(reservationId);
+      const refundId = await cashPayment(reservationId, {
+        amount: "5.00",
+        refundOfPaymentId: paymentId,
+      });
+      await refusedAs(paymentId, "errors.paymentHasRefund");
+
+      assert.deepEqual(await actions.cancelPayment(refundId, REASON), { success: true });
+      assert.deepEqual(await actions.cancelPayment(paymentId, REASON), { success: true });
+    });
+
+    test("a deposit given back waits for its return to be cancelled; the balance follows each", async () => {
+      const reservationId = await createReservation({ currency: "USD" });
+      /** A return of this much is above what is held. */
+      const exceeds = async (amount: string) =>
+        assert.deepEqual(
+          await actions.returnDeposit(reservationId, { amount, method: "cash" }),
+          { error: "errors.amountExceedsDeposit" },
+          amount,
+        );
+      const first = await cashPayment(reservationId, { type: "deposit", amount: "50.00" });
+      const second = await cashPayment(reservationId, { type: "deposit", amount: "30.00" });
+      const back = await cashPayment(reservationId, { type: "deposit_return", amount: "40.00" });
+      await exceeds("40.01");
+
+      // 30.00 of the 80.00 held may go: 50.00 still covers the 40.00 given back.
+      await refusedAs(first, "errors.paymentDepositReturned");
+      assert.deepEqual(await actions.cancelPayment(second, REASON), { success: true });
+      await exceeds("10.01");
+
+      await refusedAs(first, "errors.paymentDepositReturned");
+      assert.deepEqual(await actions.cancelPayment(back, REASON), { success: true });
+      await exceeds("50.01");
+      assert.deepEqual(await actions.cancelPayment(first, REASON), { success: true });
+      await exceeds("0.01");
+    });
+
+    test("a payment of an archived reservation is not cancelled, and nothing is marked", async () => {
+      const reservationId = await createReservation();
+      const paymentId = await cashPayment(reservationId);
+      // The archive never hides money owed: a cancellation waits for the restore.
       await louezDb.db
         .update(louezDb.reservations)
         .set({ archivedAt: new Date("2026-05-01T10:00:00.000Z") })
         .where(eq(louezDb.reservations.id, reservationId));
 
-      assert.deepEqual(await actions.deletePayment(paymentId), {
-        error: "errors.reservationArchived",
-      });
-      assert.equal(await countPayments(reservationId), 1);
-      assert.equal(await readMarkVersion(reservationId), marked);
+      await refusedAs(paymentId, "errors.reservationArchived");
+      assert.equal(await readMarkVersion(reservationId), null);
     });
   });
 
@@ -1183,6 +1316,24 @@ describe("dashboard reservation actions (database)", { skip: skipWithoutTestData
       const result = await actions.createManualReservation(booking(email, true));
       assert.equal(result.error, undefined);
       assert.deepEqual(await storeRows(email), { customers: 1, statuses: ["quote"] });
+    });
+
+    test("bookings created at the same moment each take a number of their own", async () => {
+      const answers = await Promise.all(
+        Array.from({ length: 6 }, (_, index) =>
+          actions.createManualReservation(booking(`at-once-${index}@example.test`, true)),
+        ),
+      );
+      assert.deepEqual(
+        answers.map((answer) => answer.error),
+        Array.from({ length: 6 }, () => undefined),
+      );
+      const rows = await louezDb.db
+        .select({ number: louezDb.reservations.number })
+        .from(louezDb.reservations)
+        .where(eq(louezDb.reservations.storeId, GATE_STORE));
+      assert.ok(rows.length >= 6);
+      assert.equal(new Set(rows.map((row) => row.number)).size, rows.length);
     });
   });
 

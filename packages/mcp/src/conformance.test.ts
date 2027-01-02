@@ -340,7 +340,7 @@ describe("MCP directory conformance", () => {
       partners_get_statement: "read",
       // The payment procedures, under the names they had as hand-written
       // tools. A payment row added; nothing recorded before changes.
-      delete_payment: "delete",
+      cancel_payment: "delete",
       record_deposit_return: "additive",
       // The deposits still owed past the store's deadline, read from the payments.
       payments_list_overdue_deposit_returns: "read",
@@ -467,7 +467,7 @@ describe("MCP directory conformance", () => {
       "record_deposit_return",
       "record_refund",
       "refund_payment",
-      "delete_payment",
+      "cancel_payment",
       "team_remove_member",
       "team_cancel_invitation",
       "allowOverbooking or overrideTurnoverBuffer (reservations_update_status, reservations_create, reservations_update)",
@@ -501,7 +501,7 @@ describe("MCP directory conformance", () => {
       "record_deposit_return",
       "record_refund",
       "refund_payment",
-      "delete_payment",
+      "cancel_payment",
       "team_remove_member",
       "team_cancel_invitation",
       "reservations_update_status",

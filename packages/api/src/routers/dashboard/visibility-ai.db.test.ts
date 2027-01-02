@@ -205,7 +205,7 @@ describe("AI visibility (database)", { skip: skipWithoutTestDatabase() }, () => 
     id,
     storeId: STORE,
     customerId: "ai_customer_00000001",
-    number: id.slice(-6),
+    number: id,
     startDate: RECENT,
     endDate: NOW,
     subtotalAmount: "10.00",

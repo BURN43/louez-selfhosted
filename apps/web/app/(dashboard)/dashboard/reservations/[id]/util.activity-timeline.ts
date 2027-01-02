@@ -10,8 +10,8 @@ type ActivityMetadata = Record<string, unknown> | null;
 export type PaymentActivityTone = "in" | "out" | "neutral" | "pending" | "failed" | "request";
 
 export interface PaymentActivityDisplay {
-  /** Replaces the activity's own title: money given back, or a payment deleted. */
-  title: "depositReturn" | "refund" | "deleted" | null;
+  /** Replaces the activity's own title: money given back, or a payment cancelled (deleted, before). */
+  title: "depositReturn" | "refund" | "cancelled" | "deleted" | null;
   /** The payment type of money recorded, shown beside "Paiement ajouté". */
   paymentType: "rental" | "deposit" | "damage" | "adjustment" | null;
   amount: number | null;
@@ -66,6 +66,8 @@ export const getPaymentActivityDisplay = (
           tone: "out",
         };
       }
+      if (metadata?.action === "cancelled") return { ...display, title: "cancelled" };
+      // Written while a payment could still be deleted.
       if (metadata?.action === "deleted") return { ...display, title: "deleted" };
       return display;
     }
@@ -120,7 +122,7 @@ const ICON_TONE_BY_TYPE: Partial<Record<string, ActivityIconTone>> = {
 /**
  * The tone of an event's icon: green for what went through, red for what failed
  * or ended it, amber for what changed or needs a look, blue for what came back.
- * Damages declared are red; money given back, a payment deleted, a payment link
+ * Damages declared are red; money given back, a payment cancelled, a payment link
  * sent and a refund of an online payment (`isRefund`) stay muted, as the rest.
  */
 export const getActivityIconTone = (
@@ -131,7 +133,12 @@ export const getActivityIconTone = (
   if (activityType === "payment_added" && metadata?.type === "damage") return "destructive";
   if (isRefund) return "muted";
   const payment = getPaymentActivityDisplay(activityType, metadata);
-  if (payment.tone === "out" || payment.tone === "request" || payment.title === "deleted") {
+  if (
+    payment.tone === "out" ||
+    payment.tone === "request" ||
+    payment.title === "cancelled" ||
+    payment.title === "deleted"
+  ) {
     return "muted";
   }
   return ICON_TONE_BY_TYPE[activityType] ?? "muted";

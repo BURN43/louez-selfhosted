@@ -229,7 +229,7 @@ describe(
 
     async function run(
       tools: Tools,
-      name: "record_payment" | "delete_payment" | "return_deposit",
+      name: "record_payment" | "cancel_payment" | "return_deposit",
       input: Record<string, unknown>,
     ): Promise<Result> {
       const execute = tools[name].execute as
@@ -397,7 +397,7 @@ describe(
           JSON.stringify(input),
         );
       }
-      // A deletion presented with a recording's approval.
+      // A cancellation presented with a recording's approval.
       const [payment] = await louezDb.db
         .insert(louezDb.payments)
         .values({
@@ -408,11 +408,12 @@ describe(
           status: "completed",
         })
         .$returningId();
-      const deletion = await run(tools, "delete_payment", {
+      const cancellation = await run(tools, "cancel_payment", {
         paymentId: payment.id,
+        reason: "Entered twice",
         approvalId: id,
       });
-      assert.deepEqual([deletion.status, deletion.reason], ["invalid", "other_request"]);
+      assert.deepEqual([cancellation.status, cancellation.reason], ["invalid", "other_request"]);
 
       assert.equal((await paymentsOf(reservationId)).length, 1, "only the fixture's payment");
       assert.deepEqual(await paymentsOf(elsewhere), []);
@@ -542,18 +543,23 @@ describe(
 
       const returnRow = rows.find((row) => row.type === "deposit_return");
       assert.ok(returnRow);
-      const deleting = await run(tools, "delete_payment", { paymentId: returnRow.id });
-      assert.equal(deleting.status, "approval_required");
-      assert.equal((await paymentsOf(reservationId)).length, 2, "nothing deleted yet");
-      await decide(String(deleting.approvalId), "approve");
-      const deleted = await run(tools, "delete_payment", {
-        paymentId: returnRow.id,
-        approvalId: deleting.approvalId,
-      });
-      assert.equal(deleted.status, "done");
+      const cancelInput = { paymentId: returnRow.id, reason: "Entered twice" };
+      const cancelling = await run(tools, "cancel_payment", cancelInput);
+      assert.equal(cancelling.status, "approval_required");
       assert.deepEqual(
-        (await paymentsOf(reservationId)).map((row) => row.type),
-        ["deposit"],
+        (await paymentsOf(reservationId)).map((row) => row.status),
+        ["completed", "completed"],
+        "nothing cancelled yet",
+      );
+      await decide(String(cancelling.approvalId), "approve");
+      const cancelled = await run(tools, "cancel_payment", {
+        ...cancelInput,
+        approvalId: cancelling.approvalId,
+      });
+      assert.equal(cancelled.status, "done");
+      assert.deepEqual(
+        (await paymentsOf(reservationId)).map((row) => `${row.type} ${row.status}`).sort(),
+        ["deposit completed", "deposit_return cancelled"],
       );
     });
 

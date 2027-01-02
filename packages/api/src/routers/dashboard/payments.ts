@@ -7,8 +7,8 @@ import { ORPCError } from "@orpc/server";
 
 import type { ConnectAccountStatus } from "../../adapters/stripe-connect";
 import {
-  deletePaymentInput,
-  deletePaymentOutput,
+  cancelPaymentInput,
+  cancelPaymentOutput,
   recordDepositReturnInput,
   recordDepositReturnOutput,
   recordPaymentInput,
@@ -61,7 +61,7 @@ import { dashboardProcedure } from "../../procedures";
 import { depositReturnDeadlineOf, pageOverdueDepositReturns } from "../../services/deposit-returns";
 import { bookingModeOf } from "../../services/launch";
 import {
-  deletePayment,
+  cancelPayment,
   recordDepositReturn,
   recordPayment,
   recordPaymentRefund,
@@ -279,7 +279,7 @@ const PAYMENTS_READ: ProcedureScope = { domain: "payments", level: "read" };
  * What the payment writes take from their context: the app's writer they
  * use (`paymentRecords`, or `paymentRefunds` for a refund), and the
  * confirmation asked in the write's transaction. All four record, give back
- * or erase money, the deletion included: they declare `money`, so every key
+ * or take back money, the cancellation included: they declare `money`, so every key
  * and token needs a person's approval whatever its setting, and a session is
  * never asked. The preview's details open with its kind, as the hand-written
  * tools showed them. The presentation's identity facts, with
@@ -512,40 +512,52 @@ const recordRefund = storeProcedure
     return { ...refund, ...reservationLinksFor(context, refund.reservationId) };
   });
 
-const deletePaymentProcedure = storeProcedure
+/** The refusals a cancellation answers before anything is asked. */
+const cancelRefusals = (code: (name: string) => string) =>
+  `a payment the store does not have (${code("PAYMENT_NOT_FOUND")}); one taken through Stripe (${code("PAYMENT_STRIPE_NOT_CANCELLABLE")}), which is refunded instead; one already cancelled (${code("PAYMENT_ALREADY_CANCELLED")}) or not completed (${code("PAYMENT_NOT_CANCELLABLE")}); one on an invoice or a credit note (${code("PAYMENT_INVOICED")}); one with a recorded refund (${code("PAYMENT_HAS_REFUND")}) and a deposit already given back (${code("PAYMENT_DEPOSIT_RETURNED")}), where that refund or return is cancelled first; and a payment of an archived reservation (${code("RESERVATION_ARCHIVED")})`;
+
+const cancelPaymentProcedure = storeProcedure
   .meta({
-    capability: "reservations.deletePayment",
+    capability: "reservations.cancelPayment",
     scope: PAYMENTS_WRITE,
     sensitive: "destructive",
     personApproval: true,
     mcp: {
-      name: "delete_payment",
-      title: "Delete Payment",
-      description: `Delete a payment of a reservation: it leaves the reservation's balance and the billing figures. A Stripe payment is refused: refund it with refund_payment instead. ${approvalAsked("a preview of the payment")} ${LINKS_NOTE}`,
+      name: "cancel_payment",
+      title: "Cancel Payment",
+      description: `Cancel a payment, a deposit return or a refund recorded by hand by mistake on a reservation, with the reason. It is not deleted: it stays among the reservation's payments, its amount unchanged, with the status cancelled, when, by whom and why, and no longer counts in the balance, the deposit or the figures. It cannot be undone: record the right payment as a new one. It moves no money; money given back is a refund, recorded by record_refund. Refused, before anything is asked, for ${cancelRefusals(String)}. ${approvalAsked("a preview of the payment")} ${LINKS_NOTE}`,
       bundle: "daily",
       effect: "delete",
     },
   })
   .route({
-    method: "DELETE",
-    path: "/payments/{paymentId}",
-    description: `Deletes a payment recorded on a reservation: it leaves the reservation's balance and the billing figures. A payment made through Stripe is refused: refund it with \`POST /payments/{paymentId}/refunds\` instead. ${restApprovalAsked("a preview of the payment")} ${REST_LINKS_NOTE}`,
+    method: "POST",
+    path: "/payments/{paymentId}/cancellation",
+    description: `Cancels a payment, a deposit return or a refund recorded by hand by mistake on a reservation, with the \`reason\`. It is not deleted: it stays among the reservation's payments, its amount unchanged, with the status \`cancelled\` and its \`cancellation\` (when, by whom, why), and no longer counts in the balance, the deposit or the figures. It cannot be undone: record the right payment as a new one. It moves no money: for money given back, use \`POST /payments/{paymentId}/refund-records\`. Refused, before anything is asked, for ${cancelRefusals(inBackticks)}. ${restApprovalAsked("a preview of the payment")} ${REST_LINKS_NOTE}`,
   })
-  .input(deletePaymentInput)
-  .output(deletePaymentOutput)
+  .input(cancelPaymentInput)
+  .output(cancelPaymentOutput)
   .handler(async ({ context, input, path }) => {
     // A test reservation's payment is not found by a key, an agent or the assistant.
     if (await hidesTestPayment(context.actor, input.paymentId)) {
       throw paymentRecordErrors.paymentNotFound(input.paymentId);
     }
-    const deleted = await deletePayment(
+    const { credential } = context.actor;
+    const cancelled = await cancelPayment(
       {
         ...paymentRecordsCaller(context, path, input, "destructive", context.ports.paymentRecords),
+        userId: credential.userId,
+        credential: { kind: credential.kind, id: credential.id },
         dispatchEffects: context.ports.dispatchEffects,
       },
       input,
     );
-    return { ...deleted, ...reservationLinksFor(context, deleted.reservationId) };
+    return {
+      paymentId: cancelled.paymentId,
+      reservationId: cancelled.reservationId,
+      number: cancelled.number,
+      ...reservationLinksFor(context, cancelled.reservationId),
+    };
   });
 
 // --- Refunds of payments taken online ----------------------------------------------
@@ -682,7 +694,7 @@ export const dashboardPaymentsRouter = {
   refund,
   getRefund,
   previewRefund,
-  delete: deletePaymentProcedure,
+  cancel: cancelPaymentProcedure,
   startStripeOnboarding,
   openStripeDashboard,
   syncStripeStatus,

@@ -103,7 +103,7 @@ describe("reservation archive (database)", { skip: skipWithoutTestDatabase() }, 
       events.push(event);
     },
     runReservationEffects: async () => {},
-    // A payment deleted is written by the service itself: the port is never called.
+    // A payment cancelled is written by the service itself: the port is never called.
     paymentRecords: {} as never,
     insurance: {
       createContract: async () => null,
@@ -952,18 +952,23 @@ describe("reservation archive (database)", { skip: skipWithoutTestDatabase() }, 
     assert.equal((await reservations(noPayments).restore({ id: closed })).changed, true);
   });
 
-  test("a payment of an archived reservation is not deleted until it is restored", async () => {
+  test("a payment of an archived reservation is not cancelled until it is restored", async () => {
     const id = await settled();
     const [paid] = (await moneyOf(id)).paymentRows;
     assert.ok(paid);
     await reservations().archive({ id });
 
-    await rejects(paymentsClient().delete({ paymentId: paid.id }), "RESERVATION_ARCHIVED");
+    const cancellation = { paymentId: paid.id, reason: "Entered twice" };
+    await rejects(paymentsClient().cancel(cancellation), "RESERVATION_ARCHIVED");
     assert.equal((await moneyOf(id)).paymentRows.length, 1, "the payment stays");
 
     await reservations().restore({ id });
-    await paymentsClient().delete({ paymentId: paid.id });
-    assert.equal((await moneyOf(id)).paymentRows.length, 0);
+    await paymentsClient().cancel(cancellation);
+    const [cancelled] = (await reservations().get({ id })).payments;
+    assert.equal(cancelled?.status, "cancelled");
+    assert.equal(Number(cancelled?.amount), Number(paid.amount), "its amount as recorded");
+    assert.equal(cancelled?.cancellation?.reason, "Entered twice");
+    assert.ok(cancelled?.cancellation?.at instanceof Date);
     assert.deepEqual((await reservations().get({ id })).archiveBlockers, ["balance_due"]);
   });
 

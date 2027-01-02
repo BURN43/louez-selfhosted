@@ -3961,8 +3961,14 @@
         "amountExceedsDeposit": "El monto excede el depósito cobrado",
         "amountTooPrecise": "{decimals, plural, =0 {Un importe en {currency} no tiene decimales: introduce unidades enteras.} other {Un importe en {currency} tiene como máximo # decimales.}}",
         "currencyNotSupported": "No se pueden registrar pagos en {currency}: Louez no admite monedas con tres decimales.",
-        "deleteConfirmTitle": "¿Eliminar este pago?",
-        "deleteConfirmDescription": "Esta acción es irreversible. El pago será eliminado permanentemente del historial.",
+        "cancelAction": "Cancelar pago",
+        "cancelTitle": "¿Cancelar este pago?",
+        "cancelDescription": "El pago queda tachado en el historial y deja de contar. Esta acción no se puede deshacer.",
+        "cancelReason": "Motivo",
+        "cancelReasonPlaceholder": "Por ejemplo: registrado dos veces",
+        "cancelled": "Pago cancelado",
+        "cancelledOn": "Cancelado el {date}",
+        "cancelledOnBy": "Cancelado el {date} por {name}",
         "allPaid": "Todos los pagos han sido realizados",
         "allPaidBadge": "Pagado",
         "pendingBadge": "Pendiente",
@@ -8539,7 +8545,7 @@
       "approval": {
         "title": {
           "record_payment": "¿Registrar este pago?",
-          "delete_payment": "¿Eliminar este pago?",
+          "cancel_payment": "¿Cancelar este pago?",
           "return_deposit": "¿Registrar esta devolución de fianza?"
         },
         "amount": "Importe",
@@ -8590,7 +8596,7 @@
           "categoryDeleted": "categoría eliminada",
           "storeInfo": "datos de la tienda",
           "paymentRecorded": "pago registrado en #{number}",
-          "paymentDeleted": "pago eliminado en #{number}",
+          "paymentCancelled": "pago cancelado en #{number}",
           "depositReturned": "depósito devuelto en #{number}"
         }
       },
@@ -11849,7 +11855,12 @@
     "notFound": "Página no encontrada",
     "notFoundDescription": "La página que busca no existe o ha sido movida.",
     "unauthorized": "No autorizado",
-    "paymentInvoiced": "Este pago ha sido facturado y no se puede eliminar.",
+    "paymentInvoiced": "Este pago está en una factura y no se puede cancelar. Registre un reembolso en su lugar.",
+    "paymentAlreadyCancelled": "Este pago ya está cancelado. Recargue la página.",
+    "paymentNotCancellable": "Este pago no se puede cancelar.",
+    "paymentHasRefund": "Hay un reembolso registrado de este pago. Cancele primero el reembolso.",
+    "paymentDepositReturned": "Este depósito ya se devolvió, total o parcialmente. Cancele primero la devolución.",
+    "cancellationReasonRequired": "Indique un motivo.",
     "unauthenticated": "No autenticado",
     "passwordChangeRequired": "Cambia tu contraseña temporal para continuar.",
     "invalidData": "Datos inválidos",
@@ -12274,7 +12285,7 @@
     },
     "confirm": {
       "label": "Pedir confirmación antes de las acciones sensibles",
-      "description": "Antes de una eliminación o un mensaje a un cliente, el agente recibe primero una vista previa y debe confirmar; tiene instrucciones de mostrársela antes. Registrar un pago o una devolución de depósito ya realizada, eliminar un pago, reembolsar un pago o registrar un reembolso ya realizado, crear o confirmar una reserva, o cambiar sus fechas, por encima del stock disponible o sin respetar el margen de rotación, quitar a un miembro y cancelar una invitación requieren su aprobación, incluso con esta opción desactivada: el agente le da un enlace y usted aprueba o rechaza en una página de Louez, desde su cuenta. Gastar créditos de IA siempre pide confirmación, incluso desactivado."
+      "description": "Antes de una eliminación o un mensaje a un cliente, el agente recibe primero una vista previa y debe confirmar; tiene instrucciones de mostrársela antes. Registrar un pago o una devolución de depósito ya realizada, cancelar un pago registrado, reembolsar un pago o registrar un reembolso ya realizado, crear o confirmar una reserva, o cambiar sus fechas, por encima del stock disponible o sin respetar el margen de rotación, quitar a un miembro y cancelar una invitación requieren su aprobación, incluso con esta opción desactivada: el agente le da un enlace y usted aprueba o rechaza en una página de Louez, desde su cuenta. Gastar créditos de IA siempre pide confirmación, incluso desactivado."
     },
     "bundlesTitle": "Herramientas mostradas",
     "bundlesHint": "El agente ve estos conjuntos de herramientas. Podrá añadir más después.",
@@ -12648,7 +12659,7 @@
           "returnDeposit": "¿Registrar un depósito devuelto?",
           "recordRefund": "¿Registrar un reembolso hecho a mano?",
           "refundOnline": "¿Reembolsar un pago en línea?",
-          "deletePayment": "¿Eliminar un pago registrado?",
+          "cancelPayment": "¿Cancelar un pago registrado?",
           "removeMember": "¿Quitar a alguien de tu equipo?",
           "cancelInvitation": "¿Cancelar una invitación a tu equipo?",
           "confirmWithinRules": "¿Confirmar la reserva?",
@@ -12687,7 +12698,8 @@
           "refundGiven": "Reembolso: <v>{amount}</v>, devueltos al cliente · <v>{method}</v>",
           "refundOf": "Pago reembolsado: <v>{type}</v>, <v>{amount}</v> el <v>{atDate}</v> · <v>{method}</v>",
           "refundBalance": "Ya reembolsado: <v>{refunded}</v> · Aún reembolsable después de esto: <v>{left}</v>",
-          "deleted": "<v>{type}</v>: <v>{amount}</v> · <v>{method}</v>",
+          "cancelled": "<v>{type}</v>: <v>{amount}</v> · <v>{method}</v>",
+          "cancelReason": "Motivo: <v>{reason}</v>",
           "recordedOn": "Registrado el <v>{atDate}</v> a las <v>{atTime}</v>",
           "leavesBalance": "Sale del saldo de la reserva y de tus cifras.",
           "member": "<v>{name}</v> · <v>{email}</v>",

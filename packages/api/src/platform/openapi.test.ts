@@ -213,7 +213,7 @@ describe("OpenAPI document", () => {
         "POST /payments/{paymentId}/refund-records": "record_refund",
         "POST /payments/{paymentId}/refunds": "refund_payment",
         "GET /payments/{paymentId}/refunds/{refundId}": "get_refund",
-        "DELETE /payments/{paymentId}": "delete_payment",
+        "POST /payments/{paymentId}/cancellation": "cancel_payment",
         "GET /partners": "partners_list",
         "GET /partners/{partnerId}/statement": "partners_get_statement",
         "PATCH /online-store": "online_store_update",
@@ -960,7 +960,6 @@ describe("the public reference", () => {
 
   /** The writes whose whole input is in their path: they take no body. */
   const BODILESS = [
-    "DELETE /payments/{paymentId}",
     "DELETE /products/downtimes/{downtimeId}",
     "DELETE /products/seasonal-pricings/{id}",
     "DELETE /products/{id}",
@@ -1634,7 +1633,7 @@ describe("the content types an operation takes", () => {
         path,
       );
     }
-    assert.equal(none, 17);
+    assert.equal(none, 16);
   });
 
   test("an operation with a file field reads a multipart form and JSON, and nothing else", async () => {

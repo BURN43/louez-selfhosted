@@ -10,7 +10,7 @@ import {
   Check,
   AlertCircle,
   ArrowDownLeft,
-  Trash2,
+  Ban,
   Banknote,
   Building2,
   Wallet,
@@ -63,7 +63,6 @@ import {
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
-  AlertDialogIcon,
   AlertDialogTitle,
 } from "@louez/ui";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@louez/ui";
@@ -116,6 +115,7 @@ import {
   reservationActionErrorCode,
 } from "@/lib/product-analytics/reservation-analytics-client";
 
+import { CancelPaymentDialog } from "./cancel-payment-dialog";
 import { DepositAttemptDialog } from "./deposit-attempt-dialog";
 import { DepositAuthorizationLinkDialog } from "./deposit-authorization-link-dialog";
 import { ManualPaymentRefundDialog } from "./manual-payment-refund-dialog";
@@ -391,8 +391,7 @@ export function UnifiedPaymentSection({
   const setPaymentModalOpen = onPaymentModalOpenChange ?? setOwnPaymentModalOpen;
   const [depositReturnModalOpen, setDepositReturnModalOpen] = useState(false);
   const [damageModalOpen, setDamageModalOpen] = useState(false);
-  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
-  const [paymentToDelete, setPaymentToDelete] = useState<Payment | null>(null);
+  const [paymentToCancel, setPaymentToCancel] = useState<Payment | null>(null);
   const [paymentToRefund, setPaymentToRefund] = useState<Payment | null>(null);
   const [onlinePaymentToRefund, setOnlinePaymentToRefund] = useState<string | null>(null);
   const [historyExpanded, setHistoryExpanded] = useState(false);
@@ -556,14 +555,6 @@ export function UnifiedPaymentSection({
 
   const recordPaymentMutation = useMutation(
     orpc.dashboard.reservations.recordPayment.mutationOptions({
-      onSuccess: async () => {
-        await invalidateReservationAll(queryClient, reservationId);
-      },
-    }),
-  );
-
-  const deletePaymentMutation = useMutation(
-    orpc.dashboard.reservations.deletePayment.mutationOptions({
       onSuccess: async () => {
         await invalidateReservationAll(queryClient, reservationId);
       },
@@ -780,42 +771,6 @@ export function UnifiedPaymentSection({
       // The action's own refusal, translated: "exceeds the deposit" for the
       // second of two returns sent together, never a generic failure.
       toastManager.add({ title: tErrors(paymentRefusalKey(error) ?? "generic"), type: "error" });
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const handleDeletePayment = async () => {
-    if (!paymentToDelete) return;
-
-    const startedAt = captureReservationActionStarted({
-      reservationId,
-      reservationStatus: status,
-      action: reservationAnalyticsActions.deletePayment,
-      properties: { payment_type: paymentToDelete.type, payment_method: paymentToDelete.method },
-    });
-
-    setIsLoading(true);
-    try {
-      await deletePaymentMutation.mutateAsync({ paymentId: paymentToDelete.id });
-      toastManager.add({ title: t("payment.deleted"), type: "success" });
-      setDeleteDialogOpen(false);
-      setPaymentToDelete(null);
-    } catch (error) {
-      captureReservationActionFailed({
-        reservationId,
-        reservationStatus: status,
-        action: reservationAnalyticsActions.deletePayment,
-        startedAt,
-        error,
-      });
-      toastManager.add({
-        title:
-          error instanceof Error && error.message === "errors.paymentInvoiced"
-            ? tErrors("paymentInvoiced")
-            : tErrors("generic"),
-        type: "error",
-      });
     } finally {
       setIsLoading(false);
     }
@@ -1567,7 +1522,7 @@ export function UnifiedPaymentSection({
         )}
 
         {/* The payments one by one, folded: each with its own menu (refund,
-              delete). Unfolded on demand, or by "Rembourser" picking one. */}
+              cancel). Unfolded on demand, or by "Rembourser" picking one. */}
         {historyPayments.length > 0 && (
           <div className="pt-l edge-t-s">
             <button
@@ -1601,7 +1556,12 @@ export function UnifiedPaymentSection({
               <div className="divide-y">
                 {historyPayments.map((payment) => {
                   const reading = readRow(payment);
-                  const refundState = reading.kind === "refund" ? reading.state : null;
+                  // Recorded by hand and cancelled since: the store's own doing, no refund
+                  // that failed.
+                  const { cancellation } = payment;
+                  const cancellable = payment.method !== "stripe" && payment.status === "completed";
+                  const refundState =
+                    reading.kind === "refund" && !cancellation ? reading.state : null;
                   const refundFailure = stripeRefundFailureOf(payment, refunds);
                   const stripeAccount = stripePaymentAccountOf(payment, stripeAccess);
                   const stripeRefund =
@@ -1675,7 +1635,7 @@ export function UnifiedPaymentSection({
                                 )}
                               </Badge>
                             ) : (
-                              refundState &&
+                              (refundState || (cancellation && reading.kind === "refund")) &&
                               payment.type !== "deposit_return" && (
                                 <Badge variant="secondary" size="xs">
                                   {t("payment.refundBadge")}
@@ -1705,6 +1665,27 @@ export function UnifiedPaymentSection({
                               )}
                             </p>
                           ) : null}
+                          {cancellation && (
+                            <p className="text-body-xs break-words text-muted-foreground">
+                              {t(
+                                cancellation.by ? "payment.cancelledOnBy" : "payment.cancelledOn",
+                                {
+                                  date: formatStoreDate(
+                                    new Date(cancellation.at),
+                                    timezone,
+                                    "SHORT_DATE_AT_TIME",
+                                    formatLocale,
+                                  ),
+                                  name: cancellation.by ?? "",
+                                },
+                              )}
+                              {cancellation.reason && (
+                                <span className="block">
+                                  {t("payment.cancelReason")}: {cancellation.reason}
+                                </span>
+                              )}
+                            </p>
+                          )}
                           {refundFailure && (
                             <FieldError className="text-body-xs">
                               {t("payment.stripeRefund.failedRow", {
@@ -1737,7 +1718,7 @@ export function UnifiedPaymentSection({
                       >
                         {refundState === "failed"
                           ? ""
-                          : refundState
+                          : refundState || reading.kind === "refund"
                             ? "-"
                             : payment.type === "adjustment"
                               ? parseFloat(payment.amount) < 0
@@ -1746,7 +1727,7 @@ export function UnifiedPaymentSection({
                               : "+"}
                         {money(payment.amount)}
                       </span>
-                      {/* Refund and delete, grouped in the row's own menu; an online
+                      {/* Refund and cancel, grouped in the row's own menu; an online
                             payment's menu refunds it through Stripe or opens it there. */}
                       {hasStripeActions && stripeRefund ? (
                         <StripePaymentRowActions
@@ -1759,8 +1740,7 @@ export function UnifiedPaymentSection({
                           readOnly={readOnly}
                           onRefund={() => setOnlinePaymentToRefund(payment.id)}
                         />
-                      ) : isManualPaymentRefundEligible(payment, payments) ||
-                        payment.method !== "stripe" ? (
+                      ) : isManualPaymentRefundEligible(payment, payments) || cancellable ? (
                         <DropdownMenu>
                           <Tooltip>
                             <TooltipTrigger
@@ -1791,16 +1771,13 @@ export function UnifiedPaymentSection({
                                 {t("payment.refundAction")}
                               </DropdownMenuItem>
                             )}
-                            {payment.method !== "stripe" && (
+                            {cancellable && (
                               <DropdownMenuItem
                                 variant="destructive"
-                                onClick={() => {
-                                  setPaymentToDelete(payment);
-                                  setDeleteDialogOpen(true);
-                                }}
+                                onClick={() => setPaymentToCancel(payment)}
                               >
-                                <Trash2 className="h-4 w-4 mr-m" />
-                                {tCommon("delete")}
+                                <Ban className="h-4 w-4 mr-m" />
+                                {t("payment.cancelAction")}
                               </DropdownMenuItem>
                             )}
                           </DropdownMenuContent>
@@ -2302,49 +2279,19 @@ export function UnifiedPaymentSection({
         enabled={watchPendingRefunds ?? !readOnly}
       />
 
-      {/* Delete Payment Confirmation */}
-      {/* Stays open while the payment is deleted: closing first would hide
-          the spinner and a refusal would land with nothing on screen. It
-          closes from handleDeletePayment once the deletion went through. */}
-      <AlertDialog
-        open={deleteDialogOpen}
-        onOpenChange={(next) => (next || !isLoading) && setDeleteDialogOpen(next)}
-      >
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogIcon tone="destructive">
-              <Trash2 />
-            </AlertDialogIcon>
-            <AlertDialogTitle>{t("payment.deleteConfirmTitle")}</AlertDialogTitle>
-            <AlertDialogDescription>
-              {/* Which payment, as its row reads it: kind, method, amount. */}
-              {paymentToDelete && (
-                <span className="mb-xs block font-medium text-foreground tabular-nums">
-                  {getTypeLabel(paymentToDelete.type)} ·{" "}
-                  {t(`payment.methods.${paymentToDelete.method}`)} · {money(paymentToDelete.amount)}
-                </span>
-              )}
-              {t("payment.deleteConfirmDescription")}
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter variant="stacked">
-            <AlertDialogClose
-              render={<Button disabled={readOnly || isLoading} variant="ghost" size="lg" />}
-            >
-              {tCommon("cancel")}
-            </AlertDialogClose>
-            <Button
-              disabled={readOnly}
-              variant="destructive"
-              size="xl"
-              isPending={isLoading}
-              onClick={handleDeletePayment}
-            >
-              {tCommon("delete")}
-            </Button>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+      {paymentToCancel && (
+        <CancelPaymentDialog
+          reservationId={reservationId}
+          reservationStatus={status}
+          payment={paymentToCancel}
+          summary={[
+            getTypeLabel(paymentToCancel.type),
+            t(`payment.methods.${paymentToCancel.method}`),
+            money(paymentToCancel.amount),
+          ].join(" · ")}
+          onClose={() => setPaymentToCancel(null)}
+        />
+      )}
 
       {/* Capture Deposit Modal */}
       <Dialog open={captureModalOpen} onOpenChange={setCaptureModalOpen}>

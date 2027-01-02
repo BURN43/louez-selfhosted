@@ -6,8 +6,8 @@ import { resourceLinksSchema } from "./links";
 /**
  * The payments a store records by hand on a reservation: money received or
  * paid back, a deposit given back, a refund given by hand, a payment
- * deleted. The `record_payment`, `record_deposit_return`, `record_refund`
- * and `delete_payment` tools, and the in-app assistant's. Stripe's
+ * cancelled. The `record_payment`, `record_deposit_return`, `record_refund`
+ * and `cancel_payment` tools, and the in-app assistant's. Stripe's
  * payments, refunds and deposit holds are not here.
  */
 
@@ -46,10 +46,16 @@ export const recordRefundInput = z.object({
 });
 export type RecordRefundInput = z.infer<typeof recordRefundInput>;
 
-export const deletePaymentInput = z.object({
-  paymentId: z.string().describe("The payment ID to delete"),
+export const cancelPaymentInput = z.object({
+  paymentId: z.string().describe("The ID of the payment to cancel"),
+  reason: z
+    .string()
+    .trim()
+    .min(1)
+    .max(500)
+    .describe('Why it is cancelled, kept with the payment (e.g. "Entered twice")'),
 });
-export type DeletePaymentInput = z.infer<typeof deletePaymentInput>;
+export type CancelPaymentInput = z.infer<typeof cancelPaymentInput>;
 
 const reservationLinksField = resourceLinksSchema
   .optional()
@@ -105,13 +111,13 @@ export const recordRefundOutput = z.object({
 });
 export type RecordRefundOutput = z.infer<typeof recordRefundOutput>;
 
-export const deletePaymentOutput = z.object({
+export const cancelPaymentOutput = z.object({
   paymentId: z.string(),
   reservationId: z.string(),
   number: z.string().describe("The reservation's number."),
   links: reservationLinksField,
 });
-export type DeletePaymentOutput = z.infer<typeof deletePaymentOutput>;
+export type CancelPaymentOutput = z.infer<typeof cancelPaymentOutput>;
 
 /** The deposit figures behind a refused return, as `0.00` strings. */
 export interface DepositBalance {
@@ -144,15 +150,15 @@ export function tooPreciseMessage(currency: string, decimals: number): string {
  * (`€25.00`, `¥2,500`).
  */
 /** What an archived reservation refuses to write about its money. */
-type ArchivedMoneyAction = "record" | "refund" | "delete";
+type ArchivedMoneyAction = "record" | "refund" | "cancel";
 
 const ARCHIVED_MONEY_REFUSALS: Record<ArchivedMoneyAction, string> = {
   record:
     "Not recorded: this reservation is archived. Restore it first, then record the payment. Nothing was written.",
   refund:
     "Not refunded: this payment's reservation is archived. Restore the reservation first, then record the refund. Nothing was written.",
-  delete:
-    "Not deleted: this payment's reservation is archived. Restore the reservation first, then delete the payment. Nothing was written.",
+  cancel:
+    "Not cancelled: this payment's reservation is archived. Restore the reservation first, then cancel the payment. Nothing was written.",
 };
 
 export const paymentRecordErrors = {
@@ -202,7 +208,7 @@ export const paymentRecordErrors = {
     }),
   /**
    * The reservation is archived: its money stays as it is, so a payment, a refund
-   * or a deletion never leaves a balance, a deposit or a refund the archive would
+   * or a cancellation never leaves a balance, a deposit or a refund the archive would
    * hide. Nothing was written; restored, it may be.
    */
   reservationArchived: (reservationId: string, action: ArchivedMoneyAction) =>
@@ -211,10 +217,38 @@ export const paymentRecordErrors = {
       i18nKey: "errors.reservationArchived",
       details: { reservationId },
     }),
-  stripePaymentNotDeletable: () =>
-    apiError("CONFLICT", "PAYMENT_STRIPE_NOT_DELETABLE", {
+  stripePaymentNotCancellable: () =>
+    apiError("CONFLICT", "PAYMENT_STRIPE_NOT_CANCELLABLE", {
       message:
-        "Cannot delete a Stripe payment. Refund it instead, from the reservation's payment history in Louez or with refund_payment.",
+        "Cannot cancel a Stripe payment. Refund it instead, from the reservation's payment history in Louez or with refund_payment.",
+    }),
+  alreadyCancelled: (paymentId: string) =>
+    apiError("CONFLICT", "PAYMENT_ALREADY_CANCELLED", {
+      message: "This payment is already cancelled. Nothing was written.",
+      details: { paymentId },
+    }),
+  notCancellable: (status: string) =>
+    apiError("CONFLICT", "PAYMENT_NOT_CANCELLABLE", {
+      message: `Only a completed payment can be cancelled; this one is ${status}.`,
+      details: { status },
+    }),
+  invoicedNotCancellable: () =>
+    apiError("CONFLICT", "PAYMENT_INVOICED", {
+      message:
+        "This payment is on an invoice or a credit note and cannot be cancelled. If the money was given back, record a refund instead.",
+      i18nKey: "errors.paymentInvoiced",
+    }),
+  refundedNotCancellable: (refundId: string) =>
+    apiError("CONFLICT", "PAYMENT_HAS_REFUND", {
+      message: "A refund of this payment is recorded: cancel that refund first, then the payment.",
+      i18nKey: "errors.paymentHasRefund",
+      details: { refundId },
+    }),
+  depositReturnedNotCancellable: () =>
+    apiError("CONFLICT", "PAYMENT_DEPOSIT_RETURNED", {
+      message:
+        "This deposit was already given back, in whole or in part: cancel the deposit return first, then the deposit.",
+      i18nKey: "errors.paymentDepositReturned",
     }),
   /** Not a plain decimal of at most 8 digits before the point and 2 after, or zero and below (`paymentAmount`). */
   depositReturnAmountInvalid: () =>

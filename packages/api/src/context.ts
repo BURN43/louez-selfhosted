@@ -417,7 +417,10 @@ export interface BaseContext {
       creditNoteNumber?: string;
       error?: string;
     }>;
-    deletePayment?: (paymentId: string) => Promise<{ success?: boolean; error?: string }>;
+    cancelPayment?: (
+      paymentId: string,
+      reason: string,
+    ) => Promise<{ success?: boolean; error?: string }>;
     returnDeposit?: (
       reservationId: string,
       data: {

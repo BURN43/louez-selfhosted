@@ -1,4 +1,4 @@
-import { and, asc, eq, inArray, isNotNull, sql } from "drizzle-orm";
+import { and, asc, eq, inArray, isNotNull, isNull, sql } from "drizzle-orm";
 
 import {
   excludeTestReservations,
@@ -104,7 +104,8 @@ export async function buildReservationSnapshot(
     })
     .from(payments)
     .innerJoin(reservations, eq(reservations.id, payments.reservationId))
-    .where(ofReservation)
+    // A payment recorded by hand and cancelled never was one.
+    .where(and(ofReservation, isNull(payments.cancelledAt)))
     .orderBy(asc(payments.createdAt), asc(payments.id));
 
   const disputes = await db

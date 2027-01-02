@@ -1160,7 +1160,7 @@ describe(
       assert.equal(await approvalCount(), asked + 1, "only the yen that fits was asked");
     });
 
-    test("a key that may write payments but not read reservations sees the booking's number, not its link, as delete_payment shows it", async () => {
+    test("a key that may write payments but not read reservations sees the booking's number, not its link, as cancel_payment shows it", async () => {
       const authorization = await key({ ...WRITE, reservations: "none" });
       const { id, number } = await reservation();
       const paid = await payment(id, { amount: "80.00" });
@@ -1168,7 +1168,7 @@ describe(
 
       for (const [name, args] of [
         ["record_refund", { paymentId: paid, amount: "10.00", method: "cash" }],
-        ["delete_payment", { paymentId: removable }],
+        ["cancel_payment", { paymentId: removable, reason: "Entered twice" }],
       ] as const) {
         const asked = approval(await mcpCall(authorization, name, args));
         assert.equal(

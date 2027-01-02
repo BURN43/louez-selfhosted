@@ -107,7 +107,7 @@ export const HEADLINES = {
   recordRefund: {},
   /** A payment taken online refunded through Stripe. */
   refundOnline: {},
-  deletePayment: {},
+  cancelPayment: {},
   removeMember: {},
   cancelInvitation: {},
   /** Both flags may be sent with nothing short: the stock and the buffer cover it. */
@@ -185,10 +185,12 @@ export const FACTS = {
   /** Money leaves the store's Stripe balance; the platform fee on that part is returned. */
   leavesStripeBalance: {},
   /** "Rental: €80.00 · Cash" */
-  deleted: { type: choiceOf("paymentType"), amount: MONEY, method: choiceOf("paymentMethod") },
+  cancelled: { type: choiceOf("paymentType"), amount: MONEY, method: choiceOf("paymentMethod") },
   /** "Recorded on Nov 12, 2026 at 4:30 PM" */
   recordedOn: { at: DATE_TIME },
-  /** It leaves the booking's balance and the store's figures. */
+  /** "Reason: entered twice" */
+  cancelReason: { reason: TEXT },
+  /** It leaves the booking's balance and the store's figures; its row stays. */
   leavesBalance: {},
   /** "Lucas Bernard · lucas.bernard@example.com" */
   member: { name: TEXT, email: TEXT },

@@ -161,7 +161,7 @@ export const reservationAnalyticsActions = {
   viewAsCustomer: "view_as_customer",
   requestPayment: "request_payment",
   recordPayment: "record_payment",
-  deletePayment: "delete_payment",
+  cancelPayment: "cancel_payment",
   returnDeposit: "return_deposit",
   recordDamage: "record_damage",
   createDepositHold: "create_deposit_hold",

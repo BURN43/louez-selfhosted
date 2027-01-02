@@ -873,7 +873,10 @@ export async function getReservation(
           stripeCheckoutSessionId: true,
           stripeAccountId: true,
           sessionSettledAt: true,
+          cancelledAt: true,
+          cancellationReason: true,
         },
+        with: { cancelledByUser: { columns: { name: true, email: true } } },
       },
       // The documents as generated: a signed version is in `signedDocuments`.
       documents: {
@@ -982,6 +985,18 @@ export async function getReservation(
     rentalPaid: rentalPaidOf(row.payments, currency),
     currency,
     insuredProductIds: insured.map((mapping) => mapping.productId),
+    payments: row.payments.map(
+      ({ cancelledAt, cancellationReason, cancelledByUser, ...payment }) => ({
+        ...payment,
+        cancellation: cancelledAt
+          ? {
+              at: cancelledAt,
+              by: cancelledByUser?.name || cancelledByUser?.email || null,
+              reason: cancellationReason,
+            }
+          : null,
+      }),
+    ),
     items: row.items.map((item) => ({
       ...item,
       selectedAttributes: item.selectedAttributes ?? null,
@@ -1041,7 +1056,11 @@ function withoutCustomer(reservation: Reservation): Reservation {
   return {
     ...reservation,
     internalNotes: null,
-    payments: reservation.payments.map((payment) => ({ ...payment, notes: null })),
+    payments: reservation.payments.map((payment) => ({
+      ...payment,
+      notes: null,
+      cancellation: payment.cancellation && { ...payment.cancellation, reason: null },
+    })),
     customerId: null,
     customer: null,
     billingSnapshot: null,

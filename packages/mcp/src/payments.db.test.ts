@@ -36,13 +36,13 @@ mock.module(apiDependencyUrl("@louez/auth"), {
 
 // The three payment writes as a connected assistant calls them: through the
 // real MCP handler, with an API key, on a database. record_payment,
-// record_deposit_return and delete_payment: what each previews and binds its
+// record_deposit_return and cancel_payment: what each previews and binds its
 // approval to (the key's owner approves it through the dashboard's RPC
 // handler with their session, as the approval's page does), what it writes (the payment through the app's writer, in the
 // tool's transaction, and the billing mark), what it leaves alone (no history
 // line), each refusal with its message, and who may call them. On the REST
 // API, the transport's guards on their routes: the path names the record, a
-// body in another content type than JSON is refused, a deletion takes none.
+// body in another content type than JSON is refused.
 // An id sent in another case is written as stored.
 //
 // The app's writer adds the billing facts (currency, gross, insurance share):
@@ -57,6 +57,7 @@ process.env.BILLING_SERVICE_URL = "http://localhost:3100";
 const OWNER = "pw_owner_user_000001";
 const MEMBER = "pw_member_user_00001";
 const STORE = "pw_store_a_000000001";
+const REASON = "Entered twice";
 const OTHER_STORE = "pw_store_b_000000001";
 const CUSTOMER = "pw_customer_00000001";
 const SETTINGS = {
@@ -582,11 +583,11 @@ describe("payment writes through MCP (database)", { skip: skipWithoutTestDatabas
       ],
       required: ["amount", "method", "reservationId"],
     });
-    assert.deepEqual(shape("delete_payment"), {
-      title: "Delete Payment",
+    assert.deepEqual(shape("cancel_payment"), {
+      title: "Cancel Payment",
       annotations: { ...additive, destructiveHint: true },
-      arguments: ["confirmationToken", "idempotencyKey", "paymentId"],
-      required: ["paymentId"],
+      arguments: ["confirmationToken", "idempotencyKey", "paymentId", "reason"],
+      required: ["paymentId", "reason"],
     });
 
     // A connection that only reads payments sees list_payments alone.
@@ -594,7 +595,7 @@ describe("payment writes through MCP (database)", { skip: skipWithoutTestDatabas
       (tool) => tool.name,
     );
     assert.ok(reading.includes("list_payments"));
-    for (const name of ["record_payment", "record_deposit_return", "delete_payment"]) {
+    for (const name of ["record_payment", "record_deposit_return", "cancel_payment"]) {
       assert.ok(!reading.includes(name), `${name} is not listed`);
     }
   });
@@ -701,18 +702,18 @@ describe("payment writes through MCP (database)", { skip: skipWithoutTestDatabas
       amount: "10.00",
       method: "cash",
     });
-    await approved(authorization, "delete_payment", { paymentId: removable });
+    await approved(authorization, "cancel_payment", { paymentId: removable, reason: REASON });
     assert.ok(deposit);
 
     assert.deepEqual(await approvalProcedures(), [
-      "dashboard.payments.delete",
+      "dashboard.payments.cancel",
       "dashboard.payments.record",
       "dashboard.payments.recordDepositReturn",
     ]);
     // One row per key-less call: the call that asked, then the one that ran.
     assert.deepEqual((await operations()).map((row) => `${row.procedure} ${row.status}`).sort(), [
-      "dashboard.payments.delete failed",
-      "dashboard.payments.delete succeeded",
+      "dashboard.payments.cancel failed",
+      "dashboard.payments.cancel succeeded",
       "dashboard.payments.record failed",
       "dashboard.payments.record succeeded",
       "dashboard.payments.recordDepositReturn failed",
@@ -723,11 +724,12 @@ describe("payment writes through MCP (database)", { skip: skipWithoutTestDatabas
   test("a key whose confirmations are off still needs the person's approval before each of the three", async () => {
     const authorization = await key(WRITE, { confirmSensitive: false });
     const { id } = await reservation();
-    const deposit = await payment(id, { type: "deposit", amount: "50.00" });
+    const kept = await payment(id, { type: "damage", amount: "15.00" });
+    await payment(id, { type: "deposit", amount: "50.00" });
     const calls: Array<[string, Json]> = [
       ["record_payment", { reservationId: id, type: "rental", amount: "80.00", method: "cash" }],
       ["record_deposit_return", { reservationId: id, amount: "50.00", method: "cash" }],
-      ["delete_payment", { paymentId: deposit }],
+      ["cancel_payment", { paymentId: kept, reason: REASON }],
     ];
     for (const [name, args] of calls) {
       const before = recorded.length;
@@ -741,10 +743,10 @@ describe("payment writes through MCP (database)", { skip: skipWithoutTestDatabas
       recorded.map((row) => row.type),
       ["rental", "deposit_return"],
     );
-    assert.deepEqual(
-      (await paymentsOf(id)).map((row) => row.type),
-      ["rental", "deposit_return"],
-      "the approved deletion ran",
+    assert.equal(
+      (await paymentsOf(id)).find((row) => row.id === kept)?.status,
+      "cancelled",
+      "the approved cancellation ran",
     );
   });
 
@@ -900,15 +902,15 @@ describe("payment writes through MCP (database)", { skip: skipWithoutTestDatabas
     assert.equal(refusal(refused).code, "DEPOSIT_RETURN_EXCEEDS_BALANCE");
   });
 
-  test("delete_payment previews the row, binds its amount and status, and deletes it with the billing mark", async () => {
+  test("cancel_payment previews the row, binds its amount and status, and cancels it with its history line and the billing mark", async () => {
     const authorization = await key();
     const { id, number } = await reservation();
     const damage = await payment(id, { type: "damage", amount: "15.00" }, "card");
-    const args = { paymentId: damage };
+    const args = { paymentId: damage, reason: REASON };
 
-    const first = approval(await mcpCall(authorization, "delete_payment", args));
+    const first = approval(await mcpCall(authorization, "cancel_payment", args));
     assert.deepEqual(first.preview, {
-      summary: `Delete the damage payment of €15.00 (card) on reservation #${number}.`,
+      summary: `Cancel the damage payment of €15.00 (card) on reservation #${number}. Reason: ${REASON}`,
       details: {
         sensitive: "destructive",
         paymentId: damage,
@@ -916,9 +918,10 @@ describe("payment writes through MCP (database)", { skip: skipWithoutTestDatabas
         type: "damage",
         amount: "15.00",
         method: "card",
+        reason: REASON,
       },
     });
-    assert.equal((await paymentsOf(id)).length, 1, "the payment is still there");
+    assert.equal((await paymentsOf(id))[0]?.status, "completed", "nothing is cancelled yet");
 
     // The row's amount changed meanwhile: refused.
     await approve(first.id);
@@ -926,7 +929,7 @@ describe("payment writes through MCP (database)", { skip: skipWithoutTestDatabas
       .update(louezDb.payments)
       .set({ amount: "16.00" })
       .where(orm.eq(louezDb.payments.id, damage));
-    const amountMoved = await mcpCall(authorization, "delete_payment", {
+    const amountMoved = await mcpCall(authorization, "cancel_payment", {
       ...args,
       confirmationToken: first.id,
     });
@@ -934,31 +937,52 @@ describe("payment writes through MCP (database)", { skip: skipWithoutTestDatabas
     // another amount is another request, which this approval is not.
     assert.equal(invalid(amountMoved), "other_request");
 
+    // The reason is part of it too.
+    const otherReason = await mcpCall(authorization, "cancel_payment", {
+      ...args,
+      reason: "Another reason",
+      confirmationToken: approval(await mcpCall(authorization, "cancel_payment", args)).id,
+    });
+    assert.equal(invalid(otherReason), "other_request");
+
     // Its status changed meanwhile: refused.
-    const second = approval(await mcpCall(authorization, "delete_payment", args));
+    const second = approval(await mcpCall(authorization, "cancel_payment", args));
     await approve(second.id);
     await louezDb.db
       .update(louezDb.payments)
       .set({ status: "pending" })
       .where(orm.eq(louezDb.payments.id, damage));
-    const statusMoved = await mcpCall(authorization, "delete_payment", {
+    const statusMoved = await mcpCall(authorization, "cancel_payment", {
       ...args,
       confirmationToken: second.id,
     });
-    assert.equal(invalid(statusMoved), "state_changed");
-    assert.equal((await paymentsOf(id)).length, 1);
+    assert.equal(refusal(statusMoved).code, "PAYMENT_NOT_CANCELLABLE");
     assert.deepEqual(await marks(), []);
+    await louezDb.db
+      .update(louezDb.payments)
+      .set({ status: "completed" })
+      .where(orm.eq(louezDb.payments.id, damage));
 
-    const done = await approved(authorization, "delete_payment", args);
+    // As approved again: the same approval lets it run.
+    const done = await mcpCall(authorization, "cancel_payment", {
+      ...args,
+      confirmationToken: second.id,
+    });
     assert.deepEqual(answer(done), {
       paymentId: damage,
       reservationId: id,
       number,
       links: { dashboard: link(id) },
     });
-    assert.deepEqual(await paymentsOf(id), []);
+    const [row] = await paymentsOf(id);
+    assert.equal(row?.status, "cancelled");
+    assert.equal(row?.amount, "16.00", "its amount as recorded");
     assert.deepEqual(await marks(), [{ id, storeId: STORE, version: 1 }]);
-    assert.deepEqual(await historyOf(id), [], "no history line");
+    assert.deepEqual(await historyOf(id), [{ type: "payment_updated" }]);
+
+    // A second cancellation is refused before anyone is asked.
+    const again = await mcpCall(authorization, "cancel_payment", args);
+    assert.equal(refusal(again).code, "PAYMENT_ALREADY_CANCELLED");
   });
 
   test("a reservation or a payment the store does not have is not found, and nothing is asked", async () => {
@@ -991,11 +1015,14 @@ describe("payment writes through MCP (database)", { skip: skipWithoutTestDatabas
       );
     }
     for (const paymentId of [elsewherePayment, "pw_pay_nowhere"]) {
-      assert.deepEqual(refusal(await mcpCall(authorization, "delete_payment", { paymentId })), {
-        code: "PAYMENT_NOT_FOUND",
-        message: "Payment not found.",
-        retryable: false,
-      });
+      assert.deepEqual(
+        refusal(await mcpCall(authorization, "cancel_payment", { paymentId, reason: REASON })),
+        {
+          code: "PAYMENT_NOT_FOUND",
+          message: "Payment not found.",
+          retryable: false,
+        },
+      );
     }
     assert.deepEqual(recorded, []);
     assert.equal((await paymentsOf(elsewhere.id)).length, 1);
@@ -1105,10 +1132,12 @@ describe("payment writes through MCP (database)", { skip: skipWithoutTestDatabas
     );
 
     assert.deepEqual(
-      refusal(await mcpCall(authorization, "delete_payment", { paymentId: charged })),
+      refusal(
+        await mcpCall(authorization, "cancel_payment", { paymentId: charged, reason: REASON }),
+      ),
       refused(
-        "PAYMENT_STRIPE_NOT_DELETABLE",
-        "Cannot delete a Stripe payment. Refund it instead, from the reservation's payment history in Louez or with refund_payment.",
+        "PAYMENT_STRIPE_NOT_CANCELLABLE",
+        "Cannot cancel a Stripe payment. Refund it instead, from the reservation's payment history in Louez or with refund_payment.",
       ),
     );
 
@@ -1350,35 +1379,45 @@ describe("payment writes through MCP (database)", { skip: skipWithoutTestDatabas
     approval(await giveBack(yen.id, "2"));
   });
 
-  test("a member may record and delete; a connection that reads payments may do neither", async () => {
+  test("a member may record and cancel; a connection that reads payments may do neither", async () => {
     const member = await key(WRITE, { userId: MEMBER });
     const { id } = await reservation();
     // The member's key: the member approves, as the user it acts for.
-    const done = await approved(member, "record_payment", {
-      reservationId: id,
-      type: "rental",
-      amount: "10.00",
-      method: "card",
-    }, MEMBER);
+    const done = await approved(
+      member,
+      "record_payment",
+      {
+        reservationId: id,
+        type: "rental",
+        amount: "10.00",
+        method: "card",
+      },
+      MEMBER,
+    );
     assert.notEqual(done.isError, true, textOf(done));
     const [recordedRow] = await paymentsOf(id);
     assert.ok(recordedRow);
-    // A deletion needs the member's write permission, not delete.
-    const deleted = await approved(member, "delete_payment", { paymentId: recordedRow.id }, MEMBER);
-    assert.notEqual(deleted.isError, true, textOf(deleted));
-    assert.deepEqual(await paymentsOf(id), []);
+    // A cancellation needs the member's write permission, not delete.
+    const undone = await approved(
+      member,
+      "cancel_payment",
+      { paymentId: recordedRow.id, reason: REASON },
+      MEMBER,
+    );
+    assert.notEqual(undone.isError, true, textOf(undone));
+    assert.equal((await paymentsOf(id))[0]?.status, "cancelled");
 
     const reading = await key({ ...WRITE, payments: "read" });
     const kept = await payment(id, { type: "deposit", amount: "50.00" });
     const calls: Array<[string, Json]> = [
       ["record_payment", { reservationId: id, type: "rental", amount: "80.00", method: "cash" }],
       ["record_deposit_return", { reservationId: id, amount: "10.00", method: "cash" }],
-      ["delete_payment", { paymentId: kept }],
+      ["cancel_payment", { paymentId: kept, reason: REASON }],
     ];
     for (const [name, args] of calls) {
       assert.equal(refusal(await mcpCall(reading, name, args)).code, "PERMISSION_DENIED", name);
     }
-    assert.equal((await paymentsOf(id)).length, 1);
+    assert.equal((await paymentsOf(id)).length, 2);
   });
 
   test("without read access to reservations, the answer carries no link", async () => {
@@ -1520,7 +1559,10 @@ describe("payment writes through MCP (database)", { skip: skipWithoutTestDatabas
       operation("/reservations/{reservationId}/deposit-returns", "post"),
       documented("record_deposit_return"),
     );
-    assert.deepEqual(operation("/payments/{paymentId}", "delete"), documented("delete_payment"));
+    assert.deepEqual(
+      operation("/payments/{paymentId}/cancellation", "post"),
+      documented("cancel_payment"),
+    );
 
     const authorization = await key(WRITE, { confirmSensitive: false });
     const { id, number } = await reservation();
@@ -1573,17 +1615,20 @@ describe("payment writes through MCP (database)", { skip: skipWithoutTestDatabas
         links: { dashboard: link(id) },
       },
     );
-    const [deposit] = (await paymentsOf(id)).filter((row) => row.type === "deposit");
-    assert.ok(deposit);
-    assert.deepEqual(await confirmedRest("DELETE", `/payments/${deposit.id}`, null), {
-      paymentId: deposit.id,
-      reservationId: id,
-      number,
-      links: { dashboard: link(id) },
-    });
+    const [back] = (await paymentsOf(id)).filter((row) => row.type === "deposit_return");
+    assert.ok(back);
     assert.deepEqual(
-      (await paymentsOf(id)).map((row) => row.type),
-      ["deposit_return"],
+      await confirmedRest("POST", `/payments/${back.id}/cancellation`, { reason: REASON }),
+      {
+        paymentId: back.id,
+        reservationId: id,
+        number,
+        links: { dashboard: link(id) },
+      },
+    );
+    assert.deepEqual(
+      (await paymentsOf(id)).map((row) => `${row.type} ${row.status}`),
+      ["deposit completed", "deposit_return cancelled"],
     );
 
     // A key that reads payments may not.
@@ -1665,59 +1710,34 @@ describe("payment writes through MCP (database)", { skip: skipWithoutTestDatabas
     );
   });
 
-  test("on REST, a body in another content type than JSON is refused, and a deletion takes none", async () => {
+  test("on REST, a body in another content type than JSON is refused", async () => {
     const authorization = await key(WRITE, { confirmSensitive: false });
     const { id } = await reservation();
     const deposit = await payment(id, { type: "deposit", amount: "50.00" });
     const asked = await approvalCount();
     const routes: Array<[string, Json]> = [
-      ["payments", { type: "rental", amount: "10.00", method: "cash" }],
-      ["deposit-returns", { amount: "10.00", method: "cash" }],
+      [`/reservations/${id}/payments`, { type: "rental", amount: "10.00", method: "cash" }],
+      [`/reservations/${id}/deposit-returns`, { amount: "10.00", method: "cash" }],
+      [`/payments/${deposit}/cancellation`, { reason: REASON }],
     ];
 
     for (const [route, body] of routes) {
       for (const contentType of ["text/plain", "application/octet-stream"]) {
-        const refused = await openApiRaw(
-          "POST",
-          `/reservations/${id}/${route}`,
-          JSON.stringify(body),
-          {
-            authorization,
-            "content-type": contentType,
-          },
-        );
+        const refused = await openApiRaw("POST", route, JSON.stringify(body), {
+          authorization,
+          "content-type": contentType,
+        });
         assert.equal(refused.status, 415, `${route}, ${contentType}`);
         assert.equal(await restCode(refused), "UNSUPPORTED_MEDIA_TYPE");
       }
     }
 
-    // DELETE /payments/{paymentId} takes its input from its path alone.
-    for (const [contentType, body] of [
-      ["application/json", JSON.stringify({ paymentId: deposit })],
-      ["application/json", JSON.stringify({ reason: "mistake" })],
-      ["text/plain", "delete it"],
-    ]) {
-      const refused = await openApiRaw("DELETE", `/payments/${deposit}`, body, {
-        authorization,
-        "content-type": contentType,
-      });
-      assert.equal(refused.status, 415, `${contentType} ${body}`);
-      assert.equal(await restCode(refused), "UNSUPPORTED_MEDIA_TYPE");
-    }
     assert.deepEqual(recorded, [], "nothing written");
     assert.deepEqual(
       (await paymentsOf(id)).map((row) => row.type),
       ["deposit"],
     );
     assert.equal(await approvalCount(), asked, "nothing previewed");
-
-    // Without a body, or an empty one, it goes on to its approval: the same request, one approval.
-    for (const body of [null, ""]) {
-      const first = await openApiRaw("DELETE", `/payments/${deposit}`, body, { authorization });
-      assert.equal(first.status, 412, JSON.stringify(body));
-      assert.equal(await restCode(first), "APPROVAL_REQUIRED");
-    }
-    assert.equal(await approvalCount(), asked + 1);
   });
 
   /** The id in other letters' case: MySQL still matches it. */
@@ -1764,21 +1784,24 @@ describe("payment writes through MCP (database)", { skip: skipWithoutTestDatabas
     assert.deepEqual(await marks(), [{ id, storeId: STORE, version: 2 }]);
   });
 
-  test("a payment named in another case is deleted, and its reservation marked under its id as stored", async () => {
+  test("a payment named in another case is cancelled, and its reservation marked under its id as stored", async () => {
     const authorization = await key();
     const { id, number } = await reservation();
     const damage = await payment(id, { type: "damage", amount: "15.00" });
     const sent = otherCase(damage);
     assert.notEqual(sent, damage);
 
-    const done = await approved(authorization, "delete_payment", { paymentId: sent });
+    const done = await approved(authorization, "cancel_payment", {
+      paymentId: sent,
+      reason: REASON,
+    });
     assert.deepEqual(answer(done), {
       paymentId: damage,
       reservationId: id,
       number,
       links: { dashboard: link(id) },
     });
-    assert.deepEqual(await paymentsOf(id), []);
+    assert.equal((await paymentsOf(id))[0]?.status, "cancelled");
     assert.deepEqual(await marks(), [{ id, storeId: STORE, version: 1 }]);
   });
 
