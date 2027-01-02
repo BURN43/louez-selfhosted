@@ -2,13 +2,14 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import {
+  fromStoredRentalContract,
   missingRentalContractValues,
   rentalContractInsurance,
   rentalContractHtml,
   rentalContractPlaceholdersIn,
   withRentalContractInsurance,
 } from "./rental-contract";
-import { defaultRentalContract } from "./rental-contract-defaults";
+import { defaultRentalContract, withProductCategories } from "./rental-contract-defaults";
 
 const options = { company: "Muster Verleih, Weg 1, 12345 Ort", currency: "EUR" };
 const booking = {
@@ -101,14 +102,17 @@ test("numbers only the sections printed", () => {
 
 test("adds the texts of the categories rented, and all of them in the shop", () => {
   const template = defaultRentalContract();
-  template.additions[0]!.categoryId = "trailers";
-  template.additions[1]!.categoryId = "machines";
+  for (const addition of template.additions) addition.categoryIds = [addition.key, "both"];
   const rented = html(template, {
     ...options,
     booking: { ...booking, categoryIds: ["trailers", "other"] },
   });
   assert.match(rented, /Zusatz für Anhänger/);
   assert.doesNotMatch(rented, /Zusatz für Maschinen/);
+
+  assert.doesNotMatch(rented, /Zusatz für Fahrzeuge/);
+  const both = html(template, { ...options, booking: { ...booking, categoryIds: ["both"] } });
+  assert.match(both, /Zusatz für Fahrzeuge.*Zusatz für Anhänger.*Zusatz für Maschinen/);
 
   const shop = html(template, { ...options, booking: null });
   assert.match(shop, /Zusatz für Anhänger/);
@@ -145,4 +149,43 @@ test("a booked additional driver needs no further consent, and is named only the
   assert.match(terms(["Max Muster"]), /gebuchten Zusatzfahrer \(Max Muster\) ist die Zustimmung/);
   assert.match(terms([]), /\(Name laut Buchung\)/);
   assert.doesNotMatch(terms(null), /Zusatzfahrer/);
+});
+
+test("reads a version that named one category for each addition, or none", () => {
+  const { additions, ...template } = defaultRentalContract();
+  const old = additions.map((addition, index) => ({
+    ...addition,
+    categoryIds: undefined,
+    categoryId: index === 0 ? "cars" : null,
+  }));
+  const read = fromStoredRentalContract({ ...template, additions: old });
+  assert.deepEqual(
+    read.additions.map(({ categoryIds }) => categoryIds),
+    [["cars"], [], []],
+  );
+  assert.ok(read.additions.every((addition) => !("categoryId" in addition)));
+  const current = defaultRentalContract();
+  current.additions[0]!.categoryIds = ["a", "b"];
+  assert.deepEqual(fromStoredRentalContract(current), current);
+});
+
+test("each kind of product brings its category to the right addition", () => {
+  const additions = withProductCategories(defaultRentalContract().additions, [
+    { categoryId: "cars", assetType: "vehicle" },
+    { categoryId: "cars", assetType: "vehicle" },
+    { categoryId: "trailers", assetType: "trailer" },
+    { categoryId: "plates", assetType: "machine" },
+    { categoryId: "battery", assetType: "tool" },
+    { categoryId: "mixed", assetType: "vehicle" },
+    { categoryId: "mixed", assetType: null },
+    { categoryId: "rest", assetType: "other" },
+  ]);
+  assert.deepEqual(
+    Object.fromEntries(additions.map(({ key, categoryIds }) => [key, categoryIds])),
+    {
+      vehicles: ["cars", "mixed"],
+      trailers: ["trailers"],
+      machines: ["plates", "battery"],
+    },
+  );
 });

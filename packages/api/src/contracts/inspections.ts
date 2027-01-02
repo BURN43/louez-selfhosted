@@ -83,6 +83,12 @@ export const inspectionErrors = {
       i18nKey: "errors.invalidData",
       details: { reservationItemId },
     }),
+  /** The kilometres charged are not what the readings and the booking come to. */
+  kilometresChanged: () =>
+    apiError("CONFLICT", "INSPECTION_ITEM_INVALID", {
+      message: "The kilometres charged are not what the booking and the two readings come to.",
+      i18nKey: "errors.invalidData",
+    }),
   alreadyCompleted: (id: string) =>
     apiError("CONFLICT", "INSPECTION_ALREADY_COMPLETED", {
       message: "This inspection is already completed.",

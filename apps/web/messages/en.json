@@ -7318,8 +7318,11 @@
             "no": "no",
             "empty": "not filled in",
             "back": "Back",
-            "finish": "Finish as it is"
-          }
+            "finish": "Finish as it is",
+            "noKilometres": "Without a reading, no extra kilometres are charged."
+          },
+          "readNow": "Please read it now",
+          "assignUnits": "Assign a unit to each vehicle first: extra kilometres are counted for each vehicle."
         },
         "deposit": {
           "title": "Settle the deposit",
@@ -7337,7 +7340,8 @@
           "noPayment": "Nothing is paid out here. Record the refund in the booking.",
           "late": "Late return",
           "lateDays": "{count, plural, one {# day begun} other {# days begun}} under the contract. Tick it if you charge it.",
-          "isDamage": "This is damage (no VAT)"
+          "isDamage": "This is damage (no VAT)",
+          "noKilometres": "Extra kilometres for {name} not charged: a reading for each vehicle is needed at the handover and the return."
         },
         "checklist": {
           "title": "A checklist of its own for each kind of item",
@@ -8861,7 +8865,7 @@
         "additions": {
           "title": "Additions by category",
           "description": "Only in the contract when such an item is rented.",
-          "onlyFor": "Only for category {category}",
+          "onlyFor": "Only for: {category}",
           "noCategory": "Choose a category, or the addition is not printed"
         },
         "editor": {
@@ -8869,9 +8873,8 @@
           "heading": "Heading",
           "text": "Text",
           "textHint": "Leave an empty line for a new paragraph. Start a line with “- ” for a list.",
-          "category": "Category",
-          "chooseCategory": "Choose a category",
-          "categoryHint": "The addition is only in the contract when an item of this category is rented.",
+          "category": "Categories",
+          "categoryHint": "The addition is only in the contract when an item of one of these categories is rented.",
           "unknown": "The contract does not know these values: {names}. They are printed as written.",
           "insert": "Insert a value",
           "reset": "Reset",
@@ -12746,7 +12749,8 @@
       "assetNumber": "Item number",
       "mileageIncluded": "{km} km included",
       "mileageExtra": "each further km {price}",
-      "mileageUnlimited": "Unlimited kilometres"
+      "mileageUnlimited": "Unlimited kilometres",
+      "mileagePerDay": "{km} km per day included"
     },
     "totals": {
       "subtotalHT": "Subtotal (excl. VAT)",
@@ -14136,6 +14140,8 @@
       "seats": "Seats",
       "transmission": "Transmission",
       "fuel": "Fuel",
+      "freeKmPerDay": "Free kilometres per day",
+      "extraKmPrice": "Price per extra kilometre",
       "minimumAge": "Minimum age",
       "weight": "Weight",
       "power": "Power",
@@ -14159,7 +14165,8 @@
       "huUntil": "Roadworthiness test (HU) until",
       "inspectionUntil": "Inspection (UVV) until",
       "meter_km": "Mileage (km)",
-      "meter_h": "Operating hours"
+      "meter_h": "Operating hours",
+      "fuel": "Fuel level"
     },
     "huHint": "The last day it is valid. After that day the item cannot be handed over.",
     "checks": {
@@ -14240,6 +14247,11 @@
       "ownName": "Your own name for it",
       "ownNamePlaceholder": "Optional, e.g. “the blue one”",
       "huUntil": "Inspection until"
+    },
+    "freeKmHint": "Counts for each rental day. Left empty, no extra kilometres are charged.",
+    "mileage": {
+      "perDay": "{km} km per day included",
+      "perDayThenPrice": "{km} km per day included, each extra km {price}"
     }
   },
   "printing": {

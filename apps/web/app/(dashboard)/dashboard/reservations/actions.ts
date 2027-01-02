@@ -134,6 +134,7 @@ import type {
 } from "@louez/types";
 import {
   billingFromCustomer,
+  bookedMileageOf,
   buildCombinationKey,
   automaticDeliveryFee,
   canonicalizeAttributes,
@@ -1467,7 +1468,7 @@ export async function createManualReservation(data: CreateReservationData) {
             images: lockedProductsById.get(detail.product.id)?.images ?? [],
             combinationKey: choice.combinationKey,
             selectedAttributes: choice.selectedAttributes,
-            ...(detail.product.extra?.mileage ? { mileage: detail.product.extra.mileage } : {}),
+            ...bookedMileageOf(detail.product),
           },
         });
       }
@@ -3665,7 +3666,7 @@ export async function updateReservation(
           itemWrite.values.productSnapshot = {
             ...productSnapshot,
             images: productSnapshot.images.filter((url) => product.images?.includes(url)),
-            ...(product.extra?.mileage ? { mileage: product.extra.mileage } : {}),
+            ...bookedMileageOf(product),
           };
         }
 

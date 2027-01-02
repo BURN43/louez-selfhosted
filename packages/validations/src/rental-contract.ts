@@ -32,7 +32,7 @@ export const rentalContractTemplateSchema = z.object({
     excess: amount,
   }),
   sections: z.array(section).max(30),
-  additions: z.array(section.extend({ categoryId: z.string().max(21).nullable() })).max(10),
+  additions: z.array(section.extend({ categoryIds: z.array(z.string().max(21)).max(200) })).max(10),
 });
 export type RentalContractTemplateInput = z.infer<typeof rentalContractTemplateSchema>;
 

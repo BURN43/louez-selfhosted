@@ -7318,8 +7318,11 @@
             "no": "non",
             "empty": "non renseigné",
             "back": "Retour",
-            "finish": "Terminer ainsi"
-          }
+            "finish": "Terminer ainsi",
+            "noKilometres": "Sans relevé, aucun kilomètre supplémentaire n'est facturé."
+          },
+          "readNow": "À relever maintenant",
+          "assignUnits": "Attribuez d'abord une unité à chaque véhicule : les kilomètres supplémentaires sont comptés par véhicule."
         },
         "deposit": {
           "title": "Faire le décompte de la caution",
@@ -7337,7 +7340,8 @@
           "noPayment": "Aucun versement n'est fait ici. Enregistrez le remboursement dans la réservation.",
           "late": "Retour tardif",
           "lateDays": "{count, plural, one {# jour commencé} other {# jours commencés}} selon le contrat. Cochez si vous le facturez.",
-          "isDamage": "C'est un dommage (sans TVA)"
+          "isDamage": "C'est un dommage (sans TVA)",
+          "noKilometres": "Kilomètres supplémentaires de {name} non facturés : il faut un relevé par véhicule au départ et au retour."
         },
         "checklist": {
           "title": "Une check-list par type de matériel",
@@ -8861,7 +8865,7 @@
         "additions": {
           "title": "Ajouts par catégorie",
           "description": "Figurent dans le contrat seulement si un tel article est loué.",
-          "onlyFor": "Seulement pour la catégorie {category}",
+          "onlyFor": "Seulement pour : {category}",
           "noCategory": "Choisissez une catégorie, sinon l'ajout n'est pas imprimé"
         },
         "editor": {
@@ -8869,9 +8873,8 @@
           "heading": "Titre",
           "text": "Texte",
           "textHint": "Laissez une ligne vide pour un nouveau paragraphe. Commencez une ligne par « - » suivi d'une espace pour une liste.",
-          "category": "Catégorie",
-          "chooseCategory": "Choisir une catégorie",
-          "categoryHint": "L'ajout figure dans le contrat seulement si un article de cette catégorie est loué.",
+          "category": "Catégories",
+          "categoryHint": "L'ajout figure dans le contrat seulement si un article de l'une de ces catégories est loué.",
           "unknown": "Le contrat ne connaît pas ces valeurs : {names}. Elles sont imprimées telles quelles.",
           "insert": "Insérer une valeur",
           "reset": "Réinitialiser",
@@ -12746,7 +12749,8 @@
       "assetNumber": "Numéro d'article",
       "mileageIncluded": "{km} km inclus",
       "mileageExtra": "chaque km supplémentaire {price}",
-      "mileageUnlimited": "Kilométrage illimité"
+      "mileageUnlimited": "Kilométrage illimité",
+      "mileagePerDay": "{km} km inclus par jour"
     },
     "totals": {
       "subtotalHT": "Sous-total HT",
@@ -14136,6 +14140,8 @@
       "seats": "Places",
       "transmission": "Boîte de vitesses",
       "fuel": "Carburant",
+      "freeKmPerDay": "Kilomètres inclus par jour",
+      "extraKmPrice": "Prix du kilomètre supplémentaire",
       "minimumAge": "Âge minimum",
       "weight": "Poids",
       "power": "Puissance",
@@ -14159,7 +14165,8 @@
       "huUntil": "Contrôle technique (HU) jusqu’au",
       "inspectionUntil": "Contrôle (UVV) jusqu’au",
       "meter_km": "Kilométrage",
-      "meter_h": "Heures de fonctionnement"
+      "meter_h": "Heures de fonctionnement",
+      "fuel": "Niveau de carburant"
     },
     "huHint": "Le dernier jour de validité. Après ce jour, la remise est bloquée.",
     "checks": {
@@ -14240,6 +14247,11 @@
       "ownName": "Votre nom pour lui",
       "ownNamePlaceholder": "Facultatif, par ex. « le bleu »",
       "huUntil": "Contrôle jusqu’au"
+    },
+    "freeKmHint": "Compte pour chaque jour de location. Sans valeur, aucun kilomètre supplémentaire n'est facturé.",
+    "mileage": {
+      "perDay": "{km} km inclus par jour",
+      "perDayThenPrice": "{km} km inclus par jour, chaque km supplémentaire {price}"
     }
   },
   "printing": {

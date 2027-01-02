@@ -7317,8 +7317,11 @@
             "no": "아니요",
             "empty": "미기재",
             "back": "뒤로",
-            "finish": "이대로 완료"
-          }
+            "finish": "이대로 완료",
+            "noKilometres": "주행 거리를 기록하지 않으면 초과 주행거리가 청구되지 않습니다."
+          },
+          "readNow": "지금 확인해 주세요",
+          "assignUnits": "먼저 각 차량에 개별 장비를 지정해 주세요. 초과 주행거리는 차량별로 계산됩니다."
         },
         "deposit": {
           "title": "보증금 정산",
@@ -7336,7 +7339,8 @@
           "noPayment": "여기서는 지급이 이루어지지 않습니다. 환불은 예약에 기록해 주세요.",
           "late": "반납 지연",
           "lateDays": "계약에 따라 {count, plural, other {#일}}. 청구하려면 선택하세요.",
-          "isDamage": "손해입니다 (부가세 없음)"
+          "isDamage": "손해입니다 (부가세 없음)",
+          "noKilometres": "{name}의 초과 주행거리가 계산되지 않았습니다. 인도와 반납 시 차량별 주행 거리가 필요합니다."
         },
         "checklist": {
           "title": "장비 종류별 체크리스트",
@@ -8861,7 +8865,7 @@
         "additions": {
           "title": "카테고리별 추가 조항",
           "description": "해당 품목을 대여할 때만 계약서에 들어갑니다.",
-          "onlyFor": "{category} 카테고리에만 적용",
+          "onlyFor": "적용 대상: {category}",
           "noCategory": "카테고리를 선택하지 않으면 추가 조항이 인쇄되지 않습니다"
         },
         "editor": {
@@ -8870,8 +8874,7 @@
           "text": "본문",
           "textHint": "새 단락을 만들려면 한 줄을 비워 두세요. 목록을 만들려면 줄을 ‘- ’로 시작하세요.",
           "category": "카테고리",
-          "chooseCategory": "카테고리 선택",
-          "categoryHint": "이 카테고리의 품목을 대여할 때만 추가 조항이 계약서에 들어갑니다.",
+          "categoryHint": "이 카테고리 중 하나의 품목을 대여할 때만 추가 조항이 계약서에 들어갑니다.",
           "unknown": "계약서에서 알 수 없는 값입니다: {names}. 적힌 그대로 인쇄됩니다.",
           "insert": "값 삽입",
           "reset": "재설정",
@@ -12746,7 +12749,8 @@
       "assetNumber": "물품 번호",
       "mileageIncluded": "{km} km 포함",
       "mileageExtra": "추가 1 km당 {price}",
-      "mileageUnlimited": "주행 거리 무제한"
+      "mileageUnlimited": "주행 거리 무제한",
+      "mileagePerDay": "하루 {km} km 무료"
     },
     "totals": {
       "subtotalHT": "소계(VAT 별도)",
@@ -14136,6 +14140,8 @@
       "seats": "좌석",
       "transmission": "변속기",
       "fuel": "연료",
+      "freeKmPerDay": "하루 무료 주행거리",
+      "extraKmPrice": "초과 1km당 요금",
       "minimumAge": "최소 연령",
       "weight": "무게",
       "power": "출력",
@@ -14159,7 +14165,8 @@
       "huUntil": "차량 검사 (HU) 유효일",
       "inspectionUntil": "점검 (UVV) 유효일",
       "meter_km": "주행 거리 (km)",
-      "meter_h": "가동 시간"
+      "meter_h": "가동 시간",
+      "fuel": "연료 잔량"
     },
     "huHint": "마지막 유효일입니다. 이후에는 인도가 차단됩니다.",
     "checks": {
@@ -14240,6 +14247,11 @@
       "ownName": "나만의 이름",
       "ownNamePlaceholder": "선택 사항, 예: 파란 것",
       "huUntil": "검사 유효일"
+    },
+    "freeKmHint": "대여일마다 적용됩니다. 비워 두면 초과 주행거리가 청구되지 않습니다.",
+    "mileage": {
+      "perDay": "하루 {km} km 무료",
+      "perDayThenPrice": "하루 {km} km 무료, 초과 1km당 {price}"
     }
   },
   "printing": {

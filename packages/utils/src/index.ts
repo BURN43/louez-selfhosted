@@ -26,6 +26,7 @@ export * from "./stock-capacity";
 
 // Product types, their technical details, and their units' papers and numbers
 export * from "./assets";
+export * from "./extra-kilometres";
 
 // Permissions
 export { hasPermission, type Permission, type MemberRole } from "./permissions";
@@ -114,4 +115,4 @@ export * from "./util.reservation-catch-up";
 
 // The store's rental terms: their default texts, their values, their HTML
 export * from "./rental-contract";
-export { defaultRentalContract } from "./rental-contract-defaults";
+export { defaultRentalContract, withProductCategories } from "./rental-contract-defaults";

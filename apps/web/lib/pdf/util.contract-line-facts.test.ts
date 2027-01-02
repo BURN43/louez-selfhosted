@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { mileageLine, unitFactsLine } from "./util.contract-line-facts";
+import { mileageAllowanceLine, mileageLine, unitFactsLine } from "./util.contract-line-facts";
 
 const labels = {
   assetNumber: "Artikelnummer",
@@ -18,9 +18,10 @@ test("a unit is named by the numbers it has, and only those", () => {
   assert.equal(unitFactsLine({ assetNumber: " " }, labels), "");
 });
 
-test("a mileage package says what is included and what each further kilometre costs", () => {
+test("a mileage package or a vehicle says what is included and what each further kilometre costs", () => {
   const t = {
     mileageUnlimited: "Kilometer unbegrenzt",
+    mileagePerDay: "{km} km pro Tag frei",
     mileageIncluded: "{km} km enthalten",
     mileageExtra: "jeder weitere km {price}",
   };
@@ -33,5 +34,14 @@ test("a mileage package says what is included and what each further kilometre co
   assert.equal(
     mileageLine({ includedKm: null, extraKmPrice: null }, t, format),
     "Kilometer unbegrenzt",
+  );
+  const allowance = { kmPerDay: 150, extraKmPrice: "0.25" };
+  assert.equal(
+    mileageAllowanceLine(allowance, t, format),
+    "150 km pro Tag frei, jeder weitere km 0.25 €",
+  );
+  assert.equal(
+    mileageAllowanceLine({ ...allowance, extraKmPrice: null }, t, format),
+    "150 km pro Tag frei",
   );
 });

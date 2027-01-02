@@ -10,12 +10,19 @@ import { useNow, useTranslations } from "next-intl";
 
 import type { RepairDowntimeSuggestion } from "@louez/api/contracts/inspections";
 import type { InspectionPoint } from "@louez/api/services/inspection-checklists";
-import type { ConditionRating, InspectionType } from "@louez/types";
+import type { AssetType, ConditionRating, InspectionType } from "@louez/types";
 import { Badge, Button, Textarea, toastManager } from "@louez/ui";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@louez/ui";
 import { Kbd } from "@louez/ui/components/kbd";
 import { useCopyToClipboard } from "@louez/ui/hooks/use-copy-to-clipboard";
-import { cn, formatCurrency, meterUnitNamed } from "@louez/utils";
+import {
+  cn,
+  extraKilometres,
+  formatCurrency,
+  meterUnitNamed,
+  type MileageLine,
+  type MileageReading,
+} from "@louez/utils";
 
 import type { ShownDefect } from "@/components/dashboard/defects/defect-list";
 import { PhoneActionBar } from "@/components/dashboard/phone/phone-action-bar";
@@ -38,10 +45,9 @@ import { formatReading } from "@/lib/utils/util.reading";
 import { useLeaveGuard } from "@/hooks/use-leave-guard";
 
 import { ReadingSection } from "../../../reservation-reading-sections";
-import type { BookedMileage } from "../../../edit/utils/extra-km";
 import { useCounterFormat } from "../../../use-counter-format";
 import { formatAmountInput } from "../../../util.payment-amount-input";
-import { damageRowsOf, extraKmOf, startedDaysLate } from "../util.return-deductions";
+import { damageRowsOf, startedDaysLate } from "../util.return-deductions";
 import { type DepartureState, DepartureStateStrip } from "./departure-state";
 import { QuickConditionSelector, quickToFullCondition } from "./condition-selector";
 import { type DepositDeduction, InspectionDeposit, keptDeductions } from "./inspection-deposit";
@@ -69,6 +75,7 @@ interface ReservationItem {
     id: string;
     name: string;
     images: string[];
+    assetType?: AssetType | null;
   };
   /** On a return, what the departure inspection recorded. */
   departure?: DepartureState;
@@ -78,6 +85,8 @@ interface ReservationItem {
   defects?: ShownDefect[];
   /** What its meter last showed, on a pickup. */
   lastReading?: string | null;
+  /** Kilometres past the ones included are charged: without its meter read, they cannot be. */
+  chargesKilometres?: boolean;
 }
 
 interface InspectionWizardProps {
@@ -94,8 +103,8 @@ interface InspectionWizardProps {
   cleaningFee?: string | null;
   /** What it charges for each day begun of a late return; null when it does not say. */
   lateFee?: string | null;
-  /** The booked mileage package, when it has an end. */
-  mileage?: BookedMileage | null;
+  /** Its booked kilometres are charged past what is included. */
+  mileage?: { lines: MileageLine[]; days: number } | null;
   /** A German store charges damage apart from services: each amount says which it is. */
   asksKind?: boolean;
   /** When the pickup or the return is planned. */
@@ -105,6 +114,9 @@ interface InspectionWizardProps {
   readOnly?: boolean;
   initialInspections?: Record<string, Pick<ItemInspection, "condition" | "notes" | "photos">>;
 }
+
+const isKilometrePoint = ({ fieldType, numberUnit }: InspectionPoint) =>
+  fieldType === "number" && meterUnitNamed(numberUnit) === "km";
 
 /** The camera as a button of its own on a phone, as tall as the states beside it. */
 const PHONE_BUTTON_ON_PHONE =
@@ -307,6 +319,8 @@ function ItemRow({
       ) : null}
       {readOnly ? null : (
         <InspectionPoints
+          needsUnits={Boolean(item.chargesKilometres) && item.quantity > 1}
+          isVehicle={item.product.assetType === "vehicle"}
           points={item.points ?? []}
           values={inspection.points}
           departure={item.departure?.points}
@@ -495,16 +509,32 @@ export function InspectionWizard({
   );
 
   const suggestedAmount = (amount: number) => formatAmountInput(amount, intl, 2);
-  const extraKm = extraKmOf(
-    mileage,
-    items.map((item) => {
-      const point = item.points?.find(({ numberUnit }) => meterUnitNamed(numberUnit) === "km");
-      const end =
-        point && toFieldValue(point, inspections.get(item.id)?.points[point.id]).numberValue;
-      const start = item.departure?.kilometres;
-      return { start: start ? Number(start) : null, end: end ?? null };
-    }),
-  );
+  const readings = items.map((item): MileageReading => {
+    const point = item.points?.find(isKilometrePoint);
+    const end =
+      point && toFieldValue(point, inspections.get(item.id)?.points[point.id]).numberValue;
+    const start = item.departure?.kilometres;
+    return {
+      key: item.id,
+      lineId: item.reservationItemId,
+      quantity: item.quantity,
+      start: start ? Number(start) : null,
+      end: end ?? null,
+    };
+  });
+  const extraKm = mileage ? extraKilometres({ ...mileage, readings }) : [];
+  const nameOf = (item: ReservationItem) =>
+    [item.product.name, item.unitIdentifier].filter(Boolean).join(" · ");
+  /** Said where the amount would stand: these kilometres were not counted. */
+  const uncounted = mileage
+    ? items.filter((item, index) => {
+        const reading = readings[index];
+        return (
+          item.chargesKilometres &&
+          (item.quantity > 1 || !reading || reading.start === null || reading.end === null)
+        );
+      })
+    : [];
   const daysLate = type === "return" && dueAt ? startedDaysLate(dueAt, now) : 0;
   /** What the findings suggest keeping, as the team changed it, then what it added. */
   const deductions: DepositDeduction[] = deposit
@@ -536,26 +566,41 @@ export function InspectionWizard({
               },
             ]
           : []),
-        ...(extraKm && mileage
-          ? [
-              {
-                key: "km",
-                label: tExtraKm("lineName", {
-                  extra: formatReading(extraKm.extraKm, null, intl),
-                  price: formatCurrency(mileage.extraKmPrice, currency, intl),
-                }),
-                hint: tExtraKm("lineDescription", {
-                  start: formatReading(extraKm.start, null, intl),
-                  end: formatReading(extraKm.end, null, intl),
-                  km: mileage.includedKm,
-                }),
-                amount: suggestedAmount(extraKm.amount),
-                isKept: true,
-                isOwn: false,
-                kind: "service" as const,
-              },
-            ]
-          : []),
+        ...extraKm.flatMap((row) => {
+          const item = items.find(({ id }) => id === row.key);
+          if (!item) return [];
+          const label = tExtraKm("lineName", {
+            extra: formatReading(row.extraKm, null, intl),
+            price: formatCurrency(row.price, currency, intl),
+          });
+          const key = `km:${row.key}`;
+          const amount = suggestedAmount(row.amount);
+          const typed = deductionEdits[key]?.amount;
+          return [
+            {
+              key,
+              label: items.length > 1 ? `${nameOf(item)}: ${label}` : label,
+              hint: tExtraKm("lineDescription", {
+                start: formatReading(row.start, null, intl),
+                end: formatReading(row.end, null, intl),
+                km: formatReading(row.includedKm, null, intl),
+              }),
+              amount,
+              isKept: true,
+              isOwn: false,
+              kind: "service" as const,
+              // An amount the team typed is its own decision, not the count.
+              ...(typed === undefined || typed === amount
+                ? {
+                    mileageOf: {
+                      reservationItemId: item.reservationItemId,
+                      productUnitId: item.productUnitId,
+                    },
+                  }
+                : {}),
+            },
+          ];
+        }),
         ...damageRowsOf(
           items.map((item) => ({
             id: item.id,
@@ -586,13 +631,21 @@ export function InspectionWizard({
       (point) => !isPointFilled(point, inspections.get(item.id)?.points[point.id]),
     );
     const isTickable = ({ fieldType }: InspectionPoint) => fieldType === "checkbox";
-    return open.length > 0
+    const warning = !item.chargesKilometres
+      ? null
+      : item.quantity > 1
+        ? t("points.assignUnits")
+        : open.some(isKilometrePoint)
+          ? t("points.open.noKilometres")
+          : null;
+    return open.length > 0 || warning
       ? [
           {
             id: item.id,
             name: [item.product.name, item.unitIdentifier].filter(Boolean).join(" · "),
             unticked: open.filter(isTickable).map(({ name }) => name),
             empty: open.filter((point) => !isTickable(point)).map(({ name }) => name),
+            warning,
             required: open.filter(({ isRequired }) => isRequired).length,
           },
         ]
@@ -687,7 +740,6 @@ export function InspectionWizard({
       return;
     }
     setIsSubmitting(true);
-    let drafted = false;
 
     try {
       const itemsData = Array.from(inspections, ([id, inspection]) => ({
@@ -719,7 +771,6 @@ export function InspectionWizard({
         items: itemsData,
         depositDeductions: keptDeductions(deductions),
       });
-      drafted = true;
 
       const { repairDowntimeSuggestion: suggestion } = await completeInspection({
         inspectionId,
@@ -751,8 +802,9 @@ export function InspectionWizard({
     } catch (error) {
       console.error("Inspection error:", error);
       toastManager.add({ title: t("wizard.inspectionError"), type: "error" });
-      // The draft exists: the page then offers to finish it, as a second try would be refused.
-      if (drafted) router.refresh();
+      // With the draft there, the page offers to finish it. Refused, it reads the booking again:
+      // an extension since then changes the kilometres included.
+      router.refresh();
     } finally {
       setIsSubmitting(false);
     }
@@ -932,6 +984,7 @@ export function InspectionWizard({
             customerName={customerName}
             currency={currency}
             deductions={deductions}
+            notes={uncounted.map((item) => t("deposit.noKilometres", { name: nameOf(item) }))}
             asksKind={asksKind}
             onChange={(key, patch) =>
               setDeductionEdits((edits) => ({ ...edits, [key]: { ...edits[key], ...patch } }))

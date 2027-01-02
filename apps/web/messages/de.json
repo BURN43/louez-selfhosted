@@ -7179,8 +7179,11 @@
             "no": "nein",
             "empty": "ohne Angabe",
             "back": "Zurück",
-            "finish": "So abschließen"
-          }
+            "finish": "So abschließen",
+            "noKilometres": "Ohne Kilometerstand werden keine Mehrkilometer berechnet."
+          },
+          "readNow": "Bitte ablesen",
+          "assignUnits": "Bitte erst jedem Fahrzeug ein Gerät zuweisen: Mehrkilometer werden je Fahrzeug berechnet."
         },
         "deposit": {
           "title": "Kaution abrechnen",
@@ -7198,7 +7201,8 @@
           "noPayment": "Hier wird nichts ausgezahlt. Die Rückzahlung tragen Sie in der Buchung ein.",
           "late": "Verspätete Rückgabe",
           "lateDays": "{count, plural, one {# angefangener Tag} other {# angefangene Tage}} laut Vertrag. Haken setzen, wenn Sie es berechnen.",
-          "isDamage": "Das ist ein Schaden (ohne Umsatzsteuer)"
+          "isDamage": "Das ist ein Schaden (ohne Umsatzsteuer)",
+          "noKilometres": "Mehrkilometer für {name} nicht berechnet: Es fehlt ein Kilometerstand je Fahrzeug bei Übergabe und Rückgabe."
         },
         "checklist": {
           "title": "Für jede Geräteart eine eigene Checkliste",
@@ -8861,7 +8865,7 @@
         "additions": {
           "title": "Zusätze je Kategorie",
           "description": "Stehen nur im Vertrag, wenn so ein Artikel gemietet wird.",
-          "onlyFor": "Nur bei Kategorie {category}",
+          "onlyFor": "Nur bei: {category}",
           "noCategory": "Kategorie wählen, sonst wird der Zusatz nicht gedruckt"
         },
         "editor": {
@@ -8869,9 +8873,8 @@
           "heading": "Überschrift",
           "text": "Text",
           "textHint": "Leere Zeile für einen neuen Absatz. „- “ am Zeilenanfang für eine Liste.",
-          "category": "Kategorie",
-          "chooseCategory": "Kategorie wählen",
-          "categoryHint": "Der Zusatz steht nur im Vertrag, wenn ein Artikel aus dieser Kategorie gemietet wird.",
+          "category": "Kategorien",
+          "categoryHint": "Der Zusatz steht nur im Vertrag, wenn ein Artikel aus einer dieser Kategorien gemietet wird.",
           "unknown": "Diese Werte kennt der Vertrag nicht: {names}. Sie werden so gedruckt, wie sie dastehen.",
           "insert": "Wert einsetzen",
           "reset": "Zurücksetzen",
@@ -12746,7 +12749,8 @@
       "assetNumber": "Artikelnummer",
       "mileageIncluded": "{km} km enthalten",
       "mileageExtra": "jeder weitere km {price}",
-      "mileageUnlimited": "Kilometer unbegrenzt"
+      "mileageUnlimited": "Kilometer unbegrenzt",
+      "mileagePerDay": "{km} km pro Tag frei"
     },
     "totals": {
       "subtotalHT": "Zwischensumme (netto)",
@@ -14136,6 +14140,8 @@
       "seats": "Sitzplätze",
       "transmission": "Getriebe",
       "fuel": "Kraftstoff",
+      "freeKmPerDay": "Freikilometer pro Tag",
+      "extraKmPrice": "Preis je weiterem Kilometer",
       "minimumAge": "Mindestalter",
       "weight": "Gewicht",
       "power": "Leistung",
@@ -14159,7 +14165,8 @@
       "huUntil": "TÜV/HU bis",
       "inspectionUntil": "Prüfung (UVV) bis",
       "meter_km": "Kilometerstand",
-      "meter_h": "Betriebsstunden"
+      "meter_h": "Betriebsstunden",
+      "fuel": "Tankfüllung"
     },
     "huHint": "Letzter gültiger Tag. Danach ist die Übergabe gesperrt.",
     "checks": {
@@ -14240,6 +14247,11 @@
       "ownName": "Eigene Bezeichnung",
       "ownNamePlaceholder": "Freiwillig, z. B. „der Blaue“",
       "huUntil": "TÜV bis"
+    },
+    "freeKmHint": "Zählt für jeden Miettag. Ohne Angabe werden keine Mehrkilometer berechnet.",
+    "mileage": {
+      "perDay": "{km} km pro Tag frei",
+      "perDayThenPrice": "{km} km pro Tag frei, jeder weitere km {price}"
     }
   },
   "printing": {

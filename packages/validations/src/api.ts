@@ -170,6 +170,10 @@ export const storefrontCartLineResolutionSchema = z.discriminatedUnion("status",
     pricingKind: z.enum(["duration", "fixed"]),
     stockKind: stockKindSchema,
     deliveryMode: productDeliveryModeSchema,
+    /** The kilometres a vehicle's rent includes each day; null when it states none. */
+    mileageAllowance: z
+      .object({ kmPerDay: z.number(), extraKmPrice: z.string().nullable() })
+      .nullable(),
     required: z.boolean(),
     requiredQuantity: z.number().nullable(),
     /** Units an extra books, set by its rules (0: it leaves the cart); null for a product. */

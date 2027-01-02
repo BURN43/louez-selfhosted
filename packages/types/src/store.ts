@@ -1,5 +1,5 @@
 import type { CustomerFormLayout, CustomerProfileSettings } from "./customer";
-import type { ExtraMileage } from "./extra";
+import type { ExtraMileage, MileageAllowance } from "./extra";
 import type { AppliedProductPromotion } from "./product-promotion";
 import type { EmailDesign, EmailDocument, StoreEmail } from "./email-document";
 import { AUTO_SENT_DOCUMENT_TYPES, type AutoSentDocumentType } from "./reservation-document";
@@ -686,6 +686,8 @@ export interface ProductSnapshot {
   selectedAttributes?: UnitAttributes | null;
   /** A mileage package's terms as they were booked. */
   mileage?: ExtraMileage | null;
+  /** The kilometres the rent of a vehicle included when it was booked. */
+  mileageAllowance?: MileageAllowance | null;
 }
 
 // ============================================================================

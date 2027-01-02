@@ -4,14 +4,21 @@ import {
   db,
   documents,
   lockStoreRow,
+  productCategories,
+  products,
   reservations,
   stores,
   type Transaction,
 } from "@louez/db";
 import type { RentalContractTemplate, StoreSettings } from "@louez/types";
-import { defaultRentalContract, rentalContractHtml } from "@louez/utils";
+import {
+  defaultRentalContract,
+  fromStoredRentalContract,
+  rentalContractHtml,
+  withProductCategories,
+} from "@louez/utils";
 import { DEFAULT_CANCELLATION_POLICY, type RentalContractTemplateInput } from "@louez/validations";
-import { and, eq, inArray, isNotNull, isNull, notExists } from "drizzle-orm";
+import { and, eq, inArray, isNotNull, isNull, ne, notExists } from "drizzle-orm";
 import { nanoid } from "nanoid";
 
 import { platformErrors } from "../platform/errors";
@@ -37,18 +44,39 @@ export async function readRentalContract(
     .select({ content: contractTemplates.content })
     .from(contractTemplates)
     .where(and(eq(contractTemplates.id, templateId), eq(contractTemplates.storeId, storeId)));
-  return row?.content ?? null;
+  return row ? fromStoredRentalContract(row.content) : null;
 }
 
-/** What the settings page edits: the terms in force, or the default ones before a first save. */
+/** The default additions, each for the categories whose products ask for it. */
+async function suggestedAdditions(storeId: string) {
+  const rows = await db
+    .selectDistinct({ categoryId: productCategories.categoryId, assetType: products.assetType })
+    .from(productCategories)
+    .innerJoin(products, eq(products.id, productCategories.productId))
+    .where(and(eq(products.storeId, storeId), ne(products.status, "archived")));
+  return withProductCategories(defaultRentalContract().additions, rows);
+}
+
+/**
+ * What the settings page edits: the terms in force, or the default ones
+ * before a first save. Terms saved before an addition existed list it
+ * switched off: nothing prints until the store saves it.
+ */
 export async function getRentalContractDraft(store: {
   id: string;
   settings: StoreSettings | null;
   contractTemplateId: string | null;
 }): Promise<{ template: RentalContractTemplate; isActive: boolean }> {
   const saved = await readRentalContract(store.id, store.contractTemplateId);
-  if (saved) return { template: saved, isActive: true };
-  const template = defaultRentalContract();
+  const suggested = await suggestedAdditions(store.id);
+  if (saved) {
+    const additions = suggested.map(
+      (addition) =>
+        saved.additions.find(({ key }) => key === addition.key) ?? { ...addition, enabled: false },
+    );
+    return { template: { ...saved, additions }, isActive: true };
+  }
+  const template = { ...defaultRentalContract(), additions: suggested };
   const policy = store.settings?.cancellationPolicy;
   if (policy?.enabled) {
     template.values.freeCancellationHours = policy.freeCancellationHours ?? null;
@@ -115,14 +143,14 @@ async function addVersion(
   await writeTermsPage(tx, store.id, content, store.currency);
 }
 
-/** Only the sections the contract knows, in their order, with a category of the store. */
+/** Only the sections the contract knows, in their order, with categories of the store. */
 async function checkedContent(
   tx: Transaction,
   storeId: string,
   input: RentalContractTemplateInput,
 ): Promise<RentalContractTemplate> {
   const defaults = defaultRentalContract();
-  const wanted = input.additions.flatMap(({ categoryId }) => (categoryId ? [categoryId] : []));
+  const wanted = input.additions.flatMap(({ categoryIds }) => categoryIds);
   const owned = new Set(
     wanted.length > 0
       ? (
@@ -147,12 +175,10 @@ async function checkedContent(
     additions: defaults.additions.map((addition) => {
       const sent = input.additions.find(({ key }) => key === addition.key);
       if (!sent) return addition;
-      const { categoryId } = sent;
       return {
         ...addition,
         ...textsOf(sent),
-        // A category deleted meanwhile leaves the addition without one.
-        categoryId: categoryId && owned.has(categoryId) ? categoryId : null,
+        categoryIds: [...new Set(sent.categoryIds)].filter((id) => owned.has(id)),
       };
     }),
   };

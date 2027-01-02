@@ -1,13 +1,13 @@
-import type { AssetType, ProductSpecs } from "@louez/types";
+import type { AssetType, MileageAllowance, ProductSpecs } from "@louez/types";
 
 /**
  * One technical detail a product can show its customers. `number` is shown
- * with its unit, `boolean` only when it applies.
+ * with its unit, `money` in the store's currency, `boolean` only when it applies.
  */
 export type SpecField = {
   key: string;
-  kind: "number" | "text" | "boolean";
-  unit?: "kg" | "cm";
+  kind: "number" | "money" | "text" | "boolean";
+  unit?: "kg" | "cm" | "km";
 };
 
 const grossWeight: SpecField = { key: "grossWeight", kind: "number", unit: "kg" };
@@ -34,6 +34,8 @@ export const SPEC_FIELDS: Record<AssetType, readonly SpecField[]> = {
     { key: "seats", kind: "number" },
     { key: "transmission", kind: "text" },
     { key: "fuel", kind: "text" },
+    { key: "freeKmPerDay", kind: "number", unit: "km" },
+    { key: "extraKmPrice", kind: "money" },
     grossWeight,
     payload,
     loadArea,
@@ -65,13 +67,33 @@ export function invalidSpecKeys(
     const value = specs?.[key]?.trim();
     if (!value) return [];
     const valid =
-      kind === "number"
+      kind === "number" || kind === "money"
         ? SPEC_NUMBER.test(value)
         : kind === "boolean"
           ? value === "true"
           : value.length <= SPEC_TEXT_MAX_LENGTH;
     return valid ? [] : [key];
   });
+}
+
+/**
+ * The kilometres a vehicle's rent includes, from its details; null when it
+ * states none. A price alone includes nothing in particular: it is no rule.
+ */
+export function mileageAllowanceOf(
+  product:
+    | { assetType?: AssetType | null; specs?: ProductSpecs | null; extra?: unknown }
+    | null
+    | undefined,
+): MileageAllowance | null {
+  if (product?.assetType !== "vehicle" || product.extra) return null;
+  const figure = (key: string) => {
+    const value = product.specs?.[key]?.trim();
+    return value && SPEC_NUMBER.test(value) ? Number(value.replace(",", ".")) : null;
+  };
+  const kmPerDay = figure("freeKmPerDay");
+  if (kmPerDay === null) return null;
+  return { kmPerDay, extraKmPrice: figure("extraKmPrice")?.toFixed(2) ?? null };
 }
 
 /** The details to store: the type's own, filled in; null when there are none. */
@@ -124,6 +146,15 @@ export const meterUnitOf = (type: AssetType | null | undefined): "km" | "h" =>
 
 /** The point of a handover that asks for the meter when no checklist does; 21 characters, as an id. */
 export const METER_POINT_ID = "inspection-meter-read";
+
+/** The point that asks for a vehicle's fuel level when no checklist does; 21 characters as well. */
+export const FUEL_POINT_ID = "inspection-fuel-level";
+
+const FUEL_NAMES =
+  /tank|fuel|kraftstoff|benzin|diesel|sprit|carburant|essence|combustible|combust[ií]vel|carburante|brandstof|paliw|топлив|燃料|燃油|油量|ガソリン|연료|주유|bahan bakar|bbm/i;
+
+/** Whether a checklist's point asks for the fuel, by its name. */
+export const isFuelPointName = (name: string): boolean => FUEL_NAMES.test(name);
 
 const METER_UNIT_NAMES: Record<"km" | "h", readonly string[]> = {
   km: ["km", "kilometer", "км", "公里"],

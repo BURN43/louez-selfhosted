@@ -3,6 +3,7 @@ import type {
   RentalContractSection,
   RentalContractTemplate,
   RentalContractValues,
+  StoredRentalContractTemplate,
 } from "@louez/types";
 
 /**
@@ -115,6 +116,17 @@ const placeholderValues = (
         : booking?.extraDrivers?.join(", ") || "Name laut Buchung",
   };
 };
+
+/** A stored version as the code reads it, whichever way it named the additions' categories. */
+export const fromStoredRentalContract = (
+  stored: StoredRentalContractTemplate,
+): RentalContractTemplate => ({
+  ...stored,
+  additions: stored.additions.map(({ categoryId, categoryIds, ...addition }) => ({
+    ...addition,
+    categoryIds: categoryIds ?? (categoryId ? [categoryId] : []),
+  })),
+});
 
 /** The names in brackets a text holds: the ones it may use, and the others. */
 export function rentalContractPlaceholdersIn(text: string): {
@@ -237,8 +249,8 @@ export function rentalContractHtml(template: RentalContractTemplate, options: Re
     .filter(
       (addition) =>
         addition.enabled &&
-        addition.categoryId !== null &&
-        (!booking || booking.categoryIds.includes(addition.categoryId)),
+        addition.categoryIds.length > 0 &&
+        (!booking || addition.categoryIds.some((id) => booking.categoryIds.includes(id))),
     )
     .map((addition) => sectionHtml(addition, addition.title, values));
   return [...sections, ...additions].join("");

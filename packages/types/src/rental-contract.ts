@@ -32,9 +32,9 @@ export interface RentalContractSection {
   enabled: boolean;
 }
 
-/** A section printed only when the booking rents something of its category. */
+/** A section printed only when the booking rents something of its categories. */
 export interface RentalContractAddition extends RentalContractSection {
-  categoryId: string | null;
+  categoryIds: string[];
 }
 
 /** The rental terms as one save stored them (`contract_templates.content`). */
@@ -42,4 +42,9 @@ export interface RentalContractTemplate {
   values: RentalContractValues;
   sections: RentalContractSection[];
   additions: RentalContractAddition[];
+}
+
+/** A stored version: the oldest hold one category for each addition, or none. */
+export interface StoredRentalContractTemplate extends Omit<RentalContractTemplate, "additions"> {
+  additions: Array<RentalContractSection & { categoryId?: string | null; categoryIds?: string[] }>;
 }

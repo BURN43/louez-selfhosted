@@ -4,7 +4,7 @@ import { useId } from "react";
 
 import { useTranslations } from "next-intl";
 
-import { METER_POINT_ID, meterUnitNamed } from "@louez/utils";
+import { cn, FUEL_POINT_ID, METER_POINT_ID, meterUnitNamed } from "@louez/utils";
 import type { InspectionPoint } from "@louez/api/services/inspection-checklists";
 import { Button, Checkbox, Input } from "@louez/ui";
 import { CheckIcon, WarningIcon } from "@louez/ui/icons";
@@ -17,6 +17,8 @@ import {
 
 import { useFormatLocale } from "@/hooks/use-format-locale";
 import { formatReading } from "@/lib/utils/util.reading";
+
+import { isVehicleReading } from "../util.meter-point";
 
 /** What was noted for a point: ticked, or a number or a text as typed. */
 export type PointValue = boolean | string;
@@ -37,7 +39,7 @@ export const toFieldValue = (point: InspectionPoint, value: PointValue | undefin
       : Number.NaN;
   return {
     templateFieldId: point.id,
-    ...(point.id === METER_POINT_ID ? { label: point.name } : {}),
+    ...(point.id === METER_POINT_ID || point.id === FUEL_POINT_ID ? { label: point.name } : {}),
     checkboxValue: point.fieldType === "checkbox" ? value === true : null,
     numberValue: Number.isNaN(number) ? null : number,
     textValue: point.fieldType === "text" && typeof value === "string" ? value.trim() : null,
@@ -52,6 +54,10 @@ export const isPointFilled = (point: InspectionPoint, value: PointValue | undefi
 
 interface InspectionPointsProps {
   points: InspectionPoint[];
+  /** A vehicle's kilometres and fuel stand out: its return is settled from them. */
+  isVehicle: boolean;
+  /** Several at once: one reading says nothing of each. */
+  needsUnits: boolean;
   values: Record<string, PointValue>;
   /** What the departure recorded, by point. */
   departure?: Record<string, PointValue>;
@@ -73,6 +79,8 @@ interface InspectionPointsProps {
 /** The checklist of one item, a line a point, and whether the item is clean. */
 export const InspectionPoints = ({
   points,
+  isVehicle,
+  needsUnits,
   values,
   departure,
   lastReading,
@@ -111,6 +119,7 @@ export const InspectionPoints = ({
           <span className="sr-only">: {itemName}</span>
         </Button>
       ) : null}
+      {needsUnits ? <p className="mb-l text-body-m text-warning-ink">{t("assignUnits")}</p> : null}
       <ul className="divide-y divide-border edge-t-s">
         {points.map((point) => {
           const fieldId = `${id}-${point.id}`;
@@ -119,6 +128,7 @@ export const InspectionPoints = ({
           const isMeter = meterUnitNamed(point.numberUnit) !== null;
           const before = typeof left === "string" && left ? left : isMeter ? lastReading : null;
           const reading = toFieldValue(point, value).numberValue;
+          const standsOut = isVehicle && isVehicleReading(point);
           const missing = showMissing && point.isRequired && !isPointFilled(point, value);
           const notes = (
             <>
@@ -140,6 +150,11 @@ export const InspectionPoints = ({
               {isMeter && before && reading !== null && reading < Number(before) ? (
                 <span role="alert" className="block text-body-s text-destructive">
                   {t("belowLast")}
+                </span>
+              ) : null}
+              {standsOut && !missing && !isPointFilled(point, value) ? (
+                <span className="block text-body-s font-regular text-warning-ink">
+                  {t("readNow")}
                 </span>
               ) : null}
               {missing ? (
@@ -176,9 +191,18 @@ export const InspectionPoints = ({
           ) : (
             <li
               key={point.id}
-              className="flex min-h-14 flex-wrap items-center justify-between gap-x-l gap-y-s py-s"
+              className={cn(
+                "flex min-h-14 flex-wrap items-center justify-between gap-x-l gap-y-s py-s",
+                standsOut && "bg-muted px-l py-m font-medium",
+              )}
             >
-              <label htmlFor={fieldId} className="min-w-0 flex-1 basis-32 text-body-m break-words">
+              <label
+                htmlFor={fieldId}
+                className={cn(
+                  "min-w-0 flex-1 basis-32 break-words",
+                  standsOut ? "text-body-l" : "text-body-m",
+                )}
+              >
                 {point.name}
                 {notes}
               </label>

@@ -36,7 +36,7 @@ import { readLetterhead } from "./letterhead";
 import { readArchivedContract } from "./stored-contract";
 import { getContractCustomerFieldLines } from "./util.contract-customer-fields";
 import { getContractItemDetailLines } from "./util.contract-item-details";
-import { mileageLine, unitFactsLine } from "./util.contract-line-facts";
+import { mileageAllowanceLine, mileageLine, unitFactsLine } from "./util.contract-line-facts";
 
 interface GenerateContractOptions {
   reservationId: string;
@@ -187,6 +187,18 @@ async function renderContractPdf(
                 {
                   id: "mileage",
                   text: mileageLine(item.mileage, translations.table, mileageFormat),
+                },
+              ]
+            : []),
+          ...(item.mileageAllowance
+            ? [
+                {
+                  id: "mileage-allowance",
+                  text: mileageAllowanceLine(
+                    item.mileageAllowance,
+                    translations.table,
+                    mileageFormat,
+                  ),
                 },
               ]
             : []),

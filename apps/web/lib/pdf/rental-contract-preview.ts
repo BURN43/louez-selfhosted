@@ -22,6 +22,9 @@ export async function renderRentalContractPreview(
   const start = new Date();
   start.setUTCHours(8, 0, 0, 0);
   const locale = resolveStoreLocale(store.settings);
+  // Three days of 40 € for each addition.
+  const dailyPrice = (40 * template.additions.length).toFixed(2);
+  const rentTotal = (120 * template.additions.length).toFixed(2);
 
   return renderToBuffer(
     GermanContractDocument({
@@ -31,9 +34,9 @@ export async function renderRentalContractPreview(
         number: "0000",
         startDate: new Date(start.getTime() + DAY_MS),
         endDate: new Date(start.getTime() + 4 * DAY_MS),
-        subtotalAmount: "225.00",
+        subtotalAmount: rentTotal,
         depositAmount: "250.00",
-        totalAmount: "225.00",
+        totalAmount: rentTotal,
         createdAt: new Date(),
         customer: {
           firstName: "Sabine",
@@ -43,11 +46,11 @@ export async function renderRentalContractPreview(
           postalCode: "12345",
           city: "Musterstadt",
         },
-        items: template.additions.map((addition, index) => ({
+        items: template.additions.map((addition) => ({
           productSnapshot: { name: addition.title },
           quantity: 1,
-          unitPrice: index === 0 ? "40.00" : "35.00",
-          totalPrice: index === 0 ? "120.00" : "105.00",
+          unitPrice: "40.00",
+          totalPrice: "120.00",
         })),
         payments: [],
       },
@@ -64,10 +67,10 @@ export async function renderRentalContractPreview(
         company: identity && companyContractLine(identity),
         currency,
         booking: {
-          rentTotal: "225.00",
+          rentTotal,
           deposit: "250.00",
-          dailyPrice: "75.00",
-          categoryIds: template.additions.flatMap(({ categoryId }) => categoryId ?? []),
+          dailyPrice,
+          categoryIds: template.additions.flatMap(({ categoryIds }) => categoryIds),
           extraDrivers: [],
         },
       }),

@@ -17,7 +17,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@louez/ui";
-import { SPEC_FIELDS, SPEC_TEXT_MAX_LENGTH } from "@louez/utils";
+import { getCurrencySymbol, SPEC_FIELDS, SPEC_TEXT_MAX_LENGTH } from "@louez/utils";
+
+import { useStore } from "@/contexts/store-context";
 
 import type { ProductFormComponentApi } from "../types";
 
@@ -42,6 +44,7 @@ export function ProductFormSectionSpecs({
   bare?: boolean;
 }) {
   const t = useTranslations("assets");
+  const { currency } = useStore();
   const typeLabels: Record<string, string> = {
     [NO_TYPE]: t("types.none"),
     ...Object.fromEntries(ASSET_TYPES.map((type) => [type, t(`types.${type}`)])),
@@ -96,13 +99,19 @@ export function ProductFormSectionSpecs({
                           label={t(`specs.${key}`)}
                           value={field.state.value ?? ""}
                           disabled={disabled}
-                          inputMode={kind === "number" ? "decimal" : undefined}
+                          inputMode={kind === "number" || kind === "money" ? "decimal" : undefined}
                           maxLength={SPEC_TEXT_MAX_LENGTH}
-                          suffix={unit}
+                          suffix={kind === "money" ? getCurrencySymbol(currency) : unit}
                           placeholder={
                             key === "loadArea" || key === "dimensions" ? SIZE_EXAMPLE : undefined
                           }
-                          description={key === "licence" ? t("licenceHint") : undefined}
+                          description={
+                            key === "licence"
+                              ? t("licenceHint")
+                              : key === "freeKmPerDay"
+                                ? t("freeKmHint")
+                                : undefined
+                          }
                         />
                       )
                     }

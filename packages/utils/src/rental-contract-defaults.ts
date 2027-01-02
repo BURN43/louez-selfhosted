@@ -1,4 +1,5 @@
 import type {
+  AssetType,
   RentalContractAddition,
   RentalContractSection,
   RentalContractTemplate,
@@ -181,6 +182,21 @@ Bei einem Unfall, Diebstahl oder Schaden gibt er nötige Angaben an die Polizei 
 
 const ADDITIONS: ReadonlyArray<readonly [key: string, title: string, text: string]> = [
   [
+    "vehicles",
+    "Zusatz für Fahrzeuge",
+    `- Jeder Fahrer zeigt bei der Abholung seinen gültigen Führerschein im Original. Ohne ihn darf der Vermieter die Übergabe ablehnen.
+- Nur der Mieter und die im Vertrag genannten Zusatzfahrer dürfen fahren. Andere Personen dürfen nur fahren, wenn der Vermieter vorher zugestimmt hat.
+- Wer unter dem Einfluss von Alkohol, Drogen oder Medikamenten steht, die das Fahren beeinträchtigen, darf nicht fahren.
+- Rennen, Fahrschulfahrten und die gewerbliche Beförderung von Personen sind nicht erlaubt.
+- Die Fahrzeugpapiere werden mitgeführt und bei der Rückgabe wieder abgegeben.
+- Das Fahrzeug wird mit derselben Tankfüllung zurückgegeben wie bei der Übergabe. Fehlenden Kraftstoff berechnet der Vermieter zum nachgewiesenen Einkaufspreis.
+- Im Fahrzeug darf nicht geraucht werden.
+- Die Freikilometer und der Preis für weitere Kilometer stehen in der Buchung. Abgerechnet wird nach den Kilometerständen in den Protokollen von Übergabe und Rückgabe.
+- Leuchtet eine Warnleuchte auf, hält der Mieter an, sobald das sicher möglich ist, und ruft den Vermieter an. Er fährt erst weiter, wenn der Vermieter zustimmt.
+- Buß- und Verwarnungsgelder sowie Gebühren, die der Mieter verursacht, zahlt der Mieter.
+- Jeden Unfall meldet der Mieter sofort dem Vermieter, auch bei kleinem Schaden und ohne andere Beteiligte.`,
+  ],
+  [
     "trailers",
     "Zusatz für Anhänger",
     `- Der Mieter zeigt bei der Abholung einen Führerschein, der für sein Zugfahrzeug zusammen mit diesem Anhänger gilt. Ohne ihn darf der Vermieter die Übergabe ablehnen.
@@ -192,14 +208,38 @@ const ADDITIONS: ReadonlyArray<readonly [key: string, title: string, text: strin
   ],
   [
     "machines",
-    "Zusatz für Maschinen",
+    "Zusatz für Maschinen und Geräte",
     `- Der Vermieter erklärt die Bedienung und gibt die Anleitung mit. Im Protokoll wird vermerkt, dass die Einweisung stattgefunden hat.
-- Nur Personen, die eingewiesen sind, dürfen die Maschine bedienen. Sie tragen die Schutzausrüstung, die in der Anleitung steht.
-- Der Mieter verwendet nur den angegebenen Kraftstoff und prüft vor dem Start die Füllstände.
-- Bei ungewöhnlichen Geräuschen, Rauch oder Warnanzeigen schaltet der Mieter die Maschine sofort aus und ruft den Vermieter an.
-- Die Maschine wird mit demselben Füllstand zurückgegeben wie bei der Übergabe. Fehlenden Kraftstoff berechnet der Vermieter zum nachgewiesenen Einkaufspreis.`,
+- Nur Personen, die eingewiesen sind, dürfen das Gerät bedienen. Sie tragen die Schutzausrüstung, die in der Anleitung steht.
+- Bei ungewöhnlichen Geräuschen, Rauch oder Warnanzeigen schaltet der Mieter das Gerät sofort aus und ruft den Vermieter an.
+- Geräte mit Motor und Tank: Der Mieter verwendet nur den angegebenen Kraftstoff und prüft vor dem Start die Füllstände. Er gibt das Gerät mit demselben Füllstand zurück wie bei der Übergabe. Fehlenden Kraftstoff berechnet der Vermieter zum nachgewiesenen Einkaufspreis.
+- Geräte mit Akku: Der Mieter verwendet nur die mitgegebenen Akkus und das mitgegebene Ladegerät. Einen beschädigten Akku benutzt und lädt er nicht weiter.`,
   ],
 ];
+
+/** The addition each kind of product asks for. */
+const ADDITION_OF_TYPE: Partial<Record<AssetType, string>> = {
+  vehicle: "vehicles",
+  trailer: "trailers",
+  machine: "machines",
+  tool: "machines",
+};
+
+/** The additions, each with the categories that hold products of its kind. */
+export const withProductCategories = (
+  additions: readonly RentalContractAddition[],
+  products: ReadonlyArray<{ categoryId: string; assetType: AssetType | null }>,
+): RentalContractAddition[] =>
+  additions.map((addition) => ({
+    ...addition,
+    categoryIds: [
+      ...new Set(
+        products
+          .filter(({ assetType }) => assetType && ADDITION_OF_TYPE[assetType] === addition.key)
+          .map(({ categoryId }) => categoryId),
+      ),
+    ],
+  }));
 
 const DEFAULT_VALUES: RentalContractValues = {
   cleaningFee: "40.00",
@@ -228,7 +268,7 @@ export function defaultRentalContract(): RentalContractTemplate {
       title,
       text,
       enabled: true,
-      categoryId: null,
+      categoryIds: [],
     })),
   };
 }

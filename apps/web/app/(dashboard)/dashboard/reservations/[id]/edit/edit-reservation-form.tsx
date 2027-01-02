@@ -750,7 +750,7 @@ export function EditReservationForm({
   // charged twice.
   const bookedMileage = (storeSettings?.inspection ?? DEFAULT_INSPECTION_SETTINGS).enabled
     ? null
-    : findBookedMileage(items);
+    : findBookedMileage(items, getDurationForMode("day"));
 
   const getRuleWarnings = useCallback((): ReservationValidationWarning[] => {
     if (!startDate || !endDate) return [];

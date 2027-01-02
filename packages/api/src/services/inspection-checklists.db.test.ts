@@ -373,4 +373,116 @@ describe("inspection checklists (database)", { skip: skipWithoutTestDatabase() }
     assert.equal(item?.productSnapshot.assetNumber, "BAU-0001");
     assert.equal(item?.productSnapshot.serialNumber, "4711");
   });
+
+  test("extra kilometres are counted again from both readings, the days and the booking", async () => {
+    const {
+      db,
+      inspections: table,
+      reservations,
+      reservationItems,
+      reservationItemUnits,
+    } = louezDb;
+    const units = ["unit_checklists_car01", "unit_checklists_car02"];
+    await db
+      .update(louezDb.products)
+      .set({ assetType: "vehicle" })
+      .where(orm.eq(louezDb.products.id, TRAILER.product));
+    await db
+      .update(reservationItems)
+      .set({
+        quantity: 2,
+        productSnapshot: {
+          name: "Kleinwagen",
+          description: null,
+          images: [],
+          mileageAllowance: { kmPerDay: 150, extraKmPrice: "0.25" },
+        },
+      })
+      .where(orm.eq(reservationItems.id, TRAILER.line));
+    for (const id of units) {
+      await db
+        .insert(louezDb.productUnits)
+        .values({ id, productId: TRAILER.product, identifier: id, meterReading: "10000.0" });
+      await db.insert(reservationItemUnits).values({
+        reservationItemId: TRAILER.line,
+        productUnitId: id,
+        identifierSnapshot: id,
+      });
+    }
+    const report = (
+      type: "departure" | "return",
+      readings: Array<number | null>,
+      amounts: string[] = [],
+    ) =>
+      inspections.createInspection(caller, {
+        reservationId: RESERVATION,
+        type,
+        items: units.map((productUnitId, index) => ({
+          reservationItemId: TRAILER.line,
+          productUnitId,
+          overallCondition: "good",
+          photos: [],
+          fieldValues: [
+            {
+              templateFieldId: METER_POINT_ID,
+              label: "Kilometerstand",
+              numberValue: readings[index] ?? null,
+              hasIssue: false,
+            },
+            {
+              templateFieldId: "inspection-fuel-level",
+              label: "Tankfüllung",
+              numberValue: 75,
+              hasIssue: false,
+            },
+          ],
+        })),
+        depositDeductions: amounts.map((amount, index) => ({
+          label: "Mehrkilometer",
+          amount,
+          kind: "service",
+          mileageOf: { reservationItemId: TRAILER.line, productUnitId: units[index]! },
+        })),
+      });
+    await report("departure", [10_000, 20_000]);
+    const fuel = (await db.select().from(louezDb.inspectionFieldValues)).filter(
+      ({ templateFieldId }) => templateFieldId === "inspection-fuel-level",
+    );
+    assert.deepEqual(
+      fuel.map(({ fieldSnapshot, numberValue }) => [
+        fieldSnapshot.name,
+        fieldSnapshot.numberUnit,
+        Number(numberValue),
+      ]),
+      [
+        ["Tankfüllung", "%", 75],
+        ["Tankfüllung", "%", 75],
+      ],
+    );
+
+    // Two days: 300 km of each car are included, whatever the other left unused.
+    await assert.rejects(
+      report("return", [10_420, 20_010], ["31.00"]),
+      /kilometres charged are not/,
+    );
+    await assert.rejects(report("return", [null, 20_010], ["30.00"]), /kilometres charged are not/);
+    // Extended by a day since the page was read: 450 km, and the amount is refused.
+    const extend = (day: number) =>
+      db
+        .update(reservations)
+        .set({ endDate: new Date(Date.UTC(2030, 5, day, 9)) })
+        .where(orm.eq(reservations.id, RESERVATION));
+    await extend(4);
+    await assert.rejects(
+      report("return", [10_420, 20_010], ["30.00"]),
+      /kilometres charged are not/,
+    );
+    await extend(3);
+    const { inspectionId } = await report("return", [10_420, 20_340], ["30.00", "10.00"]);
+    const [stored] = await db.select().from(table).where(orm.eq(table.id, inspectionId));
+    assert.deepEqual(stored?.depositDeductions?.deductions, [
+      { label: "Mehrkilometer", amount: "30.00", kind: "service" },
+      { label: "Mehrkilometer", amount: "10.00", kind: "service" },
+    ]);
+  });
 });

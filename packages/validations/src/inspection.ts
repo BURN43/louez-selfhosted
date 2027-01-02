@@ -213,6 +213,16 @@ export const createInspectionSchema = z.object({
         amount: z.string().regex(/^\d{1,8}(\.\d{1,2})?$/),
         /** Damage is charged without VAT, as compensation; the rest as a service. */
         kind: z.enum(["service", "damage"]).default("service"),
+        /**
+         * The item whose extra kilometres it charges, as counted: the server counts them again
+         * and refuses another amount. Left out once the team typed its own.
+         */
+        mileageOf: z
+          .object({
+            reservationItemId: z.string().length(21),
+            productUnitId: z.string().length(21).nullable(),
+          })
+          .optional(),
       }),
     )
     .max(20)

@@ -9,6 +9,7 @@ import { FieldError } from "@louez/ui/components/field";
 import { cn, isFixedPriceProduct } from "@louez/utils";
 
 import { ProductImage } from "@/components/product/product-image";
+import { MileageAllowanceLine } from "@/components/storefront/product/mileage-allowance-line";
 import { PaymentMethodBadges } from "@/components/storefront/product/payment-method-badges";
 import { CancellationPolicyNotice } from "@/components/storefront/ui/cancellation-policy-notice";
 import { InsuredProductShield } from "@/components/storefront/ui/insured-product-shield";
@@ -269,6 +270,7 @@ export const CheckoutOrderSummary = ({
                           isFixedPriceProduct(item) ? ` · ${t("fixedPrice")}` : ""
                         }`}
                 </p>
+                <MileageAllowanceLine allowance={item.mileageAllowance} />
                 {resolution?.status === "loading" && (
                   <p className="text-body-s text-muted-foreground">
                     {t("lineCheckingAvailability")}

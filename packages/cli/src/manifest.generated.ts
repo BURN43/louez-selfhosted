@@ -780,7 +780,7 @@ export const manifest: Manifest = {
             "flag": "specs",
             "kind": "json",
             "nullable": true,
-            "description": "Technical details shown on the product page, as strings, by key; the whole list is replaced. Only keys of the assetType are kept: trailer: grossWeight (kg), emptyWeight (kg), payload (kg), loadArea (text), plug (text), braked (boolean), speed100 (boolean), licence (text); vehicle: seats (number), transmission (text), fuel (text), grossWeight (kg), payload (kg), loadArea (text), minimumAge (number), licence (text); machine: weight (kg), power (text), workingDepth (cm), dimensions (text), transport (text); tool: weight (kg), power (text), dimensions (text), included (text); other: weight (kg), dimensions (text). Booleans are \"true\" or left out. `licence` is a note, never a promise."
+            "description": "Technical details shown on the product page, as strings, by key; the whole list is replaced. Only keys of the assetType are kept: trailer: grossWeight (kg), emptyWeight (kg), payload (kg), loadArea (text), plug (text), braked (boolean), speed100 (boolean), licence (text); vehicle: seats (number), transmission (text), fuel (text), freeKmPerDay (km), extraKmPrice (money), grossWeight (kg), payload (kg), loadArea (text), minimumAge (number), licence (text); machine: weight (kg), power (text), workingDepth (cm), dimensions (text), transport (text); tool: weight (kg), power (text), dimensions (text), included (text); other: weight (kg), dimensions (text). Booleans are \"true\" or left out. `licence` is a note, never a promise."
           },
           {
             "name": "taxSettings",
@@ -1036,7 +1036,7 @@ export const manifest: Manifest = {
             "flag": "specs",
             "kind": "json",
             "nullable": true,
-            "description": "Technical details shown on the product page, as strings, by key; the whole list is replaced. Only keys of the assetType are kept: trailer: grossWeight (kg), emptyWeight (kg), payload (kg), loadArea (text), plug (text), braked (boolean), speed100 (boolean), licence (text); vehicle: seats (number), transmission (text), fuel (text), grossWeight (kg), payload (kg), loadArea (text), minimumAge (number), licence (text); machine: weight (kg), power (text), workingDepth (cm), dimensions (text), transport (text); tool: weight (kg), power (text), dimensions (text), included (text); other: weight (kg), dimensions (text). Booleans are \"true\" or left out. `licence` is a note, never a promise."
+            "description": "Technical details shown on the product page, as strings, by key; the whole list is replaced. Only keys of the assetType are kept: trailer: grossWeight (kg), emptyWeight (kg), payload (kg), loadArea (text), plug (text), braked (boolean), speed100 (boolean), licence (text); vehicle: seats (number), transmission (text), fuel (text), freeKmPerDay (km), extraKmPrice (money), grossWeight (kg), payload (kg), loadArea (text), minimumAge (number), licence (text); machine: weight (kg), power (text), workingDepth (cm), dimensions (text), transport (text); tool: weight (kg), power (text), dimensions (text), included (text); other: weight (kg), dimensions (text). Booleans are \"true\" or left out. `licence` is a note, never a promise."
           },
           {
             "name": "taxSettings",

@@ -10,6 +10,7 @@ import {
 } from "@louez/db";
 import type {
   CombinationResolutionResult,
+  MileageAllowance,
   PricingKind,
   PricingMode,
   ProductDeliveryMode,
@@ -23,6 +24,7 @@ import {
   type SeasonalPricingConfig,
   type StockQuantityLimit,
   matchesSelectedAttributes,
+  mileageAllowanceOf,
 } from "@louez/utils";
 
 import {
@@ -65,6 +67,7 @@ type CartLineResolution =
       pricingKind: PricingKind;
       stockKind: StockKind;
       deliveryMode: ProductDeliveryMode;
+      mileageAllowance: MileageAllowance | null;
       parentLineId?: string;
       required: boolean;
       requiredQuantity: number | null;
@@ -368,6 +371,7 @@ export async function resolveStorefrontCart(
       pricingKind: product.pricingKind,
       stockKind: product.stockKind,
       deliveryMode: product.deliveryMode,
+      mileageAllowance: mileageAllowanceOf(product),
       parentLineId: line.parentLineId,
       required: Boolean(requiredLink),
       requiredQuantity: requiredLink ? Math.max(1, requiredLink.quantity) : null,

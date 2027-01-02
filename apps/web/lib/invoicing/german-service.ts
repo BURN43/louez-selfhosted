@@ -487,15 +487,17 @@ export const getGermanSupplementDraft = async (
     : 0;
   const listedCents = newItems.reduce((cents, item) => cents + toCents(item.total), 0);
   const mileage = read.bookedItems.flatMap((item) => {
-    const price = item.productSnapshot.mileage?.extraKmPrice;
-    return price ? [price] : [];
+    const { mileage: booked, mileageAllowance } = item.productSnapshot;
+    return [booked?.extraKmPrice, mileageAllowance?.extraKmPrice].flatMap((price) =>
+      price ? [Number(price).toFixed(2)] : [],
+    );
   });
   return {
     currency: read.currency,
     newItems: Math.abs(addedCents - listedCents) <= 2 ? newItems : [],
     deductions: keeping?.open ?? [],
-    // Two packages with two prices: the store says which.
-    extraKmPrice: new Set(mileage).size === 1 ? Number(mileage[0]).toFixed(2) : null,
+    // Two prices: the store says which.
+    extraKmPrice: new Set(mileage).size === 1 ? (mileage[0] ?? null) : null,
     depositHeld: fromCents(read.depositHeldCents),
   };
 };

@@ -11,6 +11,7 @@ import { cn, isFixedPriceProduct, type StockQuantityLimit } from "@louez/utils";
 import { ProductImage } from "@/components/product/product-image";
 import { SeasonalPriceBreakdown } from "@/components/storefront/product/seasonal-price-breakdown";
 import { BillingDetail } from "@/components/storefront/product/billing-detail";
+import { MileageAllowanceLine } from "@/components/storefront/product/mileage-allowance-line";
 import { ProductDeliveryBadge } from "@/components/storefront/product/product-delivery-badge";
 import { getStorefrontBillingDetail } from "@/lib/utils/util.storefront-product-pricing";
 import { Price } from "@/components/storefront/ui/price";
@@ -131,6 +132,7 @@ export const CartLineItem = ({
             {amountDetail ? (
               <p className="text-body-s text-muted-foreground">{amountDetail}</p>
             ) : null}
+            <MileageAllowanceLine allowance={item.mileageAllowance} />
             {item.extra ? null : (
               <ProductDeliveryBadge deliveryMode={item.deliveryMode} className="mt-xs" />
             )}

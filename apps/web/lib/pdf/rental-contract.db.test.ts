@@ -224,12 +224,13 @@ describe("a store's rental contract (database)", { skip: skipWithoutTestDatabase
 
   test("only the additions of the rented categories are printed", async () => {
     const template = await draft();
-    const [trailer, machine] = template.additions;
+    const [vehicle, trailer, machine] = template.additions;
     await service.saveRentalContract(STORE, {
       ...template,
       additions: [
-        { ...trailer, categoryId: TRAILERS },
-        { ...machine, categoryId: MACHINES },
+        vehicle,
+        { ...trailer, categoryIds: [TRAILERS, "category_of_others_12"] },
+        { ...machine, categoryIds: [MACHINES] },
       ],
     });
     const both = await termsOf(await reservation([TRAILERS, MACHINES]));
@@ -237,6 +238,56 @@ describe("a store's rental contract (database)", { skip: skipWithoutTestDatabase
     assert.match(both, /einen Tagespreis \(80,00\s€\)/, "one day of both items, not the rental");
     const one = await termsOf(await reservation([MACHINES]));
     assert.ok(!one.includes(trailer.title) && one.includes(machine.title));
+  });
+
+  test("the additions start with the categories of their kind, and an older version still prints", async () => {
+    const { contractTemplates, db, productCategories, products, stores } = louezDb;
+    const cars = "prod_rc_first_open_01";
+    await db.insert(products).values({
+      id: cars,
+      storeId: STORE,
+      name: "Kleinwagen",
+      price: "35.00",
+      pricingMode: "day",
+      assetType: "vehicle",
+      quantity: 1,
+    });
+    await db.insert(productCategories).values({ productId: cars, categoryId: MACHINES });
+    const categoriesOf = (template: Awaited<ReturnType<typeof draft>>) =>
+      Object.fromEntries(template.additions.map(({ key, categoryIds }) => [key, categoryIds]));
+    const first = await draft();
+    assert.deepEqual(categoriesOf(first), { vehicles: [MACHINES], trailers: [], machines: [] });
+
+    // As saved before an addition could have several categories, and before the vehicles' one.
+    const { additions, ...rest } = first;
+    const old = additions
+      .filter(({ key }) => key !== "vehicles")
+      .map((addition) => ({
+        ...addition,
+        categoryIds: undefined,
+        categoryId: addition.key === "trailers" ? TRAILERS : null,
+      }));
+    await db.insert(contractTemplates).values({
+      id: "template_rc_old_00001",
+      storeId: STORE,
+      content: { ...rest, additions: old },
+    });
+    await db
+      .update(stores)
+      .set({ contractTemplateId: "template_rc_old_00001" })
+      .where(eq(stores.id, STORE));
+    assert.match(await termsOf(await reservation([TRAILERS])), /Zusatz für Anhänger/);
+    const opened = await draft();
+    assert.deepEqual(categoriesOf(opened), {
+      vehicles: [MACHINES],
+      trailers: [TRAILERS],
+      machines: [],
+    });
+    assert.deepEqual(
+      opened.additions.map(({ enabled }) => enabled),
+      [false, true, true],
+      "nothing is added to terms in force before the store says so",
+    );
   });
 
   test("a new free cancellation in the reservation rules reaches the next contract", async () => {

@@ -205,6 +205,7 @@ const resolvedLine = (
   pricingKind: "duration",
   stockKind: "returnable",
   deliveryMode: "inherit",
+  mileageAllowance: null,
   required: Boolean(line.parentLineId),
   requiredQuantity: line.requiredQuantity ?? null,
   extraQuantity: null,

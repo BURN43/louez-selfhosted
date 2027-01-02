@@ -7317,8 +7317,11 @@
             "no": "tidak",
             "empty": "tidak diisi",
             "back": "Kembali",
-            "finish": "Selesaikan begini"
-          }
+            "finish": "Selesaikan begini",
+            "noKilometres": "Tanpa angka kilometer, kilometer tambahan tidak ditagih."
+          },
+          "readNow": "Harap catat sekarang",
+          "assignUnits": "Tetapkan unit untuk setiap kendaraan terlebih dahulu: kilometer tambahan dihitung per kendaraan."
         },
         "deposit": {
           "title": "Selesaikan uang jaminan",
@@ -7336,7 +7339,8 @@
           "noPayment": "Tidak ada pembayaran yang dilakukan di sini. Catat pengembalian dana di reservasi.",
           "late": "Pengembalian terlambat",
           "lateDays": "{count, plural, other {# hari berjalan}} sesuai kontrak. Centang jika Anda menagihnya.",
-          "isDamage": "Ini kerusakan (tanpa PPN)"
+          "isDamage": "Ini kerusakan (tanpa PPN)",
+          "noKilometres": "Kilometer tambahan untuk {name} tidak ditagih: diperlukan angka kilometer tiap kendaraan saat serah terima dan pengembalian."
         },
         "checklist": {
           "title": "Daftar periksa tersendiri untuk tiap jenis alat",
@@ -8861,7 +8865,7 @@
         "additions": {
           "title": "Tambahan per kategori",
           "description": "Hanya ada di kontrak jika barang seperti itu disewa.",
-          "onlyFor": "Hanya untuk kategori {category}",
+          "onlyFor": "Hanya untuk: {category}",
           "noCategory": "Pilih kategori, jika tidak tambahan ini tidak dicetak"
         },
         "editor": {
@@ -8870,8 +8874,7 @@
           "text": "Teks",
           "textHint": "Kosongkan satu baris untuk paragraf baru. Awali baris dengan “- ” untuk daftar.",
           "category": "Kategori",
-          "chooseCategory": "Pilih kategori",
-          "categoryHint": "Tambahan ini hanya ada di kontrak jika barang dari kategori ini disewa.",
+          "categoryHint": "Tambahan ini hanya ada di kontrak jika barang dari salah satu kategori ini disewa.",
           "unknown": "Kontrak tidak mengenal nilai ini: {names}. Nilai dicetak seperti yang tertulis.",
           "insert": "Sisipkan nilai",
           "reset": "Atur ulang",
@@ -12746,7 +12749,8 @@
       "assetNumber": "Nomor barang",
       "mileageIncluded": "Termasuk {km} km",
       "mileageExtra": "setiap km tambahan {price}",
-      "mileageUnlimited": "Kilometer tanpa batas"
+      "mileageUnlimited": "Kilometer tanpa batas",
+      "mileagePerDay": "Termasuk {km} km per hari"
     },
     "totals": {
       "subtotalHT": "Subtotal (belum termasuk PPN)",
@@ -14136,6 +14140,8 @@
       "seats": "Kursi",
       "transmission": "Transmisi",
       "fuel": "Bahan bakar",
+      "freeKmPerDay": "Kilometer gratis per hari",
+      "extraKmPrice": "Harga per kilometer tambahan",
       "minimumAge": "Usia minimum",
       "weight": "Berat",
       "power": "Daya",
@@ -14159,7 +14165,8 @@
       "huUntil": "Uji kelaikan (HU) sampai",
       "inspectionUntil": "Pemeriksaan (UVV) sampai",
       "meter_km": "Jarak tempuh (km)",
-      "meter_h": "Jam operasi"
+      "meter_h": "Jam operasi",
+      "fuel": "Isi bahan bakar"
     },
     "huHint": "Hari terakhir berlaku. Setelah itu penyerahan diblokir.",
     "checks": {
@@ -14240,6 +14247,11 @@
       "ownName": "Nama sendiri",
       "ownNamePlaceholder": "Opsional, mis. “yang biru”",
       "huUntil": "Uji kelaikan sampai"
+    },
+    "freeKmHint": "Berlaku untuk setiap hari sewa. Jika kosong, kilometer tambahan tidak ditagih.",
+    "mileage": {
+      "perDay": "Termasuk {km} km per hari",
+      "perDayThenPrice": "Termasuk {km} km per hari, setiap km tambahan {price}"
     }
   },
   "printing": {

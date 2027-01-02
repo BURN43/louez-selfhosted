@@ -7179,8 +7179,11 @@
             "no": "nie",
             "empty": "nie podano",
             "back": "Wstecz",
-            "finish": "Zakończ mimo to"
-          }
+            "finish": "Zakończ mimo to",
+            "noKilometres": "Bez stanu licznika dodatkowe kilometry nie są naliczane."
+          },
+          "readNow": "Proszę odczytać teraz",
+          "assignUnits": "Najpierw przypisz egzemplarz do każdego pojazdu: dodatkowe kilometry liczy się dla każdego pojazdu."
         },
         "deposit": {
           "title": "Rozlicz kaucję",
@@ -7198,7 +7201,8 @@
           "noPayment": "Tutaj nic nie jest wypłacane. Zwrot należy wpisać w rezerwacji.",
           "late": "Spóźniony zwrot",
           "lateDays": "{count, plural, one {# rozpoczęty dzień} few {# rozpoczęte dni} many {# rozpoczętych dni} other {# rozpoczętego dnia}} zgodnie z umową. Zaznacz, jeśli to naliczasz.",
-          "isDamage": "To szkoda (bez VAT)"
+          "isDamage": "To szkoda (bez VAT)",
+          "noKilometres": "Dodatkowe kilometry dla {name} nie zostały naliczone: potrzebny jest stan licznika każdego pojazdu przy wydaniu i zwrocie."
         },
         "checklist": {
           "title": "Osobna lista kontrolna dla każdego rodzaju sprzętu",
@@ -8861,7 +8865,7 @@
         "additions": {
           "title": "Dodatki według kategorii",
           "description": "Widoczne w umowie tylko wtedy, gdy wynajmowany jest taki przedmiot.",
-          "onlyFor": "Tylko dla kategorii {category}",
+          "onlyFor": "Tylko dla: {category}",
           "noCategory": "Proszę wybrać kategorię, inaczej dodatek nie zostanie wydrukowany"
         },
         "editor": {
@@ -8869,9 +8873,8 @@
           "heading": "Nagłówek",
           "text": "Tekst",
           "textHint": "Pusty wiersz rozpoczyna nowy akapit. „- ” na początku wiersza tworzy listę.",
-          "category": "Kategoria",
-          "chooseCategory": "Wybierz kategorię",
-          "categoryHint": "Dodatek jest w umowie tylko wtedy, gdy wynajmowany jest przedmiot z tej kategorii.",
+          "category": "Kategorie",
+          "categoryHint": "Dodatek jest w umowie tylko wtedy, gdy wynajmowany jest przedmiot z jednej z tych kategorii.",
           "unknown": "Umowa nie zna tych wartości: {names}. Zostaną wydrukowane tak, jak są zapisane.",
           "insert": "Wstaw wartość",
           "reset": "Przywróć",
@@ -12746,7 +12749,8 @@
       "assetNumber": "Numer przedmiotu",
       "mileageIncluded": "{km} km w cenie",
       "mileageExtra": "każdy kolejny km {price}",
-      "mileageUnlimited": "Kilometry bez limitu"
+      "mileageUnlimited": "Kilometry bez limitu",
+      "mileagePerDay": "{km} km dziennie w cenie"
     },
     "totals": {
       "subtotalHT": "Suma netto",
@@ -14136,6 +14140,8 @@
       "seats": "Miejsca",
       "transmission": "Skrzynia biegów",
       "fuel": "Paliwo",
+      "freeKmPerDay": "Darmowe kilometry na dzień",
+      "extraKmPrice": "Cena za dodatkowy kilometr",
       "minimumAge": "Minimalny wiek",
       "weight": "Waga",
       "power": "Moc",
@@ -14159,7 +14165,8 @@
       "huUntil": "Badanie techniczne (HU) do",
       "inspectionUntil": "Przegląd (UVV) do",
       "meter_km": "Przebieg (km)",
-      "meter_h": "Motogodziny"
+      "meter_h": "Motogodziny",
+      "fuel": "Poziom paliwa"
     },
     "huHint": "Ostatni dzień ważności. Potem wydanie jest zablokowane.",
     "checks": {
@@ -14240,6 +14247,11 @@
       "ownName": "Własna nazwa",
       "ownNamePlaceholder": "Opcjonalnie, np. „niebieska”",
       "huUntil": "Przegląd do"
+    },
+    "freeKmHint": "Liczy się za każdy dzień wynajmu. Puste pole: dodatkowe kilometry nie są naliczane.",
+    "mileage": {
+      "perDay": "{km} km dziennie w cenie",
+      "perDayThenPrice": "{km} km dziennie w cenie, każdy dodatkowy km {price}"
     }
   },
   "printing": {

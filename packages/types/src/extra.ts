@@ -12,6 +12,13 @@ export interface ExtraMileage {
   extraKmPrice: string | null;
 }
 
+/** What a vehicle's rent includes: kilometres for each rental day, and the price of one past them. */
+export interface MileageAllowance {
+  kmPerDay: number;
+  /** Null when the store states none. */
+  extraKmPrice: string | null;
+}
+
 /**
  * What makes a product an extra (`products.extra`): it is offered next to the
  * products it applies to and never listed on its own.

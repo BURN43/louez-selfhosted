@@ -27,6 +27,8 @@ export interface DepositDeduction {
   isOwn: boolean;
   /** Damage is charged without VAT, the rest as a service. */
   kind: "service" | "damage";
+  /** The item whose kilometres it charges, while its amount is the one counted. */
+  mileageOf?: { reservationItemId: string; productUnitId: string | null };
 }
 
 export const toAmountNumber = (typed: string) => {
@@ -38,10 +40,11 @@ export const toAmountNumber = (typed: string) => {
 export const keptDeductions = (deductions: readonly DepositDeduction[]) =>
   deductions
     .filter(({ isKept, label, amount }) => isKept && label.trim() && toAmountNumber(amount) > 0)
-    .map(({ label, amount, kind }) => ({
+    .map(({ label, amount, kind, mileageOf }) => ({
       label: label.trim().slice(0, 200),
       amount: toAmountNumber(amount).toFixed(2),
       kind,
+      ...(mileageOf ? { mileageOf } : {}),
     }));
 
 interface InspectionDepositProps {
@@ -49,6 +52,8 @@ interface InspectionDepositProps {
   customerName: string;
   currency: string;
   deductions: DepositDeduction[];
+  /** What could not be counted, and why. */
+  notes: string[];
   /** A German store says of each own amount whether it is a damage: it decides the VAT. */
   asksKind: boolean;
   onChange: (key: string, patch: Partial<DepositDeduction>) => void;
@@ -61,6 +66,7 @@ export const InspectionDeposit = ({
   customerName,
   currency,
   deductions,
+  notes,
   asksKind,
   onChange,
   onAdd,
@@ -142,6 +148,11 @@ export const InspectionDeposit = ({
           </li>
         ))}
       </ul>
+      {notes.map((note) => (
+        <p key={note} className="py-m text-body-m text-warning-ink">
+          {note}
+        </p>
+      ))}
       <Button type="button" variant="ghost" touch className="my-s -ms-m" onClick={onAdd}>
         <PlusIcon data-slot="icon" />
         {t("add")}

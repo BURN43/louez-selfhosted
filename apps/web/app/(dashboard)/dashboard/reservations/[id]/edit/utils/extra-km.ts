@@ -7,13 +7,38 @@ export interface BookedMileage {
 }
 
 /**
- * The booking's package, as it was booked (the line's snapshot). Booked once
- * per item, its kilometres belong to each vehicle: no single pair of readings
- * settles them, so nothing is proposed.
+ * The booking's kilometres, as they were booked (the lines' snapshots): a
+ * vehicle's daily ones over the days booked and the package on top, or a
+ * package alone. Booked once per item, or with two vehicles, the kilometres
+ * belong to each: no single pair of readings settles them, so nothing is
+ * proposed.
  */
 export const findBookedMileage = (
   items: readonly { quantity: number; productSnapshot: ProductSnapshot }[],
+  days: number,
 ): BookedMileage | null => {
+  const vehicles = items.filter((item) => item.productSnapshot.mileageAllowance);
+  const [vehicle] = vehicles;
+  const allowance = vehicle?.productSnapshot.mileageAllowance;
+  if (vehicle && allowance) {
+    const booked = items.flatMap(({ quantity, productSnapshot: { mileage } }) =>
+      mileage ? [{ ...mileage, quantity }] : [],
+    );
+    const prices = [allowance.extraKmPrice, ...booked.map(({ extraKmPrice }) => extraKmPrice)]
+      .filter((price) => price !== null)
+      .map(Number);
+    const isUnlimited = booked.some(({ includedKm }) => includedKm === null);
+    if (vehicles.length !== 1 || vehicle.quantity !== 1 || isUnlimited || prices.length === 0) {
+      return null;
+    }
+    return {
+      includedKm: booked.reduce(
+        (sum, { includedKm, quantity }) => sum + (includedKm ?? 0) * quantity,
+        allowance.kmPerDay * days,
+      ),
+      extraKmPrice: Math.min(...prices),
+    };
+  }
   const packages = items.filter((item) => item.productSnapshot.mileage);
   const [only] = packages;
   const mileage = only?.productSnapshot.mileage;

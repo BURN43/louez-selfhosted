@@ -369,12 +369,14 @@ export function RentalContractForm({
         <SettingsSection title={t("additions.title")} description={t("additions.description")}>
           <ul className="divide-y divide-border">
             {value.additions.map((addition) => {
-              const category = categories.find(({ id }) => id === addition.categoryId);
+              const names = categories
+                .filter(({ id }) => addition.categoryIds.includes(id))
+                .map(({ name }) => name);
               return row(
                 addition,
                 null,
-                category
-                  ? t("additions.onlyFor", { category: category.name })
+                names.length > 0
+                  ? t("additions.onlyFor", { category: names.join(", ") })
                   : t("additions.noCategory"),
               );
             })}
@@ -392,8 +394,8 @@ export function RentalContractForm({
               "additions",
               defaults.additions.map((addition) => ({
                 ...addition,
-                categoryId:
-                  value.additions.find(({ key }) => key === addition.key)?.categoryId ?? null,
+                categoryIds:
+                  value.additions.find(({ key }) => key === addition.key)?.categoryIds ?? [],
               })),
             );
           }}

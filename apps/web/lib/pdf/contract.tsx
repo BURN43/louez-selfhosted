@@ -70,6 +70,7 @@ export interface ContractTranslations {
     total: string;
     unitIdentifiers?: string;
     mileageUnlimited: string;
+    mileagePerDay: string;
     mileageIncluded: string;
     mileageExtra: string;
     insured?: string;

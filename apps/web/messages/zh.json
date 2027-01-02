@@ -7317,8 +7317,11 @@
             "no": "否",
             "empty": "未填写",
             "back": "返回",
-            "finish": "仍然完成"
-          }
+            "finish": "仍然完成",
+            "noKilometres": "没有里程读数，就不会收取超出里程费用。"
+          },
+          "readNow": "请立即读取",
+          "assignUnits": "请先为每辆车分配设备：超出里程按每辆车计算。"
         },
         "deposit": {
           "title": "结算押金",
@@ -7336,7 +7339,8 @@
           "noPayment": "此处不会付款。请在预订中登记退款。",
           "late": "逾期归还",
           "lateDays": "按合同计 {count, plural, other {# 天}}（不足一天按一天计）。如需收费请勾选。",
-          "isDamage": "这是损坏赔偿（不含增值税）"
+          "isDamage": "这是损坏赔偿（不含增值税）",
+          "noKilometres": "{name} 的超出里程未计算：交付和归还时都需要每辆车的里程读数。"
         },
         "checklist": {
           "title": "每类设备都有自己的检查清单",
@@ -8861,7 +8865,7 @@
         "additions": {
           "title": "按类别的附加条款",
           "description": "仅在租用此类物品时才会出现在合同中。",
-          "onlyFor": "仅适用于类别 {category}",
+          "onlyFor": "仅适用于：{category}",
           "noCategory": "请选择类别，否则附加条款不会打印"
         },
         "editor": {
@@ -8870,8 +8874,7 @@
           "text": "文本",
           "textHint": "空一行表示新段落。行首输入“- ”表示列表。",
           "category": "类别",
-          "chooseCategory": "选择类别",
-          "categoryHint": "仅在租用此类别的物品时，附加条款才会出现在合同中。",
+          "categoryHint": "仅在租用这些类别之一的物品时，附加条款才会出现在合同中。",
           "unknown": "合同无法识别这些值：{names}。它们将按原样打印。",
           "insert": "插入数值",
           "reset": "重置",
@@ -12746,7 +12749,8 @@
       "assetNumber": "物品编号",
       "mileageIncluded": "含 {km} 公里",
       "mileageExtra": "超出部分每公里 {price}",
-      "mileageUnlimited": "不限公里数"
+      "mileageUnlimited": "不限公里数",
+      "mileagePerDay": "每天含 {km} 公里"
     },
     "totals": {
       "subtotalHT": "小计（不含增值税）",
@@ -14136,6 +14140,8 @@
       "seats": "座位数",
       "transmission": "变速箱",
       "fuel": "燃料",
+      "freeKmPerDay": "每日免费公里数",
+      "extraKmPrice": "每超出一公里的价格",
       "minimumAge": "最低年龄",
       "weight": "重量",
       "power": "功率",
@@ -14159,7 +14165,8 @@
       "huUntil": "车辆年检 (HU) 有效期至",
       "inspectionUntil": "检验 (UVV) 有效期至",
       "meter_km": "里程（公里）",
-      "meter_h": "工作小时"
+      "meter_h": "工作小时",
+      "fuel": "油量"
     },
     "huHint": "最后有效日。之后将无法交付。",
     "checks": {
@@ -14240,6 +14247,11 @@
       "ownName": "自定义名称",
       "ownNamePlaceholder": "可选，例如“蓝色那台”",
       "huUntil": "年检有效期至"
+    },
+    "freeKmHint": "按每个租赁日计算。留空则不收取超出里程费用。",
+    "mileage": {
+      "perDay": "每天含 {km} 公里",
+      "perDayThenPrice": "每天含 {km} 公里，每超出一公里 {price}"
     }
   },
   "printing": {

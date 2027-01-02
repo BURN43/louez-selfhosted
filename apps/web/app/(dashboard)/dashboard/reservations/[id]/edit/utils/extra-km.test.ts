@@ -25,12 +25,30 @@ test("only the kilometres past the package are charged", () => {
 
 test("nothing is proposed without one package with a limit and a price", () => {
   const limited = { includedKm: 100, extraKmPrice: "0.35" };
-  assert.deepEqual(findBookedMileage([line(null), line(limited)]), {
+  assert.deepEqual(findBookedMileage([line(null), line(limited)], 2), {
     includedKm: 100,
     extraKmPrice: 0.35,
   });
-  assert.equal(findBookedMileage([line(null)]), null);
-  assert.equal(findBookedMileage([line({ includedKm: null, extraKmPrice: null })]), null);
-  assert.equal(findBookedMileage([line({ includedKm: 100, extraKmPrice: null })]), null);
-  assert.equal(findBookedMileage([line(limited, 2)]), null);
+  assert.equal(findBookedMileage([line(null)], 2), null);
+  assert.equal(findBookedMileage([line({ includedKm: null, extraKmPrice: null })], 2), null);
+  assert.equal(findBookedMileage([line({ includedKm: 100, extraKmPrice: null })], 2), null);
+  assert.equal(findBookedMileage([line(limited, 2)], 2), null);
+});
+
+test("a vehicle's daily kilometres count for the days booked, with the package on top", () => {
+  const car = (quantity = 1) => ({
+    quantity,
+    productSnapshot: {
+      name: "Car",
+      description: null,
+      images: [],
+      mileageAllowance: { kmPerDay: 150, extraKmPrice: "0.25" },
+    },
+  });
+  assert.deepEqual(findBookedMileage([car()], 2), { includedKm: 300, extraKmPrice: 0.25 });
+  const packed = line({ includedKm: 100, extraKmPrice: "0.35" });
+  assert.deepEqual(findBookedMileage([car(), packed], 2), { includedKm: 400, extraKmPrice: 0.25 });
+  assert.equal(findBookedMileage([car(), line({ includedKm: null, extraKmPrice: null })], 2), null);
+  assert.equal(findBookedMileage([car(2)], 2), null);
+  assert.equal(findBookedMileage([car(), car()], 2), null);
 });

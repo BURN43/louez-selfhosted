@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import type { RentalContractAddition, RentalContractSection } from "@louez/types";
 import {
   Button,
+  Checkbox,
   Dialog,
   DialogFooter,
   DialogHeader,
@@ -14,11 +15,6 @@ import {
   DialogPopup,
   DialogTitle,
   Input,
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
   Textarea,
 } from "@louez/ui";
 import { Field, FieldControl, FieldDescription, FieldLabel } from "@louez/ui/components/field";
@@ -47,8 +43,8 @@ export function RentalContractSectionDialog({
   const textarea = useRef<HTMLTextAreaElement>(null);
   const [title, setTitle] = useState(section.title);
   const [text, setText] = useState(section.text);
-  const isAddition = "categoryId" in section;
-  const [categoryId, setCategoryId] = useState(isAddition ? section.categoryId : null);
+  const isAddition = "categoryIds" in section;
+  const [categoryIds, setCategoryIds] = useState(isAddition ? section.categoryIds : []);
   const defaults = defaultRentalContract();
   const original = [...defaults.sections, ...defaults.additions].find(
     ({ key }) => key === section.key,
@@ -87,29 +83,27 @@ export function RentalContractSectionDialog({
             />
           </Field>
           {isAddition ? (
-            <Field className="grid gap-m">
-              <FieldLabel id="addition-category">{t("category")}</FieldLabel>
-              <Select
-                items={categories.map(({ id, name }) => ({ value: id, label: name }))}
-                value={categoryId}
-                onValueChange={(next) => setCategoryId(next)}
-              >
-                <SelectTrigger
-                  aria-labelledby="addition-category"
-                  className="pointer-coarse:min-h-11"
-                >
-                  <SelectValue placeholder={t("chooseCategory")} />
-                </SelectTrigger>
-                <SelectContent>
-                  {categories.map(({ id, name }) => (
-                    <SelectItem key={id} value={id}>
-                      {name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              <FieldDescription>{t("categoryHint")}</FieldDescription>
-            </Field>
+            <div role="group" aria-labelledby="addition-categories" className="grid gap-m">
+              <p id="addition-categories" className="text-body-m font-medium">
+                {t("category")}
+              </p>
+              <div className="grid sm:grid-cols-2">
+                {categories.map(({ id, name }) => (
+                  <label key={id} className="flex min-h-11 items-center gap-m text-body-m">
+                    <Checkbox
+                      checked={categoryIds.includes(id)}
+                      onCheckedChange={(checked) =>
+                        setCategoryIds((current) =>
+                          checked ? [...current, id] : current.filter((other) => other !== id),
+                        )
+                      }
+                    />
+                    <span className="min-w-0 break-words">{name}</span>
+                  </label>
+                ))}
+              </div>
+              <p className="text-body-s text-muted-foreground">{t("categoryHint")}</p>
+            </div>
           ) : null}
           <Field>
             <FieldLabel>{t("text")}</FieldLabel>
@@ -170,7 +164,7 @@ export function RentalContractSectionDialog({
             type="button"
             touch
             disabled={!title.trim()}
-            onClick={() => onSave({ title, text, ...(isAddition ? { categoryId } : {}) })}
+            onClick={() => onSave({ title, text, ...(isAddition ? { categoryIds } : {}) })}
           >
             {t("apply")}
           </Button>

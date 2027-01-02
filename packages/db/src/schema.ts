@@ -53,7 +53,7 @@ import type {
   ProductSpecs,
   ProductTaxSettings,
   PromoCodeSnapshot,
-  RentalContractTemplate,
+  StoredRentalContractTemplate,
   ReservationBillingSnapshot,
   ReservationLocationSnapshot,
   ReviewBoosterSettings,
@@ -1203,7 +1203,7 @@ export const contractTemplates = mysqlTable(
   {
     id: id(),
     storeId: varchar("store_id", { length: 21 }).notNull(),
-    content: json("content").$type<RentalContractTemplate>().notNull(),
+    content: json("content").$type<StoredRentalContractTemplate>().notNull(),
     createdAt: timestamp("created_at", { mode: "date" }).defaultNow().notNull(),
   },
   (table) => ({ storeIdx: index("contract_templates_store_idx").on(table.storeId) }),

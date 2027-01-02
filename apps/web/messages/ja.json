@@ -7317,8 +7317,11 @@
             "no": "いいえ",
             "empty": "未記入",
             "back": "戻る",
-            "finish": "このまま完了"
-          }
+            "finish": "このまま完了",
+            "noKilometres": "走行距離の記録がないと、超過距離は請求されません。"
+          },
+          "readNow": "今すぐ記録してください",
+          "assignUnits": "先に各車両に個体を割り当ててください。超過距離は車両ごとに計算されます。"
         },
         "deposit": {
           "title": "保証金を精算",
@@ -7336,7 +7339,8 @@
           "noPayment": "ここでは支払いは行われません。返金は予約に記録してください。",
           "late": "返却遅延",
           "lateDays": "契約により{count, plural, other {#日分}}。請求する場合はチェックしてください。",
-          "isDamage": "損害です（付加価値税なし）"
+          "isDamage": "損害です（付加価値税なし）",
+          "noKilometres": "{name}の超過距離は計算されていません。引き渡し時と返却時に、車両ごとの走行距離の記録が必要です。"
         },
         "checklist": {
           "title": "機器の種類ごとのチェックリスト",
@@ -8861,7 +8865,7 @@
         "additions": {
           "title": "カテゴリー別の追加条項",
           "description": "該当するアイテムをレンタルする場合のみ契約書に入ります。",
-          "onlyFor": "カテゴリー「{category}」のみ",
+          "onlyFor": "対象：{category}",
           "noCategory": "カテゴリーを選ばないと、追加条項は印刷されません"
         },
         "editor": {
@@ -8870,8 +8874,7 @@
           "text": "本文",
           "textHint": "空の行を入れると新しい段落になります。行の先頭に「- 」を付けるとリストになります。",
           "category": "カテゴリー",
-          "chooseCategory": "カテゴリーを選択",
-          "categoryHint": "このカテゴリーのアイテムをレンタルする場合のみ、追加条項が契約書に入ります。",
+          "categoryHint": "これらのカテゴリーのアイテムをレンタルする場合のみ、追加条項が契約書に入ります。",
           "unknown": "契約書で使えない値があります：{names}。書かれたとおりに印刷されます。",
           "insert": "値を挿入",
           "reset": "リセット",
@@ -12746,7 +12749,8 @@
       "assetNumber": "管理番号",
       "mileageIncluded": "{km} km込み",
       "mileageExtra": "超過1 kmごとに{price}",
-      "mileageUnlimited": "走行距離無制限"
+      "mileageUnlimited": "走行距離無制限",
+      "mileagePerDay": "1日{km} kmまで無料"
     },
     "totals": {
       "subtotalHT": "小計（VATを除く）",
@@ -14136,6 +14140,8 @@
       "seats": "座席数",
       "transmission": "変速機",
       "fuel": "燃料",
+      "freeKmPerDay": "1日あたりの無料走行距離",
+      "extraKmPrice": "超過1kmあたりの料金",
       "minimumAge": "最低年齢",
       "weight": "重量",
       "power": "出力",
@@ -14159,7 +14165,8 @@
       "huUntil": "車検 (HU) 期限",
       "inspectionUntil": "点検 (UVV) 期限",
       "meter_km": "走行距離 (km)",
-      "meter_h": "稼働時間"
+      "meter_h": "稼働時間",
+      "fuel": "燃料残量"
     },
     "huHint": "最後の有効日です。その後は引き渡しできません。",
     "checks": {
@@ -14240,6 +14247,11 @@
       "ownName": "呼び名",
       "ownNamePlaceholder": "任意（例：青いの）",
       "huUntil": "車検期限"
+    },
+    "freeKmHint": "レンタル日数分が含まれます。空欄の場合、超過距離は請求されません。",
+    "mileage": {
+      "perDay": "1日{km} kmまで無料",
+      "perDayThenPrice": "1日{km} kmまで無料、超過1kmごとに{price}"
     }
   },
   "printing": {

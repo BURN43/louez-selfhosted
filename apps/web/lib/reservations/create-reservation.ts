@@ -55,6 +55,7 @@ import {
   type CreateReservationCustomerInput,
 } from "@louez/validations";
 import {
+  bookedMileageOf,
   advisorValidationCovers,
   isMarketplaceBooking,
   normalizeCurrency,
@@ -732,17 +733,20 @@ const findMarketplaceReplay = async (
 };
 
 /** The products of the checkout, as read under their locks. */
-type LockedProductImages = ReadonlyMap<string, Pick<typeof products.$inferSelect, "images">>;
+type LockedProductFacts = ReadonlyMap<
+  string,
+  Pick<typeof products.$inferSelect, "images" | "assetType" | "specs">
+>;
 
 /**
  * Server-built snapshot, same content the web checkout always stored: the
  * name and the cover image only (no rich-text description in the row). The
- * cover is the locked product's, never the catalog read before the
+ * cover and the kilometres included are the locked product's, never the catalog read before the
  * transaction: a photo the product dropped meanwhile may be deleted already.
  */
 const buildProductSnapshot = (
   { catalog, extras }: Pick<PreparedReservation, "catalog" | "extras">,
-  lockedProducts: LockedProductImages,
+  lockedProducts: LockedProductFacts,
   item: CreateReservationRequest["items"][number],
   choice: LineChoice,
 ): ProductSnapshot => ({
@@ -751,7 +755,7 @@ const buildProductSnapshot = (
   images: lockedProducts.get(item.productId)?.images?.slice(0, 1) ?? [],
   combinationKey: choice.combinationKey,
   selectedAttributes: choice.selectedAttributes,
-  ...(extras.get(item.productId)?.mileage ? { mileage: extras.get(item.productId)?.mileage } : {}),
+  ...bookedMileageOf({ ...lockedProducts.get(item.productId), extra: extras.get(item.productId) }),
 });
 
 /** The `reservations` row for this checkout, id and number aside. */
@@ -832,7 +836,7 @@ const buildReservationValues = (
 const buildReservationItemValues = (
   request: CreateReservationRequest,
   prepared: PreparedReservation,
-  lockedProducts: LockedProductImages,
+  lockedProducts: LockedProductFacts,
   choices: LineChoice[],
 ): ReservationItemValues[] => {
   const { cart, insurance, totals } = prepared;

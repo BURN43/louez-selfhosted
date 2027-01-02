@@ -24,6 +24,7 @@ import {
 import type { InspectionSettings, StoreSettings } from "@louez/types";
 import type { CompleteInspectionInput, CreateInspectionInput } from "@louez/validations";
 import {
+  FUEL_POINT_ID,
   handoverMeterUnit,
   METER_POINT_ID,
   meterUnitNamed,
@@ -44,6 +45,7 @@ import {
   listOpenDefects,
   reportedDefect,
 } from "./item-defects";
+import { countReturnKilometres, type ReturnedItem, returnedItemKey } from "./return-kilometres";
 import { currentInspectionReport, latestSignedDocument, signatureDate } from "./signed-documents";
 import { updateUnits } from "./unit-mutations";
 import { recordTestReservationEvent, testReservationAnalytics } from "./test-reservations";
@@ -174,6 +176,7 @@ export async function createInspection(
   const inspectionItemRows: Array<typeof inspectionItems.$inferInsert> = [];
   const inspectionPhotoRows: Array<typeof inspectionPhotos.$inferInsert> = [];
   const fieldValueRows: Array<typeof inspectionFieldValues.$inferInsert> = [];
+  const returned: ReturnedItem[] = [];
 
   const pointIds = items.flatMap((item) => item.fieldValues.map((value) => value.templateFieldId));
   const points = new Map(
@@ -306,6 +309,12 @@ export async function createInspection(
       notes: item.notes || null,
       createdAt: now,
     });
+    const read: ReturnedItem = {
+      reservationItemId: item.reservationItemId,
+      productUnitId: item.productUnitId || null,
+      kilometres: null,
+    };
+    returned.push(read);
     for (const [position, value] of item.fieldValues.entries()) {
       const point =
         points.get(value.templateFieldId) ??
@@ -316,9 +325,19 @@ export async function createInspection(
               fieldType: "number" as const,
               numberUnit: handoverMeterUnit(reservationItemData.assetType),
             }
-          : undefined);
+          : value.templateFieldId === FUEL_POINT_ID && value.label
+            ? {
+                id: FUEL_POINT_ID,
+                name: value.label,
+                fieldType: "number" as const,
+                numberUnit: "%",
+              }
+            : undefined);
       // Taken off the list while the inspection was being filled: not recorded.
       if (!point) continue;
+      if (point.fieldType === "number" && meterUnitNamed(point.numberUnit) === "km") {
+        read.kilometres ??= value.numberValue ?? null;
+      }
       fieldValueRows.push({
         id: nanoid(),
         inspectionItemId: itemId,
@@ -353,6 +372,15 @@ export async function createInspection(
     }
   }
 
+  if (type === "return" && depositDeductions.some(({ mileageOf }) => mileageOf)) {
+    const counted = await countReturnKilometres(reservationId, returned);
+    for (const { mileageOf, amount } of depositDeductions) {
+      if (mileageOf && counted.get(returnedItemKey(mileageOf))?.amount !== Number(amount)) {
+        throw inspectionErrors.kilometresChanged();
+      }
+    }
+  }
+
   const written = await db.transaction(async (tx) => {
     // The store's row for share first (an image delete holds it while it
     // checks the photos records use), then the reservation.
@@ -369,7 +397,10 @@ export async function createInspection(
       performedById: caller.userId,
       performedAt: now,
       hasDamage: false,
-      depositDeductions: settlement && { ...settlement, deductions: depositDeductions },
+      depositDeductions: settlement && {
+        ...settlement,
+        deductions: depositDeductions.map(({ label, amount, kind }) => ({ label, amount, kind })),
+      },
     });
 
     await tx.insert(inspectionItems).values(inspectionItemRows);

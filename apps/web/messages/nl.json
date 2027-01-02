@@ -7179,8 +7179,11 @@
             "no": "nee",
             "empty": "niet ingevuld",
             "back": "Terug",
-            "finish": "Zo afronden"
-          }
+            "finish": "Zo afronden",
+            "noKilometres": "Zonder kilometerstand worden er geen extra kilometers berekend."
+          },
+          "readNow": "Nu aflezen",
+          "assignUnits": "Wijs eerst aan elk voertuig een exemplaar toe: extra kilometers worden per voertuig berekend."
         },
         "deposit": {
           "title": "Borg verrekenen",
@@ -7198,7 +7201,8 @@
           "noPayment": "Hier wordt niets uitbetaald. Noteer de terugbetaling in de reservering.",
           "late": "Te late teruggave",
           "lateDays": "{count, plural, one {# begonnen dag} other {# begonnen dagen}} volgens het contract. Vink aan als je het in rekening brengt.",
-          "isDamage": "Dit is schade (zonder btw)"
+          "isDamage": "Dit is schade (zonder btw)",
+          "noKilometres": "Extra kilometers voor {name} niet berekend: er is een kilometerstand per voertuig nodig bij de overdracht en de teruggave."
         },
         "checklist": {
           "title": "Voor elk soort apparaat een eigen checklist",
@@ -8861,7 +8865,7 @@
         "additions": {
           "title": "Toevoegingen per categorie",
           "description": "Staan alleen in het contract als zo'n artikel wordt gehuurd.",
-          "onlyFor": "Alleen voor categorie {category}",
+          "onlyFor": "Alleen voor: {category}",
           "noCategory": "Kies een categorie, anders wordt de toevoeging niet afgedrukt"
         },
         "editor": {
@@ -8869,9 +8873,8 @@
           "heading": "Kop",
           "text": "Tekst",
           "textHint": "Laat een regel leeg voor een nieuwe alinea. Begin een regel met ‘- ’ voor een lijst.",
-          "category": "Categorie",
-          "chooseCategory": "Kies een categorie",
-          "categoryHint": "De toevoeging staat alleen in het contract als een artikel uit deze categorie wordt gehuurd.",
+          "category": "Categorieën",
+          "categoryHint": "De toevoeging staat alleen in het contract als een artikel uit een van deze categorieën wordt gehuurd.",
           "unknown": "Het contract kent deze waarden niet: {names}. Ze worden afgedrukt zoals ze er staan.",
           "insert": "Waarde invoegen",
           "reset": "Terugzetten",
@@ -12746,7 +12749,8 @@
       "assetNumber": "Artikelnummer",
       "mileageIncluded": "{km} km inbegrepen",
       "mileageExtra": "elke extra km {price}",
-      "mileageUnlimited": "Onbeperkt kilometers"
+      "mileageUnlimited": "Onbeperkt kilometers",
+      "mileagePerDay": "{km} km per dag vrij"
     },
     "totals": {
       "subtotalHT": "Subtotaal (excl. BTW)",
@@ -14136,6 +14140,8 @@
       "seats": "Zitplaatsen",
       "transmission": "Versnellingsbak",
       "fuel": "Brandstof",
+      "freeKmPerDay": "Vrije kilometers per dag",
+      "extraKmPrice": "Prijs per extra kilometer",
       "minimumAge": "Minimumleeftijd",
       "weight": "Gewicht",
       "power": "Vermogen",
@@ -14159,7 +14165,8 @@
       "huUntil": "Voertuigkeuring (HU) tot",
       "inspectionUntil": "Keuring (UVV) tot",
       "meter_km": "Kilometerstand",
-      "meter_h": "Draaiuren"
+      "meter_h": "Draaiuren",
+      "fuel": "Brandstofniveau"
     },
     "huHint": "Laatste geldige dag. Daarna is de overdracht geblokkeerd.",
     "checks": {
@@ -14240,6 +14247,11 @@
       "ownName": "Eigen naam",
       "ownNamePlaceholder": "Optioneel, bijv. ‘de blauwe’",
       "huUntil": "Keuring tot"
+    },
+    "freeKmHint": "Telt voor elke huurdag. Leeg gelaten worden er geen extra kilometers berekend.",
+    "mileage": {
+      "perDay": "{km} km per dag vrij",
+      "perDayThenPrice": "{km} km per dag vrij, elke extra km {price}"
     }
   },
   "printing": {

@@ -7179,8 +7179,11 @@
             "no": "no",
             "empty": "non indicato",
             "back": "Indietro",
-            "finish": "Concludi così"
-          }
+            "finish": "Concludi così",
+            "noKilometres": "Senza lettura non vengono addebitati chilometri extra."
+          },
+          "readNow": "Da rilevare ora",
+          "assignUnits": "Assegni prima un'unità a ogni veicolo: i chilometri extra si contano per veicolo."
         },
         "deposit": {
           "title": "Conteggio della cauzione",
@@ -7198,7 +7201,8 @@
           "noPayment": "Qui non viene pagato nulla. Registra il rimborso nella prenotazione.",
           "late": "Riconsegna in ritardo",
           "lateDays": "{count, plural, one {# giorno iniziato} other {# giorni iniziati}} da contratto. Selezioni la casella se lo addebita.",
-          "isDamage": "È un danno (senza IVA)"
+          "isDamage": "È un danno (senza IVA)",
+          "noKilometres": "Chilometri extra di {name} non addebitati: serve una lettura per veicolo alla consegna e alla restituzione."
         },
         "checklist": {
           "title": "Una checklist per ogni tipo di attrezzatura",
@@ -8861,7 +8865,7 @@
         "additions": {
           "title": "Aggiunte per categoria",
           "description": "Appaiono nel contratto solo se si noleggia un articolo di questo tipo.",
-          "onlyFor": "Solo per la categoria {category}",
+          "onlyFor": "Solo per: {category}",
           "noCategory": "Seleziona una categoria, altrimenti l'aggiunta non viene stampata"
         },
         "editor": {
@@ -8869,9 +8873,8 @@
           "heading": "Titolo",
           "text": "Testo",
           "textHint": "Una riga vuota crea un nuovo paragrafo. «- » a inizio riga crea un elenco.",
-          "category": "Categoria",
-          "chooseCategory": "Seleziona una categoria",
-          "categoryHint": "L'aggiunta appare nel contratto solo se si noleggia un articolo di questa categoria.",
+          "category": "Categorie",
+          "categoryHint": "L'aggiunta appare nel contratto solo se si noleggia un articolo di una di queste categorie.",
           "unknown": "Il contratto non conosce questi valori: {names}. Vengono stampati così come sono scritti.",
           "insert": "Inserisci un valore",
           "reset": "Ripristina",
@@ -12746,7 +12749,8 @@
       "assetNumber": "Numero articolo",
       "mileageIncluded": "{km} km inclusi",
       "mileageExtra": "ogni km in più {price}",
-      "mileageUnlimited": "Chilometri illimitati"
+      "mileageUnlimited": "Chilometri illimitati",
+      "mileagePerDay": "{km} km inclusi al giorno"
     },
     "totals": {
       "subtotalHT": "Subtotale (IVA esclusa)",
@@ -14136,6 +14140,8 @@
       "seats": "Posti",
       "transmission": "Cambio",
       "fuel": "Carburante",
+      "freeKmPerDay": "Chilometri inclusi al giorno",
+      "extraKmPrice": "Prezzo per chilometro extra",
       "minimumAge": "Età minima",
       "weight": "Peso",
       "power": "Potenza",
@@ -14159,7 +14165,8 @@
       "huUntil": "Revisione (HU) fino al",
       "inspectionUntil": "Controllo (UVV) fino al",
       "meter_km": "Chilometraggio",
-      "meter_h": "Ore di esercizio"
+      "meter_h": "Ore di esercizio",
+      "fuel": "Livello carburante"
     },
     "huHint": "Ultimo giorno valido. Dopo, la consegna è bloccata.",
     "checks": {
@@ -14240,6 +14247,11 @@
       "ownName": "Nome a scelta",
       "ownNamePlaceholder": "Facoltativo, ad es. «quello blu»",
       "huUntil": "Revisione fino al"
+    },
+    "freeKmHint": "Vale per ogni giorno di noleggio. Se vuoto, non vengono addebitati chilometri extra.",
+    "mileage": {
+      "perDay": "{km} km inclusi al giorno",
+      "perDayThenPrice": "{km} km inclusi al giorno, ogni km extra {price}"
     }
   },
   "printing": {

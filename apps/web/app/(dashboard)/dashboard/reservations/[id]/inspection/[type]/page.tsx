@@ -18,6 +18,7 @@ import {
 } from "@louez/db";
 import { DEFAULT_INSPECTION_SETTINGS } from "@louez/types";
 import type { AssetType, ConditionRating, InspectionType } from "@louez/types";
+import { mileageDays, mileageLineOf } from "@louez/utils";
 
 import { defectsOf, listOpenDefects } from "@louez/api/services/item-defects";
 import { inspectionPointsOf } from "@louez/api/services/inspection-checklists";
@@ -32,7 +33,6 @@ import { readInspectionContent } from "@/lib/pdf/inspection-content";
 import { getCurrentStore } from "@/lib/store-context";
 import { isGermanStore } from "@/lib/utils/util.german-store";
 
-import { findBookedMileage } from "../../edit/utils/extra-km";
 import { getDepartureStates, inspectedLineKey } from "./get-departure-states";
 import { InspectionView } from "./components/inspection-view";
 import { InspectionWizard } from "./components/inspection-wizard";
@@ -101,6 +101,8 @@ export default async function InspectionPage({ params }: PageProps) {
         endDate: reservations.endDate,
         contractTemplateId: reservations.contractTemplateId,
         isTest: reservations.isTest,
+        pickupDayUnbilled: reservations.pickupDayUnbilled,
+        pricingTimezone: reservations.pricingTimezone,
         customerFirstName: customers.firstName,
         customerLastName: customers.lastName,
       })
@@ -420,10 +422,24 @@ export default async function InspectionPage({ params }: PageProps) {
       photoUrl: photo?.url ?? null,
     }));
   const hasMileage = reservationItemsData.some((item) => item.productSnapshot.mileage);
-  const mileage = isReturn ? findBookedMileage(reservationItemsData) : null;
+  const mileageLines = reservationItemsData.map(mileageLineOf);
+  const chargesKilometres =
+    !mileageLines.some(({ mileage }) => mileage?.includedKm === null) &&
+    mileageLines.some(({ mileage, mileageAllowance }) =>
+      Boolean(mileage?.extraKmPrice ?? mileageAllowance?.extraKmPrice),
+    );
+  const hasAllowance = mileageLines.some(({ mileageAllowance }) => mileageAllowance);
+  /** Whether this item's kilometres are charged: each vehicle's own, else those of the package. */
+  const isCharged = (item: InspectionWizardItem) =>
+    chargesKilometres &&
+    (hasAllowance
+      ? mileageLines.some(
+          ({ id, mileageAllowance }) => id === item.reservationItemId && mileageAllowance,
+        )
+      : formattedItems.length === 1);
   const dailyPrice = dailyPriceOf(reservationItemsData.map((item) => ({ ...item, product: item })));
   const tRecord = await getTranslations("assets.record");
-  const meterLabels = { km: tRecord("meter_km"), h: tRecord("meter_h") };
+  const meterLabels = { km: tRecord("meter_km"), h: tRecord("meter_h"), fuel: tRecord("fuel") };
 
   return (
     <>
@@ -445,19 +461,33 @@ export default async function InspectionPage({ params }: PageProps) {
                 hasMileage,
                 labels: meterLabels,
               }),
+          chargesKilometres: !isGone(item) && isCharged(item),
           departure: departureStates?.get(
             inspectedLineKey(item.reservationItemId, item.productUnitId),
           ),
         }))}
         requireSignature={inspectionSettings.requireCustomerSignature}
         maxPhotosPerItem={inspectionSettings.maxPhotosPerItem}
-        // Kilometres past the package are owed without a deposit too.
-        deposit={deposit ?? (mileage ? { deposit: "0.00", isCollected: false } : null)}
+        // Kilometres past the ones included are owed without a deposit too.
+        deposit={
+          deposit ??
+          (isReturn && chargesKilometres ? { deposit: "0.00", isCollected: false } : null)
+        }
         cleaningFee={terms?.values.cleaningFee ?? null}
         lateFee={
           terms && dailyPrice ? (Number(dailyPrice) * terms.values.lateReturnDays).toFixed(2) : null
         }
-        mileage={mileage}
+        mileage={
+          isReturn && chargesKilometres
+            ? {
+                lines: mileageLines,
+                days: mileageDays({
+                  ...reservation,
+                  timezone: reservation.pricingTimezone ?? store.settings?.timezone,
+                }),
+              }
+            : null
+        }
         asksKind={isGermanStore(store.settings)}
       />
     </>

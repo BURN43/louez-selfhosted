@@ -279,6 +279,10 @@ export async function readContractContent(executor: DocumentReader, reservationI
           serialNumber,
         })),
       mileage: item.productSnapshot.mileage ?? null,
+      // Only where there is one: a contract waiting for its signature keeps its fingerprint.
+      ...(item.productSnapshot.mileageAllowance
+        ? { mileageAllowance: item.productSnapshot.mileageAllowance }
+        : {}),
       /** What an extra covers, in the store's words. */
       extraDescription: item.product?.extra
         ? item.productSnapshot.description?.trim() || null

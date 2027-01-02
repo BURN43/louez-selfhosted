@@ -4,6 +4,7 @@ import type { ProductPromotion } from "@louez/types";
 import type {
   PickupDayUnbilledRule,
   PricingKind,
+  MileageAllowance,
   ProductDeliveryMode,
   StockKind,
 } from "@louez/types";
@@ -70,6 +71,8 @@ export interface CartLineIntent {
    * stored before delivery modes has none until then: it follows the store.
    */
   deliveryMode?: ProductDeliveryMode;
+  /** The kilometres its rent includes each day, as the last resolution read them. */
+  mileageAllowance?: MileageAllowance | null;
   pricingTiers?: CartPricingTier[];
   basePeriodMinutes?: number | null;
   enforceStrictTiers?: boolean;
@@ -500,6 +503,7 @@ const applyResolvedLine = (
     pricingKind: resolved.pricingKind,
     stockKind: resolved.stockKind,
     deliveryMode: resolved.deliveryMode,
+    mileageAllowance: resolved.mileageAllowance,
     productPricingMode: resolved.productPricingMode,
     basePeriodMinutes: resolved.basePeriodMinutes,
     enforceStrictTiers: resolved.enforceStrictTiers,
