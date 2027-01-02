@@ -1,3 +1,4 @@
+import { categoryIconSchema } from "@louez/validations";
 import { z } from "zod";
 
 import { apiError } from "../platform/errors";
@@ -33,6 +34,12 @@ const imageUrlSchema = z
     "Public URL of an image stored for this store, as categories_upload_image or categories_complete_image_upload returns it.",
   );
 
+const iconSchema = categoryIconSchema
+  .nullable()
+  .describe(
+    "Drawing shown on the storefront home when the category has no image. Null picks one from the name.",
+  );
+
 export const categorySchema = z.object({
   id: z.string(),
   name: z.string(),
@@ -40,6 +47,8 @@ export const categorySchema = z.object({
   slug: z.string().nullable(),
   description: z.string().nullable(),
   imageUrl: z.string().nullable(),
+  /** Drawing used without an image; null when the storefront picks one from the name. */
+  icon: z.string().nullable(),
   /** Place in the store's order, smallest first. */
   position: z.number().int(),
   /** Products linked to the category. */
@@ -81,6 +90,7 @@ export const createCategoryInput = z.object({
   name: nameSchema,
   description: descriptionSchema.optional(),
   imageUrl: imageUrlSchema.optional(),
+  icon: iconSchema.optional(),
 });
 export const createCategoryOutput = categoryOutput.extend({
   /** False when a category with the same name already existed and was returned as is. */
@@ -93,6 +103,7 @@ export const updateCategoryInput = z.object({
   name: nameSchema.optional(),
   description: descriptionSchema.optional(),
   imageUrl: imageUrlSchema.optional(),
+  icon: iconSchema.optional(),
 });
 
 export const deleteCategoryInput = z.object({

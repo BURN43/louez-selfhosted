@@ -63,6 +63,9 @@ export interface RentalPeriodPickerProps {
   title?: string;
   showTimezoneNotice?: boolean;
   className?: string;
+  /** `inline` only: the row of fields, and each field. */
+  fieldsClassName?: string;
+  fieldClassName?: string;
 }
 
 const fieldsRowClassName =
@@ -90,6 +93,8 @@ export const RentalPeriodPicker = ({
   title,
   showTimezoneNotice = false,
   className,
+  fieldsClassName,
+  fieldClassName,
 }: RentalPeriodPickerProps) => {
   const t = useTranslations("storefront.dateSelection");
   const locale = useLocale();
@@ -158,7 +163,7 @@ export const RentalPeriodPicker = ({
           key={field}
           data-period-field={field}
           type="button"
-          className={fieldTriggerClassName}
+          className={cn(fieldTriggerClassName, fieldClassName)}
           onClick={() => {
             setInitialField(field);
             setOpen(true);
@@ -172,7 +177,7 @@ export const RentalPeriodPicker = ({
       <PopoverTrigger
         key={field}
         data-period-field={field}
-        className={fieldTriggerClassName}
+        className={cn(fieldTriggerClassName, fieldClassName)}
         onClick={() => setInitialField(field)}
       >
         {content}
@@ -297,7 +302,7 @@ export const RentalPeriodPicker = ({
     <div className={cn("flex flex-col gap-m", className)}>
       {isPhone ? (
         <>
-          <div className={fieldsRowClassName}>{fields}</div>
+          <div className={cn(fieldsRowClassName, fieldsClassName)}>{fields}</div>
           {sheet}
         </>
       ) : (
@@ -313,7 +318,7 @@ export const RentalPeriodPicker = ({
           applyLabel={applyLabel}
           onApply={onChange}
         >
-          <div className={fieldsRowClassName}>{fields}</div>
+          <div className={cn(fieldsRowClassName, fieldsClassName)}>{fields}</div>
         </PeriodPopover>
       )}
       {committedMessage ? (

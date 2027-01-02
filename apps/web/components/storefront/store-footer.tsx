@@ -1,6 +1,6 @@
 "use client";
 
-import { MailIcon, MapPinIcon, PhoneIcon } from "lucide-react";
+import { PlusIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { isSupportedLocale, type StoreSocialLinks } from "@louez/types";
@@ -12,18 +12,23 @@ import { STOREFRONT_CONTAINER_CLASS_NAME } from "@/components/storefront/ui/stor
 import { StorefrontLink } from "@/components/storefront/ui/storefront-link";
 import { LanguageSwitcher } from "@/components/ui/language-switcher";
 import { resolveLouezCreditHref, type LouezCreditTarget } from "@/lib/storefront/util.louez-credit";
+import type { StoreNavigation } from "@/lib/utils/util.store-navigation";
 import { resolveStoreSocialLinks } from "@/lib/utils/util.store-social-links";
 
 interface StoreFooterProps {
   storeName: string;
+  /** The categories, listed under "rent". */
+  navigation?: StoreNavigation;
   email?: string | null;
   phone?: string | null;
   address?: string | null;
-  /** Public profiles, shown as icon links under the contact rows. */
+  /** Bookings are requests the store answers: the footer says so. */
+  isRequest?: boolean;
+  showAccount?: boolean;
+  /** Public profiles, shown as icon links. */
   social?: StoreSocialLinks | null;
   /** Free text before the copyright line (SIRET, accreditation, affiliation). */
   footerNote?: string | null;
-  showAccount?: boolean;
   /** Preview controls; production keeps its navigation and language selector. */
   linkPrefetch?: boolean;
   showLanguageSwitcher?: boolean;
@@ -40,157 +45,131 @@ interface StoreFooterProps {
 }
 
 const LINK_CLASS_NAME =
-  "inline-flex min-h-11 items-center text-body-m text-foreground/75 transition-colors hover:text-foreground hover:underline underline-offset-4";
-const HEADING_CLASS_NAME = "text-body-m font-heavy text-foreground";
-/** Pulled back by the icon's inset so the glyphs line up with the rows above. */
-const SOCIAL_LIST_CLASS_NAME = "-ms-l flex flex-wrap items-center sm:-ms-l";
-const SOCIAL_LINK_CLASS_NAME =
-  "flex size-11 items-center justify-center text-foreground/75 hover:text-foreground";
+  "inline-flex min-h-11 min-w-11 items-center text-body-m text-foreground/75 underline-offset-4 hover:text-foreground hover:underline";
+
+const MAX_CATEGORIES = 7;
+
+/** Rough width of the name in heavy Archivo, in em, so that it fills the page whatever its letters. */
+const estimateWidthEm = (name: string): number =>
+  Array.from(name).reduce((width, letter) => {
+    if (/[ijlftr.,'’ -]/.test(letter)) return width + 0.3;
+    if (/[mwMW]/.test(letter)) return width + 0.84;
+    if (/[a-z\u00df-\u00ff]/.test(letter)) return width + 0.51;
+    return width + (letter > "\u2e7f" ? 1 : 0.67);
+  }, 0);
+
+interface FooterColumnProps {
+  title: string;
+  links: { label: string; href: string }[];
+  prefetch?: boolean;
+}
+
+/** A list of links: open on desktop, folded behind its title on phones. */
+const FooterColumn = ({ title, links, prefetch }: FooterColumnProps) => {
+  const list = (
+    <ul className="flex flex-col items-start pb-m lg:pb-zero">
+      {links.map(({ label, href }) => (
+        <li key={href}>
+          <StorefrontLink prefetch={prefetch} href={href} className={LINK_CLASS_NAME}>
+            {label}
+          </StorefrontLink>
+        </li>
+      ))}
+    </ul>
+  );
+
+  return (
+    <>
+      <details data-slot="footer-fold" className="group border-b border-border lg:hidden">
+        <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between text-body-l font-semibold [&::-webkit-details-marker]:hidden">
+          {title}
+          <PlusIcon
+            aria-hidden
+            className="size-5 text-primary transition-transform duration-200 ease-lagon group-open:rotate-45 motion-reduce:transition-none"
+          />
+        </summary>
+        {list}
+      </details>
+      <div className="hidden lg:block">
+        <p className="mb-2 text-body-l font-semibold">{title}</p>
+        {list}
+      </div>
+    </>
+  );
+};
 
 /**
- * Footer on a black band, in any store theme: contact, navigation, legal, account. Two columns
- * on phones, four from `sm`. Checkout gets the minimal variant
- * (legal links and copyright only) so nothing competes with the form.
+ * Black in any store theme: how renting works and how to reach the store, its
+ * links, the legal pages always in sight, then its name across the whole page.
+ * Checkout keeps the legal line only, so nothing competes with the form.
  */
 export const StoreFooter = ({
   storeName,
+  navigation,
   email,
   phone,
   address,
+  isRequest = false,
+  showAccount = true,
   social,
   footerNote,
-  showAccount = true,
   linkPrefetch,
   showLanguageSwitcher = true,
   louezCredit,
   hideLouezBranding = false,
 }: StoreFooterProps) => {
   const t = useTranslations("storefront.footer");
+  const tHome = useTranslations("storefront.home");
+  const isCompact = useChromeVariant() === "compact";
   const locale = useLocale();
-  const variant = useChromeVariant();
-  const currentYear = new Date().getFullYear();
   const socialLinks = resolveStoreSocialLinks(social);
   const note = footerNote?.trim();
 
-  const legalLinks = (
-    <nav
-      aria-label={t("legalInfo")}
-      className="flex min-w-0 flex-col hyphens-auto [overflow-wrap:anywhere]"
-    >
-      <StorefrontLink prefetch={linkPrefetch} href="/terms" className={LINK_CLASS_NAME}>
-        {t("cgv")}
-      </StorefrontLink>
-      <StorefrontLink prefetch={linkPrefetch} href="/legal" className={LINK_CLASS_NAME}>
-        {t("legalNotice")}
-      </StorefrontLink>
-    </nav>
-  );
-
-  const bottomRow = (
-    <div
-      className={cn(
-        "flex flex-col items-start gap-l",
-        "text-body-s",
-        "text-foreground/75",
-        "sm:flex-row sm:items-center sm:justify-between",
-        variant !== "compact" && "mt-[calc(var(--space-xxl)*4/3)] edge-t-s pt-xxl",
-      )}
-    >
-      <div className="flex flex-col gap-xs">
-        {note ? <p className="text-body-s text-foreground/75 whitespace-pre-line">{note}</p> : null}
-        <p>
-          &copy; {currentYear} {storeName}. {t("allRightsReserved")}
-        </p>
-      </div>
-      <div className="flex flex-wrap items-center gap-l">
-        {showLanguageSwitcher ? (
-          <>
-            <LanguageSwitcher
-              variant="compact"
-              className="text-foreground/75 hover:text-foreground"
-            />
-            {!hideLouezBranding ? <span aria-hidden>·</span> : null}
-          </>
-        ) : null}
-        {!hideLouezBranding ? (
-          <>
-            <p>
-              {t("poweredBy")}{" "}
-              {louezCredit ? (
-                // Followed, with the referrer (the storefront's origin, by the referrer policy) so
-                // louez.io's analytics count the visits each storefront sends.
-                <a
-                  href={resolveLouezCreditHref(
-                    louezCredit,
-                    isSupportedLocale(locale) ? locale : louezCredit.fallbackLocale,
-                  )}
-                  target="_blank"
-                  rel="noopener"
-                  className="font-medium text-foreground hover:underline"
-                >
-                  {t(`louezCredit.${louezCredit.trade ?? "home"}`)}
-                </a>
-              ) : (
-                <a
-                  href="https://louez.io"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-medium text-foreground hover:underline"
-                >
-                  Louez.io
-                </a>
-              )}
-            </p>
-          </>
-        ) : null}
-      </div>
-    </div>
-  );
-
-  if (variant === "compact") {
-    return (
-      <footer data-slot="store-footer" className="dark bg-background py-xxl text-foreground">
-        <div className={cn(STOREFRONT_CONTAINER_CLASS_NAME, "flex flex-col gap-l")}>
-          <div className="flex flex-wrap gap-x-xxl">{legalLinks}</div>
-          {bottomRow}
-        </div>
-      </footer>
-    );
-  }
+  const contactLinks = [
+    address && {
+      label: address,
+      href: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}`,
+    },
+    phone && { label: phone, href: `tel:${phone}` },
+    email && { label: email, href: `mailto:${email}` },
+  ].filter((link) => !!link);
 
   return (
-    <footer data-slot="store-footer" className="dark bg-background py-9 text-foreground lg:py-14">
-      <div className={STOREFRONT_CONTAINER_CLASS_NAME}>
-        <div className="grid grid-cols-2 gap-x-xxl gap-y-[calc(var(--space-xxl)*4/3)] sm:grid-cols-4">
-          <div className="col-span-2 flex flex-col gap-l sm:col-span-1">
-            <p className="storefront-heading text-body-xl text-foreground">{storeName}</p>
-            <div className="flex flex-col text-body-m">
-              {email ? (
-                <a href={`mailto:${email}`} className={cn(LINK_CLASS_NAME, "gap-m")}>
-                  <MailIcon aria-hidden className="size-4 shrink-0" />
-                  <span className="min-w-0 [overflow-wrap:anywhere]">{email}</span>
-                </a>
-              ) : null}
-              {phone ? (
-                <a href={`tel:${phone}`} className={cn(LINK_CLASS_NAME, "gap-m")}>
-                  <PhoneIcon aria-hidden className="size-4 shrink-0" />
-                  {phone}
-                </a>
-              ) : null}
-              {address ? (
-                <a
-                  href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cn(LINK_CLASS_NAME, "items-start gap-m py-m")}
-                >
-                  <MapPinIcon aria-hidden className="mt-xxs size-4 shrink-0" />
-                  <span className="whitespace-pre-line">{address}</span>
-                </a>
-              ) : null}
-            </div>
+    <footer
+      data-slot="store-footer"
+      className="dark @container overflow-clip bg-background text-foreground"
+    >
+      {isCompact ? null : (
+        <div
+          className={cn(
+            STOREFRONT_CONTAINER_CLASS_NAME,
+            "pt-10 lg:grid lg:grid-cols-12 lg:gap-6 lg:pt-16",
+          )}
+        >
+          <div className="pb-6 lg:col-span-6 lg:pb-zero">
+            <p className="text-2xl leading-tight font-heavy tracking-[-0.015em]">{storeName}</p>
+            {isRequest ? (
+              <p className="mt-3 max-w-90 text-body-m text-foreground/75">{tHome("confirmText")}</p>
+            ) : null}
+            {contactLinks.length > 0 ? (
+              <ul className="mt-3 flex flex-col items-start">
+                {contactLinks.map(({ label, href }) => (
+                  <li key={href}>
+                    <a
+                      href={href}
+                      {...(href.startsWith("https")
+                        ? { target: "_blank", rel: "noopener noreferrer" }
+                        : {})}
+                      className={cn(LINK_CLASS_NAME, "whitespace-pre-line text-foreground")}
+                    >
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
             {socialLinks.length > 0 ? (
-              <ul className={SOCIAL_LIST_CLASS_NAME}>
+              <ul className="-ms-m mt-m flex flex-wrap items-center">
                 {socialLinks.map(({ network, url }) => (
                   <li key={network}>
                     <a
@@ -198,7 +177,7 @@ export const StoreFooter = ({
                       target="_blank"
                       rel="me noopener noreferrer"
                       aria-label={SOCIAL_NETWORK_LABELS[network]}
-                      className={SOCIAL_LINK_CLASS_NAME}
+                      className="flex size-11 items-center justify-center hover:text-foreground"
                     >
                       <SocialNetworkIcon network={network} className="size-5" />
                     </a>
@@ -207,51 +186,96 @@ export const StoreFooter = ({
               </ul>
             ) : null}
           </div>
-
-          <div className="flex min-w-0 flex-col gap-m">
-            <p className={HEADING_CLASS_NAME}>{t("navigation")}</p>
-            <nav aria-label={t("navigation")} className="flex flex-col">
-              <StorefrontLink prefetch={linkPrefetch} href="/catalog" className={LINK_CLASS_NAME}>
-                {t("catalog")}
-              </StorefrontLink>
-              <StorefrontLink prefetch={linkPrefetch} href="/about" className={LINK_CLASS_NAME}>
-                {t("about")}
-              </StorefrontLink>
-              <StorefrontLink prefetch={linkPrefetch} href="/#reviews" className={LINK_CLASS_NAME}>
-                {t("reviews")}
-              </StorefrontLink>
-              <StorefrontLink prefetch={linkPrefetch} href="/contact" className={LINK_CLASS_NAME}>
-                {t("contact")}
-              </StorefrontLink>
-            </nav>
-          </div>
-
-          <div className="flex min-w-0 flex-col gap-m">
-            <p className={HEADING_CLASS_NAME}>{t("legalInfo")}</p>
-            {legalLinks}
-          </div>
-
-          {showAccount ? (
-            <div className="flex min-w-0 flex-col gap-m">
-              <p className={HEADING_CLASS_NAME}>{t("account")}</p>
-              <nav aria-label={t("account")} className="flex flex-col">
-                <StorefrontLink
-                  prefetch={linkPrefetch}
-                  href="/account/login"
-                  className={LINK_CLASS_NAME}
-                >
-                  {t("signIn")}
-                </StorefrontLink>
-                <StorefrontLink prefetch={linkPrefetch} href="/account" className={LINK_CLASS_NAME}>
-                  {t("myReservations")}
-                </StorefrontLink>
-              </nav>
-            </div>
-          ) : null}
+          <nav
+            aria-label={t("navigation")}
+            className="border-t border-border lg:col-span-6 lg:grid lg:grid-cols-2 lg:gap-6 lg:border-0"
+          >
+            <FooterColumn
+              title={tHome("rent")}
+              prefetch={linkPrefetch}
+              links={[
+                ...(navigation?.all ?? []).slice(0, MAX_CATEGORIES),
+                { label: tHome("allEquipment"), href: "/catalog" },
+              ]}
+            />
+            <FooterColumn
+              title={t("service")}
+              prefetch={linkPrefetch}
+              links={[
+                { label: t("contact"), href: "/contact" },
+                ...(showAccount ? [{ label: t("myReservations"), href: "/account" }] : []),
+              ]}
+            />
+          </nav>
         </div>
+      )}
 
-        {bottomRow}
+      <div
+        className={cn(
+          STOREFRONT_CONTAINER_CLASS_NAME,
+          "flex flex-wrap items-center gap-x-6 py-4 text-body-s text-foreground/75",
+          !isCompact && "lg:pt-12",
+        )}
+      >
+        <nav aria-label={t("legalInfo")} className="flex flex-wrap gap-x-6">
+          <StorefrontLink prefetch={linkPrefetch} href="/terms" className={LINK_CLASS_NAME}>
+            {t("cgv")}
+          </StorefrontLink>
+          <StorefrontLink prefetch={linkPrefetch} href="/legal" className={LINK_CLASS_NAME}>
+            {t("legalNotice")}
+          </StorefrontLink>
+        </nav>
+        {showLanguageSwitcher ? (
+          // Phones have it in the menu.
+          <LanguageSwitcher variant="compact" className="hover:text-foreground max-lg:hidden" />
+        ) : null}
+        {!hideLouezBranding ? (
+          <p>
+            {t("poweredBy")}{" "}
+            {louezCredit ? (
+              // Followed, with the referrer (the storefront's origin, by the referrer policy) so
+              // louez.io's analytics count the visits each storefront sends.
+              <a
+                href={resolveLouezCreditHref(
+                  louezCredit,
+                  isSupportedLocale(locale) ? locale : louezCredit.fallbackLocale,
+                )}
+                target="_blank"
+                rel="noopener"
+                className="font-medium text-foreground hover:underline"
+              >
+                {t(`louezCredit.${louezCredit.trade ?? "home"}`)}
+              </a>
+            ) : (
+              <a
+                href="https://louez.io"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-foreground hover:underline"
+              >
+                Louez.io
+              </a>
+            )}
+          </p>
+        ) : null}
+        <p className="ms-auto">
+          &copy; {new Date().getFullYear()} {storeName}
+        </p>
+        {note ? <p className="w-full whitespace-pre-line">{note}</p> : null}
       </div>
+
+      {isCompact ? null : (
+        <p
+          aria-hidden
+          data-slot="store-wordmark"
+          className="pointer-events-none -mb-[0.16em] bg-linear-to-b from-primary to-primary/15 bg-clip-text text-center leading-[1.05] font-heavy tracking-[-0.045em] whitespace-nowrap text-transparent select-none"
+          style={{
+            fontSize: `min(calc(94cqw / ${Math.max(estimateWidthEm(storeName), 2).toFixed(2)}), 22rem)`,
+          }}
+        >
+          {storeName}
+        </p>
+      )}
     </footer>
   );
 };

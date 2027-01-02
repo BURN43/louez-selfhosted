@@ -40,17 +40,22 @@ import {
   toastManager,
 } from "@louez/ui";
 
+import { categoryIconSchema, type CategoryIcon as CategoryIconName } from "@louez/validations";
+
 import { Field, FieldControl, FieldError, FieldLabel } from "@louez/ui/components/field";
 
 import { DashboardEmptyState } from "@/components/dashboard/shared/dashboard-empty-state";
-import { DashboardIconTile } from "@/components/dashboard/shared/dashboard-icon-tile";
 import { SearchInput } from "@/components/ui/search-input";
+import { useStorePrimaryColor } from "@/contexts/store-context";
 import { ImageUploadValidationError, useImageUpload } from "@/hooks/use-image-upload";
 import { useLeaveGuard } from "@/hooks/use-leave-guard";
 import { apiErrorKey } from "@/lib/orpc/errors";
 import { orpc } from "@/lib/orpc/react";
 import { categoriesQueries } from "@/lib/queries/categories.queries";
+import { resolveCategoryIcon } from "@/lib/utils/util.category-icon";
 
+import { CategoryIcon } from "./category-icon";
+import { CategoryIconControl } from "./category-icon-control";
 import { CategoryImageControl } from "./category-image-control";
 
 const KEEP_EXISTING_CATEGORIES_VALUE = "__keep_existing_categories__";
@@ -60,6 +65,7 @@ export interface CategoryManagerItem {
   name: string;
   description?: string | null;
   imageUrl?: string | null;
+  icon?: string | null;
   productCount?: number;
 }
 
@@ -100,11 +106,13 @@ export const CategoryManagerDrawer = ({
   const categoriesQuery = useQuery(categoriesQueries.list());
   const categories: CategoryManagerItem[] = categoriesQuery.data?.items ?? [];
 
+  const primaryColor = useStorePrimaryColor();
   const [search, setSearch] = useState("");
   const [form, setForm] = useState<CategoryForm | null>(null);
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
   const [imageUrl, setImageUrl] = useState<string | null>(null);
+  const [icon, setIcon] = useState<CategoryIconName | null>(null);
   const [categoryToDelete, setCategoryToDelete] = useState<CategoryManagerItem | null>(null);
   const [replacementCategoryId, setReplacementCategoryId] = useState(
     KEEP_EXISTING_CATEGORIES_VALUE,
@@ -153,6 +161,9 @@ export const CategoryManagerDrawer = ({
     setName(next.mode === "edit" ? next.category.name : "");
     setDescription(next.mode === "edit" ? (next.category.description ?? "") : "");
     setImageUrl(next.mode === "edit" ? (next.category.imageUrl ?? null) : null);
+    setIcon(
+      next.mode === "edit" ? (categoryIconSchema.safeParse(next.category.icon).data ?? null) : null,
+    );
     setShowNameError(false);
   };
 
@@ -243,6 +254,7 @@ export const CategoryManagerDrawer = ({
           name: trimmedName,
           description: trimmedDescription,
           imageUrl,
+          icon,
         });
         if (imageUrl && created.imageUrl !== imageUrl) deleteUploadedImage(imageUrl);
       } else {
@@ -251,6 +263,7 @@ export const CategoryManagerDrawer = ({
           name: trimmedName,
           description: trimmedDescription,
           imageUrl,
+          icon,
         });
         if (savedImageUrl && savedImageUrl !== updated.imageUrl) {
           deleteUploadedImage(savedImageUrl);
@@ -376,7 +389,11 @@ export const CategoryManagerDrawer = ({
                           className="size-10 shrink-0 corner-m edge-s object-cover"
                         />
                       ) : (
-                        <DashboardIconTile icon={FolderOpen} />
+                        <CategoryIcon
+                          icon={resolveCategoryIcon(category)}
+                          color={primaryColor}
+                          className="size-10 shrink-0"
+                        />
                       )}
                       <div className="min-w-0">
                         <p className="truncate font-medium">{category.name}</p>
@@ -486,6 +503,12 @@ export const CategoryManagerDrawer = ({
               rows={3}
             />
           </div>
+          <CategoryIconControl
+            key={form.mode === "edit" ? form.category.id : "new"}
+            icon={icon}
+            categoryName={name}
+            onChange={setIcon}
+          />
           <CategoryImageControl
             imageUrl={imageUrl}
             label={t("categories.image")}
@@ -551,42 +574,41 @@ export const CategoryManagerDrawer = ({
           </AlertDialogDescription>
         </AlertDialogHeader>
 
-        {categoryToDelete &&
-          (categoryToDelete.productCount ?? 0) > 0 && (
-            // The dialog's body slot: its padding, like the header and footer.
-            <AlertDialogPanel className="space-y-l">
-              <p className="text-muted-foreground text-body-m">
-                {t("categories.deleteConfirm.productsWarning", {
-                  count: categoryToDelete.productCount ?? 0,
-                })}
+        {categoryToDelete && (categoryToDelete.productCount ?? 0) > 0 && (
+          // The dialog's body slot: its padding, like the header and footer.
+          <AlertDialogPanel className="space-y-l">
+            <p className="text-muted-foreground text-body-m">
+              {t("categories.deleteConfirm.productsWarning", {
+                count: categoryToDelete.productCount ?? 0,
+              })}
+            </p>
+            <div className="space-y-m">
+              <p className="text-body-m font-medium">
+                {t("categories.deleteConfirm.reassignLabel")}
               </p>
-              <div className="space-y-m">
-                <p className="text-body-m font-medium">
-                  {t("categories.deleteConfirm.reassignLabel")}
-                </p>
-                {/* `items` maps the value to its label: without it the
+              {/* `items` maps the value to its label: without it the
                   trigger showed the raw keep-existing value. */}
-                <Select
-                  items={replacementItems}
-                  value={replacementCategoryId}
-                  onValueChange={(value) => {
-                    if (value !== null) setReplacementCategoryId(value);
-                  }}
-                >
-                  <SelectTrigger>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectPopup>
-                    {replacementItems.map((item) => (
-                      <SelectItem key={item.value} value={item.value} label={item.label}>
-                        {item.label}
-                      </SelectItem>
-                    ))}
-                  </SelectPopup>
-                </Select>
-              </div>
-            </AlertDialogPanel>
-          )}
+              <Select
+                items={replacementItems}
+                value={replacementCategoryId}
+                onValueChange={(value) => {
+                  if (value !== null) setReplacementCategoryId(value);
+                }}
+              >
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectPopup>
+                  {replacementItems.map((item) => (
+                    <SelectItem key={item.value} value={item.value} label={item.label}>
+                      {item.label}
+                    </SelectItem>
+                  ))}
+                </SelectPopup>
+              </Select>
+            </div>
+          </AlertDialogPanel>
+        )}
 
         <AlertDialogFooter variant="stacked">
           <AlertDialogClose render={<Button type="button" variant="ghost" size="lg" />}>

@@ -52,6 +52,7 @@ const categoryColumns = {
   slug: categories.slug,
   description: categories.description,
   imageUrl: categories.imageUrl,
+  icon: categories.icon,
   position,
   productCount,
   createdAt: categories.createdAt,
@@ -191,6 +192,7 @@ export async function createCategory(
         slug: await nextCategorySlug(tx, storeId, input.name),
         description,
         imageUrl,
+        icon: input.icon ?? null,
         order: maxPosition + 1,
       })
       .$returningId();
@@ -241,6 +243,7 @@ export async function updateCategory(
         ...(input.name !== undefined ? { name: input.name } : {}),
         ...(description !== undefined ? { description } : {}),
         ...(imageUrl !== undefined ? { imageUrl } : {}),
+        ...(input.icon !== undefined ? { icon: input.icon } : {}),
         updatedAt: new Date(),
       })
       .where(and(eq(categories.id, input.id), eq(categories.storeId, storeId)));

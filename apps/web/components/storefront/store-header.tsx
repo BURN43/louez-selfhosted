@@ -17,6 +17,7 @@ import { StoreLogo } from "@/components/storefront/shell/store-logo";
 import { useChromeVariant } from "@/components/storefront/shell/use-chrome-variant";
 import { STOREFRONT_CONTAINER_CLASS_NAME } from "@/components/storefront/ui/storefront-container.constants";
 import { StorefrontLink } from "@/components/storefront/ui/storefront-link";
+import { useStorePath } from "@/hooks/use-store-path";
 import { useWindowScrolled } from "@/hooks/use-window-scrolled";
 import type { RentalPeriodRules } from "@/lib/utils/util.rental-period";
 import type { StoreNavigation } from "@/lib/utils/util.store-navigation";
@@ -24,7 +25,7 @@ import type { StoreNavigation } from "@/lib/utils/util.store-navigation";
 interface StoreHeaderProps {
   storeName: string;
   logoUrl?: string | null;
-  /** The store's categories, as links: the first ones here, all of them in the phone menu. */
+  /** The store's categories, as links: all of them in the phone menu. */
   navigation: StoreNavigation;
   /** Store phone behind a call button; null hides it. */
   phone?: string | null;
@@ -54,14 +55,12 @@ interface StoreHeaderProps {
 }
 
 const NAV_LINK_CLASS_NAME =
-  "inline-flex min-h-11 items-center whitespace-nowrap text-body-m font-medium underline-offset-[6px] hover:underline";
-
-/** Categories in the row under `xl`; "all products" leads to the others. */
-const NARROW_NAV_CATEGORIES = 2;
+  "inline-flex min-h-11 items-center whitespace-nowrap text-body-m font-semibold underline-offset-[6px] hover:underline";
 
 /**
  * Shared store navigation. Phones get the logo, the cart and the menu;
- * from `lg` the categories sit in the row and the search opens under it.
+ * from `lg` the links sit in the row and the search opens under it, except on
+ * the home, which has its own.
  */
 export const StoreHeader = ({
   storeName,
@@ -90,8 +89,8 @@ export const StoreHeader = ({
   // Tied to the page it was opened on: a search that leads elsewhere closes it.
   const [searchOpenOn, setSearchOpenOn] = useState<string | null>(null);
   const isCheckout = variant === "compact";
+  const isHome = useStorePath() === "/";
   const isSearchOpen = !isCheckout && searchOpenOn === pathname;
-  const hasAllProductsLink = navigation.isTruncated || navigation.all.length === 0;
 
   const closeSearch = (event: KeyboardEvent) => {
     if (event.key !== "Escape" || event.defaultPrevented) return;
@@ -137,48 +136,37 @@ export const StoreHeader = ({
 
         {isCheckout ? null : (
           <nav
-            aria-label={t("header.categories")}
-            className="hidden min-w-0 flex-1 items-center gap-7 lg:flex"
+            aria-label={t("header.menu")}
+            className="ms-auto hidden shrink-0 items-center gap-8 lg:flex"
           >
-            {navigation.header.length > 0 ? (
-              // One line: a name that does not fit wraps out of sight, never under the icons.
-              <div className="flex h-11 min-w-0 flex-wrap gap-x-7 overflow-hidden">
-                {navigation.header.map((item, index) => (
-                  <StorefrontLink
-                    key={item.id}
-                    href={item.href}
-                    className={cn(
-                      NAV_LINK_CLASS_NAME,
-                      index >= NARROW_NAV_CATEGORIES && "hidden xl:inline-flex",
-                    )}
-                  >
-                    {item.label}
-                  </StorefrontLink>
-                ))}
-              </div>
-            ) : null}
-            {hasAllProductsLink || navigation.header.length > NARROW_NAV_CATEGORIES ? (
-              <StorefrontLink
-                href="/catalog"
-                className={cn(NAV_LINK_CLASS_NAME, "shrink-0", !hasAllProductsLink && "xl:hidden")}
-              >
-                {t("catalog.allProducts")}
-              </StorefrontLink>
-            ) : null}
-            <StorefrontLink href="/contact" className={cn(NAV_LINK_CLASS_NAME, "shrink-0")}>
+            <StorefrontLink href="/contact" className={NAV_LINK_CLASS_NAME}>
               {t("footer.contact")}
             </StorefrontLink>
+            {showAccount ? (
+              <StorefrontLink
+                href={customerIdentity ? "/account" : "/account/login"}
+                prefetch={accountPrefetch}
+                className={NAV_LINK_CLASS_NAME}
+              >
+                {t("footer.myReservations")}
+              </StorefrontLink>
+            ) : null}
           </nav>
         )}
 
-        <div className="ms-auto -me-m flex shrink-0 items-center">
+        <div
+          className={cn(
+            "-me-m flex shrink-0 items-center",
+            isCheckout ? "ms-auto" : "max-lg:ms-auto",
+          )}
+        >
           {isCheckout && showSecurePayment ? (
             <p className="hidden items-center gap-s pe-l text-body-s text-muted-foreground sm:flex">
               <LockIcon aria-hidden className="size-4" />
               {t("header.secure")}
             </p>
           ) : null}
-          {isCheckout ? null : (
+          {isCheckout || isHome ? null : (
             <button
               ref={searchButtonRef}
               type="button"
@@ -204,7 +192,7 @@ export const StoreHeader = ({
               <PhoneIcon aria-hidden className="size-5.5" />
             </a>
           ) : null}
-          {showAccount && !isCheckout ? (
+          {showAccount && customerIdentity && !isCheckout ? (
             <div className="hidden lg:block">
               <HeaderAccountButton
                 initials={customerInitials}

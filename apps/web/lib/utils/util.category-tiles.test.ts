@@ -10,7 +10,7 @@ const link = (categoryId: string | null, images: string[] | null, productId = "p
 });
 
 describe("buildCategoryTiles", () => {
-  it("prefers the category's own image, then the first product that has a photo", () => {
+  it("shows the category's own image, never one of its products", () => {
     const tiles = buildCategoryTiles(
       [
         { id: "bikes", name: "Bikes", slug: "bikes", imageUrl: "own.webp" },
@@ -23,8 +23,20 @@ describe("buildCategoryTiles", () => {
       ],
     );
     assert.deepEqual(tiles, [
-      { id: "bikes", name: "Bikes", imageUrl: "own.webp", href: "/catalog?category=bikes" },
-      { id: "tents", name: "Tents", imageUrl: "tent.webp", href: "/catalog?category=tents" },
+      {
+        id: "bikes",
+        name: "Bikes",
+        imageUrl: "own.webp",
+        icon: "bicycle",
+        href: "/catalog?category=bikes",
+      },
+      {
+        id: "tents",
+        name: "Tents",
+        imageUrl: null,
+        icon: "tent",
+        href: "/catalog?category=tents",
+      },
     ]);
   });
 

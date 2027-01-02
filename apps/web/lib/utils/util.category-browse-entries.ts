@@ -6,6 +6,7 @@ export interface BrowseCategoryRow {
   slug?: string | null;
   description?: string | null;
   imageUrl?: string | null;
+  icon?: string | null;
 }
 
 /** One row per (active product, category) pair; `categoryId` is null for a product in no category. */

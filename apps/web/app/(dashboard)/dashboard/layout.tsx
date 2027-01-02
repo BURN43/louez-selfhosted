@@ -259,6 +259,7 @@ export default async function DashboardMainLayout({ children }: { children: Reac
             country={settings.country}
             storeSlug={store.slug}
             storeName={store.name}
+            primaryColor={store.theme?.primaryColor}
             timezone={settings.timezone}
             durationRounding={settings.durationRounding}
           >

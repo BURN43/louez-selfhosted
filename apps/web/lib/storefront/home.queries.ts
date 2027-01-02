@@ -27,11 +27,9 @@ import type { AccessoryLink, StorefrontCatalogProduct } from "@/lib/storefront/s
 import { buildCategoryTiles, type CategoryTile } from "@/lib/utils/util.category-tiles";
 import { resolveStoreHomeSections } from "@/lib/utils/util.store-home-sections";
 import { hasRichTextContent } from "@louez/utils";
-import { getStoreReassurance, type StoreReassuranceKey } from "@/lib/utils/util.store-reassurance";
-import { getStoreStatus, type StoreStatus } from "@/lib/utils/util.store-status";
 
-/** Two rows of four on desktop, four rows of two on a phone. */
-const FEATURED_PRODUCTS_LIMIT = 8;
+/** Three rows of three on desktop. */
+const FEATURED_PRODUCTS_LIMIT = 9;
 
 /** Mirrors the column defaults in `packages/db` for a row saved without settings. */
 const DEFAULT_STORE_SETTINGS: StoreSettings = {
@@ -43,18 +41,6 @@ const DEFAULT_STORE_SETTINGS: StoreSettings = {
 };
 
 const DEFAULT_STORE_THEME: StoreTheme = { mode: "light", primaryColor: "#111111" };
-
-/** Up to this many products, the home presents each one in full instead of a grid. */
-const MAX_SHOWCASED_PRODUCTS = 2;
-
-export interface HomeShowcaseProduct extends StorefrontCatalogProduct {
-  /** Editor HTML from the dashboard, as stored. */
-  description: string | null;
-}
-
-export type HomeInventory =
-  | { kind: "showcase"; products: HomeShowcaseProduct[] }
-  | { kind: "grid"; products: StorefrontCatalogProduct[] };
 
 export interface HomePlaceSummary {
   /** Google place details when reviews are configured; drives the reviews section. */
@@ -71,10 +57,8 @@ export interface HomePageData {
   heroImages: string[];
   /** One-line pitch under the hero title; a line about booking takes its place when null. */
   tagline: string | null;
-  status: StoreStatus | null;
   categoryTiles: CategoryTile[];
-  inventory: HomeInventory;
-  reassurance: StoreReassuranceKey[];
+  products: StorefrontCatalogProduct[];
   place: HomePlaceSummary;
   /** The optional home blocks the store left on. */
   sections: StoreHomeSections;
@@ -204,7 +188,7 @@ export const getFeaturedProducts = async (storeId: string): Promise<StorefrontCa
   });
 };
 
-/** The store's populated categories, each with a photo when it or its products have one. */
+/** The store's populated categories, each with its own image when it has one. */
 export const loadCategoryTiles = async (storeId: string): Promise<CategoryTile[]> => {
   const [storeCategories, productLinks] = await Promise.all([
     db.query.categories.findMany({
@@ -247,24 +231,6 @@ export const getStorePlaceSummary = cache(
   },
 );
 
-const loadInventory = async (storeId: string): Promise<HomeInventory> => {
-  const featured = await getFeaturedProducts(storeId);
-  if (featured.length === 0 || featured.length > MAX_SHOWCASED_PRODUCTS) {
-    return { kind: "grid", products: featured };
-  }
-
-  // The same cached rows, read for the one field a grid card has no use for.
-  const rows = await readFeaturedProductRows(storeId);
-  const descriptions = new Map(rows.map((row) => [row.id, row.description]));
-  return {
-    kind: "showcase",
-    products: featured.map((product) => ({
-      ...product,
-      description: descriptions.get(product.id) ?? null,
-    })),
-  };
-};
-
 /**
  * Everything the home page renders, in one pass. Returns `null` for an
  * unknown store so the page can answer 404.
@@ -276,9 +242,9 @@ export const loadHomePage = async (slug: string): Promise<HomePageData | null> =
   const settings = store.settings ?? DEFAULT_STORE_SETTINGS;
   const theme = store.theme ?? DEFAULT_STORE_THEME;
 
-  const [categoryTiles, inventory, place] = await Promise.all([
+  const [categoryTiles, featuredProducts, place] = await Promise.all([
     loadCategoryTiles(store.id),
-    loadInventory(store.id),
+    getFeaturedProducts(store.id),
     getStorePlaceSummary(store.reviewBoosterSettings ?? null),
   ]);
 
@@ -288,15 +254,8 @@ export const loadHomePage = async (slug: string): Promise<HomePageData | null> =
     theme,
     heroImages: theme.heroImages ?? [],
     tagline: hasRichTextContent(store.tagline) ? store.tagline : null,
-    status: getStoreStatus(settings.businessHours, settings.timezone),
     categoryTiles,
-    inventory,
-    reassurance: getStoreReassurance({
-      settings,
-      stripeAccountId: store.stripeAccountId,
-      stripeChargesEnabled: store.stripeChargesEnabled,
-      demoVertical: store.demoVertical,
-    }),
+    products: featuredProducts,
     place,
     sections: resolveStoreHomeSections(theme),
   };

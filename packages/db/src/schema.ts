@@ -1622,6 +1622,8 @@ export const categories = mysqlTable(
     slug: varchar("slug", { length: 80 }),
     description: text("description"),
     imageUrl: text("image_url"),
+    /** A `CATEGORY_ICONS` drawing; null lets the storefront choose one from the name. */
+    icon: varchar("icon", { length: 40 }),
     order: int("order").default(0),
     createdAt: timestamp("created_at", { mode: "date" }).defaultNow().notNull(),
     updatedAt: timestamp("updated_at", { mode: "date" }).defaultNow().notNull(),

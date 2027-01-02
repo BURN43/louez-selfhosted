@@ -15,8 +15,8 @@ import { CartTriggerView } from "@/components/storefront/cart/cart-trigger-view"
 import { PeriodInteractionContext } from "@/components/storefront/date-picker/period-interaction-context";
 import { CategoryTiles } from "@/components/storefront/home/category-tiles";
 import { GoogleRatingPill } from "@/components/storefront/home/google-rating-pill";
-import { HomeInventoryView } from "@/components/storefront/home/home-inventory-view";
-import { HomePeriodSearchView } from "@/components/storefront/home/home-period-search-view";
+import { HomeSearchView } from "@/components/storefront/home/home-search-view";
+import { HomeSection } from "@/components/storefront/home/home-section";
 import { StoreHero } from "@/components/storefront/home/store-hero";
 import { StoreLocationView } from "@/components/storefront/home/store-location-view";
 import { StorePracticalInfo } from "@/components/storefront/home/store-practical-info";
@@ -27,7 +27,6 @@ import { HeaderSearchCapsuleView } from "@/components/storefront/shell/header-se
 import { StoreFooter } from "@/components/storefront/store-footer";
 import { StoreHeader } from "@/components/storefront/store-header";
 import { StoreStatusBadge } from "@/components/storefront/store-status-badge";
-import { StorefrontSection } from "@/components/storefront/ui/storefront-section";
 import { getDemoCart } from "@/lib/landing-demos/cart";
 import { DEMO_RULES, getDemoNavigation } from "@/lib/landing-demos/fixtures";
 import { getDemoToday } from "@/lib/landing-demos/reservations";
@@ -41,6 +40,7 @@ import { getStoreStatus } from "@/lib/utils/util.store-status";
 
 export const StorefrontHomeScene = ({ period: initialPeriod }: FeatureSceneProps) => {
   const t = useTranslations("storefront.hero");
+  const tHome = useTranslations("storefront.home");
   const locale = useDemoLocale();
   const shop = getStorefrontHomeDemo(locale);
   const [period, setPeriod] = useState(initialPeriod);
@@ -113,23 +113,22 @@ export const StorefrontHomeScene = ({ period: initialPeriod }: FeatureSceneProps
           <StoreHero
             heading={t("headingStore", { store: shop.name })}
             tagline={shop.tagline}
-            defaultLine={t("linePayment")}
             images={shop.heroImages}
           >
-            <HomePeriodSearchView
+            <HomeSearchView
               rules={DEMO_RULES}
-              value={period}
-              onChange={(next) => {
-                setPeriod(next);
-                showInventory();
-              }}
+              query={query}
+              period={period}
+              onQueryChange={setQuery}
+              onPeriodChange={setPeriod}
+              onSubmit={showInventory}
             />
           </StoreHero>
-          <StorefrontSection spacing="none" className="pt-5 lg:pt-4">
+          <HomeSection title={tHome("categoriesLabel")}>
             <CategoryTiles tiles={shop.categoryTiles} />
-          </StorefrontSection>
+          </HomeSection>
           <div ref={inventoryRef} data-demo-target="home-inventory">
-            <HomeInventoryView linkPrefetch={false}>
+            <HomeSection title={tHome("pricesTitle")}>
               <ProductGridView
                 products={products}
                 period={cart.period}
@@ -142,7 +141,7 @@ export const StorefrontHomeScene = ({ period: initialPeriod }: FeatureSceneProps
                   setCartOpen(true);
                 }}
               />
-            </HomeInventoryView>
+            </HomeSection>
           </div>
           <StoreLocationView
             address={shop.address}
@@ -173,14 +172,7 @@ export const StorefrontHomeScene = ({ period: initialPeriod }: FeatureSceneProps
             }
           />
         </main>
-        <StoreFooter
-          storeName={shop.name}
-          address={shop.address}
-          phone={shop.phone}
-          email={shop.email}
-          linkPrefetch={false}
-          showLanguageSwitcher={false}
-        />
+        <StoreFooter storeName={shop.name} linkPrefetch={false} showLanguageSwitcher={false} />
         <CartDrawerView
           isOpen={cartOpen}
           setOpen={setCartOpen}

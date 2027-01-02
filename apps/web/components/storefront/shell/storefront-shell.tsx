@@ -124,12 +124,14 @@ export const StorefrontShell = ({
       <main className="flex-1 pb-[env(safe-area-inset-bottom,0px)]">{children}</main>
       <StoreFooter
         storeName={store.name}
+        navigation={navigation}
         email={store.email}
         phone={store.phone}
         address={store.address}
+        isRequest={getEffectiveReservationMode(store) === "request"}
+        showAccount={!isMarketplace}
         social={store.settings?.social}
         footerNote={store.settings?.footerNote}
-        showAccount={!isMarketplace}
         louezCredit={louezCredit}
         hideLouezBranding={hideLouezBranding}
       />

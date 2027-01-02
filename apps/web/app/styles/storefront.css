@@ -331,3 +331,65 @@
     }
   }
 }
+
+/* Motion: a press answers, a pointer over a tile or a product gets a nudge, the
+   footer's lists unfold and the store's name rises as the page ends. All of it
+   is decoration: without support, or with reduced motion, everything just shows. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-storefront] .storefront-press {
+    transition:
+      transform 160ms var(--ease-lagon),
+      border-color 160ms ease,
+      background-color 160ms ease;
+  }
+  /* Pressing anywhere on a product row presses its button. */
+  [data-storefront] :is(.storefront-press:active, .group:active .storefront-press) {
+    transform: scale(0.97);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    [data-storefront] :is(.storefront-nudge, .storefront-zoom) {
+      transition:
+        transform 260ms var(--ease-lagon),
+        opacity 260ms ease;
+    }
+    [data-storefront] .group:hover .storefront-nudge {
+      transform: translateX(4px);
+    }
+    [data-storefront] .group:hover .storefront-zoom {
+      transform: scale(1.04);
+    }
+  }
+
+  [data-slot="footer-fold"] {
+    interpolate-size: allow-keywords;
+  }
+  [data-slot="footer-fold"]::details-content {
+    height: 0;
+    opacity: 0;
+    overflow: clip;
+    transition:
+      height 240ms var(--ease-lagon),
+      opacity 240ms var(--ease-lagon),
+      content-visibility 240ms allow-discrete;
+  }
+  [data-slot="footer-fold"][open]::details-content {
+    height: auto;
+    opacity: 1;
+  }
+
+  @supports (animation-timeline: view()) {
+    [data-slot="store-wordmark"] {
+      animation: storefront-wordmark-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+  }
+}
+
+@keyframes storefront-wordmark-rise {
+  from {
+    opacity: 0;
+    transform: translateY(45%);
+  }
+}

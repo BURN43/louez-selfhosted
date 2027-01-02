@@ -160,6 +160,7 @@ export interface CatalogProduct extends StorefrontCatalogProduct {
 export type CatalogCategory = BrowsableCategory & {
   description: string | null;
   imageUrl: string | null;
+  icon: string | null;
   order: number;
   /** Active products of the category, so the client can count the available ones. */
   productIds: string[];
@@ -250,6 +251,7 @@ export const loadCatalogCategories = cache(
           slug: categories.slug,
           description: categories.description,
           imageUrl: categories.imageUrl,
+          icon: categories.icon,
           order: categories.order,
         })
         .from(categories)
@@ -292,6 +294,7 @@ export const loadCatalogCategories = cache(
           slug: row.slug,
           description: row.description,
           imageUrl: row.imageUrl,
+          icon: row.icon,
           order: row.order ?? index,
           productCount: productIds.length,
           productIds,

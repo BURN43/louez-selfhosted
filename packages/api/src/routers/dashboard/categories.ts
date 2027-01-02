@@ -121,7 +121,7 @@ const create = storeProcedure
   .route({
     method: "POST",
     path: "/categories",
-    description: `Creates a product category, placed last in the store's order. \`name\` takes 2 to 255 characters; \`description\` and \`imageUrl\` are optional. When the store already has a category of the same name, whatever the case, that one is returned unchanged with \`created: false\`, so a retry creates nothing twice. A store holds 2,000 categories at most: past that, \`CATEGORY_LIMIT_REACHED\`. ${REST_IMAGE_URL_NOTE} ${REST_LINKS_NOTE}`,
+    description: `Creates a product category, placed last in the store's order. \`name\` takes 2 to 255 characters; \`description\`, \`imageUrl\` and \`icon\` are optional. When the store already has a category of the same name, whatever the case, that one is returned unchanged with \`created: false\`, so a retry creates nothing twice. A store holds 2,000 categories at most: past that, \`CATEGORY_LIMIT_REACHED\`. ${REST_IMAGE_URL_NOTE} ${REST_LINKS_NOTE}`,
   })
   .input(createCategoryInput)
   .output(createCategoryOutput)

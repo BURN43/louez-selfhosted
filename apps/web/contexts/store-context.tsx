@@ -23,6 +23,8 @@ interface StoreContextValue {
   country?: string;
   storeSlug: string;
   storeName: string;
+  /** The storefront's colour, for what the dashboard shows as customers see it. */
+  primaryColor?: string;
   timezone?: string;
   durationRounding?: DurationRoundingMode;
   /** Unbilled evening pickup (`StoreSettings.pickupDayUnbilled`); absent or null: off. */
@@ -56,6 +58,7 @@ interface StoreProviderProps {
   country?: string;
   storeSlug: string;
   storeName: string;
+  primaryColor?: string;
   timezone?: string;
   durationRounding?: DurationRoundingMode;
   pickupDayUnbilled?: PickupDayUnbilledRule | null;
@@ -74,6 +77,7 @@ export const StoreProvider = ({
   country,
   storeSlug,
   storeName,
+  primaryColor,
   timezone,
   durationRounding,
   pickupDayUnbilled,
@@ -96,6 +100,7 @@ export const StoreProvider = ({
         country,
         storeSlug,
         storeName,
+        primaryColor,
         timezone,
         durationRounding,
         pickupDayUnbilled,
@@ -138,6 +143,12 @@ export const useStoreCurrency = (): string => {
 export const useStoreCountry = (): string | undefined => {
   const context = useContext(StoreContext);
   return context?.country;
+};
+
+/** The storefront's colour; undefined where the provider does not know it. */
+export const useStorePrimaryColor = (): string | undefined => {
+  const context = useContext(StoreContext);
+  return context?.primaryColor;
 };
 
 export const useStoreTimezone = (): string | undefined => {

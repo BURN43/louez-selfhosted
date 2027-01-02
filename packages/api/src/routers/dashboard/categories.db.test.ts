@@ -334,6 +334,15 @@ describe("categories procedures (database)", { skip: skipWithoutTestDatabase() }
 
   // --- Update ---------------------------------------------------------------
 
+  test("a category keeps the icon picked for it until null clears it", async () => {
+    const created = await run("create", { name: "Climbing", icon: "ladder" }, session());
+    assert.equal(created.icon, "ladder");
+    const renamed = await run("update", { id: created.id, name: "Ladders" }, session());
+    assert.equal(renamed.icon, "ladder");
+    const cleared = await run("update", { id: created.id, icon: null }, session());
+    assert.equal(cleared.icon, null);
+  });
+
   test("an update changes only the fields it sends; null clears", async () => {
     const image = `https://files.louez.test/${STORE}/categories/bbbbbbbbbbbbbbbbbbbbb.png`;
     const created = await run(
