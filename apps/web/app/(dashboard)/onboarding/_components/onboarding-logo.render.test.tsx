@@ -78,9 +78,13 @@ test("the logo leads nowhere in the mobile app", () => {
 });
 
 test("a self-hosted instance shows its own name and symbol", () => {
-  const brand = { name: "Example Rentals", logoUrl: "/files/store/logo/logo.png" };
+  const brand = {
+    name: "Example Rentals",
+    logoUrl: "/files/store/logo/logo.png",
+    markUrl: "/files/store/logo/symbol.png",
+  };
   const container = renderLogo({ billingEnabled: false, brand });
   assert.ok(container.querySelector('[aria-label="Example Rentals"]'));
-  assert.equal(container.querySelector("img")?.getAttribute("src"), brand.logoUrl);
+  assert.equal(container.querySelector("img")?.getAttribute("src"), brand.markUrl);
   assert.equal(container.querySelector('[aria-label="Louez"]'), null);
 });

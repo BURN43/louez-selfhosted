@@ -1,14 +1,15 @@
-import { createHash } from "node:crypto";
-
 import { isSelfHosted } from "@/lib/hosting";
 import { getInstanceName } from "@/lib/instance-branding";
 import { getInstanceStore } from "@/lib/instance-store.server";
+import { appIconUrl } from "@/lib/util.app-icon";
 
 /** What a self-hosted dashboard wears in place of Louez's mark. */
 export interface InstanceBrand {
   name: string;
   /** The store's symbol (its favicon), else its logo; null when it has neither. */
   logoUrl: string | null;
+  /** The image for a square slot: the symbol, else the icon drawn from the logo. */
+  markUrl: string | null;
 }
 
 /**
@@ -20,16 +21,16 @@ export async function getInstanceBrand(): Promise<InstanceBrand | null> {
   if (!isSelfHosted()) return null;
   const store = await getInstanceStore();
   const name = getInstanceName() ?? store?.name;
-  return name ? { name, logoUrl: store?.faviconUrl || store?.logoUrl || null } : null;
+  if (!name) return null;
+  const logoUrl = store?.logoUrl ? appIconUrl(store.logoUrl, "192") : null;
+  return {
+    name,
+    logoUrl: store?.faviconUrl || store?.logoUrl || null,
+    markUrl: store?.faviconUrl || logoUrl,
+  };
 }
 
-/**
- * The address of the app's icon drawn from the brand's logo (app/api/app-icon), or null
- * without one. The logo's hash makes a new logo a new address: an installed app never
- * fetches an unchanged one again.
- */
+/** The address of the app's icon drawn from the brand's logo, or null without one. */
 export function brandIconUrl(brand: InstanceBrand | null, variant: string): string | null {
-  if (!brand?.logoUrl) return null;
-  const version = createHash("sha256").update(brand.logoUrl).digest("hex").slice(0, 8);
-  return `/api/app-icon/${variant}?v=${version}`;
+  return brand?.logoUrl ? appIconUrl(brand.logoUrl, variant) : null;
 }

@@ -5,6 +5,8 @@ import { isFixedPriceProduct, pricingModeToMinutes, toAbsoluteUrl } from "@louez
 import { type Locale, isLocale } from "@/i18n/config";
 import { resolveStoreLocale } from "@/lib/i18n/store-locale";
 import { isStandaloneMode } from "@/lib/deployment";
+import { isSelfHosted } from "@/lib/hosting";
+import { appIconUrl } from "@/lib/util.app-icon";
 import { env } from "@/env";
 import { getStorePageRobots } from "@/lib/seo.robots";
 import { isDemoStoreRow } from "@louez/db/demo-stores";
@@ -207,6 +209,12 @@ export function generateStoreMetadata(
   const metaDescription = pageDescription ? truncateText(pageDescription, 160) : undefined;
   const canonicalUrl = getCanonicalUrl(store.slug, path);
   const iconUrl = store.faviconUrl || store.logoUrl;
+  // A one-store instance draws a square icon when the store has only a logo.
+  const isLogoTile = Boolean(
+    !store.faviconUrl && store.logoUrl && isStandaloneMode() && isSelfHosted(),
+  );
+  const getIconUrl = (url: string, variant: string) =>
+    isLogoTile ? appIconUrl(url, variant) : url;
 
   const ogImages = image
     ? [{ url: absoluteAssetUrl(image.url), alt: image.alt }]
@@ -227,9 +235,9 @@ export function generateStoreMetadata(
     // The store's favicon, or its logo when it has none
     ...(iconUrl && {
       icons: {
-        icon: iconUrl,
-        shortcut: iconUrl,
-        apple: iconUrl,
+        icon: getIconUrl(iconUrl, "192"),
+        shortcut: getIconUrl(iconUrl, "192"),
+        apple: getIconUrl(iconUrl, "180"),
       },
     }),
     openGraph: {

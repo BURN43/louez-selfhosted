@@ -5,7 +5,8 @@
  * to keep in sync by hand — change favicon.svg, re-run this script, done.
  *
  *   app/icon.png                    32x32    transparent  (Next file convention)
- *   app/favicon.ico                 16+32    transparent  (/favicon.ico)
+ *   public/favicon.ico              16+32    transparent  (/favicon.ico; in app/, Next would
+ *                                   link it on every page, next to a store's own icon)
  *   app/apple-icon.png              180x180  white ground (Next file convention)
  *   public/favicon-16x16.png        16x16    transparent  (metadata.icons)
  *   public/favicon-32x32.png        32x32    transparent
@@ -24,28 +25,28 @@
  * launcher applies. The other grounded sizes give it 72%, and the bare favicons
  * let it run to 92% so it still reads at 16px.
  */
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-import sharp from 'sharp';
+import sharp from "sharp";
 
 /** Ground for the icons that cannot be transparent (iOS, Android maskable). */
-const GROUND = '#FFFFFF';
+const GROUND = "#FFFFFF";
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
-const webDir = path.resolve(scriptDir, '..');
-const publicDir = path.join(webDir, 'public');
-const appDir = path.join(webDir, 'app');
-const iconsDir = path.join(publicDir, 'icons');
-const githubAssetsDir = path.resolve(webDir, '..', '..', '.github', 'assets');
+const webDir = path.resolve(scriptDir, "..");
+const publicDir = path.join(webDir, "public");
+const appDir = path.join(webDir, "app");
+const iconsDir = path.join(publicDir, "icons");
+const githubAssetsDir = path.resolve(webDir, "..", "..", ".github", "assets");
 
 /** The mark, straight out of favicon.svg: its view-box and everything inside it. */
 async function readMark(): Promise<{ viewBox: string; body: string }> {
-  const svg = await readFile(path.join(publicDir, 'favicon.svg'), 'utf8');
+  const svg = await readFile(path.join(publicDir, "favicon.svg"), "utf8");
   const viewBox = /viewBox="([^"]+)"/.exec(svg)?.[1];
   const body = /<svg[^>]*>([\s\S]*)<\/svg>/.exec(svg)?.[1];
-  if (!viewBox || !body) throw new Error('public/favicon.svg: no viewBox or no body to read.');
+  if (!viewBox || !body) throw new Error("public/favicon.svg: no viewBox or no body to read.");
   return { viewBox, body: body.trim() };
 }
 
@@ -58,14 +59,14 @@ function compose(mark: { viewBox: string; body: string }, size: number, variant:
   const offset = (size - inner) / 2;
   const ground = variant.ground
     ? `<rect width="${size}" height="${size}" fill="${variant.ground}"/>`
-    : '';
-  const fill = variant.fill ? `<style>path { fill: ${variant.fill}; }</style>` : '';
+    : "";
+  const fill = variant.fill ? `<style>path { fill: ${variant.fill}; }</style>` : "";
   return [
     `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"`,
     ` xmlns="http://www.w3.org/2000/svg">${ground}`,
     `<svg x="${offset}" y="${offset}" width="${inner}" height="${inner}"`,
     ` viewBox="${mark.viewBox}">${mark.body}${fill}</svg></svg>`,
-  ].join('');
+  ].join("");
 }
 
 async function renderPng(svg: string, size: number): Promise<Buffer> {
@@ -104,7 +105,7 @@ function packIco(images: Array<{ size: number; png: Buffer }>): Buffer {
 const BARE: Variant = { coverage: 0.92 };
 const GROUNDED: Variant = { ground: GROUND, coverage: 0.72 };
 const MASKABLE: Variant = { ground: GROUND, coverage: 0.58 };
-const BARE_WHITE: Variant = { coverage: 0.92, fill: '#FFFFFF' };
+const BARE_WHITE: Variant = { coverage: 0.92, fill: "#FFFFFF" };
 
 async function main() {
   const mark = await readMark();
@@ -118,21 +119,24 @@ async function main() {
   const apple = await png(180, GROUNDED);
 
   const outputs: Array<[string, Buffer]> = [
-    [path.join(appDir, 'icon.png'), favicon32],
-    [path.join(appDir, 'favicon.ico'), packIco([
-      { size: 16, png: favicon16 },
-      { size: 32, png: favicon32 },
-    ])],
-    [path.join(appDir, 'apple-icon.png'), apple],
-    [path.join(publicDir, 'favicon-16x16.png'), favicon16],
-    [path.join(publicDir, 'favicon-32x32.png'), favicon32],
-    [path.join(publicDir, 'apple-touch-icon.png'), apple],
-    [path.join(iconsDir, 'icon-192.png'), await png(192, GROUNDED)],
-    [path.join(iconsDir, 'icon-512.png'), await png(512, GROUNDED)],
-    [path.join(iconsDir, 'maskable-192.png'), await png(192, MASKABLE)],
-    [path.join(iconsDir, 'maskable-512.png'), await png(512, MASKABLE)],
-    [path.join(githubAssetsDir, 'logo.png'), await png(160, BARE)],
-    [path.join(githubAssetsDir, 'logo-dark.png'), await png(160, BARE_WHITE)],
+    [path.join(appDir, "icon.png"), favicon32],
+    [
+      path.join(publicDir, "favicon.ico"),
+      packIco([
+        { size: 16, png: favicon16 },
+        { size: 32, png: favicon32 },
+      ]),
+    ],
+    [path.join(appDir, "apple-icon.png"), apple],
+    [path.join(publicDir, "favicon-16x16.png"), favicon16],
+    [path.join(publicDir, "favicon-32x32.png"), favicon32],
+    [path.join(publicDir, "apple-touch-icon.png"), apple],
+    [path.join(iconsDir, "icon-192.png"), await png(192, GROUNDED)],
+    [path.join(iconsDir, "icon-512.png"), await png(512, GROUNDED)],
+    [path.join(iconsDir, "maskable-192.png"), await png(192, MASKABLE)],
+    [path.join(iconsDir, "maskable-512.png"), await png(512, MASKABLE)],
+    [path.join(githubAssetsDir, "logo.png"), await png(160, BARE)],
+    [path.join(githubAssetsDir, "logo-dark.png"), await png(160, BARE_WHITE)],
   ];
 
   for (const [file, buffer] of outputs) {

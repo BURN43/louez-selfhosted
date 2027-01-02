@@ -19,7 +19,14 @@ export const getInstanceStore = cache(async () => {
   if (!isStandaloneMode()) return null;
   try {
     const store = await db.query.stores.findFirst({
-      columns: { id: true, name: true, logoUrl: true, faviconUrl: true, settings: true },
+      columns: {
+        id: true,
+        name: true,
+        logoUrl: true,
+        faviconUrl: true,
+        settings: true,
+        theme: true,
+      },
       where: eq(stores.onboardingCompleted, true),
       orderBy: [asc(stores.createdAt)],
     });

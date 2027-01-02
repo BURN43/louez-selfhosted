@@ -27,11 +27,15 @@ export const useInstanceBrand = (): InstanceBrand | null => useContext(InstanceB
 export const BrandMark = ({ className, size }: { className?: string; size?: number }) => {
   const brand = useInstanceBrand();
   if (!brand) return <LogoIcon size={size} className={className} />;
-  if (brand.logoUrl) {
+  if (brand.markUrl) {
     // A plain img: the logo may sit on any storage host, and it is tiny.
     return (
       // eslint-disable-next-line @next/next/no-img-element
-      <img src={brand.logoUrl} alt="" className={cn("shrink-0 object-contain", className)} />
+      <img
+        src={brand.markUrl}
+        alt=""
+        className={cn("shrink-0 corner-s object-contain", className)}
+      />
     );
   }
   return (
