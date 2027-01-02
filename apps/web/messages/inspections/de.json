@@ -4,7 +4,7 @@
     "return": "Übergabeprotokoll – Rückgabe"
   },
   "documentNumber": "Nr. {number}",
-  "reservationNumber": "Reservierung Nr. {number}",
+  "reservationNumber": "Buchung Nr. {number}",
   "sections": {
     "inspectionDetails": "Protokolldetails",
     "equipment": "Geprüfte Ausrüstung",

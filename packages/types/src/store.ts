@@ -495,6 +495,11 @@ export interface StoreSettings {
    * Absent: off. Turning it off hides the flag and keeps what was recorded.
    */
   reservationPreparationEnabled?: boolean;
+  /**
+   * Whether the team confirms it looked at the customer's identity document
+   * before pickup. Absent: off. Only that it did is kept, never a copy.
+   */
+  identityCheckEnabled?: boolean;
   integrationData?: IntegrationData;
   /** Storefront contact page: channels offered and form forwarding. */
   contact?: StoreContactSettings;

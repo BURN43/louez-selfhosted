@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { productFormFieldPlace } from "./util.product-form-field-section";
+import { phoneFoldOf, productFormFieldPlace } from "./util.product-form-field-section";
 
 // A save refused by validation on the product page opens the tab holding the
 // first faulty field, so the field it scrolls to is on screen.
@@ -22,4 +22,13 @@ describe("productFormFieldPlace", () => {
     assert.equal(productFormFieldPlace("status"), null);
     assert.equal(productFormFieldPlace("nope"), null);
   });
+});
+
+it("a field with an error opens the phone's row that holds it", () => {
+  assert.equal(phoneFoldOf("name"), null);
+  assert.equal(phoneFoldOf("deposit"), null);
+  assert.equal(phoneFoldOf("description"), "description");
+  assert.equal(phoneFoldOf("rateTiers"), "pricing");
+  assert.equal(phoneFoldOf("accessories"), "accessories");
+  assert.equal(phoneFoldOf("units"), null);
 });

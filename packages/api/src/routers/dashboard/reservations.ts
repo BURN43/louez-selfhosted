@@ -52,6 +52,7 @@ import {
   reassignItemUnit,
   recheckInvoiceTransmission,
   rejectReturnDateChange,
+  setIdentityChecked,
 } from "./reservation-actions";
 import { getDashboardReservationEditContext } from "../../services";
 import { previewConfirmationStock as readConfirmationStockPreview } from "../../services/reservation-inventory";
@@ -811,6 +812,8 @@ export const dashboardReservationsRouter = {
   cancelReturn,
   listReturns,
   setPrepared,
+  // Someone at the counter looked at a document: the dashboard only.
+  setIdentityChecked,
   // The store's creation (reservation-create.ts): on every transport.
   create,
   getEditContext,

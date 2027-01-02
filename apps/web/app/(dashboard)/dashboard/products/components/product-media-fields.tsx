@@ -1,7 +1,7 @@
 "use client";
 
 import { HelpCircleIcon, StarSolidIcon, VideoSolidIcon } from "@louez/ui/icons";
-import type { ChangeEvent, ComponentProps, DragEvent, ReactNode } from "react";
+import type { ChangeEvent, ComponentProps, DragEvent, ReactElement, ReactNode } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { DragDropProvider, PointerSensor, type DragEndEvent } from "@dnd-kit/react";
@@ -72,6 +72,7 @@ import {
   ProductImageAiInlineStatus,
   ProductImageAiTileProgress,
 } from "./product-image-ai-progress";
+import { ProductPhoneGallery } from "./product-phone-gallery";
 import { ProductImageCreditsAlert } from "./product-image-credits-hint";
 import { ProductImageDeleteDialog } from "./product-image-delete-dialog";
 import { ProductImageHistoryDrawer } from "./product-image-history-drawer";
@@ -106,6 +107,8 @@ export interface ProductMediaFieldsProps {
   selectImageVersion: (index: number, versionUrl: string) => void;
   deleteImageVersion: (index: number, versionId: string) => void;
   showPhotosLabel?: boolean;
+  /** Below `md`, one large photo with its buttons instead of the tiles. */
+  phoneGallery?: boolean;
 }
 
 export function ProductMediaFields({
@@ -128,6 +131,7 @@ export function ProductMediaFields({
   selectImageVersion,
   deleteImageVersion,
   showPhotosLabel = true,
+  phoneGallery = false,
 }: ProductMediaFieldsProps) {
   const t = useTranslations("dashboard.products.form");
   const tCommon = useTranslations("common");
@@ -146,6 +150,8 @@ export function ProductMediaFields({
   const [isLearnMoreOpen, setIsLearnMoreOpen] = useState(false);
   const [isSortingImages, setIsSortingImages] = useState(false);
   const thumbnailsRef = useRef(new Map<string, HTMLImageElement>());
+  const phoneImageRef = useRef<HTMLImageElement | null>(null);
+  const wideTiles = phoneGallery ? "max-md:hidden" : undefined;
   const { missingImages, markMissing } = useMissingImages();
   const missingCount = imagesPreviews.filter((preview) => missingImages.has(preview)).length;
 
@@ -198,7 +204,10 @@ export function ProductMediaFields({
   const resolveLightboxSource = useCallback(
     (index: number) => {
       const preview = imagesPreviews[index];
-      return preview ? (thumbnailsRef.current.get(preview) ?? null) : null;
+      const tile = preview ? (thumbnailsRef.current.get(preview) ?? null) : null;
+      // On a phone the tiles are not on screen: the viewer leaves from the large photo.
+      const large = phoneImageRef.current;
+      return large?.getClientRects().length && large.getAttribute("src") === preview ? large : tile;
     },
     [imagesPreviews],
   );
@@ -264,8 +273,9 @@ export function ProductMediaFields({
     [imagesPreviews, reorderImages],
   );
 
+  // Without an image model there is nothing to offer, here as in the menus.
   const batchImageActions =
-    imagesPreviews.length >= 2 ? (
+    imageEnhance.enabled && imagesPreviews.length >= 2 ? (
       <div className="ml-auto flex flex-wrap items-center justify-end gap-x-s gap-y-s">
         <Button
           type="button"
@@ -300,6 +310,89 @@ export function ProductMediaFields({
       </div>
     ) : null;
 
+  /** Every action of one photo: a tile's menu, or « Mehr » on a phone's large one. */
+  const photoMenu = (
+    index: number,
+    phone?: { trigger: ReactElement; onMoved: (to: number) => void },
+  ) => {
+    const preview = imagesPreviews[index];
+    if (!preview) return null;
+    const isMissing = missingImages.has(preview);
+    return (
+      <ProductImageActionsMenu
+        index={index}
+        count={imagesPreviews.length}
+        disabled={isUploadingImages || imageEnhance.isRunning}
+        trigger={phone?.trigger}
+        enhanceLabel={enhanceActionTitle}
+        onEnhance={
+          imageEnhance.enabled && canApplyProductImageOperation(preview, "enhance") && !isMissing
+            ? () => imageEnhance.enhanceImage(preview)
+            : undefined
+        }
+        removeBackgroundLabel={removeBackgroundActionTitle}
+        onRemoveBackground={
+          imageEnhance.backgroundRemovalEnabled &&
+          canApplyProductImageOperation(preview, "remove-background") &&
+          !isMissing
+            ? () => imageEnhance.removeBackground(preview)
+            : undefined
+        }
+        onRecrop={canRecrop && !isMissing ? () => recropImage(index) : undefined}
+        onReplace={phone ? undefined : () => pickReplacement(index)}
+        onMove={(to) => {
+          reorderImages(moveProductImage(imagesPreviews, index, to));
+          phone?.onMoved(to);
+        }}
+        onDelete={() => setImageToDelete(preview)}
+      />
+    );
+  };
+
+  /** An AI run over the photo: waiting its turn, or under way. */
+  const runState = (preview: string) => {
+    const status = imageEnhance.statusByImage[preview] ?? "idle";
+    // Claimed by a running batch, not started yet: the queue is sequential, so
+    // the wait has to be visible on every photo it will reach.
+    if (status === "queued") {
+      return (
+        <div
+          className="bg-background/55 pointer-events-none absolute inset-0 flex items-center justify-center rounded-[inherit] backdrop-blur-[1px]"
+          aria-busy="true"
+        >
+          <Badge variant="overlay" className="h-5 gap-xs px-s text-body-xs">
+            <Clock className="size-2.5" />
+            {t("aiEnhanceQueuedBadge")}
+          </Badge>
+        </div>
+      );
+    }
+    // Same step language as the crop dialog, compacted.
+    if (status === "enhancing") {
+      return (
+        <div data-no-image-drag className="absolute inset-0 z-1 overflow-hidden rounded-[inherit]">
+          <ProductImageAiTileProgress
+            operation={imageEnhance.operationByImage[preview] ?? "enhance"}
+            onCancel={imageEnhance.isCancelling ? undefined : imageEnhance.cancelRun}
+            cancelLabel={t("aiCancelGeneration")}
+          />
+        </div>
+      );
+    }
+    return null;
+  };
+
+  const addInput = (
+    <input
+      type="file"
+      accept={IMAGE_UPLOAD_MIME_TYPES.join(",")}
+      multiple
+      className="sr-only"
+      onChange={handleImageUpload}
+      disabled={isUploadingImages}
+    />
+  );
+
   return (
     <TooltipProvider delay={150}>
       <div className="space-y-xl">
@@ -307,16 +400,36 @@ export function ProductMediaFields({
           {(field) => (
             <div className="space-y-l">
               {showPhotosLabel && (
-                <div className="flex flex-wrap items-center gap-m">
+                <div className={cn("flex flex-wrap items-center gap-m", wideTiles)}>
                   <div className="flex items-center gap-m">
                     <Label>{t("photos")}</Label>
                     <span className="text-muted-foreground text-body-s tabular-nums">
                       {imagesPreviews.length - missingCount}/{MAX_PRODUCT_IMAGES}
                     </span>
-                    <NewFeatureBadge featureId="product-image-ai" />
+                    {imageEnhance.enabled ? <NewFeatureBadge featureId="product-image-ai" /> : null}
                   </div>
                   {batchImageActions}
                 </div>
+              )}
+
+              {phoneGallery && (
+                <ProductPhoneGallery
+                  previews={imagesPreviews}
+                  missing={missingImages}
+                  busy={isUploadingImages || imageEnhance.isRunning}
+                  isUploading={isUploadingImages}
+                  canAdd={!isAtImageLimit}
+                  addInput={addInput}
+                  imageRef={(node) => {
+                    phoneImageRef.current = node;
+                  }}
+                  onLoad={rememberAspectRatio}
+                  onMissing={markMissing}
+                  onView={openLightbox}
+                  onReplace={pickReplacement}
+                  renderState={runState}
+                  renderMenu={(index, trigger, onMoved) => photoMenu(index, { trigger, onMoved })}
+                />
               )}
 
               <DragDropProvider
@@ -324,42 +437,14 @@ export function ProductMediaFields({
                 onDragStart={() => setIsSortingImages(true)}
                 onDragEnd={finishImageReorder}
               >
-                <div className="flex flex-wrap gap-m">
+                <div className={cn("flex flex-wrap gap-m", wideTiles)}>
                   {imagesPreviews.map((preview, index) => {
                     const enhanceStatus = imageEnhance.statusByImage[preview] ?? "idle";
-                    const isTileEnhancing = enhanceStatus === "enhancing";
-                    const isTileQueued = enhanceStatus === "queued";
                     const processingKind = getProductImageProcessingKind(preview);
                     const canEnhance = canApplyProductImageOperation(preview, "enhance");
-                    const canRemoveBackground = canApplyProductImageOperation(
-                      preview,
-                      "remove-background",
-                    );
 
                     const isMissing = missingImages.has(preview);
-                    const actionsMenu = (
-                      <ProductImageActionsMenu
-                        index={index}
-                        count={imagesPreviews.length}
-                        disabled={isUploadingImages || imageEnhance.isRunning}
-                        enhanceLabel={enhanceActionTitle}
-                        onEnhance={
-                          canEnhance && !isMissing
-                            ? () => imageEnhance.enhanceImage(preview)
-                            : undefined
-                        }
-                        removeBackgroundLabel={removeBackgroundActionTitle}
-                        onRemoveBackground={
-                          imageEnhance.backgroundRemovalEnabled && canRemoveBackground && !isMissing
-                            ? () => imageEnhance.removeBackground(preview)
-                            : undefined
-                        }
-                        onRecrop={canRecrop && !isMissing ? () => recropImage(index) : undefined}
-                        onReplace={() => pickReplacement(index)}
-                        onMove={(to) => reorderImages(moveProductImage(imagesPreviews, index, to))}
-                        onDelete={() => setImageToDelete(preview)}
-                      />
-                    );
+                    const actionsMenu = photoMenu(index);
 
                     // Nothing to view, crop or enhance: replacing or removing it is
                     // the way out, so the buttons do not wait for a hover.
@@ -429,20 +514,24 @@ export function ProductMediaFields({
                               "pointer-events-none opacity-0 group-focus-within:opacity-0 group-hover:opacity-0 pointer-coarse:opacity-0",
                           )}
                         >
-                          {/* Always rendered: without AI it opens the promo dialog. */}
-                          <TileActionButton
-                            label={enhanceActionTitle}
-                            onClick={() => imageEnhance.enhanceImage(preview)}
-                            disabled={imageEnhance.isRunning || !canEnhance}
-                            className="pointer-coarse:hidden"
-                          >
-                            <WandSparkles className="size-3" />
-                          </TileActionButton>
+                          {imageEnhance.enabled && (
+                            <TileActionButton
+                              label={enhanceActionTitle}
+                              onClick={() => imageEnhance.enhanceImage(preview)}
+                              disabled={imageEnhance.isRunning || !canEnhance}
+                              className="pointer-coarse:hidden"
+                            >
+                              <WandSparkles className="size-3" />
+                            </TileActionButton>
+                          )}
                           {imageEnhance.backgroundRemovalEnabled && (
                             <TileActionButton
                               label={removeBackgroundActionTitle}
                               onClick={() => imageEnhance.removeBackground(preview)}
-                              disabled={imageEnhance.isRunning || !canRemoveBackground}
+                              disabled={
+                                imageEnhance.isRunning ||
+                                !canApplyProductImageOperation(preview, "remove-background")
+                              }
                               className="pointer-coarse:hidden"
                             >
                               <Eraser className="size-3" />
@@ -511,35 +600,7 @@ export function ProductMediaFields({
                             </TileBadgeWithTooltip>
                           )}
                         </div>
-                        {/* Claimed by a running batch, not started yet: the
-                            queue is sequential, so the wait has to be visible
-                            on every photo it will reach. */}
-                        {isTileQueued && (
-                          <div
-                            className="bg-background/55 pointer-events-none absolute inset-0 flex items-center justify-center rounded-[inherit] backdrop-blur-[1px]"
-                            aria-busy="true"
-                          >
-                            <Badge variant="overlay" className="h-5 gap-xs px-s text-body-xs">
-                              <Clock className="size-2.5" />
-                              {t("aiEnhanceQueuedBadge")}
-                            </Badge>
-                          </div>
-                        )}
-                        {/* Same step language as the crop dialog, compacted. */}
-                        {isTileEnhancing && (
-                          <div
-                            data-no-image-drag
-                            className="absolute inset-0 overflow-hidden rounded-[inherit]"
-                          >
-                            <ProductImageAiTileProgress
-                              operation={imageEnhance.operationByImage[preview] ?? "enhance"}
-                              onCancel={
-                                imageEnhance.isCancelling ? undefined : imageEnhance.cancelRun
-                              }
-                              cancelLabel={t("aiCancelGeneration")}
-                            />
-                          </div>
-                        )}
+                        {runState(preview)}
                       </ProductImageSortableItem>
                     );
                   })}
@@ -589,14 +650,7 @@ export function ProductMediaFields({
                       >
                         {isUploadingImages ? t("uploading") : t("addImage")}
                       </span>
-                      <input
-                        type="file"
-                        accept={IMAGE_UPLOAD_MIME_TYPES.join(",")}
-                        multiple
-                        className="sr-only"
-                        onChange={handleImageUpload}
-                        disabled={isUploadingImages}
-                      />
+                      {addInput}
                     </label>
                   )}
 
@@ -621,7 +675,7 @@ export function ProductMediaFields({
               />
 
               {isAtImageLimit && (
-                <p className="text-muted-foreground text-body-s">
+                <p className={cn("text-muted-foreground text-body-s", wideTiles)}>
                   {t("imagesLimitReached", { max: MAX_PRODUCT_IMAGES })}
                 </p>
               )}
@@ -925,15 +979,17 @@ function ProductImageLightboxToolbar({
 
   return (
     <div className={shell}>
-      <TileActionButton
-        surface="toolbar"
-        label={enhanceLabel}
-        onClick={onEnhance}
-        disabled={isQueueBusy || !canEnhance}
-        className="hover:text-primary"
-      >
-        <WandSparkles className="size-4" />
-      </TileActionButton>
+      {imageEnhance.enabled && (
+        <TileActionButton
+          surface="toolbar"
+          label={enhanceLabel}
+          onClick={onEnhance}
+          disabled={isQueueBusy || !canEnhance}
+          className="hover:text-primary"
+        >
+          <WandSparkles className="size-4" />
+        </TileActionButton>
+      )}
 
       {imageEnhance.backgroundRemovalEnabled && (
         <TileActionButton
@@ -985,7 +1041,7 @@ function ProductImageLightboxToolbar({
   );
 }
 
-function ProductVideoField({
+export function ProductVideoField({
   value,
   onChange,
 }: {

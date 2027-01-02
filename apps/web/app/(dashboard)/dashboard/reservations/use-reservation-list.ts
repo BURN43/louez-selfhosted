@@ -5,6 +5,7 @@ import { useQueryStates } from "nuqs";
 
 import type { ListReservationsInput } from "@louez/api/contracts/reservations";
 
+import { orpc } from "@/lib/orpc/react";
 import { reservationsQueries } from "@/lib/queries/reservations.queries";
 
 import {
@@ -24,6 +25,34 @@ const RESERVATION_LIST_STALE_TIME = 30_000;
 export function reservationListQueryOptions(input: ListReservationsInput) {
   return { ...reservationsQueries.list(input), staleTime: RESERVATION_LIST_STALE_TIME };
 }
+
+const DAY_LIST_LIMIT = 100;
+
+/** The phone's days: everything from today on, oldest start first, read on by cursor. */
+export const upcomingReservationsQueryOptions = () =>
+  orpc.dashboard.reservations.list.infiniteOptions({
+    input: (cursor: string | undefined) => ({
+      archived: "exclude" as const,
+      period: "upcoming" as const,
+      sort: "startDate" as const,
+      sortDirection: "asc" as const,
+      limit: DAY_LIST_LIMIT,
+      cursor,
+    }),
+    initialPageParam: undefined,
+    getNextPageParam: (lastPage) => lastPage.nextCursor ?? undefined,
+    staleTime: RESERVATION_LIST_STALE_TIME,
+  });
+
+/** What previous days left behind, above them. */
+export const overdueReservationsQueryOptions = () =>
+  reservationListQueryOptions({
+    archived: "exclude",
+    period: "overdue",
+    sort: "startDate",
+    sortDirection: "asc",
+    limit: DAY_LIST_LIMIT,
+  });
 
 /**
  * The list's filters, search, sort and page, read from and written to the URL

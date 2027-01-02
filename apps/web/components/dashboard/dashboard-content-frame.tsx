@@ -3,6 +3,7 @@ import Link from "next/link";
 import { LogoIcon, Separator, SidebarInset } from "@louez/ui";
 export const DashboardContentFrame = ({
   mobileTrigger,
+  phoneTitle,
   trigger,
   breadcrumbs,
   actions,
@@ -10,6 +11,8 @@ export const DashboardContentFrame = ({
   children,
 }: {
   mobileTrigger?: ReactNode;
+  /** On a phone, the page's own name instead of the monogram and the trail, where it has one. */
+  phoneTitle?: ReactNode;
   trigger: ReactNode;
   breadcrumbs: ReactNode;
   actions?: ReactNode;
@@ -28,7 +31,8 @@ export const DashboardContentFrame = ({
         data-dashboard-header
         className="@container/header bg-background z-30 flex h-14 shrink-0 items-center gap-m edge-b-s pr-xl pl-s max-md:sticky max-md:top-0"
       >
-        <div className="flex min-w-0 flex-1 items-center gap-m">
+        <div className="group/head flex min-w-0 flex-1 items-center gap-m">
+          {phoneTitle}
           {/* On phones the tab bar's "Menu" opens the sidebar instead. */}
           <div data-desktop-nav className="hidden shrink-0 items-center gap-m md:flex">
             {trigger}
@@ -41,12 +45,14 @@ export const DashboardContentFrame = ({
               data-phone-nav
               href="/dashboard"
               aria-label="Louez"
-              className="touch-target relative focus-visible:ring-ring/40 shrink-0 corner-m outline-hidden focus-visible:ring-[3px] md:hidden"
+              className="touch-target relative focus-visible:ring-ring/40 shrink-0 corner-m outline-hidden focus-visible:ring-[3px] md:hidden group-has-[[data-phone-header-title]]/head:hidden"
             >
               <LogoIcon size={26} className="size-[26px]" />
             </Link>
           )}
-          {breadcrumbs}
+          <div className="contents group-has-[[data-phone-header-title]]/head:max-md:hidden">
+            {breadcrumbs}
+          </div>
         </div>
         {actions}
       </header>

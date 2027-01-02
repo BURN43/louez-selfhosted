@@ -190,7 +190,9 @@
       "previous": "Página anterior",
       "next": "Página seguinte"
     },
-    "sourceCode": "Código-fonte (AGPL-3.0)"
+    "sourceCode": "Código-fonte (AGPL-3.0)",
+    "discard": "Descartar",
+    "offlineNotSaved": "Sem rede: ainda não foi guardado. Mantenha esta página aberta."
   },
   "auth": {
     "login": "Entrar",
@@ -1535,7 +1537,19 @@
         "copied": "Link copiado",
         "share": "Compartilhar"
       },
-      "timezoneConfirmation": "Esta é a hora local da sua loja?"
+      "timezoneConfirmation": "Esta é a hora local da sua loja?",
+      "phone": {
+        "today": "Hoje, {date}",
+        "agenda": "Levantamentos e devoluções",
+        "returnWas": "Devolução prevista: {when}",
+        "pickupWas": "Levantamento previsto: {when}",
+        "takeBack": "Receber",
+        "showAll": "Ver tudo ({count})",
+        "range": "{start} a {end}",
+        "month": "{month} até agora",
+        "requests": "{count, plural, one {# pedido pendente} other {# pedidos pendentes}}",
+        "monthFigures": "{revenue} recebidos, {reservations, plural, one {# reserva} other {# reservas}}, {customers, plural, one {# cliente novo} other {# clientes novos}}"
+      }
     },
     "products": {
       "title": "Produtos",
@@ -2370,6 +2384,20 @@
           },
           "blankTitle": "Começar do zero",
           "blankDescription": "Definir tudo eu mesmo"
+        },
+        "imagesPartlyTaken": "{taken} de {chosen} fotos adicionadas",
+        "phone": {
+          "more": "Mais",
+          "replacePhoto": "Trocar foto",
+          "showPhoto": "Mostrar a foto {position}",
+          "priceFor": "Preço por {duration}",
+          "begunDays": "Cobrar dias iniciados",
+          "begunPeriods": "Cobrar períodos iniciados",
+          "wholeDay": "Como dia inteiro",
+          "wholePeriod": "Por inteiro",
+          "descriptionAndCategories": "Descrição e categorias",
+          "allPrices": "Escalões, épocas e imposto",
+          "example": "Exemplo: {duration} custam {price}."
         }
       },
       "deleteConfirm": {
@@ -2512,6 +2540,12 @@
             "required": "Online · Obrigatório"
           },
           "manage": "Gerenciar em Ficha de cliente"
+        },
+        "phone": {
+          "edit": "Editar",
+          "figures": "Números",
+          "visible": "{status}, visível na loja",
+          "hidden": "{status}, não está na loja"
         }
       },
       "emptyState": {
@@ -2879,7 +2913,8 @@
           "nothingHeld": "Nada a devolver",
           "nothingInPart": "Nada mais a devolver em parte",
           "nothingToInvoice": "Ainda nada a faturar",
-          "readOnly": "Sua função não permite alterar esta reserva"
+          "readOnly": "Sua função não permite alterar esta reserva",
+          "acceptFirst": "Aceite primeiro o pedido"
         },
         "money": {
           "rentalTotal": "Total do aluguel",
@@ -3174,7 +3209,8 @@
         "today": "Hoje",
         "thisWeek": "Esta semana",
         "thisMonth": "Este mês",
-        "overdue": "Atrasadas"
+        "overdue": "Atrasadas",
+        "upcoming": "A partir de hoje"
       },
       "actions": {
         "accept": "Aceitar",
@@ -4248,6 +4284,75 @@
         "keepReturn": "Mantê-la",
         "cancelSuccess": "Devolução anulada",
         "maintenanceConflicts": "Já reservada: atribua outra unidade a {numbers}, a que foi devolvida está agora em manutenção."
+      },
+      "phone": {
+        "more": "Mais",
+        "subtitle": "{status}, {detail}",
+        "request": "Pedido",
+        "received": "recebido {when}",
+        "pickupAt": "levantamento {day} às {time}",
+        "deliveryAt": "entrega {day} às {time}",
+        "returnAt": "devolução {day} às {time}",
+        "pickup": "Levantamento",
+        "delivery": "Entrega",
+        "return": "Devolução",
+        "collection": "Recolha",
+        "changeReturnDate": "Alterar a data de devolução",
+        "pieces": "{count, plural, one {# unidade} other {# unidades}}",
+        "stay": "{length}, {mode}",
+        "inStore": "levantamento na loja",
+        "toAddress": "entrega em {address}",
+        "phoneLabel": "Telefone",
+        "message": "Mensagem",
+        "rentalFor": "Aluguer, {length}",
+        "depositRefunded": "Caução, devolvida",
+        "paysAtPickup": "Paga no levantamento",
+        "stillOpen": "Por pagar",
+        "rental": "Aluguer {amount}",
+        "deposit": "Caução {amount}",
+        "due": "por pagar",
+        "depositDue": "por receber, devolvida",
+        "contract": "Contrato de aluguer",
+        "notSigned": "ainda por assinar",
+        "notSignedRequired": "ainda por assinar, obrigatório",
+        "sign": "Assinar",
+        "inspectionDetail": "Estado e fotos",
+        "inspectionRequired": "Estado e fotos, obrigatório",
+        "beforePickup": "Antes da entrega",
+        "beforeReturn": "Antes da devolução",
+        "details": "Dados do cliente, notas, histórico",
+        "accept": "Aceitar",
+        "acceptTitle": "Aceitar este pedido?",
+        "acceptDescription": "A reserva de {name} fica confirmada.",
+        "identity": "Ver o documento",
+        "identityCheckedBy": "Verificado por {name}",
+        "undo": "Anular",
+        "done": "Feito",
+        "doneAt": "{done} · {time}",
+        "depositTaken": "Recebida",
+        "inspectionDone": "Registada",
+        "identityDetail": "e a carta se necessário"
+      },
+      "identity": {
+        "unchecked": "Documento de identidade por verificar",
+        "look": "Ver antes da entrega",
+        "confirm": "Verificado",
+        "checked": "Documento de identidade verificado",
+        "undone": "Verificação de identidade anulada",
+        "confirmMenu": "Marcar documento como verificado",
+        "undo": "Anular a verificação de identidade"
+      },
+      "days": {
+        "overdueSince": "Em atraso desde {day}",
+        "earlier": "Ver anteriores",
+        "later": "Ver seguintes",
+        "requests": "Pedidos",
+        "stillRequest": "ainda pedido",
+        "stillQuote": "ainda orçamento",
+        "open": "{amount} em aberto",
+        "paid": "pago",
+        "nothingToday": "Nada para hoje.",
+        "nothingAhead": "Nada a partir de hoje."
       }
     },
     "customers": {
@@ -5421,7 +5526,11 @@
         "pickupDayUnbilled": "Retirada à noite não cobrada",
         "pickupDayUnbilledCutoff": "Retirada a partir de",
         "pickupDayUnbilledDescription": "Uma retirada a partir deste horário não é cobrada nesse dia: o aluguel é cobrado por dia, do dia seguinte à retirada até o dia da devolução. O equipamento fica reservado desde a retirada. Produtos por hora e de valor fixo não são afetados.",
-        "pickupDayUnbilledExample": "Exemplo: retirada na sexta-feira às {time}, devolução no domingo às 18:00 → cobrados sábado e domingo, 2 dias."
+        "pickupDayUnbilledExample": "Exemplo: retirada na sexta-feira às {time}, devolução no domingo às 18:00 → cobrados sábado e domingo, 2 dias.",
+        "identityCheck": {
+          "title": "Verificar a identidade antes da entrega",
+          "description": "Acrescenta um passo às reservas confirmadas: a equipa confirma que viu o documento do cliente. Só se guarda quem e quando, nunca uma cópia nem um número."
+        }
       },
       "emailSettings": {
         "title": "Emails",
@@ -6825,7 +6934,19 @@
           "itemsWithIssues": "Itens com observações",
           "summaryItems": "{count, plural, one {# item inspecionado} other {# itens inspecionados}}",
           "allGood": "Tudo em ordem",
-          "photos": "Fotos"
+          "photos": "Fotos",
+          "photo": "Foto",
+          "photoCount": "{count, plural, one {# foto} other {# fotos}}",
+          "atPickup": "No levantamento: {condition}",
+          "phoneTitle": {
+            "departure": "Auto de entrega",
+            "return": "Auto de devolução"
+          },
+          "tally": {
+            "ok": "{count, plural, one {# artigo OK} other {# artigos OK}}",
+            "wear": "{count} com desgaste",
+            "damage": "{count} com danos"
+          }
         },
         "conditions": {
           "excellent": "Excelente",
@@ -11929,7 +12050,9 @@
     "contractAlreadySigned": "Este contrato já está assinado.",
     "inspectionAlreadySigned": "Este relatório já está assinado.",
     "inspectionNotSignable": "Este relatório só pode ser assinado depois de concluída a inspeção.",
-    "documentNotFound": "Documento não encontrado."
+    "documentNotFound": "Documento não encontrado.",
+    "identityCheckDisabled": "Esta loja não verifica documentos. Ative nas definições de reservas.",
+    "identityCheckNotConfirmed": "Só é possível numa reserva confirmada, antes da entrega."
   },
   "welcome": {
     "hello": "Bem-vindo à Louez, {name}",

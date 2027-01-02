@@ -23,6 +23,7 @@ import {
   toastManager,
 } from "@louez/ui";
 
+import { AcceptRequestDialog } from "@/components/dashboard/accept-request-dialog";
 import { ReservationGateDialog } from "@/components/dashboard/reservation-gate-dialog";
 import { ReservationOverbookingDialog } from "@/components/dashboard/reservation-overbooking-dialog";
 import { SigningLinkDialog } from "@/components/dashboard/signing-link-dialog";
@@ -106,6 +107,8 @@ export interface ReservationTransitionsInput {
   catchUp: boolean;
   /** Null while the store does not mark reservations prepared. */
   preparation: ReservationPreparation | null;
+  /** The store checks identity documents, and this customer's is still to look at. */
+  identityUnchecked: boolean;
   /** Opens one of the payments card's own dialogs, and calls back with how it closed. */
   onPaymentAction: (
     kind: PaymentActionKind,
@@ -146,6 +149,7 @@ export const useReservationTransitions = (input: ReservationTransitionsInput) =>
     contractSignatureMode,
     catchUp,
     preparation,
+    identityUnchecked,
     onPaymentAction,
   } = input;
   const t = useTranslations("dashboard.reservations");
@@ -166,6 +170,7 @@ export const useReservationTransitions = (input: ReservationTransitionsInput) =>
     sent: StatusStockOverrides;
   } | null>(null);
   const [cancelDialogOpen, setCancelDialogOpen] = useState(false);
+  const [acceptDialogOpen, setAcceptDialogOpen] = useState(false);
   const [rejectDialogOpen, setRejectDialogOpen] = useState(false);
   const [gateDialogOpen, setGateDialogOpen] = useState(false);
   const [pickupConfirmOpen, setPickupConfirmOpen] = useState(false);
@@ -230,6 +235,7 @@ export const useReservationTransitions = (input: ReservationTransitionsInput) =>
     contractSigned,
     contractSignatureMode,
     notPrepared: preparation !== null && preparation.preparedAt === null,
+    identityUnchecked,
     catchUp,
   });
   const hasWarnings = status === "confirmed" && pickup.hasWarnings;
@@ -353,6 +359,13 @@ export const useReservationTransitions = (input: ReservationTransitionsInput) =>
   /** Accept a request, or confirm a quote. */
   const accept = () => changeStatus("confirmed");
 
+  /** The one question before a request becomes a booking; the answer runs it. */
+  const confirmAccept = async () => {
+    if (isLoading) return;
+    await accept();
+    setAcceptDialogOpen(false);
+  };
+
   /**
    * "Accept anyway": the overbooking dialog asks on the lines the stock read
    * again names; booking over the stock is confirmed there (prod).
@@ -415,10 +428,20 @@ export const useReservationTransitions = (input: ReservationTransitionsInput) =>
     if (returned && depositHeld > 0) onPaymentAction("depositReturn");
   };
 
+  /** Out of the dialog: a signature just taken there leaves the inspection still to do. */
+  const confirmPickup = () => {
+    if (shouldPromptDepartureInspection && !inspectionSkipped) {
+      setPickupConfirmOpen(false);
+      setInspectionPromptOpen("departure");
+    } else void handlePickup();
+  };
+
   /** "Mark picked up": the inspection first when the store asks for it, then the warnings. */
   const pickupIntent = () => {
     setInspectionSkipped(false);
-    if (shouldPromptDepartureInspection) setInspectionPromptOpen("departure");
+    // A signature the store requires comes before the inspection: the dialog asks for it.
+    if (pickup.contract.blocking) setPickupConfirmOpen(true);
+    else if (shouldPromptDepartureInspection) setInspectionPromptOpen("departure");
     else if (hasWarnings) setPickupConfirmOpen(true);
     else void handlePickup();
   };
@@ -565,6 +588,14 @@ export const useReservationTransitions = (input: ReservationTransitionsInput) =>
         emailPreview={customerHasEmail ? { reservationId, customerName } : null}
       />
 
+      <AcceptRequestDialog
+        open={acceptDialogOpen}
+        onOpenChange={setAcceptDialogOpen}
+        customerName={customerName || t("counter.noCustomer")}
+        onConfirm={() => void confirmAccept()}
+        isPending={isLoading}
+      />
+
       {/* Stays open while the cancellation runs, so its spinner is seen and
           a refusal is read next to the question; it closes once done. */}
       <AlertDialog
@@ -627,7 +658,7 @@ export const useReservationTransitions = (input: ReservationTransitionsInput) =>
         onAcknowledgedChange={setAcknowledgeWarnings}
         onSignInStore={() => openSignInStore(true)}
         onRecord={recordFromPickup}
-        onConfirm={() => void handlePickup()}
+        onConfirm={confirmPickup}
         isPending={isLoading}
         readOnly={readOnly}
       />
@@ -688,6 +719,7 @@ export const useReservationTransitions = (input: ReservationTransitionsInput) =>
     isPreparing: setPreparedMutation.isPending,
     isSendingSignature: sendSignatureLinkMutation.isPending,
     accept,
+    askToAccept: () => setAcceptDialogOpen(true),
     reviewStockShortfalls,
     openReject: () => setRejectDialogOpen(true),
     openCancel: () => setCancelDialogOpen(true),

@@ -13,6 +13,7 @@ import {
   CircleCheck,
   CircleX,
   ClipboardCheck,
+  IdCard,
   Clock,
   CreditCard,
   FileSignature,
@@ -67,6 +68,7 @@ const PHASE_ICON: Record<CounterPhase, ReactNode> = {
 
 const POINT_ICON: Record<CounterPointIcon, ReactNode> = {
   contract: <FileSignature />,
+  identity: <IdCard />,
   deposit: <ShieldCheck />,
   preparation: <PackageCheck />,
   inspection: <ClipboardCheck />,
@@ -127,6 +129,7 @@ export const PrimaryTransition = ({
   inBar = false,
   without = [],
   onBeforeMain,
+  phone,
 }: {
   size?: "lg" | "default";
   className?: string;
@@ -136,14 +139,17 @@ export const PrimaryTransition = ({
   without?: readonly CounterActionId[];
   /** Runs before the transition itself, on the main half only (the bar's analytics). */
   onBeforeMain?: () => void;
+  /** On a phone's own page: its corners, its colour, and a shorter label when one reads better. */
+  phone?: { label?: string; shape: string; tone: string };
 }) => {
   const t = useTranslations("dashboard.reservations");
   const { model, runPrimary, run, primaryPending, shortcuts, readOnly } = useReservationPage();
   const { primary } = model;
   if (!primary) return null;
+  const label = phone?.label ?? primary.label;
   return (
     <SplitAction
-      dataAttr={inBar ? `${PRIMARY_ATTR[primary.kind]}-bar` : PRIMARY_ATTR[primary.kind]}
+      dataAttr={`${PRIMARY_ATTR[primary.kind]}${phone ? "-phone" : inBar ? "-bar" : ""}`}
       onMain={() => {
         onBeforeMain?.();
         runPrimary();
@@ -151,18 +157,24 @@ export const PrimaryTransition = ({
       more={primary.more
         ?.filter((choice) => !without.includes(choice.id))
         .map((choice) => ({ ...choice, onSelect: () => run(choice.id) }))}
-      moreLabel={t("counter.primary.moreFor", { action: primary.label })}
+      moreLabel={t("counter.primary.moreFor", { action: label })}
       size={size}
-      touch={inBar ? "lg" : undefined}
+      touch={inBar || phone ? "lg" : undefined}
       disabled={readOnly}
       isPending={primaryPending}
       groupClassName={cn("w-full", className)}
       mainClassName="min-w-0 flex-1"
-      shape={inBar ? "corner-full in-[.theme-lagon]:corner-full" : undefined}
+      shape={phone?.shape ?? (inBar ? "corner-full in-[.theme-lagon]:corner-full" : undefined)}
       // The card's label starts at the start; the phone bar keeps it centred.
-      className={cn(primary.warning && WARNING_TONE, !inBar && "justify-start")}
+      className={cn(
+        phone?.tone,
+        primary.warning && WARNING_TONE,
+        !inBar && !phone && "justify-start",
+      )}
     >
-      {inBar ? (
+      {phone ? (
+        <span className="truncate">{label}</span>
+      ) : inBar ? (
         <>
           {PRIMARY_ICON[primary.kind]}
           <span className="truncate">{primary.label}</span>

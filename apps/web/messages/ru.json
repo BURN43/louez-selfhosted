@@ -190,7 +190,9 @@
       "previous": "Предыдущая страница",
       "next": "Следующая страница"
     },
-    "sourceCode": "Исходный код (AGPL-3.0)"
+    "sourceCode": "Исходный код (AGPL-3.0)",
+    "discard": "Отменить",
+    "offlineNotSaved": "Нет сети: ещё не сохранено. Не закрывайте страницу."
   },
   "auth": {
     "login": "Войти",
@@ -1581,7 +1583,19 @@
         "copied": "Ссылка скопирована",
         "share": "Поделиться"
       },
-      "timezoneConfirmation": "Это местное время вашего магазина?"
+      "timezoneConfirmation": "Это местное время вашего магазина?",
+      "phone": {
+        "today": "Сегодня, {date}",
+        "agenda": "Выдача и возврат",
+        "returnWas": "Возврат был: {when}",
+        "pickupWas": "Выдача была: {when}",
+        "takeBack": "Принять",
+        "showAll": "Показать все ({count})",
+        "range": "{start} – {end}",
+        "month": "{month} на сегодня",
+        "requests": "{count, plural, one {# открытый запрос} few {# открытых запроса} many {# открытых запросов} other {# открытого запроса}}",
+        "monthFigures": "{revenue} получено, {reservations, plural, one {# бронирование} few {# бронирования} many {# бронирований} other {# бронирования}}, {customers, plural, one {# новый клиент} few {# новых клиента} many {# новых клиентов} other {# нового клиента}}"
+      }
     },
     "products": {
       "title": "Оборудование",
@@ -2416,6 +2430,20 @@
           },
           "blankTitle": "Начать с нуля",
           "blankDescription": "Настроить всё самому"
+        },
+        "imagesPartlyTaken": "Добавлено фото: {taken} из {chosen}",
+        "phone": {
+          "more": "Ещё",
+          "replacePhoto": "Заменить фото",
+          "showPhoto": "Показать фото {position}",
+          "priceFor": "Цена за {duration}",
+          "begunDays": "Расчёт начатых дней",
+          "begunPeriods": "Расчёт начатых периодов",
+          "wholeDay": "Как полный день",
+          "wholePeriod": "Полностью",
+          "descriptionAndCategories": "Описание и категории",
+          "allPrices": "Ступени, сезоны и налог",
+          "example": "Пример: {duration} — {price}."
         }
       },
       "deleteConfirm": {
@@ -2558,6 +2586,12 @@
             "required": "Онлайн · Обязательно"
           },
           "manage": "Управлять в разделе «Карточка клиента»"
+        },
+        "phone": {
+          "edit": "Изменить",
+          "figures": "Цифры",
+          "visible": "{status}, виден в магазине",
+          "hidden": "{status}, не виден в магазине"
         }
       },
       "emptyState": {
@@ -2925,7 +2959,8 @@
           "nothingHeld": "Нечего возвращать",
           "nothingInPart": "Больше нечего возвращать частично",
           "nothingToInvoice": "Пока нечего выставлять",
-          "readOnly": "Ваша роль не позволяет менять это бронирование"
+          "readOnly": "Ваша роль не позволяет менять это бронирование",
+          "acceptFirst": "Сначала примите запрос"
         },
         "money": {
           "rentalTotal": "Сумма аренды",
@@ -3220,7 +3255,8 @@
         "today": "Сегодня",
         "thisWeek": "На этой неделе",
         "thisMonth": "В этом месяце",
-        "overdue": "Просрочено"
+        "overdue": "Просрочено",
+        "upcoming": "С сегодняшнего дня"
       },
       "actions": {
         "accept": "Принять",
@@ -4294,6 +4330,75 @@
         "keepReturn": "Оставить",
         "cancelSuccess": "Возврат отменён",
         "maintenanceConflicts": "Уже забронировано: назначьте другую единицу для {numbers}, возвращённая сейчас на обслуживании."
+      },
+      "phone": {
+        "more": "Ещё",
+        "subtitle": "{status}, {detail}",
+        "request": "Запрос",
+        "received": "получен {when}",
+        "pickupAt": "выдача {day} в {time}",
+        "deliveryAt": "доставка {day} в {time}",
+        "returnAt": "возврат {day} в {time}",
+        "pickup": "Выдача",
+        "delivery": "Доставка",
+        "return": "Возврат",
+        "collection": "Забор у клиента",
+        "changeReturnDate": "Изменить дату возврата",
+        "pieces": "{count, plural, one {# шт.} few {# шт.} many {# шт.} other {# шт.}}",
+        "stay": "{length}, {mode}",
+        "inStore": "самовывоз",
+        "toAddress": "доставка: {address}",
+        "phoneLabel": "Телефон",
+        "message": "Сообщение",
+        "rentalFor": "Аренда, {length}",
+        "depositRefunded": "Залог, возвращается",
+        "paysAtPickup": "Оплата при выдаче",
+        "stillOpen": "Осталось оплатить",
+        "rental": "Аренда {amount}",
+        "deposit": "Залог {amount}",
+        "due": "не оплачено",
+        "depositDue": "не внесён, возвращается",
+        "contract": "Договор аренды",
+        "notSigned": "ещё не подписан",
+        "notSignedRequired": "ещё не подписан, обязательно",
+        "sign": "Подписать",
+        "inspectionDetail": "Состояние и фото",
+        "inspectionRequired": "Состояние и фото, обязательно",
+        "beforePickup": "Перед выдачей",
+        "beforeReturn": "Перед возвратом",
+        "details": "Данные клиента, заметки, история",
+        "accept": "Принять",
+        "acceptTitle": "Принять этот запрос?",
+        "acceptDescription": "Бронирование для {name} будет подтверждено.",
+        "identity": "Посмотреть документ",
+        "identityCheckedBy": "Проверил(а) {name}",
+        "undo": "Отменить",
+        "done": "Готово",
+        "doneAt": "{done} · {time}",
+        "depositTaken": "Получен",
+        "inspectionDone": "Записан",
+        "identityDetail": "и права, если нужны"
+      },
+      "identity": {
+        "unchecked": "Документ не проверен",
+        "look": "Посмотрите перед выдачей",
+        "confirm": "Проверен",
+        "checked": "Документ проверен",
+        "undone": "Проверка документа отменена",
+        "confirmMenu": "Отметить документ проверенным",
+        "undo": "Отменить проверку документа"
+      },
+      "days": {
+        "overdueSince": "Просрочено с: {day}",
+        "earlier": "Показать прошлые",
+        "later": "Показать следующие",
+        "requests": "Запросы",
+        "stillRequest": "пока запрос",
+        "stillQuote": "пока предложение",
+        "open": "{amount} к оплате",
+        "paid": "оплачено",
+        "nothingToday": "На сегодня ничего.",
+        "nothingAhead": "С сегодняшнего дня ничего."
       }
     },
     "customers": {
@@ -5776,7 +5881,11 @@
         "pickupDayUnbilled": "Вечерняя выдача без оплаты дня",
         "pickupDayUnbilledCutoff": "Выдача с",
         "pickupDayUnbilledDescription": "Выдача с этого времени не оплачивается в этот день: аренда оплачивается посуточно, со дня после выдачи по день возврата включительно. Оборудование остаётся забронированным с момента выдачи. Почасовые товары и товары с фиксированной ценой не затрагиваются.",
-        "pickupDayUnbilledExample": "Пример: выдача в пятницу в {time}, возврат в воскресенье в 18:00 → оплачиваются суббота и воскресенье, 2 дня."
+        "pickupDayUnbilledExample": "Пример: выдача в пятницу в {time}, возврат в воскресенье в 18:00 → оплачиваются суббота и воскресенье, 2 дня.",
+        "identityCheck": {
+          "title": "Проверять документ перед выдачей",
+          "description": "Добавляет шаг к подтверждённым бронированиям: сотрудник подтверждает, что посмотрел документ клиента. Сохраняется только кто и когда, без копии и номера."
+        }
       },
       "emailSettings": {
         "title": "Электронная почта",
@@ -6963,7 +7072,19 @@
           "itemsWithIssues": "Предметы с проблемами",
           "summaryItems": "{count,plural,one{# товар проверен} few{# предмета проверено} many{# предметов проверено} other{# предмета проверено}}",
           "allGood": "Все в порядке",
-          "photos": "Фотографии"
+          "photos": "Фотографии",
+          "photo": "Фото",
+          "photoCount": "{count, plural, other {# фото}}",
+          "atPickup": "При выдаче: {condition}",
+          "phoneTitle": {
+            "departure": "Акт выдачи",
+            "return": "Акт возврата"
+          },
+          "tally": {
+            "ok": "{count, plural, one {# позиция в порядке} few {# позиции в порядке} many {# позиций в порядке} other {# позиции в порядке}}",
+            "wear": "{count} с износом",
+            "damage": "{count} с повреждением"
+          }
         },
         "conditions": {
           "excellent": "Отлично",
@@ -11929,7 +12050,9 @@
     "contractAlreadySigned": "Этот договор уже подписан.",
     "inspectionAlreadySigned": "Этот акт уже подписан.",
     "inspectionNotSignable": "Этот акт можно подписать только после завершения осмотра.",
-    "documentNotFound": "Документ не найден."
+    "documentNotFound": "Документ не найден.",
+    "identityCheckDisabled": "Проверка документов выключена. Включите её в настройках бронирований.",
+    "identityCheckNotConfirmed": "Доступно только для подтверждённого бронирования до выдачи."
   },
   "welcome": {
     "hello": "Добро пожаловать в Louez, {name}",

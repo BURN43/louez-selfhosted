@@ -14,7 +14,15 @@ import { getStockOption } from "../../utils/util.product-kind-choices";
 import { useProductDetailTab } from "../hooks/use-product-detail-tab";
 import { ProductStockModeSummary } from "./product-stock-mode-summary";
 import { FLAT_TAB_SECTIONS, HIDE_FORM_SECTION_TITLES } from "./product-detail-tabs.constants";
-import { PRODUCT_DETAIL_TABS, type ProductDetailTab, tabFromHash } from "./util.product-detail-tab";
+import {
+  phoneProductTab,
+  PRODUCT_DETAIL_TABS,
+  PRODUCT_PHONE_TABS,
+  type ProductDetailTab,
+  type ProductPhoneTab,
+  tabFromHash,
+  wideProductTab,
+} from "./util.product-detail-tab";
 import type {
   ProductFormProps,
   ProductFormSectionKey,
@@ -49,6 +57,8 @@ interface ProductDetailTabsProps {
    * is the inventory.
    */
   inventory: ReactNode | null;
+  /** The product's figures and its dates: a tab on a phone, where the header has no room. */
+  figures: ReactNode;
   /** The product form, edited in place one card per tab. */
   formProps: ProductFormProps;
 }
@@ -68,10 +78,16 @@ export const ProductDetailTabs = ({
   history,
   inventory,
   inventoryCount,
+  figures,
   formProps,
 }: ProductDetailTabsProps) => {
   const t = useTranslations("dashboard.products");
-  const [tab, setTab] = useProductDetailTab({ storeId, productId });
+  const [openTab, setTab, namedTab] = useProductDetailTab({ storeId, productId });
+  // Both layouts are in the page and CSS shows one of them, so the server
+  // renders a phone's page too. They differ on two points: a phone edits on one
+  // page, photos first, and has a tab for the figures.
+  const tab = wideProductTab(openTab);
+  const phoneTab = phoneProductTab(namedTab);
   const [editingStock, setEditingStock] = useState(false);
 
   const go = useCallback(
@@ -102,30 +118,58 @@ export const ProductDetailTabs = ({
     return () => window.removeEventListener("hashchange", sync);
   }, [go]);
 
-  const labels: Record<ProductDetailTab, string> = {
+  const labels: Record<(typeof PRODUCT_DETAIL_TABS)[number], string> = {
     reservations: t("detail.reservations.title"),
     product: t("form.productSection"),
     pricing: t("form.pricing"),
     stock: t("form.stock"),
     accessories: t("form.accessories"),
   };
+  const phoneLabels: Record<ProductPhoneTab, string> = {
+    edit: t("detail.phone.edit"),
+    stock: t("form.stock"),
+    reservations: t("detail.reservations.title"),
+    figures: t("detail.phone.figures"),
+  };
+  /** Hides a block in the layout whose tab is another one. */
+  const shownOn = (wide: boolean, phone: boolean) =>
+    cn(!wide && "md:hidden", !phone && "max-md:hidden");
 
   // A product tracking units: Stock shows its inventory, then its units'
   // activity; « Gérer le stock » opens the stock card in a dialog over them.
-  const showsInventory = tab === "stock" && inventory !== null;
+  const tracksInventory = inventory !== null;
   // Under the inventory the form keeps Stock open: its stock card lives in
   // the dialog, so what shows is the product's delivery mode, reachable on
   // every product (production showed it on every edit page).
   const visibleSection = tab === "reservations" ? null : (tab as ProductFormSectionKey);
 
   return (
-    <div className="space-y-xl sm:space-y-l">
+    <div className="space-y-xl max-md:space-y-zero sm:space-y-l">
       {/* The tab strip scrolls sideways on a phone rather than wrapping.
           One well around every tab, as the reservations' view switch under
           it (`TabsList` default variant): the well's edge, not the first
           tab's own pill, sits on the content's left edge, whichever tab is
           open. The active tab is the pill inside it, concentric. */}
-      <div className="-mx-xl overflow-x-auto px-xl sm:mx-zero sm:px-zero">
+      <div
+        role="group"
+        aria-label={t("detail.phone.edit")}
+        className="-mx-(--dashboard-gutter) flex justify-between gap-s overflow-x-auto edge-b-s border-border px-(--dashboard-gutter) [scrollbar-width:none] md:hidden"
+      >
+        {PRODUCT_PHONE_TABS.map((key) => (
+          <button
+            key={key}
+            type="button"
+            aria-pressed={key === phoneTab}
+            data-phone-tab={key}
+            onClick={() => go(key === "edit" ? "product" : key)}
+            className="h-12 shrink-0 border-b-3 border-transparent text-body-l text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring aria-pressed:border-foreground aria-pressed:font-semibold aria-pressed:text-foreground max-[22.5rem]:text-body-m"
+          >
+            {phoneLabels[key]}
+          </button>
+        ))}
+      </div>
+
+      <div className="overflow-x-auto max-md:hidden">
         <Tabs value={tab} onValueChange={(value) => go(value as ProductDetailTab)}>
           <TabsList>
             {PRODUCT_DETAIL_TABS.map((key) => (
@@ -144,14 +188,21 @@ export const ProductDetailTabs = ({
           keeps its own frames. No card around the tab either: its content
           sits on the page, on the tabs' left edge, across the page's whole
           width. */}
-      <div className="min-w-0">
-        <div hidden={tab !== "reservations"} className={FLAT_TAB_SECTIONS}>
+      <div className={cn("min-w-0", phoneTab !== "edit" && "max-md:pt-xl")}>
+        <div className={cn("md:hidden", phoneTab !== "figures" && "hidden")}>{figures}</div>
+
+        <div
+          className={cn(
+            FLAT_TAB_SECTIONS,
+            shownOn(tab === "reservations", phoneTab === "reservations"),
+          )}
+        >
           {reservations}
         </div>
 
         <div className={cn(FLAT_SECTIONS, HIDE_FORM_SECTION_TITLES)}>
-          {showsInventory ? (
-            <div className="space-y-xxl">
+          {tracksInventory ? (
+            <div className={cn("space-y-xxl", shownOn(tab === "stock", phoneTab === "stock"))}>
               {/* How the stock is followed first: the inventory reads by it. */}
               <ProductStockModeSummary
                 option={getStockOption({
@@ -186,6 +237,7 @@ export const ProductDetailTabs = ({
             key={productId}
             {...formProps}
             visibleSection={visibleSection}
+            phoneView={phoneTab === "edit" || phoneTab === "stock" ? phoneTab : null}
             onRevealField={(place) =>
               place === "delivery"
                 ? go("stock")
@@ -194,7 +246,7 @@ export const ProductDetailTabs = ({
             stockDialog={
               inventory !== null
                 ? {
-                    open: tab === "stock" && editingStock,
+                    open: openTab === "stock" && editingStock,
                     onOpenChange: (open) => go("stock", open),
                   }
                 : undefined
@@ -203,7 +255,9 @@ export const ProductDetailTabs = ({
 
           {/* The units' activity last: long, it would push the delivery mode
               out of reach. */}
-          {showsInventory && history ? <div>{history}</div> : null}
+          {tracksInventory && history ? (
+            <div className={shownOn(tab === "stock", phoneTab === "figures")}>{history}</div>
+          ) : null}
         </div>
       </div>
     </div>

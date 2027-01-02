@@ -17,7 +17,15 @@ import { Kbd } from "@louez/ui/components/kbd";
 import { cn } from "@louez/utils";
 
 import { useKeyboardHotkey } from "@/components/shared/keyboard-shortcuts-provider";
+import { PhoneActionBar } from "@/components/dashboard/phone/phone-action-bar";
+import {
+  PHONE_BUTTON_SHAPE,
+  PHONE_MAIN_BUTTON,
+  PHONE_OUTLINE_TONE,
+  STORE_ACCENT_TONE,
+} from "@/components/dashboard/phone/util.phone-tones";
 import { useLeaveGuard } from "@/hooks/use-leave-guard";
+import { useOnline } from "@/hooks/use-online";
 import { setSaveBarVisible } from "@/hooks/use-save-bar";
 import { isDemoPath } from "@/lib/landing-demos/policy";
 
@@ -94,6 +102,7 @@ export function FloatingSaveBar({
 }: FloatingSaveBarProps) {
   const t = useTranslations("common");
   const saveShortcut = useKeyboardHotkey("save");
+  const isOnline = useOnline();
   const inLandingDemo = isDemoPath(usePathname() ?? "");
   // « Enregistrer et quitter » presses this bar's own Save (as ⌘S does), so it
   // goes through whatever the form does on save, its validation included.
@@ -135,8 +144,49 @@ export function FloatingSaveBar({
     return () => setSaveBarVisible(false);
   }, [isDirty]);
 
+  // Without a network a save only waits, its button spinning: say so, before
+  // and during. Nothing is kept on the device, so the page has to stay open.
+  const status = !isOnline
+    ? t("offlineNotSaved")
+    : changeCount
+      ? t("unsavedChangesCount", { count: changeCount })
+      : t("unsavedChanges");
+
   return (
     <>
+      {/* A phone: the two buttons on the screen's edge, under the thumb. */}
+      {isDirty && !inLandingDemo ? (
+        <PhoneActionBar
+          note={
+            isOnline ? undefined : (
+              <span role="status" className="font-semibold text-warning">
+                {status}
+              </span>
+            )
+          }
+        >
+          <Button
+            type="button"
+            variant="outline"
+            onClick={onReset}
+            disabled={isLoading}
+            className={cn("flex-1 px-m", PHONE_BUTTON_SHAPE, PHONE_MAIN_BUTTON, PHONE_OUTLINE_TONE)}
+          >
+            {t("discard")}
+          </Button>
+          <Button
+            type={onSubmit || formId ? "button" : "submit"}
+            form={formId}
+            isPending={isLoading}
+            onClick={onSubmit}
+            className={cn("flex-[1.5]", PHONE_BUTTON_SHAPE, PHONE_MAIN_BUTTON, STORE_ACCENT_TONE)}
+            data-attr="save-bar.phone-save"
+          >
+            {t("save")}
+          </Button>
+        </PhoneActionBar>
+      ) : null}
+
       <ActionBar
         placement="floating"
         tone="inverse"
@@ -146,13 +196,11 @@ export function FloatingSaveBar({
         aria-atomic="true"
         // Above the phone's tab bar, when there is one.
         style={{ "--action-bar-offset": "var(--dashboard-tabbar-h, 0px)" } as CSSProperties}
-        className={className}
+        className={cn(!inLandingDemo && "max-md:hidden", className)}
       >
         {/* A phone has no room for the pill: the status takes its own line and the
             two actions share the width below it. */}
-        <ActionBarStatus className="px-xs sm:pe-zero">
-          {changeCount ? t("unsavedChangesCount", { count: changeCount }) : t("unsavedChanges")}
-        </ActionBarStatus>
+        <ActionBarStatus className="px-xs sm:pe-zero">{status}</ActionBarStatus>
 
         <ActionBarSeparator />
 
@@ -201,7 +249,10 @@ export function FloatingSaveBar({
       </ActionBar>
 
       {/* Room under the form, so the bar never covers its last field. */}
-      <ActionBarSpacer active={isDirty && reserveSpace} />
+      <ActionBarSpacer
+        active={isDirty && reserveSpace}
+        className={inLandingDemo ? undefined : "max-md:hidden"}
+      />
 
       {leaveDialog}
     </>

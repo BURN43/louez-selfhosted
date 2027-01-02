@@ -137,13 +137,42 @@ const EN_US_DATE_FORMATS: Record<DateFormatPreset, string> = {
   PRECISE_DATETIME: "MMMM d, yyyy 'at' h:mm:ss a",
 };
 
+// German orders the day with a dot and sets the weekday off with a comma: "Fr., 1. Jan. 2027".
+const DE_DATE_FORMATS: Record<DateFormatPreset, string> = {
+  FULL_DATETIME: "EEEE, d. MMMM yyyy 'um' HH:mm",
+  SHORT_DATETIME: "EEE, d. MMM 'um' HH:mm",
+  SHORT_DATETIME_WITH_YEAR: "EEE, d. MMM yyyy 'um' HH:mm",
+  COMPACT_DATETIME: "d. MMM yyyy HH:mm",
+  TIMESTAMP: "dd.MM.yy HH:mm",
+  DATE_AT_TIME: "d. MMM yyyy 'um' HH:mm",
+  SHORT_DATE_AT_TIME: "d. MMM 'um' HH:mm",
+  RANGE_ELEMENT: "d. MMM HH:mm",
+  TIME_ONLY: "HH:mm",
+  FULL_DATE: "EEEE, d. MMMM yyyy",
+  MEDIUM_DATE: "d. MMMM yyyy",
+  SHORT_DATE: "d. MMM yyyy",
+  SHORTEST_DATE: "d. MMM",
+  WEEKDAY_DATE: "EEE, d. MMM",
+  WEEKDAY_DATE_WITH_YEAR: "EEE, d. MMM yyyy",
+  DAY_AND_DATE: "EEEE, d. MMMM",
+  COMPACT_DATE: "dd.MM.",
+  PRECISE_DATETIME: "d. MMMM yyyy 'um' HH:mm:ss",
+};
+
 /** Presets written out for the date-fns locales whose order or clock the defaults get wrong. */
 const REGIONAL_DATE_FORMATS: Record<string, Record<DateFormatPreset, string>> = {
   "zh-CN": CJK_DATE_FORMATS,
   ja: CJK_DATE_FORMATS,
   ko: CJK_DATE_FORMATS,
   "en-US": EN_US_DATE_FORMATS,
+  de: DE_DATE_FORMATS,
 };
+
+/** A pattern of our own ("d MMM yyyy") as the language writes it: German puts a dot after the day. */
+export const localizeDatePattern = (pattern: string, dateFnsLocaleCode: string | undefined) =>
+  dateFnsLocaleCode === "de"
+    ? pattern.replace(/\bEEEE d /g, "EEEE, d ").replace(/\b(d{1,2}) (?=M{3,4}\b)/g, "$1. ")
+    : pattern;
 
 const isDateFormatPreset = (value: string): value is DateFormatPreset => value in DATE_FORMATS;
 
@@ -184,7 +213,7 @@ export function formatStoreDate(
           .replace("{{time}}", localizedParts.time)
       : isDateFormatPreset(preset)
         ? DATE_FORMATS[preset]
-        : preset);
+        : localizeDatePattern(preset, dateFnsLocale.code));
 
   // date-fns' pt-BR spells "EEE" out in full ("domingo"): its short day is "EEEEEE" ("dom").
   const pattern =

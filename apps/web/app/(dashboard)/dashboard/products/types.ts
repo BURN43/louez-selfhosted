@@ -170,6 +170,11 @@ export interface ProductFormProps {
    */
   visibleSection?: ProductFormSectionKey | null;
   /**
+   * The same on a phone, which shows other parts together: `edit` is photos,
+   * name, prices and the rest behind rows, `stock` the stock and the delivery.
+   */
+  phoneView?: "edit" | "stock" | null;
+  /**
    * In place, for a product tracking units: the stock card opens in this
    * dialog (« Gérer le stock ») over the inventory, with its own Annuler /
    * Enregistrer, instead of taking the Stock tab.

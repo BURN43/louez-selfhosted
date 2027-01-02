@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 
 import { hashKey, keepPreviousData, useQuery } from "@tanstack/react-query";
-import { Archive, LayoutGrid, Plus, Table2 } from "lucide-react";
+import { Archive, CalendarDays, LayoutGrid, List, Plus, Table2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { parseAsInteger, parseAsStringLiteral, useQueryState, useQueryStates } from "nuqs";
 
@@ -26,6 +26,7 @@ import { cn } from "@louez/utils";
 import { Pagination } from "@/components/ui/pagination";
 import { HomeEmptyState } from "@/components/dashboard/home/home-empty-state";
 import { FilteredEmptyState } from "@/components/dashboard/shared/filtered-empty-state";
+import { PhoneSegments } from "@/components/dashboard/phone/phone-segments";
 import { QueryErrorState } from "@/components/dashboard/shared/query-error-state";
 import { BlurOverlay, LimitBanner } from "@/components/dashboard/upgrade-modal";
 import { createDashboardReturnTo } from "@/lib/dashboard/util.reservation-navigation";
@@ -44,6 +45,7 @@ import { ReservationsFilters } from "./reservations-filters";
 import { ReservationListSkeleton, ReservationTableSkeleton } from "./reservations-page-skeleton";
 import { hasReservationListFilters, toReservationListInput } from "./reservations-list-query";
 import { ReservationTableViewMenu } from "./reservation-table-view-menu";
+import { ReservationsPhoneDays, ReservationsPhoneList } from "./reservations-phone-days";
 import { ReservationsTableView } from "./reservations-table-view";
 import { ReservationsPageHeading } from "./reservations-page-heading";
 import { ReservationsViewSwitcher } from "./reservations-view-switcher";
@@ -145,9 +147,11 @@ export function ReservationsPageContent({
       const storedView = window.localStorage.getItem(`louez:reservations-view:v1:${storeId}`);
       preferredView = RESERVATION_VIEWS.find((candidate) => candidate === storedView);
     } catch {
-      return;
+      // Without browser storage the page keeps the view it opened on.
     }
 
+    // A phone starts on the days to come; the calendar is a choice there.
+    if (window.matchMedia("(max-width: 767px)").matches) preferredView = "list";
     if (!preferredView || preferredView === activeView) return;
 
     if (preferredView !== "list") {
@@ -336,8 +340,38 @@ export function ReservationsPageContent({
     </div>
   );
 
-  // Phones and tablets always get cards; on a computer the toggle picks cards or table.
-  const renderReservations = (items: Reservation[]) => {
+  // A phone lists days, not cards, unless the plan's limit blurs part of them.
+  const showsPhoneDays = devState === "real" && storeHasReservations && !(hasLimit && isOverLimit);
+  const isUnfiltered = !hasReservationListFilters(listState) && !search && !listState.sort;
+  const showEarlier = () =>
+    void setListState({ status: "completed", sort: "endDate", sortDirection: "desc", page: null });
+
+  const phoneSwitch = (
+    <PhoneSegments
+      label={t("views.label")}
+      className="flex-1"
+      value={isListView ? "list" : "calendar"}
+      options={[
+        { value: "list", label: t("views.list"), icon: List },
+        { value: "calendar", label: t("views.calendar"), icon: CalendarDays },
+      ]}
+      onChange={handleViewChange}
+    />
+  );
+
+  // Tablets always get cards; on a computer the toggle picks cards or table.
+  const renderReservations = (items: Reservation[]) =>
+    showsPhoneDays ? (
+      <>
+        <div className="md:hidden">
+          <ReservationsPhoneList reservations={items} returnTo={listReturnTo} />
+        </div>
+        <div className="max-md:hidden">{renderCardsOrTable(items)}</div>
+      </>
+    ) : (
+      renderCardsOrTable(items)
+    );
+  const renderCardsOrTable = (items: Reservation[]) => {
     const cards = (
       <ReservationsCardView
         reservations={items}
@@ -383,7 +417,7 @@ export function ReservationsPageContent({
     <div
       className={cn(
         isListView
-          ? "space-y-xxl"
+          ? "space-y-xxl max-md:space-y-l"
           : cn(
               // Fills the dashboard content box exactly. The subtracted height
               // mirrors the shell (components/dashboard/dashboard-content-frame.tsx):
@@ -397,61 +431,64 @@ export function ReservationsPageContent({
             ),
       )}
     >
-      {/* Header — the title block is dropped on mobile, where the topbar
-          breadcrumb already names the page and vertical space is scarce. */}
-      <ReservationsPageHeading
-        actions={
-          <>
-            {devStatesMenu}
-            <ReservationsViewSwitcher view={activeView} onViewChange={handleViewChange} />
-            {/* Pushes the actions to the far edge once the title is gone */}
-            <div className="flex-1 sm:hidden" />
-            <TooltipProvider>
-              <Tooltip>
-                <TooltipTrigger
-                  render={
-                    <Button
-                      variant="outline"
-                      size="icon"
-                      onClick={() => setExportModalOpen(true)}
-                      aria-label={tCalendar("export.button")}
-                    />
-                  }
-                >
-                  <CalendarSyncIcon className="h-4 w-4" />
-                </TooltipTrigger>
-                <TooltipContent side="bottom">{tCalendar("export.button")}</TooltipContent>
-              </Tooltip>
-              <Tooltip>
-                <TooltipTrigger
-                  render={
-                    <Button
-                      variant="outline"
-                      size="icon"
-                      render={<Link href="/dashboard/reservations/archive" />}
-                      aria-label={t("archive.open")}
-                    />
-                  }
-                >
-                  <Archive className="h-4 w-4" />
-                </TooltipTrigger>
-                <TooltipContent side="bottom">{t("archive.open")}</TooltipContent>
-              </Tooltip>
-            </TooltipProvider>
-            <Button
-              render={<Link href="/dashboard/reservations/new?source=reservations_page" />}
-              aria-label={t("createReservation")}
-              /* From md the header's "Nouvelle réservation" is the one creation
-                 button, as on every page; two blue buttons for one action read
-                 as two actions. Phones have no header button, so it stays. */
-              className="max-xl:size-9 max-xl:px-zero md:hidden"
-            >
-              <Plus className="h-4 w-4" />
-              <span className="max-xl:hidden">{t("createReservation")}</span>
-            </Button>
-          </>
-        }
-      />
+      {/* On a phone the header names the page, and its view switch leads: the
+          planning is a second choice beside the calendar. */}
+      {isListView ? null : (
+        <div className="flex shrink-0 flex-col gap-m md:hidden">
+          <div className="flex">{phoneSwitch}</div>
+          <PhoneSegments
+            label={t("views.label")}
+            value={activeView}
+            options={[
+              { value: "calendar", label: t("views.calendar") },
+              { value: "planning", label: t("views.planning") },
+            ]}
+            onChange={handleViewChange}
+          />
+        </div>
+      )}
+      <div className="max-md:hidden">
+        <ReservationsPageHeading
+          actions={
+            <>
+              {devStatesMenu}
+              <ReservationsViewSwitcher view={activeView} onViewChange={handleViewChange} />
+              <TooltipProvider>
+                <Tooltip>
+                  <TooltipTrigger
+                    render={
+                      <Button
+                        variant="outline"
+                        size="icon"
+                        onClick={() => setExportModalOpen(true)}
+                        aria-label={tCalendar("export.button")}
+                      />
+                    }
+                  >
+                    <CalendarSyncIcon className="h-4 w-4" />
+                  </TooltipTrigger>
+                  <TooltipContent side="bottom">{tCalendar("export.button")}</TooltipContent>
+                </Tooltip>
+                <Tooltip>
+                  <TooltipTrigger
+                    render={
+                      <Button
+                        variant="outline"
+                        size="icon"
+                        render={<Link href="/dashboard/reservations/archive" />}
+                        aria-label={t("archive.open")}
+                      />
+                    }
+                  >
+                    <Archive className="h-4 w-4" />
+                  </TooltipTrigger>
+                  <TooltipContent side="bottom">{t("archive.open")}</TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
+            </>
+          }
+        />
+      </div>
 
       {/* Limit Banner */}
       {hasLimit && (
@@ -484,6 +521,26 @@ export function ReservationsPageContent({
           {/* Filters */}
           <ReservationsFilters
             counts={counts}
+            phoneSwitch={phoneSwitch}
+            phoneLinks={
+              <div className="divide-y divide-border edge-t-s border-border">
+                <Link
+                  href="/dashboard/reservations/archive"
+                  className="flex min-h-12 items-center gap-m text-body-l"
+                >
+                  <Archive className="size-5 shrink-0" />
+                  {t("archive.open")}
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setExportModalOpen(true)}
+                  className="flex min-h-12 w-full items-center gap-m text-start text-body-l"
+                >
+                  <CalendarSyncIcon className="size-5 shrink-0" />
+                  {tCalendar("export.button")}
+                </button>
+              </div>
+            }
             endSlot={
               <div className="hidden items-center gap-m lg:flex">
                 {displayMode === "table" && tableLayout.layout && (
@@ -517,75 +574,86 @@ export function ReservationsPageContent({
             }
           />
 
-          {/* Reservations List — a failed load says so before any empty
+          {showsPhoneDays && isUnfiltered ? (
+            <div className="md:hidden">
+              <ReservationsPhoneDays returnTo={listReturnTo} onShowEarlier={showEarlier} />
+            </div>
+          ) : null}
+          <div className={cn("space-y-xxl", showsPhoneDays && isUnfiltered && "max-md:hidden")}>
+            {/* Reservations List — a failed load says so before any empty
               state, which would read as "nothing here". */}
-          {isError ? (
-            <QueryErrorState
-              onRetry={() => void reservationsQuery.refetch()}
-              isRetrying={reservationsQuery.isRefetching}
-            />
-          ) : isFirstLoad ? (
-            // Nothing read yet for this list (opened from the calendar or the
-            // planning): its outline, not an empty page.
-            <ReservationListSkeleton display={displayMode} layout={tableLayout.layout} />
-          ) : isEmpty ? (
-            storeHasReservations ? (
-              // Dimmed as the list is while the next search or filter loads.
-              <div
-                aria-busy={reservationsQuery.isPlaceholderData}
-                className={cn(
-                  "transition-opacity",
-                  reservationsQuery.isPlaceholderData && "opacity-60",
-                )}
-              >
-                {renderNoResults()}
-              </div>
+            {isError ? (
+              <QueryErrorState
+                onRetry={() => void reservationsQuery.refetch()}
+                isRetrying={reservationsQuery.isRefetching}
+              />
+            ) : isFirstLoad ? (
+              // Nothing read yet for this list (opened from the calendar or the
+              // planning): its outline, not an empty page.
+              <ReservationListSkeleton display={displayMode} layout={tableLayout.layout} />
+            ) : isEmpty ? (
+              storeHasReservations ? (
+                // Dimmed as the list is while the next search or filter loads.
+                <div
+                  aria-busy={reservationsQuery.isPlaceholderData}
+                  className={cn(
+                    "transition-opacity",
+                    reservationsQuery.isPlaceholderData && "opacity-60",
+                  )}
+                >
+                  {renderNoResults()}
+                </div>
+              ) : (
+                renderEmptyState()
+              )
             ) : (
-              renderEmptyState()
-            )
-          ) : (
-            <>
-              {/* The previous page stays on screen while a filter change
+              <>
+                {/* The previous page stays on screen while a filter change
                   loads: dimmed, so it does not pass for the new result. */}
-              <div
-                aria-busy={reservationsQuery.isPlaceholderData}
-                className={cn(
-                  "transition-opacity",
-                  reservationsQuery.isPlaceholderData && "opacity-60",
-                )}
-              >
-                {renderReservations(visibleReservations)}
-              </div>
+                <div
+                  aria-busy={reservationsQuery.isPlaceholderData}
+                  className={cn(
+                    "transition-opacity",
+                    reservationsQuery.isPlaceholderData && "opacity-60",
+                  )}
+                >
+                  {renderReservations(visibleReservations)}
+                </div>
 
-              {/* Blurred Reservations Section */}
-              {blurredReservations.length > 0 && (
-                <div className="relative">
-                  <div className="pointer-events-none opacity-60 blur-sm select-none">
-                    {renderReservations(blurredReservations)}
+                {/* Blurred Reservations Section */}
+                {blurredReservations.length > 0 && (
+                  <div className="relative">
+                    <div className="pointer-events-none opacity-60 blur-sm select-none">
+                      {renderReservations(blurredReservations)}
+                    </div>
+                    <BlurOverlay limitType="reservations" />
                   </div>
-                  <BlurOverlay limitType="reservations" />
-                </div>
-              )}
+                )}
 
-              {totalCount !== null && (
-                // Reaching for the pagination loads the next page, so « Page
-                // suivante » finds it ready.
-                <div onPointerEnter={prefetchNextPage} onFocusCapture={prefetchNextPage}>
-                  <Pagination
-                    page={currentPage}
-                    pageSize={currentPageSize}
-                    totalCount={totalCount}
-                    pageSizes={RESERVATION_PAGE_SIZES}
-                    onPageChange={(nextPage) => void setListState({ page: nextPage })}
-                    onPageSizeChange={(nextSize) =>
-                      // A new size starts again from the first page.
-                      void setListState({ pageSize: nextSize, page: null })
-                    }
-                  />
-                </div>
-              )}
-            </>
-          )}
+                {totalCount !== null && (
+                  // Reaching for the pagination loads the next page, so « Page
+                  // suivante » finds it ready.
+                  <div
+                    className={cn(totalCount <= currentPageSize && "max-md:hidden")}
+                    onPointerEnter={prefetchNextPage}
+                    onFocusCapture={prefetchNextPage}
+                  >
+                    <Pagination
+                      page={currentPage}
+                      pageSize={currentPageSize}
+                      totalCount={totalCount}
+                      pageSizes={RESERVATION_PAGE_SIZES}
+                      onPageChange={(nextPage) => void setListState({ page: nextPage })}
+                      onPageSizeChange={(nextSize) =>
+                        // A new size starts again from the first page.
+                        void setListState({ pageSize: nextSize, page: null })
+                      }
+                    />
+                  </div>
+                )}
+              </>
+            )}
+          </div>
         </>
       )}
 

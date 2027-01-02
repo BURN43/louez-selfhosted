@@ -46,10 +46,16 @@ import type { LimitStatus } from "@/lib/plan-limits";
  */
 
 const TABS = [
-  { key: "home", href: "/dashboard", icon: HomeLineIcon },
+  { key: "home", href: "/dashboard", search: "", icon: HomeLineIcon },
   // The last view used, like the sidebar entry (see RESERVATIONS_NAV_HREF).
-  { key: "reservations", href: RESERVATIONS_NAV_HREF, icon: ReservationsLineIcon },
-  { key: "customers", href: "/dashboard/customers", icon: CustomersLineIcon },
+  {
+    key: "reservations",
+    href: RESERVATIONS_NAV_HREF,
+    // A phone starts on the days to come; the calendar is a choice there.
+    search: "?view=list",
+    icon: ReservationsLineIcon,
+  },
+  { key: "customers", href: "/dashboard/customers", search: "", icon: CustomersLineIcon },
 ] as const;
 
 const isActivePath = (pathname: string, href: string) =>
@@ -57,38 +63,28 @@ const isActivePath = (pathname: string, href: string) =>
     ? pathname === "/dashboard"
     : pathname === href || pathname.startsWith(`${href}/`);
 
-/**
- * Each tab speaks the desktop sidebar's language: a line icon in stone at
- * rest, and the tab that is yours draws its icon and label in Outremer over a
- * stone pill that glides between tabs. Flat: no glow, no tinted shadow.
- */
+/** A line icon over its name, in stone at rest; the one you are on in ink and bold. */
 const tabClassName = cn(
-  "relative z-10 flex h-full min-w-0 flex-col items-center justify-center gap-xs",
-  "corner-full",
-  "outline-hidden",
-  "focus-visible:ring-ring focus-visible:ring-2",
-  "text-muted-foreground data-active:text-primary-ink transition-[color,scale] duration-200 ease-lagon motion-safe:active:scale-[0.94]",
+  "flex min-w-0 flex-col items-center justify-center gap-xs px-xxs",
+  "text-muted-foreground outline-hidden data-active:text-foreground",
+  "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
 );
 
 const TabIcon = ({ icon: Icon }: { icon: ComponentType<{ className?: string }> }) => (
-  <Icon className="size-5 shrink-0" />
+  <Icon className="size-6 shrink-0" />
 );
 
 const TabLabel = ({ active, children }: { active: boolean; children: ReactNode }) => (
   <span
     className={cn(
-      "max-w-full",
-      "truncate text-body-xs leading-none font-medium tracking-s",
-      "transition-colors duration-200",
-      active ? "text-primary-ink" : "text-muted-foreground",
+      // Long names narrow before they are cut.
+      "max-w-full truncate text-body-s leading-tight max-[22.5rem]:[font-stretch:85%]",
+      active && "font-semibold",
     )}
   >
     {children}
   </span>
 );
-
-/** Grid column of each slot (the + sits in column 2). */
-const SLOT_INDEX = { home: 0, reservations: 1, customers: 3, menu: 4 } as const;
 
 export const MobileTabBar = ({ reservationLimits }: { reservationLimits: LimitStatus }) => {
   const t = useTranslations("dashboard");
@@ -99,8 +95,8 @@ export const MobileTabBar = ({ reservationLimits }: { reservationLimits: LimitSt
   const share = useStoreShare();
   const [createOpen, setCreateOpen] = useState(false);
   // Unsaved changes are saved or dropped before going elsewhere: the save bar
-  // takes the island's place instead of piling on top of it.
-  // A page whose own action bar is the useful one hides the island the same way.
+  // takes the bar's place instead of piling on top of it.
+  // A page whose own action bar is the useful one hides it the same way.
   const pageHidesTabBar = useMobileTabBarHidden();
   const saveBarVisible = useSaveBarVisible() || pageHidesTabBar;
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
@@ -115,7 +111,6 @@ export const MobileTabBar = ({ reservationLimits }: { reservationLimits: LimitSt
   const activeKey = menuActive
     ? "menu"
     : (TABS.find((tab) => isActivePath(pathname, tab.href))?.key ?? "home");
-  const activeIndex = SLOT_INDEX[activeKey];
 
   const handleCreateReservation = () => {
     setCreateOpen(false);
@@ -132,157 +127,96 @@ export const MobileTabBar = ({ reservationLimits }: { reservationLimits: LimitSt
 
   return (
     <>
-      {/* The page fades out at the foot of the screen, under the island. A
-          fixed layer of its own, filled with the page's ground and faded by a
-          mask (not a gradient): Safari (iOS 26) paints the strip under its
-          floating toolbar with the `background-color` of the fixed element
-          on the screen's bottom edge, so a transparent one leaves it grey. */}
-      {!saveBarVisible && (
-        <span
-          aria-hidden
-          className="bg-background pointer-events-none fixed inset-x-0 bottom-0 z-30 h-(--dashboard-tabbar-h) [mask-image:linear-gradient(to_top,#000,rgb(0_0_0/0.9)_55%,transparent)] md:hidden"
-        />
-      )}
-      {/* A floating island, fixed above the screen's edge: the page scrolls
-          on under it. The + sits in a notch cut into the island's top edge. */}
       <nav
         // Without the attribute `--dashboard-tabbar-h` falls back to 0, so the
         // save bar and the page's bottom padding drop to the screen's edge.
         data-mobile-tabbar={saveBarVisible ? undefined : ""}
         hidden={saveBarVisible}
         aria-label={t("navigation.menu")}
-        className={cn(
-          "fixed inset-x-(--space-l) bottom-[max(env(safe-area-inset-bottom,0px),10px)] z-30 h-16",
-          "md:hidden",
-        )}
+        className="fixed inset-x-0 bottom-0 z-30 edge-t-s border-border bg-background pb-[env(safe-area-inset-bottom,0px)] md:hidden"
       >
-        <div className="relative h-16 w-full">
-          {/* The island: a white pill, notched for the +. Its edge is the
-              hairline of the back office's white pills plus the soft neutral
-              lift of what floats, drawn as drop-shadows on a wrapper so they
-              follow the notch (a box-shadow would ignore the mask). */}
-          <div
-            aria-hidden
-            className="absolute inset-0 [filter:drop-shadow(0_0_0.5px_oklch(0_0_0/0.32))_drop-shadow(0_8px_20px_oklch(0_0_0/0.08))] dark:[filter:drop-shadow(0_0_0.5px_oklch(1_0_0/0.32))_drop-shadow(0_8px_20px_oklch(0_0_0/0.5))]"
-          >
-            <div className="bg-card size-full corner-full [mask-image:radial-gradient(circle_34px_at_50%_6px,transparent_33.5px,#000_34px)] [-webkit-mask-image:radial-gradient(circle_34px_at_50%_6px,transparent_33.5px,#000_34px)]" />
-          </div>
-
-          <div className="relative grid h-full grid-cols-5 items-stretch px-s py-s">
-            {/* The current tab's stone pill, gliding from tab to tab. */}
-            <span aria-hidden className="pointer-events-none absolute inset-1.5">
-              <span
-                className={cn(
-                  "absolute inset-y-0 left-0 w-1/5",
-                  "px-xxs",
-                  "ease-lagon transition-transform duration-300",
-                  "motion-reduce:transition-none",
-                )}
-                style={{ transform: `translateX(${activeIndex * 100}%)` }}
+        <div className="grid h-16 grid-cols-5 items-stretch">
+          {TABS.slice(0, 2).map((tab) => {
+            const active = activeKey === tab.key;
+            return (
+              <Link
+                key={tab.key}
+                href={`${tab.href}${tab.search}`}
+                aria-current={isActivePath(pathname, tab.href) ? "page" : undefined}
+                data-active={active || undefined}
+                className={tabClassName}
               >
-                <span className="bg-muted block size-full corner-full" />
-              </span>
-            </span>
-
-            {TABS.slice(0, 2).map((tab) => {
-              const active = activeKey === tab.key;
-              return (
-                <Link
-                  key={tab.key}
-                  href={tab.href}
-                  aria-current={isActivePath(pathname, tab.href) ? "page" : undefined}
-                  data-active={active || undefined}
-                  className={tabClassName}
-                >
-                  <span className="relative">
-                    <TabIcon icon={tab.icon} />
-                    {tab.key === "reservations" && pendingCount > 0 && (
-                      <Badge
-                        size="count"
-                        variant="notification"
-                        className="absolute -top-1.5 left-[calc(100%-7px)]"
-                      >
-                        {pendingCount}
-                        <span className="sr-only">
-                          {t("sidebar.pendingRequests", { count: pendingCount })}
-                        </span>
-                      </Badge>
-                    )}
-                  </span>
-                  <TabLabel active={active}>{t(`navigation.${tab.key}`)}</TabLabel>
-                </Link>
-              );
-            })}
-
-            {/* The notch's column: the + floats above it. */}
-            <span aria-hidden />
-
-            {TABS.slice(2).map((tab) => {
-              const active = activeKey === tab.key;
-              return (
-                <Link
-                  key={tab.key}
-                  href={tab.href}
-                  aria-current={isActivePath(pathname, tab.href) ? "page" : undefined}
-                  data-active={active || undefined}
-                  className={tabClassName}
-                >
+                <span className="relative">
                   <TabIcon icon={tab.icon} />
-                  <TabLabel active={active}>{t(`navigation.${tab.key}`)}</TabLabel>
-                </Link>
-              );
-            })}
+                  {tab.key === "reservations" && pendingCount > 0 && (
+                    <Badge
+                      size="count"
+                      variant="notification"
+                      className="absolute -top-1.5 left-[calc(100%-7px)] bg-foreground text-background"
+                    >
+                      {pendingCount}
+                      <span className="sr-only">
+                        {t("sidebar.pendingRequests", { count: pendingCount })}
+                      </span>
+                    </Badge>
+                  )}
+                </span>
+                <TabLabel active={active}>{t(`navigation.${tab.key}`)}</TabLabel>
+              </Link>
+            );
+          })}
 
+          <div className="flex items-center justify-center">
             <button
               type="button"
+              aria-label={t("headerMenu.create")}
               aria-haspopup="dialog"
-              aria-expanded={openMobile}
-              data-active={menuActive || undefined}
-              onClick={() => setOpenMobile(true)}
-              className={tabClassName}
+              aria-expanded={createOpen}
+              onClick={() => setCreateOpen(true)}
+              className="flex size-13 items-center justify-center corner-s bg-foreground text-background outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
-              <span className="relative">
-                <TabIcon icon={MenuLineIcon} />
-                {creditsAlert && (
-                  <Badge
-                    aria-hidden
-                    dot
-                    size="count"
-                    variant="notification"
-                    className="absolute -top-0.5 -right-0.5"
-                  />
-                )}
-              </span>
-              <TabLabel active={menuActive}>{t("navigation.menu")}</TabLabel>
-              {creditsAlert && <span className="sr-only">{t("sidebar.aiCreditsLow")}</span>}
+              <Plus className="size-6" strokeWidth={2} />
             </button>
           </div>
 
-          {/* The notch is filled with the page's ground, so the page never
-              shows through around the +: it reads as a clean cut-out. */}
-          <span
-            aria-hidden
-            className="bg-background absolute -top-[27px] left-1/2 size-[68px] -translate-x-1/2 corner-full"
-          />
+          {TABS.slice(2).map((tab) => {
+            const active = activeKey === tab.key;
+            return (
+              <Link
+                key={tab.key}
+                href={`${tab.href}${tab.search}`}
+                aria-current={isActivePath(pathname, tab.href) ? "page" : undefined}
+                data-active={active || undefined}
+                className={tabClassName}
+              >
+                <TabIcon icon={tab.icon} />
+                <TabLabel active={active}>{t(`navigation.${tab.key}`)}</TabLabel>
+              </Link>
+            );
+          })}
 
-          {/* The desktop "Nouvelle réservation" button, resting in the notch:
-              the main action's ink disc, flat, with the soft neutral lift of
-              what floats. */}
           <button
             type="button"
-            aria-label={t("headerMenu.create")}
             aria-haspopup="dialog"
-            aria-expanded={createOpen}
-            onClick={() => setCreateOpen(true)}
-            className="bg-primary text-primary-foreground hover:bg-primary-hover shadow-raised focus-visible:ring-ring focus-visible:ring-offset-background ease-lagon absolute -top-5 left-1/2 flex size-[54px] -translate-x-1/2 items-center justify-center corner-full outline-hidden transition-[background-color,scale] duration-200 focus-visible:ring-2 focus-visible:ring-offset-2 motion-safe:active:scale-[0.94]"
+            aria-expanded={openMobile}
+            data-active={menuActive || undefined}
+            onClick={() => setOpenMobile(true)}
+            className={tabClassName}
           >
-            <Plus
-              className={cn(
-                "ease-lagon size-6 transition-transform duration-300",
-                createOpen && "rotate-45",
+            <span className="relative">
+              <TabIcon icon={MenuLineIcon} />
+              {creditsAlert && (
+                <Badge
+                  aria-hidden
+                  dot
+                  size="count"
+                  variant="notification"
+                  className="absolute -top-0.5 -right-0.5"
+                />
               )}
-              strokeWidth={2}
-            />
+            </span>
+            <TabLabel active={menuActive}>{t("navigation.menu")}</TabLabel>
+            {creditsAlert && <span className="sr-only">{t("sidebar.aiCreditsLow")}</span>}
           </button>
         </div>
       </nav>

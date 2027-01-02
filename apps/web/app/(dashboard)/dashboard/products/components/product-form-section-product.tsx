@@ -9,7 +9,7 @@ import { ProductInfoFields, type ProductInfoFieldsProps } from "./product-info-f
 import { ProductMediaFields, type ProductMediaFieldsProps } from "./product-media-fields";
 
 type ProductFormSectionProductProps = ProductInfoFieldsProps &
-  Omit<ProductMediaFieldsProps, "showPhotosLabel"> & {
+  Omit<ProductMediaFieldsProps, "showPhotosLabel" | "phoneGallery"> & {
     /**
      * The section is the product page's Produit tab: the tab says what it
      * holds, so the subtitle (« Nom, photos et description… ») is left out.
@@ -51,6 +51,7 @@ export function ProductFormSectionProduct(props: ProductFormSectionProductProps)
           imageHistory={props.imageHistory}
           selectImageVersion={props.selectImageVersion}
           deleteImageVersion={props.deleteImageVersion}
+          phoneGallery={Boolean(props.phone)}
           showPhotosLabel
         />
 
@@ -61,6 +62,7 @@ export function ProductFormSectionProduct(props: ProductFormSectionProductProps)
           onCreateCategory={props.onCreateCategory}
           isCreatingCategory={props.isCreatingCategory}
           onNameInputChange={props.onNameInputChange}
+          phone={props.phone}
         />
       </CardContent>
     </Card>

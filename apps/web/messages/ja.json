@@ -190,7 +190,9 @@
       "previous": "前のページ",
       "next": "次のページ"
     },
-    "sourceCode": "ソースコード（AGPL-3.0）"
+    "sourceCode": "ソースコード（AGPL-3.0）",
+    "discard": "破棄",
+    "offlineNotSaved": "オフライン：まだ保存されていません。このページを開いたままにしてください。"
   },
   "auth": {
     "login": "ログイン",
@@ -1581,7 +1583,19 @@
         "copied": "リンクをコピーしました",
         "share": "共有"
       },
-      "timezoneConfirmation": "これは店舗の現地時間ですか？"
+      "timezoneConfirmation": "これは店舗の現地時間ですか？",
+      "phone": {
+        "today": "今日 {date}",
+        "agenda": "受け取りと返却",
+        "returnWas": "返却予定：{when}",
+        "pickupWas": "受け取り予定：{when}",
+        "takeBack": "返却を受ける",
+        "showAll": "すべて表示（{count}）",
+        "range": "{start}～{end}",
+        "month": "{month}（本日まで）",
+        "requests": "{count, plural, other {未対応のリクエスト#件}}",
+        "monthFigures": "入金{revenue}、{reservations, plural, other {予約#件}}、{customers, plural, other {新規のお客様#名}}"
+      }
     },
     "products": {
       "title": "商品",
@@ -2416,6 +2430,20 @@
           },
           "blankTitle": "ゼロから始める",
           "blankDescription": "すべて自分で設定する"
+        },
+        "imagesPartlyTaken": "{chosen}枚中{taken}枚の写真を追加しました",
+        "phone": {
+          "more": "その他",
+          "replacePhoto": "写真を差し替え",
+          "showPhoto": "写真{position}を表示",
+          "priceFor": "{duration}の料金",
+          "begunDays": "途中までの日の料金",
+          "begunPeriods": "途中までの期間の料金",
+          "wholeDay": "1日分として",
+          "wholePeriod": "全期間分として",
+          "descriptionAndCategories": "説明とカテゴリ",
+          "allPrices": "段階料金・シーズン料金・税",
+          "example": "例：{duration}で{price}。"
         }
       },
       "deleteConfirm": {
@@ -2558,6 +2586,12 @@
             "required": "オンライン · 必須"
           },
           "manage": "「顧客情報」で管理"
+        },
+        "phone": {
+          "edit": "編集",
+          "figures": "数字",
+          "visible": "{status}・ショップに表示中",
+          "hidden": "{status}・ショップに非表示"
         }
       },
       "emptyState": {
@@ -2925,7 +2959,8 @@
           "nothingHeld": "返金するものはありません",
           "nothingInPart": "一部返却できるものはありません",
           "nothingToInvoice": "まだ請求するものはありません",
-          "readOnly": "あなたの役割ではこの予約を変更できません"
+          "readOnly": "あなたの役割ではこの予約を変更できません",
+          "acceptFirst": "先にリクエストを承認してください"
         },
         "money": {
           "rentalTotal": "レンタル合計",
@@ -3220,7 +3255,8 @@
         "today": "今日",
         "thisWeek": "今週",
         "thisMonth": "今月",
-        "overdue": "延滞"
+        "overdue": "延滞",
+        "upcoming": "今日以降"
       },
       "actions": {
         "accept": "受け入れる",
@@ -4294,6 +4330,75 @@
         "keepReturn": "そのままにする",
         "cancelSuccess": "返却を取り消しました",
         "maintenanceConflicts": "予約済み：{numbers} に別のユニットを割り当ててください。返却されたユニットはメンテナンス中です。"
+      },
+      "phone": {
+        "more": "その他",
+        "subtitle": "{status}・{detail}",
+        "request": "リクエスト",
+        "received": "{when}に受信",
+        "pickupAt": "{day} {time} 受け取り",
+        "deliveryAt": "{day} {time} 配達",
+        "returnAt": "{day} {time} 返却",
+        "pickup": "受け取り",
+        "delivery": "配達",
+        "return": "返却",
+        "collection": "引き取り",
+        "changeReturnDate": "返却日を変更",
+        "pieces": "{count, plural, other {#点}}",
+        "stay": "{length}・{mode}",
+        "inStore": "店頭受け取り",
+        "toAddress": "配達先：{address}",
+        "phoneLabel": "電話",
+        "message": "メッセージ",
+        "rentalFor": "レンタル（{length}）",
+        "depositRefunded": "保証金（返金されます）",
+        "paysAtPickup": "受け取り時に支払い",
+        "stillOpen": "未払い",
+        "rental": "レンタル {amount}",
+        "deposit": "保証金 {amount}",
+        "due": "未払い",
+        "depositDue": "未受領・返金されます",
+        "contract": "レンタル契約",
+        "notSigned": "未署名",
+        "notSignedRequired": "未署名・必須",
+        "sign": "署名する",
+        "inspectionDetail": "状態と写真",
+        "inspectionRequired": "状態と写真・必須",
+        "beforePickup": "引き渡しの前に",
+        "beforeReturn": "返却の前に",
+        "details": "顧客情報・メモ・履歴",
+        "accept": "承認",
+        "acceptTitle": "このリクエストを承認しますか？",
+        "acceptDescription": "{name}様の予約が確定します。",
+        "identity": "本人確認書類を見る",
+        "identityCheckedBy": "{name}が確認",
+        "undo": "取り消す",
+        "done": "完了",
+        "doneAt": "{done} · {time}",
+        "depositTaken": "受領済み",
+        "inspectionDone": "記録済み",
+        "identityDetail": "必要なら運転免許証も"
+      },
+      "identity": {
+        "unchecked": "本人確認書類が未確認",
+        "look": "引き渡し前に確認してください",
+        "confirm": "確認済みにする",
+        "checked": "本人確認書類を確認",
+        "undone": "本人確認を取り消し",
+        "confirmMenu": "本人確認済みにする",
+        "undo": "本人確認を取り消す"
+      },
+      "days": {
+        "overdueSince": "{day}から遅延",
+        "earlier": "以前を表示",
+        "later": "以降を表示",
+        "requests": "リクエスト",
+        "stillRequest": "未承認",
+        "stillQuote": "見積中",
+        "open": "残り{amount}",
+        "paid": "支払済",
+        "nothingToday": "今日の予定はありません。",
+        "nothingAhead": "今日以降の予定はありません。"
       }
     },
     "customers": {
@@ -5776,7 +5881,11 @@
         "pickupDayUnbilled": "夕方の受け取り日は請求しない",
         "pickupDayUnbilledCutoff": "この時刻以降の受け取り",
         "pickupDayUnbilledDescription": "この時刻以降の受け取りは、その日を請求しません。レンタルは受け取りの翌日から返却日までの日単位で請求されます。機材は受け取り時から予約されたままです。時間単位および定額の商品には適用されません。",
-        "pickupDayUnbilledExample": "例：金曜日 {time} に受け取り、日曜日 18:00 に返却 → 土曜日と日曜日の2日分を請求。"
+        "pickupDayUnbilledExample": "例：金曜日 {time} に受け取り、日曜日 18:00 に返却 → 土曜日と日曜日の2日分を請求。",
+        "identityCheck": {
+          "title": "引き渡し前に本人確認する",
+          "description": "確定済みの予約に、お客様の本人確認書類を確認する手順を追加します。保存されるのは確認者と日時のみで、コピーや番号は保存されません。"
+        }
       },
       "emailSettings": {
         "title": "メール",
@@ -6963,7 +7072,19 @@
           "itemsWithIssues": "問題のあるアイテム",
           "summaryItems": "{count,plural,one{# 品目を点検済み} other{# 品目を点検済み}}",
           "allGood": "すべてが順調です",
-          "photos": "写真"
+          "photos": "写真",
+          "photo": "写真",
+          "photoCount": "{count, plural, other {写真#枚}}",
+          "atPickup": "受け取り時：{condition}",
+          "phoneTitle": {
+            "departure": "受け渡し記録",
+            "return": "返却記録"
+          },
+          "tally": {
+            "ok": "{count, plural, other {#点OK}}",
+            "wear": "使用感あり{count}点",
+            "damage": "損傷あり{count}点"
+          }
         },
         "conditions": {
           "excellent": "素晴らしい",
@@ -11929,7 +12050,9 @@
     "contractAlreadySigned": "この契約書はすでに署名されています。",
     "inspectionAlreadySigned": "この報告書はすでに署名されています。",
     "inspectionNotSignable": "この報告書は点検の完了後に署名できます。",
-    "documentNotFound": "書類が見つかりません。"
+    "documentNotFound": "書類が見つかりません。",
+    "identityCheckDisabled": "このストアでは本人確認が無効です。予約設定で有効にしてください。",
+    "identityCheckNotConfirmed": "引き渡し前の確定済み予約でのみ可能です。"
   },
   "welcome": {
     "hello": "Louez へようこそ、{name}さん",

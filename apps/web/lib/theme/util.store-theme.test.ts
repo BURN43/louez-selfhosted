@@ -4,6 +4,7 @@ import { test } from "node:test";
 import {
   buildStoreThemeStyle,
   getContrastForeground,
+  getStoreAccentStyle,
   getStoreInkColor,
   getStoreThemeClassName,
   getStoreThemeVariables,
@@ -164,4 +165,13 @@ test("buildStoreThemeStyle stays silent on an invalid colour", () => {
 test("getStoreThemeClassName only adds the dark class", () => {
   assert.equal(getStoreThemeClassName("dark"), "dark");
   assert.equal(getStoreThemeClassName("light"), undefined);
+});
+
+test("getStoreAccentStyle reads on any store colour, and falls back without one", () => {
+  const yellow = getStoreAccentStyle({ primaryColor: "#FFC20E" });
+  assert.equal(yellow["--store-accent"], hexToOklch("#FFC20E"));
+  assert.equal(yellow["--store-accent-foreground"], getContrastForeground("#FFC20E"));
+  // No colour, or an unusable one: the default theme's near-black.
+  assert.deepEqual(getStoreAccentStyle(null), getStoreAccentStyle({ primaryColor: "nope" }));
+  assert.match(getStoreAccentStyle(null)["--store-accent"], OKLCH_PATTERN);
 });

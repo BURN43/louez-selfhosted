@@ -244,6 +244,9 @@ export function ProductImageCropDialog({
         className={cn(
           // The editor bleeds to the popup's edges — the corners have to clip.
           "overflow-hidden",
+          // On a phone the editor takes the screen: the frame is cut by
+          // nothing, and its handles are where the finger reaches them.
+          isEditorShell && "max-sm:h-[calc(100dvh-var(--space-xxl)*2)]",
           // Only the editor needs the full canvas; the other views read better
           // narrow. Eased so the resize looks intentional, not like a reflow.
           // scale/opacity/translate ride along because the popup already
@@ -257,7 +260,9 @@ export function ProductImageCropDialog({
           <div className="min-w-0 space-y-m">
             {/* Clear of the phone sheet's 44px close button. */}
             <DialogTitle className="max-sm:pe-10">{t(headerCopy.titleKey)}</DialogTitle>
-            <DialogDescription>{t(headerCopy.descriptionKey)}</DialogDescription>
+            <DialogDescription className={cn(isEditorShell && "max-sm:sr-only")}>
+              {t(headerCopy.descriptionKey)}
+            </DialogDescription>
             {/* Under the description rather than in the header's top-right,
                 where it ran into the close button. */}
             {aiSession && reviewItems.length > 1 && (
@@ -533,7 +538,8 @@ export function ProductImageCropDialog({
                     {tCommon("cancel")}
                   </Button>
                 )}
-                {/* Ghost, and before the AI button: skipping is the fallback,
+                {/* A phone keeps two buttons: this one and the AI are a step back,
+                    among the choices. Ghost, and before the AI button: skipping is the fallback,
                     it should not compete with the two paths worth taking. */}
                 {isFreshSession && (
                   <Button
@@ -541,24 +547,27 @@ export function ProductImageCropDialog({
                     onClick={() => void runFooterAction("skip", onSkipCrop)}
                     isPending={pendingAction === "skip"}
                     disabled={isUploading}
-                    className="text-muted-foreground hover:text-foreground"
+                    className="text-muted-foreground hover:text-foreground max-sm:hidden"
                   >
                     {t("aiChoiceUseAsIs")}
                   </Button>
                 )}
                 {/* The cost hangs off the button rather than standing next to
                     it: one less thing to read in an already busy toolbar. */}
-                <ProductImageCreditsTooltip operation="enhance" credits={credits}>
-                  <Button
-                    variant="outline"
-                    onClick={() => void runFooterAction("enhance", () => onStartAi("enhance"))}
-                    isPending={pendingAction === "enhance"}
-                    disabled={isUploading || imageEnhance.isRunning}
-                  >
-                    <WandSparklesIcon data-slot="icon" className="size-4" />
-                    {t("aiEnhanceCropAction")}
-                  </Button>
-                </ProductImageCreditsTooltip>
+                {imageEnhance.enabled && (
+                  <ProductImageCreditsTooltip operation="enhance" credits={credits}>
+                    <Button
+                      variant="outline"
+                      className="max-sm:hidden"
+                      onClick={() => void runFooterAction("enhance", () => onStartAi("enhance"))}
+                      isPending={pendingAction === "enhance"}
+                      disabled={isUploading || imageEnhance.isRunning}
+                    >
+                      <WandSparklesIcon data-slot="icon" className="size-4" />
+                      {t("aiEnhanceCropAction")}
+                    </Button>
+                  </ProductImageCreditsTooltip>
+                )}
                 <Button
                   variant="outline"
                   onClick={() => void runFooterAction("apply", onApplyCrop)}
@@ -686,6 +695,7 @@ function ChoiceStepBody({
 }: ChoiceStepBodyProps) {
   const t = useTranslations("dashboard.products.form");
   const { credits } = imageEnhance;
+  const hasAi = imageEnhance.enabled || imageEnhance.backgroundRemovalEnabled;
 
   return (
     <div className="space-y-xl">
@@ -712,22 +722,33 @@ function ChoiceStepBody({
 
         {/* `auto-rows-fr` + full height: the cards split the preview's height
             evenly, so they all match and the column ends flush with the image. */}
-        <div className="grid auto-rows-fr gap-m lg:h-full">
+        <div className={cn("grid gap-m", hasAi && "auto-rows-fr lg:h-full")}>
+          {/* By hand first, the same on every shop; then what an image model adds. */}
           <IntentOption
-            tone="ai"
-            icon={SparklesIcon}
-            title={t("aiEnhanceAction")}
-            description={t("aiChoiceEnhanceDescription")}
-            onClick={() => onStartAi("enhance")}
+            icon={CropIcon}
+            title={t("aiChoiceCrop")}
+            description={t("aiChoiceCropDescription")}
+            onClick={onCrop}
             disabled={isBusy}
-            chip={<ProductImageCreditsChip operation="enhance" credits={credits} />}
-            learnMore={
-              <ProductImageAiLearnMoreLink
-                operation="enhance"
-                onPrimaryAction={() => onStartAi("enhance")}
-              />
-            }
           />
+
+          {imageEnhance.enabled && (
+            <IntentOption
+              tone="ai"
+              icon={SparklesIcon}
+              title={t("aiEnhanceAction")}
+              description={t("aiChoiceEnhanceDescription")}
+              onClick={() => onStartAi("enhance")}
+              disabled={isBusy}
+              chip={<ProductImageCreditsChip operation="enhance" credits={credits} />}
+              learnMore={
+                <ProductImageAiLearnMoreLink
+                  operation="enhance"
+                  onPrimaryAction={() => onStartAi("enhance")}
+                />
+              }
+            />
+          )}
 
           {imageEnhance.backgroundRemovalEnabled && (
             <IntentOption
@@ -746,14 +767,6 @@ function ChoiceStepBody({
               }
             />
           )}
-
-          <IntentOption
-            icon={CropIcon}
-            title={t("aiChoiceCrop")}
-            description={t("aiChoiceCropDescription")}
-            onClick={onCrop}
-            disabled={isBusy}
-          />
         </div>
       </div>
 

@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, Camera, FileCheck } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useNow, useTranslations } from "next-intl";
 
 import type { RepairDowntimeSuggestion } from "@louez/api/contracts/inspections";
 import type { ConditionRating, InspectionType } from "@louez/types";
@@ -16,14 +16,25 @@ import { Kbd } from "@louez/ui/components/kbd";
 import { useCopyToClipboard } from "@louez/ui/hooks/use-copy-to-clipboard";
 import { cn } from "@louez/utils";
 
+import { PhoneActionBar } from "@/components/dashboard/phone/phone-action-bar";
+import { PhonePageHeader } from "@/components/dashboard/phone/phone-page-header";
+import {
+  PHONE_BUTTON_SHAPE,
+  PHONE_MAIN_BUTTON,
+  STORE_ACCENT_TONE,
+} from "@/components/dashboard/phone/util.phone-tones";
 import { SigningLinkDialog } from "@/components/dashboard/signing-link-dialog";
 import { invalidateReservationDetail } from "@/lib/orpc/invalidation";
 import { inspectionsMutations } from "@/lib/queries/inspections.queries";
 import { ProductImage } from "@/components/product/product-image";
 import { useBackTo } from "@/hooks/use-back-to";
+import { useStore } from "@/contexts/store-context";
+import { useHideMobileTabBar } from "@/hooks/use-mobile-tab-bar-hidden";
 import { useLeaveGuard } from "@/hooks/use-leave-guard";
 
 import { ReadingSection } from "../../../reservation-reading-sections";
+import { useCounterFormat } from "../../../use-counter-format";
+import { type DepartureState, DepartureStateStrip } from "./departure-state";
 import { QuickConditionSelector, quickToFullCondition } from "./condition-selector";
 import { type CapturedPhoto, PhotoCapture } from "./photo-capture";
 import { RepairDowntimeSuggestionDialog } from "./repair-downtime-suggestion-dialog";
@@ -41,6 +52,8 @@ interface ReservationItem {
     name: string;
     images: string[];
   };
+  /** On a return, what the departure inspection recorded. */
+  departure?: DepartureState;
 }
 
 interface InspectionWizardProps {
@@ -51,11 +64,17 @@ interface InspectionWizardProps {
   items: ReservationItem[];
   requireSignature: boolean;
   maxPhotosPerItem: number;
+  /** When the pickup or the return is planned. */
+  dueAt?: Date;
   onComplete?: () => void;
   /** Local preview: no uploads, persistence, cleanup requests or navigation. */
   readOnly?: boolean;
   initialInspections?: Record<string, Pick<ItemInspection, "condition" | "notes" | "photos">>;
 }
+
+/** The camera as a button of its own on a phone, as tall as the states beside it. */
+const PHONE_BUTTON_ON_PHONE =
+  "max-md:corner-s max-md:in-[.theme-lagon]:corner-s max-md:shadow-[inset_0_0_0_1px_var(--foreground)] max-md:in-[.theme-lagon]:h-16 max-md:in-[.theme-lagon]:w-auto";
 
 type QuickCondition = "ok" | "wear" | "damage";
 
@@ -91,6 +110,7 @@ function ItemRow({ index, item, inspection, maxPhotos, readOnly, onChange }: Ite
   // The camera's click while the row is closed: the picker opens once it shows.
   const [pickOnOpen, setPickOnOpen] = useState(false);
   const pickerRef = useRef<(() => void) | null>(null);
+  const tReservations = useTranslations("dashboard.reservations");
   const hasIssue = inspection.condition !== "ok";
   const expanded =
     opened || hasIssue || inspection.photos.length > 0 || inspection.notes.trim() !== "";
@@ -108,7 +128,7 @@ function ItemRow({ index, item, inspection, maxPhotos, readOnly, onChange }: Ite
   return (
     <li
       data-demo-target={`inspection-row-${index}`}
-      className="py-l edge-t-s first:edge-t-none first:pt-zero"
+      className="py-l edge-t-s first:edge-t-none first:pt-zero max-md:-mx-(--dashboard-gutter) max-md:px-(--dashboard-gutter) max-md:py-xl"
     >
       <div className="flex flex-wrap items-center gap-x-l gap-y-m">
         <div className="flex min-w-[min(100%,14rem)] flex-1 items-center gap-l">
@@ -116,20 +136,34 @@ function ItemRow({ index, item, inspection, maxPhotos, readOnly, onChange }: Ite
             src={item.product.images[0]}
             alt=""
             sizes="54px"
-            containerClassName="h-10 shrink-0 rounded-md"
+            containerClassName={cn("h-10 shrink-0 rounded-md", !readOnly && "max-md:h-14")}
           />
           <div className="min-w-0 flex-1">
-            <p className="truncate text-body-m font-medium">{item.product.name}</p>
-            <p className="text-muted-foreground text-body-s">
+            <p
+              className={cn(
+                "truncate text-body-m font-medium",
+                !readOnly && "max-md:text-body-l max-md:font-semibold max-md:whitespace-normal",
+              )}
+            >
+              {item.product.name}
+            </p>
+            <p
+              className={cn("text-muted-foreground text-body-s", !readOnly && "max-md:text-body-m")}
+            >
               {item.unitIdentifier ? (
                 <span className="font-data">{item.unitIdentifier}</span>
               ) : (
-                `${t("wizard.quantity")} : ${item.quantity}`
+                tReservations("phone.pieces", { count: item.quantity })
               )}
             </p>
           </div>
         </div>
-        <div className="flex shrink-0 items-center gap-s">
+        <div
+          className={cn(
+            "flex shrink-0 items-center gap-s",
+            !readOnly && "max-md:w-full max-md:flex-row-reverse max-md:gap-l",
+          )}
+        >
           <Tooltip>
             <TooltipTrigger
               render={
@@ -141,20 +175,38 @@ function ItemRow({ index, item, inspection, maxPhotos, readOnly, onChange }: Ite
                   aria-expanded={expanded}
                   disabled={!readOnly && inspection.photos.length >= maxPhotos}
                   onClick={takePhoto}
+                  className={cn(
+                    !readOnly && [
+                      PHONE_BUTTON_ON_PHONE,
+                      "max-md:h-16 max-md:w-auto max-md:min-w-0 max-md:flex-1 max-md:flex-col max-md:gap-xs max-md:px-xxs max-md:text-body-m max-md:font-semibold",
+                    ],
+                  )}
                 />
               }
             >
-              <Camera data-slot="icon" />
-              {inspection.photos.length > 0 ? inspection.photos.length : null}
+              <Camera data-slot="icon" className={cn(!readOnly && "max-md:size-5")} />
+              {inspection.photos.length > 0 ? (
+                <span className={cn(!readOnly && "max-md:hidden")}>{inspection.photos.length}</span>
+              ) : null}
+              {readOnly ? null : (
+                <span className="md:hidden">
+                  {inspection.photos.length > 0
+                    ? t("wizard.photoCount", { count: inspection.photos.length })
+                    : t("wizard.photo")}
+                </span>
+              )}
             </TooltipTrigger>
             <TooltipContent>{t("wizard.addPhoto")}</TooltipContent>
           </Tooltip>
           <QuickConditionSelector
             value={inspection.condition}
             onChange={(condition) => onChange({ condition })}
+            wideOnPhone={!readOnly}
           />
         </div>
       </div>
+
+      {item.departure ? <DepartureStateStrip state={item.departure} /> : null}
 
       {expanded ? (
         <div className="mt-l space-y-m sm:ps-[calc(2.5rem*4/3+var(--space-l))]">
@@ -174,6 +226,7 @@ function ItemRow({ index, item, inspection, maxPhotos, readOnly, onChange }: Ite
             onChange={(event) => onChange({ notes: event.target.value })}
             placeholder={t("wizard.notesPlaceholder")}
             rows={2}
+            className="max-md:corner-s!"
           />
         </div>
       ) : null}
@@ -200,6 +253,7 @@ export function InspectionWizard({
   items,
   requireSignature,
   maxPhotosPerItem,
+  dueAt,
   onComplete,
   readOnly = false,
   initialInspections,
@@ -403,6 +457,11 @@ export function InspectionWizard({
     completeInspection,
   ]);
 
+  // On a phone the page's own bar takes the tab bar's place.
+  useHideMobileTabBar(!readOnly);
+  const { timezone, currency } = useStore();
+  const counterFormat = useCounterFormat({ now: useNow(), timezone, currency });
+
   const reservationLinesOfUnit = useMemo(() => reservationLinesByUnit(items), [items]);
 
   if (completedAt) {
@@ -453,7 +512,38 @@ export function InspectionWizard({
   return (
     <div className="@container/detail mx-auto w-full max-w-3xl">
       {/* Header: the reservation page's own. */}
-      <header className="flex items-center gap-m">
+      {readOnly ? null : (
+        <PhonePageHeader
+          back={
+            <Button
+              variant="ghost"
+              size="icon"
+              touch
+              aria-label={t("wizard.back")}
+              className="-ms-m shrink-0"
+              onClick={() => guard(goBack)}
+            >
+              <ArrowLeft />
+            </Button>
+          }
+          title={t(`wizard.phoneTitle.${type}`)}
+          subtitle={
+            dueAt
+              ? tReservations("phone.subtitle", {
+                  status: customerName,
+                  detail: tReservations(
+                    type === "departure" ? "phone.pickupAt" : "phone.returnAt",
+                    {
+                      day: counterFormat.day(dueAt),
+                      time: counterFormat.time(dueAt),
+                    },
+                  ),
+                })
+              : customerName
+          }
+        />
+      )}
+      <header className={cn("flex items-center gap-m", !readOnly && "max-md:hidden")}>
         <Tooltip>
           <TooltipTrigger
             render={
@@ -497,7 +587,11 @@ export function InspectionWizard({
       </header>
 
       <div className="mt-xl flex flex-col gap-xxl">
-        <ReadingSection title={t("wizard.items")}>
+        <ReadingSection
+          title={t("wizard.items")}
+          // The phone's title says it already.
+          className={cn(!readOnly && "max-md:[&>:has(h2)]:hidden max-md:[&>h2]:hidden")}
+        >
           <p className="text-muted-foreground -mt-s mb-m text-body-s">
             {t("wizard.defaultOkHint")}
           </p>
@@ -531,66 +625,76 @@ export function InspectionWizard({
             onChange={(event) => setGlobalNotes(event.target.value)}
             placeholder={t("wizard.globalNotesPlaceholder")}
             rows={3}
+            className="max-md:corner-s!"
           />
         </ReadingSection>
 
         {/* Before signing: what was found, item by item (prod's summary step). */}
-        <ReadingSection title={t("wizard.summary")}>
-          <div data-demo-target="inspection-summary" className="space-y-l">
-            <p className="flex flex-wrap items-center gap-x-m gap-y-xs text-body-m">
-              <span className={cn("font-medium", tally.damage > 0 && "text-destructive")}>
-                {tally.damage > 0 ? t("wizard.damageDetected") : t("wizard.allGood")}
-              </span>
-              <span className="text-muted-foreground">
-                {t("wizard.summaryItems", { count: items.length })}
-                {photoTotal > 0 ? ` · ${t("wizard.photos")} : ${photoTotal}` : ""}
-              </span>
-            </p>
-            {issues.length > 0 ? (
-              <div className="space-y-s">
-                <h3 className="text-body-s text-muted-foreground">{t("wizard.itemsWithIssues")}</h3>
-                <ul className="space-y-xs">
-                  {issues.map(({ item, inspection }) => (
-                    <li
-                      key={item.id}
-                      className="flex items-center justify-between gap-l text-body-m"
-                    >
-                      <span className="min-w-0 truncate">
-                        {item.product.name}
-                        {item.unitIdentifier ? (
-                          <span className="text-muted-foreground font-data">
-                            {" "}
-                            {item.unitIdentifier}
-                          </span>
-                        ) : null}
-                      </span>
-                      <span className="flex shrink-0 items-center gap-m">
-                        {inspection.photos.length > 0 ? (
-                          <span
-                            className="text-muted-foreground inline-flex items-center gap-xs text-body-s tabular-nums"
-                            aria-label={`${t("wizard.photos")} : ${inspection.photos.length}`}
+        <div className={cn(!readOnly && "max-md:hidden")}>
+          <ReadingSection title={t("wizard.summary")}>
+            <div data-demo-target="inspection-summary" className="space-y-l">
+              <p className="flex flex-wrap items-center gap-x-m gap-y-xs text-body-m">
+                <span className={cn("font-medium", tally.damage > 0 && "text-destructive")}>
+                  {tally.damage > 0 ? t("wizard.damageDetected") : t("wizard.allGood")}
+                </span>
+                <span className="text-muted-foreground">
+                  {t("wizard.summaryItems", { count: items.length })}
+                  {photoTotal > 0 ? ` · ${t("wizard.photos")} : ${photoTotal}` : ""}
+                </span>
+              </p>
+              {issues.length > 0 ? (
+                <div className="space-y-s">
+                  <h3 className="text-body-s text-muted-foreground">
+                    {t("wizard.itemsWithIssues")}
+                  </h3>
+                  <ul className="space-y-xs">
+                    {issues.map(({ item, inspection }) => (
+                      <li
+                        key={item.id}
+                        className="flex items-center justify-between gap-l text-body-m"
+                      >
+                        <span className="min-w-0 truncate">
+                          {item.product.name}
+                          {item.unitIdentifier ? (
+                            <span className="text-muted-foreground font-data">
+                              {" "}
+                              {item.unitIdentifier}
+                            </span>
+                          ) : null}
+                        </span>
+                        <span className="flex shrink-0 items-center gap-m">
+                          {inspection.photos.length > 0 ? (
+                            <span
+                              className="text-muted-foreground inline-flex items-center gap-xs text-body-s tabular-nums"
+                              aria-label={`${t("wizard.photos")} : ${inspection.photos.length}`}
+                            >
+                              <Camera aria-hidden className="size-3.5" />
+                              {inspection.photos.length}
+                            </span>
+                          ) : null}
+                          <Badge
+                            size="sm"
+                            variant={inspection.condition === "damage" ? "failed" : "expired"}
                           >
-                            <Camera aria-hidden className="size-3.5" />
-                            {inspection.photos.length}
-                          </span>
-                        ) : null}
-                        <Badge
-                          size="sm"
-                          variant={inspection.condition === "damage" ? "failed" : "expired"}
-                        >
-                          {t(`conditions.${inspection.condition}`)}
-                        </Badge>
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-          </div>
-        </ReadingSection>
+                            {t(`conditions.${inspection.condition}`)}
+                          </Badge>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+            </div>
+          </ReadingSection>
+        </div>
 
         {/* The end of the page: what was found, and the button that saves it. */}
-        <div className="flex flex-wrap items-center justify-between gap-l edge-t-s border-border pt-xl">
+        <div
+          className={cn(
+            "flex flex-wrap items-center justify-between gap-l edge-t-s border-border pt-xl",
+            !readOnly && "max-md:hidden",
+          )}
+        >
           <p className="text-muted-foreground flex flex-wrap items-center gap-x-m text-body-s">
             <span className="text-success-ink">
               {tally.ok} {t("conditions.ok")}
@@ -607,6 +711,24 @@ export function InspectionWizard({
           {completeButton("inspection-complete")}
         </div>
       </div>
+
+      {readOnly ? null : (
+        <PhoneActionBar
+          note={(["ok", "wear", "damage"] as const)
+            .filter((condition) => tally[condition] > 0)
+            .map((condition) => t(`wizard.tally.${condition}`, { count: tally[condition] }))
+            .join(", ")}
+        >
+          <Button
+            className={cn(PHONE_BUTTON_SHAPE, PHONE_MAIN_BUTTON, STORE_ACCENT_TONE, "flex-1")}
+            onClick={handleSubmit}
+            isPending={isSubmitting}
+            data-attr="inspection.phone-complete"
+          >
+            {t("wizard.complete")}
+          </Button>
+        </PhoneActionBar>
+      )}
 
       {!readOnly && requireSignature && (
         <SigningLinkDialog

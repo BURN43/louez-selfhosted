@@ -7,7 +7,7 @@ import { parseAsStringLiteral, useQueryState } from "nuqs";
 import {
   DEFAULT_PRODUCT_DETAIL_TAB,
   isProductDetailTab,
-  PRODUCT_DETAIL_TABS,
+  PRODUCT_DETAIL_PLACES,
   type ProductDetailTab,
   productTabStorageKey,
   resolveProductDetailTab,
@@ -43,7 +43,7 @@ const subscribe = (onChange: () => void) => {
   };
 };
 
-const tabParser = parseAsStringLiteral(PRODUCT_DETAIL_TABS).withOptions({
+const tabParser = parseAsStringLiteral(PRODUCT_DETAIL_PLACES).withOptions({
   // Replace, not push: switching tabs is not a page, Back still leaves the
   // product. Shallow: the server has nothing new to render for a tab.
   history: "replace",
@@ -107,5 +107,8 @@ export const useProductDetailTab = ({
     [key, setFromUrl],
   );
 
-  return [tab, setTab] as const;
+  /** The tab a link or this visit named, null when none was: a phone then edits. */
+  const named = fromUrl ?? (isProductDetailTab(remembered) ? remembered : null);
+
+  return [tab, setTab, named] as const;
 };

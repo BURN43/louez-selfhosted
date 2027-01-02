@@ -339,6 +339,7 @@ export default async function ReservationDetailPage({ params }: ReservationDetai
         inspectionSettings={inspectionSettings}
         contractSignatureMode={store.settings?.contractSignatureMode}
         preparationEnabled={store.settings?.reservationPreparationEnabled === true}
+        identityCheckEnabled={store.settings?.identityCheckEnabled === true}
         showStoreLocations={Boolean(store.settings?.delivery?.multiLocationEnabled)}
         departureInspection={formattedDepartureInspection}
         returnInspection={formattedReturnInspection}

@@ -950,10 +950,10 @@ describe("reservation follow-up procedures (database)", { skip: skipWithoutTestD
     const yesterday = new Date(todayStart.getTime() - 3_600_000);
     const today = new Date(todayStart.getTime() + 60_000);
     const lateDeparture = await reservation("confirmed", { start: yesterday, end: END });
-    await reservation("confirmed", { start: today, end: END });
+    const leavesToday = await reservation("confirmed", { start: today, end: END });
     const lastWeek = new Date(todayStart.getTime() - 7 * 86_400_000);
     const lateReturn = await reservation("ongoing", { start: lastWeek, end: yesterday });
-    await reservation("ongoing", { start: lastWeek, end: today });
+    const dueToday = await reservation("ongoing", { start: lastWeek, end: today });
 
     const list = await run("list", { period: "overdue" }, session());
     assert.deepEqual(
@@ -964,6 +964,22 @@ describe("reservation follow-up procedures (database)", { skip: skipWithoutTestD
     assert.deepEqual(
       departures.items.map((entry) => entry.id),
       [lateDeparture],
+    );
+
+    // From today on: what comes back later counts, whenever it left.
+    const upcoming = await run(
+      "list",
+      { period: "upcoming", sort: "startDate", sortDirection: "asc" },
+      session(),
+    );
+    assert.deepEqual(
+      upcoming.items.map((entry) => entry.id),
+      [dueToday, lateDeparture, leavesToday],
+    );
+    const leaving = await run("list", { period: "upcoming", operation: "departure" }, session());
+    assert.deepEqual(
+      leaving.items.map((entry) => entry.id),
+      [leavesToday],
     );
 
     const home = await getStoreMetrics({ id: STORE, currency: "EUR" }, { timezone: null, now });

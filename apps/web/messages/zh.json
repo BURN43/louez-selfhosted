@@ -190,7 +190,9 @@
       "previous": "上一页",
       "next": "下一页"
     },
-    "sourceCode": "源代码（AGPL-3.0）"
+    "sourceCode": "源代码（AGPL-3.0）",
+    "discard": "放弃",
+    "offlineNotSaved": "无网络：尚未保存。请保持此页面打开。"
   },
   "auth": {
     "login": "登录",
@@ -1581,7 +1583,19 @@
         "copied": "链接已复制",
         "share": "分享"
       },
-      "timezoneConfirmation": "这是您店铺的当地时间吗？"
+      "timezoneConfirmation": "这是您店铺的当地时间吗？",
+      "phone": {
+        "today": "今天，{date}",
+        "agenda": "取货与归还",
+        "returnWas": "应于{when}归还",
+        "pickupWas": "应于{when}取货",
+        "takeBack": "收回",
+        "showAll": "查看全部（{count}）",
+        "range": "{start} 至 {end}",
+        "month": "{month}至今",
+        "requests": "{count, plural, other {# 个待处理请求}}",
+        "monthFigures": "收入 {revenue}，{reservations, plural, other {# 个预订}}，{customers, plural, other {# 位新客户}}"
+      }
     },
     "products": {
       "title": "设备",
@@ -2416,6 +2430,20 @@
           },
           "blankTitle": "从零开始",
           "blankDescription": "全部自己设置"
+        },
+        "imagesPartlyTaken": "已添加 {taken}/{chosen} 张照片",
+        "phone": {
+          "more": "更多",
+          "replacePhoto": "更换照片",
+          "showPhoto": "显示照片 {position}",
+          "priceFor": "{duration}价格",
+          "begunDays": "不足一天的计费",
+          "begunPeriods": "不足一个周期的计费",
+          "wholeDay": "按整天",
+          "wholePeriod": "按整个周期",
+          "descriptionAndCategories": "描述和分类",
+          "allPrices": "阶梯价、季节价和税",
+          "example": "示例：{duration}为 {price}。"
         }
       },
       "deleteConfirm": {
@@ -2558,6 +2586,12 @@
             "required": "在线 · 必填"
           },
           "manage": "在“客户档案”中管理"
+        },
+        "phone": {
+          "edit": "编辑",
+          "figures": "数据",
+          "visible": "{status}，在商店中可见",
+          "hidden": "{status}，未在商店展示"
         }
       },
       "emptyState": {
@@ -2925,7 +2959,8 @@
           "nothingHeld": "没有可退还的金额",
           "nothingInPart": "没有可部分归还的物品",
           "nothingToInvoice": "暂无可开票内容",
-          "readOnly": "您的角色无法修改此预订"
+          "readOnly": "您的角色无法修改此预订",
+          "acceptFirst": "请先接受请求"
         },
         "money": {
           "rentalTotal": "租赁总额",
@@ -3220,7 +3255,8 @@
         "today": "今天",
         "thisWeek": "本周",
         "thisMonth": "这个月",
-        "overdue": "已逾期"
+        "overdue": "已逾期",
+        "upcoming": "今天起"
       },
       "actions": {
         "accept": "接受",
@@ -4294,6 +4330,75 @@
         "keepReturn": "保留",
         "cancelSuccess": "归还已取消",
         "maintenanceConflicts": "已被预订：请为 {numbers} 分配其他单元，已归还的单元正在维护中。"
+      },
+      "phone": {
+        "more": "更多",
+        "subtitle": "{status}，{detail}",
+        "request": "请求",
+        "received": "{when}收到",
+        "pickupAt": "{day} {time} 取货",
+        "deliveryAt": "{day} {time} 送货",
+        "returnAt": "{day} {time} 归还",
+        "pickup": "取货",
+        "delivery": "送货",
+        "return": "归还",
+        "collection": "上门取回",
+        "changeReturnDate": "更改归还日期",
+        "pieces": "{count, plural, other {# 件}}",
+        "stay": "{length}，{mode}",
+        "inStore": "到店取货",
+        "toAddress": "送货至 {address}",
+        "phoneLabel": "电话",
+        "message": "留言",
+        "rentalFor": "租金（{length}）",
+        "depositRefunded": "押金（可退还）",
+        "paysAtPickup": "取货时付款",
+        "stillOpen": "待付",
+        "rental": "租金 {amount}",
+        "deposit": "押金 {amount}",
+        "due": "未付",
+        "depositDue": "未收，可退还",
+        "contract": "租赁合同",
+        "notSigned": "尚未签署",
+        "notSignedRequired": "尚未签署，必需",
+        "sign": "签署",
+        "inspectionDetail": "状况与照片",
+        "inspectionRequired": "状况与照片，必需",
+        "beforePickup": "交付前",
+        "beforeReturn": "归还前",
+        "details": "客户资料、备注、历史",
+        "accept": "接受",
+        "acceptTitle": "接受此请求？",
+        "acceptDescription": "{name} 的预订随后将确认。",
+        "identity": "查看证件",
+        "identityCheckedBy": "由 {name} 查验",
+        "undo": "撤销",
+        "done": "已完成",
+        "doneAt": "{done} · {time}",
+        "depositTaken": "已收取",
+        "inspectionDone": "已记录",
+        "identityDetail": "必要时包括驾照"
+      },
+      "identity": {
+        "unchecked": "证件尚未查验",
+        "look": "交付前请查看",
+        "confirm": "已查验",
+        "checked": "证件已查验",
+        "undone": "已撤销证件查验",
+        "confirmMenu": "标记证件已查验",
+        "undo": "撤销证件查验"
+      },
+      "days": {
+        "overdueSince": "自{day}起逾期",
+        "earlier": "查看更早",
+        "later": "查看更晚",
+        "requests": "请求",
+        "stillRequest": "仍为请求",
+        "stillQuote": "仍为报价",
+        "open": "待付 {amount}",
+        "paid": "已付",
+        "nothingToday": "今天没有安排。",
+        "nothingAhead": "今天起没有安排。"
       }
     },
     "customers": {
@@ -5776,7 +5881,11 @@
         "pickupDayUnbilled": "傍晚取货当天不计费",
         "pickupDayUnbilledCutoff": "取货时间起",
         "pickupDayUnbilledDescription": "在此时间之后取货，当天不计费：租金按天计算，从取货次日起至归还日为止。设备自取货起即保持预订。按小时计费和固定价格的产品不受影响。",
-        "pickupDayUnbilledExample": "示例：周五 {time} 取货，周日 18:00 归还 → 计费周六和周日，共 2 天。"
+        "pickupDayUnbilledExample": "示例：周五 {time} 取货，周日 18:00 归还 → 计费周六和周日，共 2 天。",
+        "identityCheck": {
+          "title": "交付前查验证件",
+          "description": "为已确认的预订增加一步：团队确认已查看客户证件。仅保存查验人和时间，绝不保存副本或号码。"
+        }
       },
       "emailSettings": {
         "title": "电子邮件",
@@ -6963,7 +7072,19 @@
           "itemsWithIssues": "有问题的项目",
           "summaryItems": "{count,plural,one{# 检查项目} other{# 检查项目}}",
           "allGood": "一切都井井有条",
-          "photos": "照片"
+          "photos": "照片",
+          "photo": "照片",
+          "photoCount": "{count, plural, other {# 张照片}}",
+          "atPickup": "取货时：{condition}",
+          "phoneTitle": {
+            "departure": "交付记录",
+            "return": "归还记录"
+          },
+          "tally": {
+            "ok": "{count, plural, other {# 件正常}}",
+            "wear": "{count} 件有磨损",
+            "damage": "{count} 件有损坏"
+          }
         },
         "conditions": {
           "excellent": "优秀",
@@ -11929,7 +12050,9 @@
     "contractAlreadySigned": "此合同已签署。",
     "inspectionAlreadySigned": "此报告已签署。",
     "inspectionNotSignable": "检查完成后才能签署此报告。",
-    "documentNotFound": "未找到文件。"
+    "documentNotFound": "未找到文件。",
+    "identityCheckDisabled": "本店未启用证件查验。请在预订设置中开启。",
+    "identityCheckNotConfirmed": "仅适用于交付前的已确认预订。"
   },
   "welcome": {
     "hello": "欢迎来到 Louez，{name}",

@@ -23,6 +23,7 @@ import { DashboardBreadcrumbLabel } from "@/components/dashboard/dashboard-bread
 
 import { getCurrentStore } from "@/lib/store-context";
 
+import { getDepartureStates, inspectedLineKey } from "./get-departure-states";
 import { InspectionView } from "./components/inspection-view";
 import { InspectionWizard } from "./components/inspection-wizard";
 
@@ -83,6 +84,8 @@ export default async function InspectionPage({ params }: PageProps) {
         id: reservations.id,
         number: reservations.number,
         status: reservations.status,
+        startDate: reservations.startDate,
+        endDate: reservations.endDate,
         customerFirstName: customers.firstName,
         customerLastName: customers.lastName,
       })
@@ -331,15 +334,25 @@ export default async function InspectionPage({ params }: PageProps) {
       ];
     });
 
+  // Coming back, each item shows how it left.
+  const departureStates =
+    inspectionType === "return" ? await getDepartureStates(reservationId) : null;
+
   return (
     <>
       {breadcrumbLabels}
       <InspectionWizard
+        dueAt={inspectionType === "departure" ? reservation.startDate : reservation.endDate}
         reservationId={reservationId}
         reservationNumber={reservation.number}
         customerName={customerName}
         type={inspectionType}
-        items={formattedItems}
+        items={formattedItems.map((item) => ({
+          ...item,
+          departure: departureStates?.get(
+            inspectedLineKey(item.reservationItemId, item.productUnitId),
+          ),
+        }))}
         requireSignature={inspectionSettings.requireCustomerSignature}
         maxPhotosPerItem={inspectionSettings.maxPhotosPerItem}
       />

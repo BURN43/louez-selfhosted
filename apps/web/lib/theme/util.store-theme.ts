@@ -297,6 +297,23 @@ export const getStoreThemeVariables = (theme: StoreThemeInput): StoreThemeVariab
 };
 
 /**
+ * The store's colour for the back office's next step on a phone, as inline
+ * custom properties: the office keeps its own palette, only the buttons that
+ * name `--store-accent` take it. An unusable colour reads as the default's.
+ */
+export const getStoreAccentStyle = (theme: Partial<StoreThemeInput> | null | undefined) => {
+  const variables =
+    getStoreThemeVariables({
+      mode: "light",
+      primaryColor: theme?.primaryColor ?? DEFAULT_STORE_THEME.primaryColor,
+    }) ?? getStoreThemeVariables(DEFAULT_STORE_THEME);
+  return {
+    "--store-accent": variables?.["--primary"],
+    "--store-accent-foreground": variables?.["--primary-foreground"],
+  } as Record<string, string>;
+};
+
+/**
  * CSS text for an inline `<style>` rendered by the storefront layout.
  *
  * Targets `:root`, `.dark` and `.light` together: the palette blocks in

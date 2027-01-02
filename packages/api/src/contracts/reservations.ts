@@ -163,7 +163,7 @@ export const RESERVATION_SORTS = [
 ] as const;
 export type ReservationSort = (typeof RESERVATION_SORTS)[number];
 export const RESERVATION_SORT_DIRECTIONS = ["asc", "desc"] as const;
-export const RESERVATION_LIST_PERIODS = ["today", "week", "month", "overdue"] as const;
+export const RESERVATION_LIST_PERIODS = ["today", "upcoming", "week", "month", "overdue"] as const;
 export const RESERVATION_LIST_OPERATIONS = ["departure", "return"] as const;
 
 /**
@@ -206,13 +206,13 @@ export const listReservationsInput = z.object({
     .enum(RESERVATION_LIST_PERIODS)
     .optional()
     .describe(
-      "today: on the store's clock, what starts or ends today and what was picked up or returned today; with an operation, only what starts (departure) or ends (return) today. week (Monday to Sunday) and month: what starts in it, or ends with operation return. overdue: left over from a previous day of the store, a hand-over never recorded (confirmed, its start before today) or a return never recorded (ongoing, its end before today), the figures get_dashboard_stats gives; operation keeps one of the two.",
+      "today: on the store's clock, what starts or ends today and what was picked up or returned today; with an operation, only what starts (departure) or ends (return) today. upcoming: what starts or ends today or later; operation keeps the starts or the ends. week (Monday to Sunday) and month: what starts in it, or ends with operation return. overdue: left over from a previous day of the store, a hand-over never recorded (confirmed, its start before today) or a return never recorded (ongoing, its end before today), the figures get_dashboard_stats gives; operation keeps one of the two.",
     ),
   operation: z
     .enum(RESERVATION_LIST_OPERATIONS)
     .optional()
     .describe(
-      "Narrows `period` to departures (the start) or returns (the end). Without it, today and overdue hold both, week and month read the start.",
+      "Narrows `period` to departures (the start) or returns (the end). Without it, today, upcoming and overdue hold both, week and month read the start.",
     ),
   paymentMethod: paymentMethodSchema
     .optional()

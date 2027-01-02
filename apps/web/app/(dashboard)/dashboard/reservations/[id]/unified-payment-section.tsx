@@ -16,6 +16,7 @@ import {
   Wallet,
   Receipt,
   ChevronDown,
+  CircleCheck,
   ShieldCheck,
   Clock,
   Wifi,
@@ -408,6 +409,8 @@ export function UnifiedPaymentSection({
   // Form state
   const [paymentType, setPaymentType] = useState<PaymentType>("rental");
   const [paymentAmount, setPaymentAmount] = useState("");
+  /** Why the amount was refused, under its field. */
+  const [paymentAmountError, setPaymentAmountError] = useState<string | null>(null);
   const [paymentMethodType, setPaymentMethodType] = useState<PaymentMethod>(defaultPaymentMethod);
   const [paymentNotes, setPaymentNotes] = useState("");
   const paymentAmountRef = useRef<HTMLInputElement>(null);
@@ -458,6 +461,10 @@ export function UnifiedPaymentSection({
 
   const isRentalFullyPaid = rentalRemaining === 0;
   const isDepositFullyCollected = depositRemaining === 0;
+  // What the dialog would record is already in: it says so instead of asking.
+  const paymentSettled =
+    (paymentType === "rental" && isRentalFullyPaid && Number(totalAmount) > 0) ||
+    (paymentType === "deposit" && isDepositFullyCollected && deposit > 0);
 
   // Money is owed on a confirmed, ongoing or completed reservation only: a request
   // or a quote owes nothing yet, a cancelled or refused one gives back what it
@@ -614,6 +621,7 @@ export function UnifiedPaymentSection({
       : null;
 
   const resetForm = () => {
+    setPaymentAmountError(null);
     setPaymentAmount("");
     setPaymentMethodType("cash");
     setPaymentNotes("");
@@ -625,7 +633,8 @@ export function UnifiedPaymentSection({
     const amount = typedAmount(parseAmountInput(paymentAmount)) ?? "";
     const verdict = recordedPaymentAmount(amount, paymentType, currency);
     if (!verdict.ok) {
-      toastManager.add({ title: amountRefusal(verdict.refusal), type: "error" });
+      setPaymentAmountError(amountRefusal(verdict.refusal));
+      paymentAmountRef.current?.focus();
       return;
     }
 
@@ -964,6 +973,7 @@ export function UnifiedPaymentSection({
     suggestedAmount?: number,
     method?: PaymentMethod,
   ) => {
+    setPaymentAmountError(null);
     setPaymentType(type);
     setPaymentAmount(suggestedAmount ? amountInput(suggestedAmount) : "");
     // A method only for this opening ("Cash €40"): the next one starts from the store's default.
@@ -1891,7 +1901,9 @@ export function UnifiedPaymentSection({
                   value={[paymentType]}
                   onValueChange={(groupValue) => {
                     const type = groupValue[0] as PaymentType | undefined;
-                    if (type) setPaymentType(type);
+                    if (!type) return;
+                    setPaymentType(type);
+                    setPaymentAmountError(null);
                   }}
                 >
                   {paymentTypeOptions.map((option) => (
@@ -1905,6 +1917,21 @@ export function UnifiedPaymentSection({
                   ))}
                 </ToggleGroup>
 
+                {/* Nothing left to take: say so, an empty field asked for an amount. */}
+                {paymentSettled ? (
+                  <p
+                    role="status"
+                    className="flex items-center gap-s corner-m bg-muted p-l text-body-m font-medium"
+                  >
+                    <CircleCheck aria-hidden className="size-4 shrink-0 text-success" />
+                    {paymentType === "deposit"
+                      ? t("payment.depositCollected")
+                      : isDepositFullyCollected
+                        ? t("payment.allPaid")
+                        : `${t("payment.rental")}: ${t("payment.paid")}`}
+                  </p>
+                ) : null}
+
                 <div className="space-y-s">
                   <Label htmlFor="record-payment-amount">{t("payment.amount")}</Label>
                   <div className="relative">
@@ -1916,7 +1943,12 @@ export function UnifiedPaymentSection({
                       inputMode={paymentType === "adjustment" ? "text" : "decimal"}
                       autoComplete="off"
                       value={paymentAmount}
-                      onChange={(e) => setPaymentAmount(e.target.value)}
+                      aria-invalid={paymentAmountError ? true : undefined}
+                      aria-describedby="record-payment-amount-hint"
+                      onChange={(e) => {
+                        setPaymentAmount(e.target.value);
+                        setPaymentAmountError(null);
+                      }}
                       onFocus={(e) => e.currentTarget.select()}
                       placeholder={
                         paymentType === "adjustment" ? `-${amountPlaceholder}` : amountPlaceholder
@@ -1927,7 +1959,15 @@ export function UnifiedPaymentSection({
                       {currencySymbol}
                     </span>
                   </div>
-                  <p className="text-muted-foreground text-body-s tabular-nums">
+                  {paymentAmountError ? (
+                    <p role="alert" className="text-body-s text-destructive">
+                      {paymentAmountError}
+                    </p>
+                  ) : null}
+                  <p
+                    id="record-payment-amount-hint"
+                    className="text-muted-foreground text-body-s tabular-nums"
+                  >
                     {paymentType === "adjustment"
                       ? t("payment.adjustmentHint")
                       : paymentType === "rental"

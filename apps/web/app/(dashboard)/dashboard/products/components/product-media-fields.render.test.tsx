@@ -93,11 +93,15 @@ const MediaFields = ({
   images = [KEPT, GONE],
   onReorder = noop,
   onReplace = noop,
+  enhance = imageEnhance,
+  phoneGallery = false,
 }: {
   removed: number[];
   images?: string[];
   onReorder?: (images: string[]) => void;
   onReplace?: (index: number, file: File) => void;
+  enhance?: ProductImageEnhanceControls;
+  phoneGallery?: boolean;
 }) => {
   const form = useAppForm({ defaultValues: { images, videoUrl: "" } });
   return (
@@ -116,7 +120,8 @@ const MediaFields = ({
       recropImage={noop}
       replaceImage={onReplace}
       canRecrop
-      imageEnhance={imageEnhance}
+      imageEnhance={enhance}
+      phoneGallery={phoneGallery}
       imageHistory={[]}
       selectImageVersion={noop}
       deleteImageVersion={noop}
@@ -229,4 +234,52 @@ test("the product page leaves the photo out, and says there is none once all are
   failImage(container, KEPT);
   assert.equal(container.querySelectorAll("button").length, 0);
   assert.ok(container.textContent?.includes(noPhotos));
+});
+
+test("without an image model nothing of it is offered; with one it is", async () => {
+  const texts = () =>
+    [...document.querySelectorAll(MENU_ITEM)].map((node) => node.textContent ?? "");
+  const container = render(<MediaFields removed={[]} images={FIVE} />);
+  assert.ok(!container.textContent?.includes(copy.aiEnhanceBatchAction));
+  assert.equal(container.querySelector(`[aria-label="${copy.aiEnhanceAction}"]`), null);
+  await openActions(1);
+  assert.ok(!texts().includes(copy.aiEnhanceAction));
+  unmount();
+
+  const withAi = render(
+    <MediaFields removed={[]} images={FIVE} enhance={{ ...imageEnhance, enabled: true }} />,
+  );
+  assert.ok(withAi.textContent?.includes(copy.aiEnhanceBatchAction));
+});
+
+test("on a phone the large photo is replaced by its own button, and the chosen one shows", async () => {
+  const replaced: number[] = [];
+  const container = render(
+    <MediaFields
+      removed={[]}
+      images={FIVE}
+      phoneGallery
+      onReplace={(index) => replaced.push(index)}
+    />,
+  );
+  const gallery = container.querySelector<HTMLElement>("[data-phone-gallery]");
+  const show = gallery?.querySelector<HTMLElement>(
+    `[aria-label="${copy.phone.showPhoto.replace("{position}", "3")}"]`,
+  );
+  act(() => show?.click());
+  assert.equal(gallery?.querySelector("img")?.getAttribute("src"), FIVE[2]);
+
+  act(() =>
+    gallery?.querySelector<HTMLElement>('[data-attr="product.phone-replace-photo"]')?.click(),
+  );
+  const input = container.querySelector<HTMLInputElement>(
+    `input[aria-label="${copy.imageReplace}"]`,
+  );
+  assert.ok(input);
+  const file = new window.File(["x"], "new.png", { type: "image/png" });
+  Object.defineProperty(input, "files", { value: [file], configurable: true });
+  act(() => {
+    input.dispatchEvent(new window.Event("change", { bubbles: true }) as unknown as Event);
+  });
+  assert.deepEqual(replaced, [2]);
 });

@@ -1,6 +1,14 @@
 "use client";
 
-import { ArrowUpRight, ClipboardCheck, CreditCard, FileClock, PenLine, Shield } from "lucide-react";
+import {
+  ArrowUpRight,
+  ClipboardCheck,
+  CreditCard,
+  FileClock,
+  IdCard,
+  PenLine,
+  Shield,
+} from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
@@ -50,7 +58,7 @@ interface PickupConfirmDialogProps {
 
 /**
  * "Confirmer le retrait": what the pickup still lacks, one block per point,
- * always in the same order (contract, payment, deposit, preparation), each with
+ * always in the same order (identity, contract, payment, deposit, preparation), each with
  * the button that settles it. A settled block turns green and stays; a point the
  * reservation does not need (no deposit, no signature asked) is left out.
  */
@@ -74,7 +82,7 @@ export const PickupConfirmDialog = ({
   const t = useTranslations("dashboard.reservations");
   const tCommon = useTranslations("common");
   const money = useReservationMoney(currency);
-  const { contract, rental, deposit, preparation, needsAcknowledgement } = checklist;
+  const { contract, rental, deposit, preparation, identity, needsAcknowledgement } = checklist;
 
   const recordButton = (kind: RecordKind, amount: number) => {
     const label = `${t("payment.record")} ${money(amount)}`;
@@ -109,6 +117,15 @@ export const PickupConfirmDialog = ({
             <CustomerNotePreview note={customerNote} />
 
             <ActionChecklist variant="blocks">
+              {identity.warned && (
+                <ActionChecklistItem
+                  done={false}
+                  icon={IdCard}
+                  label={t("identity.unchecked")}
+                  detail={t("identity.look")}
+                />
+              )}
+
               {contract.shown && (
                 <ActionChecklistItem
                   done={contract.done}

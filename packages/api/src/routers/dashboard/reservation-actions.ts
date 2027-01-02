@@ -14,9 +14,14 @@ import {
   rejectReturnDateChangeInput,
   rejectReturnDateChangeOutput,
 } from "../../contracts/reservation-actions";
+import {
+  setIdentityCheckedInput,
+  setIdentityCheckedOutput,
+} from "../../contracts/reservation-identity-check";
 import { getStorefrontAvailability } from "../../services/availability";
 import { rejectDateChangeRequest } from "../../services/date-change-requests";
 import { createReservationAccessLink } from "../../services/reservation-access-link";
+import { setReservationIdentityChecked } from "../../services/reservation-identity-check";
 import { reassignReservationItemUnit } from "../../services/reservation-unit-move";
 import { toORPCError } from "../../utils/orpc-error";
 import { requirePort, sessionStoreProcedure } from "./session-procedures";
@@ -67,6 +72,29 @@ export const reassignItemUnit = sessionStoreProcedure("reservations.reassignItem
       ...moved,
     });
     return { ok: true as const };
+  });
+
+/** The team looked at the customer's identity document, or takes that back. */
+export const setIdentityChecked = sessionStoreProcedure("reservations.setIdentityChecked", WRITE)
+  .input(setIdentityCheckedInput)
+  .output(setIdentityCheckedOutput)
+  .handler(async ({ context, input }) => {
+    const changed = await setReservationIdentityChecked(
+      {
+        storeId: context.actor.storeId,
+        userId: context.actor.credential.userId,
+        enabled: context.store.settings?.identityCheckEnabled === true,
+      },
+      input,
+    );
+    if (changed) {
+      context.ports.afterCommit({
+        type: "reservation.preparationChanged",
+        store: settingsActor(context).store,
+        reservationId: input.reservationId,
+      });
+    }
+    return { changed };
   });
 
 /** The link signs the customer in: it is never kept with the call's record. */

@@ -29,6 +29,7 @@ import { MobileTabBar } from "@/components/dashboard/mobile-tab-bar";
 import { NativeDashboardBridge } from "@/components/native/native-dashboard-bridge";
 import { ReservationGateBanner } from "@/components/dashboard/reservation-gate-banner";
 import { ReservationPollingProvider } from "@/components/dashboard/reservation-polling-provider";
+import { PhoneHeaderTitle } from "@/components/dashboard/phone/phone-header-title";
 import { SettingsSearchFocus } from "@/components/dashboard/settings-search-focus";
 import { DashboardSidebar, type DashboardSidebarProps } from "@/components/dashboard/sidebar";
 import { ReviewPrompt } from "@/components/dashboard/review-prompt";
@@ -55,6 +56,7 @@ import { auth } from "@/lib/auth";
 import { getBillingAccess } from "@/lib/billing/billing-access";
 import { legacyBillingApplies } from "@/lib/billing/policy";
 import { isSelfHosted } from "@/lib/hosting";
+import { getInstanceName } from "@/lib/instance-branding";
 import { getActiveStoreTitleMetadata } from "@/lib/instance-branding";
 import { parseKeyboardShortcutOverrides } from "@/lib/keyboard-shortcuts";
 import { getStoreLimits, getStorePlan } from "@/lib/plan-limits";
@@ -66,6 +68,7 @@ import { getCurrentStore, getUserStores } from "@/lib/store-context";
 import { redirectIfPasswordChangeRequired } from "@/lib/password-change";
 import { getCurrentPlanSlug } from "@/lib/stripe/subscriptions";
 import { REEENT_SIGNUP_ORIGIN } from "@/lib/utils/signup-origin";
+import { getStoreAccentStyle } from "@/lib/theme/util.store-theme";
 import { LOGIN_CALLBACK_PATH_HEADER } from "@/lib/utils/util.url";
 import { parseWhatsNewProgress } from "@/lib/whats-new.progress";
 
@@ -270,6 +273,8 @@ export default async function DashboardMainLayout({ children }: { children: Reac
                 />
               ) : null}
               <div
+                data-dashboard-root
+                style={getStoreAccentStyle(store.theme)}
                 className={
                   demo
                     ? // The demo bar (h-10) sits above everything: the fixed sidebar starts below it.
@@ -305,6 +310,7 @@ export default async function DashboardMainLayout({ children }: { children: Reac
                           <DashboardSidebar {...sidebarData} />
                           <DashboardContentFrame
                             trigger={<DashboardSidebarTrigger />}
+                            phoneTitle={<PhoneHeaderTitle />}
                             breadcrumbs={<DashboardBreadcrumbs />}
                             actions={
                               <DashboardHeaderActions
@@ -351,7 +357,10 @@ export default async function DashboardMainLayout({ children }: { children: Reac
                 <Suspense fallback={null}>
                   <SettingsSearchFocus />
                   {/* Self-hosted instances only: the cloud never asks. */}
-                  {isSelfHosted() && !showV3Welcome && !isNativeApp && <ReviewPrompt />}
+                  {/* A company's own instance asks its staff nothing about Louez. */}
+                  {isSelfHosted() && !getInstanceName() && !showV3Welcome && !isNativeApp && (
+                    <ReviewPrompt />
+                  )}
                 </Suspense>
               </div>
             </ReservationPollingProvider>

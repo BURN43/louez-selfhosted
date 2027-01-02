@@ -1,4 +1,5 @@
 import type { DismissibleNoticeId } from "@louez/api/contracts/dismissed-notices";
+import type { ReservationStatus } from "@/app/(dashboard)/dashboard/reservations/reservations-types";
 import type { PendingUrgency } from "@/lib/dashboard/util.pending-urgency";
 
 /**
@@ -73,9 +74,12 @@ export interface HomeReservation {
   customer: {
     firstName: string;
     lastName: string;
+    phone?: string | null;
   };
   items: Array<{
     id: string;
+    /** The line as booked: a line typed by hand has no product. */
+    productSnapshot?: { name: string } | null;
     /** How many of the product; one when unknown. */
     quantity?: number;
     product: {
@@ -87,7 +91,9 @@ export interface HomeReservation {
 }
 
 /** A request waiting for an answer, with how close its start is. */
-export interface PendingHomeReservation extends HomeReservation {
+export interface PendingHomeReservation extends Omit<HomeReservation, "customer"> {
+  status: ReservationStatus | null;
+  customer: HomeReservation["customer"] & { email: string };
   createdAt: Date;
   urgency: PendingUrgency | null;
 }

@@ -24,6 +24,7 @@ import {
   toastManager,
 } from "@louez/ui";
 import {
+  cn,
   createInitialProductImageHistory,
   getCurrencySymbol,
   minutesToPriceDuration,
@@ -68,7 +69,14 @@ import { ProductFormSectionDelivery } from "./components/product-form-section-de
 import { ProductFormSectionStock } from "./components/product-form-section-stock";
 import { ProductFormStepPricing } from "./components/product-form-step-pricing";
 import { ProductFormSummaryPanel } from "./components/product-form-summary-panel";
-import { productFormFieldPlace } from "./utils/util.product-form-field-section";
+import { ProductVideoField } from "./components/product-media-fields";
+import { ProductPhoneEssentials } from "./components/product-phone-essentials";
+import { ProductPhoneFold } from "./components/product-phone-fold";
+import {
+  type PhoneFold,
+  phoneFoldOf,
+  productFormFieldPlace,
+} from "./utils/util.product-form-field-section";
 import { ProductImageCropDialog } from "./components/product-image-crop-dialog";
 import { ProductImageEnhanceDialog } from "./components/product-image-enhance-dialog";
 import { ProductImageEnhancePromoDialog } from "./components/product-image-enhance-promo-dialog";
@@ -180,6 +188,7 @@ export function ProductForm({
   imageBackgroundRemovalEnabled = false,
   canDelete = false,
   visibleSection,
+  phoneView = null,
   stockDialog,
   onRevealField,
   isFirstProduct = false,
@@ -197,7 +206,37 @@ export function ProductForm({
   const isEditMode = !!product;
   // A saved product is edited on its page, in place, one card per tab.
   const isInPlace = isEditMode;
-  const hideSection = (key: ProductFormSectionKey) => isInPlace && visibleSection !== key;
+  // On the product page a phone edits on one page: what is changed most stands
+  // open, each other part behind a row (`phoneView`). CSS picks the layout, so
+  // both share one form and the server renders either.
+  const [phoneFolds, setPhoneFolds] = useState<ReadonlySet<PhoneFold>>(new Set());
+  const togglePhoneFold = (fold: PhoneFold) =>
+    setPhoneFolds((current) => {
+      const next = new Set(current);
+      if (!next.delete(fold)) next.add(fold);
+      return next;
+    });
+  const sectionClass = (key: ProductFormSectionKey) => {
+    if (!isInPlace) return "scroll-mt-8";
+    const onPhone =
+      phoneView === "edit"
+        ? key === "product" || ((key === "pricing" || key === "accessories") && phoneFolds.has(key))
+        : phoneView === "stock" && key === "stock";
+    return cn(
+      "scroll-mt-20 max-md:pb-xl",
+      visibleSection !== key && "md:hidden",
+      !onPhone && "max-md:hidden",
+    );
+  };
+  const phoneFold = (fold: "pricing" | "accessories", label: string) =>
+    isInPlace && phoneView === "edit" ? (
+      <ProductPhoneFold
+        label={label}
+        controls={`section-${fold}`}
+        open={phoneFolds.has(fold)}
+        onToggle={() => togglePhoneFold(fold)}
+      />
+    ) : null;
 
   // The right column of a new product is sticky with the page's own scroll:
   // its top offset keeps its bottom on screen when it is taller than the
@@ -501,6 +540,8 @@ export function ProductForm({
       // dialog): open it first, so the field brought into view is on screen.
       const firstIssue = validationResult.success ? undefined : validationResult.error.issues[0];
       const place = firstIssue ? productFormFieldPlace(String(firstIssue.path[0] ?? "")) : null;
+      const fold = firstIssue ? phoneFoldOf(String(firstIssue.path[0] ?? "")) : null;
+      if (fold) setPhoneFolds((current) => new Set(current).add(fold));
       if (isInPlace && place && onRevealFieldRef.current) {
         onRevealFieldRef.current(place);
       }
@@ -549,7 +590,8 @@ export function ProductForm({
           // the page around it (figures, inventory) reloads. Saved from the
           // stock dialog, it closes on the inventory.
           form.reset(value);
-          stockDialogRef.current?.onOpenChange(false);
+          // Only when it is the dialog that saved: closing it opens Stock.
+          if (stockDialogRef.current?.open) stockDialogRef.current.onOpenChange(false);
           router.refresh();
           return;
         }
@@ -887,7 +929,7 @@ export function ProductForm({
   ) : null;
 
   const accessoriesSection = (
-    <div id="section-accessories" className="scroll-mt-8" hidden={hideSection("accessories")}>
+    <div id="section-accessories" className={sectionClass("accessories")}>
       <ProductFormSectionAccessories
         form={form as unknown as ProductFormComponentApi}
         availableAccessories={availableAccessories}
@@ -905,7 +947,7 @@ export function ProductForm({
   // Hidden, no section or table of contents entry says anything of it, and
   // the save leaves the mode to the server (`toProductSaveInput`).
   const deliverySection = showsDeliveryMode ? (
-    <div id="section-delivery" className="scroll-mt-8" hidden={hideSection("stock")}>
+    <div id="section-delivery" className={sectionClass("stock")}>
       <ProductFormSectionDelivery
         form={form as unknown as ProductFormComponentApi}
         storeDelivery={storeDelivery}
@@ -921,10 +963,34 @@ export function ProductForm({
         <form.AppForm>
           <form.Form>
             <div className="relative flex gap-[calc(var(--space-xxl)*5/3)]">
-              <div className="min-w-0 flex-1 space-y-xxl">
-                <div id="section-product" className="scroll-mt-8" hidden={hideSection("product")}>
+              <div className="min-w-0 flex-1 space-y-xxl max-md:space-y-zero">
+                <div id="section-product" className={sectionClass("product")}>
                   <ProductFormSectionProduct
                     hideDescription={isInPlace}
+                    phone={
+                      isInPlace
+                        ? {
+                            isOpen: phoneFolds.has("description"),
+                            onToggle: () => togglePhoneFold("description"),
+                            essentials: (
+                              <ProductPhoneEssentials
+                                form={form as unknown as ProductFormComponentApi}
+                                watchedValues={watchedValues}
+                                currency={currency}
+                                currencySymbol={currencySymbol}
+                                disabled={isSaving}
+                                showValidationErrors={submissionAttempts > 0}
+                              />
+                            ),
+                            video: (
+                              <ProductVideoField
+                                value={watchedValues.videoUrl ?? ""}
+                                onChange={(next) => form.setFieldValue("videoUrl", next)}
+                              />
+                            ),
+                          }
+                        : undefined
+                    }
                     form={form as unknown as ProductFormComponentApi}
                     showAiContext={showAiContext}
                     categories={allCategories}
@@ -957,7 +1023,8 @@ export function ProductForm({
                   />
                 </div>
 
-                <div id="section-pricing" className="scroll-mt-8" hidden={hideSection("pricing")}>
+                {phoneFold("pricing", t("phone.allPrices"))}
+                <div id="section-pricing" className={sectionClass("pricing")}>
                   <ProductFormStepPricing
                     form={form as unknown as ProductFormComponentApi}
                     watchedValues={watchedValues}
@@ -989,13 +1056,14 @@ export function ProductForm({
                 </div>
 
                 {stockDialog ? null : (
-                  <div id="section-stock" className="scroll-mt-8" hidden={hideSection("stock")}>
+                  <div id="section-stock" className={sectionClass("stock")}>
                     {stockSection}
                   </div>
                 )}
 
                 {deliverySection}
 
+                {phoneFold("accessories", t("accessories"))}
                 {accessoriesSection}
               </div>
             </div>

@@ -48,6 +48,9 @@ export type CounterActionId =
   | "record-deposit"
   | "record-rental"
   | "mark-prepared"
+  | "check-identity"
+  | "uncheck-identity"
+  | "view-contract"
   | "start-departure-inspection"
   | "start-return-inspection"
   | "release-hold"
@@ -63,6 +66,7 @@ export const READ_ONLY_COUNTER_ACTIONS: ReadonlySet<CounterActionId> = new Set([
   "view-payments",
   "view-deposit",
   "read-note",
+  "view-contract",
 ]);
 
 export interface CounterChoice {
@@ -85,6 +89,7 @@ export interface CounterPrimary {
 
 export type CounterPointIcon =
   | "contract"
+  | "identity"
   | "deposit"
   | "preparation"
   | "inspection"
@@ -113,6 +118,8 @@ export interface CounterPoint {
   warning?: boolean;
   /** The store requires it before the handover (contract, inspection). */
   blocking?: boolean;
+  /** Settled, and still there to go back to (the phone's steps of the handover). */
+  done?: boolean;
 }
 
 export interface CounterModel {
@@ -199,6 +206,8 @@ export interface CounterInput {
   contractSignatureMode: ContractSignatureMode;
   preparationEnabled: boolean;
   prepared: boolean;
+  /** The store checks identity documents, and this customer's is still to look at. */
+  identityUnchecked?: boolean;
   /** Inspections are on and the reservation has lines that can be inspected. */
   inspectable: boolean;
   inspectionMode: "optional" | "recommended" | "required";
@@ -452,6 +461,16 @@ export const buildCounterModel = (input: CounterInput, format: CounterFormat): C
     const ahead = !format.isToday(start) && !isLate;
     const points: CounterPoint[] = [...leading];
 
+    if (input.identityUnchecked) {
+      points.push({
+        id: "identity",
+        icon: "identity",
+        label: t("identity.unchecked"),
+        detail: t("identity.look"),
+        action: "check-identity",
+        actionLabel: t("identity.confirm"),
+      });
+    }
     if (contractTracked && !input.contractSigned) {
       const sendable = input.hasEmail ? undefined : t("counter.disabled.noEmail");
       points.push({

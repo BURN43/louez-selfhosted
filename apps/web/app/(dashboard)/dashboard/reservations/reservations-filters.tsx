@@ -23,6 +23,10 @@ import {
   ListFiltersDrawer,
   ListFiltersSection,
 } from "@/components/dashboard/shared/list-filters-drawer";
+import {
+  PHONE_BUTTON_SHAPE,
+  PHONE_OUTLINE_TONE,
+} from "@/components/dashboard/phone/util.phone-tones";
 import { LIST_CONTROL, ListToolbar } from "@/components/dashboard/shared/list-toolbar";
 import { SearchInput } from "@/components/ui/search-input";
 
@@ -37,6 +41,10 @@ interface ReservationsFiltersProps {
   counts: ReservationCounts;
   /** Rendered at the end of the search/period row (e.g. display-mode toggle) */
   endSlot?: React.ReactNode;
+  /** The phone's view switch, its row shared with the filter button. */
+  phoneSwitch?: React.ReactNode;
+  /** What else the phone's filter sheet leads to (archive, calendar subscription). */
+  phoneLinks?: React.ReactNode;
 }
 
 // The quotes have their own tab: they wait on the customer, not on the counter.
@@ -49,7 +57,7 @@ const STATUS_KEYS = [
   "completed",
   "cancelled",
 ] as const;
-const PERIOD_KEYS = ["all", "today", "thisWeek", "thisMonth", "overdue"] as const;
+const PERIOD_KEYS = ["all", "today", "upcoming", "thisWeek", "thisMonth", "overdue"] as const;
 // The order the select shows them in: online payments first.
 const PAYMENT_METHOD_KEYS = [
   "stripe",
@@ -60,7 +68,12 @@ const PAYMENT_METHOD_KEYS = [
   "other",
 ] as const satisfies readonly ReservationPaymentMethod[];
 
-export const ReservationsFilters = ({ counts, endSlot }: ReservationsFiltersProps) => {
+export const ReservationsFilters = ({
+  counts,
+  endSlot,
+  phoneSwitch,
+  phoneLinks,
+}: ReservationsFiltersProps) => {
   const t = useTranslations("dashboard.reservations");
   const tTimeline = useTranslations("dashboard.calendar.timeline");
   const [listState, setListState] = useReservationListState();
@@ -153,6 +166,8 @@ export const ReservationsFilters = ({ counts, endSlot }: ReservationsFiltersProp
       paymentMethod: null,
       search: null,
       operation: null,
+      sort: null,
+      sortDirection: null,
       page: null,
     });
   };
@@ -176,6 +191,7 @@ export const ReservationsFilters = ({ counts, endSlot }: ReservationsFiltersProp
   const periodUrlMap: Record<string, string> = {
     all: "all",
     today: "today",
+    upcoming: "upcoming",
     thisWeek: "week",
     thisMonth: "month",
     overdue: "overdue",
@@ -185,6 +201,7 @@ export const ReservationsFilters = ({ counts, endSlot }: ReservationsFiltersProp
   const urlToPeriodMap: Record<string, string> = {
     all: "all",
     today: "today",
+    upcoming: "upcoming",
     week: "thisWeek",
     month: "thisMonth",
     overdue: "overdue",
@@ -258,17 +275,121 @@ export const ReservationsFilters = ({ counts, endSlot }: ReservationsFiltersProp
     );
   };
 
-  // The phone sheet's badge: the filters it holds that are not the default.
-  const sheetActiveCount =
-    (currentPeriod !== "all" ? 1 : 0) + (currentPaymentMethod !== "all" ? 1 : 0);
-  // The sheet's own reset: only what it holds (period, payment method); the
-  // status tabs and the search above it stay as they are.
-  const resetSheetFilters = () => {
-    void setListState({ period: null, paymentMethod: null, page: null });
-  };
+  // The same controls inline on a computer and in the phone's sheet.
+  const statusSelect = (width: string) => (
+    <Select value={currentStatus} onValueChange={(value) => value && handleStatusChange(value)}>
+      <SelectTrigger
+        aria-label={tTimeline("statusFilter")}
+        touch
+        className={cn(width, currentStatus !== "all" && ACTIVE_FILTER_CONTROL)}
+      >
+        <SelectValue>
+          <span className="flex items-center gap-s">{statusWithCount(currentStatus, true)}</span>
+        </SelectValue>
+      </SelectTrigger>
+      <SelectContent>
+        {STATUS_KEYS.map((key) => (
+          <SelectItem key={key} value={key} label={getStatusLabel(key)}>
+            <span className="flex items-center gap-s">
+              {statusWithCount(key, currentStatus === key)}
+            </span>
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  );
+  const searchInput = (width: string) => (
+    <SearchInput
+      // Wide enough for « Rechercher une réservation... » beside the ⌘ F
+      // hint: at w-64 it was cut mid-word.
+      groupClassName={cn("min-w-0", width, LIST_CONTROL)}
+      value={searchQuery}
+      onChange={(event) => updateSearchQuery(event.target.value)}
+      onClear={clearSearchQuery}
+      placeholder={t("searchReservations")}
+      clearLabel={t("clearSearch")}
+    />
+  );
+
+  // The phone's chips: the four lists opened daily, each with the next one due first.
+  const chips = [
+    { key: "all", label: getStatusLabel("all"), state: null, isOn: !isNarrowed },
+    {
+      key: "pending",
+      label: t("days.requests"),
+      state: { status: "pending", period: null, sort: "startDate" },
+      isOn: currentStatus === "pending",
+    },
+    {
+      key: "overdue",
+      label: t("filters.overdue"),
+      state: { status: null, period: "overdue", sort: "startDate" },
+      isOn: currentPeriod === "overdue",
+    },
+    {
+      key: "ongoing",
+      label: t("status.ongoing"),
+      state: { status: "ongoing", period: null, sort: "endDate" },
+      isOn: currentStatus === "ongoing",
+    },
+  ] as const;
+  // The phone sheet's badge: what it holds that narrows the list and no chip shows.
+  const sheetActiveCount = [
+    currentStatus !== "all" && currentStatus !== "pending" && currentStatus !== "ongoing",
+    currentPeriod !== "all" && currentPeriod !== "overdue",
+    currentPaymentMethod !== "all",
+    Boolean(currentSearch),
+  ].filter(Boolean).length;
 
   return (
-    <div className="space-y-xl">
+    <div className="space-y-xl max-md:space-y-m">
+      <div className="flex gap-m md:hidden">
+        {phoneSwitch}
+        <ListFiltersDrawer
+          label={tTimeline("filters")}
+          triggerClassName={cn(
+            "h-12 pointer-coarse:h-12 in-[.theme-lagon]:h-12",
+            PHONE_BUTTON_SHAPE,
+            PHONE_OUTLINE_TONE,
+          )}
+          activeCount={sheetActiveCount}
+          canReset={isNarrowed}
+          onReset={resetFilters}
+          resetLabel={tTimeline("resetFilters")}
+          applyLabel={tTimeline("applyFilters")}
+        >
+          {searchInput("w-full")}
+          <ListFiltersSection title={tTimeline("statusFilter")}>
+            {statusSelect("w-full")}
+          </ListFiltersSection>
+          <ListFiltersSection title={t("period")}>{periodSelect("w-full")}</ListFiltersSection>
+          <ListFiltersSection title={t("payments")}>{paymentSelect("w-full")}</ListFiltersSection>
+          {phoneLinks}
+        </ListFiltersDrawer>
+      </div>
+      <div className="-mx-(--dashboard-gutter) flex gap-s overflow-x-auto px-(--dashboard-gutter) py-px md:hidden">
+        {chips.map(({ key, label, state, isOn }) => (
+          <button
+            key={key}
+            type="button"
+            aria-pressed={isOn}
+            data-attr={`reservations.phone-chip-${key}`}
+            onClick={() => {
+              if (!state) return resetFilters();
+              void setListState({ ...state, sortDirection: "asc", operation: null, page: null });
+            }}
+            className="flex h-11 shrink-0 items-center gap-s corner-s px-m text-body-l shadow-[inset_0_0_0_1px_var(--muted-foreground)] outline-none focus-visible:ring-2 focus-visible:ring-ring aria-pressed:font-semibold aria-pressed:shadow-[inset_0_0_0_2px_var(--foreground)]"
+          >
+            {label}
+            {key === "pending" && counts.pending > 0 ? (
+              <span className="flex h-6 min-w-6 items-center justify-center corner-xs bg-foreground px-xs text-body-m font-semibold text-background">
+                {counts.pending}
+              </span>
+            ) : null}
+          </button>
+        ))}
+      </div>
+
       {/* Row 1: Status filter — underlined tabs, so it reads as "narrow the
           data" next to the segmented view switcher above it */}
       <div className="h-[41px] overflow-x-auto max-lg:hidden">
@@ -299,73 +420,23 @@ export const ReservationsFilters = ({ counts, endSlot }: ReservationsFiltersProp
 
       {/* Narrower than 1024 the seven tabs would scroll sideways: one select
           holds them, with the same counts, tinted once it narrows the list. */}
-      <Select value={currentStatus} onValueChange={(value) => value && handleStatusChange(value)}>
-        <SelectTrigger
-          aria-label={tTimeline("statusFilter")}
-          touch
-          className={cn(
-            "w-full sm:w-64 lg:hidden",
-            currentStatus !== "all" && ACTIVE_FILTER_CONTROL,
-          )}
-        >
-          <SelectValue>
-            <span className="flex items-center gap-s">{statusWithCount(currentStatus, true)}</span>
-          </SelectValue>
-        </SelectTrigger>
-        <SelectContent>
-          {STATUS_KEYS.map((key) => (
-            <SelectItem key={key} value={key} label={getStatusLabel(key)}>
-              <span className="flex items-center gap-s">
-                {statusWithCount(key, currentStatus === key)}
-              </span>
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
+      <div className="max-md:hidden lg:hidden">{statusSelect("w-64")}</div>
 
-      {/* Row 2: the list bar — what narrows the list, then how it shows. On a
-          phone the period and the payment method sit in the « Filtres » sheet,
-          next to the search, so the first reservation shows right under it. */}
-      <ListToolbar end={endSlot}>
-        <SearchInput
-          // Wide enough for « Rechercher une réservation... » beside the ⌘ F
-          // hint: at w-64 it was cut mid-word.
-          groupClassName={cn("min-w-0 flex-1 sm:w-72 sm:flex-none", LIST_CONTROL)}
-          value={searchQuery}
-          onChange={(event) => updateSearchQuery(event.target.value)}
-          onClear={clearSearchQuery}
-          placeholder={t("searchReservations")}
-          clearLabel={t("clearSearch")}
-        />
+      {/* Row 2: the list bar — what narrows the list, then how it shows. */}
+      <div className="max-md:hidden">
+        <ListToolbar end={endSlot}>
+          {searchInput("w-72")}
 
-        <div className="sm:hidden">
-          <ListFiltersDrawer
-            label={tTimeline("filters")}
-            activeCount={sheetActiveCount}
-            canReset={sheetActiveCount > 0}
-            onReset={resetSheetFilters}
-            resetLabel={tTimeline("resetFilters")}
-            applyLabel={tTimeline("applyFilters")}
-          >
-            <ListFiltersSection title={t("period")}>{periodSelect("w-full")}</ListFiltersSection>
-            <ListFiltersSection title={t("payments")}>{paymentSelect("w-full")}</ListFiltersSection>
-          </ListFiltersDrawer>
-        </div>
-
-        <div className="hidden sm:contents">
-          {periodSelect("w-45")}
-          {/* Wide enough for « Tous les moyens de paiement », never cut
+          <div className="contents">
+            {periodSelect("w-45")}
+            {/* Wide enough for « Tous les moyens de paiement », never cut
               (w-60 lost its last letter to the pill's padding). */}
-          {paymentSelect("w-64")}
-        </div>
-
-        {/* On a phone the sheet's footer carries it, next to the search. */}
-        {isNarrowed ? (
-          <div className="max-sm:hidden">
-            <TimelineResetFiltersButton onReset={resetFilters} />
+            {paymentSelect("w-64")}
           </div>
-        ) : null}
-      </ListToolbar>
+
+          {isNarrowed ? <TimelineResetFiltersButton onReset={resetFilters} /> : null}
+        </ListToolbar>
+      </div>
     </div>
   );
 };

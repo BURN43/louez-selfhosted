@@ -24,6 +24,7 @@ import { DEFAULT_CONTRACT_SIGNATURE_MODE, type InspectionType } from "@louez/typ
 
 import { ReservationGateDialog } from "@/components/dashboard/reservation-gate-dialog";
 import { isPlaceholderCustomerEmail } from "@/components/dashboard/util.advisor-conversation";
+import { AcceptRequestDialog } from "@/components/dashboard/accept-request-dialog";
 import { useStore } from "@/contexts/store-context";
 import { reservationsQueries } from "@/lib/queries/reservations.queries";
 import { getDepositTotals, getRentalPaid } from "@/lib/reservations/util.payment-status";
@@ -68,7 +69,7 @@ import type { Reservation, ReservationStatus, ReservationsPage } from "./reserva
  * (as its page reads it) when the list's button is pressed.
  */
 interface ReservationMoneyState {
-  reservation: Reservation;
+  reservation: ActionableReservation;
   rentalAmount: number;
   rentalPaid: number;
   depositAmount: number;
@@ -106,7 +107,7 @@ const EMPTY_CHECKLIST = getPickupChecklist({
 
 const readReservationMoneyState = async (
   queryClient: QueryClient,
-  reservation: Reservation,
+  reservation: ActionableReservation,
   currency: string,
 ): Promise<ReservationMoneyState> => {
   const [detail, contractSignatureMode] = await Promise.all([
@@ -158,19 +159,28 @@ const readReservationMoneyState = async (
   };
 };
 
+/** What an action reads of a reservation: the list's rows and the home's both have it. */
+export type ActionableReservation = Pick<Reservation, "id" | "status" | "endDate"> & {
+  customer: { firstName: string; lastName: string; email: string } | null;
+};
+
 interface UseReservationActionsReturn {
   loadingAction: string | null;
   handleStatusChange: (
     e: React.MouseEvent,
-    reservation: Reservation,
+    reservation: ActionableReservation,
     newStatus: StoreTargetStatus,
   ) => Promise<void>;
-  openRejectDialog: (e: React.MouseEvent, reservation: Reservation) => void;
-  openCancelDialog: (e: React.MouseEvent, reservation: Reservation) => void;
+  openRejectDialog: (e: React.MouseEvent, reservation: ActionableReservation) => void;
+  openCancelDialog: (e: React.MouseEvent, reservation: ActionableReservation) => void;
   confirmDialogsProps: ConfirmDialogsProps;
 }
 
 interface ConfirmDialogsProps {
+  /** A request about to be accepted: asked once, one tap used to book it. */
+  accepting: ActionableReservation | null;
+  closeAccept: () => void;
+  confirmAccept: () => Promise<void>;
   rejectDialogOpen: boolean;
   setRejectDialogOpen: (open: boolean) => void;
   /** The request being refused, when its customer has an address: "See the e-mail" shows the refusal. */
@@ -187,7 +197,7 @@ interface ConfirmDialogsProps {
    * refusal, and the flags it was sent with, until the store chooses.
    */
   stockRefusal: {
-    reservation: Reservation;
+    reservation: ActionableReservation;
     refusal: StatusStockRefusal;
     sent: StatusStockOverrides;
   } | null;
@@ -215,7 +225,12 @@ type ActionWarning = {
   params?: Record<string, string | number>;
 };
 
-export function useReservationActions(): UseReservationActionsReturn {
+export function useReservationActions({
+  onChanged,
+}: {
+  /** A page read on the server reads itself again once an action went through. */
+  onChanged?: () => void;
+} = {}): UseReservationActionsReturn {
   const t = useTranslations("dashboard.reservations");
   const tErrors = useTranslations("errors");
   const queryClient = useQueryClient();
@@ -227,7 +242,10 @@ export function useReservationActions(): UseReservationActionsReturn {
   const [cancelDialogOpen, setCancelDialogOpen] = useState(false);
   const [rejectDialogOpen, setRejectDialogOpen] = useState(false);
   const [gateDialogOpen, setGateDialogOpen] = useState(false);
-  const [selectedReservation, setSelectedReservation] = useState<Reservation | null>(null);
+  const [selectedReservation, setSelectedReservation] = useState<ActionableReservation | null>(
+    null,
+  );
+  const [accepting, setAccepting] = useState<ActionableReservation | null>(null);
   const [pickup, setPickup] = useState<ReservationMoneyState | null>(null);
   const [returning, setReturning] = useState<ReservationMoneyState | null>(null);
   const [acknowledged, setAcknowledged] = useState(false);
@@ -361,7 +379,7 @@ export function useReservationActions(): UseReservationActionsReturn {
   );
 
   const changeStatus = async (
-    reservation: Reservation,
+    reservation: ActionableReservation,
     newStatus: StoreTargetStatus,
     overrides: StatusOverrides = {},
   ) => {
@@ -392,6 +410,7 @@ export function useReservationActions(): UseReservationActionsReturn {
 
       toastManager.add({ title: t("statusUpdated"), type: "success" });
       await invalidateReservationAll(queryClient, reservation.id);
+      onChanged?.();
     } catch (error) {
       if (analyticsAction) {
         captureReservationActionFailed({
@@ -439,11 +458,15 @@ export function useReservationActions(): UseReservationActionsReturn {
   // word); with nothing left, the button acts at once.
   const handleStatusChange = async (
     e: React.MouseEvent,
-    reservation: Reservation,
+    reservation: ActionableReservation,
     newStatus: StoreTargetStatus,
   ) => {
     e.preventDefault();
     e.stopPropagation();
+    if (newStatus === "confirmed" && reservation.status === "pending") {
+      setAccepting(reservation);
+      return;
+    }
     if (newStatus !== "ongoing" && newStatus !== "completed") {
       await changeStatus(reservation, newStatus);
       return;
@@ -494,6 +517,12 @@ export function useReservationActions(): UseReservationActionsReturn {
     } else {
       await changeStatus(state.reservation, newStatus, { catchUp: state.catchUp });
     }
+  };
+
+  const confirmAccept = async () => {
+    if (!accepting) return;
+    await changeStatus(accepting, "confirmed");
+    setAccepting(null);
   };
 
   const confirmPickup = async () => {
@@ -559,6 +588,7 @@ export function useReservationActions(): UseReservationActionsReturn {
 
       toastManager.add({ title: t("reservationRejected"), type: "success" });
       await invalidateReservationAll(queryClient, selectedReservation.id);
+      onChanged?.();
     } catch {
       captureReservationActionFailed({
         reservationId: selectedReservation.id,
@@ -590,6 +620,7 @@ export function useReservationActions(): UseReservationActionsReturn {
       await cancelMutation.mutateAsync({ id: selectedReservation.id });
       toastManager.add({ title: t("reservationCancelled"), type: "success" });
       await invalidateReservationAll(queryClient, selectedReservation.id);
+      onChanged?.();
     } catch {
       captureReservationActionFailed({
         reservationId: selectedReservation.id,
@@ -606,14 +637,14 @@ export function useReservationActions(): UseReservationActionsReturn {
     }
   };
 
-  const openRejectDialog = (e: React.MouseEvent, reservation: Reservation) => {
+  const openRejectDialog = (e: React.MouseEvent, reservation: ActionableReservation) => {
     e.preventDefault();
     e.stopPropagation();
     setSelectedReservation(reservation);
     setRejectDialogOpen(true);
   };
 
-  const openCancelDialog = (e: React.MouseEvent, reservation: Reservation) => {
+  const openCancelDialog = (e: React.MouseEvent, reservation: ActionableReservation) => {
     e.preventDefault();
     e.stopPropagation();
     setSelectedReservation(reservation);
@@ -626,6 +657,9 @@ export function useReservationActions(): UseReservationActionsReturn {
     openRejectDialog,
     openCancelDialog,
     confirmDialogsProps: {
+      accepting,
+      closeAccept: () => setAccepting(null),
+      confirmAccept,
       rejectDialogOpen,
       setRejectDialogOpen,
       rejectEmailPreview:
@@ -667,6 +701,9 @@ export function useReservationActions(): UseReservationActionsReturn {
 }
 
 export function ReservationConfirmDialogs({
+  accepting,
+  closeAccept,
+  confirmAccept,
   rejectDialogOpen,
   setRejectDialogOpen,
   rejectEmailPreview,
@@ -700,6 +737,20 @@ export function ReservationConfirmDialogs({
 
   return (
     <>
+      <AcceptRequestDialog
+        open={accepting !== null}
+        onOpenChange={(open) => {
+          if (!open) closeAccept();
+        }}
+        customerName={
+          accepting?.customer
+            ? `${accepting.customer.firstName} ${accepting.customer.lastName}`.trim()
+            : ""
+        }
+        onConfirm={() => void confirmAccept()}
+        isPending={loadingAction?.endsWith("-confirmed") ?? false}
+      />
+
       {/* The same dialog as the reservation's page, with the reason for the e-mail. */}
       <RejectRequestDialog
         open={rejectDialogOpen}

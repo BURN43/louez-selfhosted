@@ -20,6 +20,7 @@ import { cn, toStoreDate } from "@louez/utils";
 
 import { useFormatLocale } from "@/hooks/use-format-locale";
 import { orpc } from "@/lib/orpc/react";
+import { localizeDatePattern } from "@/lib/utils/store-date";
 
 import { getPricingKindImpact } from "../utils/util.product-kind-choices";
 import { seasonPriceDiff } from "../utils/util.season-price-diff";
@@ -278,13 +279,21 @@ export function ProductFormStepPricing(props: PricingStepProps) {
                             />
                           </span>
                           <span className="text-muted-foreground text-body-xs tabular-nums whitespace-nowrap">
-                            {format(new Date(`${period.startDate}T00:00:00`), "d MMM", {
-                              locale: dateLocale,
-                            })}
+                            {format(
+                              new Date(`${period.startDate}T00:00:00`),
+                              localizeDatePattern("d MMM", dateLocale.code),
+                              {
+                                locale: dateLocale,
+                              },
+                            )}
                             {" → "}
-                            {format(new Date(`${period.endDate}T00:00:00`), "d MMM yyyy", {
-                              locale: dateLocale,
-                            })}
+                            {format(
+                              new Date(`${period.endDate}T00:00:00`),
+                              localizeDatePattern("d MMM yyyy", dateLocale.code),
+                              {
+                                locale: dateLocale,
+                              },
+                            )}
                           </span>
                         </span>
                       ) : (
@@ -334,13 +343,21 @@ export function ProductFormStepPricing(props: PricingStepProps) {
           {selectedPeriod ? (
             <div className="flex min-h-8 flex-wrap items-center gap-x-m gap-y-xs px-xs">
               <span className="text-muted-foreground text-body-m tabular-nums">
-                {format(new Date(`${selectedPeriod.startDate}T00:00:00`), "d MMM yyyy", {
-                  locale: dateLocale,
-                })}
+                {format(
+                  new Date(`${selectedPeriod.startDate}T00:00:00`),
+                  localizeDatePattern("d MMM yyyy", dateLocale.code),
+                  {
+                    locale: dateLocale,
+                  },
+                )}
                 {" → "}
-                {format(new Date(`${selectedPeriod.endDate}T00:00:00`), "d MMM yyyy", {
-                  locale: dateLocale,
-                })}
+                {format(
+                  new Date(`${selectedPeriod.endDate}T00:00:00`),
+                  localizeDatePattern("d MMM yyyy", dateLocale.code),
+                  {
+                    locale: dateLocale,
+                  },
+                )}
               </span>
               {readOnly ? null : (
                 <Button
@@ -437,14 +454,20 @@ export function ProductFormStepPricing(props: PricingStepProps) {
                 </div>
 
                 <aside className="flex flex-col gap-xxl corner-l lg:bg-muted lg:p-xl">
-                  <h3 className="text-body-m font-heavy">{t("pricingCommonTitle")}</h3>
+                  <h3 className="text-body-m font-heavy max-md:hidden">
+                    {t("pricingCommonTitle")}
+                  </h3>
                   <PricingModeControl
                     draft={baseDraft}
                     currency={currency}
                     disabled={isSaving || readOnly}
                     stacked
+                    // On a phone both stand above, under the product's name.
+                    className="max-md:hidden"
                   />
-                  <PricingDepositField form={form} currencySymbol={currencySymbol} />
+                  <div className="max-md:hidden">
+                    <PricingDepositField form={form} currencySymbol={currencySymbol} />
+                  </div>
                   <PricingSecondaryOptions
                     form={form}
                     watchedValues={watchedValues}

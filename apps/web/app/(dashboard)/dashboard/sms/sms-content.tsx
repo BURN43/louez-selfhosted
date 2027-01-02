@@ -50,6 +50,7 @@ import { TopupModal } from "./topup-modal";
 import { useCreditPurchasesAllowed } from "@/hooks/use-credit-purchases-allowed";
 import { usePurchasesAllowed } from "@/hooks/use-purchases-allowed";
 import { PlanManagedOutsideNotice } from "@/components/native/plan-managed-outside-notice";
+import { localizeDatePattern } from "@/lib/utils/store-date";
 
 interface SmsContentProps {
   quotaStatus: SmsQuotaStatus;
@@ -173,9 +174,13 @@ export function SmsContent({
     locale: dateLocale,
   });
   // The plan's SMS come back on the 1st of next month.
-  const renewsOn = format(startOfMonth(addMonths(new Date(), 1)), "d MMMM", {
-    locale: dateLocale,
-  });
+  const renewsOn = format(
+    startOfMonth(addMonths(new Date(), 1)),
+    localizeDatePattern("d MMMM", dateLocale.code),
+    {
+      locale: dateLocale,
+    },
+  );
 
   const handleMonthChange = (year: number, month: number) => {
     const now = new Date();

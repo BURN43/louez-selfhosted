@@ -252,7 +252,7 @@ export function PhotoCapture({
             }}
             disabled={photo.isUploading}
             className={cn(
-              "group relative aspect-square overflow-hidden corner-l edge-s bg-muted",
+              "group relative aspect-square overflow-hidden corner-l edge-s bg-muted max-md:corner-s",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
               photo.isUploading && "cursor-wait",
             )}
@@ -292,7 +292,7 @@ export function PhotoCapture({
             onClick={handleTriggerCapture}
             disabled={readOnly || disabled || isCapturing}
             className={cn(
-              "flex aspect-square flex-col items-center justify-center gap-m corner-l edge-m border-dashed",
+              "flex aspect-square flex-col items-center justify-center gap-m corner-l edge-m border-dashed max-md:corner-s",
               "transition-colors hover:border-foreground/30 hover:bg-muted",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
               (readOnly || disabled || isCapturing) && "cursor-not-allowed opacity-50",

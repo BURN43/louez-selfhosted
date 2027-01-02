@@ -208,7 +208,7 @@ const PAYMENT_FREE_ACTIVITY_KEYS: Readonly<Record<string, readonly string[]>> = 
   quote_accepted: STATUS_CHANGE_KEYS,
   quote_declined: STATUS_CHANGE_KEYS,
   // The delivery fee is one of the reservation's prices, read without payments.
-  modified: ["kind", "source", "validatedAt", "deliveryFee"],
+  modified: ["kind", "source", "validatedAt", "deliveryFee", "identityCheck"],
   note_updated: [
     "kind",
     "status",
@@ -496,6 +496,12 @@ export async function listReservations(reader: ReservationReader, input: ListRes
         : input.operation === "return"
           ? lateReturn
           : or(lateDeparture, lateReturn)!,
+    );
+  } else if (input.period === "upcoming") {
+    // From today on, whatever its status: an end is never before its start.
+    const { start } = storeTodayBounds(new Date(), reader.timezone);
+    conditions.push(
+      gte(input.operation === "departure" ? reservations.startDate : reservations.endDate, start),
     );
   } else if (input.period === "today") {
     // On the store's clock. Without an operation, one list: what leaves or

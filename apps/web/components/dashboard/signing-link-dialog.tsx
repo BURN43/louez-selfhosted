@@ -22,8 +22,13 @@ import {
   toastManager,
 } from "@louez/ui";
 import { CopyField } from "@louez/ui/components/copy-field";
+import { cn } from "@louez/utils";
 import { HelpCircleIcon, OpenInNewIcon } from "@louez/ui/icons";
 
+import {
+  PHONE_BUTTON_SHAPE,
+  PHONE_MAIN_BUTTON,
+} from "@/components/dashboard/phone/util.phone-tones";
 import { useTickingNow } from "@/hooks/use-ticking-now";
 import { apiErrorText } from "@/lib/orpc/errors";
 import { invalidateReservationAll } from "@/lib/orpc/invalidation";
@@ -165,7 +170,17 @@ export const SigningLinkDialog = ({
             </div>
           ) : (
             <div className="space-y-l">
-              <div className="mx-auto aspect-square w-full max-w-60 overflow-hidden corner-l bg-white p-l shadow-hairline">
+              {/* The phone in hand is the one the customer signs on; the code is for theirs. */}
+              <Button
+                className={cn("w-full md:hidden", PHONE_BUTTON_SHAPE, PHONE_MAIN_BUTTON)}
+                disabled={!created}
+                render={
+                  created ? <a href={created.url} target="_blank" rel="noreferrer" /> : undefined
+                }
+              >
+                {t("open")}
+              </Button>
+              <div className="mx-auto aspect-square w-full max-w-60 max-md:max-w-40 overflow-hidden corner-l bg-white p-l shadow-hairline">
                 {qrCode ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={qrCode} alt={t("qrAlt")} className="size-full" />
@@ -200,6 +215,7 @@ export const SigningLinkDialog = ({
             </Button>
             <Button
               variant="outline"
+              className="max-md:hidden"
               render={<a href={created.url} target="_blank" rel="noreferrer" />}
             >
               <OpenInNewIcon data-slot="icon" />

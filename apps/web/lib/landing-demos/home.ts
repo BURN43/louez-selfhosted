@@ -117,5 +117,6 @@ export const createDemoHome = ({
     now,
     showPlaces: false,
     showPreparation: false,
+    canWrite: false,
   };
 };

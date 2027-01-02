@@ -1,11 +1,16 @@
 import type { ReactNode } from "react";
 
+import { buildDayAgenda } from "@/lib/dashboard/util.day-agenda";
 import type { FirstDayPath } from "@/lib/dashboard/util.first-day-path";
 import type { PaymentsSetupState } from "@/lib/dashboard/util.payments-setup";
 import type { TimeOfDay } from "@/lib/dashboard/util.store-day";
 import { cn } from "@louez/utils";
 
 import { HomeHeader } from "./home-header";
+import { HomePhoneAgenda } from "./home-phone-agenda";
+import { HomePhoneMonth } from "./home-phone-month";
+import { HomePhoneOverdue } from "./home-phone-overdue";
+import { HomePhoneRequests } from "./home-phone-requests";
 import { HomeOffersRow } from "./home-offers-row";
 import { HomeShopLine } from "./home-shop-line";
 import type {
@@ -56,6 +61,10 @@ export interface HomeViewProps {
    * the reeent launch seats.
    */
   nextStep: ReactNode;
+  /** Banners of the page: above everything, and under the work on a phone. */
+  notices?: ReactNode;
+  /** The member may answer requests (`write`). */
+  canWrite: boolean;
   /** Start of the store's today and "now", both server-side. */
   today: Date;
   now: Date;
@@ -89,12 +98,16 @@ export const HomeView = ({
   paymentsSetup,
   isFromReeent,
   nextStep,
+  notices,
+  canWrite,
   today,
   now,
   showPlaces,
   showPreparation,
 }: HomeViewProps) => {
   const isNew = storeState === "virgin" || storeState === "building";
+  const agenda = buildDayAgenda({ departures, returns, now });
+  const overdueCount = metrics.overdueReturns + metrics.overdueDepartures;
 
   return (
     // The cards sit side by side only when the content area is wide enough —
@@ -107,13 +120,39 @@ export const HomeView = ({
     // the same gutter as on their sides: the frame's own bottom padding
     // (24px) is brought back to it (16px).
     <div className="@container/home md:-mb-[calc(var(--space-xxl)-var(--dashboard-gutter))]">
+      {/* On a phone the work comes first: what is late, today by the clock, the
+          requests. The week is the bookings' calendar, the address the menu's. */}
+      <div className="flex flex-col md:hidden">
+        {isNew ? null : (
+          <>
+            <HomePhoneOverdue rows={overdue} total={overdueCount} now={now} />
+            <HomePhoneAgenda
+              entries={agenda.entries}
+              hasHandledToday={hasHandledToday && overdueCount === 0}
+              nextActivity={nextActivity}
+              showPlaces={showPlaces}
+              showPreparation={showPreparation}
+            />
+          </>
+        )}
+        {firstDay === null ? (
+          <HomePhoneRequests
+            pending={pending}
+            count={metrics.pendingReservations - pastPendingCount}
+            pastCount={pastPendingCount}
+            canWrite={canWrite}
+            isNext={agenda.entries.length === 0}
+          />
+        ) : null}
+      </div>
+      <div className="flex flex-col empty:hidden max-md:gap-xl max-md:pt-xl">{notices}</div>
       <div className="flex flex-col gap-xl sm:gap-xxl @min-[55rem]/home:min-h-[max(34rem,calc(100svh-5rem-2*var(--dashboard-gutter)))]">
         {/* The greeting and its address on the left, the month's figures in
             the room on the right, centred on them; short of room, the
             figures go under the greeting. */}
         <div
           data-home-head
-          className="flex flex-wrap items-center justify-between gap-x-xxl gap-y-xl"
+          className="flex flex-wrap max-md:hidden items-center justify-between gap-x-xxl gap-y-xl"
         >
           <div data-home-greeting className="flex min-w-0 flex-col gap-xl">
             <HomeHeader firstName={firstName} timeOfDay={timeOfDay} />
@@ -132,6 +171,8 @@ export const HomeView = ({
           className={cn(
             "grid gap-xl @min-[55rem]/home:min-h-[30rem] @min-[55rem]/home:grow @min-[55rem]/home:basis-0 @min-[55rem]/home:grid-rows-[minmax(0,1fr)] lg:gap-xxl",
             showRequests && "@min-[55rem]/home:grid-cols-2",
+            // The phone's own blocks above say the same; a new store's path is its work.
+            firstDay === null && "max-md:hidden",
           )}
         >
           {showRequests && (
@@ -163,6 +204,7 @@ export const HomeView = ({
           />
         </div>
       </div>
+      {!isNew && metrics.totalReservations > 0 && <HomePhoneMonth metrics={metrics} now={now} />}
     </div>
   );
 };

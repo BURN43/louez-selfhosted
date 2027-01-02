@@ -12,6 +12,7 @@ import {
   WandSparkles,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import type { ReactElement } from "react";
 
 import {
   Button,
@@ -34,10 +35,13 @@ interface ProductImageActionsMenuProps {
   onRemoveBackground?: () => void;
   removeBackgroundLabel: string;
   onRecrop?: () => void;
-  onReplace: () => void;
+  /** Undefined where a button of its own stands beside the menu. */
+  onReplace?: () => void;
   /** Moves the photo to another place; 0 makes it the main one. */
   onMove: (toIndex: number) => void;
   onDelete: () => void;
+  /** Opens the menu in the small button's stead. */
+  trigger?: ReactElement;
 }
 
 /**
@@ -56,6 +60,7 @@ export const ProductImageActionsMenu = ({
   onReplace,
   onMove,
   onDelete,
+  trigger,
 }: ProductImageActionsMenuProps) => {
   const t = useTranslations("dashboard.products.form");
 
@@ -64,23 +69,27 @@ export const ProductImageActionsMenu = ({
       <DropdownMenuTrigger
         disabled={disabled}
         render={
-          <Button
-            type="button"
-            variant="overlay"
-            size="icon-sm"
-            touch
-            className="corner-s size-7"
-            aria-label={t("imageActions", { position: index + 1 })}
-          />
+          trigger ?? (
+            <Button
+              type="button"
+              variant="overlay"
+              size="icon-sm"
+              touch
+              className="corner-s size-7"
+              aria-label={t("imageActions", { position: index + 1 })}
+            />
+          )
         }
       >
-        <Ellipsis className="size-4" />
+        {trigger ? undefined : <Ellipsis className="size-4" />}
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={onReplace}>
-          <ImageUp />
-          {t("imageReplace")}
-        </DropdownMenuItem>
+        {onReplace && (
+          <DropdownMenuItem onClick={onReplace}>
+            <ImageUp />
+            {t("imageReplace")}
+          </DropdownMenuItem>
+        )}
         {onRecrop && (
           <DropdownMenuItem onClick={onRecrop}>
             <Crop />

@@ -103,7 +103,10 @@ afterEach(() => {
   unmount = null;
 });
 
-const render = async (payments: Payment[], { status = "completed" }: { status?: string } = {}) => {
+const render = async (
+  payments: Payment[],
+  { status = "completed", recording = false }: { status?: string; recording?: boolean } = {},
+) => {
   const { UnifiedPaymentSection } = await loadSection();
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false, gcTime: Infinity } },
@@ -146,7 +149,7 @@ const render = async (payments: Payment[], { status = "completed" }: { status?: 
               customer={{ firstName: "Ada", lastName: "Lovelace", email: "ada@section.test" }}
               stripeConfigured={false}
               defaultPaymentMethod="cash"
-              paymentModalOpen={false}
+              paymentModalOpen={recording}
               onPaymentModalOpenChange={() => {}}
               ledgerOpen
             />
@@ -225,4 +228,25 @@ test("a request records money and its deposit like a booking (prod)", async () =
   );
   assert.ok(footer, "the panel's Record a payment");
   assert.equal(footer.disabled, false);
+});
+
+test("a rental already paid says so, and an empty amount is refused at its field", async () => {
+  const body = await render([payment({ type: "rental", amount: "80.00" })], { recording: true });
+  const settled = Array.from(body.querySelectorAll('[role="status"]')).map((e) => e.textContent);
+  assert.ok(settled.includes(`${words.rental}: ${words.paid}`));
+
+  const field = body.querySelector<HTMLInputElement>("#record-payment-amount");
+  assert.equal(field?.getAttribute("aria-invalid"), null);
+  act(() => {
+    body
+      .querySelector("#record-payment-form")
+      ?.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+  });
+  await settle();
+  assert.equal(field?.getAttribute("aria-invalid"), "true");
+  assert.ok(
+    Array.from(body.querySelectorAll('[role="alert"]')).some(
+      (alert) => alert.textContent === words.invalidAmount,
+    ),
+  );
 });

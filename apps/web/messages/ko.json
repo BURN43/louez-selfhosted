@@ -190,7 +190,9 @@
       "previous": "이전 페이지",
       "next": "다음 페이지"
     },
-    "sourceCode": "소스 코드(AGPL-3.0)"
+    "sourceCode": "소스 코드(AGPL-3.0)",
+    "discard": "취소",
+    "offlineNotSaved": "네트워크 없음: 아직 저장되지 않았습니다. 이 페이지를 열어 두세요."
   },
   "auth": {
     "login": "로그인",
@@ -1581,7 +1583,19 @@
         "copied": "링크 복사됨",
         "share": "공유"
       },
-      "timezoneConfirmation": "매장의 현지 시간이 맞나요?"
+      "timezoneConfirmation": "매장의 현지 시간이 맞나요?",
+      "phone": {
+        "today": "오늘, {date}",
+        "agenda": "수령 및 반납",
+        "returnWas": "반납 예정: {when}",
+        "pickupWas": "수령 예정: {when}",
+        "takeBack": "반납 받기",
+        "showAll": "모두 보기({count})",
+        "range": "{start} – {end}",
+        "month": "{month} 현재까지",
+        "requests": "{count, plural, other {대기 중인 요청 #건}}",
+        "monthFigures": "입금 {revenue}, {reservations, plural, other {예약 #건}}, {customers, plural, other {신규 고객 #명}}"
+      }
     },
     "products": {
       "title": "대여 품목",
@@ -2416,6 +2430,20 @@
           },
           "blankTitle": "처음부터 시작",
           "blankDescription": "모두 직접 설정"
+        },
+        "imagesPartlyTaken": "사진 {chosen}장 중 {taken}장 추가됨",
+        "phone": {
+          "more": "더보기",
+          "replacePhoto": "사진 바꾸기",
+          "showPhoto": "사진 {position} 보기",
+          "priceFor": "{duration} 요금",
+          "begunDays": "시작된 날의 요금 계산",
+          "begunPeriods": "시작된 기간의 요금 계산",
+          "wholeDay": "하루 전체로",
+          "wholePeriod": "전체 기간으로",
+          "descriptionAndCategories": "설명 및 카테고리",
+          "allPrices": "구간·시즌 요금 및 세금",
+          "example": "예: {duration}에 {price}."
         }
       },
       "deleteConfirm": {
@@ -2558,6 +2586,12 @@
             "required": "온라인 · 필수"
           },
           "manage": "‘고객 정보’에서 관리"
+        },
+        "phone": {
+          "edit": "편집",
+          "figures": "수치",
+          "visible": "{status}, 상점에 표시됨",
+          "hidden": "{status}, 상점에 없음"
         }
       },
       "emptyState": {
@@ -2925,7 +2959,8 @@
           "nothingHeld": "돌려줄 금액 없음",
           "nothingInPart": "부분 반납할 항목이 없습니다",
           "nothingToInvoice": "아직 청구할 항목 없음",
-          "readOnly": "현재 역할로는 이 예약을 변경할 수 없습니다"
+          "readOnly": "현재 역할로는 이 예약을 변경할 수 없습니다",
+          "acceptFirst": "먼저 요청을 수락하세요"
         },
         "money": {
           "rentalTotal": "대여 합계",
@@ -3220,7 +3255,8 @@
         "today": "오늘",
         "thisWeek": "이번주",
         "thisMonth": "이번 달",
-        "overdue": "연체"
+        "overdue": "연체",
+        "upcoming": "오늘부터"
       },
       "actions": {
         "accept": "수락",
@@ -4294,6 +4330,75 @@
         "keepReturn": "유지",
         "cancelSuccess": "반납이 취소되었습니다",
         "maintenanceConflicts": "이미 예약됨: {numbers}에 다른 유닛을 배정하세요. 반납된 유닛은 현재 정비 중입니다."
+      },
+      "phone": {
+        "more": "더보기",
+        "subtitle": "{status}, {detail}",
+        "request": "요청",
+        "received": "{when}에 받음",
+        "pickupAt": "{day} {time} 픽업",
+        "deliveryAt": "{day} {time} 배송",
+        "returnAt": "{day} {time} 반납",
+        "pickup": "픽업",
+        "delivery": "배송",
+        "return": "반납",
+        "collection": "회수",
+        "changeReturnDate": "반납일 변경",
+        "pieces": "{count, plural, other {#개}}",
+        "stay": "{length}, {mode}",
+        "inStore": "매장 픽업",
+        "toAddress": "배송지: {address}",
+        "phoneLabel": "전화",
+        "message": "메시지",
+        "rentalFor": "대여, {length}",
+        "depositRefunded": "보증금, 환불됨",
+        "paysAtPickup": "픽업 시 결제",
+        "stillOpen": "미결제",
+        "rental": "대여 {amount}",
+        "deposit": "보증금 {amount}",
+        "due": "미결제",
+        "depositDue": "미수령, 환불됨",
+        "contract": "대여 계약서",
+        "notSigned": "아직 서명 안 됨",
+        "notSignedRequired": "아직 서명 안 됨, 필수",
+        "sign": "서명",
+        "inspectionDetail": "상태 및 사진",
+        "inspectionRequired": "상태 및 사진, 필수",
+        "beforePickup": "인도 전에",
+        "beforeReturn": "반납 전에",
+        "details": "고객 정보, 메모, 기록",
+        "accept": "수락",
+        "acceptTitle": "이 요청을 수락할까요?",
+        "acceptDescription": "{name} 님의 예약이 확정됩니다.",
+        "identity": "신분증 보기",
+        "identityCheckedBy": "{name} 확인",
+        "undo": "취소",
+        "done": "완료",
+        "doneAt": "{done} · {time}",
+        "depositTaken": "수령됨",
+        "inspectionDone": "기록됨",
+        "identityDetail": "필요하면 운전면허증도"
+      },
+      "identity": {
+        "unchecked": "신분증 미확인",
+        "look": "인도 전에 확인하세요",
+        "confirm": "확인함",
+        "checked": "신분증 확인됨",
+        "undone": "신분증 확인 취소됨",
+        "confirmMenu": "신분증 확인으로 표시",
+        "undo": "신분증 확인 취소"
+      },
+      "days": {
+        "overdueSince": "{day}부터 지연",
+        "earlier": "이전 보기",
+        "later": "이후 보기",
+        "requests": "요청",
+        "stillRequest": "아직 요청",
+        "stillQuote": "아직 견적",
+        "open": "{amount} 미결제",
+        "paid": "결제 완료",
+        "nothingToday": "오늘은 일정이 없습니다.",
+        "nothingAhead": "오늘 이후 일정이 없습니다."
       }
     },
     "customers": {
@@ -5776,7 +5881,11 @@
         "pickupDayUnbilled": "저녁 픽업일 미청구",
         "pickupDayUnbilledCutoff": "픽업 기준 시각",
         "pickupDayUnbilledDescription": "이 시각 이후의 픽업은 당일 요금이 청구되지 않습니다. 대여료는 픽업 다음 날부터 반납일까지 일 단위로 청구됩니다. 장비는 픽업 시점부터 예약된 상태로 유지됩니다. 시간 단위 및 정액 상품에는 적용되지 않습니다.",
-        "pickupDayUnbilledExample": "예: 금요일 {time} 픽업, 일요일 18:00 반납 → 토요일과 일요일 2일 청구."
+        "pickupDayUnbilledExample": "예: 금요일 {time} 픽업, 일요일 18:00 반납 → 토요일과 일요일 2일 청구.",
+        "identityCheck": {
+          "title": "인도 전 신분증 확인",
+          "description": "확정된 예약에 고객 신분증을 확인하는 단계를 추가합니다. 확인한 사람과 시간만 저장되며 사본이나 번호는 저장되지 않습니다."
+        }
       },
       "emailSettings": {
         "title": "이메일",
@@ -6963,7 +7072,19 @@
           "itemsWithIssues": "문제가 있는 항목",
           "summaryItems": "{count,plural,one{# 품목 점검 완료} other{# 품목 점검 완료}}",
           "allGood": "모든 것이 정상입니다",
-          "photos": "사진"
+          "photos": "사진",
+          "photo": "사진",
+          "photoCount": "{count, plural, other {사진 #장}}",
+          "atPickup": "수령 시: {condition}",
+          "phoneTitle": {
+            "departure": "인도 점검표",
+            "return": "반납 점검표"
+          },
+          "tally": {
+            "ok": "{count, plural, other {#개 정상}}",
+            "wear": "마모 {count}개",
+            "damage": "손상 {count}개"
+          }
         },
         "conditions": {
           "excellent": "우수",
@@ -11929,7 +12050,9 @@
     "contractAlreadySigned": "이 계약서는 이미 서명되었습니다.",
     "inspectionAlreadySigned": "이 보고서는 이미 서명되었습니다.",
     "inspectionNotSignable": "점검이 완료된 후에만 이 보고서에 서명할 수 있습니다.",
-    "documentNotFound": "문서를 찾을 수 없습니다."
+    "documentNotFound": "문서를 찾을 수 없습니다.",
+    "identityCheckDisabled": "이 스토어는 신분증을 확인하지 않습니다. 예약 설정에서 켜세요.",
+    "identityCheckNotConfirmed": "인도 전 확정된 예약에서만 가능합니다."
   },
   "welcome": {
     "hello": "Louez에 오신 것을 환영합니다, {name}님",

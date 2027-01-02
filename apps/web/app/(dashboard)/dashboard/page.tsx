@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 
 import { auth } from "@/lib/auth";
-import { getCurrentStore, type StoreWithFullData } from "@/lib/store-context";
+import { getCurrentStore, type StoreWithFullData, hasPermission } from "@/lib/store-context";
 import { getMarketplaceChannelState, getMarketplaceCohortStatus } from "@louez/api/services";
 import { storeHasAgentConnection } from "@louez/api/services/agent-grants";
 import { getReceiptTotals, salesStore, type SalesStore } from "@louez/api/services/sales-analytics";
@@ -364,6 +364,7 @@ interface DashboardContentProps {
   storeSlug: string;
   /** Its favicon, else its logo: the mark beside its address on the home. */
   storeIconUrl: string | null;
+  canWrite: boolean;
   firstName: string;
   day: StoreDay;
   isFromReeent: boolean;
@@ -398,6 +399,7 @@ async function DashboardContent({
   sales,
   storeSlug,
   storeIconUrl,
+  canWrite,
   firstName,
   day,
   isFromReeent,
@@ -516,19 +518,6 @@ async function DashboardContent({
   return (
     <>
       {!isNew && <ReservationsCalendarPrefetch />}
-      {/* The offer of the store's own Stripe account streams in: Stripe never holds the home back. */}
-      {!isDemoStore && (
-        <div className="mb-xl empty:hidden sm:mb-xxl">
-          <Suspense fallback={null}>
-            <StripeMigrationBannerSection store={stripeMigration} />
-          </Suspense>
-        </div>
-      )}
-      {timezoneToConfirm && !isDemoStore && (
-        <div className="mb-xl empty:hidden sm:mb-xxl">
-          <TimezoneConfirmationBanner {...timezoneToConfirm} />
-        </div>
-      )}
       <HomeView
         firstName={firstName}
         timeOfDay={day.timeOfDay}
@@ -549,6 +538,24 @@ async function DashboardContent({
         paymentsSetup={paymentsSetup}
         isFromReeent={isFromReeent}
         nextStep={<HomeNextStep choice={nextSteps} {...nextStepProps} />}
+        notices={
+          <>
+            {/* The offer of the store's own Stripe account streams in: Stripe never holds the home back. */}
+            {!isDemoStore && (
+              <div className="mb-xl empty:hidden sm:mb-xxl">
+                <Suspense fallback={null}>
+                  <StripeMigrationBannerSection store={stripeMigration} />
+                </Suspense>
+              </div>
+            )}
+            {timezoneToConfirm && !isDemoStore && (
+              <div className="mb-xl empty:hidden sm:mb-xxl">
+                <TimezoneConfirmationBanner {...timezoneToConfirm} />
+              </div>
+            )}
+          </>
+        }
+        canWrite={canWrite}
         today={day.todayStart}
         now={day.now}
         showPlaces={showPlaces}
@@ -608,6 +615,7 @@ export default async function DashboardHomePage() {
       storeId={store.id}
       sales={salesStore(store)}
       storeSlug={store.slug}
+      canWrite={hasPermission(store.role, "write")}
       storeIconUrl={store.faviconUrl || store.logoUrl || null}
       firstName={firstName}
       day={getStoreDay(new Date(), settings?.timezone)}

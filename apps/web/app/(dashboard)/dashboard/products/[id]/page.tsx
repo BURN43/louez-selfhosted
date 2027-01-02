@@ -13,7 +13,7 @@ import { getCurrentStore } from "@/lib/store-context";
 
 import { ProductActivityFeed } from "./components/product-activity-feed";
 import { ProductCustomerFieldsCard } from "./components/product-customer-fields-card";
-import { ProductHeader } from "./components/product-header";
+import { ProductDates, ProductHeader } from "./components/product-header";
 import { productPermissions } from "../util.product-permissions";
 import { ProductDetailTabs } from "./components/product-detail-tabs";
 import { HIDE_SECTION_TITLE } from "./components/product-detail-tabs.constants";
@@ -163,6 +163,19 @@ export default async function ProductPage({ params }: ProductPageProps) {
           totalUnits: product.trackUnits ? activeUnitCount : product.quantity,
         });
 
+  const figures = (
+    <ProductStatsSection
+      revenueStats={revenueStats}
+      series={figureSeries}
+      reservationCounts={reservationCounts}
+      utilization={utilization}
+      inventoryDetail={inventoryDetail}
+      stockKind={product.stockKind}
+      currency={currency}
+      layout="line"
+    />
+  );
+
   return (
     <div className="space-y-xl sm:space-y-xxl">
       <DashboardBreadcrumbLabel label={product.name} />
@@ -178,23 +191,18 @@ export default async function ProductPage({ params }: ProductPageProps) {
         storeSlug={store.slug}
         canDelete={productPermissions(store.role).canDelete}
         dates={{ createdAt: product.createdAt, updatedAt: product.updatedAt }}
-        figures={
-          <ProductStatsSection
-            revenueStats={revenueStats}
-            series={figureSeries}
-            reservationCounts={reservationCounts}
-            utilization={utilization}
-            inventoryDetail={inventoryDetail}
-            stockKind={product.stockKind}
-            currency={currency}
-            layout="line"
-          />
-        }
+        figures={figures}
       />
 
       <ProductDetailTabs
         storeId={store.id}
         productId={product.id}
+        figures={
+          <div className="@container/figures flex flex-col gap-xl">
+            {figures}
+            <ProductDates createdAt={product.createdAt} updatedAt={product.updatedAt} />
+          </div>
+        }
         formProps={formProps}
         inventoryCount={inventoryDetail.mode === "tracked" ? inventoryDetail.units.length : 0}
         history={

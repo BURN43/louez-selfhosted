@@ -2189,11 +2189,12 @@ export const manifest: Manifest = {
           "kind": "string",
           "enum": [
             "today",
+            "upcoming",
             "week",
             "month",
             "overdue"
           ],
-          "description": "today: on the store's clock, what starts or ends today and what was picked up or returned today; with an operation, only what starts (departure) or ends (return) today. week (Monday to Sunday) and month: what starts in it, or ends with operation return. overdue: left over from a previous day of the store, a hand-over never recorded (confirmed, its start before today) or a return never recorded (ongoing, its end before today), the figures get_dashboard_stats gives; operation keeps one of the two."
+          "description": "today: on the store's clock, what starts or ends today and what was picked up or returned today; with an operation, only what starts (departure) or ends (return) today. upcoming: what starts or ends today or later; operation keeps the starts or the ends. week (Monday to Sunday) and month: what starts in it, or ends with operation return. overdue: left over from a previous day of the store, a hand-over never recorded (confirmed, its start before today) or a return never recorded (ongoing, its end before today), the figures get_dashboard_stats gives; operation keeps one of the two."
         },
         {
           "name": "operation",
@@ -2203,7 +2204,7 @@ export const manifest: Manifest = {
             "departure",
             "return"
           ],
-          "description": "Narrows `period` to departures (the start) or returns (the end). Without it, today and overdue hold both, week and month read the start."
+          "description": "Narrows `period` to departures (the start) or returns (the end). Without it, today, upcoming and overdue hold both, week and month read the start."
         },
         {
           "name": "paymentMethod",
@@ -3912,7 +3913,7 @@ export const manifest: Manifest = {
       "method": "PATCH",
       "path": "/settings/reservation-rules",
       "summary": "Update Reservation Rules",
-      "description": "Changes how customers book: the booking mode (`payment`: paid online at checkout; `request`: a request the store accepts or declines), whether an unanswered request already holds the stock, the share paid online (10 to 100 percent), the shortest and longest rental, the notice before a rental starts, the buffer after each return (a week at most), whether checkout asks for the customer's address, extensions, whether the contract must be signed before pickup (`contractSignatureMode`), whether the team marks confirmed reservations prepared before pickup (`reservationPreparationEnabled`, off by default), and the unbilled evening pickup (`pickupDayUnbilled`: `{ enabled, cutoffTime }`, `cutoffTime` as `HH:MM` on 24 hours, `null` for off): a new reservation picked up at or after that time and returned on a later day does not bill its pickup day, and is billed per day from the day after pickup through the return day; hourly, half-day and flat-rate products are not affected, the goods stay booked from the pickup, and a reservation keeps the choice made at its creation when the rule changes. It also sets the deposit return deadline (`depositReturnDeadlineDays`): the calendar days after a return within which the store gives back a deposit it collected, 1 to 365, or `null` for none; past it, what is left to give back shows on the reservation and in the inbox (`deposit_return_overdue`), and no payment changes either way. Changing it also needs payments write: refused with `PERMISSION_DENIED` otherwise. Durations are in minutes, a year at most. Send only the fields to change; a request with none is refused with `NOTHING_TO_UPDATE`. Refused with `SETTINGS_INVALID` when the shortest rental would be longer than the longest, and with `STRIPE_REQUIRED` when switching to `payment` while the store's Stripe account does not take charges. A change of the booking mode or of the share paid online asks for a confirmation first (412 `CONFIRMATION_REQUIRED`) on a key that asks for confirmations, with each value before and after in the preview. Returns the rules. `links.dashboard` is the page of these settings in the Louez dashboard; once the store is online, `links.storefront` is its storefront's home.",
+      "description": "Changes how customers book: the booking mode (`payment`: paid online at checkout; `request`: a request the store accepts or declines), whether an unanswered request already holds the stock, the share paid online (10 to 100 percent), the shortest and longest rental, the notice before a rental starts, the buffer after each return (a week at most), whether checkout asks for the customer's address, extensions, whether the contract must be signed before pickup (`contractSignatureMode`), whether the team marks confirmed reservations prepared before pickup (`reservationPreparationEnabled`, off by default), whether it confirms it looked at the customer's identity document (`identityCheckEnabled`, off by default), and the unbilled evening pickup (`pickupDayUnbilled`: `{ enabled, cutoffTime }`, `cutoffTime` as `HH:MM` on 24 hours, `null` for off): a new reservation picked up at or after that time and returned on a later day does not bill its pickup day, and is billed per day from the day after pickup through the return day; hourly, half-day and flat-rate products are not affected, the goods stay booked from the pickup, and a reservation keeps the choice made at its creation when the rule changes. It also sets the deposit return deadline (`depositReturnDeadlineDays`): the calendar days after a return within which the store gives back a deposit it collected, 1 to 365, or `null` for none; past it, what is left to give back shows on the reservation and in the inbox (`deposit_return_overdue`), and no payment changes either way. Changing it also needs payments write: refused with `PERMISSION_DENIED` otherwise. Durations are in minutes, a year at most. Send only the fields to change; a request with none is refused with `NOTHING_TO_UPDATE`. Refused with `SETTINGS_INVALID` when the shortest rental would be longer than the longest, and with `STRIPE_REQUIRED` when switching to `payment` while the store's Stripe account does not take charges. A change of the booking mode or of the share paid online asks for a confirmation first (412 `CONFIRMATION_REQUIRED`) on a key that asks for confirmations, with each value before and after in the preview. Returns the rules. `links.dashboard` is the page of these settings in the Louez dashboard; once the store is online, `links.storefront` is its storefront's home.",
       "pathParams": [],
       "query": [],
       "body": {
@@ -4000,6 +4001,12 @@ export const manifest: Manifest = {
             "flag": "reservation-preparation-enabled",
             "kind": "boolean",
             "description": "Whether the team marks confirmed reservations prepared before pickup (off by default). Turning it off hides the flag and keeps the marks already recorded."
+          },
+          {
+            "name": "identityCheckEnabled",
+            "flag": "identity-check-enabled",
+            "kind": "boolean",
+            "description": "Whether the team confirms, before pickup, that it looked at the customer's identity document (off by default). Only who confirmed it and when is kept, never a copy or a number; it does not block the pickup."
           },
           {
             "name": "cancellationPolicy",

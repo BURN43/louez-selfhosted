@@ -227,6 +227,7 @@ export const toReservationRulesView = (settings: StoreSettings) => ({
   maxExtensionDays: settings.maxExtensionDays ?? null,
   contractSignatureMode: settings.contractSignatureMode ?? DEFAULT_CONTRACT_SIGNATURE_MODE,
   reservationPreparationEnabled: settings.reservationPreparationEnabled ?? false,
+  identityCheckEnabled: settings.identityCheckEnabled ?? false,
   cancellationPolicy: settings.cancellationPolicy
     ? {
         enabled: settings.cancellationPolicy.enabled,
@@ -602,8 +603,7 @@ export async function updateCompany(
       ["country", "timezone", "currency"],
     );
     const notes = [
-      changes.currency &&
-        "Prices, deposits and payments of new reservations use the new currency.",
+      changes.currency && "Prices, deposits and payments of new reservations use the new currency.",
       changes.timezone &&
         `Opening hours stay the same on the store's clock, the upcoming reservations (${await countUpcomingReservations(tx, actor.storeId)}) keep their real moment and show in the new time zone, and no existing price changes.`,
     ].filter(Boolean);

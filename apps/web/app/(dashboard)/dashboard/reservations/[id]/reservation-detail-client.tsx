@@ -16,6 +16,7 @@ import {
   Download,
   Eye,
   FileSignature,
+  IdCard,
   Link2,
   Mail,
   PackageCheck,
@@ -63,6 +64,7 @@ import { useNativeApp } from "@/hooks/use-native-app";
 import { getDashboardReservationBackHref } from "@/lib/dashboard/util.reservation-navigation";
 import { ContractDownloadContext } from "@/lib/document-previews/contract-download-context";
 import { invalidateReservationAll } from "@/lib/orpc/invalidation";
+import { apiErrorKey } from "@/lib/orpc/errors";
 import { orpc } from "@/lib/orpc/react";
 import {
   reservationAnalyticsActions,
@@ -104,6 +106,7 @@ import {
 import { ReservationDocumentsSection } from "./reservation-documents-section";
 import {
   ReservationHeader,
+  ReservationNumber,
   type ReservationMenuEntry,
   type ReservationMenuGroup,
 } from "./reservation-header";
@@ -116,6 +119,11 @@ import {
   useReservationPage,
   type CounterRefundState,
 } from "./reservation-page-context";
+import {
+  ReservationPhoneBar,
+  ReservationPhoneHeader,
+  ReservationPhoneView,
+} from "./reservation-phone-view";
 import { CustomerSection, ReadingSection, WhenSentence } from "./reservation-reading-sections";
 import { SendEmailModal } from "./send-email-modal";
 import { IN_CARD_BUTTON } from "./split-action";
@@ -141,6 +149,11 @@ import {
   type PaymentActionOutcome,
   type PaymentActionRequest,
 } from "./util.payment-action";
+import {
+  identityCheckOf,
+  readIdentityCheck,
+} from "@louez/api/contracts/reservation-identity-check";
+import { readHandoverSettled } from "./util.reservation-phone";
 import { visibleActivity } from "./util.preparation-activity";
 import {
   buildCounterModel,
@@ -185,6 +198,8 @@ interface ReservationDetailClientProps {
   contractSignatureMode?: ContractSignatureMode;
   /** The store marks confirmed reservations prepared (`reservationPreparationEnabled`). */
   preparationEnabled?: boolean;
+  /** The team confirms it looked at the customer's identity document (`identityCheckEnabled`). */
+  identityCheckEnabled?: boolean;
   showStoreLocations: boolean;
   departureInspection: InspectionData | null;
   returnInspection: InspectionData | null;
@@ -300,6 +315,7 @@ function ReservationDetailView({
   inspectionSettings,
   contractSignatureMode = DEFAULT_CONTRACT_SIGNATURE_MODE,
   preparationEnabled = false,
+  identityCheckEnabled = false,
   showStoreLocations,
   departureInspection,
   returnInspection,
@@ -351,6 +367,11 @@ function ReservationDetailView({
   const [itemDetailsOpen, setItemDetailsOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [phoneMenuOpen, setPhoneMenuOpen] = useState(false);
+  // The phone's own page, and the desktop's sections behind its last row. The landing
+  // demos (read-only) keep the one layout their scenes are drawn on.
+  const phonePage = !readOnly;
+  const [phonePageMenuOpen, setPhonePageMenuOpen] = useState(false);
+  const [phoneDetailsOpen, setPhoneDetailsOpen] = useState(false);
   const [unitEditorItemId, setUnitEditorItemId] = useState<string | null>(null);
 
   const requestPaymentAction = (
@@ -566,6 +587,36 @@ function ReservationDetailView({
   // Signed, and for the terms as they stand: a contract changed since asks again.
   const contractSigned = reservation.contract.status === "signed";
 
+  const identityCheck = identityCheckEnabled
+    ? readIdentityCheck<any>(reservation.activity ?? [], reservation.customer?.id ?? null)
+    : null;
+  const identityUnchecked =
+    identityCheckEnabled &&
+    status === "confirmed" &&
+    Boolean(reservation.customer) &&
+    !identityCheck;
+  const identityMutation = useMutation(
+    orpc.dashboard.reservations.setIdentityChecked.mutationOptions({
+      onSuccess: (_result, { checked }) => {
+        toastManager.add({
+          title: t(checked ? "identity.checked" : "identity.undone"),
+          type: "success",
+        });
+      },
+      onError: (error) => {
+        const key = apiErrorKey(error);
+        toastManager.add({
+          title: key && tErrors.has(key) ? tErrors(key) : tErrors("generic"),
+          type: "error",
+        });
+      },
+      onSettled: () => invalidateReservationAll(queryClient, reservationId),
+    }),
+  );
+  const setIdentityChecked = (checked: boolean) => {
+    if (!identityMutation.isPending) identityMutation.mutate({ reservationId, checked });
+  };
+
   // ── Transitions and links ────────────────────────────────────────────────
   const transitions = useReservationTransitions({
     readOnly,
@@ -590,6 +641,7 @@ function ReservationDetailView({
     contractSignatureMode,
     catchUp: isReservationCatchUp(endDate, now),
     preparation,
+    identityUnchecked,
     onPaymentAction: requestPaymentAction,
   });
   const accessLink = useReservationAccessLink(reservationId, status);
@@ -650,6 +702,7 @@ function ReservationDetailView({
       contractSignatureMode,
       preparationEnabled,
       prepared: Boolean(reservation.preparedAt),
+      identityUnchecked,
       inspectable,
       inspectionMode: inspectionSettings.mode,
       hasDepartureInspection: hasDeparture,
@@ -726,16 +779,21 @@ function ReservationDetailView({
    * Accept, or "Accept anyway": the stock is read again first. A shortfall
    * (stock or turnover buffer) always goes through the overbooking dialog, as in
    * prod: booking over the stock is confirmed there, never in one click or by a
-   * shortcut. A stock that freed up accepts plainly.
+   * shortcut. A stock that is free asks once too: a request accepted by a stray
+   * tap had no way back. A quote was already agreed on: it confirms plainly.
    */
   const acceptOrConfirm = async () => {
+    const acceptPlainly = async () => {
+      if (status === "pending") transitions.askToAccept();
+      else await transitions.accept();
+    };
     if (stock?.state !== "short" && stock?.state !== "buffer") {
-      await transitions.accept();
+      await acceptPlainly();
       return;
     }
     const fresh = (await stockQuery.refetch()).data as ConfirmationStockPreview | undefined;
     const decision = acceptStockDecision(fresh);
-    if (decision.kind === "accept") await transitions.accept();
+    if (decision.kind === "accept") await acceptPlainly();
     else transitions.reviewStockShortfalls(decision.refusal);
   };
 
@@ -783,8 +841,12 @@ function ReservationDetailView({
 
   const scrollToSection = (id: string) => {
     if (id === "price-breakdown") window.dispatchEvent(new Event(OPEN_PRICE_BREAKDOWN_EVENT));
+    // On a phone the sections wait behind a row: open them, then go.
+    setPhoneDetailsOpen(true);
     requestAnimationFrame(() =>
-      document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }),
+      requestAnimationFrame(() =>
+        document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }),
+      ),
     );
   };
 
@@ -850,6 +912,15 @@ function ReservationDetailView({
         return;
       case "mark-prepared":
         void transitions.togglePrepared();
+        return;
+      case "check-identity":
+        setIdentityChecked(true);
+        return;
+      case "uncheck-identity":
+        setIdentityChecked(false);
+        return;
+      case "view-contract":
+        downloadContract();
         return;
       case "start-departure-inspection":
         router.push(`/dashboard/reservations/${reservationId}/inspection/departure`);
@@ -924,7 +995,9 @@ function ReservationDetailView({
   const finished = ["completed", "cancelled", "rejected", "declined"].includes(status);
   const readOnlyReason = writes ? undefined : t("counter.disabled.readOnly");
   const noEmail = hasEmail ? undefined : t("counter.disabled.noEmail");
-  const notOnYet = t("counter.disabled.bookingClosed");
+  // A request has no contract yet: say what comes first, not that it is over.
+  const notOnYet =
+    status === "pending" ? t("counter.disabled.acceptFirst") : t("counter.disabled.bookingClosed");
   const noStripe = stripeConfigured ? undefined : t("counter.disabled.connectStripe");
   const signable = status === "confirmed" || status === "ongoing";
   const editEntry: ReservationMenuEntry = {
@@ -1002,6 +1075,17 @@ function ReservationDetailView({
     {
       id: "contract",
       entries: [
+        ...(identityCheckEnabled && status === "confirmed" && reservation.customer
+          ? [
+              {
+                id: "identity-check",
+                icon: <IdCard />,
+                label: t(identityCheck ? "identity.undo" : "identity.confirmMenu"),
+                disabledReason: readOnlyReason,
+                onSelect: () => setIdentityChecked(!identityCheck),
+              },
+            ]
+          : []),
         ...(phone ? [] : [contractEntry]),
         {
           id: "sign-in-store",
@@ -1013,7 +1097,7 @@ function ReservationDetailView({
               ? t("counter.disabled.alreadySigned")
               : signable
                 ? undefined
-                : t("counter.disabled.bookingClosed")),
+                : notOnYet),
           onSelect: transitions.openSignInStore,
         },
         {
@@ -1024,7 +1108,7 @@ function ReservationDetailView({
             readOnlyReason ??
             (contractSigned
               ? t("counter.disabled.alreadySigned")
-              : (noEmail ?? (signable ? undefined : t("counter.disabled.bookingClosed")))),
+              : (noEmail ?? (signable ? undefined : notOnYet))),
           onSelect: () => void transitions.sendSignatureLink(),
         },
         ...(status === "ongoing"
@@ -1225,8 +1309,21 @@ function ReservationDetailView({
   // What the bar's transition really is, read from the counter (not the status).
   const quickStatusAction = model.primary ? BAR_ANALYTICS_ACTION[model.primary.kind] : null;
   const hasBar = writes && (Boolean(model.primary) || quick.showPaymentAction);
+  const hasPhoneBar = phonePage && writes && Boolean(model.primary || model.secondary);
+  // While the customer pays online the request confirms itself: nothing to turn down.
+  const canReject = status === "pending" && !hasOnlinePaymentPending;
+  const captureBarTransition = () => {
+    if (!quickStatusAction) return;
+    captureReservationQuickActionClicked({
+      reservationId,
+      reservationStatus: status,
+      action: quickStatusAction,
+      slot: quick.showPaymentAction ? "secondary" : "primary",
+      properties: { rental_remaining: rentalDue },
+    });
+  };
   // On a phone the bar is the useful one at the counter: it takes the tab bar's place.
-  useHideMobileTabBar(hasBar);
+  useHideMobileTabBar(hasBar || hasPhoneBar);
   const quickViewKey = useRef<string | null>(null);
   useEffect(() => {
     const viewKey = `${status}:${quick.showPaymentAction}`;
@@ -1284,9 +1381,12 @@ function ReservationDetailView({
   const latestActor = shortName(latest?.user?.name);
   const lastLabel = latest
     ? (() => {
-        const event = t.has(`activity.${latest.activityType}`)
-          ? t(`activity.${latest.activityType}`)
-          : t("history");
+        const identity = identityCheckOf(latest);
+        const event = identity
+          ? t(identity.checked ? "identity.checked" : "identity.undone")
+          : t.has(`activity.${latest.activityType}`)
+            ? t(`activity.${latest.activityType}`)
+            : t("history");
         const day = format.day(new Date(latest.createdAt));
         return latestActor
           ? t("counter.lastEvent", { event, name: latestActor, day })
@@ -1313,6 +1413,12 @@ function ReservationDetailView({
         figures,
         invoiceNumber,
         primaryPending,
+        settled: readHandoverSettled({
+          identity: identityCheck,
+          payments,
+          contractSignedAt: contractSigned ? reservation.signedAt : null,
+          inspection: hasDeparture ? departureInspection : null,
+        }),
         shortcuts,
         stripeConfigured,
         runPrimary,
@@ -1325,7 +1431,17 @@ function ReservationDetailView({
       }}
     >
       <div className="@container/detail">
+        {phonePage ? (
+          <ReservationPhoneHeader
+            backHref={backHref}
+            onBack={goBack}
+            menuGroups={buildMenu(true)}
+            menuOpen={phonePageMenuOpen}
+            onMenuOpenChange={setPhonePageMenuOpen}
+          />
+        ) : null}
         <ReservationHeader
+          className={cn(phonePage && "max-md:hidden")}
           reservationId={reservationId}
           reservationNumber={reservation.number}
           reservationSource={reservation.source}
@@ -1360,17 +1476,35 @@ function ReservationDetailView({
           </div>
         ) : null}
 
-        <div className="mt-l flex flex-col gap-xxl @min-[56rem]/detail:grid @min-[56rem]/detail:grid-cols-[minmax(0,1fr)_24rem] @min-[56rem]/detail:items-start @min-[56rem]/detail:gap-x-[calc(var(--space-xxl)*4/3)]">
+        {phonePage ? (
+          <ReservationPhoneView
+            onChangeReturn={canEdit ? edit : undefined}
+            detailsOpen={phoneDetailsOpen}
+            onDetailsOpenChange={setPhoneDetailsOpen}
+          />
+        ) : null}
+
+        <div
+          className={cn(
+            "mt-l flex flex-col gap-xxl @min-[56rem]/detail:grid @min-[56rem]/detail:grid-cols-[minmax(0,1fr)_24rem] @min-[56rem]/detail:items-start @min-[56rem]/detail:gap-x-[calc(var(--space-xxl)*4/3)]",
+            phonePage && !phoneDetailsOpen && "max-md:hidden",
+          )}
+        >
           {/* Reading: when and where, who, the gear, the papers, the story. The
               sentence opens the column: the counter starts level with it. */}
           <div className="flex min-w-0 flex-col gap-xxl">
             {/* The customer opens a section of its own: no hairline above it. */}
             <div className="flex min-w-0 flex-col gap-xl [&>[data-reading-section]]:edge-t-none [&>[data-reading-section]]:pt-zero">
+              {phonePage ? (
+                <div className="md:hidden">
+                  <ReservationNumber as="p" value={reservation.number} />
+                </div>
+              ) : null}
               <WhenSentence showStoreLocations={showStoreLocations} storeName={storeName} />
               <CustomerSection customerNote={customerNote} />
             </div>
             {/* Phone: the counter after the identity, its transition in the bottom bar. */}
-            <div className="@min-[56rem]/detail:hidden">
+            <div className={cn("@min-[56rem]/detail:hidden", phonePage && "max-md:hidden")}>
               <ReservationCounterPanel phone lastLabel={lastLabel} />
             </div>
             <ItemsBlock
@@ -1451,16 +1585,31 @@ function ReservationDetailView({
           </div>
         </div>
 
+        {hasPhoneBar ? (
+          <ReservationPhoneBar
+            onReject={canReject ? transitions.openReject : undefined}
+            onBeforePrimary={captureBarTransition}
+          />
+        ) : null}
         {hasBar ? (
           // Room under the page for the bar, on a phone only.
-          <div aria-hidden className="h-[calc(var(--space-xxl)*4)] @min-[40rem]/detail:hidden" />
+          <div
+            aria-hidden
+            className={cn(
+              "h-[calc(var(--space-xxl)*4)] @min-[40rem]/detail:hidden",
+              phonePage && "max-md:hidden",
+            )}
+          />
         ) : null}
         {hasBar ? (
           <div
             data-phone-bar
             // Pills, and 24px at least under them: once Safari folds its
             // toolbar the bar meets the screen's rounded corners.
-            className="fixed inset-x-0 bottom-0 z-30 edge-t-s border-border bg-background/95 px-xl pt-l pb-[calc(var(--space-l)+max(env(safe-area-inset-bottom,0px),var(--space-l)))] backdrop-blur @min-[40rem]/detail:hidden"
+            className={cn(
+              "fixed inset-x-0 bottom-0 z-30 edge-t-s border-border bg-background/95 px-xl pt-l pb-[calc(var(--space-l)+max(env(safe-area-inset-bottom,0px),var(--space-l)))] backdrop-blur @min-[40rem]/detail:hidden",
+              phonePage && "max-md:hidden",
+            )}
           >
             {/* Two buttons at most, side by side: money owed, then the transition. */}
             <div className="flex gap-s">
@@ -1515,16 +1664,7 @@ function ReservationDetailView({
                     inBar
                     // The partial return is its own button beside it: not twice.
                     without={quick.showPartialReturnAction ? ["partial-return"] : []}
-                    onBeforeMain={() => {
-                      if (!quickStatusAction) return;
-                      captureReservationQuickActionClicked({
-                        reservationId,
-                        reservationStatus: status,
-                        action: quickStatusAction,
-                        slot: quick.showPaymentAction ? "secondary" : "primary",
-                        properties: { rental_remaining: rentalDue },
-                      });
-                    }}
+                    onBeforeMain={captureBarTransition}
                   />
                 </div>
               ) : null}

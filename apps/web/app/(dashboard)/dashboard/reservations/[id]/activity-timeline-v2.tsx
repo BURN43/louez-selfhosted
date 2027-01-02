@@ -22,6 +22,7 @@ import {
   FileText,
   Globe,
   Hourglass,
+  IdCard,
   Link,
   type LucideIcon,
   PackageCheck,
@@ -64,6 +65,7 @@ import {
   refundActivityTitleKey,
   refundActivityView,
 } from "./utils/refund-activity";
+import { identityCheckOf } from "@louez/api/contracts/reservation-identity-check";
 import { deliveryFeeActivityView } from "./util.delivery-fee-activity";
 import { partialReturnActivityView } from "./util.partial-return-activity";
 
@@ -505,6 +507,7 @@ export function ActivityTimelineV2({
     const partialReturn = partialReturnActivityView(activity.activityType, activity.metadata);
     // The delivery fee, when the change moved it or who sets it.
     const deliveryFee = deliveryFeeActivityView(activity.activityType, activity.metadata);
+    const identityCheck = identityCheckOf(activity);
     // Why it is no longer prepared: unmarked by the team, or a change that cleared it.
     const preparationClearedReason =
       activity.activityType === "preparation_cleared"
@@ -526,19 +529,21 @@ export function ActivityTimelineV2({
     // a refund of an online payment by the state Louez knows it in.
     const activityTitle = isDamage
       ? t("payment.damageRecorded")
-      : isSignatureLinkSent
-        ? t("contract.signatureLinkSent")
-        : isPaymentRequest
-          ? t("requestPaymentModal.success")
-          : refundView
-            ? t(refundActivityTitleKey(refundView), { amount: stripeCount })
-            : paymentDisplay.title === "depositReturn"
-              ? t("payment.types.depositReturn")
-              : paymentDisplay.title === "refund"
-                ? t("payment.refundBadge")
-                : paymentDisplay.title === "deleted"
-                  ? t("payment.deleted")
-                  : t(`activity.${activity.activityType}`);
+      : identityCheck
+        ? t(identityCheck.checked ? "identity.checked" : "identity.undone")
+        : isSignatureLinkSent
+          ? t("contract.signatureLinkSent")
+          : isPaymentRequest
+            ? t("requestPaymentModal.success")
+            : refundView
+              ? t(refundActivityTitleKey(refundView), { amount: stripeCount })
+              : paymentDisplay.title === "depositReturn"
+                ? t("payment.types.depositReturn")
+                : paymentDisplay.title === "refund"
+                  ? t("payment.refundBadge")
+                  : paymentDisplay.title === "deleted"
+                    ? t("payment.deleted")
+                    : t(`activity.${activity.activityType}`);
     const paymentTypeLabel =
       !isDamage && activity.activityType === "payment_added" && paymentDisplay.paymentType
         ? t(`payment.types.${paymentDisplay.paymentType}`)
@@ -546,11 +551,13 @@ export function ActivityTimelineV2({
     // The icon says what the event means; the title is not tinted a second time.
     const Icon = isDamage
       ? AlertCircle
-      : isSignatureLinkSent
-        ? Send
-        : isCreationEvent
-          ? sourceIcon(activitySource)
-          : ACTIVITY_ICON[activity.activityType];
+      : identityCheck
+        ? IdCard
+        : isSignatureLinkSent
+          ? Send
+          : isCreationEvent
+            ? sourceIcon(activitySource)
+            : ACTIVITY_ICON[activity.activityType];
     const iconTone =
       ICON_TONE[
         getActivityIconTone(activity.activityType, activity.metadata, {

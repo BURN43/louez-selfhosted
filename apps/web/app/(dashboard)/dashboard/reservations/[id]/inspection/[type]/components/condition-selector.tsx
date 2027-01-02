@@ -127,6 +127,8 @@ interface QuickConditionSelectorProps {
   value: "ok" | "wear" | "damage";
   onChange: (value: "ok" | "wear" | "damage") => void;
   disabled?: boolean;
+  /** On a phone, three wide buttons under the thumb instead of the compact control. */
+  wideOnPhone?: boolean;
 }
 
 const QUICK_CONDITIONS = [
@@ -158,12 +160,17 @@ export function QuickConditionSelector({
   value,
   onChange,
   disabled = false,
+  wideOnPhone = false,
 }: QuickConditionSelectorProps) {
   const t = useTranslations("dashboard.settings.inspection");
 
   return (
     <div
-      className="inline-flex shrink-0 items-center gap-xxs corner-m bg-muted p-xxs"
+      className={cn(
+        "inline-flex shrink-0 items-center gap-xxs corner-m bg-muted p-xxs",
+        wideOnPhone &&
+          "max-md:flex max-md:min-w-0 max-md:flex-[3] max-md:gap-zero max-md:divide-x max-md:divide-foreground/60 max-md:overflow-hidden max-md:corner-s max-md:bg-background max-md:p-zero max-md:shadow-[inset_0_0_0_1px_var(--foreground)]",
+      )}
       role="radiogroup"
       aria-label={t("wizard.condition")}
     >
@@ -185,10 +192,18 @@ export function QuickConditionSelector({
               "transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
               isSelected ? condition.selectedClass : "text-muted-foreground hover:text-foreground",
               disabled && "cursor-not-allowed opacity-50",
+              wideOnPhone && [
+                "max-md:h-16 max-md:min-w-0 max-md:flex-1 max-md:flex-col max-md:justify-center max-md:corner-none max-md:px-xxs max-md:text-body-m max-md:font-semibold max-[22.5rem]:[font-stretch:80%] max-md:focus-visible:ring-inset",
+                isSelected
+                  ? "max-md:bg-foreground max-md:text-background max-md:shadow-none"
+                  : "max-md:text-foreground",
+              ],
             )}
           >
-            <Icon className="size-3.5" />
-            {t(condition.labelKey)}
+            <Icon className={cn("size-3.5", wideOnPhone && "max-md:size-5")} />
+            <span className={cn(wideOnPhone && "max-w-full truncate")}>
+              {t(condition.labelKey)}
+            </span>
           </button>
         );
       })}

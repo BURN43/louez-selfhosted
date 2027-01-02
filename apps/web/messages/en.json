@@ -190,7 +190,9 @@
       "previous": "Previous page",
       "next": "Next page"
     },
-    "sourceCode": "Source code (AGPL-3.0)"
+    "sourceCode": "Source code (AGPL-3.0)",
+    "discard": "Discard",
+    "offlineNotSaved": "No network: not saved yet. Keep this page open."
   },
   "auth": {
     "login": "Log in",
@@ -1581,7 +1583,19 @@
         "copied": "Link copied",
         "share": "Share"
       },
-      "timezoneConfirmation": "Is this your store's local time?"
+      "timezoneConfirmation": "Is this your store's local time?",
+      "phone": {
+        "today": "Today, {date}",
+        "agenda": "Pickup and return",
+        "returnWas": "Return was due {when}",
+        "pickupWas": "Pickup was due {when}",
+        "takeBack": "Take back",
+        "showAll": "Show all {count}",
+        "range": "{start} to {end}",
+        "month": "{month} so far",
+        "requests": "{count, plural, one {# open request} other {# open requests}}",
+        "monthFigures": "{revenue} received, {reservations, plural, one {# booking} other {# bookings}}, {customers, plural, one {# new customer} other {# new customers}}"
+      }
     },
     "products": {
       "title": "Products",
@@ -2416,6 +2430,20 @@
           },
           "blankTitle": "Start from scratch",
           "blankDescription": "Set everything myself"
+        },
+        "imagesPartlyTaken": "{taken} of {chosen} photos added",
+        "phone": {
+          "more": "More",
+          "replacePhoto": "Replace photo",
+          "showPhoto": "Show photo {position}",
+          "priceFor": "Price for {duration}",
+          "begunDays": "Charging started days",
+          "begunPeriods": "Charging started periods",
+          "wholeDay": "As a full day",
+          "wholePeriod": "In full",
+          "descriptionAndCategories": "Description and categories",
+          "allPrices": "Rate tiers, seasons and tax",
+          "example": "Example: {duration} cost {price}."
         }
       },
       "deleteConfirm": {
@@ -2566,6 +2594,12 @@
             "required": "Online · Required"
           },
           "manage": "Manage in Customer record"
+        },
+        "phone": {
+          "edit": "Edit",
+          "figures": "Figures",
+          "visible": "{status}, visible in the shop",
+          "hidden": "{status}, not in the shop"
         }
       },
       "emptyState": {
@@ -2925,7 +2959,8 @@
           "nothingHeld": "Nothing held to give back",
           "nothingInPart": "Nothing left to return in part",
           "nothingToInvoice": "Nothing to invoice yet",
-          "readOnly": "Your role can't change this booking"
+          "readOnly": "Your role can't change this booking",
+          "acceptFirst": "Accept the request first"
         },
         "money": {
           "rentalTotal": "Rental total",
@@ -3227,7 +3262,8 @@
         "today": "Today",
         "thisWeek": "This week",
         "thisMonth": "This month",
-        "overdue": "Overdue"
+        "overdue": "Overdue",
+        "upcoming": "From today"
       },
       "actions": {
         "accept": "Accept",
@@ -4294,6 +4330,75 @@
         "keepReturn": "Keep it",
         "cancelSuccess": "Return cancelled",
         "maintenanceConflicts": "Booked again: give {numbers} another unit, the one that came back is now in maintenance."
+      },
+      "phone": {
+        "more": "More",
+        "subtitle": "{status}, {detail}",
+        "request": "Request",
+        "received": "received {when}",
+        "pickupAt": "pickup {day} at {time}",
+        "deliveryAt": "delivery {day} at {time}",
+        "returnAt": "return {day} at {time}",
+        "pickup": "Pickup",
+        "delivery": "Delivery",
+        "return": "Return",
+        "collection": "Collection",
+        "changeReturnDate": "Change the return date",
+        "pieces": "{count, plural, one {# piece} other {# pieces}}",
+        "stay": "{length}, {mode}",
+        "inStore": "pickup in store",
+        "toAddress": "delivery to {address}",
+        "phoneLabel": "Phone",
+        "message": "Message",
+        "rentalFor": "Rental, {length}",
+        "depositRefunded": "Deposit, refunded",
+        "paysAtPickup": "Pays at pickup",
+        "stillOpen": "Still to pay",
+        "rental": "Rental {amount}",
+        "deposit": "Deposit {amount}",
+        "due": "still open",
+        "depositDue": "still open, refunded",
+        "contract": "Rental contract",
+        "notSigned": "not signed yet",
+        "notSignedRequired": "not signed yet, required",
+        "sign": "Sign",
+        "inspectionDetail": "Condition and photos",
+        "inspectionRequired": "Condition and photos, required",
+        "beforePickup": "Before the handover",
+        "beforeReturn": "Before the return",
+        "details": "Customer details, notes, history",
+        "accept": "Accept",
+        "acceptTitle": "Accept this request?",
+        "acceptDescription": "The booking for {name} is then confirmed.",
+        "identity": "Look at identity document",
+        "identityCheckedBy": "Checked by {name}",
+        "undo": "Undo",
+        "done": "Done",
+        "doneAt": "{done} · {time}",
+        "depositTaken": "Received",
+        "inspectionDone": "Recorded",
+        "identityDetail": "and driving licence if needed"
+      },
+      "identity": {
+        "unchecked": "Identity document not checked",
+        "look": "Look at it before the handover",
+        "confirm": "Checked",
+        "checked": "Identity document checked",
+        "undone": "Identity check undone",
+        "confirmMenu": "Mark identity document checked",
+        "undo": "Undo the identity check"
+      },
+      "days": {
+        "overdueSince": "Overdue since {day}",
+        "earlier": "Show earlier",
+        "later": "Show later",
+        "requests": "Requests",
+        "stillRequest": "still a request",
+        "stillQuote": "still a quote",
+        "open": "{amount} due",
+        "paid": "paid",
+        "nothingToday": "Nothing today.",
+        "nothingAhead": "Nothing from today on."
       }
     },
     "customers": {
@@ -5777,7 +5882,11 @@
         "pickupDayUnbilled": "Unbilled evening pickup",
         "pickupDayUnbilledCutoff": "Pickup from",
         "pickupDayUnbilledDescription": "A pickup from this time is not billed that day: the rental is billed per day, from the day after pickup through the return day. The gear stays booked from pickup. Hourly and flat-rate products are not affected.",
-        "pickupDayUnbilledExample": "Example: pickup Friday at {time}, return Sunday at 18:00 → billed Saturday and Sunday, 2 days."
+        "pickupDayUnbilledExample": "Example: pickup Friday at {time}, return Sunday at 18:00 → billed Saturday and Sunday, 2 days.",
+        "identityCheck": {
+          "title": "Check identity before the handover",
+          "description": "Adds a step to confirmed reservations: your team confirms it looked at the customer's document. Only who did and when is kept, never a copy or a number."
+        }
       },
       "emailSettings": {
         "title": "Emails",
@@ -6964,7 +7073,19 @@
           "itemsWithIssues": "Items with issues",
           "summaryItems": "{count, plural, one {# item inspected} other {# items inspected}}",
           "allGood": "Everything is in order",
-          "photos": "Photos"
+          "photos": "Photos",
+          "photo": "Photo",
+          "photoCount": "{count, plural, one {# photo} other {# photos}}",
+          "atPickup": "At pickup: {condition}",
+          "phoneTitle": {
+            "departure": "Pickup report",
+            "return": "Return report"
+          },
+          "tally": {
+            "ok": "{count, plural, one {# item OK} other {# items OK}}",
+            "wear": "{count} with wear",
+            "damage": "{count} with damage"
+          }
         },
         "conditions": {
           "excellent": "Excellent",
@@ -11929,7 +12050,9 @@
     "contractAlreadySigned": "This contract is already signed.",
     "inspectionAlreadySigned": "This report is already signed.",
     "inspectionNotSignable": "This report can't be signed until the inspection is finished.",
-    "documentNotFound": "Document not found."
+    "documentNotFound": "Document not found.",
+    "identityCheckDisabled": "This store does not check identity documents. Turn it on in the reservation settings.",
+    "identityCheckNotConfirmed": "Only a confirmed reservation, before pickup, can be marked."
   },
   "welcome": {
     "hello": "Welcome to Louez, {name}",

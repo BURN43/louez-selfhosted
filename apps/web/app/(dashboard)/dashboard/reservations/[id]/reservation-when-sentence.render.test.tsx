@@ -111,8 +111,8 @@ const EXPECTED: Record<TestLocale, Array<[title: string, text: string]>> = {
     ["dimanche 6 septembre 2026 à 18:00", "dim. 6 sept. à 18:00"],
   ],
   de: [
-    ["Freitag 4 September 2026 um 09:00", "Fr. 4 Sep. um 09:00"],
-    ["Sonntag 6 September 2026 um 18:00", "So. 6 Sep. um 18:00"],
+    ["Freitag, 4. September 2026 um 09:00", "Fr., 4. Sep. um 09:00"],
+    ["Sonntag, 6. September 2026 um 18:00", "So., 6. Sep. um 18:00"],
   ],
   nl: [
     ["vrijdag 4 september 2026 om 09:00", "vri 4 sep. om 09:00"],

@@ -9,6 +9,7 @@ import type {
   CounterModel,
   CounterMoney,
 } from "./util.reservation-counter";
+import type { HandoverSettled } from "./util.reservation-phone";
 import type { ManualPaymentMethod } from "./util.payment-action";
 import type { PaymentLedgerFocus } from "./unified-payment-section";
 
@@ -34,6 +35,8 @@ export interface ReservationPageContextValue {
   invoiceNumber: string | null;
   /** A status change is running: the transition waits. */
   primaryPending: boolean;
+  /** What of the handover is done, and when. */
+  settled: HandoverSettled;
   shortcuts: ReservationShortcutLabels;
   stripeConfigured: boolean;
   /** Runs the counter's transition. */

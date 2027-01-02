@@ -1,6 +1,6 @@
 "use client";
 
-import type { ChangeEvent } from "react";
+import type { ChangeEvent, ReactNode } from "react";
 import { useState } from "react";
 
 import { ChevronRight, FolderOpen } from "lucide-react";
@@ -8,6 +8,7 @@ import { useTranslations } from "next-intl";
 
 import { Button, Label } from "@louez/ui";
 import { FieldError } from "@louez/ui/components/field";
+import { cn } from "@louez/utils";
 import { AI_ADVISOR_PRODUCT_CONTEXT_MAX_LENGTH } from "@louez/validations";
 
 import { CategoryManagerDrawer } from "@/components/categories/category-manager-drawer";
@@ -15,6 +16,7 @@ import { RichTextEditor } from "@/components/ui/rich-text-editor";
 import { getFieldError } from "@/hooks/form/form-context";
 
 import type { Category, ProductFormComponentApi } from "../types";
+import { ProductPhoneFold } from "./product-phone-fold";
 
 export interface ProductInfoFieldsProps {
   form: ProductFormComponentApi;
@@ -34,6 +36,11 @@ export interface ProductInfoFieldsProps {
    * under each field.
    */
   quietHints?: boolean;
+  /**
+   * The product page on a phone: what comes right after the name, then the
+   * rest (categories, description, video, AI context) behind one row.
+   */
+  phone?: { essentials: ReactNode; video: ReactNode; isOpen: boolean; onToggle: () => void };
 }
 
 export function ProductInfoFields({
@@ -45,13 +52,21 @@ export function ProductInfoFields({
   onNameInputChange,
   leadName = false,
   quietHints = false,
+  phone,
 }: ProductInfoFieldsProps) {
   const t = useTranslations("dashboard.products.form");
   const [categoryManagerOpen, setCategoryManagerOpen] = useState(false);
 
+  const folded = phone && !phone.isOpen ? "max-md:hidden" : undefined;
+
   return (
     <div className="space-y-xxl">
-      <div className="grid items-center gap-xxl sm:grid-cols-2">
+      <div
+        className={cn(
+          "grid items-center gap-xxl",
+          phone ? "max-md:gap-xl md:grid-cols-2" : "sm:grid-cols-2",
+        )}
+      >
         <form.AppField name="name">
           {(field) => (
             <field.Input
@@ -70,9 +85,21 @@ export function ProductInfoFields({
           )}
         </form.AppField>
 
+        {phone ? (
+          <>
+            {phone.essentials}
+            <ProductPhoneFold
+              label={t("phone.descriptionAndCategories")}
+              controls="product-phone-description"
+              open={phone.isOpen}
+              onToggle={phone.onToggle}
+            />
+          </>
+        ) : null}
+
         <form.AppField name="categoryIds">
           {(field) => (
-            <>
+            <div id="product-phone-description" className={cn("min-w-0", folded)}>
               <field.Combobox
                 multiple
                 label={t("categories")}
@@ -113,14 +140,16 @@ export function ProductInfoFields({
                   );
                 }}
               />
-            </>
+            </div>
           )}
         </form.AppField>
       </div>
 
+      {phone?.isOpen ? <div className="md:hidden">{phone.video}</div> : null}
+
       <form.Field name="description">
         {(field) => (
-          <div className="space-y-m">
+          <div className={cn("space-y-m", folded)}>
             <Label id="product-description-label">{t("description")}</Label>
             <RichTextEditor
               ariaLabelledBy="product-description-label"
@@ -145,13 +174,15 @@ export function ProductInfoFields({
       {showAiContext && (
         <form.AppField name="aiContext">
           {(field) => (
-            <field.Textarea
-              label={t("aiContext")}
-              placeholder={t(quietHints ? "create.aiContextPlaceholder" : "aiContextPlaceholder")}
-              description={quietHints ? undefined : t("aiContextHint")}
-              rows={4}
-              maxLength={AI_ADVISOR_PRODUCT_CONTEXT_MAX_LENGTH}
-            />
+            <div className={folded}>
+              <field.Textarea
+                label={t("aiContext")}
+                placeholder={t(quietHints ? "create.aiContextPlaceholder" : "aiContextPlaceholder")}
+                description={quietHints ? undefined : t("aiContextHint")}
+                rows={4}
+                maxLength={AI_ADVISOR_PRODUCT_CONTEXT_MAX_LENGTH}
+              />
+            </div>
           )}
         </form.AppField>
       )}

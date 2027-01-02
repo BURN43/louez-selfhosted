@@ -600,7 +600,7 @@ export const DashboardNotificationsButton = () => {
       </DropdownMenu>
 
       {/* Phones: the bell opens a bottom sheet, within the thumb's reach like
-          the rest of the navigation, its count as on desktop. */}
+          the rest of the navigation, its count in ink like the tab bar's. */}
       <Button
         variant="ghost"
         size="icon-lg"
@@ -620,7 +620,7 @@ export const DashboardNotificationsButton = () => {
             aria-hidden
             size="count"
             variant="notification"
-            className="ring-background absolute top-1 right-1 ring-2"
+            className="ring-background absolute top-1 right-1 bg-foreground text-background ring-2"
           >
             {badge}
           </Badge>

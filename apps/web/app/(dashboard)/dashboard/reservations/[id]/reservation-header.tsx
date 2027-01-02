@@ -88,7 +88,7 @@ const MenuEntry = ({ entry }: { entry: ReservationMenuEntry }) => {
 };
 
 /** The Actions menu: every action, the rare ones included, in five groups. */
-const ReservationActionsMenu = ({
+export const ReservationActionsMenu = ({
   groups,
   open,
   onOpenChange,
@@ -142,14 +142,21 @@ const ReservationActionsMenu = ({
 );
 
 /** The number itself copies it, without its #: a light ground on hover, a toast once copied. */
-const ReservationNumber = ({ value }: { value: string }) => {
+export const ReservationNumber = ({
+  value,
+  as: Tag = "h1",
+}: {
+  value: string;
+  /** On a phone the customer is the title: the number is a line of its own. */
+  as?: "h1" | "p";
+}) => {
   const t = useTranslations("dashboard.reservations");
   const { copy } = useCopyToClipboard({
     onCopy: () => toastManager.add({ title: t("numberCopied"), type: "success" }),
     onError: () => toastManager.add({ title: t("numberCopyError"), type: "error" }),
   });
   return (
-    <h1 className="min-w-0 font-display text-body-xl font-medium tabular-nums wrap-anywhere @min-[40rem]/detail:text-display-xs">
+    <Tag className="min-w-0 font-display text-body-xl font-medium tabular-nums wrap-anywhere @min-[40rem]/detail:text-display-xs">
       <Tooltip>
         <TooltipTrigger
           render={
@@ -165,7 +172,7 @@ const ReservationNumber = ({ value }: { value: string }) => {
         </TooltipTrigger>
         <TooltipContent>{t("copyNumber")}</TooltipContent>
       </Tooltip>
-    </h1>
+    </Tag>
   );
 };
 
@@ -194,6 +201,7 @@ interface ReservationHeaderProps {
   phoneMenuOpen: boolean;
   onPhoneMenuOpenChange: (open: boolean) => void;
   shortcuts: ReservationShortcutLabels;
+  className?: string;
 }
 
 /**
@@ -221,13 +229,14 @@ export function ReservationHeader({
   phoneMenuOpen,
   onPhoneMenuOpenChange,
   shortcuts,
+  className,
 }: ReservationHeaderProps) {
   const t = useTranslations("dashboard.reservations");
   const tCommon = useTranslations("common");
   const backProps = onBack ? { onClick: onBack } : { render: <Link href={backHref} /> };
 
   return (
-    <header>
+    <header className={className}>
       <div className="flex items-center gap-m">
         <Tooltip>
           <TooltipTrigger

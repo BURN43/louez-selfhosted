@@ -167,6 +167,7 @@ export const reservationRulesView = z.object({
   maxExtensionDays: z.number().int().nullable(),
   contractSignatureMode: z.enum(CONTRACT_SIGNATURE_MODES),
   reservationPreparationEnabled: z.boolean(),
+  identityCheckEnabled: z.boolean(),
   cancellationPolicy: cancellationPolicySchema,
   durationRounding: z.enum(DURATION_ROUNDING_MODES),
   /** Unbilled evening pickup; null: off. */
@@ -487,6 +488,12 @@ export const updateReservationRulesInput = z.object({
     .optional()
     .describe(
       "Whether the team marks confirmed reservations prepared before pickup (off by default). Turning it off hides the flag and keeps the marks already recorded.",
+    ),
+  identityCheckEnabled: z
+    .boolean()
+    .optional()
+    .describe(
+      "Whether the team confirms, before pickup, that it looked at the customer's identity document (off by default). Only who confirmed it and when is kept, never a copy or a number; it does not block the pickup.",
     ),
   cancellationPolicy: cancellationPolicySchema
     .optional()

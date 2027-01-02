@@ -11,7 +11,7 @@ test("localizes the connector between a store date and time", () => {
       formatStoreDate(SAMPLE_DATE, "UTC", "SHORT_DATETIME", "de"),
       formatStoreDate(SAMPLE_DATE, "UTC", "SHORT_DATETIME", "fr"),
     ],
-    ["Do. 27 Aug. um 09:00", "jeu. 27 août à 09:00"],
+    ["Do., 27. Aug. um 09:00", "jeu. 27 août à 09:00"],
   );
 });
 
@@ -132,11 +132,11 @@ test("a period's dates read their day of the week in every regional format", () 
     "qui 27 ago 2026",
   ]);
   assert.deepEqual(read("de"), [
-    "Donnerstag 27 August 2026 um 08:30",
-    "Do. 27 Aug. 2026 um 08:30",
-    "Do. 27 Aug. um 08:30",
-    "Donnerstag 27 August 2026",
-    "Do. 27 Aug. 2026",
+    "Donnerstag, 27. August 2026 um 08:30",
+    "Do., 27. Aug. 2026 um 08:30",
+    "Do., 27. Aug. um 08:30",
+    "Donnerstag, 27. August 2026",
+    "Do., 27. Aug. 2026",
   ]);
   assert.deepEqual(read("nl"), [
     "donderdag 27 augustus 2026 om 08:30",
@@ -182,4 +182,13 @@ test("the day of the week is the store's, across the date line", () => {
     "Wed 26 Aug 2026 at 23:30",
   );
   assert.equal(formatStoreDate(TOKYO_MORNING, "UTC", "SHORT_DATETIME", "ja"), "08/26 (水) 23:30");
+});
+
+test("German puts a dot after the day in every date, a caller's own pattern included", () => {
+  assert.equal(formatStoreDate(SAMPLE_DATE, "UTC", "SHORTEST_DATE", "de"), "27. Aug.");
+  assert.equal(
+    formatStoreDate(SAMPLE_DATE, "UTC", "d MMM yyyy HH:mm", "de"),
+    "27. Aug. 2026 09:00",
+  );
+  assert.equal(formatStoreDate(SAMPLE_DATE, "UTC", "d MMM yyyy HH:mm", "fr"), "27 août 2026 09:00");
 });

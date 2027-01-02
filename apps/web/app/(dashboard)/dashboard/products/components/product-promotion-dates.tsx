@@ -26,6 +26,7 @@ import { cn, toStoreDate } from "@louez/utils";
 import { useFormatLocale } from "@/hooks/use-format-locale";
 import { usePricingNow } from "@/hooks/use-pricing-now";
 import { promotionDayToDate } from "@/lib/utils/util.promotion-dates";
+import { localizeDatePattern } from "@/lib/utils/store-date";
 
 type Edge = "start" | "end";
 
@@ -153,7 +154,10 @@ const DateChip = ({
   const formatDay = (value: string) =>
     format(
       promotionDayToDate(value),
-      value.slice(0, 4) === today.slice(0, 4) ? "d MMM" : "d MMM yyyy",
+      localizeDatePattern(
+        value.slice(0, 4) === today.slice(0, 4) ? "d MMM" : "d MMM yyyy",
+        locale.code,
+      ),
       {
         locale,
       },

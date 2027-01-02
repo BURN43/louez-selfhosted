@@ -7,6 +7,8 @@ import { NextIntlClientProvider } from "next-intl";
 
 import type { ProductImageHistory } from "@louez/types";
 
+import { toastManager } from "@louez/ui";
+
 import { useAppForm } from "@/hooks/form/form";
 import { mount, settle } from "@/lib/testing/dom";
 import messages from "@/messages/en.json";
@@ -50,8 +52,9 @@ const HISTORY: ProductImageHistory[] = PHOTOS.map((url) => ({
 let media: ReturnType<UseProductFormMedia>;
 let values: { images: string[]; imageHistory: ProductImageHistory[] };
 
+let photos = PHOTOS;
 const Form = () => {
-  const form = useAppForm({ defaultValues: { images: PHOTOS, imageHistory: HISTORY } });
+  const form = useAppForm({ defaultValues: { images: photos, imageHistory: HISTORY } });
   return (
     <form.Subscribe selector={(state) => state.values}>
       {(current) => <Media form={form as never} current={current} />}
@@ -125,4 +128,28 @@ test("a file that is not a photo changes nothing", async () => {
   await replace(4, "application/pdf");
   assert.equal(uploads, 0);
   assert.deepEqual(values.images, PHOTOS);
+});
+
+test("two photos for one free place: the one taken is said, not dropped in silence", async () => {
+  photos = PHOTOS.slice(0, 4);
+  const toasts: unknown[] = [];
+  const add = mock.method(toastManager, "add", (toast: { title?: unknown }) => {
+    toasts.push(toast.title);
+    return "toast";
+  });
+  render();
+  photos = PHOTOS;
+  const files = ["a", "b"].map(
+    (name) =>
+      new window.File([new Uint8Array([1])], name, { type: "image/png" }) as unknown as File,
+  );
+  await act(async () => {
+    await media.handleImageUpload({
+      target: { files, value: "" },
+    } as unknown as Parameters<typeof media.handleImageUpload>[0]);
+  });
+  for (let tries = 0; tries < 20 && media.cropQueueItems.length === 0; tries += 1) await settle();
+  add.mock.restore();
+  assert.deepEqual(toasts, ["1 of 2 photos added"]);
+  assert.equal(media.cropQueueItems.length, 1);
 });

@@ -6,6 +6,7 @@ import { getTranslations } from "next-intl/server";
 import { Badge } from "@louez/ui";
 import { SettingsRow, SettingsSection } from "@/components/dashboard/settings-section";
 import { getRequestFormatLocale } from "@/lib/i18n/format-locale.server";
+import { localizeDatePattern } from "@/lib/utils/store-date";
 
 import { ChangePasswordDialog } from "./change-password-dialog";
 import { LinkGoogleButton } from "./link-google-button";
@@ -70,7 +71,9 @@ export const SignInMethodsCard = async ({
         description={
           passwordSetAt
             ? t("signIn.passwordSetOn", {
-                date: format(passwordSetAt, "d MMM yyyy", { locale: dateLocale }),
+                date: format(passwordSetAt, localizeDatePattern("d MMM yyyy", dateLocale.code), {
+                  locale: dateLocale,
+                }),
               })
             : t("signIn.passwordNotSet")
         }

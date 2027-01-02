@@ -8,10 +8,14 @@ import { cn } from "@louez/utils";
 
 export type ProductStatus = "active" | "draft" | "archived";
 
-const STATUSES = ["active", "draft", "archived"] as const satisfies readonly ProductStatus[];
+export const PRODUCT_STATUSES = [
+  "active",
+  "draft",
+  "archived",
+] as const satisfies readonly ProductStatus[];
 
 /** Literal keys, so next-intl keeps checking them against `messages/*.json`. */
-const STATUS_COPY = {
+export const PRODUCT_STATUS_COPY = {
   active: { label: "statusActive", description: "statusActiveDescription" },
   draft: { label: "statusDraft", description: "statusDraftDescription" },
   archived: { label: "statusArchived", description: "statusArchivedDescription" },
@@ -30,8 +34,8 @@ const STATUS_DOTS: Record<ProductStatus, string> = {
   archived: "bg-muted-foreground",
 };
 
-const isProductStatus = (value: unknown): value is ProductStatus =>
-  STATUSES.some((status) => status === value);
+export const isProductStatus = (value: unknown): value is ProductStatus =>
+  PRODUCT_STATUSES.some((status) => status === value);
 
 interface ProductStatusSelectProps {
   status: ProductStatus;
@@ -56,7 +60,7 @@ export const ProductStatusSelect = ({
 }: ProductStatusSelectProps) => {
   const t = useTranslations("dashboard.products");
   const tForm = useTranslations("dashboard.products.form");
-  const label = tForm(STATUS_COPY[status].label);
+  const label = tForm(PRODUCT_STATUS_COPY[status].label);
 
   return (
     <Menu>
@@ -82,7 +86,7 @@ export const ProductStatusSelect = ({
             if (isProductStatus(value) && value !== status) onStatusChange(value);
           }}
         >
-          {STATUSES.map((option) => (
+          {PRODUCT_STATUSES.map((option) => (
             <MenuRadioItem key={option} value={option} closeOnClick className="items-start py-m">
               <span className="flex items-start gap-l">
                 <span
@@ -90,9 +94,9 @@ export const ProductStatusSelect = ({
                   className={cn("mt-s size-2 shrink-0 corner-full", STATUS_DOTS[option])}
                 />
                 <span className="flex min-w-0 flex-col gap-xxs">
-                  <span className="text-body-m">{tForm(STATUS_COPY[option].label)}</span>
+                  <span className="text-body-m">{tForm(PRODUCT_STATUS_COPY[option].label)}</span>
                   <span className="text-muted-foreground text-body-s font-regular">
-                    {tForm(STATUS_COPY[option].description)}
+                    {tForm(PRODUCT_STATUS_COPY[option].description)}
                   </span>
                 </span>
               </span>

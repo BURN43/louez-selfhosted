@@ -62,6 +62,7 @@ const reservationRulesSchema = z.object({
   requireCustomerAddress: z.boolean(),
   contractSignatureMode: z.enum(CONTRACT_SIGNATURE_MODES),
   reservationPreparationEnabled: z.boolean(),
+  identityCheckEnabled: z.boolean(),
   cancellationPolicy: cancellationPolicySchema,
   durationRounding: durationRoundingSchema,
   pickupDayUnbilled: z.object({ enabled: z.boolean(), cutoffTime: pickupCutoffTimeSchema }),
@@ -109,6 +110,7 @@ export const ReservationRulesForm = ({
       requireCustomerAddress: settings?.requireCustomerAddress ?? false,
       contractSignatureMode: settings?.contractSignatureMode ?? DEFAULT_CONTRACT_SIGNATURE_MODE,
       reservationPreparationEnabled: settings?.reservationPreparationEnabled ?? false,
+      identityCheckEnabled: settings?.identityCheckEnabled ?? false,
       cancellationPolicy: settings?.cancellationPolicy
         ? {
             enabled: settings.cancellationPolicy.enabled,
@@ -205,6 +207,15 @@ export const ReservationRulesForm = ({
                 />
               )}
             </form.Field>
+            <form.AppField name="identityCheckEnabled">
+              {(field) => (
+                <field.Switch
+                  variant="row"
+                  label={t("reservationSettings.identityCheck.title")}
+                  description={t("reservationSettings.identityCheck.description")}
+                />
+              )}
+            </form.AppField>
             <form.AppField name="reservationPreparationEnabled">
               {(field) => (
                 <field.Switch

@@ -33,6 +33,7 @@ export const ListFiltersDrawer = ({
   onReset,
   resetLabel,
   applyLabel,
+  triggerClassName,
   children,
 }: {
   /** The trigger's and the sheet's name (« Filtres »). */
@@ -43,6 +44,7 @@ export const ListFiltersDrawer = ({
   onReset: () => void;
   resetLabel: string;
   applyLabel: string;
+  triggerClassName?: string;
   children: ReactNode;
 }) => (
   <Drawer position="bottom">
@@ -50,7 +52,11 @@ export const ListFiltersDrawer = ({
       render={
         <Button
           variant="outline"
-          className={cn("h-11 shrink-0 px-l", activeCount > 0 && ACTIVE_FILTER_CONTROL)}
+          className={cn(
+            "h-11 shrink-0 px-l",
+            activeCount > 0 && ACTIVE_FILTER_CONTROL,
+            triggerClassName,
+          )}
         />
       }
     >

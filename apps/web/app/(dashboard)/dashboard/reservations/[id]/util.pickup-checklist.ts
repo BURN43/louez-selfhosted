@@ -14,6 +14,8 @@ export interface PickupChecklistInput {
    * warning only, as it is often prepared at the counter.
    */
   notPrepared?: boolean;
+  /** The store checks identity documents and nobody confirmed this customer's: a warning only. */
+  identityUnchecked?: boolean;
   /** Ended long ago (`isReservationCatchUp`): a signature the store requires warns, and no longer blocks. */
   catchUp?: boolean;
 }
@@ -28,6 +30,8 @@ export interface PickupChecklist {
   contract: { shown: boolean; done: boolean; warned: boolean; blocking: boolean };
   /** `warned`: the store tracks preparation and this one is not marked prepared. */
   preparation: { warned: boolean };
+  /** `warned`: the store checks identity documents and this one was not confirmed. */
+  identity: { warned: boolean };
   /** Something the pickup dialog warns about is still to settle. */
   hasWarnings: boolean;
   /** The dialog's "Je comprends et souhaite continuer…" box is needed. */
@@ -50,6 +54,7 @@ export const getPickupChecklist = ({
   contractSigned,
   contractSignatureMode,
   notPrepared = false,
+  identityUnchecked = false,
   catchUp = false,
 }: PickupChecklistInput): PickupChecklist => {
   const rentalRemaining = Math.max(0, toHundredths(rentalAmount) - toHundredths(rentalPaid)) / 100;
@@ -78,8 +83,14 @@ export const getPickupChecklist = ({
       blocking: contractBlocking,
     },
     preparation: { warned: notPrepared },
-    hasWarnings: rentalWarned || depositWarned || contractWarned || notPrepared,
+    identity: { warned: identityUnchecked },
+    hasWarnings:
+      rentalWarned || depositWarned || contractWarned || notPrepared || identityUnchecked,
     needsAcknowledgement:
-      rentalWarned || depositWarned || notPrepared || (contractWarned && !contractBlocking),
+      rentalWarned ||
+      depositWarned ||
+      notPrepared ||
+      identityUnchecked ||
+      (contractWarned && !contractBlocking),
   };
 };

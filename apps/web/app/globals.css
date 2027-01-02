@@ -18,6 +18,7 @@
 @import "../graphical/generated/aliases.css";
 @import "./styles/dashboard-theme.css";
 @import "./styles/storefront.css";
+@import "./styles/dashboard-phone.css";
 @import "./styles/native-app.css";
 
 @keyframes ai-glow {
@@ -404,11 +405,11 @@
  */
 @media (max-width: 767px) {
   :root:has([data-mobile-tabbar]) {
-    --dashboard-tabbar-h: calc(5.25rem + max(env(safe-area-inset-bottom, 0px), 10px));
+    --dashboard-tabbar-h: calc(4rem + env(safe-area-inset-bottom, 0px));
   }
 
-  /* The tab bar floats over the scroll area: bars that stick to its bottom
-     edge (form actions, inspection wizard) stop above the island instead. One
+  /* The tab bar covers the scroll area: bars that stick to its bottom
+     edge (form actions, inspection wizard) stop above it instead. One
      that runs under it by its own padding (`data-under-tab-bar`) stays put. */
   :root:has([data-mobile-tabbar])
     [data-dashboard-content]

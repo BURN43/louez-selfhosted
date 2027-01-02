@@ -348,6 +348,12 @@ export const capabilities = [
     migrated: true,
   },
   {
+    id: "reservations.setIdentityChecked",
+    sources: [procedure("reservations", "setIdentityChecked")],
+    kind: "write",
+    plan: { lot: "2a" },
+  },
+  {
     id: "ui.globalSearch",
     sources: [procedure("search", "global")],
     kind: "read",

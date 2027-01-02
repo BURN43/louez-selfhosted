@@ -14,6 +14,7 @@ import type { RouterClient } from "@orpc/server";
 import type { BaseContext } from "../../context";
 import type { ApiEvent } from "../../platform/ports";
 
+import { readIdentityCheck } from "../../contracts/reservation-identity-check";
 import { createMemoryStorage } from "../../platform/memory-storage";
 import { createTestNewStores } from "../../platform/test-new-stores";
 import { createTestUrls } from "../../platform/test-urls";
@@ -56,6 +57,7 @@ mock.module("@louez/auth", {
 const OWNER = "rp_owner_user_000001";
 const STORE = "rp_store_a_000000001";
 const OTHER_STORE = "rp_store_b_000000001";
+const STRANGER = "rp_stranger_00000001";
 const CUSTOMER = "rp_customer_00000001";
 const OTHER_CUSTOMER = "rp_customer_00000002";
 
@@ -115,9 +117,10 @@ describe("reservation preparation (database)", { skip: skipWithoutTestDatabase()
     ({ dashboardReservationsRouter: reservationsRouter } = await import("./reservations"));
     ({ dashboardSettingsRouter: settingsRouter } = await import("./settings"));
 
-    await louezDb.db
-      .insert(louezDb.users)
-      .values({ id: OWNER, email: "owner@rp.test", name: "Olive Owner" });
+    await louezDb.db.insert(louezDb.users).values([
+      { id: OWNER, email: "owner@rp.test", name: "Olive Owner" },
+      { id: STRANGER, email: "stranger@rp.test", name: "Sam Stranger" },
+    ]);
     await louezDb.db.insert(louezDb.stores).values([
       { id: STORE, userId: OWNER, name: "A store", slug: "rp-store-a", settings },
       { id: OTHER_STORE, userId: OWNER, name: "B store", slug: "rp-store-b", settings: preparing },
@@ -169,10 +172,10 @@ describe("reservation preparation (database)", { skip: skipWithoutTestDatabase()
       .set({ settings: value })
       .where(orm.eq(louezDb.stores.id, STORE));
 
-  function session(store = STORE): BaseContext {
+  function session(store = STORE, user = OWNER): BaseContext {
     return {
       headers: new Headers({
-        [SESSION_HEADER]: OWNER,
+        [SESSION_HEADER]: user,
         cookie: `louez_active_store=${store}`,
       }),
       transport: "rpc",
@@ -326,6 +329,64 @@ describe("reservation preparation (database)", { skip: skipWithoutTestDatabase()
       .update(louezDb.reservations)
       .set({ preparedAt: new Date("2030-05-31T08:00:00Z"), preparedBy: OWNER })
       .where(orm.eq(louezDb.reservations.id, id));
+
+  // --- The identity check ---------------------------------------------------
+
+  test("identity check: who and when in the history, undone by a second entry, nothing twice", async () => {
+    const { id } = await reservation("confirmed");
+    const client = reservationsClient(session());
+    await setSettings(settings);
+    await rejects(
+      client.setIdentityChecked({ reservationId: id, checked: true }),
+      "IDENTITY_CHECK_DISABLED",
+    );
+    await setSettings({ ...settings, identityCheckEnabled: true });
+    const stands = async () => {
+      const read = await client.get({ id });
+      return readIdentityCheck(read.activity, CUSTOMER);
+    };
+    const set = (checked: boolean) => client.setIdentityChecked({ reservationId: id, checked });
+
+    assert.deepEqual(await set(true), { changed: true });
+    assert.deepEqual(await set(true), { changed: false });
+    const check = await stands();
+    assert.ok(check?.user?.name);
+    // Given to another customer, it asks again.
+    const read = await client.get({ id });
+    assert.equal(readIdentityCheck(read.activity, OTHER_CUSTOMER), null);
+    // Within the same second: the last one still stands.
+    assert.deepEqual(await set(false), { changed: true });
+    assert.equal(await stands(), null);
+    assert.deepEqual(await set(true), { changed: true });
+    assert.ok(await stands());
+
+    const rows = await louezDb.db
+      .select({
+        userId: louezDb.reservationActivity.userId,
+        metadata: louezDb.reservationActivity.metadata,
+      })
+      .from(louezDb.reservationActivity)
+      .where(orm.eq(louezDb.reservationActivity.reservationId, id));
+    assert.equal(rows.length, 3);
+    for (const row of rows) {
+      assert.equal(row.userId, OWNER);
+      assert.deepEqual(Object.keys(row.metadata ?? {}), ["identityCheck"]);
+    }
+  });
+
+  test("identity check: refused to a stranger and a key, in another store and once it is out", async () => {
+    await setSettings({ ...settings, identityCheckEnabled: true });
+    const { id } = await reservation("confirmed");
+    const check = (context: BaseContext, reservationId: string) =>
+      reservationsClient(context).setIdentityChecked({ reservationId, checked: true });
+    await rejects(check(session(STORE, STRANGER), id), "NO_STORE_ACCESS");
+    await rejects(check(await apiKey(), id), "SESSION_ONLY");
+    const other = await reservation("confirmed", { store: OTHER_STORE });
+    await rejects(check(session(), other.id), "RESERVATION_NOT_FOUND");
+    const out = await reservation("ongoing");
+    await rejects(check(session(), out.id), "IDENTITY_CHECK_NOT_CONFIRMED");
+    assert.equal((await rowOf(id)).status, "confirmed");
+  });
 
   // --- The store's setting --------------------------------------------------
 

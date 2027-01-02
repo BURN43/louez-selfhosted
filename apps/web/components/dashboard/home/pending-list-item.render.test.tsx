@@ -38,7 +38,8 @@ const reservation: PendingHomeReservation = {
   createdAt: new Date("2026-11-30T09:00:00.000Z"),
   urgency: null,
   totalAmount: "1250.50",
-  customer: { firstName: "Ada", lastName: "Lovelace" },
+  status: "pending",
+  customer: { firstName: "Ada", lastName: "Lovelace", email: "ada@example.test" },
   items: [{ id: "item", product: { name: "Kayak" } }],
 };
 

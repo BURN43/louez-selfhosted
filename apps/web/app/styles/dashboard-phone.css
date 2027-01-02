@@ -1,0 +1,24 @@
+/* The back office on a phone, below `md`: Archivo like the storefront, and
+   pages that bring their own header (`data-phone-page`). Scoped to the
+   dashboard's root, so the sign-in, the landing demos and the storefront
+   never read a line of it. */
+@media (max-width: 47.99rem) {
+  /* On the root: what is portalled to <body> reads the same face. CJK keeps the
+     system's own. */
+  :root:has([data-dashboard-root]):not(:lang(zh)):not(:lang(ja)):not(:lang(ko)) {
+    --font-body: "Archivo", "Inter Variable", "Inter Variable Fallback", sans-serif;
+    --font-display: var(--font-body);
+  }
+
+  :root:has([data-dashboard-root]) .theme-lagon [data-phone-page] :is(h1, h2),
+  .theme-lagon [data-phone-title] {
+    font-weight: 750;
+    font-stretch: 112%;
+    letter-spacing: -0.005em;
+  }
+
+  /* The page says where it is and how to go back: one header, not two. */
+  [data-dashboard-root]:has([data-phone-page]) [data-dashboard-header] {
+    display: none;
+  }
+}

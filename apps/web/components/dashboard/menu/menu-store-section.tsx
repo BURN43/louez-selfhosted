@@ -1,5 +1,6 @@
 "use client";
 
+import { Share2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { OpenInNewIcon, StoreLineIcon } from "@louez/ui/icons";
@@ -9,16 +10,19 @@ import { GroupedListSection } from "@/components/dashboard/shared/grouped-list-s
 import { StoreSwitcher } from "@/components/dashboard/store-switcher";
 import { useStorefrontEntry } from "@/components/dashboard/use-storefront-entry";
 import { useDashboardSidebarData } from "@/contexts/dashboard-sidebar-data-context";
+import { useStoreShare } from "@/contexts/store-share-context";
 
 /**
  * The sidebar's store card as the Menu's first group: the store you work in
  * (its switcher: other stores, a new one, the public page's links and its
- * copy), then its public page, opened in a new tab.
+ * copy), then its public page, opened in a new tab, and the sheet that shares it.
  */
 export const MenuStoreSection = () => {
   const t = useTranslations("dashboard.navigation");
+  const tShop = useTranslations("dashboard.home.shop");
   const { stores, currentStoreId, storeSlug, marketplaceListingUrl, isFromReeent } =
     useDashboardSidebarData();
+  const share = useStoreShare();
   const storefront = useStorefrontEntry({ storeSlug, marketplaceListingUrl, isFromReeent });
 
   return (
@@ -49,6 +53,11 @@ export const MenuStoreSection = () => {
               </span>
             )}
           </span>
+        </GroupedListRow>
+      )}
+      {share.url && (
+        <GroupedListRow render={<button type="button" onClick={share.open} />} icon={Share2}>
+          {tShop("share")}
         </GroupedListRow>
       )}
     </GroupedListSection>

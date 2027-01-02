@@ -4,7 +4,14 @@ import Link from "next/link";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import { useTranslations } from "next-intl";
-import { ArrowLeft, Copy, ExternalLink, MoreHorizontal, Trash2 } from "lucide-react";
+import {
+  ArrowLeft,
+  Copy,
+  EllipsisVertical,
+  ExternalLink,
+  MoreHorizontal,
+  Trash2,
+} from "lucide-react";
 
 import {
   Badge,
@@ -12,6 +19,8 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@louez/ui";
@@ -22,8 +31,10 @@ import {
   DetailHeaderLeading,
   DetailHeaderTitle,
 } from "@louez/ui/components/page-header";
+import { cn } from "@louez/utils";
 
 import { nativeBackLinkProps } from "@/components/native/util.native-back";
+import { PhonePageHeader } from "@/components/dashboard/phone/phone-page-header";
 import { ProductImage } from "@/components/product/product-image";
 import { useFormatLocale } from "@/hooks/use-format-locale";
 import { useStoreTimezone } from "@/contexts/store-context";
@@ -31,7 +42,12 @@ import { formatWrittenDate } from "@/lib/utils/store-date";
 
 import { useProductActions } from "../hooks/use-product-actions";
 import { ProductActionDialogs } from "./product-action-dialogs";
-import { ProductStatusSelect } from "./product-status-select";
+import {
+  isProductStatus,
+  PRODUCT_STATUS_COPY,
+  PRODUCT_STATUSES,
+  ProductStatusSelect,
+} from "./product-status-select";
 import { useProductStatusChange } from "./use-product-status-change";
 
 /**
@@ -62,6 +78,35 @@ function useIsScrolledOut(ref: React.RefObject<HTMLElement | null>) {
 
   return isScrolledOut;
 }
+
+/** When the product was created and last changed: a quiet line. */
+export const ProductDates = ({
+  createdAt,
+  updatedAt,
+  className,
+}: {
+  createdAt: Date;
+  updatedAt: Date;
+  className?: string;
+}) => {
+  const tDetail = useTranslations("dashboard.products.detail");
+  const { intl: formatLocale } = useFormatLocale();
+  const timezone = useStoreTimezone();
+  return (
+    // Each date stays whole: a narrow screen breaks the line at the dot.
+    <p className={cn("text-body-s text-muted-foreground", className)}>
+      <span className="whitespace-nowrap">
+        {tDetail("quickFacts.createdAt")}{" "}
+        {formatWrittenDate(createdAt, timezone, "day", formatLocale)}
+      </span>
+      {" · "}
+      <span className="whitespace-nowrap">
+        {tDetail("quickFacts.updatedAt")}{" "}
+        {formatWrittenDate(updatedAt, timezone, "day", formatLocale)}
+      </span>
+    </p>
+  );
+};
 
 interface ProductHeaderProps {
   product: {
@@ -101,9 +146,8 @@ export const ProductHeader = ({
   const headerRef = useRef<HTMLDivElement>(null);
   const t = useTranslations("dashboard.products");
   const tDetail = useTranslations("dashboard.products.detail");
+  const tForm = useTranslations("dashboard.products.form");
   const tCommon = useTranslations("common");
-  const { intl: formatLocale } = useFormatLocale();
-  const timezone = useStoreTimezone();
 
   const actions = useProductActions({ readOnly, canDelete });
   const { status, changeStatus, isChanging } = useProductStatusChange(actions, product);
@@ -152,14 +196,109 @@ export const ProductHeader = ({
     </DropdownMenu>
   );
 
+  const statusCopy = PRODUCT_STATUS_COPY[status];
+  // A demo's page shows the product without editing it: it keeps the wide
+  // header, smaller. The real one has the phone's own.
+  const wide = readOnly ? undefined : "max-md:hidden";
+
   return (
     <>
+      {readOnly ? null : (
+        <div className="mb-zero md:hidden">
+          <PhonePageHeader
+            back={
+              <Button
+                variant="ghost"
+                size="icon"
+                touch
+                aria-label={tCommon("back")}
+                className="-ms-m shrink-0"
+                render={<Link href="/dashboard/products" {...nativeBackLinkProps} />}
+              >
+                <ArrowLeft />
+              </Button>
+            }
+            title={product.name}
+            subtitle={tDetail(status === "active" ? "phone.visible" : "phone.hidden", {
+              status: tForm(statusCopy.label),
+            })}
+            action={
+              <DropdownMenu>
+                <DropdownMenuTrigger
+                  render={
+                    <Button
+                      variant="ghost"
+                      touch
+                      className="-me-m shrink-0 px-m in-[.theme-lagon]:px-m in-[.theme-lagon]:font-semibold"
+                      disabled={actions.isLoading}
+                      data-attr="product.phone-more"
+                    />
+                  }
+                >
+                  {tForm("phone.more")}
+                  <EllipsisVertical data-slot="icon" />
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-64">
+                  {storefrontHref && (
+                    <DropdownMenuItem
+                      render={<a href={storefrontHref} target="_blank" rel="noopener noreferrer" />}
+                    >
+                      <ExternalLink />
+                      {tDetail("viewOnStorefront")}
+                    </DropdownMenuItem>
+                  )}
+                  <DropdownMenuItem onClick={() => actions.handleDuplicate(productForActions)}>
+                    <Copy />
+                    {t("duplicate")}
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuRadioGroup
+                    value={status}
+                    onValueChange={(value) => {
+                      if (isProductStatus(value) && value !== status) changeStatus(value);
+                    }}
+                  >
+                    {PRODUCT_STATUSES.map((option) => (
+                      <DropdownMenuRadioItem
+                        key={option}
+                        value={option}
+                        disabled={isChanging}
+                        closeOnClick
+                      >
+                        {tForm(PRODUCT_STATUS_COPY[option].label)}
+                      </DropdownMenuRadioItem>
+                    ))}
+                  </DropdownMenuRadioGroup>
+                  {canDelete && (
+                    <>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem
+                        variant="destructive"
+                        onClick={() => actions.requestDelete(productForActions)}
+                      >
+                        <Trash2 />
+                        {tCommon("delete")}
+                      </DropdownMenuItem>
+                    </>
+                  )}
+                </DropdownMenuContent>
+              </DropdownMenu>
+            }
+          />
+        </div>
+      )}
+
       {/* Compact sticky bar. The wrapper is zero-height and sticks to the top
           of the dashboard scroll area (under the sticky header on a phone,
           where the document scrolls); negative margins cancel the layout
           padding so the bar spans the full content width, flush with the top.
           `z-40` keeps it above the timeline's own sticky header (`z-30`). */}
-      <div className="sticky top-0 z-40 -mx-(--dashboard-gutter) -mt-(--dashboard-gutter) h-0 max-md:top-14">
+      <div
+        className={cn(
+          "sticky top-0 z-40 -mx-(--dashboard-gutter) -mt-(--dashboard-gutter) h-0 max-md:top-14",
+          wide,
+        )}
+      >
         {/* A div, not the primitive's header: the page's own header is the
             landmark. Its h2 keeps the page's single h1. */}
         <DetailHeader
@@ -199,7 +338,10 @@ export const ProductHeader = ({
           dissolves into it (`contents`). */}
       <div
         ref={headerRef}
-        className="flex flex-col gap-l sm:grid sm:grid-cols-[auto_auto_minmax(0,1fr)_auto] sm:items-center sm:gap-x-l sm:gap-y-l"
+        className={cn(
+          "flex flex-col gap-l sm:grid sm:grid-cols-[auto_auto_minmax(0,1fr)_auto] sm:items-center sm:gap-x-l sm:gap-y-l",
+          wide,
+        )}
       >
         <div className="flex min-w-0 items-start gap-m sm:contents">
           <Button
@@ -271,20 +413,7 @@ export const ProductHeader = ({
                 {actionsMenu("size-11")}
               </div>
             </div>
-            {dates ? (
-              // Each date stays whole: a narrow screen breaks the line at the dot.
-              <p className="mt-xxs text-body-s text-muted-foreground">
-                <span className="whitespace-nowrap">
-                  {tDetail("quickFacts.createdAt")}{" "}
-                  {formatWrittenDate(dates.createdAt, timezone, "day", formatLocale)}
-                </span>
-                {" · "}
-                <span className="whitespace-nowrap">
-                  {tDetail("quickFacts.updatedAt")}{" "}
-                  {formatWrittenDate(dates.updatedAt, timezone, "day", formatLocale)}
-                </span>
-              </p>
-            ) : null}
+            {dates ? <ProductDates {...dates} className="mt-xxs" /> : null}
           </div>
         </div>
 
@@ -319,7 +448,9 @@ export const ProductHeader = ({
         ) : null}
       </div>
 
-      {figures ? <div className="@container/figures edge-t-s pt-l sm:hidden">{figures}</div> : null}
+      {figures && readOnly ? (
+        <div className="@container/figures edge-t-s pt-l sm:hidden">{figures}</div>
+      ) : null}
 
       {!readOnly && (
         <ProductActionDialogs actions={actions} deleteRedirectTo="/dashboard/products" />

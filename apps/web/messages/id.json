@@ -190,7 +190,9 @@
       "previous": "Halaman sebelumnya",
       "next": "Halaman berikutnya"
     },
-    "sourceCode": "Kode sumber (AGPL-3.0)"
+    "sourceCode": "Kode sumber (AGPL-3.0)",
+    "discard": "Buang",
+    "offlineNotSaved": "Tidak ada jaringan: belum tersimpan. Biarkan halaman ini terbuka."
   },
   "auth": {
     "login": "Masuk",
@@ -1581,7 +1583,19 @@
         "copied": "Tautan disalin",
         "share": "Bagikan"
       },
-      "timezoneConfirmation": "Apakah ini waktu setempat toko Anda?"
+      "timezoneConfirmation": "Apakah ini waktu setempat toko Anda?",
+      "phone": {
+        "today": "Hari ini, {date}",
+        "agenda": "Pengambilan dan pengembalian",
+        "returnWas": "Seharusnya kembali {when}",
+        "pickupWas": "Seharusnya diambil {when}",
+        "takeBack": "Terima kembali",
+        "showAll": "Lihat semua ({count})",
+        "range": "{start} – {end}",
+        "month": "{month} sejauh ini",
+        "requests": "{count, plural, other {# permintaan terbuka}}",
+        "monthFigures": "{revenue} diterima, {reservations, plural, other {# reservasi}}, {customers, plural, other {# pelanggan baru}}"
+      }
     },
     "products": {
       "title": "Produk",
@@ -2416,6 +2430,20 @@
           },
           "blankTitle": "Mulai dari nol",
           "blankDescription": "Atur semuanya sendiri"
+        },
+        "imagesPartlyTaken": "{taken} dari {chosen} foto ditambahkan",
+        "phone": {
+          "more": "Lainnya",
+          "replacePhoto": "Ganti foto",
+          "showPhoto": "Tampilkan foto {position}",
+          "priceFor": "Harga untuk {duration}",
+          "begunDays": "Tagihan hari yang dimulai",
+          "begunPeriods": "Tagihan periode yang dimulai",
+          "wholeDay": "Sebagai satu hari",
+          "wholePeriod": "Penuh",
+          "descriptionAndCategories": "Deskripsi dan kategori",
+          "allPrices": "Tarif bertingkat, musim, dan pajak",
+          "example": "Contoh: {duration} seharga {price}."
         }
       },
       "deleteConfirm": {
@@ -2558,6 +2586,12 @@
             "required": "Online · Wajib"
           },
           "manage": "Kelola di Data pelanggan"
+        },
+        "phone": {
+          "edit": "Ubah",
+          "figures": "Angka",
+          "visible": "{status}, terlihat di toko",
+          "hidden": "{status}, tidak ada di toko"
         }
       },
       "emptyState": {
@@ -2925,7 +2959,8 @@
           "nothingHeld": "Tidak ada yang perlu dikembalikan",
           "nothingInPart": "Tidak ada lagi yang bisa dikembalikan sebagian",
           "nothingToInvoice": "Belum ada yang perlu ditagih",
-          "readOnly": "Peran Anda tidak dapat mengubah reservasi ini"
+          "readOnly": "Peran Anda tidak dapat mengubah reservasi ini",
+          "acceptFirst": "Terima permintaannya dulu"
         },
         "money": {
           "rentalTotal": "Total sewa",
@@ -3220,7 +3255,8 @@
         "today": "Hari ini",
         "thisWeek": "Minggu ini",
         "thisMonth": "Bulan ini",
-        "overdue": "Terlambat"
+        "overdue": "Terlambat",
+        "upcoming": "Mulai hari ini"
       },
       "actions": {
         "accept": "Terima",
@@ -4294,6 +4330,75 @@
         "keepReturn": "Biarkan",
         "cancelSuccess": "Pengembalian dibatalkan",
         "maintenanceConflicts": "Sudah dipesan: tetapkan unit lain untuk {numbers}, unit yang dikembalikan kini dalam perawatan."
+      },
+      "phone": {
+        "more": "Lainnya",
+        "subtitle": "{status}, {detail}",
+        "request": "Permintaan",
+        "received": "diterima {when}",
+        "pickupAt": "pengambilan {day} pukul {time}",
+        "deliveryAt": "pengantaran {day} pukul {time}",
+        "returnAt": "pengembalian {day} pukul {time}",
+        "pickup": "Pengambilan",
+        "delivery": "Pengantaran",
+        "return": "Pengembalian",
+        "collection": "Penjemputan",
+        "changeReturnDate": "Ubah tanggal pengembalian",
+        "pieces": "{count, plural, other {# unit}}",
+        "stay": "{length}, {mode}",
+        "inStore": "ambil di toko",
+        "toAddress": "antar ke {address}",
+        "phoneLabel": "Telepon",
+        "message": "Pesan",
+        "rentalFor": "Sewa, {length}",
+        "depositRefunded": "Deposit, dikembalikan",
+        "paysAtPickup": "Bayar saat ambil",
+        "stillOpen": "Belum dibayar",
+        "rental": "Sewa {amount}",
+        "deposit": "Deposit {amount}",
+        "due": "belum dibayar",
+        "depositDue": "belum diterima, dikembalikan",
+        "contract": "Kontrak sewa",
+        "notSigned": "belum ditandatangani",
+        "notSignedRequired": "belum ditandatangani, wajib",
+        "sign": "Tanda tangan",
+        "inspectionDetail": "Kondisi dan foto",
+        "inspectionRequired": "Kondisi dan foto, wajib",
+        "beforePickup": "Sebelum serah terima",
+        "beforeReturn": "Sebelum pengembalian",
+        "details": "Data pelanggan, catatan, riwayat",
+        "accept": "Terima",
+        "acceptTitle": "Terima permintaan ini?",
+        "acceptDescription": "Pemesanan untuk {name} akan dikonfirmasi.",
+        "identity": "Lihat identitas",
+        "identityCheckedBy": "Diperiksa oleh {name}",
+        "undo": "Batalkan",
+        "done": "Selesai",
+        "doneAt": "{done} · {time}",
+        "depositTaken": "Diterima",
+        "inspectionDone": "Tercatat",
+        "identityDetail": "dan SIM bila perlu"
+      },
+      "identity": {
+        "unchecked": "Identitas belum diperiksa",
+        "look": "Lihat sebelum serah terima",
+        "confirm": "Sudah diperiksa",
+        "checked": "Identitas diperiksa",
+        "undone": "Pemeriksaan identitas dibatalkan",
+        "confirmMenu": "Tandai identitas sudah diperiksa",
+        "undo": "Batalkan pemeriksaan identitas"
+      },
+      "days": {
+        "overdueSince": "Terlambat sejak {day}",
+        "earlier": "Lihat sebelumnya",
+        "later": "Lihat berikutnya",
+        "requests": "Permintaan",
+        "stillRequest": "masih permintaan",
+        "stillQuote": "masih penawaran",
+        "open": "{amount} belum dibayar",
+        "paid": "lunas",
+        "nothingToday": "Tidak ada untuk hari ini.",
+        "nothingAhead": "Tidak ada mulai hari ini."
       }
     },
     "customers": {
@@ -5776,7 +5881,11 @@
         "pickupDayUnbilled": "Pengambilan sore tidak ditagih",
         "pickupDayUnbilledCutoff": "Pengambilan mulai",
         "pickupDayUnbilledDescription": "Pengambilan mulai jam ini tidak ditagih pada hari itu: sewa ditagih per hari, dari hari setelah pengambilan hingga hari pengembalian. Perlengkapan tetap dipesan sejak pengambilan. Produk per jam dan bertarif tetap tidak terpengaruh.",
-        "pickupDayUnbilledExample": "Contoh: ambil Jumat pukul {time}, kembali Minggu pukul 18:00 → ditagih Sabtu dan Minggu, 2 hari."
+        "pickupDayUnbilledExample": "Contoh: ambil Jumat pukul {time}, kembali Minggu pukul 18:00 → ditagih Sabtu dan Minggu, 2 hari.",
+        "identityCheck": {
+          "title": "Periksa identitas sebelum serah terima",
+          "description": "Menambah langkah pada reservasi terkonfirmasi: tim Anda memastikan telah melihat identitas pelanggan. Hanya siapa dan kapan yang disimpan, tanpa salinan atau nomor."
+        }
       },
       "emailSettings": {
         "title": "Email",
@@ -6963,7 +7072,19 @@
           "itemsWithIssues": "Item yang bermasalah",
           "summaryItems": "{count,plural,one{# barang diperiksa} other{# barang diperiksa}}",
           "allGood": "Semuanya beres",
-          "photos": "Foto"
+          "photos": "Foto",
+          "photo": "Foto",
+          "photoCount": "{count, plural, other {# foto}}",
+          "atPickup": "Saat diambil: {condition}",
+          "phoneTitle": {
+            "departure": "Laporan pengambilan",
+            "return": "Laporan pengembalian"
+          },
+          "tally": {
+            "ok": "{count, plural, other {# barang OK}}",
+            "wear": "{count} aus",
+            "damage": "{count} rusak"
+          }
         },
         "conditions": {
           "excellent": "Luar biasa",
@@ -11929,7 +12050,9 @@
     "contractAlreadySigned": "Kontrak ini sudah ditandatangani.",
     "inspectionAlreadySigned": "Laporan ini sudah ditandatangani.",
     "inspectionNotSignable": "Laporan ini baru dapat ditandatangani setelah inspeksi selesai.",
-    "documentNotFound": "Dokumen tidak ditemukan."
+    "documentNotFound": "Dokumen tidak ditemukan.",
+    "identityCheckDisabled": "Toko ini tidak memeriksa identitas. Aktifkan di pengaturan reservasi.",
+    "identityCheckNotConfirmed": "Hanya untuk reservasi terkonfirmasi sebelum serah terima."
   },
   "welcome": {
     "hello": "Selamat datang di Louez, {name}",

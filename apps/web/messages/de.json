@@ -190,7 +190,9 @@
       "previous": "Vorherige Seite",
       "next": "Nächste Seite"
     },
-    "sourceCode": "Quellcode (AGPL-3.0)"
+    "sourceCode": "Quellcode (AGPL-3.0)",
+    "discard": "Verwerfen",
+    "offlineNotSaved": "Kein Netz: noch nicht gespeichert. Lassen Sie die Seite offen."
   },
   "auth": {
     "login": "Anmelden",
@@ -377,7 +379,7 @@
   "invitation": {
     "inviteToJoin": "{name} lädt Sie ein, dem Team beizutreten",
     "readyToJoin": "Sie sind angemeldet und bereit, dem {storeName}-Team beizutreten.",
-    "accessDescription": "Durch Annahme erhalten Sie Zugriff auf das Dashboard zur Verwaltung von Reservierungen, Produkten und Kunden.",
+    "accessDescription": "Durch Annahme erhalten Sie Zugriff auf das Dashboard zur Verwaltung von Buchungen, Produkten und Kunden.",
     "loginRequired": "Melden Sie sich an oder erstellen Sie ein Konto mit dieser E-Mail-Adresse, um die Einladung anzunehmen.",
     "emailMismatchTitle": "E-Mail stimmt nicht überein",
     "emailMismatchDescription": "Diese Einladung wurde an {invitedEmail} gesendet, aber Sie sind als {currentEmail} angemeldet.",
@@ -485,7 +487,7 @@
           "incoming": "Eingehender Anruf…",
           "onLine": "Im Gespräch · {duration}",
           "ended": "Anruf beendet",
-          "booking": "Neue Reservierung · Samstag",
+          "booking": "Neue Buchung · Samstag",
           "sms": "Zusammenfassung per SMS an den Kunden gesendet",
           "toConfirm": "Zu bestätigen"
         }
@@ -588,17 +590,17 @@
         },
         "voice": {
           "title": "Sprachagent",
-          "description": "Ein KI-Sprachagent, der Ihre Telefonleitung beantwortet — er informiert Ihre Kunden und nimmt Reservierungen entgegen, in der Sprache Ihrer Wahl."
+          "description": "Ein KI-Sprachagent, der Ihre Telefonleitung beantwortet — er informiert Ihre Kunden und nimmt Buchungen entgegen, in der Sprache Ihrer Wahl."
         },
         "conversations": {
           "title": "Kundengespräche",
-          "description": "Sehen Sie, was Kunden den Berater gefragt haben und welche Gespräche zu einer Reservierung geführt haben"
+          "description": "Sehen Sie, was Kunden den Berater gefragt haben und welche Gespräche zu einer Buchung geführt haben"
         }
       },
       "intro": {
         "advisor": {
           "title": "Ein Berater, der jeden Besucher Ihres Shops empfängt",
-          "description": "Er beantwortet Fragen, empfiehlt die passende Miete und begleitet bis zur Reservierung.",
+          "description": "Er beantwortet Fragen, empfiehlt die passende Miete und begleitet bis zur Buchung.",
           "cta": "Berater aktivieren",
           "ctaHint": "KI-Guthaben wird pro Gespräch verbraucht",
           "steps": {
@@ -622,7 +624,7 @@
         },
         "voice": {
           "title": "Nie wieder ein unbeantworteter Anruf",
-          "description": "Der Sprachagent nimmt auf Ihrer Leitung ab, informiert Ihre Kunden und nimmt ihre Reservierungen auf, in der Sprache Ihrer Wahl.",
+          "description": "Der Sprachagent nimmt auf Ihrer Leitung ab, informiert Ihre Kunden und nimmt ihre Buchungen auf, in der Sprache Ihrer Wahl.",
           "steps": {
             "number": {
               "title": "Nummer wählen",
@@ -667,38 +669,38 @@
     },
     "title": "Dashboard",
     "notifications": {
-      "newReservation": "Neue Reservierung #{number}",
-      "newReservationDescription": "Eine neue Reservierungsanfrage ist eingegangen"
+      "newReservation": "Neue Buchung #{number}",
+      "newReservationDescription": "Eine neue Buchungsanfrage ist eingegangen"
     },
     "reservationGate": {
-      "pausedTitle": "Neue Reservierungen sind pausiert",
+      "pausedTitle": "Neue Buchungen sind pausiert",
       "pausedDescription": "Kunden können nicht online buchen, und neue Bestätigungen warten, bis die Abrechnung des Shops auf dem neuesten Stand ist.",
       "noticeTitle": "Die Abrechnung braucht Ihre Aufmerksamkeit",
-      "noticeDescription": "Prüfen Sie die Abrechnung des Shops, um weiter Reservierungen anzunehmen.",
+      "noticeDescription": "Prüfen Sie die Abrechnung des Shops, um weiter Buchungen anzunehmen.",
       "manageBilling": "Rechnungen verwalten",
       "paused": {
         "payment_method_required": {
-          "title": "Reservierungen pausiert: keine Zahlungskarte hinterlegt",
-          "description": "Ohne Karte für die Louez-Abrechnung können Kunden nicht online buchen und neue Reservierungen nicht bestätigt werden.",
+          "title": "Buchungen pausiert: keine Zahlungskarte hinterlegt",
+          "description": "Ohne Karte für die Louez-Abrechnung können Kunden nicht online buchen und neue Buchungen nicht bestätigt werden.",
           "action": "Karte hinzufügen"
         },
         "payment_overdue": {
-          "title": "Reservierungen pausiert: eine Louez-Zahlung ist fehlgeschlagen",
-          "description": "Solange die überfälligen Gebühren nicht bezahlt sind, können Kunden nicht online buchen und neue Reservierungen nicht bestätigt werden.",
+          "title": "Buchungen pausiert: eine Louez-Zahlung ist fehlgeschlagen",
+          "description": "Solange die überfälligen Gebühren nicht bezahlt sind, können Kunden nicht online buchen und neue Buchungen nicht bestätigt werden.",
           "action": "Gebühren bezahlen"
         },
         "balance_limit_reached": {
-          "title": "Reservierungen pausiert: Limit offener Gebühren erreicht",
-          "description": "Ihre offenen Louez-Gebühren haben das Limit für Shops ohne Karte erreicht. Fügen Sie eine Karte hinzu, um sie zu bezahlen und wieder Reservierungen anzunehmen.",
+          "title": "Buchungen pausiert: Limit offener Gebühren erreicht",
+          "description": "Ihre offenen Louez-Gebühren haben das Limit für Shops ohne Karte erreicht. Fügen Sie eine Karte hinzu, um sie zu bezahlen und wieder Buchungen anzunehmen.",
           "action": "Karte hinzufügen"
         },
         "suspended": {
-          "title": "Reservierungen pausiert: Abrechnung gesperrt",
-          "description": "Die Abrechnung dieses Shops ist gesperrt. Kontaktieren Sie Louez, um wieder Reservierungen anzunehmen.",
+          "title": "Buchungen pausiert: Abrechnung gesperrt",
+          "description": "Die Abrechnung dieses Shops ist gesperrt. Kontaktieren Sie Louez, um wieder Buchungen anzunehmen.",
           "action": "Abrechnung ansehen"
         }
       },
-      "storefrontDescription": "Kunden sehen, dass der Shop gerade keine Online-Reservierungen annimmt.",
+      "storefrontDescription": "Kunden sehen, dass der Shop gerade keine Online-Buchungen annimmt.",
       "openDashboard": "Zum Dashboard"
     },
     "pendingAlert": {
@@ -755,7 +757,7 @@
       "viewOnReeent": "Meine reeent-Seite ansehen",
       "openStorefront": "Meine Website",
       "openReeentListing": "Meine reeent-Seite",
-      "newReservation": "Neue Reservierung",
+      "newReservation": "Neue Buchung",
       "reservationLimitReached": "Limit erreicht",
       "help": "Hilfe",
       "feedback": "Hilfe und Feedback",
@@ -773,8 +775,8 @@
         "toggleTheme": "Zwischen hellem und dunklem Design wechseln",
         "sidebar": "Seitenleiste ein- oder ausblenden",
         "search": "Suche fokussieren",
-        "createReservation": "Reservierung erstellen",
-        "goToReservations": "Zu Reservierungen wechseln",
+        "createReservation": "Buchung erstellen",
+        "goToReservations": "Zu Buchungen wechseln",
         "goToCalendar": "Zum Kalender wechseln",
         "save": "Aktives Formular speichern"
       }
@@ -850,7 +852,7 @@
       "cancelInvitationConfirmDescription": "Der versendete Link funktioniert dann nicht mehr. Sie können diese Person später erneut einladen.",
       "actionsFor": "Aktionen für {name}",
       "removeConfirmTitle": "{name} aus dem Team entfernen?",
-      "removeConfirmDescription": "Diese Person verliert sofort den Zugriff auf den Shop: Kunden, Reservierungen und Zahlungen. Sie können sie später erneut einladen."
+      "removeConfirmDescription": "Diese Person verliert sofort den Zugriff auf den Shop: Kunden, Buchungen und Zahlungen. Sie können sie später erneut einladen."
     },
     "referrals": {
       "title": "Empfehlungen",
@@ -858,8 +860,8 @@
       "stats": {
         "totalReferrals": "Empfehlungen gesamt",
         "qualified": "Qualifizierte Empfehlungen",
-        "freeReservationsEarned": "Verdiente Reservierungen",
-        "remainingTitle": "Ihre Gratis-Reservierungen",
+        "freeReservationsEarned": "Verdiente Buchungen",
+        "remainingTitle": "Ihre Gratis-Buchungen",
         "earnedCredit": "Verdientes Guthaben",
         "valueEarned": "≈ {value} gespart",
         "valueRemaining": "Willkommen + Empfehlungen · ≈ {value} Ersparnis"
@@ -904,7 +906,7 @@
         }
       },
       "widget": {
-        "title": "Gratis-Reservierungen",
+        "title": "Gratis-Buchungen",
         "cta": "Empfehlen & mehr verdienen →",
         "creditTitle": "Empfehlungen",
         "creditCta": "Rechnungsguthaben erhalten"
@@ -914,9 +916,9 @@
         "title": "So funktionieren Empfehlungen",
         "step1": "Teilen Sie Ihren Einladungslink mit anderen Vermietern.",
         "step2": "Ihr Geworbener erstellt seinen Louez-Shop über Ihren Link.",
-        "step3": "Sobald Ihr Geworbener seinen ersten Online-Verkauf von mindestens {minAmount} tätigt, erhalten Sie {count} Gratis-Reservierungen.",
+        "step3": "Sobald Ihr Geworbener seinen ersten Online-Verkauf von mindestens {minAmount} tätigt, erhalten Sie {count} Gratis-Buchungen.",
         "step3InvoiceCredit": "Sobald Ihr Geworbener seinen ersten Online-Verkauf von mindestens {minAmount} tätigt, erhalten Sie ein Guthaben auf Ihrer nächsten Louez-Rechnung.",
-        "note": "Nur online bezahlte Verkäufe (Karte/Stripe) schalten die Prämie frei — manuelle oder Barzahlungen zählen nicht. Gratis-Reservierungen sind Vermietungen ohne Louez-Provision."
+        "note": "Nur online bezahlte Verkäufe (Karte/Stripe) schalten die Prämie frei — manuelle oder Barzahlungen zählen nicht. Gratis-Buchungen sind Vermietungen ohne Louez-Provision."
       }
     },
     "sms": {
@@ -1198,10 +1200,10 @@
       "aiConversations": "Kundengespräche",
       "aiAdvisor": "Online-Berater",
       "aiVoice": "Sprachagent",
-      "home": "Startseite",
+      "home": "Start",
       "products": "Produkte",
       "inventory": "Inventar",
-      "reservations": "Reservierungen",
+      "reservations": "Buchungen",
       "customers": "Kunden",
       "calendar": "Kalender",
       "categories": "Kategorien",
@@ -1240,7 +1242,7 @@
       "goToAStore": "Zu einem Shop wechseln",
       "stats": {
         "totalRevenue": "Gesamtumsatz",
-        "reservations": "Reservierungen",
+        "reservations": "Buchungen",
         "pending": "ausstehend",
         "customers": "Kunden",
         "newCustomers": "neu",
@@ -1270,7 +1272,7 @@
       },
       "empty": {
         "title": "Noch keine Daten",
-        "description": "Statistiken erscheinen, sobald Ihre Shops Reservierungen haben."
+        "description": "Statistiken erscheinen, sobald Ihre Shops Buchungen haben."
       },
       "locked": {
         "title": "Konsolidierte Multi-Shop-Übersicht",
@@ -1303,7 +1305,7 @@
         "cta": {
           "addFirstProduct": "Mein erstes Produkt hinzufügen",
           "handleRequests": "Anfragen bearbeiten ({count})",
-          "addReservation": "Neue Reservierung"
+          "addReservation": "Neue Buchung"
         }
       },
       "reeentStripe": {
@@ -1319,22 +1321,22 @@
           "configureStore": "Shop konfigurieren",
           "addFirstProduct": "Erstes Produkt hinzufügen",
           "connectStripe": "Online-Zahlungen aktivieren",
-          "firstReservation": "Erste Reservierung erhalten",
+          "firstReservation": "Erste Buchung erhalten",
           "firstCompleted": "Erste Vermietung abschließen"
         },
         "descriptions": {
           "addFirstProduct": "Fügen Sie Ihr erstes Produkt hinzu, damit Kunden buchen können.",
           "connectStripe": "Verbinden Sie Stripe, um Kartenzahlungen bei der Buchung zu akzeptieren.",
           "connectStripeReeent": "Solange Stripe nicht aktiv ist, ist Ihr Shop auf reeent nicht sichtbar. Verbinden Sie Stripe, um veröffentlicht zu werden und Kartenzahlungen zu akzeptieren.",
-          "firstReservation": "Teilen Sie Ihren Shop mit Kunden oder erstellen Sie eine Reservierung manuell.",
-          "firstCompleted": "Sobald die Vermietung zurückgegeben wurde, markieren Sie die Reservierung als abgeschlossen."
+          "firstReservation": "Teilen Sie Ihren Shop mit Kunden oder erstellen Sie eine Buchung manuell.",
+          "firstCompleted": "Sobald die Vermietung zurückgegeben wurde, markieren Sie die Buchung als abgeschlossen."
         },
         "start": "Starten",
         "addProductHint": "Fügen Sie Ihr erstes Produkt hinzu, damit Kunden buchen können.",
         "addFirstProduct": "Produkt hinzufügen",
-        "shareHint": "Teilen Sie Ihren Shop, um Ihre ersten Reservierungen zu erhalten.",
+        "shareHint": "Teilen Sie Ihren Shop, um Ihre ersten Buchungen zu erhalten.",
         "viewStore": "Meinen Shop ansehen",
-        "createReservation": "Reservierung erstellen",
+        "createReservation": "Buchung erstellen",
         "connectStripe": "Stripe verbinden"
       },
       "stats": {
@@ -1345,7 +1347,7 @@
         "todaysReturns": "Heutige Rückgaben",
         "pendingRequests": "Ausstehende Anfragen",
         "monthlyRevenue": "Monatliche Einnahmen",
-        "totalReservations": "Reservierungen",
+        "totalReservations": "Buchungen",
         "toDeliver": "zu übergeben",
         "toRecover": "abzuholen",
         "toProcess": "Zu bearbeiten",
@@ -1354,9 +1356,9 @@
       },
       "activity": {
         "departures": "Heutige Abholungen",
-        "departuresDescription": "Heute zu übergebende Reservierungen",
+        "departuresDescription": "Heute zu übergebende Buchungen",
         "returns": "Heutige Rückgaben",
-        "returnsDescription": "Heute abzuholende Reservierungen",
+        "returnsDescription": "Heute abzuholende Buchungen",
         "noDepartures": "Keine Übergaben heute geplant",
         "noReturns": "Keine Rückgaben heute geplant",
         "noActivityTitle": "Ruhiger Tag",
@@ -1367,7 +1369,7 @@
       },
       "pending": {
         "title": "Ausstehende Anfragen",
-        "description": "Reservierungen, die Ihre Genehmigung erfordern",
+        "description": "Buchungen, die Ihre Genehmigung erfordern",
         "empty": "Keine ausstehenden Anfragen",
         "urgency": {
           "past": "Datum verstrichen",
@@ -1505,7 +1507,7 @@
         "lateDays": "{count} T.",
         "groupedNotReturned": "{count, plural, one {# verspätete Rückgabe} other {# verspätete Rückgaben}}",
         "groupedToConfirm": "{count, plural, one {# Übergabe zu bestätigen} other {# Übergaben zu bestätigen}}",
-        "compact": "{count, plural, one {# Reservierung zu klären} other {# Reservierungen zu klären}}",
+        "compact": "{count, plural, one {# Buchung zu klären} other {# Buchungen zu klären}}",
         "oldestReturn": "die älteste {relative}",
         "oldestDeparture": "die älteste {relative}",
         "oldestMixed": "die älteste {relative}",
@@ -1581,7 +1583,19 @@
         "copied": "Link kopiert",
         "share": "Teilen"
       },
-      "timezoneConfirmation": "Ist das die Ortszeit Ihres Geschäfts?"
+      "timezoneConfirmation": "Ist das die Ortszeit Ihres Geschäfts?",
+      "phone": {
+        "today": "Heute, {date}",
+        "agenda": "Abholung und Rückgabe",
+        "returnWas": "Rückgabe war {when}",
+        "pickupWas": "Abholung war {when}",
+        "takeBack": "Zurücknehmen",
+        "showAll": "Alle {count} anzeigen",
+        "range": "{start} bis {end}",
+        "month": "{month} bisher",
+        "requests": "{count, plural, one {# offene Anfrage} other {# offene Anfragen}}",
+        "monthFigures": "{revenue} eingenommen, {reservations, plural, one {# Buchung} other {# Buchungen}}, {customers, plural, one {# neuer Kunde} other {# neue Kunden}}"
+      }
     },
     "products": {
       "title": "Produkte",
@@ -1934,8 +1948,8 @@
         "stockKindUntrackedDescription": "Keine Menge zu verwalten. Datums- und Buchungsregeln gelten.",
         "untrackedStockHelp": "Es wird keine Menge verfolgt oder begrenzt. Datums- und Buchungsregeln gelten weiterhin.",
         "stockKindChangeBlockedTitle": "Bestandsart gesperrt",
-        "stockKindChangeBlocked": "Dieses Produkt ist in den folgenden Reservierungen enthalten. Stornieren oder beenden Sie sie, bevor Sie die Bestandsart ändern.",
-        "stockKindBlockingReservation": "Reservierung #{number}",
+        "stockKindChangeBlocked": "Dieses Produkt ist in den folgenden Buchungen enthalten. Stornieren oder beenden Sie sie, bevor Sie die Bestandsart ändern.",
+        "stockKindBlockingReservation": "Buchung #{number}",
         "publication": "Veröffentlichung",
         "statusActive": "Aktiv",
         "statusActiveDescription": "Im Shop sichtbar",
@@ -1965,14 +1979,14 @@
         "fixedPrice": "Pauschalpreis",
         "fixedPriceDescription": "Wird einmal pro Artikel berechnet, unabhängig von der Mietdauer.",
         "fixedPriceLabel": "Pauschale",
-        "baseRate": "Base rate",
-        "baseRateDescription": "Most expensive rate per minute used as pricing baseline.",
-        "additionalRates": "Additional rates",
-        "additionalRatesDescription": "Define alternative periods with cheaper effective rates.",
-        "addRate": "Add rate",
-        "rateReduction": "Reduction (%)",
-        "computedReduction": "Computed reduction",
-        "noRatesYet": "No additional rates configured",
+        "baseRate": "Grundpreis",
+        "baseRateDescription": "Der höchste Preis je Minute, Grundlage der Preisberechnung.",
+        "additionalRates": "Weitere Tarife",
+        "additionalRatesDescription": "Legen Sie weitere Zeiträume mit günstigerem Preis fest.",
+        "addRate": "Tarif hinzufügen",
+        "rateReduction": "Nachlass (%)",
+        "computedReduction": "Berechneter Nachlass",
+        "noRatesYet": "Keine weiteren Tarife angelegt",
         "pricingModeLabel": "Preismodus",
         "pricingModeHelp": "Wählen Sie, ob dieses Produkt andere Preise als der Shop verwendet",
         "pricingModeInherit": "Vom Shop übernehmen",
@@ -2047,7 +2061,7 @@
           "bulkGenerate": "Generieren",
           "bulkPreview": "Vorschau",
           "deleteConfirm": "Diese Einheit löschen",
-          "deleteWarning": "Diese Einheit ist derzeit einer aktiven Reservierung zugeordnet und kann nicht entfernt werden.",
+          "deleteWarning": "Diese Einheit ist derzeit einer aktiven Buchung zugeordnet und kann nicht entfernt werden.",
           "assignedUnit": "Zugeordnet",
           "disableConfirm": "Einheitenverfolgung deaktivieren?",
           "duplicateIdentifier": "Eine oder mehrere Kennungen sind doppelt vorhanden",
@@ -2344,7 +2358,7 @@
         "simulationDescription": "Sehen Sie, was Ihr Kunde je nach Mietdauer zahlt, und vergleichen Sie beide Berechnungsarten.",
         "deliveryMode": {
           "title": "Abholung und Lieferung",
-          "description": "Wie Kunden dieses Produkt erhalten und zurückgeben. Eine Reservierung kann kein Produkt nur zur Abholung und keines nur zur Lieferung zusammen enthalten.",
+          "description": "Wie Kunden dieses Produkt erhalten und zurückgeben. Eine Buchung kann kein Produkt nur zur Abholung und keines nur zur Lieferung zusammen enthalten.",
           "options": {
             "inherit": {
               "label": "Shop-Einstellung",
@@ -2416,6 +2430,20 @@
           },
           "blankTitle": "Bei null beginnen",
           "blankDescription": "Alles selbst einstellen"
+        },
+        "imagesPartlyTaken": "{taken} von {chosen} Fotos übernommen",
+        "phone": {
+          "more": "Mehr",
+          "replacePhoto": "Foto ersetzen",
+          "showPhoto": "Foto {position} zeigen",
+          "priceFor": "Preis für {duration}",
+          "begunDays": "Angefangene Tage berechnen",
+          "begunPeriods": "Angefangene Zeiträume berechnen",
+          "wholeDay": "Als ganzen Tag",
+          "wholePeriod": "Als ganzen Zeitraum",
+          "descriptionAndCategories": "Beschreibung und Kategorien",
+          "allPrices": "Staffel- und Saisonpreise, Steuer",
+          "example": "Beispiel: {duration} kosten {price}."
         }
       },
       "deleteConfirm": {
@@ -2432,7 +2460,7 @@
         "rentals": "{count, plural, =0 {Keine Vermietung} one {# Vermietung} other {# Vermietungen}}",
         "rank": "Platz {rank} von {total}",
         "received": "{amount} erhalten",
-        "basis": "Reservierungen mit einer Zahlung in den letzten 30 Tagen, wie in der Analyse.",
+        "basis": "Buchungen mit einer Zahlung in den letzten 30 Tagen, wie in der Analyse.",
         "reorderSorted": "Zur Katalogreihenfolge zurückkehren, um neu zu ordnen"
       },
       "grouping": {
@@ -2447,7 +2475,7 @@
         "stats": {
           "revenue": "Umsatz",
           "vsPrevious30Days": "vs. vorherige 30 Tage",
-          "reservations": "Reservierungen",
+          "reservations": "Buchungen",
           "reservationsSubtitle": "{upcoming} bevorstehend · {completed} abgeschlossen",
           "utilization": "Auslastung",
           "utilizationSubtitle": "Letzte 30 Tage",
@@ -2478,18 +2506,18 @@
           "retired": "Ausgemustert"
         },
         "reservations": {
-          "title": "Reservierungen",
-          "empty": "Noch keine Reservierungen für dieses Produkt",
-          "emptyDescription": "Seine Reservierungen erscheinen hier, sobald die erste eingeht.",
+          "title": "Buchungen",
+          "empty": "Noch keine Buchungen für dieses Produkt",
+          "emptyDescription": "Seine Buchungen erscheinen hier, sobald die erste eingeht.",
           "dates": "Zeitraum",
           "quantity": "Menge",
-          "viewAllHint": "Es werden die 10 neuesten von {total} Reservierungen angezeigt.",
-          "viewAllLink": "Alle Reservierungen anzeigen",
+          "viewAllHint": "Es werden die 10 neuesten von {total} Buchungen angezeigt.",
+          "viewAllLink": "Alle Buchungen anzeigen",
           "viewList": "Liste",
           "viewCalendar": "Kalender",
           "timeline": {
             "stock": "Bestand",
-            "bookings": "Reservierungen",
+            "bookings": "Buchungen",
             "statusFilter": "Nach Status filtern",
             "showAll": "Alle anzeigen",
             "previous": "Vorheriger Zeitraum",
@@ -2498,7 +2526,7 @@
             "noUnits": "Keine aktiven Einheiten zum Anzeigen",
             "noUnitsDescription": "Erfassen Sie seine Einheiten: Jede bekommt hier eine eigene Zeile.",
             "availableOn": "{date}: {count, plural, =0 {ausgebucht} one {# Einheit verfügbar} other {# Einheiten verfügbar}}",
-            "dragHint": "Tipp: Klicken und ziehen Sie über einen leeren Bereich, um eine vorausgefüllte Reservierung zu erstellen."
+            "dragHint": "Tipp: Klicken und ziehen Sie über einen leeren Bereich, um eine vorausgefüllte Buchung zu erstellen."
           }
         },
         "info": {
@@ -2538,8 +2566,8 @@
             "downtime_deleted": "Ausfallzeit gelöscht",
             "retired": "Einheit ausgemustert",
             "reinstated": "Einheit reaktiviert",
-            "assigned": "Einer Reservierung zugewiesen",
-            "unassigned": "Aus einer Reservierung entfernt",
+            "assigned": "Einer Buchung zugewiesen",
+            "unassigned": "Aus einer Buchung entfernt",
             "updated": "Einheit aktualisiert",
             "returned": "Vor Ende der Vermietung zurückgegeben",
             "return_cancelled": "Rückgabe storniert"
@@ -2558,6 +2586,12 @@
             "required": "Online · Pflichtfeld"
           },
           "manage": "In Kundendaten verwalten"
+        },
+        "phone": {
+          "edit": "Bearbeiten",
+          "figures": "Zahlen",
+          "visible": "{status}, im Shop sichtbar",
+          "hidden": "{status}, nicht im Shop"
         }
       },
       "emptyState": {
@@ -2568,14 +2602,14 @@
         "title": "Dieses Produkt archivieren?"
       },
       "upcomingReservations": {
-        "title": "{count, plural, one {# bevorstehende Reservierung enthält dieses Produkt} other {# bevorstehende Reservierungen enthalten dieses Produkt}}",
+        "title": "{count, plural, one {# bevorstehende Buchung enthält dieses Produkt} other {# bevorstehende Buchungen enthalten dieses Produkt}}",
         "more": "{count, plural, one {und # weitere} other {und # weitere}}",
-        "archiveHint": "Beim Archivieren wird das Produkt aus dem Shop entfernt, der Verlauf der Reservierung bleibt erhalten."
+        "archiveHint": "Beim Archivieren wird das Produkt aus dem Shop entfernt, der Verlauf der Buchung bleibt erhalten."
       }
     },
     "inventory": {
       "title": "Inventar",
-      "description": "Verwalten Sie Verfügbarkeit, Ausfallzeiten, Ausmusterungen und Reservierungskonflikte Ihrer Einheiten zentral.",
+      "description": "Verwalten Sie Verfügbarkeit, Ausfallzeiten, Ausmusterungen und Buchungskonflikte Ihrer Einheiten zentral.",
       "productScoped": {
         "openInventory": "Inventar öffnen"
       },
@@ -2662,11 +2696,11 @@
         "editProduct": "Produkt bearbeiten"
       },
       "conflicts": {
-        "title": "Reservierungskonflikte",
+        "title": "Buchungskonflikte",
         "description": "{count, plural, =0 {Alle Konflikte wurden bearbeitet.} one {# Konflikt benötigt noch eine Entscheidung.} other {# Konflikte benötigen noch eine Entscheidung.}}",
-        "reservation": "Reservierung {number}",
+        "reservation": "Buchung {number}",
         "unknownCustomer": "Kunde nicht angegeben",
-        "reassignedToast": "Reservierung neu zugewiesen",
+        "reassignedToast": "Buchung neu zugewiesen",
         "reassigned": "Neu zugewiesen",
         "leftAsIs": "Unverändert gelassen",
         "replacementUnit": "Ersatzeinheit",
@@ -2727,7 +2761,7 @@
         "systemActor": "System",
         "unknownCustomer": "Kunde nicht angegeben",
         "byActor": "Von {actor}",
-        "viewReservation": "Reservierung ansehen",
+        "viewReservation": "Buchung ansehen",
         "downtimes": {
           "title": "Ausfallzeiten",
           "empty": "Keine Ausfallzeit erfasst",
@@ -2749,7 +2783,7 @@
           "assigned": "Einheit zugewiesen",
           "unassigned": "Einheit entfernt",
           "updated": "Einheit aktualisiert",
-          "assignment": "Zugewiesen zu Reservierung {number}",
+          "assignment": "Zugewiesen zu Buchung {number}",
           "returned": "Vor Ende der Vermietung zurückgegeben",
           "return_cancelled": "Rückgabe storniert"
         }
@@ -2782,7 +2816,7 @@
         "events": "{count, plural, one {# Ereignis} other {# Ereignisse}}",
         "ledgerPaid": "{paid} von {total} bezahlt",
         "queue": {
-          "back": "Zurück zu den Reservierungen"
+          "back": "Zurück zu den Buchungen"
         },
         "phase": {
           "pendingTitle": "Anfrage zu beantworten",
@@ -2912,20 +2946,21 @@
         },
         "disabled": {
           "alreadySigned": "Bereits unterschrieben",
-          "bookingClosed": "Reservierung abgeschlossen",
+          "bookingClosed": "Buchung abgeschlossen",
           "connectStripe": "Zuerst Stripe verbinden",
           "connectStripeHold": "Stripe verbinden, um eine Karte vorzuautorisieren",
           "connectStripeLink": "Stripe verbinden, um einen Zahlungslink zu senden",
           "holdLive": "Eine Vorautorisierung ist bereits aktiv",
           "noCard": "Keine Karte hinterlegt",
-          "noDeposit": "Keine Kaution bei dieser Reservierung",
+          "noDeposit": "Keine Kaution bei dieser Buchung",
           "noEmail": "Keine E-Mail für diesen Kunden",
           "noHold": "Keine Vorautorisierung vorhanden",
-          "notArchivable": "Nur abgeschlossene Reservierungen",
+          "notArchivable": "Nur abgeschlossene Buchungen",
           "nothingHeld": "Nichts zurückzugeben",
           "nothingInPart": "Nichts mehr teilweise zurückzugeben",
           "nothingToInvoice": "Noch nichts abzurechnen",
-          "readOnly": "Ihre Rolle erlaubt keine Änderungen an dieser Reservierung"
+          "readOnly": "Ihre Rolle erlaubt keine Änderungen an dieser Buchung",
+          "acceptFirst": "Erst Anfrage annehmen"
         },
         "money": {
           "rentalTotal": "Mietbetrag",
@@ -2935,7 +2970,7 @@
           "invoice": "Rechnung",
           "noneYet": "Noch keine",
           "none": "Keine",
-          "noDeposit": "Keine Kaution bei dieser Reservierung",
+          "noDeposit": "Keine Kaution bei dieser Buchung",
           "holdExpires": "Vorautorisierung · läuft {relative} ab",
           "cardHold": "Vorautorisierung",
           "toGiveBack": "Zurückzugeben",
@@ -3004,15 +3039,15 @@
           "printPreparationSheet": "Vorbereitungsblatt drucken"
         }
       },
-      "title": "Reservierungen",
-      "description": "Verwalten Sie Ihre Reservierungen und verfolgen Sie deren Status",
-      "addReservation": "Neue Reservierung",
-      "createReservation": "Reservierung erstellen",
-      "createManually": "Reservierung manuell erstellen",
-      "noReservations": "Keine Reservierungen",
-      "noReservationsForSearch": "Keine Reservierung entspricht „{search}“.",
-      "noReservationsDescription": "Reservierungen werden hier angezeigt",
-      "searchReservations": "Reservierung suchen...",
+      "title": "Buchungen",
+      "description": "Verwalten Sie Ihre Buchungen und verfolgen Sie deren Status",
+      "addReservation": "Neue Buchung",
+      "createReservation": "Buchung erstellen",
+      "createManually": "Buchung manuell erstellen",
+      "noReservations": "Keine Buchungen",
+      "noReservationsForSearch": "Keine Buchung entspricht „{search}“.",
+      "noReservationsDescription": "Buchungen werden hier angezeigt",
+      "searchReservations": "Buchung suchen...",
       "clearSearch": "Suche löschen",
       "allStatuses": "Alle Status",
       "allPeriods": "Alle Zeiträume",
@@ -3025,7 +3060,7 @@
       "total": "Gesamt",
       "deposit": {
         "title": "Kaution (Autorisierung)",
-        "description": "Verwalten Sie die Kautionsautorisierung für diese Reservierung",
+        "description": "Verwalten Sie die Kautionsautorisierung für diese Buchung",
         "amount": "Kautionsbetrag",
         "status": {
           "none": "Nicht erforderlich",
@@ -3071,7 +3106,7 @@
           "open": "Mit Stripe klären",
           "title": "Unbestätigte Autorisierung",
           "description": "Stripe hat diese Autorisierungsanfrage nie bestätigt. Prüfen Sie den Bereich Zahlungen im Stripe-Dashboard des Kontos, auf dem sie angefragt wurde.",
-          "explanation": "Das Schließen der Anfrage storniert bei Stripe nichts. Louez sucht zuerst selbst nach der Autorisierung und erfasst sie, wenn sie der Anfrage entspricht. Findet Louez eine, die nicht entspricht (Betrag, Karte oder Referenz geändert), bleibt die Anfrage offen und Louez weist Sie darauf hin: Stornieren Sie diese Autorisierung in Stripe, wodurch der reservierte Betrag freigegeben wird, und schließen Sie die Anfrage dann erneut. Ziehen Sie sie stattdessen in Stripe ein, erfasst Louez diesen Betrag nicht und die Anfrage bleibt offen: Wenden Sie sich an den Louez-Support. Taucht später eine Autorisierung auf, erfasst Louez sie, sobald Stripe sie meldet, sofern sie der Anfrage entspricht: Sie wird zur Kaution dieser Reservierung, wenn diese noch keine hat, und wird freigegeben, wenn bereits eine andere Kautionsreservierung sie absichert. Wird die Anfrage geschlossen, obwohl eine Autorisierung besteht, kann deshalb eine Zeit lang eine zusätzliche Reservierung auf der Karte des Kunden bleiben. Eine Autorisierung, die Sie in Stripe sehen und die Louez nicht erfasst hat, wird in Stripe bearbeitet: Stornieren Sie sie dort.",
+          "explanation": "Das Schließen der Anfrage storniert bei Stripe nichts. Louez sucht zuerst selbst nach der Autorisierung und erfasst sie, wenn sie der Anfrage entspricht. Findet Louez eine, die nicht entspricht (Betrag, Karte oder Referenz geändert), bleibt die Anfrage offen und Louez weist Sie darauf hin: Stornieren Sie diese Autorisierung in Stripe, wodurch der reservierte Betrag freigegeben wird, und schließen Sie die Anfrage dann erneut. Ziehen Sie sie stattdessen in Stripe ein, erfasst Louez diesen Betrag nicht und die Anfrage bleibt offen: Wenden Sie sich an den Louez-Support. Taucht später eine Autorisierung auf, erfasst Louez sie, sobald Stripe sie meldet, sofern sie der Anfrage entspricht: Sie wird zur Kaution dieser Buchung, wenn diese noch keine hat, und wird freigegeben, wenn bereits eine andere Kautionsreservierung sie absichert. Wird die Anfrage geschlossen, obwohl eine Autorisierung besteht, kann deshalb eine Zeit lang eine zusätzliche Reservierung auf der Karte des Kunden bleiben. Eine Autorisierung, die Sie in Stripe sehen und die Louez nicht erfasst hat, wird in Stripe bearbeitet: Stornieren Sie sie dort.",
           "confirm": "Anfrage schließen",
           "closed": "Anfrage geschlossen. Sie können eine neue Autorisierung erstellen.",
           "recorded": "Louez hat die Autorisierung bei Stripe gefunden und erfasst."
@@ -3106,15 +3141,15 @@
       "sourceManual": "Manuell",
       "sourceMarketplace": "Marktplatz",
       "internalNotes": "Interne Notizen",
-      "internalNotesPlaceholder": "Notizen zu dieser Reservierung hinzufügen...",
+      "internalNotesPlaceholder": "Notizen zu dieser Buchung hinzufügen...",
       "internalNotesHelp": "Diese Notizen sind für den Kunden nicht sichtbar",
       "viewDetails": "Details ansehen",
       "statusUpdated": "Status aktualisiert",
-      "reservationCancelled": "Reservierung storniert",
+      "reservationCancelled": "Buchung storniert",
       "notesSaved": "Notizen gespeichert",
       "createdAt": "Erstellt am",
       "history": "Verlauf",
-      "reservationCreated": "Reservierung erstellt",
+      "reservationCreated": "Buchung erstellt",
       "itemsPickedUp": "Artikel abgeholt",
       "itemsReturned": "Artikel zurückgegeben",
       "payments": "Zahlungen",
@@ -3131,7 +3166,7 @@
       "billing": {
         "title": "Rechnungsstellung",
         "edit": "Rechnungsstellung bearbeiten",
-        "description": "Identität, unter der diese Reservierung abgerechnet wird. Das Kundenprofil bleibt unverändert.",
+        "description": "Identität, unter der diese Buchung abgerechnet wird. Das Kundenprofil bleibt unverändert.",
         "business": "An ein Unternehmen abrechnen",
         "individual": "Privatperson",
         "companyName": "Firmenname",
@@ -3194,16 +3229,16 @@
       "promoDiscount": "Aktionsrabatt",
       "pickupAtStore": "Abholung im Geschäft",
       "tulipInsuredBadge": "Tulip-versichert",
-      "tulipPastStartWarning": "Die Reservierung hat bereits begonnen: Es wurde kein Tulip-Vertrag erstellt. Passen Sie den Zeitraum an, wenn Sie noch einen Versicherungsschutz erstellen müssen.",
+      "tulipPastStartWarning": "Die Buchung hat bereits begonnen: Es wurde kein Tulip-Vertrag erstellt. Passen Sie den Zeitraum an, wenn Sie noch einen Versicherungsschutz erstellen müssen.",
       "tulipContractCardTitle": "Versicherungsvertrag",
-      "manageStatus": "Reservierungsstatus verwalten",
+      "manageStatus": "Buchungsstatus verwalten",
       "acceptRequest": "Anfrage annehmen",
       "rejectRequest": "Anfrage ablehnen",
-      "reservationCompleted": "Reservierung abgeschlossen",
-      "reservationRejected": "Reservierung abgelehnt",
-      "cancelReservation": "Reservierung stornieren",
-      "cancelConfirmTitle": "Reservierung stornieren?",
-      "cancelConfirmDescription": "Diese Aktion storniert die Reservierung. Der Kunde wird per E-Mail benachrichtigt.",
+      "reservationCompleted": "Buchung abgeschlossen",
+      "reservationRejected": "Buchung abgelehnt",
+      "cancelReservation": "Buchung stornieren",
+      "cancelConfirmTitle": "Buchung stornieren?",
+      "cancelConfirmDescription": "Diese Aktion storniert die Buchung. Der Kunde wird per E-Mail benachrichtigt.",
       "activityByCustomer": "Vom Kunden",
       "status": {
         "pending": "Ausstehend",
@@ -3220,7 +3255,8 @@
         "today": "Heute",
         "thisWeek": "Diese Woche",
         "thisMonth": "Dieser Monat",
-        "overdue": "Überfällig"
+        "overdue": "Überfällig",
+        "upcoming": "Ab heute"
       },
       "actions": {
         "accept": "Annehmen",
@@ -3238,9 +3274,9 @@
         "open": "Vorbereitungsblatt",
         "title": "Vorbereitungsblatt",
         "metaTitle": "Vorbereitungsblatt #{number}",
-        "reservation": "Reservierung #{number}",
+        "reservation": "Buchung #{number}",
         "print": "Drucken",
-        "back": "Zurück zur Reservierung",
+        "back": "Zurück zur Buchung",
         "outbound": "Übergabe",
         "return": "Rückgabe",
         "atStore": "Im Geschäft",
@@ -3267,7 +3303,7 @@
       },
       "edit": {
         "button": "Bearbeiten",
-        "title": "Reservierung bearbeiten",
+        "title": "Buchung bearbeiten",
         "dates": "Daten",
         "items": "Artikel",
         "product": "Produkt",
@@ -3290,17 +3326,17 @@
         "difference": "Differenz",
         "deposit": "Kaution",
         "save": "Speichern",
-        "saved": "Reservierung aktualisiert",
-        "cannotRemoveLastItem": "Eine Reservierung behält mindestens einen Artikel: Fügen Sie zuerst den neuen Artikel hinzu, bevor Sie diesen entfernen",
+        "saved": "Buchung aktualisiert",
+        "cannotRemoveLastItem": "Eine Buchung behält mindestens einen Artikel: Fügen Sie zuerst den neuen Artikel hinzu, bevor Sie diesen entfernen",
         "noItems": "Fügen Sie mindestens einen Artikel hinzu",
         "datesRequired": "Start- und Enddatum sind erforderlich",
         "notifyCustomerByEmail": "Kunden per E-Mail benachrichtigen",
-        "notifyCustomerHelp": "Der Kunde erhält eine E-Mail, dass seine Reservierung aktualisiert wurde.",
+        "notifyCustomerHelp": "Der Kunde erhält eine E-Mail, dass seine Buchung aktualisiert wurde.",
         "notifyCustomerScheduleHelp": "Die E-Mail zeigt den bisherigen und den neuen Zeitplan.",
         "notifyCustomerDisabledHelp": "Nach einer Änderung verfügbar.",
-        "savedEmailSent": "Reservierung aktualisiert und E-Mail gesendet",
-        "savedEmailFailed": "Reservierung aktualisiert, aber die E-Mail konnte nicht gesendet werden",
-        "emailNotificationFailed": "Die Reservierung ist gespeichert, aber die Benachrichtigung konnte nicht gesendet werden.",
+        "savedEmailSent": "Buchung aktualisiert und E-Mail gesendet",
+        "savedEmailFailed": "Buchung aktualisiert, aber die E-Mail konnte nicht gesendet werden",
+        "emailNotificationFailed": "Die Buchung ist gespeichert, aber die Benachrichtigung konnte nicht gesendet werden.",
         "emailNotificationSent": "Benachrichtigung gesendet",
         "emailNotificationRetryFailed": "E-Mail konnte nicht erneut gesendet werden",
         "retryEmailNotification": "Erneut senden",
@@ -3313,7 +3349,7 @@
         "manualPriceHintFixed": "Der Pauschalpreis ist fixiert; der Zeilenbetrag ändert sich weiterhin mit der Menge, nicht mit der Mietdauer.",
         "adjustmentNegative": "Eine Rückerstattung von {amount} kann gewährt werden.",
         "warningDialogTitle": "Ausnahmeänderung bestätigen",
-        "warningDialogDescription": "Diese Aktualisierung entspricht nicht den üblichen Reservierungsregeln. Überprüfen Sie die Warnungen vor dem Speichern.",
+        "warningDialogDescription": "Diese Aktualisierung entspricht nicht den üblichen Buchungsregeln. Überprüfen Sie die Warnungen vor dem Speichern.",
         "confirmWithWarnings": "Trotzdem speichern",
         "delivery": {
           "title": "Lieferung",
@@ -3362,19 +3398,19 @@
       "notes": {
         "title": "Interne Notizen",
         "description": "Diese Notizen sind für den Kunden nicht sichtbar",
-        "placeholder": "Notizen zu dieser Reservierung hinzufügen...",
+        "placeholder": "Notizen zu dieser Buchung hinzufügen...",
         "saved": "Notizen gespeichert",
         "error": "Ein Fehler ist aufgetreten"
       },
       "manualForm": {
-        "title": "Neue manuelle Reservierung",
+        "title": "Neue manuelle Buchung",
         "selectCustomer": "Kunde auswählen",
         "newCustomerBadge": "Neuer Kunde",
         "addNewCustomer": "Neuen Kunden hinzufügen",
         "selectProducts": "Produkte auswählen",
         "selectPeriod": "Zeitraum auswählen",
         "addProduct": "Produkt hinzufügen",
-        "create": "Reservierung erstellen",
+        "create": "Buchung erstellen",
         "sendConfirmationEmail": "Bestätigung an Kunden senden",
         "customer": "Kunde",
         "period": "Zeitraum",
@@ -3388,7 +3424,7 @@
         "noProductsFound": "Keine Produkte gefunden",
         "noProductsFoundHint": "Keine Produkte passen zu \"{search}\".",
         "noProducts": "Keine Produkte ausgewählt",
-        "noProductsHint": "Fügen Sie dieser Reservierung ein Produkt hinzu, um zu beginnen",
+        "noProductsHint": "Fügen Sie dieser Buchung ein Produkt hinzu, um zu beginnen",
         "perHour": "Std",
         "perDay": "Tag",
         "perWeek": "Woche",
@@ -3409,7 +3445,7 @@
         "quantityPerCombinationHint": "Die Menge gilt nur für die ausgewählte Option. Fügen Sie eine weitere Option als separate Zeile hinzu.",
         "quantityCanSplitHint": "Ohne vollständige Optionsauswahl kann die Menge auf passende Optionen verteilt werden.",
         "internalNotes": "Interne Notizen",
-        "notesPlaceholder": "Notizen zu dieser Reservierung (nicht für Kunden sichtbar)",
+        "notesPlaceholder": "Notizen zu dieser Buchung (nicht für Kunden sichtbar)",
         "notesHint": "Diese Notizen sind für den Kunden nicht sichtbar",
         "summary": "Zusammenfassung",
         "subtotal": "Zwischensumme",
@@ -3442,15 +3478,15 @@
         "durationHours": "{count, plural, one {# Stunde} other {# Stunden}}",
         "durationWeeks": "{count, plural, one {# Woche} other {# Wochen}}",
         "durationMinutes": "{count, plural, one {# Minute} other {# Minuten}}",
-        "reservationCreated": "Reservierung erstellt",
+        "reservationCreated": "Buchung erstellt",
         "selectDatesError": "Bitte wählen Sie Daten aus",
         "addProductError": "Bitte fügen Sie mindestens ein Produkt hinzu",
         "selectCustomerError": "Bitte wählen Sie einen Kunden aus",
         "confirmTitle": "Zusammenfassung",
         "confirmDrawer": {
-          "title": "Reservierung bestätigen",
+          "title": "Buchung bestätigen",
           "titleQuote": "Angebot bestätigen",
-          "description": "Überprüfen Sie die Zusammenfassung vor dem Erstellen der Reservierung.",
+          "description": "Überprüfen Sie die Zusammenfassung vor dem Erstellen der Buchung.",
           "descriptionQuote": "Überprüfen Sie die Zusammenfassung vor dem Senden des Angebots.",
           "warningsTitle": "Zu beachten",
           "emailOn": "Eine Bestätigungs-E-Mail wird an den Kunden gesendet.",
@@ -3502,7 +3538,7 @@
         "deliveryHasError": "Bitte beheben Sie den Fehler der Lieferadresse",
         "returnAddressRequired": "Bitte geben Sie eine gültige Rückgabeadresse ein",
         "deliveryIncludedBanner": "Die Lieferung ist im Preis enthalten",
-        "pickupRequiredBanner": "Nur Abholung: {products}. Die Reservierung wird an einem Standort abgeholt und zurückgegeben.",
+        "pickupRequiredBanner": "Nur Abholung: {products}. Die Buchung wird an einem Standort abgeholt und zurückgegeben.",
         "deliveryRequiredBanner": "Lieferung ist erforderlich",
         "deliveryIncludedNote": "Die Liefergebühr ist ohne Aufpreis enthalten",
         "deliveryRequiredNote": "Die Liefergebühr wird anhand der Entfernung berechnet",
@@ -3516,9 +3552,9 @@
           "units": "Einheit(en)",
           "badge": "Benutzerdefiniert",
           "dialogTitle": "Benutzerdefinierten Artikel hinzufügen",
-          "dialogDescription": "Erstellen Sie einen Sonderartikel für diese Reservierung",
+          "dialogDescription": "Erstellen Sie einen Sonderartikel für diese Buchung",
           "editDialogTitle": "Benutzerdefinierten Artikel bearbeiten",
-          "editDialogDescription": "Ändern Sie die Angaben zu diesem Artikel für diese Reservierung",
+          "editDialogDescription": "Ändern Sie die Angaben zu diesem Artikel für diese Buchung",
           "name": "Artikelname",
           "namePlaceholder": "Z. B.: Reinigungsgebühr",
           "description": "Beschreibung (optional)",
@@ -3543,7 +3579,7 @@
         },
         "priceOverride": {
           "dialogTitle": "Preis bearbeiten",
-          "dialogDescription": "Passen Sie den Stückpreis für diese Reservierung an",
+          "dialogDescription": "Passen Sie den Stückpreis für diese Buchung an",
           "newPrice": "Neuer Preis",
           "newPricePlaceholder": "0.00",
           "totalForPeriod": "Gesamtbetrag für den Zeitraum",
@@ -3578,7 +3614,7 @@
           "startClosurePeriod": "Startdatum fällt in eine Schließungsperiode",
           "endClosurePeriod": "Enddatum fällt in eine Schließungsperiode",
           "closurePeriodDetails": "Das Geschäft ist ausnahmsweise geschlossen.",
-          "canContinue": "Als Manager können Sie diese Reservierung trotz der Warnungen erstellen.",
+          "canContinue": "Als Manager können Sie diese Buchung trotz der Warnungen erstellen.",
           "productConflict": "{name}: Verfügbarkeitskonflikt",
           "productConflictDetails": "Angeforderte Menge: {requested}, verfügbar für diesen Zeitraum: {available}",
           "turnoverBufferConflictDetails": "Diese Berechnung enthält einen Puffer von {duration} Min. nach jeder Rückgabe.",
@@ -3592,16 +3628,16 @@
         "quoteSent": "Angebot an den Kunden gesendet",
         "overbooking": {
           "title": "Unzureichende Kapazität",
-          "description": "Einige Produkte sind für den gewählten Zeitraum nicht mehr verfügbar. Sie können die Reservierung trotzdem erstellen; die Überbuchung wird im Verlauf sichtbar.",
+          "description": "Einige Produkte sind für den gewählten Zeitraum nicht mehr verfügbar. Sie können die Buchung trotzdem erstellen; die Überbuchung wird im Verlauf sichtbar.",
           "combination": "Kombination: {combination}",
           "shortfall": "Angefragt: {requested} · Verfügbar: {available}",
           "createAnyway": "Trotzdem erstellen",
           "editDescription": "Einige Produkte sind für den Zeitraum nicht in ausreichender Menge verfügbar. Sie können die Änderung trotzdem speichern; die Überbuchung wird im Verlauf sichtbar.",
           "saveAnyway": "Trotzdem speichern",
-          "confirmDescription": "Der Bestand deckt diese Reservierung für ihren Zeitraum nicht ab. Sie können sie trotzdem über den verfügbaren Bestand hinaus bestätigen; die Überbuchung wird im Verlauf sichtbar.",
+          "confirmDescription": "Der Bestand deckt diese Buchung für ihren Zeitraum nicht ab. Sie können sie trotzdem über den verfügbaren Bestand hinaus bestätigen; die Überbuchung wird im Verlauf sichtbar.",
           "confirmAnyway": "Trotzdem bestätigen",
           "bufferTitle": "Umschlagspuffer zu kurz",
-          "bufferDescription": "Diese Positionen passen in Ihren Bestand, aber nicht mit dem Umschlagspuffer, den Sie zwischen zwei Vermietungen einhalten. Sie können die Reservierung trotzdem mit weniger Zeit zwischen den Vermietungen bestätigen; diese Entscheidung wird im Verlauf sichtbar.",
+          "bufferDescription": "Diese Positionen passen in Ihren Bestand, aber nicht mit dem Umschlagspuffer, den Sie zwischen zwei Vermietungen einhalten. Sie können die Buchung trotzdem mit weniger Zeit zwischen den Vermietungen bestätigen; diese Entscheidung wird im Verlauf sichtbar.",
           "bufferShortfall": "Angefragt: {requested} · Frei mit Puffer: {available}",
           "confirmPastBuffer": "Trotzdem bestätigen",
           "undoReturnDescription": "Der durch diese Rückgabe frei gewordene Bestand wurde inzwischen gebucht. Sie können die Rückgabe trotzdem stornieren und die Artikel über den verfügbaren Bestand hinaus belegen: Diese Entscheidung wird im Verlauf angezeigt.",
@@ -3623,7 +3659,7 @@
         "partnerNotCredited": "Buchung erstellt, aber dem Partner nicht gutgeschrieben. Fügen Sie ihn in der Buchung hinzu.",
         "addAxisLine": "{axis} hinzufügen",
         "depositEdit": "Kaution bearbeiten",
-        "reservationCreatedEmailSent": "Reservierung erstellt · Bestätigung gesendet an {email}",
+        "reservationCreatedEmailSent": "Buchung erstellt · Bestätigung gesendet an {email}",
         "quoteSentTo": "Angebot an den Kunden gesendet · {email}",
         "sections": {
           "when": "Wann",
@@ -3661,12 +3697,12 @@
       "awaitingResponse": "Warten auf Antwort",
       "itemsCount": "{count, plural, one {# Artikel} other {# Artikel}}",
       "rejectConfirmTitle": "Anfrage ablehnen?",
-      "rejectConfirmDescription": "Diese Aktion lehnt die Reservierungsanfrage ab. Der Kunde wird per E-Mail benachrichtigt.",
+      "rejectConfirmDescription": "Diese Aktion lehnt die Buchungsanfrage ab. Der Kunde wird per E-Mail benachrichtigt.",
       "activity": {
-        "created": "Reservierung erstellt",
-        "confirmed": "Reservierung bestätigt",
-        "rejected": "Reservierung abgelehnt",
-        "cancelled": "Reservierung storniert",
+        "created": "Buchung erstellt",
+        "confirmed": "Buchung bestätigt",
+        "rejected": "Buchung abgelehnt",
+        "cancelled": "Buchung storniert",
         "picked_up": "Artikel abgeholt",
         "returned": "Artikel zurückgegeben",
         "note_updated": "Notizen aktualisiert",
@@ -3681,7 +3717,7 @@
         "deposit_released": "Kaution freigegeben",
         "deposit_failed": "Autorisierung fehlgeschlagen",
         "access_link_sent": "Zugriffslink gesendet",
-        "modified": "Reservierung geändert",
+        "modified": "Buchung geändert",
         "deliveryFee": "Liefergebühr: {previous} → {updated}",
         "deliveryFeeAutomatic": "Liefergebühr: automatische Berechnung",
         "quote_accepted": "Angebot angenommen",
@@ -3689,8 +3725,8 @@
         "overbooked": "Überbucht",
         "turnoverBufferOverridden": "Puffer verkürzt",
         "contract_signed": "Vertrag unterschrieben",
-        "archived": "Reservierung archiviert",
-        "restored": "Reservierung wiederhergestellt",
+        "archived": "Buchung archiviert",
+        "restored": "Buchung wiederhergestellt",
         "prepared": "Als vorbereitet markiert",
         "preparation_cleared": "Nicht mehr vorbereitet",
         "preparationClearedReasons": {
@@ -3763,10 +3799,10 @@
         "signedPdfNotKept": "V{version} unterschrieben · PDF nicht aufbewahrt"
       },
       "archive": {
-        "open": "Archivierte Reservierungen",
+        "open": "Archivierte Buchungen",
         "title": "Archiv",
-        "description": "Abgeschlossene Reservierungen, die aus der Tagesliste und der Planung genommen wurden. Ihre Beträge, Zahlungen und Dokumente bleiben unverändert.",
-        "back": "Zurück zu den Reservierungen",
+        "description": "Abgeschlossene Buchungen, die aus der Tagesliste und der Planung genommen wurden. Ihre Beträge, Zahlungen und Dokumente bleiben unverändert.",
+        "back": "Zurück zu den Buchungen",
         "searchPlaceholder": "Nach Nummer oder Kunde suchen",
         "clearSearch": "Suche löschen",
         "yearLabel": "Mietjahr",
@@ -3776,25 +3812,25 @@
         "archivedOnDate": "Archiviert am {date}",
         "paid": "Bezahlt {amount}",
         "empty": {
-          "title": "Keine archivierten Reservierungen",
-          "description": "Archivieren Sie eine abgeschlossene, stornierte, abgelehnte oder ausgeschlagene Reservierung auf ihrer Seite, um die Tagesliste übersichtlich zu halten.",
-          "filteredTitle": "Keine archivierte Reservierung gefunden",
+          "title": "Keine archivierten Buchungen",
+          "description": "Archivieren Sie eine abgeschlossene, stornierte, abgelehnte oder ausgeschlagene Buchung auf ihrer Seite, um die Tagesliste übersichtlich zu halten.",
+          "filteredTitle": "Keine archivierte Buchung gefunden",
           "filteredDescription": "Versuchen Sie eine andere Suche oder ein anderes Jahr.",
           "pastLastPage": "Auf dieser Seite ist nichts mehr.",
           "firstPage": "Zurück zur ersten Seite"
         },
         "action": "Archivieren",
         "dialog": {
-          "title": "Diese Reservierung archivieren?",
-          "description": "Nimmt diese abgeschlossene Reservierung aus der Tagesliste und der Planung. Status, Beträge, Zahlungen und Dokumente bleiben unverändert, und Sie können sie jederzeit wiederherstellen.",
+          "title": "Diese Buchung archivieren?",
+          "description": "Nimmt diese abgeschlossene Buchung aus der Tagesliste und der Planung. Status, Beträge, Zahlungen und Dokumente bleiben unverändert, und Sie können sie jederzeit wiederherstellen.",
           "blockedTitle": "Sie kann noch nicht archiviert werden"
         },
-        "archived": "Reservierung archiviert",
-        "restored": "Reservierung wiederhergestellt",
+        "archived": "Buchung archiviert",
+        "restored": "Buchung wiederhergestellt",
         "restore": "Wiederherstellen",
         "banner": {
           "title": "Archiviert am {date}",
-          "description": "Diese Reservierung erscheint nicht mehr in der Tagesliste und der Planung. Status, Beträge, Zahlungen, Saldo und Dokumente bleiben unverändert.",
+          "description": "Diese Buchung erscheint nicht mehr in der Tagesliste und der Planung. Status, Beträge, Zahlungen, Saldo und Dokumente bleiben unverändert.",
           "openArchive": "Archiv öffnen"
         }
       },
@@ -3835,7 +3871,7 @@
         "warningDepositTitle": "Kaution nicht eingezogen",
         "warningDepositDescription": "Die Kaution von {amount} wurde noch nicht eingezogen. Stellen Sie sicher, dass sie vor der Übergabe eingezogen wird.",
         "warningPreparationTitle": "Nicht als vorbereitet markiert",
-        "warningPreparationDescription": "Niemand hat diese Reservierung bisher als vorbereitet markiert. Sie können sie trotzdem übergeben, zum Beispiel wenn sie am Schalter vorbereitet wird.",
+        "warningPreparationDescription": "Niemand hat diese Buchung bisher als vorbereitet markiert. Sie können sie trotzdem übergeben, zum Beispiel wenn sie am Schalter vorbereitet wird.",
         "acknowledgePickupWarnings": "Ich verstehe und möchte trotz dieser Warnungen fortfahren",
         "warningContractTitle": "Vertrag nicht unterschrieben",
         "warningContractDescription": "Der Kunde hat seinen Vertrag noch nicht unterschrieben. Lassen Sie ihn vor Ort unterschreiben oder fahren Sie ohne Unterschrift fort: Das wird im Verlauf vermerkt.",
@@ -3857,16 +3893,16 @@
       },
       "preparation": {
         "notPrepared": "Noch nicht vorbereitet",
-        "marked": "Reservierung als vorbereitet markiert",
+        "marked": "Buchung als vorbereitet markiert",
         "unmarked": "Vorbereitungsmarkierung entfernt"
       },
       "activityBy": "von",
       "activitySystem": "Automatische Aktion",
       "activityManualCreation": "Manuell vom Dashboard erstellt",
-      "activityOnlineCreation": "Reservierung vom Online-Shop erhalten",
+      "activityOnlineCreation": "Buchung vom Online-Shop erhalten",
       "payment": {
         "title": "Zahlungen",
-        "description": "Zahlungen für diese Reservierung verwalten",
+        "description": "Zahlungen für diese Buchung verwalten",
         "rental": "Miete",
         "deposit": "Kaution",
         "damages": "Schäden",
@@ -3886,7 +3922,7 @@
         "returnDeposit": "Kaution zurückgeben",
         "returnDepositDescription": "Kaution ganz oder teilweise an den Kunden zurückgeben",
         "recordDamage": "Schäden erfassen",
-        "recordDamageDescription": "Schadenskosten für diese Reservierung erfassen",
+        "recordDamageDescription": "Schadenskosten für diese Buchung erfassen",
         "amount": "Betrag",
         "amountToReturn": "Zurückzugebender Betrag",
         "method": "Zahlungsmethode",
@@ -4012,7 +4048,7 @@
             "payer": "Das Zahlungsmittel, mit dem bezahlt wurde",
             "payment": "Zahlung",
             "paymentValue": "{type}, {amount} am {date}",
-            "reservation": "Reservierung",
+            "reservation": "Buchung",
             "reservationValue": "Nr. {number} · {customer}",
             "alreadyRefunded": "Bereits erstattet",
             "inFlight": "Wird erstattet",
@@ -4062,9 +4098,9 @@
             "disputed": "Diese Zahlung wird angefochten: Sie kann erstattet werden, sobald die Anfechtung abgeschlossen ist.",
             "notSettled": "Stripe hat diese Zahlung noch nicht abgewickelt: Bis dahin gibt es nichts zu erstatten.",
             "notRefundable": "Diese Zahlung kann nicht online erstattet werden.",
-            "chargeShared": "Diese Stripe-Zahlung gehört zu mehreren Reservierungen: Erstatten Sie sie im Stripe-Dashboard.",
+            "chargeShared": "Diese Stripe-Zahlung gehört zu mehreren Buchungen: Erstatten Sie sie im Stripe-Dashboard.",
             "noStripeAccount": "Der Shop hat kein Stripe-Konto, von dem erstattet werden kann.",
-            "archived": "Diese Reservierung ist archiviert: Stellen Sie sie zuerst wieder her und erstatten Sie dann die Zahlung.",
+            "archived": "Diese Buchung ist archiviert: Stellen Sie sie zuerst wieder her und erstatten Sie dann die Zahlung.",
             "amountInvalid": "Geben Sie einen Betrag über null ein, mit nicht mehr Nachkommastellen, als die Währung erlaubt.",
             "takenByHand": "Diese Zahlung wurde manuell erfasst: Erfassen Sie stattdessen die Erstattung, die Sie geleistet haben.",
             "notFound": "Diese Zahlung existiert nicht mehr. Laden Sie die Seite neu.",
@@ -4081,7 +4117,7 @@
             "confirm": "{amount} erneut erstatten"
           }
         },
-        "unpaidWarning": "Es sind noch {formattedAmount} für diese Reservierung einzuziehen"
+        "unpaidWarning": "Es sind noch {formattedAmount} für diese Buchung einzuziehen"
       },
       "requestPaymentModal": {
         "title": "Zahlung anfordern",
@@ -4152,7 +4188,7 @@
         "selectTemplate": "E-Mail-Typ wählen",
         "alreadySent": "Gesendet",
         "customSubject": "E-Mail-Betreff",
-        "customSubjectPlaceholder": "Bezüglich Ihrer Reservierung #{number}",
+        "customSubjectPlaceholder": "Bezüglich Ihrer Buchung #{number}",
         "customMessage": "Nachricht",
         "customMessagePlaceholder": "Schreiben Sie Ihre Nachricht...",
         "customMessageRequired": "Bitte schreiben Sie eine Nachricht",
@@ -4192,7 +4228,7 @@
           },
           "access_link": {
             "name": "Kundenzugangslink",
-            "description": "E-Mail mit dem Reservierungsverfolgungslink senden"
+            "description": "E-Mail mit dem Buchungsverfolgungslink senden"
           }
         }
       },
@@ -4213,13 +4249,13 @@
         "validated": "Validiert",
         "viewConversation": "Gespräch ansehen",
         "sheetTitle": "Gespräch mit dem Berater",
-        "sheetDescription": "Chat zwischen dem Kunden und dem KI-Berater für diese Reservierung."
+        "sheetDescription": "Chat zwischen dem Kunden und dem KI-Berater für diese Buchung."
       },
       "views": {
         "label": "Ansichtsmodus",
         "list": "Liste",
         "calendar": "Kalender",
-        "planning": "Planning"
+        "planning": "Planung"
       },
       "displayCards": "Kartenansicht",
       "displayTable": "Tabellenansicht",
@@ -4271,7 +4307,7 @@
         "quantityLabel": "Menge",
         "quantityAria": "Zurückgegebene Menge: {product}",
         "damaged": "Beschädigt: in Wartung geben",
-        "priceUnchanged": "Mietpreis und Kaution ändern sich nicht. Markieren Sie die Reservierung als zurückgegeben, sobald alles zurück ist.",
+        "priceUnchanged": "Mietpreis und Kaution ändern sich nicht. Markieren Sie die Buchung als zurückgegeben, sobald alles zurück ist.",
         "notifyCustomer": "Kunden per E-Mail benachrichtigen",
         "notifyHelp": "Er erhält, was zurückgekommen ist, was noch draußen ist und wann es zurück sein soll.",
         "notifyTurnedOff": "Diese E-Mail ist in Ihren Einstellungen deaktiviert.",
@@ -4294,6 +4330,75 @@
         "keepReturn": "Behalten",
         "cancelSuccess": "Rückgabe storniert",
         "maintenanceConflicts": "Bereits gebucht: Weisen Sie {numbers} eine andere Einheit zu, die zurückgegebene ist jetzt in Wartung."
+      },
+      "phone": {
+        "more": "Mehr",
+        "subtitle": "{status}, {detail}",
+        "request": "Anfrage",
+        "received": "{when} eingegangen",
+        "pickupAt": "Abholung {day} um {time}",
+        "deliveryAt": "Lieferung {day} um {time}",
+        "returnAt": "Rückgabe {day} um {time}",
+        "pickup": "Abholung",
+        "delivery": "Lieferung",
+        "return": "Rückgabe",
+        "collection": "Rückholung",
+        "changeReturnDate": "Rückgabedatum ändern",
+        "pieces": "{count, plural, one {# Stück} other {# Stück}}",
+        "stay": "{length}, {mode}",
+        "inStore": "Abholung vor Ort",
+        "toAddress": "Lieferung an {address}",
+        "phoneLabel": "Telefon",
+        "message": "Nachricht",
+        "rentalFor": "Miete, {length}",
+        "depositRefunded": "Kaution, wird erstattet",
+        "paysAtPickup": "Zahlt bei Abholung",
+        "stillOpen": "Noch offen",
+        "rental": "Miete {amount}",
+        "deposit": "Kaution {amount}",
+        "due": "noch offen",
+        "depositDue": "noch offen, wird erstattet",
+        "contract": "Mietvertrag",
+        "notSigned": "noch nicht unterschrieben",
+        "notSignedRequired": "noch nicht unterschrieben, erforderlich",
+        "sign": "Unterschreiben",
+        "inspectionDetail": "Zustand und Fotos",
+        "inspectionRequired": "Zustand und Fotos, erforderlich",
+        "beforePickup": "Vor der Übergabe",
+        "beforeReturn": "Vor der Rückgabe",
+        "details": "Kundendaten, Notizen, Verlauf",
+        "accept": "Annehmen",
+        "acceptTitle": "Anfrage annehmen?",
+        "acceptDescription": "Danach ist die Buchung für {name} fest bestätigt.",
+        "identity": "Ausweis ansehen",
+        "identityCheckedBy": "Geprüft von {name}",
+        "undo": "Rückgängig",
+        "done": "Erledigt",
+        "doneAt": "{done} · {time}",
+        "depositTaken": "Erhalten",
+        "inspectionDone": "Erfasst",
+        "identityDetail": "bei Bedarf auch den Führerschein"
+      },
+      "identity": {
+        "unchecked": "Ausweis noch nicht geprüft",
+        "look": "Vor der Übergabe ansehen",
+        "confirm": "Geprüft",
+        "checked": "Ausweis geprüft",
+        "undone": "Ausweisprüfung zurückgenommen",
+        "confirmMenu": "Ausweis als geprüft eintragen",
+        "undo": "Ausweisprüfung zurücknehmen"
+      },
+      "days": {
+        "overdueSince": "Überfällig seit {day}",
+        "earlier": "Frühere zeigen",
+        "later": "Spätere zeigen",
+        "requests": "Anfragen",
+        "stillRequest": "noch Anfrage",
+        "stillQuote": "noch Angebot",
+        "open": "{amount} offen",
+        "paid": "bezahlt",
+        "nothingToday": "Heute steht nichts an.",
+        "nothingAhead": "Ab heute steht nichts an."
       }
     },
     "customers": {
@@ -4312,7 +4417,7 @@
       "editCustomer": "Kunde bearbeiten",
       "editCustomerDescription": "Kundeninformationen bearbeiten",
       "noCustomers": "Keine Kunden",
-      "noCustomersDescription": "Kunden werden automatisch bei Reservierungen hinzugefügt.",
+      "noCustomersDescription": "Kunden werden automatisch bei Buchungen hinzugefügt.",
       "searchCustomers": "Kunde suchen...",
       "clearSearch": "Suche löschen",
       "customerCount": "{count, plural, =0 {Keine Kunden} one {# Kunde} other {# Kunden}}",
@@ -4325,12 +4430,12 @@
       "city": "Stadt",
       "postalCode": "Postleitzahl",
       "country": "Land",
-      "totalReservations": "Reservierungen",
+      "totalReservations": "Buchungen",
       "completedCount": "{count, plural, one {# abgeschlossen} other {# abgeschlossen}}",
       "totalSpent": "Gesamtausgaben",
       "averageOrder": "Durchschnittliche Bestellung",
       "completionRate": "Abschlussrate",
-      "lastReservation": "Letzte Reservierung",
+      "lastReservation": "Letzte Buchung",
       "customerSince": "Kunde seit",
       "customerSinceDate": "Kunde seit dem {date}",
       "notes": {
@@ -4343,9 +4448,9 @@
         "edit": "Bearbeiten",
         "add": "Notiz hinzufügen"
       },
-      "reservationHistory": "Reservierungsverlauf",
+      "reservationHistory": "Buchungsverlauf",
       "billedAs": "Rechnungsstellung",
-      "noReservationsForCustomer": "Keine Reservierungen für diesen Kunden",
+      "noReservationsForCustomer": "Keine Buchungen für diesen Kunden",
       "deletedProduct": "Gelöschtes Produkt",
       "amount": "Betrag",
       "products": "Produkte",
@@ -4354,7 +4459,7 @@
         "sortBy": "Sortieren nach",
         "recent": "Neueste",
         "name": "Name",
-        "reservations": "Anzahl Reservierungen",
+        "reservations": "Anzahl Buchungen",
         "spent": "Gesamtausgaben"
       },
       "filter": {
@@ -4500,7 +4605,7 @@
         "openLink": "Link öffnen"
       },
       "detail": {
-        "newReservation": "Neue Reservierung",
+        "newReservation": "Neue Buchung",
         "noReservationsDescription": "Die Buchungen erscheinen hier, zuerst die kommenden, dann die vergangenen.",
         "edit": "Bearbeiten",
         "moreActions": "Weitere Aktionen",
@@ -4520,12 +4625,12 @@
         "spentScope": "Erhaltene Zahlungen",
         "upcoming": "Bevorstehend / laufend",
         "past": "Vergangen",
-        "showAllPast": "Alle {count} Reservierungen anzeigen"
+        "showAllPast": "Alle {count} Buchungen anzeigen"
       }
     },
     "calendar": {
       "title": "Kalender",
-      "description": "Übersicht Ihrer Reservierungen",
+      "description": "Übersicht Ihrer Buchungen",
       "views": {
         "day": "Tag",
         "week": "Woche",
@@ -4534,15 +4639,15 @@
       },
       "filterByProduct": "Nach Produkt filtern",
       "allProducts": "Alle Produkte",
-      "newReservation": "Neue Reservierung",
+      "newReservation": "Neue Buchung",
       "new": "Neu",
-      "clickToCreate": "Klicken zum Erstellen einer Reservierung",
-      "noReservations": "Keine Reservierungen für diesen Zeitraum",
+      "clickToCreate": "Klicken zum Erstellen einer Buchung",
+      "noReservations": "Keine Buchungen für diesen Zeitraum",
       "today": "Heute",
       "legend": "Legende",
       "moreItems": "+{count} weitere",
       "noCustomer": "Kein Kunde",
-      "viewReservation": "Reservierung anzeigen",
+      "viewReservation": "Buchung anzeigen",
       "dayNames": {
         "mon": "Mo",
         "tue": "Di",
@@ -4591,7 +4696,7 @@
         "available": "Verfügbar",
         "noProducts": "Keine Produkte anzuzeigen",
         "resizeProductColumn": "Produktspalte vergrößern oder verkleinern",
-        "reservationsCount": "{count, plural, one {# Reservierung} other {# Reservierungen}}"
+        "reservationsCount": "{count, plural, one {# Buchung} other {# Buchungen}}"
       },
       "timeline": {
         "previous": "Vorheriger Zeitraum",
@@ -4604,24 +4709,24 @@
         "todaysReturns": "Heutige Rückgaben",
         "showAll": "Alle anzeigen",
         "retry": "Erneut versuchen",
-        "loadingReservations": "Reservierungen werden geladen…",
-        "loadError": "Die Kalenderreservierungen konnten nicht geladen werden.",
-        "emptyPeriodTitle": "Keine Reservierungen in diesem Zeitraum",
-        "emptyPeriodDescription": "Geladene Reservierungen können vor oder nach den angezeigten Daten liegen.",
-        "emptyStoreTitle": "Noch keine Reservierungen",
-        "emptyStoreDescription": "Erstellen Sie Ihre erste Reservierung, um mit der Planung zu beginnen.",
-        "createFirstReservation": "Erste Reservierung erstellen",
-        "viewPreviousReservation": "Vorherige Reservierung anzeigen",
-        "viewNextReservation": "Nächste Reservierung anzeigen",
-        "reservationAbove": "Reservierung weiter oben",
-        "reservationBelow": "Reservierung weiter unten",
+        "loadingReservations": "Buchungen werden geladen…",
+        "loadError": "Die Kalenderbuchungen konnten nicht geladen werden.",
+        "emptyPeriodTitle": "Keine Buchungen in diesem Zeitraum",
+        "emptyPeriodDescription": "Geladene Buchungen können vor oder nach den angezeigten Daten liegen.",
+        "emptyStoreTitle": "Noch keine Buchungen",
+        "emptyStoreDescription": "Erstellen Sie Ihre erste Buchung, um mit der Planung zu beginnen.",
+        "createFirstReservation": "Erste Buchung erstellen",
+        "viewPreviousReservation": "Vorherige Buchung anzeigen",
+        "viewNextReservation": "Nächste Buchung anzeigen",
+        "reservationAbove": "Buchung weiter oben",
+        "reservationBelow": "Buchung weiter unten",
         "resetFilters": "Filter zurücksetzen",
-        "dragHint": "Tipp: Klicken und ziehen Sie über einen leeren Bereich, um eine vorausgefüllte Reservierung zu erstellen.",
+        "dragHint": "Tipp: Klicken und ziehen Sie über einen leeren Bereich, um eine vorausgefüllte Buchung zu erstellen.",
         "searchProductsPlaceholder": "In {count} Produkten suchen...",
         "noProductsFound": "Keine Produkte gefunden",
         "productsSelected": "{count} Produkte",
         "filters": "Filter",
-        "filtersDescription": "Grenze die im Kalender angezeigten Reservierungen ein.",
+        "filtersDescription": "Grenze die im Kalender angezeigten Buchungen ein.",
         "applyFilters": "Übernehmen",
         "sectionOperation": "Tagesvorgang",
         "sectionStatus": "Status",
@@ -4640,7 +4745,7 @@
       "export": {
         "button": "Kalender synchronisieren",
         "title": "Kalender synchronisieren",
-        "description": "Fügen Sie Ihre Reservierungen dem Kalender hinzu, den Sie bereits nutzen.",
+        "description": "Fügen Sie Ihre Buchungen dem Kalender hinzu, den Sie bereits nutzen.",
         "loading": "Wird geladen...",
         "done": "Fertig",
         "cancel": "Abbrechen",
@@ -4683,7 +4788,7 @@
       },
       "revenue": "Umsatz",
       "totalRevenue": "Gesamte Eingänge",
-      "reservations": "Reservierungen",
+      "reservations": "Buchungen",
       "avgPaymentInline": "durchschnittliche Zahlung {amount}",
       "occupancyRate": "Geschätzte Auslastung",
       "upcomingRevenue": "Noch zu zahlen · zukünftige Buchungen",
@@ -4705,7 +4810,7 @@
         "title": "Beste Kunden",
         "description": "Top 10 Kunden nach Eingängen im ausgewählten Zeitraum",
         "customer": "Kunde",
-        "reservations": "Reservierungen",
+        "reservations": "Buchungen",
         "payments": "Zahlungen",
         "revenue": "Eingänge"
       },
@@ -4721,11 +4826,11 @@
       },
       "revenueChartDescription": "Stripe-Eingänge und manuelle Zahlungen für Vermietungen — Kautionen und Rückerstattungen ausgenommen",
       "revenueAbbrev": "Eingänge",
-      "reservationsCount": "{count, plural, one {# Reservierung} other {# Reservierungen}}",
+      "reservationsCount": "{count, plural, one {# Buchung} other {# Buchungen}}",
       "paymentsCount": "{count, plural, one {# Zahlung} other {# Zahlungen}}",
       "vsLastMonth": "vs Vormonat",
       "lastMonth": "letzter Monat",
-      "onReservations": "bei {count} Reservierungen",
+      "onReservations": "bei {count} Buchungen",
       "sinceBeginning": "seit Beginn",
       "vsLastPeriod": "vs vorheriger Zeitraum",
       "occupancySubtitle": "{count, plural, one {# aktive Einheit · nach Buchungsdaten} other {# aktive Einheiten · nach Buchungsdaten}}",
@@ -4839,13 +4944,13 @@
         "timezoneChange": {
           "title": "Zeitzone ändern?",
           "openingHours": "Ihre Öffnungszeiten bleiben gleich, in Ortszeit.",
-          "reservations": "{count, plural, one {Ihre bevorstehende Reservierung behält ihren tatsächlichen Zeitpunkt und wird} other {Ihre {count} bevorstehenden Reservierungen behalten ihren tatsächlichen Zeitpunkt und werden}} in der neuen Zeitzone angezeigt.",
-          "prices": "Die Preise bestehender Reservierungen ändern sich nicht."
+          "reservations": "{count, plural, one {Ihre bevorstehende Buchung behält ihren tatsächlichen Zeitpunkt und wird} other {Ihre {count} bevorstehenden Buchungen behalten ihren tatsächlichen Zeitpunkt und werden}} in der neuen Zeitzone angezeigt.",
+          "prices": "Die Preise bestehender Buchungen ändern sich nicht."
         }
       },
-      "reservationRules": "Reservierungsregeln",
+      "reservationRules": "Buchungsregeln",
       "appearance": "Erscheinungsbild",
-      "reservations": "Reservierungen",
+      "reservations": "Buchungen",
       "emails": "E-Mails",
       "contact": "Kontakt",
       "seo": "Suchmaschinen",
@@ -4931,7 +5036,7 @@
         "cancelModal": {
           "title": "Abonnement kündigen?",
           "description": "Wenn Sie Ihr Abonnement kündigen, wechselt Ihr Shop am Ende des bezahlten Zeitraums zu Pay-as-you-go:",
-          "limit1": "Alle Ihre Produkte, Reservierungen und Kunden bleiben zugänglich",
+          "limit1": "Alle Ihre Produkte, Buchungen und Kunden bleiben zugänglich",
           "limit2": "Keine monatliche Abonnementgebühr mehr",
           "limit3": "Stattdessen wird pro Vermietung abgerechnet (Pay-as-you-go)",
           "keepAccess": "Sie behalten den Zugang zu Ihrem aktuellen Plan bis zum {date}.",
@@ -4960,8 +5065,8 @@
           "features": {
             "maxProducts": "{count} Produkte",
             "unlimitedProducts": "Unbegrenzte Produkte",
-            "maxReservations": "{count} Reservierungen / Monat",
-            "unlimitedReservations": "Unbegrenzte Reservierungen",
+            "maxReservations": "{count} Buchungen / Monat",
+            "unlimitedReservations": "Unbegrenzte Buchungen",
             "maxCustomers": "{count} Kunden",
             "unlimitedCustomers": "Unbegrenzte Kunden",
             "collaborators": "{count} Mitarbeiter",
@@ -5006,7 +5111,7 @@
         },
         "usage": {
           "products": "Produkte",
-          "reservations": "Reservierungen",
+          "reservations": "Buchungen",
           "collaborators": "Mitarbeiter",
           "sms": "SMS diesen Monat",
           "unlimited": "unbegrenzt"
@@ -5052,7 +5157,7 @@
           "deferredNote": "Ihr aktueller Tarif bleibt bis zum Ende der bezahlten Periode aktiv; danach übernimmt Pay as you go automatisch — ohne Doppelabrechnung.",
           "backToPlans": "Zurück zu den Tarifen",
           "addPaymentMethod": "Karte hinzufügen",
-          "freeReservationsTitle": "{count} kostenlose Reservierungen übrig",
+          "freeReservationsTitle": "{count} kostenlose Buchungen übrig",
           "rateHint": "pro Vermietung diesen Monat",
           "flatRateHint": "pro Vermietung",
           "rateSubline": "Kein Abo, keine Limits · Rechnung am {date}",
@@ -5090,13 +5195,13 @@
         "label": "Abrechnung",
         "description": "Was Louez Ihrem Shop berechnet und wie Sie es bezahlen.",
         "status": {
-          "blocked": "Reservierungen pausiert"
+          "blocked": "Buchungen pausiert"
         },
         "blocked": {
-          "payment_method_required": "Fügen Sie eine Abrechnungskarte hinzu, um neue Reservierungen anzunehmen.",
-          "payment_overdue": "Eine Zahlung an Louez ist fehlgeschlagen. Begleichen Sie sie, um neue Reservierungen anzunehmen.",
-          "balance_limit_reached": "Ihr offener Betrag hat die Grenze für Shops ohne Karte erreicht. Fügen Sie eine Abrechnungskarte hinzu, dann laufen die Reservierungen weiter.",
-          "suspended": "Die Abrechnung dieses Shops ist ausgesetzt. Kontaktieren Sie Louez, um wieder Reservierungen anzunehmen."
+          "payment_method_required": "Fügen Sie eine Abrechnungskarte hinzu, um neue Buchungen anzunehmen.",
+          "payment_overdue": "Eine Zahlung an Louez ist fehlgeschlagen. Begleichen Sie sie, um neue Buchungen anzunehmen.",
+          "balance_limit_reached": "Ihr offener Betrag hat die Grenze für Shops ohne Karte erreicht. Fügen Sie eine Abrechnungskarte hinzu, dann laufen die Buchungen weiter.",
+          "suspended": "Die Abrechnung dieses Shops ist ausgesetzt. Kontaktieren Sie Louez, um wieder Buchungen anzunehmen."
         },
         "readOnly": "Als Plattform-Administrator sehen Sie die Abrechnung dieses Shops nur lesend.",
         "manage": "Abrechnung verwalten",
@@ -5131,8 +5236,8 @@
           "inLouezLabel": "Im Abonnement verwaltet",
           "balanceLabel": "Offener Saldo",
           "balanceOf": "von {limit} ohne Karte erlaubt",
-          "balanceNear": "Fast am Limit: Neue Reservierungen werden pausiert.",
-          "balanceReached": "Limit erreicht: Neue Reservierungen sind pausiert."
+          "balanceNear": "Fast am Limit: Neue Buchungen werden pausiert.",
+          "balanceReached": "Limit erreicht: Neue Buchungen sind pausiert."
         },
         "details": {
           "title": "Rechnungsdaten",
@@ -5174,7 +5279,7 @@
         "statements": {
           "title": "Monatsabrechnungen",
           "description": "Was Louez Ihrem Shop berechnet, Monat für Monat.",
-          "notFinal": "Noch nicht endgültig: Diese Beträge folgen dem aktuellen Stand Ihrer Reservierungen und Zahlungen. Rechnungen sind noch nicht verfügbar.",
+          "notFinal": "Noch nicht endgültig: Diese Beträge folgen dem aktuellen Stand Ihrer Buchungen und Zahlungen. Rechnungen sind noch nicht verfügbar.",
           "open": "Vorläufig",
           "summary": "Geschuldet {owed} · {atSource} von Ihren Online-Zahlungen einbehalten",
           "creditOf": "Guthaben von {amount}",
@@ -5193,7 +5298,7 @@
           "groups": {
             "commission": "Provision auf Zahlungen",
             "unpaid": "Provision auf unbezahlte Beträge",
-            "reservations": "Reservierungsgebühren",
+            "reservations": "Buchungsgebühren",
             "marketplace": "Marktplatzgebühren",
             "atSource": "Von Ihren Online-Zahlungen einbehalten"
           },
@@ -5202,13 +5307,13 @@
             "refund": "Rückerstattung",
             "dispute_open": "Streitfall eröffnet",
             "dispute_close": "Streitfall gewonnen",
-            "uncollected": "Unbezahlter Teil der Reservierung",
-            "rental": "Reservierung",
+            "uncollected": "Unbezahlter Teil der Buchung",
+            "rental": "Buchung",
             "mkt": "Buchung über den Marktplatz",
             "fee": "An der Quelle einbehaltene Gebühr",
             "feerefund": "An der Quelle erstattete Gebühr"
           },
-          "reservation": "Reservierung {number}",
+          "reservation": "Buchung {number}",
           "adjusts": "Korrektur für {period}"
         },
         "summary": {
@@ -5227,7 +5332,7 @@
         "attention": {
           "contact": "Louez kontaktieren",
           "nearLimitTitle": "Ihr Saldo nähert sich dem Limit",
-          "nearLimit": "Ohne Karte werden neue Reservierungen pausiert, wenn der offene Saldo sein Limit erreicht. Fügen Sie eine Karte hinzu, um das zu vermeiden."
+          "nearLimit": "Ohne Karte werden neue Buchungen pausiert, wenn der offene Saldo sein Limit erreicht. Fügen Sie eine Karte hinzu, um das zu vermeiden."
         },
         "settingUpHint": "Louez bereitet Ihr Angebot und Ihre Abrechnungen vor. Schauen Sie in ein paar Minuten wieder vorbei."
       },
@@ -5363,15 +5468,15 @@
             "description": "Verlängerungen, Stornierungen und Kautionen."
           }
         },
-        "title": "Reservierungseinstellungen",
-        "description": "Konfigurieren Sie die Funktionsweise von Reservierungen",
-        "mode": "Reservierungsmodus",
-        "modeRequest": "Reservierungsanfrage",
+        "title": "Buchungseinstellungen",
+        "description": "Konfigurieren Sie die Funktionsweise von Buchungen",
+        "mode": "Buchungsmodus",
+        "modeRequest": "Buchungsanfrage",
         "modeRequestDescription": "Sie validieren Anfragen manuell",
         "modePayment": "Sofortige Zahlung",
         "modePaymentDescription": "Kunden zahlen sofort",
         "pendingBlocksAvailability": "Verfügbarkeit während ausstehender Anfrage blockieren",
-        "pendingBlocksAvailabilityDescription": "Wenn aktiviert, blockiert eine ausstehende Reservierungsanfrage sofort die Produktverfügbarkeit. Deaktivieren, um mehrere Anfragen für dieselben Daten zuzulassen.",
+        "pendingBlocksAvailabilityDescription": "Wenn aktiviert, blockiert eine ausstehende Buchungsanfrage sofort die Produktverfügbarkeit. Deaktivieren, um mehrere Anfragen für dieselben Daten zuzulassen.",
         "stockRules": {
           "title": "Wann Bestand reserviert wird",
           "quote": "Angebote",
@@ -5379,7 +5484,7 @@
           "pending": "Ausstehende Anfrage",
           "pendingBlocks": "Der Bestand ist blockiert, solange die Anfrage aussteht.",
           "pendingAvailable": "Der Bestand bleibt verfügbar, solange die Anfrage aussteht. Die Verfügbarkeit wird bei der Bestätigung geprüft.",
-          "confirmed": "Bestätigte Reservierung",
+          "confirmed": "Bestätigte Buchung",
           "confirmedDescription": "Die Ausrüstung ist für den gebuchten Zeitraum reserviert. Bei der Bestätigung wird die aktuelle Verfügbarkeit geprüft."
         },
         "depositPercentage": "Anzahlungsbetrag",
@@ -5396,7 +5501,7 @@
         "maxRentalHoursHelp": "In Stunden. Leer lassen für kein Limit.",
         "leadTime": "Mindestvorlaufzeit",
         "leadTimeHelp": "Zeit vor dem ersten verfügbaren Datum",
-        "turnoverBuffer": "Puffer zwischen Reservierungen",
+        "turnoverBuffer": "Puffer zwischen Buchungen",
         "turnoverBufferDescription": "Zeit nach jeder Rückgabe, bevor der Bestand wieder verfügbar ist.",
         "turnoverBufferHelp": "Dieser Puffer blockiert nur die Verfügbarkeit. Er ändert weder die Mietdauer noch den berechneten Preis.",
         "durationUnit": {
@@ -5409,7 +5514,7 @@
         "stripeRequired": {
           "title": "Stripe-Konfiguration erforderlich",
           "description": "Der Sofortzahlungsmodus erfordert Stripe, um Online-Zahlungen zu verarbeiten.",
-          "benefits": "Die Einrichtung dauert nur wenige Minuten. Sie können Kartenzahlungen akzeptieren und Ihre Reservierungen mit Kautionen absichern.",
+          "benefits": "Die Einrichtung dauert nur wenige Minuten. Sie können Kartenzahlungen akzeptieren und Ihre Buchungen mit Kautionen absichern.",
           "configureStripe": "Stripe konfigurieren",
           "keepRequest": "Anfragemodus beibehalten"
         },
@@ -5421,7 +5526,11 @@
         "pickupDayUnbilled": "Abendabholung nicht berechnet",
         "pickupDayUnbilledCutoff": "Abholung ab",
         "pickupDayUnbilledDescription": "Eine Abholung ab dieser Uhrzeit wird an diesem Tag nicht berechnet: Die Miete wird pro Tag berechnet, vom Tag nach der Abholung bis einschließlich zum Rückgabetag. Die Ausrüstung bleibt ab der Abholung reserviert. Stunden- und Pauschalprodukte sind nicht betroffen.",
-        "pickupDayUnbilledExample": "Beispiel: Abholung Freitag um {time}, Rückgabe Sonntag um 18:00 → berechnet werden Samstag und Sonntag, 2 Tage."
+        "pickupDayUnbilledExample": "Beispiel: Abholung Freitag um {time}, Rückgabe Sonntag um 18:00 → berechnet werden Samstag und Sonntag, 2 Tage.",
+        "identityCheck": {
+          "title": "Ausweis vor der Übergabe prüfen",
+          "description": "Fügt bestätigten Buchungen einen Schritt hinzu: Ihr Team bestätigt, dass es den Ausweis des Kunden angesehen hat. Gespeichert wird nur, wer das wann getan hat, keine Kopie und keine Nummer."
+        }
       },
       "emailSettings": {
         "title": "E-Mails",
@@ -5438,7 +5547,7 @@
         "defaultSignatureHint": "Diese Signatur wird verwendet, wenn keine Anpassung definiert ist",
         "emailToggles": "E-Mail-Aktivierung",
         "confirmationEnabled": "Bestätigungs-E-Mail",
-        "confirmationEnabledHint": "E-Mail nach Reservierungsbestätigung senden",
+        "confirmationEnabledHint": "E-Mail nach Buchungsbestätigung senden",
         "reminderPickupEnabled": "Abholungserinnerung",
         "reminderPickupEnabledHint": "Erinnerung am Tag vor Mietbeginn senden",
         "reminderReturnEnabled": "Rückgabeerinnerung",
@@ -5456,11 +5565,11 @@
         },
         "emailTypes": {
           "confirmationContent": "Bestätigung",
-          "confirmationContentDescription": "E-Mail an Kunden, wenn ihre Reservierung bestätigt ist.",
+          "confirmationContentDescription": "E-Mail an Kunden, wenn ihre Buchung bestätigt ist.",
           "requestAcceptedContent": "Anfrage angenommen",
-          "requestAcceptedContentDescription": "E-Mail an Kunden, wenn ihre Reservierungsanfrage angenommen wird.",
+          "requestAcceptedContentDescription": "E-Mail an Kunden, wenn ihre Buchungsanfrage angenommen wird.",
           "rejectionContent": "Ablehnung",
-          "rejectionContentDescription": "E-Mail an Kunden, wenn ihre Reservierungsanfrage abgelehnt wird. Sie können mögliche Gründe erklären.",
+          "rejectionContentDescription": "E-Mail an Kunden, wenn ihre Buchungsanfrage abgelehnt wird. Sie können mögliche Gründe erklären.",
           "pickupReminderContent": "Abholungserinnerung",
           "pickupReminderContentDescription": "Erinnerungs-E-Mail am Tag vor Mietbeginn.",
           "returnReminderContent": "Rückgabeerinnerung",
@@ -5473,7 +5582,7 @@
         "greetingHint": "Verwenden Sie {name}, um den Vornamen des Kunden einzufügen",
         "message": "Benutzerdefinierte Nachricht",
         "messagePlaceholder": "Benutzerdefinierte Nachricht hinzufügen...",
-        "messageHint": "Diese Nachricht erscheint im E-Mail-Text. Verwenden Sie {number} für die Reservierungsnummer.",
+        "messageHint": "Diese Nachricht erscheint im E-Mail-Text. Verwenden Sie {number} für die Buchungsnummer.",
         "signature": "Signatur",
         "signaturePlaceholder": "Leer lassen für Standard-Signatur"
       },
@@ -5567,12 +5676,12 @@
         },
         "push": {
           "title": "Push-Benachrichtigungen",
-          "description": "Erhalten Sie auf diesem Gerät sofort eine Meldung bei einer neuen Reservierung — auch wenn die App geschlossen ist.",
+          "description": "Erhalten Sie auf diesem Gerät sofort eine Meldung bei einer neuen Buchung — auch wenn die App geschlossen ist.",
           "enable": "Auf diesem Gerät aktivieren",
           "disable": "Deaktivieren",
           "disabledToast": "Push-Benachrichtigungen auf diesem Gerät deaktiviert.",
           "confirmTitle": "Benachrichtigungen aktiviert",
-          "confirmBody": "Sie werden über jede neue Reservierung informiert.",
+          "confirmBody": "Sie werden über jede neue Buchung informiert.",
           "sidebarLabel": "Push-Nachrichten",
           "benefits": {
             "instant": "Hinweis, sobald eine Buchung eingeht",
@@ -5610,29 +5719,29 @@
           "title": "Worüber Sie informiert werden",
           "event": "Ereignis",
           "reservation": {
-            "title": "Reservierungsereignisse",
+            "title": "Buchungsereignisse",
             "reservation_new": {
               "label": "Neue Anfrage",
               "description": "Wenn ein Kunde eine neue Anfrage sendet"
             },
             "reservation_confirmed": {
-              "label": "Reservierung bestätigt",
+              "label": "Buchung bestätigt",
               "description": "Wenn Sie eine Anfrage akzeptieren"
             },
             "reservation_rejected": {
-              "label": "Reservierung abgelehnt",
+              "label": "Buchung abgelehnt",
               "description": "Wenn Sie eine Anfrage ablehnen"
             },
             "reservation_cancelled": {
-              "label": "Reservierung storniert",
-              "description": "Wenn eine Reservierung storniert wird"
+              "label": "Buchung storniert",
+              "description": "Wenn eine Buchung storniert wird"
             },
             "reservation_picked_up": {
               "label": "Ausrüstung abgeholt",
               "description": "Wenn der Kunde die Ausrüstung abholt"
             },
             "reservation_completed": {
-              "label": "Reservierung abgeschlossen",
+              "label": "Buchung abgeschlossen",
               "description": "Wenn die Ausrüstung zurückgegeben wird"
             }
           },
@@ -5683,7 +5792,7 @@
           "language": "auf {language} gesendet, der Sprache Ihres Shops"
         },
         "customerEvents": {
-          "reservationTitle": "Reservierungsverlauf",
+          "reservationTitle": "Buchungsverlauf",
           "reminderTitle": "Automatische Erinnerungen",
           "customer_request_received": {
             "label": "Anfrage erhalten",
@@ -5698,12 +5807,12 @@
             "description": "Wenn Sie eine Anfrage ablehnen"
           },
           "customer_reservation_confirmed": {
-            "label": "Reservierung bestätigt",
+            "label": "Buchung bestätigt",
             "description": "Nach erfolgreicher Zahlung"
           },
           "customer_reservation_cancelled": {
-            "label": "Reservierung storniert",
-            "description": "Wenn Sie eine Reservierung stornieren"
+            "label": "Buchung storniert",
+            "description": "Wenn Sie eine Buchung stornieren"
           },
           "customer_reminder_pickup": {
             "label": "Abholungserinnerung",
@@ -5735,7 +5844,7 @@
         },
         "adminReminderMode": {
           "label": "Erinnerungshäufigkeit",
-          "per_reservation": "Eine Erinnerung pro Reservierung",
+          "per_reservation": "Eine Erinnerung pro Buchung",
           "daily_digest": "Tägliche Zusammenfassung",
           "per_reservationDescription": "Erhalten Sie eine separate Erinnerung vor jeder Abholung und Rückgabe.",
           "daily_digestDescription": "Erhalten Sie täglich eine Zusammenfassung mit allen Abholungen und Rückgaben des Tages.",
@@ -5749,7 +5858,7 @@
           "insertVariable": "Einfügen:",
           "variables": {
             "storeName": "Shopname",
-            "number": "Reservierungsnr.",
+            "number": "Buchungsnr.",
             "startDate": "Startdatum",
             "endDate": "Enddatum",
             "reviewUrl": "Bewertungslink"
@@ -5912,21 +6021,21 @@
         "categories": {
           "calendar": {
             "name": "Kalender",
-            "description": "Synchronisieren Sie Ihre Reservierungen mit externen Kalendern."
+            "description": "Synchronisieren Sie Ihre Buchungen mit externen Kalendern."
           },
           "insurance": {
             "name": "Versicherung",
-            "description": "Reservierungen schützen und Versicherungsverträge synchronisieren."
+            "description": "Buchungen schützen und Versicherungsverträge synchronisieren."
           }
         },
         "providers": {
           "googleCalendar": {
             "name": "Google Calendar",
-            "description": "Verbinden Sie Google Calendar per OAuth, um Reservierungen in einen dedizierten Kalender zu synchronisieren.",
-            "about": "Louez erstellt einen dedizierten Google-Kalender für Ihren Shop und überträgt anschließend Erstellungen, Änderungen und Stornierungen von Reservierungen asynchron.",
+            "description": "Verbinden Sie Google Calendar per OAuth, um Buchungen in einen dedizierten Kalender zu synchronisieren.",
+            "about": "Louez erstellt einen dedizierten Google-Kalender für Ihren Shop und überträgt anschließend Erstellungen, Änderungen und Stornierungen von Buchungen asynchron.",
             "features": {
               "oauth": "Dedizierte Google-OAuth-Verbindung, getrennt von der Nutzeranmeldung.",
-              "sync": "One-Way-Synchronisation der Louez-Reservierungen in einen dedizierten Google-Kalender.",
+              "sync": "One-Way-Synchronisation der Louez-Buchungen in einen dedizierten Google-Kalender.",
               "retry": "Synchronisationswarteschlange mit automatischen Wiederholungen bei Anbieterfehlern."
             },
             "resources": {
@@ -5935,7 +6044,7 @@
             "panel": {
               "loading": "Verbindung wird geladen...",
               "connectTitle": "Google Calendar verbinden",
-              "connectDescription": "Louez erstellt einen eigenen Kalender und synchronisiert Ihre Reservierungen dorthin.",
+              "connectDescription": "Louez erstellt einen eigenen Kalender und synchronisiert Ihre Buchungen dorthin.",
               "oauthNotConfigured": "Google Calendar OAuth ist nicht konfiguriert. Fügen Sie GOOGLE_CALENDAR_CLIENT_ID und GOOGLE_CALENDAR_CLIENT_SECRET in apps/web/.env hinzu und starten Sie anschließend den Entwicklungsserver neu.",
               "connectAction": "Google Calendar verbinden",
               "connectionTitle": "Verbindung zu Google Calendar",
@@ -5950,8 +6059,8 @@
               "syncRulesDescription": "Synchronisierte Termine sind privat und blockieren Ihre Verfügbarkeit in Google nicht.",
               "syncPendingLabel": "Ausstehende Anfragen synchronisieren",
               "syncPendingDescription": "Ausstehende Anfragen erscheinen mit einem vorläufigen Status.",
-              "showCancelledLabel": "Stornierte Reservierungen im Kalender anzeigen",
-              "showCancelledDescription": "Stornierte Reservierungen bleiben mit ihrem Stornierungsstatus sichtbar.",
+              "showCancelledLabel": "Stornierte Buchungen im Kalender anzeigen",
+              "showCancelledDescription": "Stornierte Buchungen bleiben mit ihrem Stornierungsstatus sichtbar.",
               "status": {
                 "disabled": "Deaktiviert",
                 "active": "Aktiv",
@@ -5978,7 +6087,7 @@
               "help": "iCalendar-Referenz"
             },
             "panel": {
-              "description": "Fügen Sie diesen Link als Abonnement in Apple Calendar, Outlook oder Google Calendar hinzu: Ihre Reservierungen erscheinen dort.",
+              "description": "Fügen Sie diesen Link als Abonnement in Apple Calendar, Outlook oder Google Calendar hinzu: Ihre Buchungen erscheinen dort.",
               "urlLabel": "Kalender-Link",
               "loading": "Wird geladen...",
               "copyAction": "Link kopieren",
@@ -6011,13 +6120,13 @@
             "aboutSections": {
               "howItWorks": {
                 "title": "So funktioniert es",
-                "reservation": "Der Schutz wird bei der Reservierung oder bei der Unterzeichnung des Mietvertrags angeboten.",
+                "reservation": "Der Schutz wird bei der Buchung oder bei der Unterzeichnung des Mietvertrags angeboten.",
                 "subscription": "Der Mieter kann ihn je nach gewählten Garantien in wenigen Klicks abschließen.",
                 "claim": "Im Schadensfall meldet der Vermieter den Schaden auf der Tulip-Plattform."
               },
               "configure": {
                 "title": "So konfigurieren Sie es",
-                "contract": "Schließen Sie einen Vertrag mit Tulip und legen Sie fest, ob die Versicherung in der Miete enthalten ist oder bei der Reservierung als Option angeboten wird.",
+                "contract": "Schließen Sie einen Vertrag mit Tulip und legen Sie fest, ob die Versicherung in der Miete enthalten ist oder bei der Buchung als Option angeboten wird.",
                 "enable": "Aktivieren Sie die Tulip-Integration in Louez.io mit Ihrem Zugangsschlüssel, den Sie bei Tulip anfordern.",
                 "start": "Richten Sie Ihr Konto ein und beginnen Sie, diesen Service anzubieten."
               },
@@ -6073,9 +6182,9 @@
           "button": "Zahlungen exportieren"
         },
         "reservations": {
-          "title": "Reservierungen",
+          "title": "Buchungen",
           "description": "Im Zeitraum erstellt · Kunde, Artikel, Daten und Beträge",
-          "button": "Reservierungen exportieren"
+          "button": "Buchungen exportieren"
         },
         "products": {
           "title": "Produkte",
@@ -6084,7 +6193,7 @@
         },
         "contracts": {
           "title": "Verträge",
-          "description": "Mieten, die im Zeitraum beginnen · der PDF-Vertrag jeder Reservierung",
+          "description": "Mieten, die im Zeitraum beginnen · der PDF-Vertrag jeder Buchung",
           "button": "Verträge exportieren",
           "statusesLabel": "Einzuschließende Status",
           "selectAll": "Alle auswählen",
@@ -6092,7 +6201,7 @@
         },
         "errors": {
           "statusRequired": "Wählen Sie mindestens einen Status aus.",
-          "noContracts": "Keine Reservierungen entsprechen diesem Zeitraum und diesen Status.",
+          "noContracts": "Keine Buchungen entsprechen diesem Zeitraum und diesen Status.",
           "exportFailed": "Export fehlgeschlagen. Bitte versuchen Sie es erneut."
         },
         "customers": {
@@ -6152,7 +6261,7 @@
         "permissionsPreset": "Berechtigungsstufe",
         "presetFull": "Vollzugriff (Lesen & Schreiben)",
         "presetReadOnly": "Nur Lesen",
-        "presetOperations": "Betrieb (Reservierungen & Zahlungen schreiben, Rest lesen)",
+        "presetOperations": "Betrieb (Buchungen & Zahlungen schreiben, Rest lesen)",
         "permissionsDetail": "Berechtigungsdetails",
         "cancel": "Abbrechen",
         "create": "Erstellen",
@@ -6161,7 +6270,7 @@
         "revokeConfirm": "Widerrufen",
         "presetCustom": "Benutzerdefiniert",
         "domains": {
-          "reservations": "Reservierungen",
+          "reservations": "Buchungen",
           "products": "Produkte",
           "customers": "Kunden",
           "categories": "Kategorien",
@@ -6191,7 +6300,7 @@
         "editClosure": "Schließung bearbeiten",
         "deleteClosure": "Schließung löschen",
         "noClosure": "Keine Schließungszeiten",
-        "noClosureDescription": "Fügen Sie Schließungszeiten hinzu, um Reservierungen zu blockieren",
+        "noClosureDescription": "Fügen Sie Schließungszeiten hinzu, um Buchungen zu blockieren",
         "days": {
           "0": "Sonntag",
           "1": "Montag",
@@ -6645,8 +6754,8 @@
         "noCoordinatesWarning": "Sie müssen Ihre Geschäftsadresse mit Kartenstandort festlegen, um die Lieferung zu aktivieren.",
         "noCoordinatesError": "Bitte konfigurieren Sie zuerst Ihre Geschäftsadresse mit GPS-Standort.",
         "goToStoreSettings": "Adresse eingeben",
-        "customerAddressNoteOptional": "Bei der Reservierung wählt der Kunde zwischen Abholung und Lieferung an seine Adresse.",
-        "customerAddressNoteRequired": "Bei der Reservierung muss der Kunde eine Lieferadresse angeben.",
+        "customerAddressNoteOptional": "Bei der Buchung wählt der Kunde zwischen Abholung und Lieferung an seine Adresse.",
+        "customerAddressNoteRequired": "Bei der Buchung muss der Kunde eine Lieferadresse angeben.",
         "pricingSection": "Preisgestaltung",
         "pricePerDistanceUnit": "{unit, select, mi {Preis pro Meile} other {Preis pro Kilometer}}",
         "freeDistance": "Kostenlose Strecke",
@@ -6665,7 +6774,7 @@
         "freeDeliveryThreshold": "Kostenlose Lieferung ab",
         "freeDeliveryThresholdDescription": "Bestellwert, ab dem Lieferung und Abholung kostenlos sind",
         "minimumOrderAmountForDelivery": "Lieferung verfügbar ab",
-        "minimumOrderAmountForDeliveryDescription": "Unter diesem Mietbetrag kann der Kunde keine Lieferung wählen. Gilt nicht für Reservierungen, die Sie selbst erstellen.",
+        "minimumOrderAmountForDeliveryDescription": "Unter diesem Mietbetrag kann der Kunde keine Lieferung wählen. Gilt nicht für Buchungen, die Sie selbst erstellen.",
         "allowDifferentReturnAddress": "Andere Rückgabeadresse erlauben",
         "allowDifferentReturnAddressDescription": "Kunden können eine andere Adresse für die Abholung des Materials angeben",
         "multiLocationEnabled": "Abhol- und Rückgabestandorte aktivieren",
@@ -6680,7 +6789,7 @@
         "locationsDeactivate": "Deaktivieren",
         "locationsReactivate": "Reaktivieren",
         "locationsInactive": "Inaktiv",
-        "locationsDialogDescription": "Dieser Standort wird Ihren Kunden bei der Reservierung für Abholung und Rückgabe angeboten.",
+        "locationsDialogDescription": "Dieser Standort wird Ihren Kunden bei der Buchung für Abholung und Rückgabe angeboten.",
         "locationsName": "Name des Standorts",
         "locationsAddress": "Adresse",
         "locationsSaved": "Standort gespeichert",
@@ -6718,7 +6827,7 @@
         "enabledDescription": "Mit Fotos jedes Geräts und, wenn Sie möchten, der Unterschrift des Kunden.",
         "modeSection": "Bei jeder Abholung und Rückgabe",
         "modeOptional": "Optional",
-        "modeOptionalDescription": "Nichts fordert Sie dazu auf: Sie erstellen es bei Bedarf in der Reservierung.",
+        "modeOptionalDescription": "Nichts fordert Sie dazu auf: Sie erstellen es bei Bedarf in der Buchung.",
         "modeRecommended": "Empfohlen",
         "modeRecommendedDescription": "Louez schlägt es vor, und Sie können diesen Schritt überspringen.",
         "modeRequired": "Erforderlich",
@@ -6780,8 +6889,8 @@
           "signature": "Unterschrift",
           "departureInspection": "Übergabeprotokoll - Abholung",
           "returnInspection": "Übergabeprotokoll - Rückgabe",
-          "reservation": "Reservierung",
-          "defaultOkHint": "Jeder Artikel ist standardmäßig OK. Melden Sie nur Abnutzung oder Schäden, bei Bedarf mit Foto und Notiz.",
+          "reservation": "Buchung",
+          "defaultOkHint": "Alles steht auf OK. Ändern Sie nur, was nicht stimmt.",
           "allOk": "Alles OK",
           "allOkDescription": "Alle Artikel als ausgezeichnet markieren",
           "quantity": "Menge",
@@ -6812,7 +6921,7 @@
             "description": "Das Rückgabeprotokoll hat nachverfolgte Einheiten als beschädigt markiert. Wählen Sie die Einheiten aus, die ohne Enddatum in Reparatur-Ausfallzeit gesetzt werden sollen.",
             "singleQuestion": "Reparatur-Ausfallzeit für {identifier} erstellen?",
             "multipleQuestion": "Reparatur-Ausfallzeiten für {count, plural, one {# beschädigte Einheit} other {# beschädigte Einheiten}} erstellen?",
-            "note": "Rückgabeprotokoll - Reservierung #{reservationNumber}",
+            "note": "Rückgabeprotokoll - Buchung #{reservationNumber}",
             "noneSelected": "Wählen Sie mindestens eine Einheit aus",
             "createdToast": "{count, plural, one {Reparatur-Ausfallzeit erstellt} other {Reparatur-Ausfallzeiten erstellt}}",
             "conflictsToast": "Konflikte erkannt - in Inventar verwalten",
@@ -6825,7 +6934,19 @@
           "itemsWithIssues": "Artikel mit Anmerkungen",
           "summaryItems": "{count, plural, one {# Artikel geprüft} other {# Artikel geprüft}}",
           "allGood": "Alles in Ordnung",
-          "photos": "Fotos"
+          "photos": "Fotos",
+          "photo": "Foto",
+          "photoCount": "{count, plural, one {# Foto} other {# Fotos}}",
+          "atPickup": "Bei der Abholung: {condition}",
+          "phoneTitle": {
+            "departure": "Übergabeprotokoll",
+            "return": "Rückgabeprotokoll"
+          },
+          "tally": {
+            "ok": "{count, plural, one {# Artikel OK} other {# Artikel OK}}",
+            "wear": "{count} mit Verschleiß",
+            "damage": "{count} mit Schaden"
+          }
         },
         "conditions": {
           "excellent": "Ausgezeichnet",
@@ -6936,7 +7057,7 @@
         "connectStripe": "Stripe verbinden",
         "completeSetup": "Konfiguration abschließen",
         "openDashboard": "Stripe-Dashboard",
-        "sharedAccount": "Andere Shops, die Sie nicht verwalten, nutzen dieses Stripe-Konto ebenfalls: Sein Guthaben und sein Stripe-Bereich werden nur Mitgliedern angezeigt, die alle diese Shops verwalten. Zahlungen dieses Shops auf diesem Konto lassen sich weiterhin über ihre Reservierungen erstatten.",
+        "sharedAccount": "Andere Shops, die Sie nicht verwalten, nutzen dieses Stripe-Konto ebenfalls: Sein Guthaben und sein Stripe-Bereich werden nur Mitgliedern angezeigt, die alle diese Shops verwalten. Zahlungen dieses Shops auf diesem Konto lassen sich weiterhin über ihre Buchungen erstatten.",
         "sync": "Status aktualisieren",
         "synced": "Status synchronisiert",
         "disconnect": "Trennen",
@@ -6999,20 +7120,20 @@
           "resume": "Stripe-Konfiguration fortsetzen"
         },
         "flowExplanation": {
-          "title": "Reservierungsablauf",
+          "title": "Buchungsablauf",
           "subtitle": "So erleben Ihre Kunden den Prozess basierend auf Ihrer Konfiguration",
           "modes": {
-            "request": "Reservierungsanfrage",
+            "request": "Buchungsanfrage",
             "instant": "Sofortzahlung",
             "configRequired": "Konfiguration erforderlich"
           },
           "steps": {
-            "requestSubmitted": "Kunde sendet eine Reservierungsanfrage",
+            "requestSubmitted": "Kunde sendet eine Buchungsanfrage",
             "youReview": "Sie erhalten eine E-Mail und prüfen die Anfrage",
             "acceptOrReject": "Sie nehmen an oder lehnen ab",
             "paymentOnSite": "Kunde zahlt vor Ort (Bar, Karte, Überweisung...)",
             "customerPays": "Kunde zahlt sofort per Karte",
-            "reservationConfirmed": "Reservierung wird automatisch bestätigt",
+            "reservationConfirmed": "Buchung wird automatisch bestätigt",
             "bothNotified": "Sie und der Kunde erhalten eine Bestätigung"
           },
           "suggestions": {
@@ -7023,14 +7144,14 @@
             },
             "instantPayment": {
               "title": "Zu Sofortzahlung wechseln?",
-              "description": "Um Ihre Reservierungen vollständig zu automatisieren, wählen Sie in den Reservierungsregeln die sofortige Zahlung.",
-              "action": "Reservierungsregeln öffnen"
+              "description": "Um Ihre Buchungen vollständig zu automatisieren, wählen Sie in den Buchungsregeln die sofortige Zahlung.",
+              "action": "Buchungsregeln öffnen"
             }
           },
           "warnings": {
             "noStripeWithPayment": {
               "title": "Unvollständige Konfiguration",
-              "description": "Sofortzahlungsmodus ist aktiviert, aber Stripe ist nicht konfiguriert. Kunden können Reservierungen nicht abschließen."
+              "description": "Sofortzahlungsmodus ist aktiviert, aber Stripe ist nicht konfiguriert. Kunden können Buchungen nicht abschließen."
             }
           }
         }
@@ -7059,7 +7180,7 @@
         "features": "Enthaltene Funktionen",
         "limits": "Limits",
         "products": "Produkte",
-        "reservationsPerMonth": "Reservierungen / Monat",
+        "reservationsPerMonth": "Buchungen / Monat",
         "customers": "Kunden",
         "unlimited": "Unbegrenzt",
         "includedFeatures": {
@@ -7273,9 +7394,9 @@
           "example": "Beispiel: {count} Vermietungen im Monat = {total}, also durchschnittlich {average} pro Vermietung."
         },
         "freeReservations": {
-          "description": "Bei der Erstellung geschenkte Reservierungen — solange Guthaben vorhanden ist, entfällt die Provision pro Vermietung.",
-          "grantedLabel": "Gewährte kostenlose Reservierungen",
-          "unit": "Reservierungen",
+          "description": "Bei der Erstellung geschenkte Buchungen — solange Guthaben vorhanden ist, entfällt die Provision pro Vermietung.",
+          "grantedLabel": "Gewährte kostenlose Buchungen",
+          "unit": "Buchungen",
           "remaining": "{remaining} von {granted} übrig"
         },
         "subscriptionSection": "Abonnement",
@@ -7289,7 +7410,7 @@
         "description": "Verbinden Sie Louez mit Ihrer Website, Ihren Kalendern, einer Versicherung und Ihren KI-Assistenten.",
         "assurance": {
           "title": "Tulip-Versicherung",
-          "description": "Konfigurieren Sie Ihre Tulip-Integration für die Reservierungsversicherung.",
+          "description": "Konfigurieren Sie Ihre Tulip-Integration für die Buchungsversicherung.",
           "helper": "Geben Sie Ihren Tulip-Kontoidentifikator ein, legen Sie fest, wie die Versicherung den Kunden angezeigt wird, und ordnen Sie Ihre Produkte zu.",
           "loading": "Tulip-Integration wird geladen...",
           "loadError": "Tulip-Integrationsdaten konnten nicht geladen werden.",
@@ -7422,7 +7543,7 @@
       },
       "finance": {
         "title": "Finanzen",
-        "description": "Plattformweite Einnahmen aus Reservierungsgebühren.",
+        "description": "Plattformweite Einnahmen aus Buchungsgebühren.",
         "multiCurrencyWarning": "Beträge werden in {currency} angezeigt. Weitere Währungen sind vorhanden und ausgeschlossen: {currencies}.",
         "empty": "Noch keine Gebühren erfasst.",
         "kpi": {
@@ -7430,7 +7551,7 @@
           "realizedHint": "An der Quelle einbehaltene oder zum Monatsende abgerechnete Gebühren.",
           "thisMonth": "Realisiert in {month}",
           "pending": "Offen (noch nicht abgerechnet)",
-          "pendingHint": "Zum Monatsende abzurechnende Reservierungsgebühren.",
+          "pendingHint": "Zum Monatsende abzurechnende Buchungsgebühren.",
           "reversed": "Erstattet",
           "reversedHint": "Bei vollständigen Rückerstattungen zurückgegebene Gebühren.",
           "paidRentals": "Bezahlte Vermietungen",
@@ -7486,14 +7607,14 @@
         "saved": "KI-Berater-Einstellungen gespeichert",
         "enabled": "KI-Berater aktivieren",
         "enabledDescription": "Zeigt das Chat-Widget in Ihrem Shop an",
-        "mode": "Modus bei der Reservierung",
-        "modeDescription": "Legen Sie fest, wie der Berater in den Reservierungsprozess eingebunden wird",
+        "mode": "Modus bei der Buchung",
+        "modeDescription": "Legen Sie fest, wie der Berater in den Buchungsprozess eingebunden wird",
         "modeOptional": "Optional",
-        "modeOptionalDescription": "Kunden können mit dem Berater chatten, die Reservierung bleibt unverändert",
+        "modeOptionalDescription": "Kunden können mit dem Berater chatten, die Buchung bleibt unverändert",
         "modeRecommended": "Empfohlen",
-        "modeRecommendedDescription": "Beim Abschluss der Reservierung wird ein unverbindlicher Hinweis auf den Chat angezeigt",
+        "modeRecommendedDescription": "Beim Abschluss der Buchung wird ein unverbindlicher Hinweis auf den Chat angezeigt",
         "modeRequired": "Erforderlich",
-        "modeRequiredDescription": "Die Reservierung ist blockiert, bis der Berater das Gespräch validiert hat",
+        "modeRequiredDescription": "Die Buchung ist blockiert, bis der Berater das Gespräch validiert hat",
         "storeContext": "Anweisungen für Ihren Shop",
         "storeContextDescription": "Schreiben Sie, was Sie einem neuen Mitarbeiter sagen würden: Einschränkungen, durchzuführende Prüfungen, Tonfall und Richtlinien",
         "storeContextPlaceholder": "z. B. Fragen Sie immer nach der Körpergröße des Kunden, bevor Sie eine Fahrradgröße empfehlen, erwähnen Sie, dass Helme inklusive sind, Lieferung nur im Umkreis von {distance}...",
@@ -7520,7 +7641,7 @@
           "empty": "Noch keine Gespräche",
           "emptyDescription": "Gespräche erscheinen hier, sobald Kunden in Ihrem Shop mit dem Berater chatten oder Ihren Sprachagenten anrufen",
           "emptyFilteredDescription": "Keine Gespräche entsprechen diesem Filter",
-          "searchPlaceholder": "Nachricht, Kunde oder Reservierung suchen…",
+          "searchPlaceholder": "Nachricht, Kunde oder Buchung suchen…",
           "clearSearch": "Suche löschen",
           "noResultsForSearch": "Keine Unterhaltung passt zu „{search}“.",
           "count": "{count, plural, one {# Unterhaltung} other {# Unterhaltungen}}",
@@ -7544,9 +7665,9 @@
           "columnExchange": "Austausch",
           "messageCount": "{count, plural, one {# Nachricht} other {# Nachrichten}}",
           "silentCall": "Anruf ohne Gespräch",
-          "noReservation": "ohne Reservierung",
+          "noReservation": "ohne Buchung",
           "callEnded": "Anruf beendet",
-          "viewReservation": "Reservierung ansehen",
+          "viewReservation": "Buchung ansehen",
           "sourceActive": "Aktiv",
           "sourceInactive": "Deaktiviert",
           "sourceManage": "Verwalten",
@@ -7562,7 +7683,7 @@
         "launcherStyleLabel": "Symbol + Text",
         "launcherStyleIcon": "Nur Symbol",
         "productContextHint": "Für eine Regel zu einem einzelnen Produkt: <link>Produktseite</link> › <b>{field}</b>",
-        "requiredNoCredits": "Ohne Guthaben entfällt die Prüfung: Die Reservierung geht ohne Kontrolle durch.",
+        "requiredNoCredits": "Ohne Guthaben entfällt die Prüfung: Die Buchung geht ohne Kontrolle durch.",
         "test": {
           "action": "Berater testen",
           "dailyLimit": "Sie haben die 50 Tests von heute für diesen Shop aufgebraucht. Versuchen Sie es morgen erneut."
@@ -7642,8 +7763,8 @@
         },
         "language": "Antwortsprache",
         "languageDescription": "Die Sprache, in der der Assistent mit Anrufern spricht",
-        "canTakeReservations": "Reservierungen aufnehmen",
-        "canTakeReservationsDescription": "Dem Assistenten erlauben, eine Reservierung aufzunehmen (sonst informiert er nur)",
+        "canTakeReservations": "Buchungen aufnehmen",
+        "canTakeReservationsDescription": "Dem Assistenten erlauben, eine Buchung aufzunehmen (sonst informiert er nur)",
         "recordCalls": "Anrufe aufzeichnen",
         "recordCallsDescription": "Anrufer werden bei Gesprächsbeginn darüber informiert, dass der Anruf aufgezeichnet wird. Die Aufnahmen können Sie in der Konversationsliste anhören.",
         "answerMode": "Rolle",
@@ -7840,19 +7961,19 @@
       },
       "contractSignature": {
         "title": "Vertragsunterschrift",
-        "description": "Was passiert, wenn Sie eine Reservierung als abgeholt markieren, obwohl der Kunde seinen Vertrag nicht unterschrieben hat.",
+        "description": "Was passiert, wenn Sie eine Buchung als abgeholt markieren, obwohl der Kunde seinen Vertrag nicht unterschrieben hat.",
         "optional": "Optional",
-        "optionalDescription": "Keine Warnung bei der Abholung. Das Badge „Vertrag nicht unterschrieben“ bleibt an der Reservierung sichtbar.",
+        "optionalDescription": "Keine Warnung bei der Abholung. Das Badge „Vertrag nicht unterschrieben“ bleibt an der Buchung sichtbar.",
         "recommended": "Empfohlen",
         "recommendedDescription": "Eine Warnung schlägt vor, vor Ort unterschreiben zu lassen. Sie können die Ausrüstung ohne Unterschrift übergeben; das wird im Verlauf vermerkt.",
         "required": "Erforderlich",
         "requiredDescription": "Die Abholung wird verweigert, bis der Vertrag unterschrieben ist, online durch den Kunden oder vor Ort."
       },
       "reservationPreparation": {
-        "title": "Vorbereitung von Reservierungen",
-        "description": "Ihr Team markiert bestätigte Reservierungen vor der Abholung als vorbereitet, und die heutigen Abholungen zeigen, welche bereit sind.",
+        "title": "Vorbereitung von Buchungen",
+        "description": "Ihr Team markiert bestätigte Buchungen vor der Abholung als vorbereitet, und die heutigen Abholungen zeigen, welche bereit sind.",
         "enabled": "Vorbereitung verfolgen",
-        "enabledDescription": "Fügt bestätigten Reservierungen eine Markierung „Vorbereitet“ hinzu. Eine Änderung ihrer Artikel, Einheiten, Daten oder Pflichtangaben entfernt sie. Wenn Sie die Funktion deaktivieren, wird die Markierung ausgeblendet und das Erfasste bleibt erhalten."
+        "enabledDescription": "Fügt bestätigten Buchungen eine Markierung „Vorbereitet“ hinzu. Eine Änderung ihrer Artikel, Einheiten, Daten oder Pflichtangaben entfernt sie. Wenn Sie die Funktion deaktivieren, wird die Markierung ausgeblendet und das Erfasste bleibt erhalten."
       },
       "customerFields": {
         "title": "Kundendaten",
@@ -7914,7 +8035,7 @@
             "list": "In der Liste anzeigen",
             "listHelp": "Fügt der Kundenliste eine Spalte hinzu.",
             "requiredTeam": "Pflichtfeld für Ihr Team",
-            "sensitiveItemHelp": "Standardmäßig in der Reservierung verborgen.",
+            "sensitiveItemHelp": "Standardmäßig in der Buchung verborgen.",
             "contractItemHelp": "Wird unter der Zeile des gemieteten Artikels eingefügt."
           },
           "labelPlaceholderItem": "Schuhgröße",
@@ -7924,8 +8045,8 @@
             "itemDescription": "Ein Wert pro Person oder Ausrüstungsteil: Körpergröße, Schuhgröße…"
           },
           "online": {
-            "title": "Online-Reservierung",
-            "description": "Was der Kunde bei einer Reservierung in Ihrem Shop ausfüllt."
+            "title": "Online-Buchung",
+            "description": "Was der Kunde bei einer Buchung in Ihrem Shop ausfüllt."
           }
         },
         "templates": {
@@ -8126,7 +8247,7 @@
           "withValues": "{count, plural, one {# Kunde hat einen Wert in diesem Feld: Er wird gelöscht.} other {# Kunden haben einen Wert in diesem Feld: Diese Werte werden gelöscht.}}",
           "confirm": "Endgültig löschen",
           "cancel": "Abbrechen",
-          "descriptionItem": "Das Feld verschwindet aus allen Reservierungen. Diese Aktion ist unwiderruflich.",
+          "descriptionItem": "Das Feld verschwindet aus allen Buchungen. Diese Aktion ist unwiderruflich.",
           "withItemValues": "{count, plural, one {# gemieteter Artikel hat einen Wert in diesem Feld: Er wird gelöscht.} other {# gemietete Artikel haben einen Wert in diesem Feld: Diese Werte werden gelöscht.}}",
           "hideInstead": "Stattdessen ausblenden"
         },
@@ -8156,22 +8277,22 @@
           "collectHelp": {
             "never": "Nein: Nur Ihr Team sieht es.",
             "customer": {
-              "optional": "Wird dem Kunden bei der Online-Reservierung angeboten.",
+              "optional": "Wird dem Kunden bei der Online-Buchung angeboten.",
               "required": "Der Kunde muss es ausfüllen, um online zu reservieren."
             },
             "item": {
-              "optional": "Wird bei der Online-Reservierung für jeden gemieteten Artikel angeboten.",
+              "optional": "Wird bei der Online-Buchung für jeden gemieteten Artikel angeboten.",
               "required": "Muss für jeden gemieteten Artikel ausgefüllt werden, um online zu reservieren."
             }
           },
           "target": "Für",
           "targetModes": {
-            "all": "Alle Reservierungen",
+            "all": "Alle Buchungen",
             "products": "Bestimmte Produkte"
           },
           "targetHelp": {
             "customer": {
-              "all": "Wird bei jeder Online-Reservierung abgefragt.",
+              "all": "Wird bei jeder Online-Buchung abgefragt.",
               "products": "Wird nur abgefragt, wenn der Warenkorb eines dieser Produkte enthält."
             },
             "item": {
@@ -8179,7 +8300,7 @@
               "products": "Nur Artikel aus diesen Kategorien und Produkten haben dieses Feld."
             }
           },
-          "targetsNone": "Kein Produkt ausgewählt: Dieses Feld gilt für keine Reservierung.",
+          "targetsNone": "Kein Produkt ausgewählt: Dieses Feld gilt für keine Buchung.",
           "targetsPlaceholder": "Kategorie oder Produkt…",
           "targetsEmpty": "Keine Ergebnisse",
           "groups": {
@@ -8293,7 +8414,7 @@
           "visibility": {
             "shown": {
               "customer": "In den Kundendaten anzeigen",
-              "item": "In der Reservierung anzeigen"
+              "item": "In der Buchung anzeigen"
             },
             "shownHint": {
               "customer": "Ihr Team sieht es in den Kundendaten und füllt es für jeden Kunden aus.",
@@ -8301,16 +8422,16 @@
             },
             "hiddenHint": {
               "customer": "Ausgeblendet: Das Feld erscheint nicht mehr in den Kundendaten. Seine Werte bleiben erhalten.",
-              "item": "Ausgeblendet: Das Feld erscheint nicht mehr in den Reservierungen. Seine Werte bleiben erhalten."
+              "item": "Ausgeblendet: Das Feld erscheint nicht mehr in den Buchungen. Seine Werte bleiben erhalten."
             }
           },
           "online": {
-            "hiddenNote": "Ausgeblendet: Das Feld wird beim Kunden nicht abgefragt. Blenden Sie es ein, um es bei der Reservierung anzubieten."
+            "hiddenNote": "Ausgeblendet: Das Feld wird beim Kunden nicht abgefragt. Blenden Sie es ein, um es bei der Buchung anzubieten."
           },
           "pageDescription": "Die Felder Ihrer Kundendaten, so angeordnet, wie Ihre Formulare sie anzeigen.",
           "preview": {
             "open": "Kundenvorschau",
-            "description": "Was Ihre Kunden bei einer Online-Reservierung ausfüllen."
+            "description": "Was Ihre Kunden bei einer Online-Buchung ausfüllen."
           },
           "layout": {
             "title": "Layout"
@@ -8326,7 +8447,7 @@
           },
           "record": {
             "customer": "In den Kundendaten",
-            "item": "In der Reservierung"
+            "item": "In der Buchung"
           },
           "toasts": {
             "applied": "Einstellungen angewendet"
@@ -8413,7 +8534,7 @@
         "products": "Welche Produkte werden am meisten vermietet?",
         "customers": "Wie viele neue Kunden diesen Monat?",
         "overdue": "Gibt es überfällige Rückgaben?",
-        "pending": "Zeig mir Reservierungen, die auf Bestätigung warten"
+        "pending": "Zeig mir Buchungen, die auf Bestätigung warten"
       },
       "approval": {
         "title": {
@@ -8447,7 +8568,7 @@
         "topics": {
           "products": "Produkte",
           "availability": "Verfügbarkeiten",
-          "reservations": "Reservierungen",
+          "reservations": "Buchungen",
           "customers": "Kunden",
           "payments": "Zahlungen",
           "stats": "Statistiken",
@@ -8457,8 +8578,8 @@
           "settings": "Shop-Einstellungen"
         },
         "writes": {
-          "reservationStatus": "Status der Reservierung #{number} → {status}",
-          "reservationNotes": "Notizen der Reservierung #{number}",
+          "reservationStatus": "Status der Buchung #{number} → {status}",
+          "reservationNotes": "Notizen der Buchung #{number}",
           "productCreated": "neues Produkt {name}",
           "productUpdated": "Produktdetails",
           "productArchived": "Produkt {name} archiviert",
@@ -8508,8 +8629,8 @@
       "home": "Startseite",
       "products": "Produkte",
       "productsNew": "Neues Produkt",
-      "reservations": "Reservierungen",
-      "reservationsNew": "Neue Reservierung",
+      "reservations": "Buchungen",
+      "reservationsNew": "Neue Buchung",
       "reservationsArchive": "Archiv",
       "customers": "Kunden",
       "customersNew": "Neuer Kunde",
@@ -8537,7 +8658,7 @@
       "settingsInvoicing": "Elektronische Rechnungsstellung",
       "settingsLegal": "Rechtliche Seiten",
       "settingsNotifications": "Benachrichtigungen",
-      "settingsReservations": "Reservierungsregeln",
+      "settingsReservations": "Buchungsregeln",
       "settingsPayments": "Zahlungen",
       "settingsPromoCodes": "Promo-Codes",
       "settingsReviewBooster": "Bewertungs-Booster",
@@ -8574,7 +8695,7 @@
       "intro": "Auf der neuen Startseite sehen Sie die Anfragen, Abholungen und Rückgaben des Tages auf einen Blick.",
       "bookingTitle": "Zuerst den Zeitraum wählen",
       "bookingDesktop": "Wählen Sie unter <strong>{action}</strong> zuerst den Zeitraum, dann die Artikel und den Kunden.",
-      "bookingMobile": "Tippen Sie unten auf <strong>+</strong>, um eine Reservierung, ein Produkt oder einen Kunden anzulegen.",
+      "bookingMobile": "Tippen Sie unten auf <strong>+</strong>, um eine Buchung, ein Produkt oder einen Kunden anzulegen.",
       "problem": "Etwas funktioniert nicht oder fehlt?",
       "helpDesktop": "Schreiben Sie uns unten links über <strong>{help}</strong>. Wir kümmern uns schnell darum.",
       "helpMobile": "Öffnen Sie <strong>{menu}</strong> und dann <strong>{help}</strong>, um uns zu schreiben. Wir kümmern uns schnell darum.",
@@ -8633,7 +8754,7 @@
         },
         "sidebar-simplified": {
           "title": "Ein kürzeres Menü, klar einsortierte Seiten",
-          "description": "Der Kalender wandert zu den Reservierungen, das Inventar auf die Produktseite, Abonnement und Empfehlungen in die Einstellungen: vier Einträge weniger im Menü — und nichts geht verloren."
+          "description": "Der Kalender wandert zu den Buchungen, das Inventar auf die Produktseite, Abonnement und Empfehlungen in die Einstellungen: vier Einträge weniger im Menü — und nichts geht verloren."
         },
         "product-variants": {
           "title": "Varianten, ganz einfach",
@@ -8644,8 +8765,8 @@
           "description": "Ein Produkt zu öffnen hieß bisher, sein Formular zu öffnen. Jetzt hat es eine echte Seite: was es einbringt, wie oft es rausgeht, wie der Bestand steht, wer es reserviert hat und was mit jedem Exemplar passiert ist."
         },
         "reservations-unified-views": {
-          "title": "Ihre Reservierungen öffnen im Kalender",
-          "description": "Die Seite Reservierungen öffnet jetzt im Kalender. Er scrollt durchgehend von Woche zu Woche, ohne Seitenwechsel, und ein Mouseover zeigt die komplette Reservierung. Liste und Belegungsplan bleiben einen Klick entfernt."
+          "title": "Ihre Buchungen öffnen im Kalender",
+          "description": "Die Seite Buchungen öffnet jetzt im Kalender. Er scrollt durchgehend von Woche zu Woche, ohne Seitenwechsel, und ein Mouseover zeigt die komplette Buchung. Liste und Belegungsplan bleiben einen Klick entfernt."
         },
         "product-creation-flow-redesign": {
           "title": "Eine Seite, und Ihr Produkt ist online",
@@ -8657,11 +8778,11 @@
         },
         "navigation-refresh": {
           "title": "⌘K bringt Sie überallhin",
-          "description": "Die Befehlspalette öffnet jede Seite, jede Einstellung, jedes Produkt, jede Kundin und jede Reservierung. In den Einstellungen führt Sie eine Suche genau zur richtigen Option und hebt sie hervor. Und der Pfad zeigt Ihnen immer, wo Sie sind."
+          "description": "Die Befehlspalette öffnet jede Seite, jede Einstellung, jedes Produkt, jede Kundin und jede Buchung. In den Einstellungen führt Sie eine Suche genau zur richtigen Option und hebt sie hervor. Und der Pfad zeigt Ihnen immer, wo Sie sind."
         },
         "reservation-creation-simplified": {
-          "title": "Eine Reservierung, eine Seite",
-          "description": "Keine Schritte mehr abzuarbeiten: Kunde, Zeitraum, Produkte und Lieferung passen auf eine Seite, die Zusammenfassung immer daneben. Und alles, wofür man die Reservierung sonst erneut öffnen musste — Rabatt, ausgehandelter Preis, Kaution, Laufkundschaft — erledigen Sie direkt hier."
+          "title": "Eine Buchung, eine Seite",
+          "description": "Keine Schritte mehr abzuarbeiten: Kunde, Zeitraum, Produkte und Lieferung passen auf eine Seite, die Zusammenfassung immer daneben. Und alles, wofür man die Buchung sonst erneut öffnen musste — Rabatt, ausgehandelter Preis, Kaution, Laufkundschaft — erledigen Sie direkt hier."
         },
         "optional-password": {
           "title": "Ein Passwort, wenn Sie möchten",
@@ -9353,7 +9474,7 @@
       "assistant": {
         "label": "KI-Assistent",
         "title": "Bevor Sie den Assistenten nutzen",
-        "description": "Um Ihnen zu antworten, sendet Louez an {provider}, was Sie schreiben, und die Shop-Daten, die der Assistent dafür liest: Produkte, Reservierungen, Kennzahlen und die Angaben eines Kunden, wenn Sie nach ihm fragen. {provider} nutzt sie, um die Antwort zu verfassen."
+        "description": "Um Ihnen zu antworten, sendet Louez an {provider}, was Sie schreiben, und die Shop-Daten, die der Assistent dafür liest: Produkte, Buchungen, Kennzahlen und die Angaben eines Kunden, wenn Sie nach ihm fragen. {provider} nutzt sie, um die Antwort zu verfassen."
       },
       "productImages": {
         "label": "Fotoverbesserung",
@@ -11265,7 +11386,7 @@
       "paymentMode": "Online-Zahlung",
       "recommended": "Empfohlen",
       "paymentModeDescription": "Kunden zahlen direkt bei der Buchung. Sichere Zahlung über Stripe.",
-      "paymentModeNote": "Die Stripe-Aktivierung erfordert eine Identitätsprüfung (5–10 Min.), jetzt oder später über Ihr Dashboard. Bis dahin werden Ihre Reservierungen automatisch manuell bestätigt.",
+      "paymentModeNote": "Die Stripe-Aktivierung erfordert eine Identitätsprüfung (5–10 Min.), jetzt oder später über Ihr Dashboard. Bis dahin werden Ihre Buchungen automatisch manuell bestätigt.",
       "requestMode": "Buchungsanfrage",
       "requestModeDescription": "Kunden senden eine Anfrage. Sie bestätigen und kassieren selbst (bar, Überweisung, Karte vor Ort).",
       "requestModeNote": "Sie bestätigen und kassieren jede Buchung selbst. Sie können jederzeit in den Einstellungen zur Online-Zahlung wechseln.",
@@ -11277,9 +11398,9 @@
         "panelWhyTitle": "Warum Stripe auf reeent?",
         "why1": "Die Zahlung geht über Stripe direkt vom Kunden auf Ihr Bankkonto. Weder reeent noch Louez berühren das Geld.",
         "why2": "Genau das macht die sofortige Buchung möglich — ohne Mahnungen und ohne offene Beträge auf Ihrer Seite.",
-        "withoutStripe": "Ohne aktives Stripe-Konto funktioniert Ihr Louez-Shop weiter (Reservierungen laufen über die manuelle Bestätigung), auf reeent erscheint er aber erst, sobald Stripe aktiv ist.",
+        "withoutStripe": "Ohne aktives Stripe-Konto funktioniert Ihr Louez-Shop weiter (Buchungen laufen über die manuelle Bestätigung), auf reeent erscheint er aber erst, sobald Stripe aktiv ist.",
         "later": "Später",
-        "laterNote": "Sie können es jederzeit über Ihr Dashboard aktivieren. Ihr Shop wird automatisch auf reeent veröffentlicht, sobald Stripe aktiv ist; bis dahin laufen Ihre Louez-Reservierungen über die manuelle Bestätigung."
+        "laterNote": "Sie können es jederzeit über Ihr Dashboard aktivieren. Ihr Shop wird automatisch auf reeent veröffentlicht, sobald Stripe aktiv ist; bis dahin laufen Ihre Louez-Buchungen über die manuelle Bestätigung."
       },
       "panel": {
         "payment": {
@@ -11294,7 +11415,7 @@
           "kycStep3": "Die Online-Zahlung wird automatisch aktiviert",
           "configureNow": "Stripe jetzt einrichten",
           "resumeNow": "Stripe-Einrichtung fortsetzen",
-          "configureLater": "Oder später über Ihr Dashboard — bis dahin laufen Reservierungen über die manuelle Bestätigung.",
+          "configureLater": "Oder später über Ihr Dashboard — bis dahin laufen Buchungen über die manuelle Bestätigung.",
           "headline": "Ihre Kunden buchen und bezahlen in einem Schritt",
           "mockCustomer": "Camille Martin",
           "mockItem": "2 Kajaks · Samstag, 9 Uhr",
@@ -11396,8 +11517,8 @@
         "title": "Gut zu wissen",
         "products": {
           "title": "Zwei Produkte, ein Konto",
-          "body": "reeent ist das Schaufenster: dort finden Kunden Ihre Ausrüstung. Louez ist Ihr Werkzeug: Reservierungen, Zahlungen und Kalender verwalten Sie hier.",
-          "individualBody": "Sie brauchen kein Unternehmen. reeent ist das Schaufenster, Louez ist Ihr Werkzeug: Stellen Sie Ihre Sachen ein, verwalten Sie Ihre Reservierungen und kassieren Sie online."
+          "body": "reeent ist das Schaufenster: dort finden Kunden Ihre Ausrüstung. Louez ist Ihr Werkzeug: Buchungen, Zahlungen und Kalender verwalten Sie hier.",
+          "individualBody": "Sie brauchen kein Unternehmen. reeent ist das Schaufenster, Louez ist Ihr Werkzeug: Stellen Sie Ihre Sachen ein, verwalten Sie Ihre Buchungen und kassieren Sie online."
         },
         "offer": {
           "title": "Startangebot",
@@ -11408,7 +11529,7 @@
         "pricing": {
           "title": "Was Louez kostet",
           "amount": "1 €",
-          "amountUnit": "pro Reservierung",
+          "amountUnit": "pro Buchung",
           "amountDetail": "Wird mit steigendem Volumen günstiger.",
           "quietMonth": "Ein Monat ohne Vermietung: nichts zu zahlen.",
           "subscription": "Ein Monatsabo, wenn Sie viel vermieten.",
@@ -11605,14 +11726,14 @@
       "bannerNearLimit": "Sie nähern sich Ihrem Produktlimit"
     },
     "reservations": {
-      "limitReachedTitle": "Reservierungslimit erreicht",
-      "limitReachedDescription": "Sie haben das Limit von {limit} Reservierungen diesen Monat erreicht.",
+      "limitReachedTitle": "Buchungslimit erreicht",
+      "limitReachedDescription": "Sie haben das Limit von {limit} Buchungen diesen Monat erreicht.",
       "overLimitTitle": "Ihr Geschäft boomt!",
-      "overLimitDescription": "Sie haben {count} Reservierungen diesen Monat, aber Ihr Plan erlaubt {limit}.",
-      "blurTitle": "Versteckte Reservierungen",
-      "blurDescription": "Upgraden Sie auf {plan}, um alle Ihre Reservierungen zu sehen.",
-      "bannerAtLimit": "Monatliches Reservierungslimit erreicht",
-      "bannerNearLimit": "Sie nähern sich Ihrem Reservierungslimit"
+      "overLimitDescription": "Sie haben {count} Buchungen diesen Monat, aber Ihr Plan erlaubt {limit}.",
+      "blurTitle": "Versteckte Buchungen",
+      "blurDescription": "Upgraden Sie auf {plan}, um alle Ihre Buchungen zu sehen.",
+      "bannerAtLimit": "Monatliches Buchungslimit erreicht",
+      "bannerNearLimit": "Sie nähern sich Ihrem Buchungslimit"
     },
     "customers": {
       "limitReachedTitle": "Kundenlimit erreicht",
@@ -11636,8 +11757,8 @@
     }
   },
   "errors": {
-    "testReservationExists": "Du hast bereits eine Testreservierung. Lösche sie im Dashboard, um eine neue zu erstellen.",
-    "testReservationRefused": "Bei einer Testreservierung nicht möglich: Es wird nichts berechnet.",
+    "testReservationExists": "Du hast bereits eine Testbuchung. Lösche sie im Dashboard, um eine neue zu erstellen.",
+    "testReservationRefused": "Bei einer Testbuchung nicht möglich: Es wird nichts berechnet.",
     "testModeRequired": "Der Testmodus ist nicht mehr aktiv. Starte ihn im Dashboard neu.",
     "testPaymentBusy": "Die simulierte Zahlung läuft bereits. Versuche es gleich noch einmal.",
     "storeNotAcceptingReservations": "Dieser Shop nimmt gerade keine Online-Reservierungen an. {hasContact, select, yes {Kontaktieren Sie den Shop: {contact}} other {Bitte kontaktieren Sie den Shop direkt.}}",
@@ -11645,8 +11766,8 @@
     "contractNotSignable": "Dieser Vertrag kann nicht mehr unterschrieben werden.",
     "contractSignatureRequired": "Dieses Geschäft verlangt, dass der Kunde seinen Vertrag vor der Abholung unterschreibt.",
     "inspectionRequired": "Dieses Geschäft verlangt vor diesem Schritt ein Übergabeprotokoll. Erstellen Sie es zuerst und versuchen Sie es dann erneut.",
-    "reservationNotPreparable": "Nur eine bestätigte, noch nicht abgeholte Reservierung kann als vorbereitet markiert werden.",
-    "reservationPreparationDisabled": "Dieses Geschäft verfolgt die Vorbereitung von Reservierungen nicht. Aktivieren Sie sie in den Reservierungseinstellungen.",
+    "reservationNotPreparable": "Nur eine bestätigte, noch nicht abgeholte Buchung kann als vorbereitet markiert werden.",
+    "reservationPreparationDisabled": "Dieses Geschäft verfolgt die Vorbereitung von Buchungen nicht. Aktivieren Sie sie in den Buchungseinstellungen.",
     "pageLoadError": "Wir konnten diese Seite nicht laden. Bitte versuchen Sie es erneut.",
     "notFound": "Seite nicht gefunden",
     "notFoundDescription": "Die gesuchte Seite existiert nicht oder wurde verschoben.",
@@ -11671,25 +11792,25 @@
     "planChangeNoLongerPending": "Dieser Planwechsel steht nicht mehr aus: Er hat bereits begonnen oder wurde verworfen. Die Seite zeigt jetzt Ihren aktuellen Plan.",
     "permissionDenied": "Unzureichende Berechtigung",
     "customerNotFound": "Kunde nicht gefunden",
-    "reservationNotFound": "Reservierung nicht gefunden",
-    "reservationArchiveOpenStatus": "Nur eine abgeschlossene, stornierte, abgelehnte oder ausgeschlagene Reservierung kann archiviert werden.",
+    "reservationNotFound": "Buchung nicht gefunden",
+    "reservationArchiveOpenStatus": "Nur eine abgeschlossene, stornierte, abgelehnte oder ausgeschlagene Buchung kann archiviert werden.",
     "reservationArchiveBalanceDue": "Es ist noch Geld offen: Die Miete ist nicht vollständig bezahlt, oder eine Zahlungsanforderung ist noch offen.",
     "reservationArchiveDepositHeld": "Eine Kaution wird noch gehalten, oder ihre Kartenautorisierung ist noch nicht abgeschlossen.",
     "reservationArchiveRefundPending": "Eine Rückerstattung ist noch in Bearbeitung.",
-    "reservationArchived": "Diese Reservierung ist archiviert. Stellen Sie sie zuerst wieder her und versuchen Sie es dann erneut.",
+    "reservationArchived": "Diese Buchung ist archiviert. Stellen Sie sie zuerst wieder her und versuchen Sie es dann erneut.",
     "consumableInsufficientStock": "Unzureichender Bestand an Verbrauchsartikeln",
     "requiredAccessoriesMissing": "Erforderliches Zubehör fehlt oder hat eine falsche Menge",
     "emailAlreadyExists": "Ein Kunde mit dieser E-Mail existiert bereits",
-    "customerHasReservations": "Kunde mit Reservierungen kann nicht gelöscht werden",
-    "cannotCancelReservation": "Diese Reservierung kann nicht storniert werden",
-    "reservationStatusChanged": "Der Reservierungsstatus hat sich während der Bearbeitung geändert. Laden Sie die Seite neu und versuchen Sie es erneut.",
-    "reservationChangedMeanwhile": "Die Reservierung wurde in der Zwischenzeit geändert. Laden Sie die Seite neu und versuchen Sie es erneut.",
+    "customerHasReservations": "Kunde mit Buchungen kann nicht gelöscht werden",
+    "cannotCancelReservation": "Diese Buchung kann nicht storniert werden",
+    "reservationStatusChanged": "Der Buchungsstatus hat sich während der Bearbeitung geändert. Laden Sie die Seite neu und versuchen Sie es erneut.",
+    "reservationChangedMeanwhile": "Die Buchung wurde in der Zwischenzeit geändert. Laden Sie die Seite neu und versuchen Sie es erneut.",
     "editTaxAdded": "Der Gesamtbetrag enthält jetzt die Steuer: vorher {previousTotal}, jetzt {newTotal}.",
     "editProductGonePriceUnknown": "Das Produkt einer Position wurde gelöscht, daher kann ihr Preis für andere Daten nicht berechnet werden. Geben Sie ihren Preis manuell ein und ändern Sie dann die Daten.",
-    "pickupDayUnbilledMarketplace": "Diese Reservierung wurde über den Marktplatz gebucht, der den Abholtag immer berechnet.",
-    "deliveryFeeNotDelivered": "Keine Fahrt dieser Reservierung geht zu einer Adresse: Es fällt keine Liefergebühr an.",
-    "deliveryFeeReservationClosed": "Die Liefergebühr einer abgeschlossenen, stornierten oder abgelehnten Reservierung kann nicht mehr geändert werden.",
-    "deliveryFeeMarketplace": "Diese Reservierung wurde über den Marktplatz gebucht, der ihren Preis festgelegt hat.",
+    "pickupDayUnbilledMarketplace": "Diese Buchung wurde über den Marktplatz gebucht, der den Abholtag immer berechnet.",
+    "deliveryFeeNotDelivered": "Keine Fahrt dieser Buchung geht zu einer Adresse: Es fällt keine Liefergebühr an.",
+    "deliveryFeeReservationClosed": "Die Liefergebühr einer abgeschlossenen, stornierten oder abgelehnten Buchung kann nicht mehr geändert werden.",
+    "deliveryFeeMarketplace": "Diese Buchung wurde über den Marktplatz gebucht, der ihren Preis festgelegt hat.",
     "endDateBeforeStart": "Das Enddatum muss nach dem Startdatum liegen",
     "negativeAmountOnlyForAdjustment": "Negative Beträge sind nur für Anpassungen zulässig",
     "productRequired": "Produkt erforderlich",
@@ -11703,13 +11824,13 @@
     "assignedUnitsConflict": "Zugewiesene Einheiten sind für die neuen Daten nicht verfügbar: {identifiers}",
     "invalidUnits": "Eine oder mehrere ausgewählte Einheiten sind ungültig",
     "turnoverBufferConflict": "Die ausgewählte Einheit wird nur durch den Umschlagspuffer blockiert",
-    "turnoverBufferShortfall": "Der Umschlagspuffer zwischen zwei Vermietungen verhindert, dass einige Positionen dieser Reservierung bestätigt werden. Geben Sie Bestand um diese Daten frei, verschieben Sie sie oder bestätigen Sie trotzdem mit weniger Zeit zwischen den Vermietungen.",
+    "turnoverBufferShortfall": "Der Umschlagspuffer zwischen zwei Vermietungen verhindert, dass einige Positionen dieser Buchung bestätigt werden. Geben Sie Bestand um diese Daten frei, verschieben Sie sie oder bestätigen Sie trotzdem mit weniger Zeit zwischen den Vermietungen.",
     "unitProductMismatch": "Ausgewählte Einheiten gehören nicht zu diesem Produkt",
     "unitCombinationMismatch": "Ausgewählte Einheiten stimmen nicht mit der reservierten Kombination für diese Position überein",
-    "cannotDisableUnitTrackingWithCombinations": "Einheitenverfolgung kann nicht deaktiviert werden, solange aktive Reservierungen verfolgte Kombinationen für dieses Produkt verwenden.",
-    "cannotChangeStockKindWithActiveReservations": "Der Bestandstyp kann nicht geändert werden, solange dieses Produkt in einer bestätigten oder laufenden Reservierung verwendet wird.",
-    "unitStatusConflictsWithReservations": "Diese Änderung würde zukünftige Reservierungen für mindestens eine verfolgte Kombination unmöglich machen.",
-    "unitAssigned": "Diese Einheit ist einer blockierenden Reservierung zugeordnet und kann nicht gelöscht werden.",
+    "cannotDisableUnitTrackingWithCombinations": "Einheitenverfolgung kann nicht deaktiviert werden, solange aktive Buchungen verfolgte Kombinationen für dieses Produkt verwenden.",
+    "cannotChangeStockKindWithActiveReservations": "Der Bestandstyp kann nicht geändert werden, solange dieses Produkt in einer bestätigten oder laufenden Buchung verwendet wird.",
+    "unitStatusConflictsWithReservations": "Diese Änderung würde zukünftige Buchungen für mindestens eine verfolgte Kombination unmöglich machen.",
+    "unitAssigned": "Diese Einheit ist einer blockierenden Buchung zugeordnet und kann nicht gelöscht werden.",
     "assignUnitsFailed": "Zuweisung der Einheiten fehlgeschlagen",
     "getAvailableUnitsFailed": "Laden der verfügbaren Einheiten fehlgeschlagen",
     "createCustomerError": "Fehler beim Erstellen des Kunden",
@@ -11768,7 +11889,7 @@
     "currencyNotSupportedForPayments": "Zahlungen in dieser Währung können nicht erfasst werden: Louez unterstützt keine Währungen mit drei Nachkommastellen.",
     "invalidOrExpiredToken": "Dieser Link ist ungültig oder abgelaufen. Bitte fordern Sie einen neuen Zugriffslink an.",
     "alreadyPaid": "Diese Reservierung ist bereits bezahlt.",
-    "invalidStatus": "Diese Reservierung kann online nicht mehr bezahlt oder geändert werden. Bitte kontaktieren Sie den Shop.",
+    "invalidStatus": "Diese Buchung kann online nicht mehr bezahlt oder geändert werden. Bitte kontaktieren Sie den Shop.",
     "paymentNotAvailable": "Online-Zahlung ist für diesen Shop nicht verfügbar.",
     "paymentSessionError": "Fehler beim Erstellen der Zahlungssitzung",
     "accessLinkSendFailed": "Fehler beim Senden des Zugriffslinks",
@@ -11777,7 +11898,7 @@
     "customerNoPhone": "Kunde hat keine Telefonnummer",
     "noChannelSelected": "Wählen Sie mindestens einen Versandweg.",
     "noAmountDue": "Für diese Miete ist nichts mehr zu bezahlen.",
-    "noDepositRequired": "Für diese Reservierung ist keine Kaution vorgesehen.",
+    "noDepositRequired": "Für diese Buchung ist keine Kaution vorgesehen.",
     "requestPaymentFailed": "Die Zahlungsanfrage konnte nicht gesendet werden.",
     "smsSendFailed": "Fehler beim Senden der SMS",
     "minRentalDurationViolation": "Die Mietdauer muss mindestens {duration} betragen",
@@ -11821,11 +11942,11 @@
     "tulipInvalidProductResponse": "Tulip hat eine ungültige Produktantwort zurückgegeben.",
     "tulipCustomerDataIncomplete": "Die von Tulip benötigten Kundendaten sind unvollständig.",
     "tulipInvalidContractResponse": "Tulip hat eine ungültige Vertragsantwort zurückgegeben.",
-    "tulipContractCreationFailed": "Reservierung bestätigt, aber Tulip-Vertragserstellung fehlgeschlagen.",
-    "tulipContractUpdateFailed": "Reservierung aktualisiert, aber Tulip-Vertragssynchronisierung fehlgeschlagen.",
-    "tulipContractCancellationFailed": "Reservierung storniert, aber die Kündigung des Tulip-Vertrags ist fehlgeschlagen.",
-    "tulipQuoteFailed": "Bruch-/Diebstahlschutz für diese Reservierung konnte nicht berechnet werden.",
-    "tulipInsuranceDisabledPastDate": "Reservierung aktualisiert, aber der Tulip-Schutz wurde deaktiviert, da der Zeitraum in der Vergangenheit liegt.",
+    "tulipContractCreationFailed": "Buchung bestätigt, aber Tulip-Vertragserstellung fehlgeschlagen.",
+    "tulipContractUpdateFailed": "Buchung aktualisiert, aber Tulip-Vertragssynchronisierung fehlgeschlagen.",
+    "tulipContractCancellationFailed": "Buchung storniert, aber die Kündigung des Tulip-Vertrags ist fehlgeschlagen.",
+    "tulipQuoteFailed": "Bruch-/Diebstahlschutz für diese Buchung konnte nicht berechnet werden.",
+    "tulipInsuranceDisabledPastDate": "Buchung aktualisiert, aber der Tulip-Schutz wurde deaktiviert, da der Zeitraum in der Vergangenheit liegt.",
     "tulipContractPastDate": "Tulip hat die Vertragserstellung abgelehnt: Vertragsdaten dürfen nicht in der Vergangenheit liegen.",
     "tulipContractDatesInvalid": "Tulip hat den Vertrag abgelehnt: Start- und Enddatum sind für diesen Vertragstyp inkonsistent.",
     "tulipContractActionForbidden": "Tulip hat diese Aktion für die aktuelle Kontokonfiguration abgelehnt.",
@@ -11838,14 +11959,14 @@
     "tulipContractPayloadInvalid": "Tulip hat die Vertragsdaten abgelehnt. Prüfen Sie die versicherten Produkte und die gesendeten Pflichtfelder.",
     "tulipContractValidationFailed": "Tulip hat diese Aktion aufgrund eines Validierungsfehlers beim Vertrag abgelehnt.",
     "tulipContractTypeDisabled": "Der für diese Dauer erforderliche Tulip-Vertragstyp ist für diesen Shop nicht aktiviert.",
-    "tulipContractProductsIncompatible": "Die versicherten Tulip-Produkte dieser Reservierung sind nicht alle mit diesem Vertragstyp kompatibel.",
+    "tulipContractProductsIncompatible": "Die versicherten Tulip-Produkte dieser Buchung sind nicht alle mit diesem Vertragstyp kompatibel.",
     "tulipProductTypeDisabled": "Diese Tulip-Produktkategorie ist für diesen Shop nicht aktiviert.",
     "unitAlreadyRetired": "Diese Einheit ist bereits ausgemustert",
     "unitNotRetired": "Diese Einheit ist nicht ausgemustert",
     "variantLimitReached": "Dieser Shop hat bereits die maximale Anzahl an Varianten (100).",
     "variantValueLimitReached": "Diese Variante hat bereits die maximale Anzahl an Werten (200).",
     "downtimeCloseExtends": "Diese Ausfallzeit endet bereits früher. Um sie zu verlängern, ändern Sie ihre Daten.",
-    "advisorValidationRequired": "Dieser Shop erfordert vor der Reservierung eine kurze Überprüfung mit dem Berater",
+    "advisorValidationRequired": "Dieser Shop erfordert vor der Buchung eine kurze Überprüfung mit dem Berater",
     "conversationNotFound": "Gespräch nicht gefunden",
     "featureNotAvailable": "Diese Funktion ist in Ihrem Plan nicht verfügbar",
     "telephonyNotConfigured": "Die Telefonie ist vom Betreiber nicht konfiguriert.",
@@ -11861,7 +11982,7 @@
     "unexpected": "Etwas ist schiefgelaufen. Bitte erneut versuchen.",
     "standaloneSingleStore": "Diese Instanz hostet nur einen einzigen Shop",
     "emailLoginUnavailable": "Die Anmeldung per E-Mail ist derzeit nicht verfügbar",
-    "stripeNotConfigured": "Online-Zahlungen sind nicht verfügbar: Auf dieser Instanz sind keine Stripe-Schlüssel konfiguriert. Reservierungen laufen im Anfragemodus.",
+    "stripeNotConfigured": "Online-Zahlungen sind nicht verfügbar: Auf dieser Instanz sind keine Stripe-Schlüssel konfiguriert. Buchungen laufen im Anfragemodus.",
     "googlePlacesNotConfigured": "Die Suche nach Google-Einträgen ist auf dieser Instanz nicht verfügbar: Auf dem Server ist kein Google-Places-API-Schlüssel (GOOGLE_PLACES_API_KEY) hinterlegt. Bitten Sie den Administrator der Instanz, einen hinzuzufügen.",
     "googlePlacesDenied": "Google hat den Places-API-Schlüssel dieser Instanz abgelehnt. Der Schlüssel ist möglicherweise ungültig, oder die Places API bzw. die Abrechnung ist im zugehörigen Google-Cloud-Projekt nicht aktiviert. Bitten Sie den Administrator der Instanz, ihn zu prüfen.",
     "googlePlacesQuotaExceeded": "Kontingent- oder Abrechnungslimit von Google Places erreicht. Prüfen Sie die Abrechnungseinstellungen in Google Cloud oder versuchen Sie es später noch einmal.",
@@ -11929,7 +12050,9 @@
     "contractAlreadySigned": "Dieser Vertrag ist bereits unterschrieben.",
     "inspectionAlreadySigned": "Dieses Protokoll ist bereits unterschrieben.",
     "inspectionNotSignable": "Dieses Protokoll kann erst nach Abschluss der Prüfung unterschrieben werden.",
-    "documentNotFound": "Dokument nicht gefunden."
+    "documentNotFound": "Dokument nicht gefunden.",
+    "identityCheckDisabled": "Die Ausweisprüfung ist ausgeschaltet. Sie lässt sich in den Buchungseinstellungen einschalten.",
+    "identityCheckNotConfirmed": "Das geht nur bei einer bestätigten Buchung vor der Übergabe."
   },
   "welcome": {
     "hello": "Willkommen bei Louez, {name}",
@@ -12057,7 +12180,7 @@
     "presets": {
       "read": {
         "label": "Nur lesen",
-        "description": "Der Agent sieht Ihre Reservierungen, Produkte, Kunden und Zahlen und ändert nichts."
+        "description": "Der Agent sieht Ihre Buchungen, Produkte, Kunden und Zahlen und ändert nichts."
       },
       "write": {
         "label": "Lesen und bearbeiten",
@@ -12074,7 +12197,7 @@
     },
     "confirm": {
       "label": "Vor sensiblen Aktionen um Bestätigung bitten",
-      "description": "Vor einer Löschung oder einer Nachricht an einen Kunden erhält der Agent zuerst eine Vorschau und muss bestätigen; er ist angewiesen, sie Ihnen zuerst zu zeigen. Das Erfassen einer Zahlung oder einer bereits erfolgten Kautionsrückzahlung, das Löschen einer Zahlung, das Erstatten einer Zahlung oder das Erfassen einer bereits geleisteten Erstattung, das Anlegen oder Bestätigen einer Reservierung oder das Ändern ihrer Daten trotz unzureichenden Bestands oder mit unterschrittenem Umschlagspuffer, das Entfernen eines Mitglieds und das Zurückziehen einer Einladung erfordern Ihre Freigabe, auch wenn diese Einstellung deaktiviert ist: Der Agent gibt Ihnen einen Link, und Sie geben die Aktion auf einer Louez-Seite in Ihrem Konto frei oder lehnen sie ab. Das Ausgeben von KI-Guthaben verlangt immer eine Bestätigung, auch wenn dies aus ist."
+      "description": "Vor einer Löschung oder einer Nachricht an einen Kunden erhält der Agent zuerst eine Vorschau und muss bestätigen; er ist angewiesen, sie Ihnen zuerst zu zeigen. Das Erfassen einer Zahlung oder einer bereits erfolgten Kautionsrückzahlung, das Löschen einer Zahlung, das Erstatten einer Zahlung oder das Erfassen einer bereits geleisteten Erstattung, das Anlegen oder Bestätigen einer Buchung oder das Ändern ihrer Daten trotz unzureichenden Bestands oder mit unterschrittenem Umschlagspuffer, das Entfernen eines Mitglieds und das Zurückziehen einer Einladung erfordern Ihre Freigabe, auch wenn diese Einstellung deaktiviert ist: Der Agent gibt Ihnen einen Link, und Sie geben die Aktion auf einer Louez-Seite in Ihrem Konto frei oder lehnen sie ab. Das Ausgeben von KI-Guthaben verlangt immer eine Bestätigung, auch wenn dies aus ist."
     },
     "bundlesTitle": "Angezeigte Tools",
     "bundlesHint": "Der Agent sieht diese Tool-Pakete. Sie können später weitere hinzufügen.",
@@ -12083,7 +12206,7 @@
     "bundles": {
       "daily": {
         "label": "Tagesgeschäft",
-        "description": "Reservierungen, Kalender, Kunden, Zahlungen und Zahlen."
+        "description": "Buchungen, Kalender, Kunden, Zahlungen und Zahlen."
       },
       "catalog": {
         "label": "Katalog",
@@ -12151,7 +12274,7 @@
     },
     "guide": {
       "title": "Ihren KI-Assistenten verbinden",
-      "description": "Ihr Assistent kann Ihren Shop verwalten: Produkte, Reservierungen, Einstellungen. Sie entscheiden, was er tun darf.",
+      "description": "Ihr Assistent kann Ihren Shop verwalten: Produkte, Buchungen, Einstellungen. Sie entscheiden, was er tun darf.",
       "addTo": "Zu {name} hinzufügen",
       "chooseAssistant": "Welchen Assistenten nutzen Sie?",
       "changeAssistant": "Anderen Assistenten wählen",
@@ -12300,7 +12423,7 @@
       "role": "Die Person kommt als Mitglied hinzu, nie als Inhaber.",
       "joinsAtOnce": "{email} hat bereits ein Louez-Konto: Die Person tritt dem Shop bei, sobald Sie zustimmen.",
       "byEmail": "{email} erhält eine E-Mail zum Beitreten, 7 Tage gültig.",
-      "access": "Ein Mitglied sieht die Kunden, Reservierungen und Zahlungen des Shops und kann Produkte und Reservierungen ändern.",
+      "access": "Ein Mitglied sieht die Kunden, Buchungen und Zahlungen des Shops und kann Produkte und Buchungen ändern.",
       "approve": "Einladung genehmigen",
       "decline": "Ablehnen",
       "reason": {

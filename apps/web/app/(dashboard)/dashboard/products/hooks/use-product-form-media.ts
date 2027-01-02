@@ -325,6 +325,16 @@ export function useProductFormMedia({
       const remainingSlots = Math.max(0, MAX_PRODUCT_IMAGES - imagesPreviews.length);
       const filesToProcess = fileArray.slice(0, remainingSlots);
 
+      if (filesToProcess.length < fileArray.length) {
+        toastManager.add({
+          title: t("imagesPartlyTaken", {
+            taken: filesToProcess.length,
+            chosen: fileArray.length,
+          }),
+          description: t("imagesLimitReached", { max: MAX_PRODUCT_IMAGES }),
+          type: "warning",
+        });
+      }
       if (filesToProcess.length === 0) return;
 
       setIsPreparingSession(true);

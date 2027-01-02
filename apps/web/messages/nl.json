@@ -190,7 +190,9 @@
       "previous": "Vorige pagina",
       "next": "Volgende pagina"
     },
-    "sourceCode": "Broncode (AGPL-3.0)"
+    "sourceCode": "Broncode (AGPL-3.0)",
+    "discard": "Verwerpen",
+    "offlineNotSaved": "Geen netwerk: nog niet opgeslagen. Houd deze pagina open."
   },
   "auth": {
     "login": "Inloggen",
@@ -1535,7 +1537,19 @@
         "copied": "Link gekopieerd",
         "share": "Delen"
       },
-      "timezoneConfirmation": "Is dit de lokale tijd van uw winkel?"
+      "timezoneConfirmation": "Is dit de lokale tijd van uw winkel?",
+      "phone": {
+        "today": "Vandaag, {date}",
+        "agenda": "Ophalen en terugbrengen",
+        "returnWas": "Terugbrengen was {when}",
+        "pickupWas": "Ophalen was {when}",
+        "takeBack": "Terugnemen",
+        "showAll": "Alles tonen ({count})",
+        "range": "{start} t/m {end}",
+        "month": "{month} tot nu toe",
+        "requests": "{count, plural, one {# open aanvraag} other {# open aanvragen}}",
+        "monthFigures": "{revenue} ontvangen, {reservations, plural, one {# reservering} other {# reserveringen}}, {customers, plural, one {# nieuwe klant} other {# nieuwe klanten}}"
+      }
     },
     "products": {
       "title": "Producten",
@@ -2370,6 +2384,20 @@
           },
           "blankTitle": "Vanaf nul beginnen",
           "blankDescription": "Alles zelf instellen"
+        },
+        "imagesPartlyTaken": "{taken} van {chosen} foto's toegevoegd",
+        "phone": {
+          "more": "Meer",
+          "replacePhoto": "Foto vervangen",
+          "showPhoto": "Foto {position} tonen",
+          "priceFor": "Prijs voor {duration}",
+          "begunDays": "Aangebroken dagen berekenen",
+          "begunPeriods": "Aangebroken perioden berekenen",
+          "wholeDay": "Als hele dag",
+          "wholePeriod": "Als geheel",
+          "descriptionAndCategories": "Beschrijving en categorieën",
+          "allPrices": "Staffels, seizoenen en btw",
+          "example": "Voorbeeld: {duration} kosten {price}."
         }
       },
       "deleteConfirm": {
@@ -2512,6 +2540,12 @@
             "required": "Online · Verplicht"
           },
           "manage": "Beheren in Klantgegevens"
+        },
+        "phone": {
+          "edit": "Bewerken",
+          "figures": "Cijfers",
+          "visible": "{status}, zichtbaar in de shop",
+          "hidden": "{status}, niet in de shop"
         }
       },
       "emptyState": {
@@ -2879,7 +2913,8 @@
           "nothingHeld": "Niets terug te storten",
           "nothingInPart": "Niets meer gedeeltelijk terug te brengen",
           "nothingToInvoice": "Nog niets te factureren",
-          "readOnly": "Uw rol mag deze reservering niet wijzigen"
+          "readOnly": "Uw rol mag deze reservering niet wijzigen",
+          "acceptFirst": "Accepteer eerst de aanvraag"
         },
         "money": {
           "rentalTotal": "Totaal huur",
@@ -3174,7 +3209,8 @@
         "today": "Vandaag",
         "thisWeek": "Deze week",
         "thisMonth": "Deze maand",
-        "overdue": "Te laat"
+        "overdue": "Te laat",
+        "upcoming": "Vanaf vandaag"
       },
       "actions": {
         "accept": "Accepteren",
@@ -4248,6 +4284,75 @@
         "keepReturn": "Behouden",
         "cancelSuccess": "Retour geannuleerd",
         "maintenanceConflicts": "Al geboekt: wijs {numbers} een andere eenheid toe, de teruggebrachte is nu in onderhoud."
+      },
+      "phone": {
+        "more": "Meer",
+        "subtitle": "{status}, {detail}",
+        "request": "Aanvraag",
+        "received": "{when} ontvangen",
+        "pickupAt": "ophalen {day} om {time}",
+        "deliveryAt": "levering {day} om {time}",
+        "returnAt": "retour {day} om {time}",
+        "pickup": "Ophalen",
+        "delivery": "Levering",
+        "return": "Retour",
+        "collection": "Ophalen bij klant",
+        "changeReturnDate": "Retourdatum wijzigen",
+        "pieces": "{count, plural, one {# stuk} other {# stuks}}",
+        "stay": "{length}, {mode}",
+        "inStore": "ophalen in de winkel",
+        "toAddress": "levering op {address}",
+        "phoneLabel": "Telefoon",
+        "message": "Bericht",
+        "rentalFor": "Huur, {length}",
+        "depositRefunded": "Borg, wordt terugbetaald",
+        "paysAtPickup": "Betaalt bij ophalen",
+        "stillOpen": "Nog te betalen",
+        "rental": "Huur {amount}",
+        "deposit": "Borg {amount}",
+        "due": "nog open",
+        "depositDue": "nog open, wordt terugbetaald",
+        "contract": "Huurcontract",
+        "notSigned": "nog niet ondertekend",
+        "notSignedRequired": "nog niet ondertekend, verplicht",
+        "sign": "Ondertekenen",
+        "inspectionDetail": "Staat en foto's",
+        "inspectionRequired": "Staat en foto's, verplicht",
+        "beforePickup": "Voor de overdracht",
+        "beforeReturn": "Voor de retour",
+        "details": "Klantgegevens, notities, geschiedenis",
+        "accept": "Accepteren",
+        "acceptTitle": "Deze aanvraag accepteren?",
+        "acceptDescription": "De boeking voor {name} is daarna bevestigd.",
+        "identity": "Identiteitsbewijs bekijken",
+        "identityCheckedBy": "Gecontroleerd door {name}",
+        "undo": "Ongedaan",
+        "done": "Klaar",
+        "doneAt": "{done} · {time}",
+        "depositTaken": "Ontvangen",
+        "inspectionDone": "Vastgelegd",
+        "identityDetail": "en rijbewijs indien nodig"
+      },
+      "identity": {
+        "unchecked": "Identiteitsbewijs niet gecontroleerd",
+        "look": "Bekijk het vóór de overdracht",
+        "confirm": "Gecontroleerd",
+        "checked": "Identiteitsbewijs gecontroleerd",
+        "undone": "Identiteitscontrole ongedaan gemaakt",
+        "confirmMenu": "Identiteitsbewijs als gecontroleerd markeren",
+        "undo": "Identiteitscontrole ongedaan maken"
+      },
+      "days": {
+        "overdueSince": "Te laat sinds {day}",
+        "earlier": "Eerdere tonen",
+        "later": "Latere tonen",
+        "requests": "Aanvragen",
+        "stillRequest": "nog aanvraag",
+        "stillQuote": "nog offerte",
+        "open": "{amount} open",
+        "paid": "betaald",
+        "nothingToday": "Vandaag niets.",
+        "nothingAhead": "Vanaf vandaag niets."
       }
     },
     "customers": {
@@ -5421,7 +5526,11 @@
         "pickupDayUnbilled": "Avondophaling niet gefactureerd",
         "pickupDayUnbilledCutoff": "Ophalen vanaf",
         "pickupDayUnbilledDescription": "Een ophaling vanaf dit tijdstip wordt die dag niet gefactureerd: de huur wordt per dag gefactureerd, van de dag na het ophalen tot en met de retourdag. Het materiaal blijft gereserveerd vanaf het ophalen. Producten per uur en met een vast tarief vallen hier niet onder.",
-        "pickupDayUnbilledExample": "Voorbeeld: ophalen vrijdag om {time}, retour zondag om 18:00 → gefactureerd zaterdag en zondag, 2 dagen."
+        "pickupDayUnbilledExample": "Voorbeeld: ophalen vrijdag om {time}, retour zondag om 18:00 → gefactureerd zaterdag en zondag, 2 dagen.",
+        "identityCheck": {
+          "title": "Identiteit controleren vóór de overdracht",
+          "description": "Voegt een stap toe aan bevestigde reserveringen: je team bevestigt dat het identiteitsbewijs is bekeken. Alleen wie en wanneer wordt bewaard, nooit een kopie of nummer."
+        }
       },
       "emailSettings": {
         "title": "E-mails",
@@ -6825,7 +6934,19 @@
           "itemsWithIssues": "Artikelen met opmerkingen",
           "summaryItems": "{count, plural, one {# artikel geïnspecteerd} other {# artikelen geïnspecteerd}}",
           "allGood": "Alles in orde",
-          "photos": "Foto's"
+          "photos": "Foto's",
+          "photo": "Foto",
+          "photoCount": "{count, plural, one {# foto} other {# foto’s}}",
+          "atPickup": "Bij het ophalen: {condition}",
+          "phoneTitle": {
+            "departure": "Ophaalrapport",
+            "return": "Terugbrengrapport"
+          },
+          "tally": {
+            "ok": "{count, plural, one {# artikel OK} other {# artikelen OK}}",
+            "wear": "{count} met slijtage",
+            "damage": "{count} met schade"
+          }
         },
         "conditions": {
           "excellent": "Uitstekend",
@@ -11929,7 +12050,9 @@
     "contractAlreadySigned": "Deze overeenkomst is al ondertekend.",
     "inspectionAlreadySigned": "Dit rapport is al ondertekend.",
     "inspectionNotSignable": "Dit rapport kan pas worden ondertekend als de inspectie is afgerond.",
-    "documentNotFound": "Document niet gevonden."
+    "documentNotFound": "Document niet gevonden.",
+    "identityCheckDisabled": "Deze winkel controleert geen identiteitsbewijzen. Zet het aan in de reserveringsinstellingen.",
+    "identityCheckNotConfirmed": "Dit kan alleen bij een bevestigde reservering, vóór de overdracht."
   },
   "welcome": {
     "hello": "Welkom bij Louez, {name}",

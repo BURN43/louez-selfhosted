@@ -38,3 +38,16 @@ const FIELD_PLACES: Record<string, ProductFormFieldPlace> = {
 /** The place of a validation issue's root field (its path's first key). */
 export const productFormFieldPlace = (rootField: string): ProductFormFieldPlace | null =>
   FIELD_PLACES[rootField] ?? null;
+
+/** The rows a phone folds the product form behind (`ProductPhoneFold`). */
+export type PhoneFold = "description" | "pricing" | "accessories";
+
+const ALWAYS_ON_A_PHONE = new Set(["name", "images", "imageHistory", "price", "deposit"]);
+
+/** The row to open for a field a phone keeps folded; null when it is in view or in the stock. */
+export const phoneFoldOf = (rootField: string): PhoneFold | null => {
+  if (ALWAYS_ON_A_PHONE.has(rootField)) return null;
+  const place = productFormFieldPlace(rootField);
+  if (place === "product") return "description";
+  return place === "pricing" || place === "accessories" ? place : null;
+};
