@@ -18,10 +18,20 @@ interface CategoryIconControlProps {
   icon: CategoryIconName | null;
   categoryName: string;
   onChange: (icon: CategoryIconName | null) => void;
+  /** The drawings to pick from; every one by default. */
+  options?: readonly CategoryIconName[];
+  /** Says that a category's own image replaces the drawing; on by default. */
+  hasHint?: boolean;
 }
 
 /** The category's drawing: suggested from the name as it is typed, or picked from the grid. */
-export const CategoryIconControl = ({ icon, categoryName, onChange }: CategoryIconControlProps) => {
+export const CategoryIconControl = ({
+  icon,
+  categoryName,
+  onChange,
+  options = CATEGORY_ICONS,
+  hasHint = true,
+}: CategoryIconControlProps) => {
   const t = useTranslations("categories");
   const primaryColor = useStorePrimaryColor();
   const [isOpen, setIsOpen] = useState(false);
@@ -60,7 +70,7 @@ export const CategoryIconControl = ({ icon, categoryName, onChange }: CategoryIc
             </Button>
           ) : null}
           <div className="grid grid-cols-5 gap-2 sm:grid-cols-6">
-            {CATEGORY_ICONS.map((option) => (
+            {options.map((option) => (
               <label
                 key={option}
                 title={t(`icons.${option}`)}
@@ -85,7 +95,7 @@ export const CategoryIconControl = ({ icon, categoryName, onChange }: CategoryIc
           </div>
         </fieldset>
       ) : null}
-      <p className="text-body-s text-muted-foreground">{t("iconHint")}</p>
+      {hasHint ? <p className="text-body-s text-muted-foreground">{t("iconHint")}</p> : null}
     </div>
   );
 };

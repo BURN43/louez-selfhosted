@@ -1225,6 +1225,9 @@
       "analyticsAi": "AIからの訪問",
       "visibilityPartners": "パートナー",
       "menu": "メニュー",
+      "services": "サービス",
+      "servicesOffered": "サービス",
+      "serviceRequests": "依頼",
       "invoices": "請求書"
     },
     "menu": {
@@ -6442,6 +6445,11 @@
           "scopePeriod": "期間内に作成",
           "onlyPeriod": "期間内に作成された顧客のみ"
         },
+        "service_requests": {
+          "description": "期間内に受信 · 連絡先、サービス、作業内容（写真を除く）",
+          "button": "依頼をエクスポート",
+          "title": "依頼"
+        },
         "invoices": {
           "title": "請求書台帳",
           "description": "期間内に発行 · 番号、顧客、税率、税抜、税額、税込",
@@ -9297,7 +9305,9 @@
       "settingsEmailDelivery": "メール送信",
       "settingsEmails": "お客様へのメール",
       "invoices": "請求書",
-      "settingsPrinters": "プリンター"
+      "settingsPrinters": "プリンター",
+      "services": "サービス",
+      "serviceRequests": "依頼"
     },
     "notificationsCenter": {
       "title": "通知",
@@ -9610,7 +9620,8 @@
         "notificationSettings": "通知の設定",
         "openTeam": "チームを開く",
         "openPartner": "パートナーを開く",
-        "openUnit": "個体を開く"
+        "openUnit": "個体を開く",
+        "openRequest": "依頼を開く"
       },
       "facts": {
         "stripeCharge": "Stripe の請求",
@@ -9710,6 +9721,10 @@
         "dueInspection": "点検 (UVV) の期限が近づいています",
         "summaryExpired": "{unit}：有効期限 {day}。点検を受けて、個体に新しい日付を入力してください。",
         "summaryDue": "{unit}：有効期限 {day}。点検を予約し、その後、個体に新しい日付を入力してください。"
+      },
+      "serviceRequest": {
+        "title": "新しい依頼",
+        "summary": "{name}さんが見積もりを希望しています：{services}。"
       }
     },
     "visibility": {
@@ -10156,6 +10171,141 @@
       },
       "renew": "新しいリンク",
       "retry": "再試行"
+    },
+    "services": {
+      "description": "レンタル以外に提供するサービス。",
+      "add": "新しいサービス",
+      "emptyTitle": "サービスはまだありません",
+      "empty": "サービスを追加すると、ショップに「サービス」が表示されます。",
+      "moveUp": "{name}を上へ",
+      "moveDown": "{name}を下へ",
+      "hidden": "ショップでは非表示",
+      "visible": "{name}をショップに表示",
+      "areaPlaceholder": "例：横浜市と周辺30 km",
+      "areaHint": "各サービスに表示されます。空欄なら表示されません。",
+      "templatesHint": "テンプレートを選んでください。文章は後で変更できます。",
+      "blank": "空の状態から始める",
+      "edit": "サービスを編集",
+      "registerHint": "ドイツでは通常、手工業者名簿（Handwerksrolle）への登録が必要です。そのため、まだ非表示です。",
+      "showInShop": "ショップに表示",
+      "name": "名前",
+      "nameRequired": "2文字以上の名前を入力してください。",
+      "text": "短い説明",
+      "pointsHint": "1行に1項目、最大{max}項目。",
+      "pointsTooMany": "最大{max}項目、各160文字までです。",
+      "images": "画像",
+      "addImages": "追加",
+      "removeImage": "画像{index}を削除",
+      "delete": "サービスを削除",
+      "deleteTitle": "「{name}」を削除しますか？",
+      "deleteText": "ページはショップから消えます。届いた依頼は残ります。",
+      "title": "サービス",
+      "area": "対応エリア",
+      "points": "含まれる作業",
+      "templates": {
+        "caretaker": {
+          "name": "建物管理サービス",
+          "description": "所有者や管理会社向けに、建物と敷地を定期的に管理します。",
+          "points": "建物と屋外の見回り\n小さな修理\nごみ箱の搬出\n階段と通路の清掃"
+        },
+        "garden": {
+          "name": "庭の手入れ",
+          "description": "庭や緑地の手入れ。単発でも定期でも。",
+          "points": "芝刈り\n生け垣と低木の剪定\n花壇の手入れと除草\n落ち葉と枝の処分"
+        },
+        "winter": {
+          "name": "除雪サービス",
+          "description": "歩道、進入路、駐車場の除雪と融雪剤の散布。",
+          "points": "除雪\n凍結時の散布\n入口と階段の確保\n冬の後の清掃"
+        },
+        "cleaning": {
+          "name": "建物清掃",
+          "description": "事務所、階段、住宅の清掃。単発でも定期でも。",
+          "points": "床と表面の清掃\n階段の清掃\n窓ふき\n工事後の清掃"
+        },
+        "painting": {
+          "name": "塗装工事",
+          "description": "丁寧な下地処理で室内の塗装と壁紙張りを行います。",
+          "points": "家具と床の養生\n穴とひびの補修\n壁と天井の塗装\n壁紙張り"
+        },
+        "drywall": {
+          "name": "乾式壁工事",
+          "description": "石膏ボードの壁、天井、内張り。",
+          "points": "間仕切り壁\n吊り天井\n壁の内張り\n継ぎ目の処理"
+        },
+        "flooring": {
+          "name": "床張り",
+          "description": "住まいと職場の新しい床。",
+          "points": "古い床材の撤去\n下地の準備\nラミネート、ビニール、カーペットの施工\n幅木の取り付け"
+        },
+        "electrical": {
+          "name": "電気工事",
+          "description": "住宅の電気設備の設置、増設、点検。",
+          "points": "コンセントとスイッチ\n照明の接続\n配線\n分電盤の交換"
+        },
+        "renovation": {
+          "name": "リフォーム",
+          "description": "一部屋から住まい全体まで新しくします。",
+          "points": "現状確認と計画\n古い内装の撤去\n壁、天井、床の更新\n清掃後の引き渡し"
+        },
+        "coreRenovation": {
+          "name": "全面改修",
+          "description": "建物や住戸を根本から改修します。",
+          "points": "現状調査\n解体と処分\n各工事の調整\n内装工事"
+        },
+        "repairs": {
+          "name": "修理とメンテナンス",
+          "description": "小さな不具合を大きくなる前に直します。",
+          "points": "ドアと窓の調整\n家具と金具の修理\n目地の補修\n定期点検"
+        },
+        "survey": {
+          "name": "建物調査",
+          "description": "建物の状態と損傷を調べ、評価し、記録します。",
+          "points": "現地訪問\n損傷の写真記録\n考えられる原因の評価\n書面での報告"
+        }
+      },
+      "privacyText": {
+        "title": "プライバシー文の追記",
+        "text": "独自のプライバシー文が設定されているため、こちらでは変更しません。依頼に関する次の項目を追記してください。",
+        "copy": "テキストをコピー",
+        "open": "法的文書を開く",
+        "dismiss": "今後表示しない"
+      }
+    },
+    "serviceRequests": {
+      "title": "依頼",
+      "description": "サービスの見積もりを希望する方の一覧です。",
+      "status": "ステータス",
+      "statuses": {
+        "new": "新規",
+        "in_progress": "対応中",
+        "done": "完了"
+      },
+      "empty": {
+        "new": "新しい依頼はありません。",
+        "in_progress": "対応中の依頼はありません。",
+        "done": "完了した依頼はまだありません。"
+      },
+      "urgencies": {
+        "date": "希望日 {day}",
+        "flexible": "いつでも可",
+        "soon": "できるだけ早く"
+      },
+      "more": "さらに表示",
+      "request": "依頼",
+      "call": "電話する",
+      "photo": "写真{index}",
+      "when": "時期",
+      "place": "場所",
+      "note": "社内メモ",
+      "notePlaceholder": "チームだけに表示されます",
+      "delete": "依頼を削除",
+      "deleteTitle": "この依頼を削除しますか？",
+      "deleteText": "お客様の情報とすべての写真が完全に削除されます。",
+      "services": "サービス",
+      "phone": "電話番号",
+      "email": "メールアドレス",
+      "kept": "完了した依頼は、{months}か月後に写真とともに自動的に削除されます。"
     },
     "invoices": {
       "title": "請求書",
@@ -11868,7 +12018,21 @@
         "content2": "一般データ保護規則 (GDPR) に従って、データにアクセスする権利を行使し、連絡することでデータを修正してもらうことができます。",
         "siteManager": "サイト管理者"
       },
-      "contact": "お問い合わせ"
+      "rental": {
+        "title": "レンタル契約、受け渡し、メール",
+        "documents": "レンタルでは、契約書と、商品の状態・不具合・写真を含む受け渡しおよび返却の記録を保存します。盗難、紛失、故障、事故の際は、その内容も記録します。",
+        "signature": "ご署名の際は、署名とお名前、日時を保存し、オンラインの場合は IP アドレスも保存します。",
+        "emails": "ご予約に関する書類とメッセージは、当店のメール事業者を通じて送信します。宛先、件名、日時、添付した書類を保存します。",
+        "purpose": "これらはレンタル契約（GDPR 第6条1項(b)）と法律上の保存義務（同項(c)）のために必要です。そのために必要な期間、保存します。"
+      },
+      "contact": "お問い合わせ",
+      "serviceRequests": {
+        "title": "サービスに関するお問い合わせ",
+        "data": "お見積もりをご依頼いただくと、フォームの内容（お名前、電話番号またはメールアドレス、住所、説明、ご希望日）と追加された写真を保存します。",
+        "purpose": "これらはご依頼への対応とお見積もりの作成にのみ使用します。法的根拠は GDPR 第6条1項(b)（契約締結前の措置）です。",
+        "photos": "写真のアップロード時に、撮影場所と撮影日時を削除します。写真は公開されず、{name} だけが閲覧できます。",
+        "retention": "お客様の情報と写真を第三者に提供することはありません。ご依頼の完了から{months}か月後に自動的に削除します。"
+      }
     },
     "embed": {
       "title": "今すぐオンライン予約",
@@ -12089,6 +12253,74 @@
       "unlimitedKm": "走行距離無制限",
       "includedKm": "{km} km込み",
       "extraKm": "超過1 kmあたり{price}"
+    },
+    "services": {
+      "rentEquipment": "機材を借りる",
+      "title": "サービス",
+      "all": "すべてのサービス",
+      "intro": "作業内容をお書きください。{name}が見積もりをご連絡します。",
+      "metaDescription": "{store}の{services}。作業内容と写真を送って見積もりを依頼できます。",
+      "area": "対応エリア",
+      "request": "見積もりを依頼",
+      "requestHint": "作業内容をお書きください。写真も送れます。依頼だけで契約にはなりません。",
+      "includes": "含まれる作業",
+      "more": "ほかのサービス",
+      "step": "ステップ {step}/{total}",
+      "steps": {
+        "choice": "どのサービスが必要ですか？",
+        "work": "どんな作業ですか？",
+        "contact": "ご連絡先"
+      },
+      "choiceHint": "複数選択できます。",
+      "message": "作業内容",
+      "messagePlaceholder": "例：廊下と2部屋の塗装、合計約60 m²",
+      "photos": "写真",
+      "addPhotos": "追加",
+      "removePhoto": "写真{index}を削除",
+      "photosHint": "最大{max}枚。撮影場所と日時は保存前に削除されます。",
+      "urgency": "開始の希望",
+      "urgencies": {
+        "flexible": "いつでも可",
+        "soon": "できるだけ早く",
+        "date": "希望日"
+      },
+      "wishedDate": "希望日",
+      "name": "お名前",
+      "phone": "電話番号",
+      "email": "メールアドレス",
+      "postalCode": "郵便番号",
+      "city": "市区町村",
+      "street": "番地",
+      "contactHint": "電話番号かメールアドレスのどちらかで結構です。",
+      "privacy": "{name}はこの依頼への対応のみにお客様の情報を使用します。<link>個人情報について</link>",
+      "send": "依頼を送信",
+      "sending": "送信中…",
+      "sent": {
+        "title": "依頼を送信しました",
+        "text": "{name}が内容を確認し、ご連絡します。まだ注文ではありません。",
+        "number": "依頼番号",
+        "home": "ホームへ"
+      },
+      "errors": {
+        "serviceRequired": "サービスを1つ以上選んでください。",
+        "messageRequired": "作業内容を簡単にお書きください。",
+        "dateRequired": "日付を選んでください。",
+        "nameRequired": "お名前を入力してください。",
+        "contactRequired": "電話番号またはメールアドレスを入力してください。",
+        "phoneInvalid": "正しい電話番号を入力してください。",
+        "emailInvalid": "正しいメールアドレスを入力してください。",
+        "postalCodeRequired": "郵便番号を入力してください。",
+        "cityRequired": "市区町村を入力してください。",
+        "tooLong": "文章が長すぎます。",
+        "invalidData": "入力内容をご確認ください。",
+        "serviceUnavailable": "提供を終了したサービスが含まれています。ページを再読み込みしてください。",
+        "dateInPast": "希望日が過去の日付です。",
+        "photoType": "使用できない写真があります。JPEG、PNG、WebP（8 MBまで）に対応しています。",
+        "photoCount": "写真は最大{max}枚です。",
+        "rateLimited": "依頼が多すぎます。数分後にもう一度お試しください。",
+        "tooLarge": "写真の合計サイズが大きすぎます。何枚か削除してください。",
+        "generic": "送信できませんでした。入力内容は残っています。もう一度お試しください。"
+      }
     }
   },
   "onboarding": {
@@ -12431,7 +12663,12 @@
       "helmet": "ヘルメット",
       "barricade": "バリケード",
       "cone": "三角コーン",
-      "extinguisher": "消火器"
+      "extinguisher": "消火器",
+      "house": "家",
+      "building": "建物",
+      "wall": "壁",
+      "floor": "床",
+      "clipboard": "クリップボード"
     },
     "title": "カテゴリー",
     "description": "商品をカテゴリーごとに整理する",
@@ -12987,7 +13224,9 @@
     "sampleEmailTooMany": "テストの回数が多すぎます。しばらくしてからお試しください。",
     "printDocumentInvalid": "文書が大きすぎて印刷できません。",
     "printerNotChosen": "先に設定でプリンターを選んでください。",
-    "printerNotFound": "このプリンターはもうありません。"
+    "printerNotFound": "このプリンターはもうありません。",
+    "serviceLimitReached": "1つのショップに登録できるサービスは40件までです。",
+    "serviceOrderOutdated": "一覧が変更されました。ページを再読み込みしてください。"
   },
   "welcome": {
     "hello": "Louez へようこそ、{name}さん",

@@ -477,6 +477,11 @@
     "cta": "장비 보기",
     "footer": "점검이 끝나면 장비에 새 날짜를 입력하세요."
   },
+  "serviceRequest": {
+    "subject": "서비스 견적 요청",
+    "body": "{name} 님이 견적을 원합니다. 요청 {number}.",
+    "cta": "요청 보기"
+  },
   "deliveryTest": {
     "subject": "테스트 메일: 발송이 정상입니다",
     "title": "발송이 정상입니다",

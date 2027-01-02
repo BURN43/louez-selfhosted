@@ -477,6 +477,11 @@
     "cta": "Exemplaren bekijken",
     "footer": "Vul na de keuring de nieuwe datum in bij het exemplaar."
   },
+  "serviceRequest": {
+    "subject": "Nieuwe aanvraag voor een dienst",
+    "body": "{name} wil graag een offerte. Aanvraag {number}.",
+    "cta": "Aanvraag bekijken"
+  },
   "deliveryTest": {
     "subject": "Testmail: de verzending werkt",
     "title": "De verzending werkt",

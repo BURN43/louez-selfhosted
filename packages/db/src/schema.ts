@@ -5433,6 +5433,92 @@ export type ApiKeyPermissions = {
   billing?: "none" | "read" | "write";
 };
 
+/**
+ * Work the store offers besides its rentals (caretaking, gardening, painting):
+ * a page of its own, where a customer asks for an offer. Never booked or priced.
+ */
+export const services = mysqlTable(
+  "services",
+  {
+    id: id(),
+    storeId: varchar("store_id", { length: 21 })
+      .notNull()
+      .references(() => stores.id, { onDelete: "cascade" }),
+    name: varchar("name", { length: 120 }).notNull(),
+    /** URL segment of its page, unique per store; a new name keeps it. */
+    slug: varchar("slug", { length: 80 }).notNull(),
+    /** Plain text. */
+    description: text("description"),
+    /** What it includes, one line each. */
+    points: json("points").$type<string[]>().notNull(),
+    /** A `CATEGORY_ICONS` drawing; null lets the name choose one. */
+    icon: varchar("icon", { length: 40 }),
+    images: json("images").$type<string[]>().notNull(),
+    isActive: boolean("is_active").notNull().default(false),
+    position: int("position").notNull().default(0),
+    createdAt: timestamp("created_at", { mode: "date" }).defaultNow().notNull(),
+    updatedAt: timestamp("updated_at", { mode: "date" }).defaultNow().notNull(),
+  },
+  (table) => ({
+    storeSlugUnique: unique("services_store_slug_unique").on(table.storeId, table.slug),
+  }),
+);
+
+/** A customer asking for an offer on some of the store's services. */
+export const serviceRequests = mysqlTable(
+  "service_requests",
+  {
+    id: id(),
+    storeId: varchar("store_id", { length: 21 })
+      .notNull()
+      .references(() => stores.id, { onDelete: "cascade" }),
+    /** `YYYY-NNNN`, starts again each year. */
+    number: varchar("number", { length: 20 }).notNull(),
+    /** Named by the form that sent it: sent twice, it is kept once. */
+    submissionKey: varchar("submission_key", { length: 36 }).notNull(),
+    status: varchar("status", { length: 20 })
+      .$type<"new" | "in_progress" | "done">()
+      .default("new")
+      .notNull(),
+    /** When it became "done": it is deleted six months later. Null in any other state. */
+    doneAt: timestamp("done_at", { mode: "date" }),
+    /** The services as they were named then. */
+    services: json("services").$type<{ id: string; name: string }[]>().notNull(),
+    message: text("message").notNull(),
+    urgency: varchar("urgency", { length: 20 }).$type<"flexible" | "soon" | "date">().notNull(),
+    /** The day wished for, with `urgency` "date". */
+    wishedDate: date("wished_date", { mode: "string" }),
+    name: varchar("name", { length: 200 }).notNull(),
+    phone: varchar("phone", { length: 50 }),
+    email: varchar("email", { length: 255 }),
+    postalCode: varchar("postal_code", { length: 20 }).notNull(),
+    city: varchar("city", { length: 100 }).notNull(),
+    street: varchar("street", { length: 200 }),
+    /** Storage keys, never URLs: only members of the store may see the photos. */
+    photos: json("photos").$type<string[]>().notNull(),
+    /** The store's own note. */
+    note: text("note"),
+    createdAt: timestamp("created_at", { mode: "date" }).defaultNow().notNull(),
+    updatedAt: timestamp("updated_at", { mode: "date" }).defaultNow().notNull(),
+  },
+  (table) => ({
+    storeNumberUnique: unique("service_requests_store_number_unique").on(
+      table.storeId,
+      table.number,
+    ),
+    storeSubmissionUnique: unique("service_requests_store_submission_unique").on(
+      table.storeId,
+      table.submissionKey,
+    ),
+    storeStatusIdx: index("service_requests_store_status_idx").on(
+      table.storeId,
+      table.status,
+      table.createdAt,
+    ),
+    doneIdx: index("service_requests_done_idx").on(table.doneAt),
+  }),
+);
+
 /** A PDF, kept until the computer it waits for has taken it. */
 const pdfBytes = customType<{ data: Buffer }>({ dataType: () => "mediumblob" });
 

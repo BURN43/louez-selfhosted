@@ -915,7 +915,7 @@ async function pushToStoreMembers(
 }
 
 /** Browsers are not told apart: they are owed the push only when none got it. */
-async function pushToBrowsers(
+export async function pushToBrowsers(
   storeId: string,
   payload: PushPayload,
   beforeEach: () => Promise<void>,

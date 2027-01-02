@@ -50,6 +50,9 @@ mock.module("@louez/api/platform/operations", {
 mock.module("@louez/auth/oauth-retention", {
   namedExports: { purgeOAuthTokens: fake("purgeOAuthTokens") },
 });
+mock.module("@louez/api/services/service-requests", {
+  namedExports: { purgeDoneServiceRequests: fake("purgeDoneServiceRequests") },
+});
 mock.module("@louez/api/services/uploads", {
   namedExports: { purgeStagedUploads: fake("purgeStagedUploads") },
 });
@@ -115,6 +118,18 @@ test("once an hour, at :40, the purges include the image uploads left in staging
     "upload-staging",
     "api-jobs",
   ]);
+});
+
+test("once an hour, at :50, the service requests done long ago are purged", async () => {
+  const { apiTasks } = await import("./api-tasks");
+  const purge = (minute: number) =>
+    apiTasks(new Date(Date.UTC(2027, 0, 10, 12, minute))).find(
+      ({ task }) => task === "service-requests",
+    );
+  for (let minute = 0; minute < 60; minute++) {
+    assert.equal(Boolean(purge(minute)), minute === 50, String(minute));
+  }
+  assert.equal(await purge(50)?.run(), "purgeDoneServiceRequests");
 });
 
 test("a pass over abandoned checkouts that hangs on its provider holds no other task back: each has run before it", async () => {

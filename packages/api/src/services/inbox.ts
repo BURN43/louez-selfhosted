@@ -21,6 +21,7 @@ import {
   receivedInvoices,
   reservationActivity,
   reservations,
+  serviceRequests,
   storeIntegrations,
   storeInvitations,
   users,
@@ -85,6 +86,7 @@ import { depositReturnDeadlineOf, listOverdueDepositReturns } from "./deposit-re
 import { IMAGE_JOB_KINDS, imageOperationOf } from "./product-images";
 import { getLaunchChecklist } from "./launch";
 import { readDuePartnerMonths } from "./partner-space";
+import { shownServiceRequestNumber } from "./service-requests";
 import { listDueUnitChecks } from "./unit-checks";
 import { findConflictingAssignments, loadStoreUnitWindows } from "./unit-conflicts";
 
@@ -158,6 +160,7 @@ export const INBOX_ITEM_DOMAINS: Record<InboxItemType, readonly ApiDomain[]> = {
   unit_conflict: ["reservations", "products"],
   unit_check_due: ["products"],
   overbooking: ["reservations"],
+  service_request: ["customers"],
   supplier_invoice: ["integrations"],
   einvoice_rejected: ["reservations"],
   billing_gate_closed: ["settings"],
@@ -1515,6 +1518,50 @@ const overbookings: Source = async (window, shaper) => {
   });
 };
 
+/** A customer's request for an offer on a service, until someone takes it up. */
+const newServiceRequests: Source = async (window, shaper) => {
+  const rows = await db
+    .select({
+      id: serviceRequests.id,
+      occurredAt: serviceRequests.createdAt,
+      number: serviceRequests.number,
+      name: serviceRequests.name,
+      services: serviceRequests.services,
+    })
+    .from(serviceRequests)
+    .where(
+      and(
+        eq(serviceRequests.storeId, window.storeId),
+        eq(serviceRequests.status, "new"),
+        inWindow(window, "service_request", serviceRequests.createdAt, serviceRequests.id),
+      ),
+    )
+    .orderBy(...inOrder(serviceRequests.createdAt, serviceRequests.id))
+    .limit(window.take);
+
+  return rows.map((row) => {
+    const services = row.services.map(({ name }) => name).join(", ");
+    return candidate("service_request", row.id, {
+      severity: "info",
+      occurredAt: row.occurredAt,
+      summary: `${row.name} asks for an offer: ${services}.`,
+      reservation: null,
+      details: {
+        requestId: row.id,
+        number: shownServiceRequestNumber(row.number),
+        customerName: row.name,
+        services,
+      },
+      tools: [],
+      links: dashboardPageLinks(
+        shaper.reader.urls,
+        shaper.reader.store,
+        `/dashboard/services/requests/${row.id}`,
+      ),
+    });
+  });
+};
+
 /** A supplier invoice received through electronic invoicing, not handled yet. */
 const supplierInvoices: Source = async (window, shaper) => {
   const rows = await db
@@ -2436,6 +2483,7 @@ const SOURCES: Record<InboxItemType, Source> = {
   unit_conflict: unitConflicts,
   unit_check_due: dueUnitChecks,
   overbooking: overbookings,
+  service_request: newServiceRequests,
   supplier_invoice: supplierInvoices,
   einvoice_rejected: rejectedEinvoices,
   billing_gate_closed: closedGate,

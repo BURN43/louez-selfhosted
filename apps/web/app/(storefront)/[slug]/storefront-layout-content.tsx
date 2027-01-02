@@ -24,6 +24,7 @@ import { isEmbedRequest } from "@/lib/embed/util.embed-request";
 import { getStorePlan } from "@/lib/plan-limits";
 import { getStoreBySlug } from "@/lib/storefront/get-store-by-slug";
 import { loadCatalogCategories } from "@/lib/storefront/catalog.queries";
+import { loadServices } from "@/lib/storefront/services.queries";
 import { loadLouezCreditTarget } from "@/lib/storefront/louez-credit.queries";
 import { DEFAULT_STORE_THEME, type StoreThemeInput } from "@/lib/theme/util.store-theme";
 import { getStorefrontPathPrefix } from "@/lib/util.storefront-host";
@@ -77,6 +78,7 @@ export const StorefrontLayoutContent = async ({ children, params }: StorefrontLa
     demoGuide,
     tCommon,
     catalog,
+    services,
   ] = await Promise.all([
     getMessages(),
     getStorefrontPathPrefix(store.slug),
@@ -88,6 +90,8 @@ export const StorefrontLayoutContent = async ({ children, params }: StorefrontLa
       : Promise.resolve(null),
     getTranslations("common"),
     variant === "bare" ? Promise.resolve(null) : loadCatalogCategories(store.id),
+    // The marketplace's channel and the widget book rentals only.
+    variant === "store" ? loadServices(store.id) : Promise.resolve([]),
   ]);
 
   // A self-hosted instance shows no credit; the source code offer is on `/legal` (AGPL-3.0 section 13).
@@ -113,7 +117,7 @@ export const StorefrontLayoutContent = async ({ children, params }: StorefrontLa
           store={store}
           theme={theme}
           variant={variant}
-          navigation={buildStoreNavigation(catalog?.categories ?? [])}
+          navigation={buildStoreNavigation(catalog?.categories ?? [], services)}
           advisorEnabled={advisorEnabled}
           louezCredit={louezCredit}
           hideLouezBranding={hideLouezBranding}

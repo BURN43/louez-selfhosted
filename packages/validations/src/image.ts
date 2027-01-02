@@ -35,6 +35,7 @@ export const IMAGE_UPLOAD_KINDS = [
   "hero",
   "product",
   "category",
+  "service",
   "inspection",
 ] as const;
 
@@ -61,6 +62,7 @@ export const IMAGE_UPLOAD_CONFIG = {
   hero: { folder: "logo", maxSize: MAX_HERO_SIZE },
   product: { folder: "products", maxSize: MAX_IMAGE_SIZE },
   category: { folder: "categories", maxSize: MAX_HERO_SIZE },
+  service: { folder: "services", maxSize: MAX_IMAGE_SIZE },
   inspection: { folder: "inspections", maxSize: MAX_IMAGE_SIZE },
 } as const satisfies Record<ImageUploadKind, { folder: string | null; maxSize: number }>;
 

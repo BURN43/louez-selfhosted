@@ -8,6 +8,7 @@ import {
   HomeLineIcon,
   ProductLineIcon,
   ReservationsLineIcon,
+  ServiceLineIcon,
   SettingsLineIcon,
   VisibilityLineIcon,
 } from "@louez/ui/icons";
@@ -91,6 +92,23 @@ const aiAssistantSubItems: NavigationSubItem[] = [
 const catalogNavigation: NavigationItem[] = [
   { key: "products", href: "/dashboard/products", icon: ProductLineIcon, menuGroup: "store" },
 ];
+
+/** What the store does besides renting, and who asked an offer for it. */
+const buildServicesItem = (newRequestCount: number): NavigationItem => ({
+  key: "services",
+  href: "/dashboard/services",
+  icon: ServiceLineIcon,
+  menuGroup: "store",
+  badgeCount: newRequestCount,
+  items: [
+    { key: "servicesOffered", href: "/dashboard/services" },
+    {
+      key: "serviceRequests",
+      href: "/dashboard/services/requests",
+      badgeCount: newRequestCount || undefined,
+    },
+  ],
+});
 
 /**
  * « Se faire connaître »: always in the sidebar, so the guide and its AI part
@@ -195,12 +213,14 @@ const withoutHiddenModules = (
  * `pendingRequestCount` is the requests waiting on the owner, on Réservations.
  * `hiddenModules` are the ones without their service on this instance.
  * `showInvoices` lists the invoices, for a German store.
+ * `newServiceRequestCount` is the requests for an offer nobody took up yet.
  */
 export const buildNavigationItems = (
   aiCredits: NavigationAiCredits | null,
   pendingRequestCount = 0,
   hiddenModules: readonly OptionalModule[] = [],
   showInvoices = false,
+  newServiceRequestCount = 0,
 ): NavigationItem[] =>
   withoutHiddenModules(
     [
@@ -210,6 +230,7 @@ export const buildNavigationItems = (
       ...(showInvoices ? [invoicesNavigation] : []),
       buildAiAssistantItem(aiCredits),
       ...catalogNavigation,
+      buildServicesItem(newServiceRequestCount),
       // Purchase invoices (reception) are reachable from Settings → Facturation
       // électronique while e-invoicing adoption is low; add them back to the nav
       // once merchants actually live in that inbox.

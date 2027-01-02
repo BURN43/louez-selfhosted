@@ -112,6 +112,7 @@ const TITLES: Record<NeedsALookItem["type"], string> = {
   operation_unknown: "operationUnknown.title",
   partner_payout_due: "partnerPayoutDue.title",
   unit_check_due: "unitCheckDue.title",
+  service_request: "serviceRequest.title",
 };
 
 /** Said when a sentence would miss one of its values: nothing wrong, nothing blank. */
@@ -347,6 +348,23 @@ function describeItem(item: NeedsALookItem, format: DisplayFormat): NeedsALookDi
         action: toCustomer
           ? viewBooking(reservationId)
           : { label: "actions.notificationSettings", href: "/dashboard/settings/notifications" },
+      };
+    }
+    case "service_request": {
+      const requestId = text(d.requestId);
+      const services = text(d.services) ?? "";
+      const name = text(d.customerName) ?? "";
+      return {
+        ...base,
+        title: { key: "serviceRequest.title" },
+        line: [name, services].filter(Boolean),
+        sentences: [{ key: "serviceRequest.summary", values: { name, services } }],
+        action: requestId
+          ? {
+              label: "actions.openRequest",
+              href: `/dashboard/services/requests/${encodeURIComponent(requestId)}`,
+            }
+          : null,
       };
     }
     case "unit_check_due": {

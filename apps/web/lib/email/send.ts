@@ -60,6 +60,7 @@ import {
   PaymentFailedEmail,
   QuoteSentEmail,
   SupplierInvoiceReceivedEmail,
+  ServiceRequestEmail,
   UnitCheckReminderEmail,
   type UnitCheckReminderLine,
   PartnerNotificationEmail,
@@ -2655,6 +2656,33 @@ export async function sendSupplierInvoiceReceivedEmail({
       status: "failed",
       error: String(error),
     });
+    throw error;
+  }
+}
+
+/** To the store: a customer asks for an offer on its services. */
+export async function sendServiceRequestEmail({
+  to,
+  storeId,
+  text,
+  dashboardUrl,
+  locale = "fr",
+}: {
+  to: string;
+  storeId: string;
+  text: string;
+  dashboardUrl: string;
+  locale?: EmailLocale;
+}) {
+  const { subject } = getEmailTranslations(locale).serviceRequest;
+  const html = await render(ServiceRequestEmail({ text, dashboardUrl, locale }));
+  const entry = { storeId, to, subject, templateType: "service_request" };
+
+  try {
+    const result = await sendEmail({ to, subject, html, fromName: "Louez.io" });
+    await logEmail({ ...entry, status: "sent", messageId: result.messageId });
+  } catch (error) {
+    await logEmail({ ...entry, status: "failed", error: String(error) });
     throw error;
   }
 }

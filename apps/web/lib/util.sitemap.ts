@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 
+import { SERVICES_HREF, getServiceHref } from "@/lib/storefront/util.services";
+
 export interface SitemapStore {
   slug: string;
   updatedAt?: Date | null;
@@ -25,6 +27,8 @@ export interface SitemapInput {
   store: SitemapStore;
   products: readonly SitemapProduct[];
   categories: readonly SitemapCategory[];
+  /** What the store offers besides its rentals; no page of it exists without one. */
+  services?: readonly { slug: string; updatedAt: Date }[];
   /** Canonical URL of a store path, see `getCanonicalUrl`. */
   canonicalUrl: (slug: string, path?: string) => string;
 }
@@ -44,6 +48,7 @@ export const buildStoreSitemap = ({
   store,
   products,
   categories,
+  services = [],
   canonicalUrl,
 }: SitemapInput): MetadataRoute.Sitemap => {
   const url = (path?: string) => canonicalUrl(store.slug, path);
@@ -66,6 +71,22 @@ export const buildStoreSitemap = ({
       url: url(`/product/${product.slug ?? product.id}`),
       lastModified: product.updatedAt ?? undefined,
       changeFrequency: "weekly" as const,
+      priority: 0.8,
+    })),
+    ...(services.length > 0
+      ? [
+          {
+            url: url(SERVICES_HREF),
+            lastModified: latestDate(services.map((service) => service.updatedAt)),
+            changeFrequency: "monthly" as const,
+            priority: 0.8,
+          },
+        ]
+      : []),
+    ...services.map((service) => ({
+      url: url(getServiceHref(service.slug)),
+      lastModified: service.updatedAt,
+      changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
     { url: url("/about"), lastModified: storeUpdate, changeFrequency: "monthly", priority: 0.6 },

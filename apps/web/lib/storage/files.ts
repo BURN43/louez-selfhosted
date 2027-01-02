@@ -69,8 +69,7 @@ export const setPublicReadAcl = async (key: string): Promise<void> => {
   );
 };
 
-const imagePlugins = (): FilesPlugin[] => [
-  publicImageAssets({ setPublicReadAcl }),
+const checkPlugins = (): FilesPlugin[] => [
   contentType({ onMismatch: "reject", onUnknown: "reject" }),
   validation({
     minSize: 1,
@@ -79,6 +78,11 @@ const imagePlugins = (): FilesPlugin[] => [
   }),
   // Inside the checks: they judge the bytes sent, the bucket gets them clean.
   stripImageMetadataPlugin(),
+];
+
+const imagePlugins = (): FilesPlugin[] => [
+  publicImageAssets({ setPublicReadAcl }),
+  ...checkPlugins(),
 ];
 
 const createImageFiles = () => {
@@ -99,6 +103,13 @@ export const getImageFiles = () => {
  */
 export const getImageFilesWith = (plugins: readonly FilesPlugin[]) =>
   createFiles({ adapter: getImageStorageAdapter(), plugins: [...imagePlugins(), ...plugins] });
+
+/**
+ * The same bucket and checks for images nobody may open by URL (a customer's
+ * photos): they are not made public, and only a signed-in route reads them.
+ */
+export const getPrivateImageFiles = () =>
+  createFiles({ adapter: getImageStorageAdapter(), plugins: checkPlugins() });
 
 /**
  * The bucket adapter without the instance's plugins, for presigned uploads:

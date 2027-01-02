@@ -1157,6 +1157,10 @@ const purgeOwnedData = async (
         .delete(schema.customerFieldDefinitions)
         .where(inArray(schema.customerFieldDefinitions.storeId, storeIds));
       await transaction
+        .delete(schema.serviceRequests)
+        .where(inArray(schema.serviceRequests.storeId, storeIds));
+      await transaction.delete(schema.services).where(inArray(schema.services.storeId, storeIds));
+      await transaction
         .delete(schema.categories)
         .where(inArray(schema.categories.storeId, storeIds));
       await transaction

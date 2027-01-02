@@ -37,8 +37,10 @@ import { dashboardReservationDetailsRouter } from "./reservation-details";
 import { dashboardReservationsRouter } from "./reservations";
 import { dashboardReviewBoosterRouter } from "./review-booster";
 import { dashboardSearchRouter } from "./search";
+import { dashboardServiceRequestsRouter } from "./service-requests";
 import { dashboardSettingsRouter } from "./settings";
 import { dashboardSmsRouter } from "./sms";
+import { dashboardStoreServicesRouter } from "./store-services";
 import { dashboardStoresRouter } from "./stores";
 import { dashboardStripeAccountRouter } from "./stripe-account";
 import { dashboardSubscriptionsRouter } from "./subscriptions";
@@ -95,8 +97,10 @@ export const dashboardRouter = {
   reservationDocuments: dashboardReservationDocumentsRouter,
   reviewBooster: dashboardReviewBoosterRouter,
   search: dashboardSearchRouter,
+  serviceRequests: dashboardServiceRequestsRouter,
   settings: dashboardSettingsRouter,
   sms: dashboardSmsRouter,
+  storeServices: dashboardStoreServicesRouter,
   stores: dashboardStoresRouter,
   stripeAccount: dashboardStripeAccountRouter,
   subscriptions: dashboardSubscriptionsRouter,

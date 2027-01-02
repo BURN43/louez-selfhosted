@@ -23,6 +23,7 @@ import { StorefrontLink } from "@/components/storefront/ui/storefront-link";
 import { LanguageSwitcher } from "@/components/ui/language-switcher";
 import { useStorefrontSearch } from "@/contexts/storefront-search-context";
 import { useCloseOnBack } from "@/hooks/use-close-on-back";
+import { SERVICES_HREF } from "@/lib/storefront/util.services";
 import type { StoreNavigation } from "@/lib/utils/util.store-navigation";
 
 interface HeaderMenuProps {
@@ -108,6 +109,9 @@ export const HeaderMenu = ({
             {[
               ...navigation.all,
               { id: "all", label: t("catalog.allProducts"), href: "/catalog" },
+              ...(navigation.services
+                ? [{ id: "services", label: t("services.title"), href: SERVICES_HREF }]
+                : []),
             ].map((item) => (
               <StorefrontLink
                 key={item.id}

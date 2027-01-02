@@ -11,6 +11,7 @@ import { INBOX_PAGE_MAX } from "@louez/api/contracts/inbox";
  * page and the notification bell's section together.
  */
 export const NEEDS_A_LOOK_TYPES = [
+  "service_request",
   "refund_unconfirmed",
   "refund_undone",
   "credit_note_not_issued",
@@ -37,7 +38,7 @@ export const NEEDS_A_LOOK_GROUPS = {
   deposits: ["deposit_unconfirmed", "deposit_release_failed", "deposit_return_overdue"],
   invoicing: ["credit_note_not_issued", "einvoice_rejected"],
   messages: ["message_not_sent", "invitation_not_sent"],
-  other: ["unit_check_due", "partner_payout_due", "operation_unknown"],
+  other: ["service_request", "unit_check_due", "partner_payout_due", "operation_unknown"],
 } as const satisfies Record<string, readonly NeedsALookType[]>;
 
 export type NeedsALookGroup = keyof typeof NEEDS_A_LOOK_GROUPS;

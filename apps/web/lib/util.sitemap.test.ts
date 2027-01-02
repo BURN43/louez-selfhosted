@@ -36,6 +36,20 @@ describe("buildStoreSitemap", () => {
     );
   });
 
+  it("lists the services' pages, once the store offers one", () => {
+    const entries = buildStoreSitemap({
+      store: { slug: "ddm", hasTerms: false },
+      products: [],
+      categories: [],
+      services: [{ slug: "gartenpflege", updatedAt: new Date("2026-04-01") }],
+      canonicalUrl,
+    });
+    assert.deepEqual(
+      entries.map((entry) => entry.url).filter((url) => url.includes("leistungen")),
+      ["https://ddm.example.test/leistungen", "https://ddm.example.test/leistungen/gartenpflege"],
+    );
+  });
+
   it("dates the home and the catalog from the latest product change", () => {
     const [home, catalog] = buildStoreSitemap({
       store: { slug: "ddm", updatedAt: new Date("2026-01-01"), hasTerms: true },

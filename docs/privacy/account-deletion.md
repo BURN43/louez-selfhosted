@@ -50,6 +50,10 @@ Custom field values are searchable only through a normalised copy (`search_value
 
 All of it is erased with its owner. Deleting a Customer removes their custom field values, sessions and communication preferences in the same transaction as the record itself (a Customer with reservations cannot be deleted). Deleting an account purges `customer_field_values`, `customer_field_targets`, `customer_field_definitions` and `reservation_item_details` (item-scope values and participant names recorded per rented unit) with every Store it solely owns; a reservation line removed from a reservation takes its unit details with it. Archiving a Custom field hides it and keeps the values already collected; deleting it permanently removes every value held for it, on Customer records and on reservation units alike.
 
+## Requests for services
+
+A request for an offer (`service_requests`) holds a name, contact details, an address and photos. Six months after a Store marks it as done, the unified cron deletes it, its photos first, so a run that fails is repeated. Deleting an account purges the requests and services of every Store it solely owns; the photos go with the Store's storage prefix.
+
 ## External processors
 
 Deletion is fail-closed. If Louez knows about a provider-side resource and cannot remove or revoke it, the local database remains intact so the owner can retry safely. One exception: a Louez-created Google calendar that Google no longer lets Louez reach (the owner revoked access, or the token expired for good) lives in the owner's own Google account, so deletion goes on, the deletion dialog tells the owner they can remove it from Google Calendar, and the server logs it.

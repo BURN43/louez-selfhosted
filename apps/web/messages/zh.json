@@ -1225,6 +1225,9 @@
       "analyticsAi": "AI 访问",
       "visibilityPartners": "合作伙伴",
       "menu": "菜单",
+      "services": "服务",
+      "servicesOffered": "服务",
+      "serviceRequests": "请求",
       "invoices": "发票"
     },
     "menu": {
@@ -6442,6 +6445,11 @@
           "scopePeriod": "在此期间创建",
           "onlyPeriod": "仅在此期间创建的客户"
         },
+        "service_requests": {
+          "description": "期间内收到 · 联系方式、服务和描述，不含照片",
+          "button": "导出请求",
+          "title": "请求"
+        },
         "invoices": {
           "title": "发票日记账",
           "description": "期间内开具 · 编号、客户、税率、净额、增值税和总额",
@@ -9297,7 +9305,9 @@
       "settingsEmailDelivery": "邮件发送",
       "settingsEmails": "客户邮件",
       "invoices": "发票",
-      "settingsPrinters": "打印机"
+      "settingsPrinters": "打印机",
+      "services": "服务",
+      "serviceRequests": "请求"
     },
     "notificationsCenter": {
       "title": "通知",
@@ -9610,7 +9620,8 @@
         "notificationSettings": "通知设置",
         "openTeam": "打开团队",
         "openPartner": "打开合作伙伴",
-        "openUnit": "打开设备"
+        "openUnit": "打开设备",
+        "openRequest": "打开请求"
       },
       "facts": {
         "stripeCharge": "Stripe 扣款",
@@ -9710,6 +9721,10 @@
         "dueInspection": "检验 (UVV) 即将到期",
         "summaryExpired": "{unit}：有效期至 {day}。请完成检验并在设备上填写新日期。",
         "summaryDue": "{unit}：有效期至 {day}。请预约检验，然后在设备上填写新日期。"
+      },
+      "serviceRequest": {
+        "title": "新请求",
+        "summary": "{name} 希望获得报价：{services}。"
       }
     },
     "visibility": {
@@ -10156,6 +10171,141 @@
       },
       "renew": "新链接",
       "retry": "重试"
+    },
+    "services": {
+      "description": "除租赁外您提供的服务。",
+      "add": "新服务",
+      "emptyTitle": "还没有服务",
+      "empty": "添加一项服务后，“服务”才会出现在您的商店中。",
+      "moveUp": "上移 {name}",
+      "moveDown": "下移 {name}",
+      "hidden": "在商店中隐藏",
+      "visible": "在商店中显示 {name}",
+      "areaPlaceholder": "例如：苏州及周边 30 公里",
+      "areaHint": "显示在每项服务中。留空则不显示。",
+      "templatesHint": "选择一个模板。之后可以修改所有文字。",
+      "blank": "从空白开始",
+      "edit": "编辑服务",
+      "registerHint": "在德国，这通常需要在手工业者名册（Handwerksrolle）中登记。因此该服务目前仍为隐藏。",
+      "showInShop": "在商店中显示",
+      "name": "名称",
+      "nameRequired": "请输入至少 2 个字符的名称。",
+      "text": "简短文字",
+      "pointsHint": "每行一项，最多 {max} 项。",
+      "pointsTooMany": "最多 {max} 项，每项 160 个字符。",
+      "images": "图片",
+      "addImages": "添加",
+      "removeImage": "删除图片 {index}",
+      "delete": "删除服务",
+      "deleteTitle": "删除“{name}”？",
+      "deleteText": "该页面会从商店中消失。已收到的请求会保留。",
+      "title": "服务",
+      "area": "服务区域",
+      "points": "包含内容",
+      "templates": {
+        "caretaker": {
+          "name": "物业维护",
+          "description": "为业主和物业管理方定期照看房屋和场地。",
+          "points": "巡查楼内和室外\n小型维修\n摆放垃圾桶\n保持楼梯和通道清洁"
+        },
+        "garden": {
+          "name": "花园养护",
+          "description": "花园和绿地养护，一次性或定期。",
+          "points": "修剪草坪\n修剪树篱和灌木\n养护花坛和除草\n清运落叶和枝条"
+        },
+        "winter": {
+          "name": "冬季服务",
+          "description": "清除人行道、车道和停车场的积雪并撒防滑料。",
+          "points": "清雪\n结冰时撒防滑料\n保持入口和台阶畅通\n冬后清除防滑料"
+        },
+        "cleaning": {
+          "name": "楼宇清洁",
+          "description": "办公室、楼梯间和住宅清洁，一次性或定期。",
+          "points": "清洁地面和表面\n清洁楼梯间\n擦窗\n施工后清洁"
+        },
+        "painting": {
+          "name": "粉刷工程",
+          "description": "室内粉刷和贴壁纸，准备工作细致。",
+          "points": "遮盖家具和地面\n填补孔洞和裂缝\n粉刷墙面和天花板\n贴壁纸"
+        },
+        "drywall": {
+          "name": "干式墙施工",
+          "description": "石膏板墙面、吊顶和包覆。",
+          "points": "安装隔墙\n安装吊顶\n墙面包覆\n填缝和打磨"
+        },
+        "flooring": {
+          "name": "地板铺设",
+          "description": "为居住和工作空间铺设新地板。",
+          "points": "拆除旧地面\n处理基层\n铺设强化地板、乙烯基地板或地毯\n安装踢脚线"
+        },
+        "electrical": {
+          "name": "电气安装",
+          "description": "住宅电气设施的安装、扩展和检查。",
+          "points": "插座和开关\n连接灯具\n布线\n更换配电箱"
+        },
+        "renovation": {
+          "name": "翻新",
+          "description": "让住宅焕然一新，从单个房间到整套住宅。",
+          "points": "检查现状并规划\n拆除旧饰面\n更新墙面、天花板和地面\n交付干净的房间"
+        },
+        "coreRenovation": {
+          "name": "全面改造",
+          "description": "从根本上翻新楼房或住宅。",
+          "points": "勘查现状\n拆除和清运\n协调各工种\n室内装修"
+        },
+        "repairs": {
+          "name": "维修与保养",
+          "description": "在小损坏变大之前修好。",
+          "points": "调整门窗\n修理家具和五金\n更新接缝\n定期检查"
+        },
+        "survey": {
+          "name": "建筑评估",
+          "description": "查看、评估并记录建筑物的状况和损坏。",
+          "points": "现场查看\n拍照记录损坏\n评估可能的原因\n书面报告"
+        }
+      },
+      "privacyText": {
+        "title": "补充您的隐私说明",
+        "text": "您有自己的隐私说明，我们不会更改。请在其中加入以下关于请求的内容：",
+        "copy": "复制文本",
+        "open": "打开法律文本",
+        "dismiss": "不再显示"
+      }
+    },
+    "serviceRequests": {
+      "title": "请求",
+      "description": "希望获得您服务报价的客户。",
+      "status": "状态",
+      "statuses": {
+        "new": "新请求",
+        "in_progress": "处理中",
+        "done": "已完成"
+      },
+      "empty": {
+        "new": "没有新请求。",
+        "in_progress": "没有处理中的请求。",
+        "done": "还没有已完成的请求。"
+      },
+      "urgencies": {
+        "date": "期望日期 {day}",
+        "flexible": "时间灵活",
+        "soon": "尽快"
+      },
+      "more": "显示更多",
+      "request": "请求",
+      "call": "拨打电话",
+      "photo": "照片 {index}",
+      "when": "时间",
+      "place": "地点",
+      "note": "内部备注",
+      "notePlaceholder": "仅您的团队可见",
+      "delete": "删除请求",
+      "deleteTitle": "删除此请求？",
+      "deleteText": "客户信息和所有照片将被永久删除。",
+      "services": "服务",
+      "phone": "电话",
+      "email": "电子邮件",
+      "kept": "已完成的请求会在 {months} 个月后连同照片自动删除。"
     },
     "invoices": {
       "title": "发票",
@@ -11868,7 +12018,21 @@
         "content2": "根据《通用数据保护条例》(GDPR)，您可以通过联系以下方式行使访问您的数据的权利并要求更正数据：",
         "siteManager": "网站管理员"
       },
-      "contact": "联系方式"
+      "rental": {
+        "title": "租赁合同、交接和邮件",
+        "documents": "对于租赁，我们会保存租赁合同以及交付和归还记录，包括物品的状况、缺陷和照片。如发生盗窃、丢失、故障或事故，我们还会记录事情经过。",
+        "signature": "您签名时，我们会保存签名、姓名和时间；在线签名时还会保存 IP 地址。",
+        "emails": "有关您预订的文件和消息通过我们的邮件服务商发送。我们会保存收件人、主题、时间以及所附文件。",
+        "purpose": "这些信息用于履行租赁合同（GDPR 第 6 条第 1 款 (b) 项）以及法定保存义务（(c) 项）。我们仅在为此所需的期限内保存。"
+      },
+      "contact": "联系方式",
+      "serviceRequests": {
+        "title": "关于我们服务的咨询",
+        "data": "当您索取报价时，我们会保存您在表单中填写的信息（姓名、电话或邮箱、地址、说明和期望日期）以及您添加的照片。",
+        "purpose": "我们仅将其用于处理您的请求并向您报价。法律依据为 GDPR 第 6 条第 1 款 (b) 项（订立合同前的措施）。",
+        "photos": "上传照片时，我们会删除拍摄地点和时间。照片不会公开，只有 {name} 可以查看。",
+        "retention": "我们不会将您的信息和照片转交给第三方。请求完成 {months} 个月后，我们会自动删除这些内容。"
+      }
     },
     "embed": {
       "title": "立即在线预订",
@@ -12089,6 +12253,74 @@
       "unlimitedKm": "不限里程",
       "includedKm": "含 {km} 公里",
       "extraKm": "超出每公里 {price}"
+    },
+    "services": {
+      "rentEquipment": "租赁设备",
+      "title": "服务",
+      "all": "全部服务",
+      "intro": "请描述需要做什么。{name} 会联系您并提供报价。",
+      "metaDescription": "{store} 提供{services}。描述工作内容、发送照片并索取报价。",
+      "area": "服务区域",
+      "request": "索取报价",
+      "requestHint": "请描述需要做什么，也可以附上照片。此请求不具约束力。",
+      "includes": "包含内容",
+      "more": "更多服务",
+      "step": "第 {step} 步，共 {total} 步",
+      "steps": {
+        "choice": "您需要哪项服务？",
+        "work": "需要做什么？",
+        "contact": "如何联系您？"
+      },
+      "choiceHint": "可以选择多项。",
+      "message": "描述",
+      "messagePlaceholder": "例如：粉刷走廊和两个房间，共约 60 平方米",
+      "photos": "照片",
+      "addPhotos": "添加",
+      "removePhoto": "删除照片 {index}",
+      "photosHint": "最多 {max} 张。保存前会删除拍摄地点和日期。",
+      "urgency": "希望何时开始？",
+      "urgencies": {
+        "flexible": "时间灵活",
+        "soon": "尽快",
+        "date": "期望日期"
+      },
+      "wishedDate": "期望日期",
+      "name": "姓名",
+      "phone": "电话",
+      "email": "电子邮件",
+      "postalCode": "邮政编码",
+      "city": "城市",
+      "street": "街道和门牌号",
+      "contactHint": "填写电话或电子邮件即可。",
+      "privacy": "{name} 仅使用您的信息来处理此请求。<link>隐私说明</link>",
+      "send": "发送请求",
+      "sending": "正在发送…",
+      "sent": {
+        "title": "请求已发送",
+        "text": "{name} 会查看您的信息并与您联系。这还不是订单。",
+        "number": "请求编号",
+        "home": "返回首页"
+      },
+      "errors": {
+        "serviceRequired": "请至少选择一项服务。",
+        "messageRequired": "请简要描述需要做什么。",
+        "dateRequired": "请选择日期。",
+        "nameRequired": "请输入姓名。",
+        "contactRequired": "请输入电话或电子邮件。",
+        "phoneInvalid": "请输入有效的电话号码。",
+        "emailInvalid": "请输入有效的电子邮件地址。",
+        "postalCodeRequired": "请输入邮政编码。",
+        "cityRequired": "请输入城市。",
+        "tooLong": "文字太长。",
+        "invalidData": "请检查您填写的信息。",
+        "serviceUnavailable": "其中一项服务已不再提供。请重新加载页面。",
+        "dateInPast": "期望日期已过。",
+        "photoType": "有一张照片无法使用。支持 8 MB 以内的 JPEG、PNG 和 WebP。",
+        "photoCount": "最多 {max} 张照片。",
+        "rateLimited": "请求过多。请几分钟后再试。",
+        "tooLarge": "照片总大小过大。请删除几张。",
+        "generic": "请求未能发送。您填写的信息仍在，请重试。"
+      }
     }
   },
   "onboarding": {
@@ -12431,7 +12663,12 @@
       "helmet": "安全帽",
       "barricade": "路障",
       "cone": "交通锥",
-      "extinguisher": "灭火器"
+      "extinguisher": "灭火器",
+      "house": "房屋",
+      "building": "楼房",
+      "wall": "墙",
+      "floor": "地板",
+      "clipboard": "写字板夹"
     },
     "title": "类别",
     "description": "按类别组织您的产品",
@@ -12987,7 +13224,9 @@
     "sampleEmailTooMany": "短时间内测试邮件过多，请稍后再试。",
     "printDocumentInvalid": "文档太大，无法打印。",
     "printerNotChosen": "请先在设置中选择打印机。",
-    "printerNotFound": "该打印机已不存在。"
+    "printerNotFound": "该打印机已不存在。",
+    "serviceLimitReached": "一个商店最多可有 40 项服务。",
+    "serviceOrderOutdated": "列表已更改。请重新加载页面。"
   },
   "welcome": {
     "hello": "欢迎来到 Louez，{name}",

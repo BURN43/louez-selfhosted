@@ -16,6 +16,7 @@ export const EXPORT_ROWS = [
   { kind: "reservations", formats: ["csv", "json"] },
   { kind: "customers", formats: ["csv", "json"] },
   { kind: "products", formats: ["csv", "json"] },
+  { kind: "service_requests", formats: ["csv", "json"] },
 ] as const satisfies readonly { kind: ExportKind; formats: readonly (ExportFormat | "zip")[] }[];
 
 /** Both days inclusive: the server allows a year between them, so 366 days. */

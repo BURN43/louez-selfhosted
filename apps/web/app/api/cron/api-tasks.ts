@@ -2,6 +2,7 @@ import { purgeOAuthTokens } from "@louez/auth/oauth-retention";
 import { purgeOperations } from "@louez/api/platform/operations";
 import { purgeHandoffs } from "@louez/api/services/handoffs";
 import { pruneInboxAcknowledgements } from "@louez/api/services/inbox";
+import { purgeDoneServiceRequests } from "@louez/api/services/service-requests";
 import { purgeStagedUploads } from "@louez/api/services/uploads";
 
 import { runApiEffectsCron } from "@/lib/api/effects";
@@ -25,7 +26,8 @@ import type { IsolatedTask } from "./isolated-tasks";
  * inbox's acknowledgements, the handoffs, the writes' records after 12 months,
  * the OAuth tokens 7 days after they lapse, and once an hour, at :40, the image
  * uploads left in staging a day after they were sent: listing the bucket every
- * minute is not worth it), then the background jobs (those
+ * minute is not worth it, and at :50 the service requests done six months ago,
+ * with their photos), then the background jobs (those
  * the first dispatch left run in the background, never in the cron's request;
  * jobs ended 90 days ago are deleted), then the online checkouts no event will
  * settle, at most 20 a run and 20 seconds (lib/reservations/abandoned-checkouts.ts).
@@ -64,6 +66,19 @@ export function apiTasks(now: Date): IsolatedTask[] {
             key: "uploadStaging",
             run: () =>
               purgeStagedUploads(apiStorage, { now, log: { error: (event) => log.error(event) } }),
+          },
+        ]
+      : []),
+    ...(now.getUTCMinutes() === 50
+      ? [
+          {
+            task: "service-requests",
+            key: "serviceRequests",
+            run: () =>
+              purgeDoneServiceRequests(apiStorage, {
+                now,
+                log: { error: (event) => log.error(event) },
+              }),
           },
         ]
       : []),

@@ -43,6 +43,8 @@ export const INBOX_ITEM_TYPES = [
   "unit_check_due",
   /** A booking created over the available stock. */
   "overbooking",
+  /** A customer's request for an offer on a service of the store, not taken up yet. */
+  "service_request",
   /** A supplier invoice received through electronic invoicing, not handled yet. */
   "supplier_invoice",
   /** A customer invoice the electronic invoicing network rejected, or that never reached it. */

@@ -17,6 +17,7 @@ import {
   PartnerLineIcon,
   RefundLineIcon,
   ProductLineIcon,
+  ServiceLineIcon,
 } from "@louez/ui/icons";
 
 import type { NeedsALookItem, NeedsALookType } from "@/lib/inbox/needs-a-look";
@@ -37,6 +38,7 @@ const NEEDS_A_LOOK_ICONS: Record<NeedsALookType, ComponentType<{ className?: str
   operation_unknown: HelpLineIcon,
   partner_payout_due: PartnerLineIcon,
   unit_check_due: ProductLineIcon,
+  service_request: ServiceLineIcon,
 };
 
 interface NeedsALookRowProps {

@@ -19,6 +19,7 @@ import { STOREFRONT_CONTAINER_CLASS_NAME } from "@/components/storefront/ui/stor
 import { StorefrontLink } from "@/components/storefront/ui/storefront-link";
 import { useStorePath } from "@/hooks/use-store-path";
 import { useWindowScrolled } from "@/hooks/use-window-scrolled";
+import { SERVICES_HREF } from "@/lib/storefront/util.services";
 import type { RentalPeriodRules } from "@/lib/utils/util.rental-period";
 import type { StoreNavigation } from "@/lib/utils/util.store-navigation";
 
@@ -139,6 +140,16 @@ export const StoreHeader = ({
             aria-label={t("header.menu")}
             className="ms-auto hidden shrink-0 items-center gap-8 lg:flex"
           >
+            {navigation.services ? (
+              <>
+                <StorefrontLink href="/catalog" className={NAV_LINK_CLASS_NAME}>
+                  {t("services.rentEquipment")}
+                </StorefrontLink>
+                <StorefrontLink href={SERVICES_HREF} className={NAV_LINK_CLASS_NAME}>
+                  {t("services.title")}
+                </StorefrontLink>
+              </>
+            ) : null}
             <StorefrontLink href="/contact" className={NAV_LINK_CLASS_NAME}>
               {t("footer.contact")}
             </StorefrontLink>

@@ -14,6 +14,7 @@ import {
 import { useHiddenModules } from "@/components/instance-provider";
 import { useDashboardSidebarData } from "@/contexts/dashboard-sidebar-data-context";
 import { useReservationPolling } from "@/contexts/reservation-polling-context";
+import { useNewServiceRequestCount } from "@/hooks/use-new-service-request-count";
 import { aiCreditsQueries } from "@/lib/queries/ai-credits.queries";
 
 import { MenuAccountSection } from "./menu-account-section";
@@ -34,6 +35,7 @@ export const DashboardMenu = () => {
   const { planSlug, aiCredits = null, showInvoices } = useDashboardSidebarData();
   // The same live counts as the sidebar: requests waiting, the AI wallet.
   const { pendingCount } = useReservationPolling();
+  const newServiceRequestCount = useNewServiceRequestCount();
   const hiddenModules = useHiddenModules();
   const balanceQuery = useQuery({
     ...aiCreditsQueries.balance(),
@@ -45,6 +47,7 @@ export const DashboardMenu = () => {
       pendingCount,
       hiddenModules,
       showInvoices,
+      newServiceRequestCount,
     ),
   );
 

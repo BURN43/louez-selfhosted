@@ -32,6 +32,8 @@ const staticBreadcrumbRoutes = [
   { href: "/dashboard/products", translationKey: "products" },
   { href: "/dashboard/products/new", translationKey: "productsNew" },
   { href: "/dashboard/products/units", translationKey: "productsUnits" },
+  { href: "/dashboard/services", translationKey: "services" },
+  { href: "/dashboard/services/requests", translationKey: "serviceRequests" },
   { href: "/dashboard/reservations", translationKey: "reservations" },
   {
     href: "/dashboard/reservations/new",

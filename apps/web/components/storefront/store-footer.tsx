@@ -12,6 +12,7 @@ import { STOREFRONT_CONTAINER_CLASS_NAME } from "@/components/storefront/ui/stor
 import { StorefrontLink } from "@/components/storefront/ui/storefront-link";
 import { LanguageSwitcher } from "@/components/ui/language-switcher";
 import { resolveLouezCreditHref, type LouezCreditTarget } from "@/lib/storefront/util.louez-credit";
+import { SERVICES_HREF } from "@/lib/storefront/util.services";
 import type { StoreNavigation } from "@/lib/utils/util.store-navigation";
 import { resolveStoreSocialLinks } from "@/lib/utils/util.store-social-links";
 
@@ -120,6 +121,7 @@ export const StoreFooter = ({
 }: StoreFooterProps) => {
   const t = useTranslations("storefront.footer");
   const tHome = useTranslations("storefront.home");
+  const tServices = useTranslations("storefront.services");
   const isCompact = useChromeVariant() === "compact";
   const locale = useLocale();
   const socialLinks = resolveStoreSocialLinks(social);
@@ -188,7 +190,7 @@ export const StoreFooter = ({
           </div>
           <nav
             aria-label={t("navigation")}
-            className="border-t border-border lg:col-span-6 lg:grid lg:grid-cols-2 lg:gap-6 lg:border-0"
+            className="border-t border-border lg:col-span-6 lg:grid lg:auto-cols-fr lg:grid-flow-col lg:gap-6 lg:border-0"
           >
             <FooterColumn
               title={tHome("rent")}
@@ -198,6 +200,16 @@ export const StoreFooter = ({
                 { label: tHome("allEquipment"), href: "/catalog" },
               ]}
             />
+            {navigation?.services ? (
+              <FooterColumn
+                title={tServices("title")}
+                prefetch={linkPrefetch}
+                links={[
+                  ...navigation.services.slice(0, MAX_CATEGORIES),
+                  { label: tServices("all"), href: SERVICES_HREF },
+                ]}
+              />
+            ) : null}
             <FooterColumn
               title={t("service")}
               prefetch={linkPrefetch}

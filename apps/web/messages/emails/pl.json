@@ -477,6 +477,11 @@
     "cta": "Zobacz egzemplarze",
     "footer": "Po przeglądzie wpisz nową datę przy egzemplarzu."
   },
+  "serviceRequest": {
+    "subject": "Nowe zapytanie o usługę",
+    "body": "{name} prosi o ofertę. Zapytanie {number}.",
+    "cta": "Zobacz zapytanie"
+  },
   "deliveryTest": {
     "subject": "E-mail testowy: wysyłka działa",
     "title": "Wysyłka działa",

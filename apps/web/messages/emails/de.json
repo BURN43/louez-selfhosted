@@ -477,6 +477,11 @@
     "cta": "Geräte ansehen",
     "footer": "Nach der Prüfung bitte das neue Datum beim Gerät eintragen."
   },
+  "serviceRequest": {
+    "subject": "Neue Anfrage für eine Leistung",
+    "body": "{name} möchte ein Angebot. Anfrage {number}.",
+    "cta": "Anfrage ansehen"
+  },
   "deliveryTest": {
     "subject": "Testmail: Der Versand funktioniert",
     "title": "Der Versand funktioniert",

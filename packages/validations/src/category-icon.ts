@@ -62,6 +62,11 @@ export const CATEGORY_ICONS = [
   "barricade",
   "cone",
   "extinguisher",
+  "house",
+  "building",
+  "wall",
+  "floor",
+  "clipboard",
 ] as const;
 
 export const categoryIconSchema = z.enum(CATEGORY_ICONS);

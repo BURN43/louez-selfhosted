@@ -477,6 +477,11 @@
     "cta": "Voir les unités",
     "footer": "Une fois le contrôle fait, indiquez la nouvelle date sur l’unité."
   },
+  "serviceRequest": {
+    "subject": "Nouvelle demande de devis",
+    "body": "{name} souhaite un devis. Demande {number}.",
+    "cta": "Voir la demande"
+  },
   "deliveryTest": {
     "subject": "E-mail test : l’envoi fonctionne",
     "title": "L’envoi fonctionne",

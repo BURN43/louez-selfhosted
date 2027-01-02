@@ -1225,6 +1225,9 @@
       "analyticsAi": "AI 방문",
       "visibilityPartners": "파트너",
       "menu": "메뉴",
+      "services": "서비스",
+      "servicesOffered": "서비스",
+      "serviceRequests": "요청",
       "invoices": "청구서"
     },
     "menu": {
@@ -6442,6 +6445,11 @@
           "scopePeriod": "기간 내 생성",
           "onlyPeriod": "기간 내 생성된 고객만"
         },
+        "service_requests": {
+          "description": "기간 내 접수 · 연락처, 서비스, 설명 (사진 제외)",
+          "button": "요청 내보내기",
+          "title": "요청"
+        },
         "invoices": {
           "title": "청구서 장부",
           "description": "기간 내 발행 · 번호, 고객, 세율, 순액, 부가세, 총액",
@@ -9297,7 +9305,9 @@
       "settingsEmailDelivery": "이메일 발송",
       "settingsEmails": "고객 이메일",
       "invoices": "청구서",
-      "settingsPrinters": "프린터"
+      "settingsPrinters": "프린터",
+      "services": "서비스",
+      "serviceRequests": "요청"
     },
     "notificationsCenter": {
       "title": "알림",
@@ -9610,7 +9620,8 @@
         "notificationSettings": "알림 설정",
         "openTeam": "팀 열기",
         "openPartner": "파트너 열기",
-        "openUnit": "장비 열기"
+        "openUnit": "장비 열기",
+        "openRequest": "요청 열기"
       },
       "facts": {
         "stripeCharge": "Stripe 청구",
@@ -9710,6 +9721,10 @@
         "dueInspection": "점검 (UVV) 곧 만료",
         "summaryExpired": "{unit}: {day}까지 유효. 점검을 받고 장비에 새 날짜를 입력하세요.",
         "summaryDue": "{unit}: {day}까지 유효. 점검을 예약한 뒤 장비에 새 날짜를 입력하세요."
+      },
+      "serviceRequest": {
+        "title": "새 요청",
+        "summary": "{name} 님이 견적을 원합니다: {services}."
       }
     },
     "visibility": {
@@ -10156,6 +10171,141 @@
       },
       "renew": "새 링크",
       "retry": "다시 시도"
+    },
+    "services": {
+      "description": "대여 외에 제공하는 서비스입니다.",
+      "add": "새 서비스",
+      "emptyTitle": "아직 서비스가 없습니다",
+      "empty": "서비스를 추가하면 상점에 ‘서비스’가 표시됩니다.",
+      "moveUp": "{name} 위로 이동",
+      "moveDown": "{name} 아래로 이동",
+      "hidden": "상점에서 숨김",
+      "visible": "상점에 {name} 표시",
+      "areaPlaceholder": "예: 수원과 주변 30 km",
+      "areaHint": "모든 서비스에 표시됩니다. 비워 두면 표시되지 않습니다.",
+      "templatesHint": "템플릿을 선택하세요. 모든 텍스트는 나중에 바꿀 수 있습니다.",
+      "blank": "빈 상태로 시작",
+      "edit": "서비스 편집",
+      "registerHint": "독일에서는 보통 수공업자 명부(Handwerksrolle) 등록이 필요합니다. 그래서 아직 숨겨져 있습니다.",
+      "showInShop": "상점에 표시",
+      "name": "이름",
+      "nameRequired": "2자 이상의 이름을 입력하세요.",
+      "text": "짧은 설명",
+      "pointsHint": "한 줄에 한 항목, 최대 {max}개.",
+      "pointsTooMany": "최대 {max}개, 항목당 160자까지입니다.",
+      "images": "이미지",
+      "addImages": "추가",
+      "removeImage": "이미지 {index} 삭제",
+      "delete": "서비스 삭제",
+      "deleteTitle": "‘{name}’을(를) 삭제할까요?",
+      "deleteText": "페이지가 상점에서 사라집니다. 받은 요청은 유지됩니다.",
+      "title": "서비스",
+      "area": "서비스 지역",
+      "points": "포함된 작업",
+      "templates": {
+        "caretaker": {
+          "name": "건물 관리 서비스",
+          "description": "소유자와 관리 업체를 위한 건물과 부지의 정기 관리.",
+          "points": "건물과 외부 점검\n작은 수리\n쓰레기통 배출\n계단과 통로 청소"
+        },
+        "garden": {
+          "name": "정원 관리",
+          "description": "정원과 녹지 관리, 한 번 또는 정기적으로.",
+          "points": "잔디 깎기\n울타리와 관목 다듬기\n화단 관리와 잡초 제거\n낙엽과 가지 처리"
+        },
+        "winter": {
+          "name": "제설 서비스",
+          "description": "보도, 진입로, 주차장의 제설과 미끄럼 방지.",
+          "points": "눈 치우기\n결빙 시 제설제 살포\n출입구와 계단 확보\n겨울 후 모래 제거"
+        },
+        "cleaning": {
+          "name": "건물 청소",
+          "description": "사무실, 계단, 주택 청소, 한 번 또는 정기적으로.",
+          "points": "바닥과 표면 청소\n계단 청소\n창문 청소\n공사 후 마무리 청소"
+        },
+        "painting": {
+          "name": "도장 작업",
+          "description": "꼼꼼한 준비를 거친 실내 도색과 도배.",
+          "points": "가구와 바닥 보호\n구멍과 균열 메우기\n벽과 천장 도색\n도배"
+        },
+        "drywall": {
+          "name": "석고보드 시공",
+          "description": "석고보드로 만드는 벽, 천장, 마감.",
+          "points": "칸막이벽 설치\n달반자 설치\n벽체 마감\n이음매 메우기와 연마"
+        },
+        "flooring": {
+          "name": "바닥 시공",
+          "description": "주거와 업무 공간을 위한 새 바닥.",
+          "points": "기존 바닥재 제거\n바탕 준비\n라미네이트, 비닐, 카펫 시공\n걸레받이 설치"
+        },
+        "electrical": {
+          "name": "전기 공사",
+          "description": "주택 전기 설비의 설치, 확장, 점검.",
+          "points": "콘센트와 스위치\n조명 연결\n배선\n분전반 교체"
+        },
+        "renovation": {
+          "name": "인테리어 보수",
+          "description": "방 하나부터 집 전체까지 새롭게.",
+          "points": "현장 확인과 계획\n기존 마감재 제거\n벽, 천장, 바닥 교체\n깨끗한 상태로 인도"
+        },
+        "coreRenovation": {
+          "name": "전면 리모델링",
+          "description": "건물이나 아파트를 처음부터 새롭게.",
+          "points": "현황 조사\n철거와 폐기\n공정 조율\n내부 마감"
+        },
+        "repairs": {
+          "name": "수리 및 유지보수",
+          "description": "작은 손상이 커지기 전에 고칩니다.",
+          "points": "문과 창문 조정\n가구와 철물 수리\n줄눈 보수\n정기 점검"
+        },
+        "survey": {
+          "name": "건물 진단",
+          "description": "건물의 상태와 손상을 살피고 평가하여 기록합니다.",
+          "points": "현장 방문\n사진으로 손상 기록\n가능한 원인 평가\n서면 보고서"
+        }
+      },
+      "privacyText": {
+        "title": "개인정보 안내문 보완",
+        "text": "직접 작성한 개인정보 안내문이 있어 저희가 변경하지 않습니다. 요청에 관한 다음 내용을 추가하세요.",
+        "copy": "텍스트 복사",
+        "open": "법적 문서 열기",
+        "dismiss": "다시 표시하지 않기"
+      }
+    },
+    "serviceRequests": {
+      "title": "요청",
+      "description": "서비스 견적을 원하는 고객입니다.",
+      "status": "상태",
+      "statuses": {
+        "new": "신규",
+        "in_progress": "진행 중",
+        "done": "완료"
+      },
+      "empty": {
+        "new": "새 요청이 없습니다.",
+        "in_progress": "진행 중인 요청이 없습니다.",
+        "done": "완료된 요청이 아직 없습니다."
+      },
+      "urgencies": {
+        "date": "희망 날짜 {day}",
+        "flexible": "언제든지 가능",
+        "soon": "가능한 한 빨리"
+      },
+      "more": "더 보기",
+      "request": "요청",
+      "call": "전화하기",
+      "photo": "사진 {index}",
+      "when": "시기",
+      "place": "장소",
+      "note": "내부 메모",
+      "notePlaceholder": "팀에게만 표시됩니다",
+      "delete": "요청 삭제",
+      "deleteTitle": "이 요청을 삭제할까요?",
+      "deleteText": "고객 정보와 모든 사진이 영구적으로 삭제됩니다.",
+      "services": "서비스",
+      "phone": "전화번호",
+      "email": "이메일",
+      "kept": "완료된 요청은 {months}개월 후 사진과 함께 자동으로 삭제됩니다."
     },
     "invoices": {
       "title": "청구서",
@@ -11868,7 +12018,21 @@
         "content2": "일반 데이터 보호 규정(GDPR)에 따라 귀하는 귀하의 데이터에 대한 접근 권한을 행사하고 다음 연락처로 연락하여 데이터 수정을 요청할 수 있습니다.",
         "siteManager": "사이트 관리자"
       },
-      "contact": "연락처"
+      "rental": {
+        "title": "임대 계약, 인도 및 이메일",
+        "documents": "임대 시 계약서와 인도 및 반납 기록을 저장하며, 여기에는 물품의 상태, 결함, 사진이 포함됩니다. 도난, 분실, 고장 또는 사고가 발생하면 그 내용도 기록합니다.",
+        "signature": "서명하시면 서명과 이름, 시각을 저장하고, 온라인 서명의 경우 IP 주소도 저장합니다.",
+        "emails": "예약 관련 문서와 메시지는 당사의 이메일 제공업체를 통해 보냅니다. 수신자, 제목, 시각, 첨부된 문서를 저장합니다.",
+        "purpose": "이 정보는 임대 계약(GDPR 제6조 제1항 (b)호)과 법적 보관 의무((c)호)를 위해 필요합니다. 이를 위해 필요한 기간 동안 보관합니다."
+      },
+      "contact": "연락처",
+      "serviceRequests": {
+        "title": "서비스 문의",
+        "data": "견적을 요청하시면 양식에 입력한 정보(이름, 전화번호 또는 이메일, 주소, 설명, 희망 날짜)와 추가한 사진을 저장합니다.",
+        "purpose": "요청을 처리하고 견적을 제공하는 데에만 사용합니다. 법적 근거는 GDPR 제6조 제1항 (b)호(계약 체결 전 조치)입니다.",
+        "photos": "사진을 올릴 때 촬영 장소와 시간을 제거합니다. 사진은 공개되지 않으며 {name}만 볼 수 있습니다.",
+        "retention": "귀하의 정보와 사진을 제3자에게 제공하지 않습니다. 요청이 완료되고 {months}개월 후 자동으로 삭제합니다."
+      }
     },
     "embed": {
       "title": "지금 온라인으로 예약하세요",
@@ -12089,6 +12253,74 @@
       "unlimitedKm": "주행거리 무제한",
       "includedKm": "{km} km 포함",
       "extraKm": "초과 1km당 {price}"
+    },
+    "services": {
+      "rentEquipment": "장비 대여",
+      "title": "서비스",
+      "all": "모든 서비스",
+      "intro": "필요한 작업을 설명해 주세요. {name}에서 견적을 알려 드립니다.",
+      "metaDescription": "{store}의 {services}. 작업을 설명하고 사진을 보내 견적을 요청하세요.",
+      "area": "서비스 지역",
+      "request": "견적 요청",
+      "requestHint": "필요한 작업을 설명해 주세요. 사진도 보낼 수 있습니다. 요청에는 구속력이 없습니다.",
+      "includes": "포함된 작업",
+      "more": "다른 서비스",
+      "step": "{total}단계 중 {step}단계",
+      "steps": {
+        "choice": "어떤 서비스가 필요하세요?",
+        "work": "어떤 작업인가요?",
+        "contact": "어떻게 연락드릴까요?"
+      },
+      "choiceHint": "여러 개를 선택할 수 있습니다.",
+      "message": "설명",
+      "messagePlaceholder": "예: 복도와 방 2개 도색, 총 약 60 m²",
+      "photos": "사진",
+      "addPhotos": "추가",
+      "removePhoto": "사진 {index} 삭제",
+      "photosHint": "최대 {max}장. 촬영 장소와 날짜는 저장 전에 삭제됩니다.",
+      "urgency": "언제 시작할까요?",
+      "urgencies": {
+        "flexible": "언제든지 가능",
+        "soon": "가능한 한 빨리",
+        "date": "희망 날짜"
+      },
+      "wishedDate": "희망 날짜",
+      "name": "이름",
+      "phone": "전화번호",
+      "email": "이메일",
+      "postalCode": "우편번호",
+      "city": "도시",
+      "street": "도로명과 번지",
+      "contactHint": "전화번호나 이메일 중 하나면 됩니다.",
+      "privacy": "{name}에서는 이 요청을 처리하는 데만 정보를 사용합니다. <link>개인정보 안내</link>",
+      "send": "요청 보내기",
+      "sending": "보내는 중…",
+      "sent": {
+        "title": "요청을 보냈습니다",
+        "text": "{name}에서 내용을 확인하고 연락드립니다. 아직 주문이 아닙니다.",
+        "number": "요청 번호",
+        "home": "홈으로"
+      },
+      "errors": {
+        "serviceRequired": "서비스를 하나 이상 선택하세요.",
+        "messageRequired": "필요한 작업을 간단히 설명해 주세요.",
+        "dateRequired": "날짜를 선택하세요.",
+        "nameRequired": "이름을 입력하세요.",
+        "contactRequired": "전화번호나 이메일을 입력하세요.",
+        "phoneInvalid": "올바른 전화번호를 입력하세요.",
+        "emailInvalid": "올바른 이메일 주소를 입력하세요.",
+        "postalCodeRequired": "우편번호를 입력하세요.",
+        "cityRequired": "도시를 입력하세요.",
+        "tooLong": "텍스트가 너무 깁니다.",
+        "invalidData": "입력한 내용을 확인하세요.",
+        "serviceUnavailable": "더 이상 제공하지 않는 서비스가 있습니다. 페이지를 새로고침하세요.",
+        "dateInPast": "희망 날짜가 이미 지났습니다.",
+        "photoType": "사용할 수 없는 사진이 있습니다. 8 MB 이하의 JPEG, PNG, WebP만 가능합니다.",
+        "photoCount": "사진은 최대 {max}장입니다.",
+        "rateLimited": "요청이 너무 많습니다. 몇 분 후 다시 시도하세요.",
+        "tooLarge": "사진의 전체 크기가 너무 큽니다. 몇 장을 삭제하세요.",
+        "generic": "요청을 보내지 못했습니다. 입력한 내용은 남아 있으니 다시 시도하세요."
+      }
     }
   },
   "onboarding": {
@@ -12431,7 +12663,12 @@
       "helmet": "안전모",
       "barricade": "차단 시설",
       "cone": "라바콘",
-      "extinguisher": "소화기"
+      "extinguisher": "소화기",
+      "house": "집",
+      "building": "건물",
+      "wall": "벽",
+      "floor": "바닥",
+      "clipboard": "클립보드"
     },
     "title": "카테고리",
     "description": "카테고리별로 제품을 정리하세요",
@@ -12987,7 +13224,9 @@
     "sampleEmailTooMany": "테스트가 너무 많습니다. 나중에 다시 시도하세요.",
     "printDocumentInvalid": "문서가 너무 커서 인쇄할 수 없습니다.",
     "printerNotChosen": "먼저 설정에서 프린터를 선택하세요.",
-    "printerNotFound": "이 프린터가 더 이상 없습니다."
+    "printerNotFound": "이 프린터가 더 이상 없습니다.",
+    "serviceLimitReached": "상점에는 서비스를 최대 40개까지 등록할 수 있습니다.",
+    "serviceOrderOutdated": "목록이 변경되었습니다. 페이지를 새로고침하세요."
   },
   "welcome": {
     "hello": "Louez에 오신 것을 환영합니다, {name}님",

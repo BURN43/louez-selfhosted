@@ -14,6 +14,7 @@ import { paymentRowStatus, resolveReservationBilling } from "@louez/utils";
 import { eq, and, between, asc, desc, sql } from "drizzle-orm";
 import { queryCustomersExport } from "./customers";
 import { queryInvoiceJournal } from "./invoices";
+import { queryServiceRequestsExport } from "./service-requests";
 import type { ExportParams } from "./types";
 
 // ---------------------------------------------------------------------------
@@ -384,5 +385,7 @@ export async function queryExportData(storeId: string, params: ExportParams): Pr
     }
     case "customers":
       return queryCustomersExport(storeId, params);
+    case "service_requests":
+      return queryServiceRequestsExport(storeId, params);
   }
 }

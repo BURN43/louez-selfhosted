@@ -1225,6 +1225,9 @@
       "analyticsAi": "Kunjungan dari AI",
       "visibilityPartners": "Mitra",
       "menu": "Menu",
+      "services": "Layanan",
+      "servicesOffered": "Layanan",
+      "serviceRequests": "Permintaan",
       "invoices": "Faktur"
     },
     "menu": {
@@ -6442,6 +6445,11 @@
           "scopePeriod": "Dibuat dalam periode",
           "onlyPeriod": "Hanya pelanggan yang dibuat dalam periode"
         },
+        "service_requests": {
+          "description": "Diterima dalam periode · kontak, layanan, dan deskripsi, tanpa foto",
+          "button": "Ekspor permintaan",
+          "title": "Permintaan"
+        },
         "invoices": {
           "title": "Jurnal faktur",
           "description": "Diterbitkan dalam periode · nomor, pelanggan, tarif PPN, neto, PPN, dan bruto",
@@ -9297,7 +9305,9 @@
       "settingsEmailDelivery": "Pengiriman email",
       "settingsEmails": "Email ke pelanggan",
       "invoices": "Faktur",
-      "settingsPrinters": "Printer"
+      "settingsPrinters": "Printer",
+      "services": "Layanan",
+      "serviceRequests": "Permintaan"
     },
     "notificationsCenter": {
       "title": "Pemberitahuan",
@@ -9610,7 +9620,8 @@
         "notificationSettings": "Pengaturan notifikasi",
         "openTeam": "Buka tim",
         "openPartner": "Buka mitra",
-        "openUnit": "Buka unit"
+        "openUnit": "Buka unit",
+        "openRequest": "Buka permintaan"
       },
       "facts": {
         "stripeCharge": "Tagihan Stripe",
@@ -9710,6 +9721,10 @@
         "dueInspection": "Pemeriksaan (UVV) segera berakhir",
         "summaryExpired": "{unit}: berlaku sampai {day}. Lakukan pemeriksaan dan isi tanggal baru pada unit.",
         "summaryDue": "{unit}: berlaku sampai {day}. Buat janji, lalu isi tanggal baru pada unit."
+      },
+      "serviceRequest": {
+        "title": "Permintaan baru",
+        "summary": "{name} menginginkan penawaran: {services}."
       }
     },
     "visibility": {
@@ -10156,6 +10171,141 @@
       },
       "renew": "Tautan baru",
       "retry": "Coba lagi"
+    },
+    "services": {
+      "description": "Yang Anda tawarkan selain penyewaan.",
+      "add": "Layanan baru",
+      "emptyTitle": "Belum ada layanan",
+      "empty": "Tambahkan layanan. Setelah itu “Layanan” baru muncul di toko Anda.",
+      "moveUp": "Naikkan {name}",
+      "moveDown": "Turunkan {name}",
+      "hidden": "Disembunyikan di toko",
+      "visible": "Tampilkan {name} di toko",
+      "areaPlaceholder": "mis. Bandung dan sekitarnya 30 km",
+      "areaHint": "Tampil di setiap layanan. Kosongkan agar tidak ditampilkan.",
+      "templatesHint": "Pilih templat. Semua teks dapat diubah setelahnya.",
+      "blank": "Mulai kosong",
+      "edit": "Edit layanan",
+      "registerHint": "Di Jerman hal ini biasanya memerlukan pendaftaran di daftar pengrajin (Handwerksrolle). Karena itu layanan masih disembunyikan.",
+      "showInShop": "Tampilkan di toko",
+      "name": "Nama",
+      "nameRequired": "Masukkan nama minimal 2 karakter.",
+      "text": "Teks singkat",
+      "pointsHint": "Satu poin per baris, maksimal {max}.",
+      "pointsTooMany": "Maksimal {max} poin, masing-masing 160 karakter.",
+      "images": "Gambar",
+      "addImages": "Tambah",
+      "removeImage": "Hapus gambar {index}",
+      "delete": "Hapus layanan",
+      "deleteTitle": "Hapus “{name}”?",
+      "deleteText": "Halamannya hilang dari toko. Permintaan yang sudah masuk tetap disimpan.",
+      "title": "Layanan",
+      "area": "Area layanan",
+      "points": "Yang termasuk",
+      "templates": {
+        "caretaker": {
+          "name": "Layanan pengurus gedung",
+          "description": "Perawatan rutin rumah dan halaman untuk pemilik dan pengelola.",
+          "points": "Pemeriksaan gedung dan halaman\nPerbaikan kecil\nMengeluarkan tempat sampah\nMenjaga tangga dan jalan tetap bersih"
+        },
+        "garden": {
+          "name": "Perawatan taman",
+          "description": "Perawatan taman dan area hijau, sekali atau rutin.",
+          "points": "Memotong rumput\nMemangkas pagar tanaman dan semak\nMerawat bedeng dan mencabut gulma\nMembuang daun dan sisa potongan"
+        },
+        "winter": {
+          "name": "Layanan musim dingin",
+          "description": "Membersihkan salju dan menabur garam di trotoar, jalan masuk, dan parkiran.",
+          "points": "Membersihkan salju\nMenabur saat licin\nMenjaga pintu masuk dan tangga\nMembersihkan sisa taburan setelah musim dingin"
+        },
+        "cleaning": {
+          "name": "Pembersihan gedung",
+          "description": "Pembersihan kantor, tangga, dan rumah, sekali atau rutin.",
+          "points": "Membersihkan lantai dan permukaan\nMembersihkan tangga\nMembersihkan jendela\nPembersihan akhir setelah renovasi"
+        },
+        "painting": {
+          "name": "Pengecatan",
+          "description": "Mengecat dan memasang wallpaper di dalam ruangan dengan persiapan rapi.",
+          "points": "Menutup perabot dan lantai\nMendempul lubang dan retakan\nMengecat dinding dan plafon\nMemasang wallpaper"
+        },
+        "drywall": {
+          "name": "Dinding gipsum",
+          "description": "Dinding, plafon, dan pelapis dari papan gipsum.",
+          "points": "Dinding partisi\nPlafon gantung\nMelapisi dinding\nMendempul dan mengampelas sambungan"
+        },
+        "flooring": {
+          "name": "Pemasangan lantai",
+          "description": "Lantai baru untuk hunian dan ruang kerja.",
+          "points": "Membongkar lantai lama\nMenyiapkan dasar\nMemasang laminasi, vinil, atau karpet\nMemasang plin"
+        },
+        "electrical": {
+          "name": "Instalasi listrik",
+          "description": "Memasang, menambah, dan memeriksa instalasi listrik rumah.",
+          "points": "Stopkontak dan sakelar\nMemasang lampu\nMenarik kabel\nMemperbarui kotak sekring"
+        },
+        "renovation": {
+          "name": "Renovasi",
+          "description": "Menyegarkan hunian, dari satu kamar hingga seluruh rumah.",
+          "points": "Memeriksa kondisi dan merencanakan\nMelepas pelapis lama\nMemperbarui dinding, plafon, dan lantai\nMenyerahkan ruangan bersih"
+        },
+        "coreRenovation": {
+          "name": "Renovasi total",
+          "description": "Memperbarui gedung atau apartemen dari dasar.",
+          "points": "Mendata kondisi\nPembongkaran dan pembuangan\nMengoordinasikan pekerjaan\nPenyelesaian interior"
+        },
+        "repairs": {
+          "name": "Perbaikan & perawatan",
+          "description": "Memperbaiki kerusakan kecil sebelum membesar.",
+          "points": "Menyetel pintu dan jendela\nMemperbaiki perabot dan engsel\nMemperbarui nat\nPemeriksaan rutin"
+        },
+        "survey": {
+          "name": "Penilaian bangunan",
+          "description": "Memeriksa, menilai, dan mendokumentasikan kondisi dan kerusakan bangunan.",
+          "points": "Kunjungan ke lokasi\nMencatat kerusakan dengan foto\nMenilai kemungkinan penyebab\nLaporan tertulis"
+        }
+      },
+      "privacyText": {
+        "title": "Lengkapi teks privasi Anda",
+        "text": "Anda memiliki teks privasi sendiri, yang tidak kami ubah. Tambahkan bagian tentang permintaan ini:",
+        "copy": "Salin teks",
+        "open": "Buka teks hukum",
+        "dismiss": "Jangan tampilkan lagi"
+      }
+    },
+    "serviceRequests": {
+      "title": "Permintaan",
+      "description": "Orang yang menginginkan penawaran untuk layanan Anda.",
+      "status": "Status",
+      "statuses": {
+        "new": "Baru",
+        "in_progress": "Dikerjakan",
+        "done": "Selesai"
+      },
+      "empty": {
+        "new": "Tidak ada permintaan baru.",
+        "in_progress": "Tidak ada permintaan yang dikerjakan.",
+        "done": "Belum ada permintaan selesai."
+      },
+      "urgencies": {
+        "date": "Tanggal yang diinginkan {day}",
+        "flexible": "Fleksibel",
+        "soon": "Secepat mungkin"
+      },
+      "more": "Tampilkan lainnya",
+      "request": "Permintaan",
+      "call": "Telepon",
+      "photo": "Foto {index}",
+      "when": "Kapan",
+      "place": "Di mana",
+      "note": "Catatan internal",
+      "notePlaceholder": "Hanya terlihat oleh tim Anda",
+      "delete": "Hapus permintaan",
+      "deleteTitle": "Hapus permintaan ini?",
+      "deleteText": "Data pelanggan dan semua foto dihapus secara permanen.",
+      "services": "Layanan",
+      "phone": "Telepon",
+      "email": "Email",
+      "kept": "Permintaan yang selesai dihapus otomatis setelah {months} bulan, beserta fotonya."
     },
     "invoices": {
       "title": "Faktur",
@@ -11868,7 +12018,21 @@
         "content2": "Sesuai dengan Peraturan Perlindungan Data Umum (GDPR), Anda dapat menggunakan hak akses Anda ke data Anda dan memperbaikinya dengan menghubungi",
         "siteManager": "pengelola situs"
       },
-      "contact": "Kontak"
+      "rental": {
+        "title": "Kontrak sewa, serah terima, dan email",
+        "documents": "Untuk penyewaan, kami menyimpan kontrak serta laporan serah terima dan pengembalian, termasuk kondisi, kerusakan, dan foto barang. Jika terjadi pencurian, kehilangan, kerusakan, atau kecelakaan, kami juga mencatat kejadiannya.",
+        "signature": "Saat Anda menandatangani, kami menyimpan tanda tangan beserta nama dan waktunya, dan jika daring juga alamat IP.",
+        "emails": "Kami mengirim dokumen dan pesan tentang pemesanan Anda melalui penyedia email kami. Kami menyimpan penerima, subjek, waktu, dan dokumen yang dilampirkan.",
+        "purpose": "Data ini diperlukan untuk kontrak sewa (Pasal 6(1)(b) GDPR) dan kewajiban penyimpanan menurut hukum (huruf (c)). Kami menyimpannya selama diperlukan untuk itu."
+      },
+      "contact": "Kontak",
+      "serviceRequests": {
+        "title": "Permintaan untuk layanan kami",
+        "data": "Saat Anda meminta penawaran, kami menyimpan data dari formulir (nama, telepon atau email, alamat, deskripsi, dan tanggal yang diinginkan) serta foto yang Anda tambahkan.",
+        "purpose": "Kami hanya menggunakannya untuk menangani permintaan Anda dan membuat penawaran. Dasar hukumnya adalah Pasal 6(1)(b) GDPR (langkah sebelum kontrak).",
+        "photos": "Saat foto diunggah, kami menghapus lokasi dan waktu pengambilannya. Foto tidak bersifat publik: hanya {name} yang dapat melihatnya.",
+        "retention": "Kami tidak meneruskan data dan foto Anda kepada pihak ketiga. Kami menghapusnya otomatis {months} bulan setelah permintaan Anda selesai."
+      }
     },
     "embed": {
       "title": "Pesan online sekarang",
@@ -12089,6 +12253,74 @@
       "unlimitedKm": "Kilometer tanpa batas",
       "includedKm": "Termasuk {km} km",
       "extraKm": "{price} per km tambahan"
+    },
+    "services": {
+      "rentEquipment": "Sewa peralatan",
+      "title": "Layanan",
+      "all": "Semua layanan",
+      "intro": "Jelaskan apa yang perlu dikerjakan. {name} akan menghubungi Anda dengan penawaran.",
+      "metaDescription": "{services} dari {store}. Jelaskan pekerjaannya, kirim foto, dan minta penawaran.",
+      "area": "Area layanan",
+      "request": "Minta penawaran",
+      "requestHint": "Jelaskan apa yang perlu dikerjakan, boleh dengan foto. Permintaan ini tidak mengikat.",
+      "includes": "Yang termasuk",
+      "more": "Layanan lain",
+      "step": "Langkah {step} dari {total}",
+      "steps": {
+        "choice": "Layanan apa yang Anda butuhkan?",
+        "work": "Apa yang perlu dikerjakan?",
+        "contact": "Bagaimana kami menghubungi Anda?"
+      },
+      "choiceHint": "Anda dapat memilih beberapa.",
+      "message": "Deskripsi",
+      "messagePlaceholder": "mis. mengecat lorong dan dua kamar, total sekitar 60 m²",
+      "photos": "Foto",
+      "addPhotos": "Tambah",
+      "removePhoto": "Hapus foto {index}",
+      "photosHint": "Maksimal {max} foto. Lokasi dan tanggal dihapus sebelum disimpan.",
+      "urgency": "Kapan mulai?",
+      "urgencies": {
+        "flexible": "Fleksibel",
+        "soon": "Secepat mungkin",
+        "date": "Tanggal yang diinginkan"
+      },
+      "wishedDate": "Tanggal yang diinginkan",
+      "name": "Nama",
+      "phone": "Telepon",
+      "email": "Email",
+      "postalCode": "Kode pos",
+      "city": "Kota",
+      "street": "Jalan dan nomor",
+      "contactHint": "Telepon atau email sudah cukup.",
+      "privacy": "{name} memakai data Anda hanya untuk menangani permintaan ini. <link>Perlindungan data</link>",
+      "send": "Kirim permintaan",
+      "sending": "Mengirim…",
+      "sent": {
+        "title": "Permintaan terkirim",
+        "text": "{name} akan memeriksa data Anda dan menghubungi Anda. Ini belum merupakan pesanan.",
+        "number": "Nomor permintaan",
+        "home": "Ke beranda"
+      },
+      "errors": {
+        "serviceRequired": "Pilih setidaknya satu layanan.",
+        "messageRequired": "Jelaskan secara singkat apa yang perlu dikerjakan.",
+        "dateRequired": "Pilih tanggal.",
+        "nameRequired": "Masukkan nama Anda.",
+        "contactRequired": "Masukkan telepon atau email.",
+        "phoneInvalid": "Masukkan nomor telepon yang valid.",
+        "emailInvalid": "Masukkan alamat email yang valid.",
+        "postalCodeRequired": "Masukkan kode pos.",
+        "cityRequired": "Masukkan kota.",
+        "tooLong": "Teks ini terlalu panjang.",
+        "invalidData": "Periksa kembali data Anda.",
+        "serviceUnavailable": "Salah satu layanan tidak lagi ditawarkan. Muat ulang halaman.",
+        "dateInPast": "Tanggal yang diinginkan sudah lewat.",
+        "photoType": "Sebuah foto tidak dapat digunakan. Yang diizinkan JPEG, PNG, dan WebP hingga 8 MB.",
+        "photoCount": "Maksimal {max} foto.",
+        "rateLimited": "Terlalu banyak permintaan. Coba lagi dalam beberapa menit.",
+        "tooLarge": "Ukuran gabungan foto terlalu besar. Hapus beberapa.",
+        "generic": "Permintaan tidak dapat dikirim. Data Anda masih ada, silakan coba lagi."
+      }
     }
   },
   "onboarding": {
@@ -12431,7 +12663,12 @@
       "helmet": "Helm proyek",
       "barricade": "Pembatas",
       "cone": "Kerucut lalu lintas",
-      "extinguisher": "Alat pemadam api"
+      "extinguisher": "Alat pemadam api",
+      "house": "Rumah",
+      "building": "Gedung",
+      "wall": "Dinding",
+      "floor": "Lantai",
+      "clipboard": "Papan klip"
     },
     "title": "Kategori",
     "description": "Atur produk Anda berdasarkan kategori",
@@ -12987,7 +13224,9 @@
     "sampleEmailTooMany": "Terlalu banyak uji. Coba lagi nanti.",
     "printDocumentInvalid": "Dokumen terlalu besar untuk dicetak.",
     "printerNotChosen": "Pilih printer di pengaturan terlebih dahulu.",
-    "printerNotFound": "Printer ini sudah tidak ada."
+    "printerNotFound": "Printer ini sudah tidak ada.",
+    "serviceLimitReached": "Toko dapat memiliki maksimal 40 layanan.",
+    "serviceOrderOutdated": "Daftar telah berubah. Muat ulang halaman."
   },
   "welcome": {
     "hello": "Selamat datang di Louez, {name}",

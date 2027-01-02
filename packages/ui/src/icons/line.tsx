@@ -35,6 +35,7 @@ import { StorefrontIcon as Storefront } from "@phosphor-icons/react/dist/ssr/Sto
 import { UserPlusIcon as UserPlus } from "@phosphor-icons/react/dist/ssr/UserPlus";
 import { UsersIcon as Users } from "@phosphor-icons/react/dist/ssr/Users";
 import { WaveformIcon as Waveform } from "@phosphor-icons/react/dist/ssr/Waveform";
+import { WrenchIcon as Wrench } from "@phosphor-icons/react/dist/ssr/Wrench";
 import { XCircleIcon as XCircle } from "@phosphor-icons/react/dist/ssr/XCircle";
 
 import { lineIcon } from "./icon.phosphor";
@@ -43,6 +44,7 @@ export const NotificationsLineIcon = /* @__PURE__ */ lineIcon(Bell);
 // The online advisor: the AI answering on the storefront, a chat bubble mid-reply.
 export const AdvisorLineIcon = /* @__PURE__ */ lineIcon(ChatCircleDots);
 export const ProductLineIcon = /* @__PURE__ */ lineIcon(Package);
+export const ServiceLineIcon = /* @__PURE__ */ lineIcon(Wrench);
 export const ReservationsLineIcon = /* @__PURE__ */ lineIcon(CalendarBlank);
 export const AnalyticsLineIcon = /* @__PURE__ */ lineIcon(ChartBar);
 export const HelpLineIcon = /* @__PURE__ */ lineIcon(Question);

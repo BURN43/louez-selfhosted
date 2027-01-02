@@ -1225,6 +1225,9 @@
       "analyticsAi": "Visitas de IA",
       "visibilityPartners": "Socios",
       "menu": "Menú",
+      "services": "Servicios",
+      "servicesOffered": "Servicios",
+      "serviceRequests": "Solicitudes",
       "invoices": "Facturas"
     },
     "menu": {
@@ -6304,6 +6307,11 @@
           "scopePeriod": "Creados en el periodo",
           "onlyPeriod": "Solo los clientes creados en el periodo"
         },
+        "service_requests": {
+          "description": "Recibidas en el periodo · contacto, servicios y descripción, sin fotos",
+          "button": "Exportar solicitudes",
+          "title": "Solicitudes"
+        },
         "invoices": {
           "title": "Diario de facturas",
           "description": "Emitidas en el periodo · número, cliente, tipo de IVA, neto, IVA y bruto",
@@ -9297,7 +9305,9 @@
       "settingsEmailDelivery": "Envío de correos",
       "settingsEmails": "Correos a clientes",
       "invoices": "Facturas",
-      "settingsPrinters": "Impresoras"
+      "settingsPrinters": "Impresoras",
+      "services": "Servicios",
+      "serviceRequests": "Solicitudes"
     },
     "notificationsCenter": {
       "title": "Notificaciones",
@@ -9610,7 +9620,8 @@
         "notificationSettings": "Ajustes de notificaciones",
         "openTeam": "Abrir el equipo",
         "openPartner": "Abrir el socio",
-        "openUnit": "Abrir unidad"
+        "openUnit": "Abrir unidad",
+        "openRequest": "Abrir solicitud"
       },
       "facts": {
         "stripeCharge": "Cargo de Stripe",
@@ -9710,6 +9721,10 @@
         "dueInspection": "Inspección (UVV) próxima a caducar",
         "summaryExpired": "{unit}: válida hasta el {day}. Haga la inspección e introduzca la nueva fecha en la unidad.",
         "summaryDue": "{unit}: válida hasta el {day}. Pida cita y después introduzca la nueva fecha en la unidad."
+      },
+      "serviceRequest": {
+        "title": "Nueva solicitud",
+        "summary": "{name} quiere un presupuesto: {services}."
       }
     },
     "visibility": {
@@ -10156,6 +10171,141 @@
       },
       "renew": "Nuevo enlace",
       "retry": "Reintentar"
+    },
+    "services": {
+      "description": "Lo que ofrece además del alquiler.",
+      "add": "Nuevo servicio",
+      "emptyTitle": "Aún no hay servicios",
+      "empty": "Añada un servicio. Solo entonces aparece «Servicios» en su tienda.",
+      "moveUp": "Subir {name}",
+      "moveDown": "Bajar {name}",
+      "hidden": "Oculto en la tienda",
+      "visible": "Mostrar {name} en la tienda",
+      "areaPlaceholder": "p. ej. Valencia y 30 km alrededor",
+      "areaHint": "Se muestra con cada servicio. Déjelo vacío para ocultarlo.",
+      "templatesHint": "Elija una plantilla. Después podrá cambiar todos los textos.",
+      "blank": "Empezar en blanco",
+      "edit": "Editar servicio",
+      "registerHint": "En Alemania suele hacer falta la inscripción en el registro de oficios (Handwerksrolle). Por eso el servicio sigue oculto.",
+      "showInShop": "Mostrar en la tienda",
+      "name": "Nombre",
+      "nameRequired": "Indique un nombre de al menos 2 caracteres.",
+      "text": "Texto breve",
+      "pointsHint": "Un punto por línea, {max} como máximo.",
+      "pointsTooMany": "{max} puntos como máximo, de 160 caracteres cada uno.",
+      "images": "Imágenes",
+      "addImages": "Añadir",
+      "removeImage": "Quitar la imagen {index}",
+      "delete": "Eliminar servicio",
+      "deleteTitle": "¿Eliminar «{name}»?",
+      "deleteText": "Su página desaparece de la tienda. Las solicitudes recibidas se conservan.",
+      "title": "Servicios",
+      "area": "Zona de servicio",
+      "points": "Qué incluye",
+      "templates": {
+        "caretaker": {
+          "name": "Servicio de conserjería",
+          "description": "Cuidado regular de la casa y la finca, para propietarios y administradores.",
+          "points": "Rondas por el edificio y el exterior\nPequeñas reparaciones\nSacar los cubos de basura\nLimpieza de escaleras y accesos"
+        },
+        "garden": {
+          "name": "Cuidado del jardín",
+          "description": "Cuidado de jardines y zonas verdes, una vez o con regularidad.",
+          "points": "Cortar el césped\nPodar setos y arbustos\nCuidar parterres y quitar malas hierbas\nRetirar hojas y restos de poda"
+        },
+        "winter": {
+          "name": "Servicio de invierno",
+          "description": "Retirada de nieve y esparcido de sal en aceras, accesos y aparcamientos.",
+          "points": "Retirar la nieve\nEsparcir sal con hielo\nMantener libres accesos y escaleras\nRetirar la gravilla tras el invierno"
+        },
+        "cleaning": {
+          "name": "Limpieza de edificios",
+          "description": "Limpieza de oficinas, escaleras y viviendas, una vez o con regularidad.",
+          "points": "Limpiar suelos y superficies\nLimpiar escaleras\nLimpiar ventanas\nLimpieza final de obra"
+        },
+        "painting": {
+          "name": "Pintura",
+          "description": "Pintar y empapelar interiores, con una preparación cuidada.",
+          "points": "Cubrir muebles y suelos\nTapar agujeros y grietas\nPintar paredes y techos\nEmpapelar"
+        },
+        "drywall": {
+          "name": "Tabiquería seca",
+          "description": "Paredes, techos y revestimientos de placas de yeso.",
+          "points": "Montar tabiques\nTechos suspendidos\nRevestir paredes\nRellenar y lijar juntas"
+        },
+        "flooring": {
+          "name": "Colocación de suelos",
+          "description": "Suelos nuevos para viviendas y espacios de trabajo.",
+          "points": "Retirar el suelo antiguo\nPreparar la base\nColocar laminado, vinilo o moqueta\nMontar rodapiés"
+        },
+        "electrical": {
+          "name": "Instalación eléctrica",
+          "description": "Instalar, ampliar y comprobar la electricidad en casas y pisos.",
+          "points": "Enchufes e interruptores\nConectar lámparas\nTender cables\nRenovar el cuadro eléctrico"
+        },
+        "renovation": {
+          "name": "Reforma",
+          "description": "Renovar viviendas, desde una habitación hasta el piso entero.",
+          "points": "Revisar lo existente y planificar\nRetirar revestimientos antiguos\nRenovar paredes, techos y suelos\nEntregar los espacios limpios"
+        },
+        "coreRenovation": {
+          "name": "Reforma integral",
+          "description": "Renovar edificios o pisos desde la base.",
+          "points": "Revisar el estado actual\nDemolición y retirada\nCoordinar los oficios\nAcabados interiores"
+        },
+        "repairs": {
+          "name": "Reparación y mantenimiento",
+          "description": "Arreglar pequeños daños antes de que crezcan.",
+          "points": "Ajustar puertas y ventanas\nReparar muebles y herrajes\nRenovar juntas\nRevisión periódica"
+        },
+        "survey": {
+          "name": "Informe de edificios",
+          "description": "Examinar, valorar y documentar el estado y los daños de un edificio.",
+          "points": "Visita en el lugar\nDocumentar daños con fotos\nValorar posibles causas\nInforme escrito"
+        }
+      },
+      "privacyText": {
+        "title": "Completar su texto de privacidad",
+        "text": "Tiene su propio texto de privacidad, que no modificamos. Añada en él este apartado sobre las solicitudes:",
+        "copy": "Copiar texto",
+        "open": "Abrir textos legales",
+        "dismiss": "No volver a mostrar"
+      }
+    },
+    "serviceRequests": {
+      "title": "Solicitudes",
+      "description": "Quién quiere un presupuesto para sus servicios.",
+      "status": "Estado",
+      "statuses": {
+        "new": "Nuevas",
+        "in_progress": "En curso",
+        "done": "Terminadas"
+      },
+      "empty": {
+        "new": "No hay solicitudes nuevas.",
+        "in_progress": "No hay solicitudes en curso.",
+        "done": "Aún no hay solicitudes terminadas."
+      },
+      "urgencies": {
+        "date": "Fecha deseada: {day}",
+        "flexible": "Flexible",
+        "soon": "Lo antes posible"
+      },
+      "more": "Mostrar más",
+      "request": "Solicitud",
+      "call": "Llamar",
+      "photo": "Foto {index}",
+      "when": "Cuándo",
+      "place": "Dónde",
+      "note": "Nota interna",
+      "notePlaceholder": "Solo visible para su equipo",
+      "delete": "Eliminar solicitud",
+      "deleteTitle": "¿Eliminar esta solicitud?",
+      "deleteText": "Los datos del cliente y todas las fotos se eliminan definitivamente.",
+      "services": "Servicios",
+      "phone": "Teléfono",
+      "email": "Correo electrónico",
+      "kept": "Las solicitudes terminadas se eliminan automáticamente después de {months} meses, junto con sus fotos."
     },
     "invoices": {
       "title": "Facturas",
@@ -11868,7 +12018,21 @@
         "content2": "De acuerdo con el Reglamento General de Protección de Datos (RGPD), puede ejercer su derecho de acceso a sus datos y hacerlos corregir contactando",
         "siteManager": "al gestor del sitio"
       },
-      "contact": "Contacto"
+      "rental": {
+        "title": "Contrato de alquiler, entrega y correos",
+        "documents": "Para un alquiler guardamos el contrato y las actas de entrega y devolución, con el estado, los defectos y las fotos del artículo. En caso de robo, pérdida, avería o accidente, también anotamos lo ocurrido.",
+        "signature": "Cuando firma, guardamos su firma con su nombre y la hora, y en línea también la dirección IP.",
+        "emails": "Enviamos los documentos y mensajes de su reserva a través de nuestro proveedor de correo. Guardamos el destinatario, el asunto, la hora y los documentos adjuntos.",
+        "purpose": "Necesitamos estos datos para el contrato de alquiler (art. 6, apdo. 1, letra b) del RGPD) y para las obligaciones legales de conservación (letra c). Los conservamos mientras sea necesario para ello."
+      },
+      "contact": "Contacto",
+      "serviceRequests": {
+        "title": "Solicitudes sobre nuestros servicios",
+        "data": "Cuando pide un presupuesto, guardamos los datos del formulario (nombre, teléfono o correo electrónico, dirección, descripción y fecha deseada) y las fotos que añade.",
+        "purpose": "Los usamos solo para gestionar su solicitud y hacerle una oferta. La base jurídica es el art. 6, apdo. 1, letra b) del RGPD (medidas precontractuales).",
+        "photos": "Al subir las fotos, eliminamos el lugar y la hora en que se hicieron. No son públicas: solo {name} puede verlas.",
+        "retention": "No cedemos sus datos ni sus fotos a terceros. Los eliminamos automáticamente {months} meses después de terminar su solicitud."
+      }
     },
     "embed": {
       "title": "Reserva en línea",
@@ -12089,6 +12253,74 @@
       "unlimitedKm": "Kilómetros ilimitados",
       "includedKm": "{km} km incluidos",
       "extraKm": "{price} por km adicional"
+    },
+    "services": {
+      "rentEquipment": "Alquilar equipos",
+      "title": "Servicios",
+      "all": "Todos los servicios",
+      "intro": "Describa lo que hay que hacer. {name} le responderá con un presupuesto.",
+      "metaDescription": "{services} de {store}. Describa el trabajo, envíe fotos y pida un presupuesto.",
+      "area": "Zona de servicio",
+      "request": "Pedir presupuesto",
+      "requestHint": "Describa lo que hay que hacer, con fotos si quiere. La solicitud es sin compromiso.",
+      "includes": "Qué incluye",
+      "more": "Más servicios",
+      "step": "Paso {step} de {total}",
+      "steps": {
+        "choice": "¿Qué servicio necesita?",
+        "work": "¿Qué hay que hacer?",
+        "contact": "¿Cómo le contactamos?"
+      },
+      "choiceHint": "Puede elegir varios.",
+      "message": "Descripción",
+      "messagePlaceholder": "p. ej. pintar el pasillo y dos habitaciones, unos 60 m² en total",
+      "photos": "Fotos",
+      "addPhotos": "Añadir",
+      "removePhoto": "Quitar la foto {index}",
+      "photosHint": "Hasta {max} fotos. El lugar y la fecha se eliminan antes de guardarlas.",
+      "urgency": "¿Cuándo debe empezar?",
+      "urgencies": {
+        "flexible": "Flexible",
+        "soon": "Lo antes posible",
+        "date": "Fecha deseada"
+      },
+      "wishedDate": "Fecha deseada",
+      "name": "Nombre",
+      "phone": "Teléfono",
+      "email": "Correo electrónico",
+      "postalCode": "Código postal",
+      "city": "Localidad",
+      "street": "Calle y número",
+      "contactHint": "Basta con un teléfono o un correo.",
+      "privacy": "{name} usa sus datos solo para tramitar esta solicitud. <link>Protección de datos</link>",
+      "send": "Enviar solicitud",
+      "sending": "Enviando…",
+      "sent": {
+        "title": "Solicitud enviada",
+        "text": "{name} revisará sus datos y se pondrá en contacto. Todavía no es un encargo.",
+        "number": "Número de solicitud",
+        "home": "Volver al inicio"
+      },
+      "errors": {
+        "serviceRequired": "Elija al menos un servicio.",
+        "messageRequired": "Describa brevemente lo que hay que hacer.",
+        "dateRequired": "Elija un día.",
+        "nameRequired": "Indique su nombre.",
+        "contactRequired": "Indique un teléfono o un correo.",
+        "phoneInvalid": "Indique un teléfono válido.",
+        "emailInvalid": "Indique un correo válido.",
+        "postalCodeRequired": "Indique el código postal.",
+        "cityRequired": "Indique la localidad.",
+        "tooLong": "Este texto es demasiado largo.",
+        "invalidData": "Revise sus datos.",
+        "serviceUnavailable": "Uno de los servicios ya no se ofrece. Recargue la página.",
+        "dateInPast": "La fecha deseada ya ha pasado.",
+        "photoType": "No se pudo usar una foto. Se admiten JPEG, PNG y WebP de hasta 8 MB.",
+        "photoCount": "{max} fotos como máximo.",
+        "rateLimited": "Demasiadas solicitudes. Inténtelo de nuevo en unos minutos.",
+        "tooLarge": "Las fotos pesan demasiado en conjunto. Quite algunas.",
+        "generic": "No se pudo enviar la solicitud. Sus datos siguen aquí, inténtelo de nuevo."
+      }
     }
   },
   "onboarding": {
@@ -12431,7 +12663,12 @@
       "helmet": "Casco de obra",
       "barricade": "Barrera",
       "cone": "Cono de tráfico",
-      "extinguisher": "Extintor"
+      "extinguisher": "Extintor",
+      "house": "Casa",
+      "building": "Edificio",
+      "wall": "Muro",
+      "floor": "Suelo",
+      "clipboard": "Portapapeles"
     },
     "title": "Categorías",
     "description": "Organice sus productos por categorías",
@@ -12987,7 +13224,9 @@
     "sampleEmailTooMany": "Demasiadas pruebas en poco tiempo. Inténtelo más tarde.",
     "printDocumentInvalid": "El documento es demasiado grande para imprimirlo.",
     "printerNotChosen": "Elige primero una impresora en los ajustes.",
-    "printerNotFound": "Esta impresora ya no existe."
+    "printerNotFound": "Esta impresora ya no existe.",
+    "serviceLimitReached": "Una tienda puede tener 40 servicios como máximo.",
+    "serviceOrderOutdated": "La lista ha cambiado. Recargue la página."
   },
   "welcome": {
     "hello": "Bienvenido a Louez, {name}",

@@ -11,7 +11,8 @@ import { z } from "zod";
  * home no longer shows it). `agent-assistant` is the offer to
  * connect an AI assistant; `visibility-guide` the home's card of the "Se faire
  * connaître" guide; `test-reservation` the home's test reservation card, also
- * closed when the user deletes the test's data.
+ * closed when the user deletes the test's data; `services-privacy-text` the
+ * passage on service requests for a store with its own privacy text.
  */
 export const DISMISSIBLE_NOTICE_IDS = [
   // The redesign walkthrough, independent of reading the release notes.
@@ -24,6 +25,7 @@ export const DISMISSIBLE_NOTICE_IDS = [
   "agent-assistant",
   "visibility-guide",
   "test-reservation",
+  "services-privacy-text",
 ] as const;
 
 export type DismissibleNoticeId = (typeof DISMISSIBLE_NOTICE_IDS)[number];

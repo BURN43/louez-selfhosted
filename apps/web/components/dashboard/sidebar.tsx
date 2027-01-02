@@ -57,6 +57,7 @@ import { WhatsNewSidebarItem } from "@/components/dashboard/whats-new-sidebar-it
 import { LanguageMenuSub } from "@/components/ui/language-switcher";
 
 import { useReservationPolling } from "@/contexts/reservation-polling-context";
+import { useNewServiceRequestCount } from "@/hooks/use-new-service-request-count";
 import { useLegalLinks } from "@/hooks/use-legal-links";
 import { aiCreditsQueries } from "@/lib/queries/ai-credits.queries";
 import { cn } from "@/lib/utils";
@@ -429,6 +430,7 @@ export const DashboardSidebar = ({
   const push = usePushPrimerEntry();
   // Requests waiting on the owner, refreshed with the reservations poll.
   const { pendingCount } = useReservationPolling();
+  const newServiceRequestCount = useNewServiceRequestCount();
   const balanceQuery = useQuery({
     ...aiCreditsQueries.balance(),
     enabled: aiCredits !== null,
@@ -458,6 +460,7 @@ export const DashboardSidebar = ({
           aiCredits={liveAiCredits}
           pendingRequestCount={pendingCount}
           showInvoices={showInvoices}
+          newServiceRequestCount={newServiceRequestCount}
         />
         {/* Same side inset as the nav rows: the setup block, the store card and
             the active tab line up on one width. */}

@@ -5,7 +5,7 @@ import {
   isValidExportDateRange,
 } from './date-range'
 
-export const exportTypes = ['payments', 'reservations', 'products', 'customers', 'invoices'] as const
+export const exportTypes = ['payments', 'reservations', 'products', 'customers', 'invoices', 'service_requests'] as const
 export type ExportType = (typeof exportTypes)[number]
 
 export const exportFormats = ['csv', 'json'] as const

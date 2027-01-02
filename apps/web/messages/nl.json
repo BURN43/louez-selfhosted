@@ -1225,6 +1225,9 @@
       "analyticsAi": "AI-bezoeken",
       "visibilityPartners": "Partners",
       "menu": "Menu",
+      "services": "Diensten",
+      "servicesOffered": "Diensten",
+      "serviceRequests": "Aanvragen",
       "invoices": "Facturen"
     },
     "menu": {
@@ -6304,6 +6307,11 @@
           "scopePeriod": "Aangemaakt in de periode",
           "onlyPeriod": "Alleen klanten aangemaakt in de periode"
         },
+        "service_requests": {
+          "description": "Ontvangen in de periode · contactgegevens, diensten en beschrijving, zonder foto’s",
+          "button": "Aanvragen exporteren",
+          "title": "Aanvragen"
+        },
         "invoices": {
           "title": "Factuurjournaal",
           "description": "Uitgegeven in de periode · nummer, klant, btw-tarief, netto, btw en bruto",
@@ -9297,7 +9305,9 @@
       "settingsEmailDelivery": "E-mailverzending",
       "settingsEmails": "E-mails aan klanten",
       "invoices": "Facturen",
-      "settingsPrinters": "Printers"
+      "settingsPrinters": "Printers",
+      "services": "Diensten",
+      "serviceRequests": "Aanvragen"
     },
     "notificationsCenter": {
       "title": "Meldingen",
@@ -9610,7 +9620,8 @@
         "notificationSettings": "Meldingsinstellingen",
         "openTeam": "Team openen",
         "openPartner": "Partner openen",
-        "openUnit": "Exemplaar openen"
+        "openUnit": "Exemplaar openen",
+        "openRequest": "Aanvraag openen"
       },
       "facts": {
         "stripeCharge": "Stripe-betaling",
@@ -9710,6 +9721,10 @@
         "dueInspection": "Keuring (UVV) verloopt binnenkort",
         "summaryExpired": "{unit}: geldig tot {day}. Laat het keuren en vul de nieuwe datum in bij het exemplaar.",
         "summaryDue": "{unit}: geldig tot {day}. Maak een afspraak en vul daarna de nieuwe datum in bij het exemplaar."
+      },
+      "serviceRequest": {
+        "title": "Nieuwe aanvraag",
+        "summary": "{name} wil graag een offerte: {services}."
       }
     },
     "visibility": {
@@ -10156,6 +10171,141 @@
       },
       "renew": "Nieuwe link",
       "retry": "Opnieuw proberen"
+    },
+    "services": {
+      "description": "Wat u naast verhuur aanbiedt.",
+      "add": "Nieuwe dienst",
+      "emptyTitle": "Nog geen diensten",
+      "empty": "Voeg een dienst toe. Pas dan verschijnt ‘Diensten’ in uw shop.",
+      "moveUp": "{name} omhoog",
+      "moveDown": "{name} omlaag",
+      "hidden": "Verborgen in de shop",
+      "visible": "{name} in de shop tonen",
+      "areaPlaceholder": "bijv. Utrecht en 30 km eromheen",
+      "areaHint": "Staat bij elke dienst. Laat leeg om het niet te tonen.",
+      "templatesHint": "Kies een sjabloon. Daarna kunt u alle teksten wijzigen.",
+      "blank": "Leeg beginnen",
+      "edit": "Dienst bewerken",
+      "registerHint": "In Duitsland is hiervoor meestal een inschrijving in het ambachtsregister (Handwerksrolle) nodig. De dienst is daarom nog verborgen.",
+      "showInShop": "In de shop tonen",
+      "name": "Naam",
+      "nameRequired": "Vul een naam van minstens 2 tekens in.",
+      "text": "Korte tekst",
+      "pointsHint": "Eén punt per regel, maximaal {max}.",
+      "pointsTooMany": "Maximaal {max} punten van elk 160 tekens.",
+      "images": "Afbeeldingen",
+      "addImages": "Toevoegen",
+      "removeImage": "Afbeelding {index} verwijderen",
+      "delete": "Dienst verwijderen",
+      "deleteTitle": "‘{name}’ verwijderen?",
+      "deleteText": "De pagina verdwijnt uit uw shop. Ontvangen aanvragen blijven bewaard.",
+      "title": "Diensten",
+      "area": "Werkgebied",
+      "points": "Wat erbij hoort",
+      "templates": {
+        "caretaker": {
+          "name": "Huismeesterservice",
+          "description": "Regelmatige zorg voor huis en terrein, voor eigenaren en beheerders.",
+          "points": "Controlerondes binnen en buiten\nKleine reparaties\nVuilnisbakken buitenzetten\nTrappenhuis en paden schoonhouden"
+        },
+        "garden": {
+          "name": "Tuinonderhoud",
+          "description": "Onderhoud van tuinen en groen, eenmalig of regelmatig.",
+          "points": "Gras maaien\nHagen en struiken snoeien\nBorders onderhouden en onkruid verwijderen\nBlad en snoeiafval afvoeren"
+        },
+        "winter": {
+          "name": "Winterdienst",
+          "description": "Sneeuw ruimen en strooien op stoepen, opritten en parkeerplaatsen.",
+          "points": "Sneeuw ruimen\nStrooien bij gladheid\nToegangen en trappen vrijhouden\nStrooigoed na de winter verwijderen"
+        },
+        "cleaning": {
+          "name": "Schoonmaak van gebouwen",
+          "description": "Schoonmaak van kantoren, trappenhuizen en woningen, eenmalig of regelmatig.",
+          "points": "Vloeren en oppervlakken reinigen\nTrappenhuizen reinigen\nRamen wassen\nEindschoonmaak na een verbouwing"
+        },
+        "painting": {
+          "name": "Schilderwerk",
+          "description": "Binnen schilderen en behangen, met een nette voorbereiding.",
+          "points": "Meubels en vloeren afdekken\nGaten en scheuren vullen\nWanden en plafonds schilderen\nBehangen"
+        },
+        "drywall": {
+          "name": "Droogbouw",
+          "description": "Wanden, plafonds en bekledingen van gipsplaat.",
+          "points": "Scheidingswanden plaatsen\nVerlaagde plafonds\nWanden bekleden\nNaden vullen en schuren"
+        },
+        "flooring": {
+          "name": "Vloeren leggen",
+          "description": "Nieuwe vloeren voor woon- en werkruimtes.",
+          "points": "Oude vloerbedekking verwijderen\nOndergrond voorbereiden\nLaminaat, vinyl of tapijt leggen\nPlinten plaatsen"
+        },
+        "electrical": {
+          "name": "Elektra",
+          "description": "Elektrische installaties in huis aanleggen, uitbreiden en controleren.",
+          "points": "Stopcontacten en schakelaars\nLampen aansluiten\nLeidingen aanleggen\nMeterkast vernieuwen"
+        },
+        "renovation": {
+          "name": "Renovatie",
+          "description": "Woningen en kamers opknappen, van één kamer tot het hele appartement.",
+          "points": "Bestaande situatie bekijken en planning maken\nOude bekleding verwijderen\nWanden, plafonds en vloeren vernieuwen\nRuimtes schoon opleveren"
+        },
+        "coreRenovation": {
+          "name": "Volledige renovatie",
+          "description": "Gebouwen of woningen van de grond af vernieuwen.",
+          "points": "Bestaande situatie opnemen\nSlopen en afvoeren\nVakmensen op elkaar afstemmen\nAfbouw binnen"
+        },
+        "repairs": {
+          "name": "Reparatie en onderhoud",
+          "description": "Kleine schade herstellen voordat die groter wordt.",
+          "points": "Deuren en ramen afstellen\nMeubels en beslag repareren\nVoegen vernieuwen\nRegelmatige controle"
+        },
+        "survey": {
+          "name": "Bouwkundig rapport",
+          "description": "Staat en schade van gebouwen bekijken, beoordelen en vastleggen.",
+          "points": "Bezoek ter plaatse\nSchade met foto’s vastleggen\nMogelijke oorzaken inschatten\nSchriftelijk rapport"
+        }
+      },
+      "privacyText": {
+        "title": "Privacytekst aanvullen",
+        "text": "U hebt een eigen privacytekst, die wij niet wijzigen. Voeg daar dit deel over aanvragen toe:",
+        "copy": "Tekst kopiëren",
+        "open": "Juridische teksten openen",
+        "dismiss": "Niet meer tonen"
+      }
+    },
+    "serviceRequests": {
+      "title": "Aanvragen",
+      "description": "Wie een offerte voor uw diensten wil.",
+      "status": "Status",
+      "statuses": {
+        "new": "Nieuw",
+        "in_progress": "In behandeling",
+        "done": "Afgerond"
+      },
+      "empty": {
+        "new": "Geen nieuwe aanvragen.",
+        "in_progress": "Geen aanvragen in behandeling.",
+        "done": "Nog geen afgeronde aanvragen."
+      },
+      "urgencies": {
+        "date": "Gewenste datum {day}",
+        "flexible": "Flexibel",
+        "soon": "Zo snel mogelijk"
+      },
+      "more": "Meer tonen",
+      "request": "Aanvraag",
+      "call": "Bellen",
+      "photo": "Foto {index}",
+      "when": "Wanneer",
+      "place": "Waar",
+      "note": "Interne notitie",
+      "notePlaceholder": "Alleen zichtbaar voor uw team",
+      "delete": "Aanvraag verwijderen",
+      "deleteTitle": "Deze aanvraag verwijderen?",
+      "deleteText": "De gegevens van de klant en alle foto’s worden definitief verwijderd.",
+      "services": "Diensten",
+      "phone": "Telefoon",
+      "email": "E-mail",
+      "kept": "Afgeronde aanvragen worden na {months} maanden automatisch verwijderd, met de foto’s."
     },
     "invoices": {
       "title": "Facturen",
@@ -11868,7 +12018,21 @@
         "content2": "In overeenstemming met de Algemene Verordening Gegevensbescherming (AVG) kunt u uw recht op toegang tot uw gegevens uitoefenen en deze laten corrigeren door contact op te nemen met",
         "siteManager": "de sitebeheerder"
       },
-      "contact": "Contact"
+      "rental": {
+        "title": "Huurcontract, overdracht en e-mails",
+        "documents": "Voor een huur bewaren wij het huurcontract en de verslagen van overdracht en teruggave, met de staat, gebreken en foto’s van het artikel. Bij diefstal, verlies, een defect of een ongeval leggen wij ook vast wat er is gebeurd.",
+        "signature": "Als u ondertekent, bewaren wij uw handtekening met naam en tijdstip, online ook het IP-adres.",
+        "emails": "Documenten en berichten over uw boeking versturen wij via onze e-mailprovider. Wij bewaren ontvanger, onderwerp, tijdstip en welke documenten waren bijgevoegd.",
+        "purpose": "Wij hebben deze gegevens nodig voor het huurcontract (art. 6 lid 1 onder b AVG) en voor wettelijke bewaarplichten (onder c). Wij bewaren ze zolang dat daarvoor nodig is."
+      },
+      "contact": "Contact",
+      "serviceRequests": {
+        "title": "Aanvragen voor onze diensten",
+        "data": "Als u een offerte aanvraagt, bewaren wij uw gegevens uit het formulier (naam, telefoon of e-mail, adres, omschrijving en gewenste datum) en de foto’s die u toevoegt.",
+        "purpose": "Wij gebruiken ze alleen om uw aanvraag te behandelen en u een offerte te doen. De rechtsgrond is art. 6 lid 1 onder b AVG (precontractuele maatregelen).",
+        "photos": "Bij het uploaden verwijderen wij uit de foto’s waar en wanneer ze zijn gemaakt. Ze zijn niet openbaar: alleen {name} kan ze bekijken.",
+        "retention": "Wij geven uw gegevens en foto’s niet door aan derden. {months} maanden nadat uw aanvraag is afgerond, verwijderen wij ze automatisch."
+      }
     },
     "embed": {
       "title": "Online reserveren",
@@ -12089,6 +12253,74 @@
       "unlimitedKm": "Onbeperkte kilometers",
       "includedKm": "{km} km inbegrepen",
       "extraKm": "{price} per extra km"
+    },
+    "services": {
+      "rentEquipment": "Materiaal huren",
+      "title": "Diensten",
+      "all": "Alle diensten",
+      "intro": "Beschrijf wat er moet gebeuren. {name} neemt contact op met een offerte.",
+      "metaDescription": "{services} van {store}. Beschrijf het werk, stuur foto’s en vraag een offerte aan.",
+      "area": "Werkgebied",
+      "request": "Offerte aanvragen",
+      "requestHint": "Beschrijf wat er moet gebeuren, met foto’s als u wilt. De aanvraag is vrijblijvend.",
+      "includes": "Wat erbij hoort",
+      "more": "Meer diensten",
+      "step": "Stap {step} van {total}",
+      "steps": {
+        "choice": "Welke dienst hebt u nodig?",
+        "work": "Wat moet er gebeuren?",
+        "contact": "Hoe kunnen we u bereiken?"
+      },
+      "choiceHint": "U kunt er meerdere kiezen.",
+      "message": "Beschrijving",
+      "messagePlaceholder": "bijv. de gang en twee kamers schilderen, samen ongeveer 60 m²",
+      "photos": "Foto’s",
+      "addPhotos": "Toevoegen",
+      "removePhoto": "Foto {index} verwijderen",
+      "photosHint": "Tot {max} foto’s. Locatie en datum worden vóór het opslaan verwijderd.",
+      "urgency": "Wanneer moet het beginnen?",
+      "urgencies": {
+        "flexible": "Flexibel",
+        "soon": "Zo snel mogelijk",
+        "date": "Gewenste datum"
+      },
+      "wishedDate": "Gewenste datum",
+      "name": "Naam",
+      "phone": "Telefoon",
+      "email": "E-mail",
+      "postalCode": "Postcode",
+      "city": "Plaats",
+      "street": "Straat en huisnummer",
+      "contactHint": "Telefoon of e-mail is genoeg.",
+      "privacy": "{name} gebruikt uw gegevens alleen om deze aanvraag te behandelen. <link>Privacy</link>",
+      "send": "Aanvraag versturen",
+      "sending": "Versturen…",
+      "sent": {
+        "title": "Aanvraag verstuurd",
+        "text": "{name} bekijkt uw gegevens en neemt contact met u op. Dit is nog geen opdracht.",
+        "number": "Aanvraagnummer",
+        "home": "Naar de startpagina"
+      },
+      "errors": {
+        "serviceRequired": "Kies minstens één dienst.",
+        "messageRequired": "Beschrijf kort wat er moet gebeuren.",
+        "dateRequired": "Kies een dag.",
+        "nameRequired": "Vul uw naam in.",
+        "contactRequired": "Vul een telefoonnummer of e-mailadres in.",
+        "phoneInvalid": "Vul een geldig telefoonnummer in.",
+        "emailInvalid": "Vul een geldig e-mailadres in.",
+        "postalCodeRequired": "Vul de postcode in.",
+        "cityRequired": "Vul de plaats in.",
+        "tooLong": "Deze tekst is te lang.",
+        "invalidData": "Controleer uw gegevens.",
+        "serviceUnavailable": "Een van de diensten wordt niet meer aangeboden. Laad de pagina opnieuw.",
+        "dateInPast": "De gewenste datum ligt in het verleden.",
+        "photoType": "Een foto kon niet worden gebruikt. Toegestaan zijn JPEG, PNG en WebP tot 8 MB.",
+        "photoCount": "Maximaal {max} foto’s.",
+        "rateLimited": "Te veel aanvragen. Probeer het over enkele minuten opnieuw.",
+        "tooLarge": "De foto’s zijn samen te groot. Verwijder er enkele.",
+        "generic": "De aanvraag kon niet worden verstuurd. Uw gegevens staan er nog, probeer het opnieuw."
+      }
     }
   },
   "onboarding": {
@@ -12431,7 +12663,12 @@
       "helmet": "Veiligheidshelm",
       "barricade": "Afzetting",
       "cone": "Verkeerskegel",
-      "extinguisher": "Brandblusser"
+      "extinguisher": "Brandblusser",
+      "house": "Huis",
+      "building": "Gebouw",
+      "wall": "Muur",
+      "floor": "Vloer",
+      "clipboard": "Klembord"
     },
     "title": "Categorieën",
     "description": "Organiseer uw producten per categorie",
@@ -12987,7 +13224,9 @@
     "sampleEmailTooMany": "Te veel tests in korte tijd. Probeer het later opnieuw.",
     "printDocumentInvalid": "Het document is te groot om te printen.",
     "printerNotChosen": "Kies eerst een printer in de instellingen.",
-    "printerNotFound": "Deze printer bestaat niet meer."
+    "printerNotFound": "Deze printer bestaat niet meer.",
+    "serviceLimitReached": "Een shop kan maximaal 40 diensten hebben.",
+    "serviceOrderOutdated": "De lijst is gewijzigd. Laad de pagina opnieuw."
   },
   "welcome": {
     "hello": "Welkom bij Louez, {name}",

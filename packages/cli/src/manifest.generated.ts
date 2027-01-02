@@ -230,7 +230,12 @@ export const manifest: Manifest = {
               "helmet",
               "barricade",
               "cone",
-              "extinguisher"
+              "extinguisher",
+              "house",
+              "building",
+              "wall",
+              "floor",
+              "clipboard"
             ],
             "nullable": true,
             "description": "Drawing shown on the storefront home when the category has no image. Null picks one from the name."
@@ -363,7 +368,12 @@ export const manifest: Manifest = {
               "helmet",
               "barricade",
               "cone",
-              "extinguisher"
+              "extinguisher",
+              "house",
+              "building",
+              "wall",
+              "floor",
+              "clipboard"
             ],
             "nullable": true,
             "description": "Drawing shown on the storefront home when the category has no image. Null picks one from the name."
@@ -5348,6 +5358,7 @@ export const manifest: Manifest = {
             "unit_conflict",
             "unit_check_due",
             "overbooking",
+            "service_request",
             "supplier_invoice",
             "einvoice_rejected",
             "billing_gate_closed",

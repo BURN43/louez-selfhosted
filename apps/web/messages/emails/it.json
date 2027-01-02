@@ -477,6 +477,11 @@
     "cta": "Vedi le unità",
     "footer": "Dopo il controllo, inserisci la nuova data nell’unità."
   },
+  "serviceRequest": {
+    "subject": "Nuova richiesta per un servizio",
+    "body": "{name} desidera un preventivo. Richiesta {number}.",
+    "cta": "Vedi richiesta"
+  },
   "deliveryTest": {
     "subject": "E-mail di prova: l’invio funziona",
     "title": "L’invio funziona",

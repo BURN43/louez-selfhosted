@@ -2,14 +2,14 @@ import { and, eq, like } from "drizzle-orm";
 
 import { pickUniqueSlug, slugify } from "./slug";
 
-import { categories, products } from "./schema";
+import { categories, products, services } from "./schema";
 import type { Database, Transaction } from "./index";
 
 type Executor = Database | Transaction;
 
 const takenSlugs = async (
   executor: Executor,
-  table: typeof products | typeof categories,
+  table: typeof products | typeof categories | typeof services,
   storeId: string,
   base: string,
 ): Promise<Set<string>> => {
@@ -44,4 +44,18 @@ export const nextCategorySlug = async (
 ): Promise<string> => {
   const base = slugify(name);
   return pickUniqueSlug(base, await takenSlugs(executor, categories, storeId, base), "categorie");
+};
+
+/** The storefront's own pages under `/leistungen`: no service may take their address. */
+const SERVICE_PAGES = ["anfrage"];
+
+/** Same as `nextProductSlug`, for a service. */
+export const nextServiceSlug = async (
+  executor: Executor,
+  storeId: string,
+  name: string,
+): Promise<string> => {
+  const base = slugify(name);
+  const taken = await takenSlugs(executor, services, storeId, base);
+  return pickUniqueSlug(base, new Set([...taken, ...SERVICE_PAGES]), "service");
 };

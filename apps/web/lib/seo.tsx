@@ -492,6 +492,31 @@ export function generateBreadcrumbSchema(
   };
 }
 
+/** A service of the store: only what the store wrote about it. */
+export function generateServiceSchema(
+  store: StoreSeoData,
+  service: {
+    name: string;
+    description: string | null;
+    points: string[];
+    images: string[];
+    path: string;
+  },
+): object {
+  const description = service.description ?? service.points.join(", ");
+  const serviceArea = store.settings?.serviceArea;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: service.name,
+    url: getCanonicalUrl(store.slug, service.path),
+    ...(description && { description }),
+    ...(service.images.length > 0 && { image: service.images.map(absoluteAssetUrl) }),
+    ...(serviceArea && { areaServed: serviceArea }),
+    provider: generateLocalBusinessSchema(store),
+  };
+}
+
 /**
  * Generate WebSite schema for homepage
  */

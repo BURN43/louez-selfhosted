@@ -1225,6 +1225,9 @@
       "analyticsAi": "AI visits",
       "visibilityPartners": "Partners",
       "menu": "Menu",
+      "services": "Services",
+      "servicesOffered": "Services",
+      "serviceRequests": "Requests",
       "invoices": "Invoices"
     },
     "menu": {
@@ -6443,6 +6446,11 @@
           "scopePeriod": "Created over the period",
           "onlyPeriod": "Only customers created over the period"
         },
+        "service_requests": {
+          "description": "Received in the period · contact details, services and description, without photos",
+          "button": "Export requests",
+          "title": "Requests"
+        },
         "invoices": {
           "title": "Invoice journal",
           "description": "Issued in the period · number, customer, VAT rate, net, VAT and gross",
@@ -9297,7 +9305,9 @@
       "settingsEmailDelivery": "Email delivery",
       "settingsEmails": "Customer emails",
       "invoices": "Invoices",
-      "settingsPrinters": "Printers"
+      "settingsPrinters": "Printers",
+      "services": "Services",
+      "serviceRequests": "Requests"
     },
     "notificationsCenter": {
       "title": "Notifications",
@@ -9610,7 +9620,8 @@
         "notificationSettings": "Notification settings",
         "openTeam": "Open team",
         "openPartner": "Open the partner",
-        "openUnit": "Open unit"
+        "openUnit": "Open unit",
+        "openRequest": "Open request"
       },
       "facts": {
         "stripeCharge": "Stripe charge",
@@ -9710,6 +9721,10 @@
         "dueInspection": "Inspection due soon",
         "summaryExpired": "{unit}: valid until {day}. Have it tested and enter the new date on the unit.",
         "summaryDue": "{unit}: valid until {day}. Book an appointment and enter the new date on the unit afterwards."
+      },
+      "serviceRequest": {
+        "title": "New request",
+        "summary": "{name} would like a quote: {services}."
       }
     },
     "visibility": {
@@ -10156,6 +10171,141 @@
       },
       "renew": "New link",
       "retry": "Try again"
+    },
+    "services": {
+      "description": "What you offer besides rentals.",
+      "add": "New service",
+      "emptyTitle": "No services yet",
+      "empty": "Add a service. Only then does “Services” appear in your shop.",
+      "moveUp": "Move {name} up",
+      "moveDown": "Move {name} down",
+      "hidden": "Hidden in the shop",
+      "visible": "Show {name} in the shop",
+      "areaPlaceholder": "e.g. Stuttgart and 30 km around",
+      "areaHint": "Shown with every service. Leave empty to hide it.",
+      "templatesHint": "Choose a template. You can change all the texts afterwards.",
+      "blank": "Start empty",
+      "edit": "Edit service",
+      "registerHint": "In Germany this usually requires an entry in the register of craftsmen (Handwerksrolle). The service is therefore still hidden.",
+      "showInShop": "Show in the shop",
+      "name": "Name",
+      "nameRequired": "Enter a name of at least 2 characters.",
+      "text": "Short text",
+      "pointsHint": "One point per line, {max} at most.",
+      "pointsTooMany": "{max} points at most, 160 characters each.",
+      "images": "Images",
+      "addImages": "Add",
+      "removeImage": "Remove image {index}",
+      "delete": "Delete service",
+      "deleteTitle": "Delete “{name}”?",
+      "deleteText": "Its page disappears from your shop. Requests already received are kept.",
+      "title": "Services",
+      "area": "Service area",
+      "points": "What is included",
+      "templates": {
+        "caretaker": {
+          "name": "Caretaker service",
+          "description": "Regular care of house and grounds, for owners and property managers.",
+          "points": "Checks of the building and grounds\nSmall repairs\nPutting out the bins\nKeeping stairwell and paths clean"
+        },
+        "garden": {
+          "name": "Garden care",
+          "description": "Care of gardens and green areas, once or regularly.",
+          "points": "Mowing the lawn\nTrimming hedges and shrubs\nTending beds and removing weeds\nDisposing of leaves and cuttings"
+        },
+        "winter": {
+          "name": "Winter service",
+          "description": "Clearing snow and gritting on paths, driveways and car parks.",
+          "points": "Clearing snow\nGritting when icy\nKeeping entrances and steps clear\nRemoving grit after winter"
+        },
+        "cleaning": {
+          "name": "Building cleaning",
+          "description": "Cleaning of offices, stairwells and homes, once or regularly.",
+          "points": "Cleaning floors and surfaces\nCleaning stairwells\nCleaning windows\nFinal cleaning after building work"
+        },
+        "painting": {
+          "name": "Painting",
+          "description": "Painting and wallpapering indoors, with careful preparation.",
+          "points": "Covering furniture and floors\nFilling holes and cracks\nPainting walls and ceilings\nWallpapering"
+        },
+        "drywall": {
+          "name": "Drywall",
+          "description": "Walls, ceilings and linings made of plasterboard.",
+          "points": "Partition walls\nSuspended ceilings\nLining walls\nFilling and sanding joints"
+        },
+        "flooring": {
+          "name": "Floor laying",
+          "description": "New floors for living and working spaces.",
+          "points": "Removing the old covering\nPreparing the subfloor\nLaying laminate, vinyl or carpet\nFitting skirting boards"
+        },
+        "electrical": {
+          "name": "Electrical installation",
+          "description": "Installing, extending and testing electrical systems in homes.",
+          "points": "Sockets and switches\nConnecting lights\nLaying cables\nRenewing the fuse box"
+        },
+        "renovation": {
+          "name": "Renovation",
+          "description": "Refreshing homes and rooms, from a single room to the whole flat.",
+          "points": "Checking what is there and planning the work\nRemoving old coverings\nRenewing walls, ceilings and floors\nHanding over clean rooms"
+        },
+        "coreRenovation": {
+          "name": "Full refurbishment",
+          "description": "Renewing buildings or flats from the ground up.",
+          "points": "Surveying the existing building\nStripping out and disposal\nCoordinating the trades\nInterior fit-out"
+        },
+        "repairs": {
+          "name": "Repairs & maintenance",
+          "description": "Fixing small damage before it grows.",
+          "points": "Adjusting doors and windows\nRepairing furniture and fittings\nRenewing joints\nRegular checks"
+        },
+        "survey": {
+          "name": "Building survey",
+          "description": "Inspecting, assessing and documenting the condition of buildings and damage.",
+          "points": "Visit on site\nRecording damage with photos\nAssessing possible causes\nWritten report"
+        }
+      },
+      "privacyText": {
+        "title": "Add to your privacy text",
+        "text": "You have your own privacy text, which we do not change. Add this section about requests to it:",
+        "copy": "Copy text",
+        "open": "Open legal texts",
+        "dismiss": "Do not show again"
+      }
+    },
+    "serviceRequests": {
+      "title": "Requests",
+      "description": "People who want a quote for your services.",
+      "status": "Status",
+      "statuses": {
+        "new": "New",
+        "in_progress": "In progress",
+        "done": "Done"
+      },
+      "empty": {
+        "new": "No new requests.",
+        "in_progress": "No requests in progress.",
+        "done": "No completed requests yet."
+      },
+      "urgencies": {
+        "date": "Preferred date {day}",
+        "flexible": "Flexible",
+        "soon": "As soon as possible"
+      },
+      "more": "Show more",
+      "request": "Request",
+      "call": "Call",
+      "photo": "Photo {index}",
+      "when": "When",
+      "place": "Where",
+      "note": "Internal note",
+      "notePlaceholder": "Only visible to your team",
+      "delete": "Delete request",
+      "deleteTitle": "Delete this request?",
+      "deleteText": "The customer’s details and all photos are deleted for good.",
+      "services": "Services",
+      "phone": "Phone",
+      "email": "Email",
+      "kept": "Done requests are deleted automatically after {months} months, with their photos."
     },
     "invoices": {
       "title": "Invoices",
@@ -11868,7 +12018,21 @@
         "content2": "In accordance with the General Data Protection Regulation (GDPR), you can exercise your right of access to your data and have it corrected by contacting",
         "siteManager": "the site manager"
       },
-      "contact": "Contact"
+      "rental": {
+        "title": "Rental contract, handover and emails",
+        "documents": "For a rental we store the rental contract and the handover and return reports, with the condition, defects and photos of the item. After a theft, loss, defect or accident we also record what happened.",
+        "signature": "When you sign, we store your signature with your name and the time, and online also the IP address.",
+        "emails": "We send documents and messages about your booking through our email provider. We store the recipient, the subject, the time and which documents were attached.",
+        "purpose": "We need this for the rental contract (Art. 6(1)(b) GDPR) and for legal retention duties (point (c)). We keep it for as long as that requires."
+      },
+      "contact": "Contact",
+      "serviceRequests": {
+        "title": "Requests for our services",
+        "data": "When you ask for a quote, we store what you enter in the form (name, phone or email, address, description and preferred date) and the photos you add.",
+        "purpose": "We use them only to handle your request and make you an offer. The legal basis is Art. 6(1)(b) GDPR (steps prior to entering into a contract).",
+        "photos": "We remove where and when a photo was taken as it is uploaded. The photos are not public: only {name} can view them.",
+        "retention": "We do not pass your details and photos on to third parties. We delete them automatically {months} months after your request is done."
+      }
     },
     "embed": {
       "title": "Book online now",
@@ -12089,6 +12253,74 @@
       "unlimitedKm": "Unlimited kilometres",
       "includedKm": "{km} km included",
       "extraKm": "{price} per extra km"
+    },
+    "services": {
+      "rentEquipment": "Rent equipment",
+      "title": "Services",
+      "all": "All services",
+      "intro": "Describe what needs doing. {name} will get back to you with a quote.",
+      "metaDescription": "{services} from {store}. Describe the work, send photos and ask for a quote.",
+      "area": "Service area",
+      "request": "Request a quote",
+      "requestHint": "Describe what needs doing, with photos if you like. The request is not binding.",
+      "includes": "What is included",
+      "more": "More services",
+      "step": "Step {step} of {total}",
+      "steps": {
+        "choice": "Which service do you need?",
+        "work": "What needs doing?",
+        "contact": "How can we reach you?"
+      },
+      "choiceHint": "You can choose several.",
+      "message": "Description",
+      "messagePlaceholder": "e.g. paint the hallway and two rooms, about 60 m² in all",
+      "photos": "Photos",
+      "addPhotos": "Add",
+      "removePhoto": "Remove photo {index}",
+      "photosHint": "Up to {max} photos. Location and date are removed before saving.",
+      "urgency": "When should it start?",
+      "urgencies": {
+        "flexible": "Flexible",
+        "soon": "As soon as possible",
+        "date": "Preferred date"
+      },
+      "wishedDate": "Preferred date",
+      "name": "Name",
+      "phone": "Phone",
+      "email": "Email",
+      "postalCode": "Postcode",
+      "city": "Town",
+      "street": "Street and number",
+      "contactHint": "A phone number or an email is enough.",
+      "privacy": "{name} uses your details only to handle this request. <link>Privacy information</link>",
+      "send": "Send request",
+      "sending": "Sending…",
+      "sent": {
+        "title": "Request sent",
+        "text": "{name} will look at your details and get back to you. This is not an order yet.",
+        "number": "Request number",
+        "home": "Back to home"
+      },
+      "errors": {
+        "serviceRequired": "Choose at least one service.",
+        "messageRequired": "Briefly describe what needs doing.",
+        "dateRequired": "Choose a day.",
+        "nameRequired": "Enter your name.",
+        "contactRequired": "Enter a phone number or an email.",
+        "phoneInvalid": "Enter a valid phone number.",
+        "emailInvalid": "Enter a valid email address.",
+        "postalCodeRequired": "Enter the postcode.",
+        "cityRequired": "Enter the town.",
+        "tooLong": "This text is too long.",
+        "invalidData": "Please check your details.",
+        "serviceUnavailable": "One of the services is no longer offered. Reload the page.",
+        "dateInPast": "The preferred date is in the past.",
+        "photoType": "A photo could not be used. JPEG, PNG and WebP up to 8 MB are allowed.",
+        "photoCount": "{max} photos at most.",
+        "rateLimited": "Too many requests. Try again in a few minutes.",
+        "tooLarge": "The photos are too large together. Remove some.",
+        "generic": "The request could not be sent. Your details are still here, please try again."
+      }
     }
   },
   "onboarding": {
@@ -12431,7 +12663,12 @@
       "helmet": "Hard hat",
       "barricade": "Barrier",
       "cone": "Traffic cone",
-      "extinguisher": "Fire extinguisher"
+      "extinguisher": "Fire extinguisher",
+      "house": "House",
+      "building": "Building",
+      "wall": "Wall",
+      "floor": "Floor",
+      "clipboard": "Clipboard"
     },
     "title": "Categories",
     "description": "Organize your products by categories",
@@ -12987,7 +13224,9 @@
     "sampleEmailTooMany": "Too many test emails in a short time. Please try again later.",
     "printDocumentInvalid": "The document is too large to print.",
     "printerNotChosen": "Choose a printer in the settings first.",
-    "printerNotFound": "This printer no longer exists."
+    "printerNotFound": "This printer no longer exists.",
+    "serviceLimitReached": "A shop can have 40 services at most.",
+    "serviceOrderOutdated": "The list has changed. Reload the page."
   },
   "welcome": {
     "hello": "Welcome to Louez, {name}",

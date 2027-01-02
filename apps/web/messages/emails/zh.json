@@ -477,6 +477,11 @@
     "cta": "查看设备",
     "footer": "检验完成后，请在设备上填写新日期。"
   },
+  "serviceRequest": {
+    "subject": "新的服务请求",
+    "body": "{name} 希望获得报价。请求 {number}。",
+    "cta": "查看请求"
+  },
   "deliveryTest": {
     "subject": "测试邮件：发送正常",
     "title": "发送正常",

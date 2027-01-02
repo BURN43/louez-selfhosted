@@ -3,6 +3,8 @@ import {
   getCategoryToken,
 } from "@/lib/utils/util.category-browse-entries";
 
+import { getServiceHref } from "@/lib/storefront/util.services";
+
 export interface StoreNavigationItem {
   id: string;
   label: string;
@@ -17,6 +19,8 @@ export interface StoreNavigation {
   all: StoreNavigationItem[];
   /** The header left some out: it then also links the whole catalog. */
   isTruncated: boolean;
+  /** Its services, when it offers any: the header then names both halves of the shop. */
+  services?: StoreNavigationItem[];
 }
 
 interface NavigationCategory {
@@ -37,6 +41,7 @@ const MAX_HEADER_CHARACTERS = 40;
  */
 export const buildStoreNavigation = (
   categories: readonly NavigationCategory[],
+  services: readonly { id: string; name: string; slug: string }[] = [],
 ): StoreNavigation => {
   const all = categories
     .filter((category) => category.productCount > 0)
@@ -54,5 +59,16 @@ export const buildStoreNavigation = (
     header.push(item);
   }
 
-  return { header, all, isTruncated: header.length < all.length };
+  return {
+    header,
+    all,
+    isTruncated: header.length < all.length,
+    ...(services.length > 0 && {
+      services: services.map(({ id, name, slug }) => ({
+        id,
+        label: name,
+        href: getServiceHref(slug),
+      })),
+    }),
+  };
 };

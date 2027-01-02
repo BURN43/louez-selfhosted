@@ -477,6 +477,11 @@
     "cta": "Ver unidades",
     "footer": "Depois da inspeção, indique a nova data na unidade."
   },
+  "serviceRequest": {
+    "subject": "Novo pedido de um serviço",
+    "body": "{name} quer um orçamento. Pedido {number}.",
+    "cta": "Ver pedido"
+  },
   "deliveryTest": {
     "subject": "E-mail de teste: o envio funciona",
     "title": "O envio funciona",

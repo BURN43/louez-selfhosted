@@ -30,6 +30,9 @@ mock.module("@/lib/seo", {
 mock.module("@/lib/storefront/catalog.queries", {
   namedExports: { loadCatalogCategories: async () => ({ categories: [] }) },
 });
+mock.module("@/lib/storefront/services.queries", {
+  namedExports: { loadServices: async () => [] },
+});
 
 interface HostStore {
   id: string;

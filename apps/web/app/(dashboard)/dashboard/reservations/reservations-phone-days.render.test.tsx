@@ -10,7 +10,7 @@ import { NextIntlClientProvider } from "next-intl";
 
 import { PublicEnvProvider } from "@/components/shared/public-env-provider";
 import { StoreProvider } from "@/contexts/store-context";
-import { mount, settle } from "@/lib/testing/dom";
+import { mount } from "@/lib/testing/dom";
 import { publicEnvSchema } from "@/lib/validators/validator.public-env";
 import messages from "@/messages/en.json";
 
@@ -118,8 +118,15 @@ const show = async (onShowEarlier = () => {}) => {
     </PublicEnvProvider>,
   );
   unmount = mounted.unmount;
-  await settle();
-  await settle();
+  // Two lists load, in as many rounds as the machine takes: wait for the placeholder to go.
+  for (
+    let attempt = 0;
+    attempt < 250 && mounted.container.querySelector("[aria-busy]");
+    attempt++
+  ) {
+    await act(() => new Promise((resolve) => setTimeout(resolve, 20)));
+  }
+  assert.equal(mounted.container.querySelector("[aria-busy]"), null, "the lists have loaded");
   return mounted.container;
 };
 

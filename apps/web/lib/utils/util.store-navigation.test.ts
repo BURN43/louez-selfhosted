@@ -19,6 +19,14 @@ describe("buildStoreNavigation", () => {
     assert.equal(navigation.isTruncated, false);
   });
 
+  it("names the services only when the store offers some", () => {
+    assert.equal("services" in buildStoreNavigation([category("Bikes")]), false);
+    assert.deepEqual(
+      buildStoreNavigation([], [{ id: "s1", name: "Garden care", slug: "garden-care" }]).services,
+      [{ id: "s1", label: "Garden care", href: "/leistungen/garden-care" }],
+    );
+  });
+
   it("keeps four in the header and every one in the menu", () => {
     const navigation = buildStoreNavigation(
       ["A", "B", "C", "D", "E"].map((name) => category(name)),

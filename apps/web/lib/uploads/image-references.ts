@@ -15,6 +15,7 @@ import {
   reservationIncidents,
   reservationItems,
   reservations,
+  services,
   stores,
   type Transaction,
   users,
@@ -74,6 +75,14 @@ async function categoryFileNames(tx: Transaction, storeId: string) {
     .from(categories)
     .where(eq(categories.storeId, storeId));
   return rows.map((row) => getImageKeyFromUrl(row.imageUrl));
+}
+
+async function serviceFileNames(tx: Transaction, storeId: string) {
+  const rows = await tx
+    .select({ images: services.images })
+    .from(services)
+    .where(eq(services.storeId, storeId));
+  return rows.flatMap((row) => row.images).map(getImageKeyFromUrl);
 }
 
 /** Logos and banner photos share the store's `logo` folder. */
@@ -143,6 +152,8 @@ function fileNamesIn(tx: Transaction, folder: ImageFolder) {
       return productFileNames(tx, folder.storeId);
     case "category":
       return categoryFileNames(tx, folder.storeId);
+    case "service":
+      return serviceFileNames(tx, folder.storeId);
     case "logo":
     case "hero":
       return brandingFileNames(tx, folder.storeId);

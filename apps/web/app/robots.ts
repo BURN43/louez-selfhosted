@@ -24,6 +24,7 @@ const PRIVATE_PATHS = [
   "/pay/",
   "/authorize-deposit/",
   "/confirmation/",
+  "/leistungen/anfrage",
   "/r/",
   "/review",
   "/embed",

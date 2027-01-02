@@ -21,9 +21,12 @@ import { LegalPageShell } from "@/components/storefront/shell/legal-page-shell";
 import { LegalSection } from "@/components/storefront/shell/legal-section";
 import { RichText } from "@/components/storefront/ui/rich-text";
 import { getHostedBy } from "@/lib/hosting";
+import { hasOwnPrivacyText } from "@/lib/service-requests/own-privacy-text";
 import { generateStoreMetadata } from "@/lib/seo";
 import { getStoreBySlug } from "@/lib/storefront/get-store-by-slug";
 import { isGermanStore } from "@/lib/utils/util.german-store";
+import { loadServices } from "@/lib/storefront/services.queries";
+import { SERVICE_REQUEST_KEPT_MONTHS } from "@louez/api/contracts/service-requests";
 import { hasRichTextContent } from "@louez/utils";
 
 interface LegalNoticePageProps {
@@ -75,6 +78,9 @@ const LegalNoticePage = async ({ params }: LegalNoticePageProps) => {
 
   const identity = isGermanStore(store.settings) ? await getCompanyIdentity(store.id) : null;
   const address = (identity && companyAddressLine(identity)) ?? store.address;
+  // A store that wrote about personal data itself keeps to its own text.
+  const showPrivacyDetails = !hasOwnPrivacyText(store.legalNotice);
+  const showServiceRequests = showPrivacyDetails && (await loadServices(store.id)).length > 0;
 
   // The hosting line names LumyCloud, so it only holds on Louez Cloud; any other
   // instance is hosted by whoever runs it.
@@ -192,6 +198,24 @@ const LegalNoticePage = async ({ params }: LegalNoticePageProps) => {
           {t("personalData.content2")} {contactLink}.
         </p>
       </LegalSection>
+
+      {showPrivacyDetails ? (
+        <LegalSection title={t("rental.title")}>
+          <p>{t("rental.documents")}</p>
+          <p>{t("rental.signature")}</p>
+          <p>{t("rental.emails")}</p>
+          <p>{t("rental.purpose")}</p>
+        </LegalSection>
+      ) : null}
+
+      {showServiceRequests ? (
+        <LegalSection title={t("serviceRequests.title")}>
+          <p>{t("serviceRequests.data")}</p>
+          <p>{t("serviceRequests.purpose")}</p>
+          <p>{t("serviceRequests.photos", { name: store.name })}</p>
+          <p>{t("serviceRequests.retention", { months: SERVICE_REQUEST_KEPT_MONTHS })}</p>
+        </LegalSection>
+      ) : null}
     </LegalPageShell>
   );
 };

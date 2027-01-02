@@ -225,7 +225,13 @@ const DashboardNavItem = ({ item, pathname }: { item: NavigationItem; pathname: 
               which turned the count dark on its blue: both are restated. */}
           {/* The menu badge only places it; the count is the notification
               Badge, whose own ink holds on the row's hover and active states. */}
-          <SidebarMenuBadge className="px-zero peer-data-[size=default]/menu-button:top-2">
+          <SidebarMenuBadge
+            className={cn(
+              "px-zero peer-data-[size=default]/menu-button:top-2",
+              // Left of a section's chevron, as the alert's dot below.
+              hasSubItems && "right-8",
+            )}
+          >
             <Badge size="count" variant="notification">
               {item.badgeCount}
               <span className="sr-only">
@@ -330,12 +336,15 @@ export const DashboardNavigation = ({
   aiCredits = null,
   pendingRequestCount = 0,
   showInvoices = false,
+  newServiceRequestCount = 0,
 }: {
   pathname: string;
   aiCredits?: NavigationAiCredits | null;
   /** Requests waiting on the owner, shown on Réservations. */
   pendingRequestCount?: number;
   showInvoices?: boolean;
+  /** Requests for an offer nobody took up yet, shown on Leistungen. */
+  newServiceRequestCount?: number;
 }) => {
   const hiddenModules = useHiddenModules();
   return (
@@ -343,11 +352,15 @@ export const DashboardNavigation = ({
       <SidebarGroup>
         <SidebarGroupContent>
           <SidebarMenu>
-            {buildNavigationItems(aiCredits, pendingRequestCount, hiddenModules, showInvoices).map(
-              (item) => (
-                <DashboardNavItem key={item.href} item={item} pathname={pathname} />
-              ),
-            )}
+            {buildNavigationItems(
+              aiCredits,
+              pendingRequestCount,
+              hiddenModules,
+              showInvoices,
+              newServiceRequestCount,
+            ).map((item) => (
+              <DashboardNavItem key={item.href} item={item} pathname={pathname} />
+            ))}
           </SidebarMenu>
         </SidebarGroupContent>
       </SidebarGroup>

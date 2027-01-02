@@ -588,6 +588,12 @@ describe("every other kind, every clause", () => {
         amount: 24,
         currency: "EUR",
       }),
+      item("service_request", {
+        requestId: "request_1",
+        number: "A-2026-0001",
+        customerName: "Erika Beispiel",
+        services: "Painting, Garden care",
+      }),
       item("unit_check_due", {
         unitId: "unit_1",
         unit: "ANH-0007",

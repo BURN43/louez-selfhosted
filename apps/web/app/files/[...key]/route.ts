@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { GetObjectCommand } from "@aws-sdk/client-s3";
 import { Readable } from "node:stream";
 
+import { isPrivateImageKey } from "@louez/api/contracts/service-requests";
 import { UPLOAD_STAGING_PREFIX } from "@louez/api/contracts/uploads";
 
 import { env } from "@/env";
@@ -37,8 +38,9 @@ export async function GET(_request: Request, context: RouteContext) {
   const { key: segments } = await context.params;
   const key = segments.map((segment) => decodeURIComponent(segment)).join("/");
 
-  // An API upload waits in staging until Louez has checked it: never served.
-  if (!KEY_PATTERN.test(key) || key.startsWith(UPLOAD_STAGING_PREFIX)) {
+  // An API upload waits in staging until Louez has checked it, and a customer's
+  // photos are for the store alone: neither is ever served.
+  if (!KEY_PATTERN.test(key) || key.startsWith(UPLOAD_STAGING_PREFIX) || isPrivateImageKey(key)) {
     return new NextResponse(null, { status: 404 });
   }
 

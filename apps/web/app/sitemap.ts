@@ -8,6 +8,7 @@ import { db, products } from "@louez/db";
 import { isSearchIndexingEnabled } from "@/lib/search-indexing";
 import { getCanonicalUrl } from "@/lib/seo";
 import { loadCatalogCategories } from "@/lib/storefront/catalog.queries";
+import { loadServices } from "@/lib/storefront/services.queries";
 import { hasRichTextContent } from "@louez/utils";
 import { buildStoreSitemap } from "@/lib/util.sitemap";
 import { resolveStoreFromHost } from "@/lib/util.storefront-host";
@@ -35,7 +36,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return [];
   }
 
-  const [storeProducts, { categories }] = await Promise.all([
+  const [storeProducts, { categories }, services] = await Promise.all([
     db.query.products.findMany({
       columns: { id: true, slug: true, updatedAt: true },
       where: and(
@@ -47,6 +48,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       limit: MAX_PRODUCT_URLS,
     }),
     loadCatalogCategories(store.id),
+    loadServices(store.id),
   ]);
 
   return buildStoreSitemap({
@@ -57,6 +59,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     products: storeProducts,
     categories,
+    services,
     canonicalUrl: getCanonicalUrl,
   });
 }

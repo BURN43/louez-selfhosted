@@ -23,6 +23,8 @@ import { loadCatalogCategories } from "@/lib/storefront/catalog.queries";
 import { getStoreBySlug } from "@/lib/storefront/get-store-by-slug";
 import { loadHomePage } from "@/lib/storefront/home.queries";
 import { sanitizeRichTextHtml } from "@/lib/util.rich-text";
+import { loadServices } from "@/lib/storefront/services.queries";
+import { SERVICES_HREF, buildServiceTiles } from "@/lib/storefront/util.services";
 import { resolveStoreContactChannels } from "@/lib/storefront/util.store-contact";
 import { buildHomeSeo, listRentableCategoryNames } from "@/lib/storefront/util.store-seo-text";
 import { buildOpeningHoursSpecification } from "@/lib/utils/util.opening-hours";
@@ -63,9 +65,10 @@ export const generateMetadata = async ({ params }: StorefrontPageProps): Promise
 
 const StorefrontPage = async ({ params }: StorefrontPageProps) => {
   const { slug } = await params;
-  const [t, tHome, locale] = await Promise.all([
+  const [t, tHome, tServices, locale] = await Promise.all([
     getTranslations("storefront.hero"),
     getTranslations("storefront.home"),
+    getTranslations("storefront.services"),
     getLocale(),
   ]);
   const data = await loadHomePage(slug);
@@ -76,6 +79,7 @@ const StorefrontPage = async ({ params }: StorefrontPageProps) => {
 
   const { store, settings, theme, heroImages, tagline, categoryTiles, products, place, sections } =
     data;
+  const services = await loadServices(store.id);
   const rules = getStorePeriodRules(settings);
   const heading = resolveStoreHeroHeading({
     heroHeading: theme.heroHeading,
@@ -111,6 +115,15 @@ const StorefrontPage = async ({ params }: StorefrontPageProps) => {
       ) : null}
 
       <HomeInventory products={products} />
+
+      {services.length > 0 ? (
+        <HomeSection title={tServices("title")} className="pt-0 pb-10 lg:pt-0 lg:pb-16">
+          <CategoryTiles
+            tiles={buildServiceTiles(services)}
+            all={{ label: tServices("all"), href: SERVICES_HREF }}
+          />
+        </HomeSection>
+      ) : null}
 
       {sections.reviews && place.showReviews && place.details ? (
         <GoogleReviewsSection details={place.details} />

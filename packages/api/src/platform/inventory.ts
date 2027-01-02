@@ -32,6 +32,8 @@ export type CapabilityDomain =
   | "inbox"
   | "handoffs"
   | "printing"
+  | "storeServices"
+  | "serviceRequests"
   | "jobs"
   | "ui";
 
@@ -174,6 +176,8 @@ const ORPC = {
   printing: `${ROUTERS}/printing.ts`,
   reviewBooster: `${ROUTERS}/review-booster.ts`,
   sms: `${ROUTERS}/sms.ts`,
+  storeServices: `${ROUTERS}/store-services.ts`,
+  serviceRequests: `${ROUTERS}/service-requests.ts`,
 } as const;
 
 const MCP = {
@@ -2686,6 +2690,99 @@ export const capabilities = [
     id: "printing.job",
     sources: [procedure("printing", "job")],
     kind: "read",
+    plan: { lot: "1" },
+    actors: ["session"],
+  },
+
+  // --- Services and the requests for them ---------------------------------
+  {
+    id: "storeServices.list",
+    sources: [procedure("storeServices", "list")],
+    kind: "read",
+    plan: { lot: "1" },
+    actors: ["session"],
+  },
+  {
+    id: "storeServices.create",
+    sources: [procedure("storeServices", "create")],
+    kind: "write",
+    plan: { lot: "1" },
+    actors: ["session"],
+  },
+  {
+    id: "storeServices.update",
+    sources: [procedure("storeServices", "update")],
+    kind: "write",
+    plan: { lot: "1" },
+    actors: ["session"],
+  },
+  {
+    id: "storeServices.setActive",
+    sources: [procedure("storeServices", "setActive")],
+    kind: "write",
+    plan: { lot: "1" },
+    actors: ["session"],
+  },
+  {
+    id: "storeServices.reorder",
+    sources: [procedure("storeServices", "reorder")],
+    kind: "write",
+    plan: { lot: "1" },
+    actors: ["session"],
+  },
+  {
+    id: "storeServices.setArea",
+    sources: [procedure("storeServices", "setArea")],
+    kind: "write",
+    plan: { lot: "1" },
+    actors: ["session"],
+  },
+  {
+    id: "storeServices.delete",
+    sources: [procedure("storeServices", "delete")],
+    kind: "write",
+    plan: { lot: "1" },
+    actors: ["session"],
+  },
+  {
+    id: "serviceRequests.list",
+    sources: [procedure("serviceRequests", "list")],
+    kind: "read",
+    plan: { lot: "1" },
+    actors: ["session"],
+  },
+  {
+    id: "serviceRequests.count",
+    sources: [procedure("serviceRequests", "count")],
+    kind: "read",
+    plan: { lot: "1" },
+    actors: ["session"],
+  },
+  {
+    id: "serviceRequests.get",
+    sources: [procedure("serviceRequests", "get")],
+    kind: "read",
+    plan: { lot: "1" },
+    actors: ["session"],
+  },
+  {
+    id: "serviceRequests.setStatus",
+    sources: [procedure("serviceRequests", "setStatus")],
+    kind: "write",
+    plan: { lot: "1" },
+    actors: ["session"],
+  },
+  {
+    id: "serviceRequests.setNote",
+    sources: [procedure("serviceRequests", "setNote")],
+    kind: "write",
+    plan: { lot: "1" },
+    actors: ["session"],
+  },
+  {
+    id: "serviceRequests.delete",
+    sources: [procedure("serviceRequests", "delete")],
+    kind: "write",
     plan: { lot: "1" },
     actors: ["session"],
   },

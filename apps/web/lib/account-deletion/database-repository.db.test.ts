@@ -542,6 +542,60 @@ describe("account deletion billing marks (database)", { skip: skipWithoutTestDat
     assert.deepEqual(await left("reservationContractSignatures"), [keptReservationId]);
   });
 
+  test("a deleted store's services and the requests for them go, their photos too, another store's stay", async () => {
+    const userId = "user_purge_services";
+    const storeId = "store_purge_serv";
+    const keptStoreId = "store_purge_serv_kep";
+    const both = [storeId, keptStoreId];
+    await louezDb.db.insert(louezDb.users).values({ id: userId, email: "services@example.test" });
+    await louezDb.db.insert(louezDb.stores).values([
+      { id: storeId, userId, name: storeId, slug: "store-purge-serv" },
+      { id: keptStoreId, userId: OTHER_USER, name: keptStoreId, slug: "store-purge-serv-kep" },
+    ]);
+    await louezDb.db.insert(louezDb.storeMembers).values({ storeId, userId, role: "owner" });
+    await louezDb.db.insert(louezDb.services).values(
+      both.map((store) => ({
+        storeId: store,
+        name: "Garden",
+        slug: "garden",
+        points: [],
+        images: [],
+      })),
+    );
+    await louezDb.db.insert(louezDb.serviceRequests).values(
+      both.map((store) => ({
+        storeId: store,
+        number: "2026-0001",
+        submissionKey: store,
+        services: [],
+        message: "Hedge",
+        urgency: "flexible" as const,
+        name: "Erika Beispiel",
+        postalCode: "12345",
+        city: "Musterstadt",
+        photos: [`${store}/service-requests/one/1.jpg`],
+      })),
+    );
+
+    const context = await repository.accountDeletionRepository.getContext(userId);
+    assert.ok(context, "the user exists");
+    const { storagePrefixes } = context.externalResources;
+    const goes = (key: string) => storagePrefixes.some((prefix) => key.startsWith(prefix));
+    assert.ok(goes(`${storeId}/service-requests/one/1.jpg`));
+    assert.ok(!goes(`${keptStoreId}/service-requests/one/1.jpg`));
+    await repository.accountDeletionRepository.purgeOwnedData(context, {
+      beforePurge: async () => undefined,
+    });
+
+    for (const table of [louezDb.services, louezDb.serviceRequests]) {
+      const rows = await louezDb.db
+        .select({ storeId: table.storeId })
+        .from(table)
+        .where(inArray(table.storeId, both));
+      assert.deepEqual(rows, [{ storeId: keptStoreId }]);
+    }
+  });
+
   test("a store update that marks after writing does not deadlock with the purge", async () => {
     await louezDb.db
       .insert(louezDb.users)

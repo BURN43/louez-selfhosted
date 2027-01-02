@@ -477,6 +477,11 @@
     "cta": "View units",
     "footer": "Enter the new date on the unit once the test is done."
   },
+  "serviceRequest": {
+    "subject": "New request for a service",
+    "body": "{name} would like a quote. Request {number}.",
+    "cta": "View request"
+  },
   "deliveryTest": {
     "subject": "Test email: delivery works",
     "title": "Delivery works",

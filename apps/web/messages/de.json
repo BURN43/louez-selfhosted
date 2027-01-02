@@ -1225,6 +1225,9 @@
       "analyticsAi": "KI-Besuche",
       "visibilityPartners": "Partner",
       "menu": "Menü",
+      "services": "Leistungen",
+      "servicesOffered": "Leistungen",
+      "serviceRequests": "Anfragen",
       "invoices": "Rechnungen"
     },
     "menu": {
@@ -6304,6 +6307,11 @@
           "scopePeriod": "Im Zeitraum erstellt",
           "onlyPeriod": "Nur im Zeitraum erstellte Kunden"
         },
+        "service_requests": {
+          "description": "Im Zeitraum eingegangen · Kontaktdaten, Leistungen und Beschreibung, ohne Fotos",
+          "button": "Anfragen exportieren",
+          "title": "Anfragen"
+        },
         "invoices": {
           "title": "Rechnungsjournal",
           "description": "Im Zeitraum ausgestellt · Nummer, Kunde, Steuersatz, Netto, USt und Brutto",
@@ -9297,7 +9305,9 @@
       "settingsEmailDelivery": "E-Mail-Versand",
       "settingsEmails": "E-Mails an Kunden",
       "invoices": "Rechnungen",
-      "settingsPrinters": "Drucker"
+      "settingsPrinters": "Drucker",
+      "services": "Leistungen",
+      "serviceRequests": "Anfragen"
     },
     "notificationsCenter": {
       "title": "Benachrichtigungen",
@@ -9610,7 +9620,8 @@
         "notificationSettings": "Benachrichtigungseinstellungen",
         "openTeam": "Team öffnen",
         "openPartner": "Partner öffnen",
-        "openUnit": "Gerät öffnen"
+        "openUnit": "Gerät öffnen",
+        "openRequest": "Anfrage öffnen"
       },
       "facts": {
         "stripeCharge": "Stripe-Zahlung",
@@ -9710,6 +9721,10 @@
         "dueInspection": "Prüfung (UVV) läuft bald ab",
         "summaryExpired": "{unit}: gültig bis {day}. Bitte prüfen lassen und das neue Datum beim Gerät eintragen.",
         "summaryDue": "{unit}: gültig bis {day}. Bitte Termin machen und danach das neue Datum beim Gerät eintragen."
+      },
+      "serviceRequest": {
+        "title": "Neue Anfrage",
+        "summary": "{name} möchte ein Angebot: {services}."
       }
     },
     "visibility": {
@@ -10156,6 +10171,141 @@
       },
       "renew": "Neuer Link",
       "retry": "Erneut versuchen"
+    },
+    "services": {
+      "description": "Was Sie neben der Vermietung anbieten.",
+      "add": "Neue Leistung",
+      "emptyTitle": "Noch keine Leistungen",
+      "empty": "Legen Sie eine Leistung an. Erst dann erscheint der Bereich „Leistungen“ in Ihrem Shop.",
+      "moveUp": "{name} nach oben",
+      "moveDown": "{name} nach unten",
+      "hidden": "Im Shop ausgeblendet",
+      "visible": "{name} im Shop zeigen",
+      "areaPlaceholder": "z. B. Stuttgart und 30 km Umkreis",
+      "areaHint": "Steht bei jeder Leistung. Leer lassen, wenn es nicht gezeigt werden soll.",
+      "templatesHint": "Wählen Sie eine Vorlage. Alle Texte können Sie danach ändern.",
+      "blank": "Leer beginnen",
+      "edit": "Leistung bearbeiten",
+      "registerHint": "Dafür ist meist ein Eintrag in der Handwerksrolle nötig. Die Leistung ist deshalb noch ausgeblendet.",
+      "showInShop": "Im Shop zeigen",
+      "name": "Name",
+      "nameRequired": "Geben Sie einen Namen mit mindestens 2 Zeichen an.",
+      "text": "Kurzer Text",
+      "pointsHint": "Ein Punkt pro Zeile, höchstens {max}.",
+      "pointsTooMany": "Höchstens {max} Punkte mit je 160 Zeichen.",
+      "images": "Bilder",
+      "addImages": "Hinzufügen",
+      "removeImage": "Bild {index} entfernen",
+      "delete": "Leistung löschen",
+      "deleteTitle": "„{name}“ löschen?",
+      "deleteText": "Die Seite verschwindet aus Ihrem Shop. Eingegangene Anfragen bleiben erhalten.",
+      "title": "Leistungen",
+      "area": "Einsatzgebiet",
+      "points": "Was dazugehört",
+      "templates": {
+        "caretaker": {
+          "name": "Hausmeisterservice",
+          "description": "Regelmäßige Betreuung von Haus und Grundstück, für Eigentümer und Hausverwaltungen.",
+          "points": "Kontrollgänge in Haus und Außenanlage\nKleine Reparaturen\nMülltonnen bereitstellen\nTreppenhaus und Gehwege sauber halten"
+        },
+        "garden": {
+          "name": "Gartenpflege",
+          "description": "Pflege von Garten und Grünflächen, einmalig oder regelmäßig.",
+          "points": "Rasen mähen\nHecken und Sträucher schneiden\nBeete pflegen und Unkraut entfernen\nLaub und Grünschnitt entsorgen"
+        },
+        "winter": {
+          "name": "Winterdienst",
+          "description": "Schnee räumen und streuen auf Gehwegen, Zufahrten und Parkplätzen.",
+          "points": "Schnee räumen\nStreuen bei Glätte\nZugänge und Treppen freihalten\nStreugut nach dem Winter entfernen"
+        },
+        "cleaning": {
+          "name": "Gebäudereinigung",
+          "description": "Reinigung von Büros, Treppenhäusern und Wohnungen, einmalig oder regelmäßig.",
+          "points": "Böden und Oberflächen reinigen\nTreppenhäuser reinigen\nFenster putzen\nEndreinigung nach Bauarbeiten"
+        },
+        "painting": {
+          "name": "Malerarbeiten",
+          "description": "Innenräume streichen und tapezieren, mit sauberer Vorbereitung.",
+          "points": "Möbel und Böden abdecken\nLöcher und Risse spachteln\nWände und Decken streichen\nTapezieren"
+        },
+        "drywall": {
+          "name": "Trockenbau",
+          "description": "Wände, Decken und Verkleidungen aus Gipsplatten.",
+          "points": "Trennwände stellen\nDecken abhängen\nWände verkleiden\nFugen spachteln und schleifen"
+        },
+        "flooring": {
+          "name": "Bodenverlegung",
+          "description": "Neue Böden für Wohn- und Arbeitsräume.",
+          "points": "Alten Belag entfernen\nUntergrund vorbereiten\nLaminat, Vinyl oder Teppich verlegen\nSockelleisten montieren"
+        },
+        "electrical": {
+          "name": "Elektroinstallation",
+          "description": "Elektrische Anlagen in Haus und Wohnung einbauen, erweitern und prüfen.",
+          "points": "Steckdosen und Schalter\nLeuchten anschließen\nLeitungen verlegen\nSicherungskasten erneuern"
+        },
+        "renovation": {
+          "name": "Renovierung",
+          "description": "Wohnungen und Räume auffrischen, vom einzelnen Zimmer bis zur ganzen Wohnung.",
+          "points": "Vorhandenes prüfen und Ablauf planen\nAlte Beläge entfernen\nWände, Decken und Böden erneuern\nRäume sauber übergeben"
+        },
+        "coreRenovation": {
+          "name": "Kernsanierung",
+          "description": "Gebäude oder Wohnungen von Grund auf erneuern.",
+          "points": "Bestand aufnehmen\nRückbau und Entsorgung\nArbeiten der einzelnen Gewerke abstimmen\nInnenausbau"
+        },
+        "repairs": {
+          "name": "Reparatur & Wartung",
+          "description": "Kleine Schäden beheben, bevor größere daraus werden.",
+          "points": "Türen und Fenster einstellen\nMöbel und Beschläge reparieren\nFugen erneuern\nRegelmäßige Kontrolle"
+        },
+        "survey": {
+          "name": "Baugutachten",
+          "description": "Zustand und Schäden an Gebäuden ansehen, beurteilen und dokumentieren.",
+          "points": "Termin vor Ort\nSchäden mit Fotos festhalten\nMögliche Ursachen einschätzen\nSchriftlicher Bericht"
+        }
+      },
+      "privacyText": {
+        "title": "Datenschutztext ergänzen",
+        "text": "Sie haben einen eigenen Datenschutztext, den wir nicht ändern. Fügen Sie dort diesen Abschnitt zu den Anfragen ein:",
+        "copy": "Text kopieren",
+        "open": "Rechtstexte öffnen",
+        "dismiss": "Nicht mehr zeigen"
+      }
+    },
+    "serviceRequests": {
+      "title": "Anfragen",
+      "description": "Wer ein Angebot für Ihre Leistungen möchte.",
+      "status": "Status",
+      "statuses": {
+        "new": "Neu",
+        "in_progress": "In Arbeit",
+        "done": "Erledigt"
+      },
+      "empty": {
+        "new": "Keine neuen Anfragen.",
+        "in_progress": "Keine Anfragen in Arbeit.",
+        "done": "Noch keine erledigten Anfragen."
+      },
+      "urgencies": {
+        "date": "Wunschtermin {day}",
+        "flexible": "Flexibel",
+        "soon": "So bald wie möglich"
+      },
+      "more": "Mehr anzeigen",
+      "request": "Anfrage",
+      "call": "Anrufen",
+      "photo": "Foto {index}",
+      "when": "Wann",
+      "place": "Wo",
+      "note": "Interne Notiz",
+      "notePlaceholder": "Nur für Ihr Team sichtbar",
+      "delete": "Anfrage löschen",
+      "deleteTitle": "Anfrage löschen?",
+      "deleteText": "Die Angaben des Kunden und alle Fotos werden endgültig gelöscht.",
+      "services": "Leistungen",
+      "phone": "Telefon",
+      "email": "E-Mail",
+      "kept": "Erledigte Anfragen werden nach {months} Monaten samt Fotos automatisch gelöscht."
     },
     "invoices": {
       "title": "Rechnungen",
@@ -11868,7 +12018,21 @@
         "content2": "Nach der Datenschutz-Grundverordnung (DSGVO) können Sie Auskunft über Ihre Daten verlangen und sie berichtigen oder löschen lassen. Ansprechpartner:",
         "siteManager": "der Betreiber dieser Website"
       },
-      "contact": "Kontakt"
+      "rental": {
+        "title": "Mietvertrag, Übergabe und E-Mails",
+        "documents": "Für eine Miete speichern wir den Mietvertrag und die Protokolle von Übergabe und Rückgabe, mit Zustand, Mängeln und Fotos der Mietsache. Bei einem Diebstahl, Verlust, Defekt oder Unfall halten wir auch fest, was passiert ist.",
+        "signature": "Wenn Sie unterschreiben, speichern wir Ihre Unterschrift mit Name und Zeitpunkt, online auch die IP-Adresse.",
+        "emails": "Dokumente und Nachrichten zu Ihrer Buchung senden wir über unseren E-Mail-Anbieter. Wir speichern Empfänger, Betreff, Zeitpunkt und welche Dokumente angehängt waren.",
+        "purpose": "Wir brauchen diese Angaben für den Mietvertrag (Art. 6 Abs. 1 Buchst. b DSGVO) und für gesetzliche Aufbewahrungspflichten (Buchst. c). Wir behalten sie, solange das dafür nötig ist."
+      },
+      "contact": "Kontakt",
+      "serviceRequests": {
+        "title": "Anfragen zu unseren Leistungen",
+        "data": "Wenn Sie ein Angebot anfragen, speichern wir Ihre Angaben aus dem Formular (Name, Telefon oder E-Mail, Adresse, Beschreibung und Terminwunsch) und die Fotos, die Sie hinzufügen.",
+        "purpose": "Wir nutzen sie nur, um Ihre Anfrage zu bearbeiten und Ihnen ein Angebot zu machen. Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. b DSGVO (vorvertragliche Maßnahmen).",
+        "photos": "Aufnahmeort und Aufnahmezeit entfernen wir beim Hochladen aus den Fotos. Sie sind nicht öffentlich: Nur {name} kann sie ansehen.",
+        "retention": "Wir geben Ihre Angaben und Fotos nicht an Dritte weiter. {months} Monate nachdem Ihre Anfrage erledigt ist, löschen wir sie automatisch."
+      }
     },
     "embed": {
       "title": "Jetzt online buchen",
@@ -12089,6 +12253,74 @@
       "unlimitedKm": "Unbegrenzte Kilometer",
       "includedKm": "{km} km enthalten",
       "extraKm": "{price} je Mehrkilometer"
+    },
+    "services": {
+      "rentEquipment": "Geräte mieten",
+      "title": "Leistungen",
+      "all": "Alle Leistungen",
+      "intro": "Beschreiben Sie, was zu tun ist. {name} meldet sich mit einem Angebot.",
+      "metaDescription": "{services} von {store}. Arbeiten beschreiben, Fotos senden und ein Angebot anfragen.",
+      "area": "Einsatzgebiet",
+      "request": "Angebot anfragen",
+      "requestHint": "Beschreiben Sie, was zu tun ist, gern mit Fotos. Die Anfrage ist unverbindlich.",
+      "includes": "Was dazugehört",
+      "more": "Weitere Leistungen",
+      "step": "Schritt {step} von {total}",
+      "steps": {
+        "choice": "Welche Leistung brauchen Sie?",
+        "work": "Was ist zu tun?",
+        "contact": "Wie erreichen wir Sie?"
+      },
+      "choiceHint": "Sie können mehrere auswählen.",
+      "message": "Beschreibung",
+      "messagePlaceholder": "z. B. Flur und zwei Zimmer streichen, zusammen etwa 60 m²",
+      "photos": "Fotos",
+      "addPhotos": "Hinzufügen",
+      "removePhoto": "Foto {index} entfernen",
+      "photosHint": "Bis zu {max} Fotos. Aufnahmeort und Datum werden vor dem Speichern entfernt.",
+      "urgency": "Wann soll es losgehen?",
+      "urgencies": {
+        "flexible": "Flexibel",
+        "soon": "So bald wie möglich",
+        "date": "Wunschtermin"
+      },
+      "wishedDate": "Wunschtermin",
+      "name": "Name",
+      "phone": "Telefon",
+      "email": "E-Mail",
+      "postalCode": "PLZ",
+      "city": "Ort",
+      "street": "Straße und Hausnummer",
+      "contactHint": "Telefon oder E-Mail genügt.",
+      "privacy": "{name} nutzt Ihre Angaben nur, um diese Anfrage zu bearbeiten. <link>Zum Datenschutz</link>",
+      "send": "Anfrage senden",
+      "sending": "Wird gesendet…",
+      "sent": {
+        "title": "Anfrage gesendet",
+        "text": "{name} prüft Ihre Angaben und meldet sich bei Ihnen. Ein Auftrag ist damit noch nicht erteilt.",
+        "number": "Anfragenummer",
+        "home": "Zur Startseite"
+      },
+      "errors": {
+        "serviceRequired": "Wählen Sie mindestens eine Leistung aus.",
+        "messageRequired": "Beschreiben Sie kurz, was zu tun ist.",
+        "dateRequired": "Wählen Sie einen Tag aus.",
+        "nameRequired": "Geben Sie Ihren Namen an.",
+        "contactRequired": "Geben Sie Telefon oder E-Mail an.",
+        "phoneInvalid": "Geben Sie eine gültige Telefonnummer an.",
+        "emailInvalid": "Geben Sie eine gültige E-Mail-Adresse an.",
+        "postalCodeRequired": "Geben Sie die Postleitzahl an.",
+        "cityRequired": "Geben Sie den Ort an.",
+        "tooLong": "Dieser Text ist zu lang.",
+        "invalidData": "Bitte prüfen Sie Ihre Angaben.",
+        "serviceUnavailable": "Eine der Leistungen wird nicht mehr angeboten. Laden Sie die Seite neu.",
+        "dateInPast": "Der Wunschtermin liegt in der Vergangenheit.",
+        "photoType": "Ein Foto konnte nicht verwendet werden. Erlaubt sind JPEG, PNG und WebP bis 8 MB.",
+        "photoCount": "Höchstens {max} Fotos sind möglich.",
+        "rateLimited": "Zu viele Anfragen. Versuchen Sie es in einigen Minuten noch einmal.",
+        "tooLarge": "Die Fotos sind zusammen zu groß. Entfernen Sie einige.",
+        "generic": "Die Anfrage konnte nicht gesendet werden. Ihre Angaben sind noch da, versuchen Sie es noch einmal."
+      }
     }
   },
   "onboarding": {
@@ -12431,7 +12663,12 @@
       "helmet": "Schutzhelm",
       "barricade": "Absperrung",
       "cone": "Leitkegel",
-      "extinguisher": "Feuerlöscher"
+      "extinguisher": "Feuerlöscher",
+      "house": "Haus",
+      "building": "Gebäude",
+      "wall": "Mauer",
+      "floor": "Boden",
+      "clipboard": "Klemmbrett"
     },
     "title": "Kategorien",
     "description": "Organisieren Sie Ihre Produkte nach Kategorien",
@@ -12987,7 +13224,9 @@
     "sampleEmailTooMany": "Zu viele Testmails in kurzer Zeit. Bitte später erneut versuchen.",
     "printDocumentInvalid": "Das Dokument ist zu groß zum Drucken.",
     "printerNotChosen": "Wählen Sie zuerst einen Drucker in den Einstellungen.",
-    "printerNotFound": "Diesen Drucker gibt es nicht mehr."
+    "printerNotFound": "Diesen Drucker gibt es nicht mehr.",
+    "serviceLimitReached": "Ein Shop kann höchstens 40 Leistungen haben.",
+    "serviceOrderOutdated": "Die Liste hat sich geändert. Laden Sie die Seite neu."
   },
   "welcome": {
     "hello": "Willkommen bei Louez, {name}",

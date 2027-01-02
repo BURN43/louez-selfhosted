@@ -39,6 +39,16 @@ test("an upload still in staging is never served", async () => {
   assert.deepEqual(read, [], "the bucket is not asked");
 });
 
+test("a customer's photo of a service request is never served", async () => {
+  for (const key of [
+    "store_a/service-requests/request/aaaaaaaaaaaaaaaaaaaaa.jpg",
+    "store_a%2Fservice-requests/request/aaaaaaaaaaaaaaaaaaaaa.jpg",
+  ]) {
+    assert.equal((await get(key)).status, 404);
+  }
+  assert.deepEqual(read, [], "the bucket is not asked");
+});
+
 test("a published image is served", async () => {
   const served = await get("store_a/categories/aaaaaaaaaaaaaaaaaaaaa.png");
   assert.equal(served.status, 200);

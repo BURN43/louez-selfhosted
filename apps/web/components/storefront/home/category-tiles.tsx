@@ -11,6 +11,8 @@ import type { CategoryTile } from "@/lib/utils/util.category-tiles";
 
 interface CategoryTilesProps {
   tiles: CategoryTile[];
+  /** The last tile, which leads to everything; the whole catalog by default. */
+  all?: { label: string; href: string };
 }
 
 /** Columns per number of tiles, "all" included, so the desktop row is always full. */
@@ -29,7 +31,7 @@ const TILE_CLASS_NAME =
 const VISUAL_CLASS_NAME = "storefront-nudge size-13.5 shrink-0 lg:size-16";
 
 /** The store's categories, each with its photo or a drawing, then everything at once. */
-export const CategoryTiles = ({ tiles }: CategoryTilesProps) => {
+export const CategoryTiles = ({ tiles, all }: CategoryTilesProps) => {
   const t = useTranslations("storefront.home");
   if (tiles.length === 0) return null;
 
@@ -54,14 +56,25 @@ export const CategoryTiles = ({ tiles }: CategoryTilesProps) => {
             ) : (
               <CategoryIcon icon={tile.icon} className={VISUAL_CLASS_NAME} />
             )}
-            <span className="hyphens-auto [overflow-wrap:anywhere]">{tile.name}</span>
+            <span
+              className={cn(
+                "hyphens-auto [overflow-wrap:anywhere]",
+                // The long names of trades fit a phone's tile whole.
+                all && "max-lg:tracking-tight",
+              )}
+            >
+              {tile.name}
+            </span>
           </StorefrontLink>
         </li>
       ))}
       <li className={cn("flex min-w-0", tiles.length % 2 === 0 && "max-sm:col-span-2")}>
-        <StorefrontLink href="/catalog" className={cn("storefront-press", TILE_CLASS_NAME)}>
+        <StorefrontLink
+          href={all?.href ?? "/catalog"}
+          className={cn("storefront-press", TILE_CLASS_NAME)}
+        >
           <CategoryIcon icon="all" className={VISUAL_CLASS_NAME} />
-          {t("allEquipment")}
+          {all?.label ?? t("allEquipment")}
         </StorefrontLink>
       </li>
     </ul>

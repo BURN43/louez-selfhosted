@@ -477,6 +477,11 @@
     "cta": "Lihat unit",
     "footer": "Setelah pemeriksaan selesai, isi tanggal baru pada unit."
   },
+  "serviceRequest": {
+    "subject": "Permintaan baru untuk layanan",
+    "body": "{name} menginginkan penawaran. Permintaan {number}.",
+    "cta": "Lihat permintaan"
+  },
   "deliveryTest": {
     "subject": "Email uji coba: pengiriman berfungsi",
     "title": "Pengiriman berfungsi",
