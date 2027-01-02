@@ -76,6 +76,7 @@ export const LoginEmailStep = ({
               type="email"
               inputMode="email"
               autoComplete="email"
+              enterKeyHint="go"
               placeholder={t("emailPlaceholder")}
               className="h-12 items-center text-body-l [&_input]:h-full [&_input]:leading-normal"
             />

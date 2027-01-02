@@ -25,7 +25,7 @@ import { StorefrontSection } from "@/components/storefront/ui/storefront-section
 import { readCheckoutConfirmation } from "@/lib/customer-auth/checkout-confirmation";
 import { getCustomerSession } from "@/lib/customer-auth/session";
 import { getRequestFormatLocale } from "@/lib/i18n/format-locale.server";
-import { getReservationConfirmationVariant } from "@/lib/reservation-mode";
+import { getReservationConfirmationVariant, isStripeChargeable } from "@/lib/reservation-mode";
 import { generateStoreMetadata } from "@/lib/seo";
 import { getStoreBySlug } from "@/lib/storefront/get-store-by-slug";
 import { storefrontRedirect } from "@/lib/storefront-url";
@@ -114,7 +114,14 @@ const ConfirmationPage = async ({ params }: ConfirmationPageProps) => {
   const delivered = reservation.outboundMethod === "address";
   const collected = reservation.returnMethod === "address";
   const steps = isRequest
-    ? [t("stepRequest1"), t("stepRequest2"), t(delivered ? "stepRequest3Delivery" : "stepRequest3")]
+    ? [
+        t("stepRequest1"),
+        t("stepRequest2"),
+        t(delivered ? "stepRequest3Delivery" : "stepRequest3"),
+        ...(isStripeChargeable(store)
+          ? []
+          : [t("payAtHandover", { method: delivered ? "delivery" : "pickup" })]),
+      ]
     : [
         t("stepPayment1"),
         t(delivered ? "stepPayment2Delivery" : "stepPayment2"),
@@ -172,7 +179,7 @@ const ConfirmationPage = async ({ params }: ConfirmationPageProps) => {
               {t("totalLabel")}
             </DescriptionTerm>
             <DescriptionDetails>
-              <Price amount={Number.parseFloat(reservation.totalAmount)} size="lg" tone="primary" />
+              <Price amount={Number.parseFloat(reservation.totalAmount)} size="lg" />
             </DescriptionDetails>
           </DescriptionItem>
           {deposit > 0 ? (

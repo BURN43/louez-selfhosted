@@ -71,16 +71,16 @@ test("the delivery fee and the discount explain the total, the deposit comes apa
   });
   assertInOrder(html, [
     "Sous-total location",
-    ">390,00",
+    ">390 ",
     "Remise",
-    ">-10,00",
+    ">-10 ",
     "Frais de livraison",
     ">154,24",
     ">Total<",
     ">534,24",
     "Caution",
     "Bloquée",
-    ">500,00",
+    ">500 ",
   ]);
 });
 
@@ -90,7 +90,7 @@ test("a delivery offered by the store reads as free, never as changed", () => {
   });
   assertInOrder(html, ["Sous-total location", "Frais de livraison", ">Gratuit<", ">Total<"]);
   assert.doesNotMatch(html, /[Mm]odifi/);
-  assert.doesNotMatch(html, />0,00/);
+  assert.doesNotMatch(html, />0(,00)? /);
 });
 
 test("prices before tax add the tax after the total before tax", () => {
@@ -107,7 +107,7 @@ test("prices before tax add the tax after the total before tax", () => {
   });
   assertInOrder(html, [
     "Sous-total HT",
-    ">390,00",
+    ">390 ",
     "Frais de livraison",
     ">144,24",
     "Total HT",
@@ -157,7 +157,7 @@ test("no rate named when the tax is not the reservation's rate", () => {
       taxDisplayMode: "inclusive",
     },
   });
-  assertInOrder(html, [">Total<", ">115,00", "dont HT", ">109,52", ">dont TVA<", ">5,48"]);
+  assertInOrder(html, [">Total<", ">115 ", "dont HT", ">109,52", ">dont TVA<", ">5,48"]);
   assert.doesNotMatch(html, /20%/);
 });
 

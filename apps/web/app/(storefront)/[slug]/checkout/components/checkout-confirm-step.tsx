@@ -18,6 +18,7 @@ import { FieldError } from "@louez/ui/components/field";
 import { SectionHeader } from "@/components/storefront/ui/section-header";
 import { PaymentMethodBadges } from "@/components/storefront/product/payment-method-badges";
 import { StorefrontLink } from "@/components/storefront/ui/storefront-link";
+import { useStore as useStorefront } from "@/contexts/store-context";
 import { withForm } from "@/hooks/form/form";
 import { getFieldError } from "@/hooks/form/form-context";
 import { useFormatMoney } from "@/hooks/use-format-money";
@@ -50,6 +51,8 @@ import { InsuranceOptionCard } from "./insurance-option-card";
 interface CheckoutConfirmStepProps {
   reservationMode: ReservationMode;
   logisticsLabel: string;
+  /** The goods are brought to the customer: the payment note says so. */
+  isOutboundDelivery?: boolean;
   tulipInsurance?: CheckoutTulipInsurance;
   tulipQuote: ReturnType<typeof useCheckoutTulipQuote>;
   advisorGate: ReturnType<typeof useCheckoutAdvisorGate>;
@@ -82,6 +85,7 @@ export const CheckoutConfirmStep = withForm({
     form,
     reservationMode,
     logisticsLabel,
+    isOutboundDelivery = false,
     tulipInsurance,
     tulipQuote,
     advisorGate,
@@ -104,6 +108,8 @@ export const CheckoutConfirmStep = withForm({
   }) => {
     const t = useTranslations("storefront.checkout");
     const tCart = useTranslations("storefront.cart");
+    const tConfirmation = useTranslations("storefront.confirmation");
+    const { onlinePaymentEnabled = true } = useStorefront();
     const formatMoney = useFormatMoney();
     const values = useStore(form.store, (state) => state.values);
     const submissionAttempts = useStore(form.store, (state) => state.submissionAttempts);
@@ -270,7 +276,7 @@ export const CheckoutConfirmStep = withForm({
                               href="/terms"
                               prefetch={termsPrefetch}
                               target="_blank"
-                              className="underline underline-offset-2"
+                              className="py-3 underline underline-offset-4"
                             >
                               {chunks}
                             </StorefrontLink>
@@ -287,10 +293,24 @@ export const CheckoutConfirmStep = withForm({
               );
             }}
           </form.Field>
+
+          {submitLabel.kind === "request" && (
+            <p className="text-body-m">
+              {t("requestNotice")}
+              {onlinePaymentEnabled ? null : (
+                <>
+                  {" "}
+                  {tConfirmation("payAtHandover", {
+                    method: isOutboundDelivery ? "delivery" : "pickup",
+                  })}
+                </>
+              )}
+            </p>
+          )}
         </StepContent>
 
         <CheckoutStepActions>
-          <Button type="button" variant="outline" size="lg" onClick={onBack} touch="lg">
+          <Button type="button" variant="outline" size="lg" onClick={onBack} className="h-13">
             <ChevronLeft data-slot="icon" />
             {t("back")}
           </Button>
@@ -303,7 +323,7 @@ export const CheckoutConfirmStep = withForm({
               isPending={isSubmitting}
               pendingContent={t("processing")}
               disabled={blockedReason !== null}
-              touch="lg"
+              className="h-13 px-xxl"
             >
               {submitLabel.kind === "request" ? (
                 <Send data-slot="icon" />

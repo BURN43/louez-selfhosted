@@ -5,13 +5,17 @@ import { getLocale, getTranslations } from "next-intl/server";
 
 import { GoogleReviewsSection } from "@/components/storefront/google-reviews-section";
 import { GoogleRatingPill } from "@/components/storefront/home/google-rating-pill";
+import { CategoryTiles } from "@/components/storefront/home/category-tiles";
 import { HomeInventory } from "@/components/storefront/home/home-inventory";
 import { HomePeriodSearch } from "@/components/storefront/home/home-period-search";
 import { StoreHero } from "@/components/storefront/home/store-hero";
 import { StoreLocation } from "@/components/storefront/home/store-location";
+import { StorePracticalInfo } from "@/components/storefront/home/store-practical-info";
 import { StoreReassurance } from "@/components/storefront/home/store-reassurance";
 import { PageTracker } from "@/components/storefront/page-tracker";
 import { StoreStatusBadge } from "@/components/storefront/store-status-badge";
+import { StorefrontSection } from "@/components/storefront/ui/storefront-section";
+import { getEffectiveReservationMode } from "@/lib/reservation-mode";
 import {
   JsonLd,
   generateLocalBusinessSchema,
@@ -25,7 +29,7 @@ import { sanitizeRichTextHtml } from "@/lib/util.rich-text";
 import { resolveStoreContactChannels } from "@/lib/storefront/util.store-contact";
 import { buildHomeSeo, listRentableCategoryNames } from "@/lib/storefront/util.store-seo-text";
 import { buildOpeningHoursSpecification } from "@/lib/utils/util.opening-hours";
-import { resolveStoreHeroPresentation } from "@/lib/utils/util.store-hero";
+import { resolveStoreHeroHeading } from "@/lib/utils/util.store-hero";
 import { getStorePeriodRules } from "@/lib/utils/util.store-period-rules";
 
 interface StorefrontPageProps {
@@ -62,12 +66,8 @@ export const generateMetadata = async ({ params }: StorefrontPageProps): Promise
 
 const StorefrontPage = async ({ params }: StorefrontPageProps) => {
   const { slug } = await params;
-  const [t, locale] = await Promise.all([getTranslations("storefront"), getLocale()]);
-  const data = await loadHomePage(slug, {
-    others: t("availability.categoryBrowse.others"),
-    othersDescription: t("availability.categoryBrowse.othersDescription"),
-    all: t("catalog.allProducts"),
-  });
+  const [t, locale] = await Promise.all([getTranslations("storefront.hero"), getLocale()]);
+  const data = await loadHomePage(slug);
 
   if (!data) {
     notFound();
@@ -79,15 +79,46 @@ const StorefrontPage = async ({ params }: StorefrontPageProps) => {
     theme,
     heroImages,
     tagline,
-    description,
     status,
+    categoryTiles,
     inventory,
     reassurance,
     place,
     sections,
   } = data;
   const ratingHref = place.showReviews ? "#reviews" : (place.details?.mapsUrl ?? null);
-  const hero = resolveStoreHeroPresentation({ theme, imageCount: heroImages.length });
+  const rules = getStorePeriodRules(settings);
+  const heading = resolveStoreHeroHeading({
+    heroHeading: theme.heroHeading,
+    storeName: store.name,
+    categoryNames: categoryTiles.map((tile) => tile.name),
+  });
+  const showsRating = sections.reviews && place.rating !== null;
+  const showsReassurance = sections.reassurance && reassurance.length > 0;
+  const practicalInfo =
+    status || showsRating || showsReassurance ? (
+      <StorePracticalInfo
+        badges={
+          status || showsRating ? (
+            <>
+              <StoreStatusBadge
+                businessHours={settings.businessHours}
+                timezone={settings.timezone}
+                initialStatus={status}
+              />
+              {sections.reviews && place.rating !== null ? (
+                <GoogleRatingPill
+                  rating={place.rating}
+                  reviewCount={place.reviewCount}
+                  href={ratingHref}
+                />
+              ) : null}
+            </>
+          ) : undefined
+        }
+        reassurance={showsReassurance ? <StoreReassurance items={reassurance} /> : undefined}
+      />
+    ) : undefined;
 
   return (
     <>
@@ -103,48 +134,24 @@ const StorefrontPage = async ({ params }: StorefrontPageProps) => {
       />
 
       <StoreHero
-        name={store.name}
-        tagline={tagline ? sanitizeRichTextHtml(tagline) : tagline}
-        description={sanitizeRichTextHtml(description) || null}
-        backgroundImages={heroImages}
-        shape={hero.shape}
-        align={hero.align}
-        verticalAlign={hero.verticalAlign}
-        badges={
-          <>
-            <StoreStatusBadge
-              businessHours={settings.businessHours}
-              timezone={settings.timezone}
-              initialStatus={status}
-              className={hero.textOnPhoto ? "bg-background/90 backdrop-blur" : undefined}
-            />
-            {sections.reviews && place.rating !== null ? (
-              <GoogleRatingPill
-                rating={place.rating}
-                reviewCount={place.reviewCount}
-                href={ratingHref}
-                className={hero.shape === "split" ? "edge-s" : undefined}
-              />
-            ) : null}
-          </>
-        }
-        footer={
-          sections.reassurance ? (
-            <StoreReassurance
-              items={reassurance}
-              tone={hero.textOnPhoto ? "onPhoto" : "onSurface"}
-              className={hero.align === "center" ? "justify-center" : undefined}
-            />
-          ) : undefined
-        }
+        heading={heading.kind === "custom" ? heading.text : t(heading.kind, heading.values)}
+        tagline={tagline ? sanitizeRichTextHtml(tagline) : null}
+        defaultLine={t(
+          getEffectiveReservationMode(store) === "payment" ? "linePayment" : "lineRequest",
+        )}
+        images={heroImages}
       >
-        <HomePeriodSearch
-          rules={getStorePeriodRules(settings)}
-          tone={hero.shape === "split" ? "flat" : "floating"}
-        />
+        <HomePeriodSearch rules={rules} />
       </StoreHero>
 
-      <HomeInventory inventory={inventory} />
+      {/* A single category leads where the products below already are. */}
+      {categoryTiles.length > 1 ? (
+        <StorefrontSection spacing="none" className="pt-5 lg:pt-4">
+          <CategoryTiles tiles={categoryTiles} />
+        </StorefrontSection>
+      ) : null}
+
+      <HomeInventory inventory={inventory} rules={rules} />
 
       {sections.reviews && place.showReviews && place.details ? (
         <GoogleReviewsSection details={place.details} />
@@ -157,7 +164,10 @@ const StorefrontPage = async ({ params }: StorefrontPageProps) => {
           contact={resolveStoreContactChannels(store)}
           latitude={store.latitude}
           longitude={store.longitude}
+          practicalInfo={practicalInfo}
         />
+      ) : practicalInfo ? (
+        <StorefrontSection>{practicalInfo}</StorefrontSection>
       ) : null}
     </>
   );

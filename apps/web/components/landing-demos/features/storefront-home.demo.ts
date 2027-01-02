@@ -16,10 +16,10 @@ export const demo: FeatureDemoConfig = {
       selector: '[data-demo-target="home-scroll"]',
       scroll: { x: 0, y: -1600, duration: 800 },
     },
-    { at: 5200, selector: '[data-slot="home-period-search"] [data-period-field="end"]' },
+    { at: 5200, selector: '[data-slot="home-period-search"] [data-period-field="start"]' },
     {
       at: 6000,
-      selector: '[data-slot="home-period-search"] [data-period-field="end"]',
+      selector: '[data-slot="home-period-search"] [data-period-field="start"]',
       click: true,
     },
     { at: 7000, selector: '[data-period-day-offset="1"][data-period-outside="false"]' },

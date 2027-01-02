@@ -1120,11 +1120,15 @@
           "title": "Secties van de pagina",
           "description": "De optionele blokken van de homepage, na de catalogus.",
           "reassurance": "Vertrouwensregel",
-          "reassuranceDescription": "Bevestiging, veilig betalen, ophalen of bezorging, onder de zoekbalk.",
+          "reassuranceDescription": "Bevestiging, veilig betalen, ophalen of bezorging, bij het adres.",
           "reviews": "Google-recensies",
-          "reviewsDescription": "De score in de header en de recensiesectie, zodra de Recensie booster is ingesteld.",
+          "reviewsDescription": "De score bij het adres en de recensiesectie, zodra de Recensie booster is ingesteld.",
           "map": "Adres en kaart",
           "mapDescription": "Waar het materiaal opgehaald wordt, met uw contactmogelijkheden."
+        },
+        "heroHeading": {
+          "label": "Kop",
+          "help": "De grote regel op de startpagina. Laat je hem leeg, dan komt hij uit je categorieën of de winkelnaam."
         }
       },
       "contact": {
@@ -5317,38 +5321,9 @@
           "title": "Startpagina",
           "description": "De kop die uw klanten als eerste zien: foto's, indeling, tekstpositie."
         },
-        "heroLayout": {
-          "title": "Indeling",
-          "description": "Hoe foto's en tekst de kop delen.",
-          "cover": "Foto op de achtergrond",
-          "coverDescription": "Naam en zoekbalk over foto's op volle breedte.",
-          "split": "Foto ernaast",
-          "splitDescription": "Tekst op een lichte achtergrond, de foto omkaderd ernaast."
-        },
-        "heroAlign": {
-          "title": "Tekstpositie",
-          "topStart": "Linksboven",
-          "topCenter": "Middenboven",
-          "topEnd": "Rechtsboven",
-          "middleStart": "Links midden",
-          "middleCenter": "Midden",
-          "middleEnd": "Rechts midden",
-          "bottomStart": "Linksonder",
-          "bottomCenter": "Middenonder",
-          "bottomEnd": "Rechtsonder",
-          "hint": "Zonder foto staat de tekst altijd in het midden."
-        },
         "catalog": {
           "title": "Catalogus",
           "description": "Wat klanten na de kop zien."
-        },
-        "catalogBrowseMode": {
-          "title": "Catalogusweergave",
-          "description": "Kies wat uw klanten als eerste zien nadat ze hun datums hebben gekozen.",
-          "products": "Alle producten",
-          "productsDescription": "Uw klanten zien direct de volledige productlijst.",
-          "categories": "Per categorie",
-          "categoriesDescription": "Uw klanten kiezen eerst een categorie (met afbeelding) en zien daarna de bijbehorende producten."
         },
         "maxDiscount": {
           "title": "Kortingsweergave beperken",
@@ -9463,7 +9438,7 @@
       "menu": "Menu",
       "signIn": "Inloggen",
       "secure": "Veilig betalen",
-      "about": "About"
+      "about": "Over ons"
     },
     "status": {
       "open": "Open",
@@ -9503,7 +9478,12 @@
       "nextImage": "Volgende foto",
       "goToImage": "Foto {index} van {count}",
       "seeReviews": "Google-reviews bekijken · {rating} van 5",
-      "freeCancellation": "Gratis annuleren"
+      "freeCancellation": "Gratis annuleren",
+      "headingOne": "{item} huren",
+      "headingTwo": "{first} en {second} huren",
+      "headingStore": "Huur bij {store}",
+      "lineRequest": "Kies je periode en vraag online aan.",
+      "linePayment": "Kies je periode en boek online."
     },
     "home": {
       "ourCategories": "Onze categorieën",
@@ -9749,7 +9729,8 @@
         "proratedPrice": "Prijs naar verhouding berekend",
         "pickupDayUnbilled": "Ophalen vanaf {time}: ophaaldag niet gefactureerd.",
         "depositNotCharged": "Reservering op de kaart, niet afgeschreven",
-        "includedWithRental": "Inbegrepen bij deze huur"
+        "includedWithRental": "Inbegrepen bij deze huur",
+        "freeForPeriod": "Beschikbaar in deze periode"
       },
       "askForQuote": "Offerte aanvragen",
       "acceptedPaymentMethods": "Geaccepteerde betaalmethoden",
@@ -9762,7 +9743,8 @@
         "selectedCount": "{count, plural, one {# accessoire geselecteerd} other {# accessoires geselecteerd}}",
         "edit": "Wijzigen"
       },
-      "securePaymentLabel": "Veilig betalen"
+      "securePaymentLabel": "Veilig betalen",
+      "perUnit": "per {period}"
     },
     "quickAdd": {
       "chooseDates": "Kies je data",
@@ -9855,7 +9837,10 @@
       "applyDates": "Datum toepassen",
       "timezoneNotice": "Tijden weergegeven in {city} tijd",
       "chooseDates": "Kies uw datums",
-      "validate": "Bevestigen"
+      "validate": "Bevestigen",
+      "choosePeriod": "Periode kiezen",
+      "chooseDate": "Datum kiezen",
+      "showAvailable": "Toon wat beschikbaar is"
     },
     "availability": {
       "title": "Beschikbare producten",
@@ -9865,7 +9850,6 @@
         "title": "Bladeren per categorie",
         "allProductsDescription": "Bekijk alles wat beschikbaar is voor je datums",
         "others": "Overige",
-        "othersDescription": "Producten zonder categorie",
         "backToCategories": "Categorieën",
         "availableCount": "{count, plural, =0 {Niets beschikbaar} one {# beschikbaar} other {# beschikbaar}}"
       },
@@ -9929,7 +9913,7 @@
       "emptyDescription": "Voeg producten toe uit de catalogus",
       "period": "Huurperiode",
       "itemsPlural": "{count, plural, one {# artikel} other {# artikelen}}",
-      "continueShopping": "Verder winkelen",
+      "continueShopping": "Meer artikelen huren",
       "viewCatalog": "Catalogus bekijken",
       "item": "Artikel",
       "quantity": "Aantal",
@@ -9982,7 +9966,11 @@
       "depositHold": "borg niet afgeschreven",
       "checking": "Beschikbaarheid controleren…",
       "checkoutBlocked": "Pas niet-beschikbare artikelen aan voordat je doorgaat.",
-      "free": "Gratis"
+      "free": "Gratis",
+      "rental": "Huur",
+      "rentalTotal": "Huur totaal",
+      "depositRefunded": "Borg, krijg je terug",
+      "next": "Verder"
     },
     "checkout": {
       "title": "Mijn reservering voltooien",
@@ -10283,7 +10271,8 @@
         "rateLimited": "Te veel pogingen: probeer het over een paar minuten opnieuw. U kunt meteen reserveren."
       },
       "googleRating": "{rating}/5 op Google",
-      "googleRatingWithCount": "{rating}/5 op Google · {count} beoordelingen"
+      "googleRatingWithCount": "{rating}/5 op Google · {count} beoordelingen",
+      "requestNotice": "We controleren uw aanvraag en bevestigen die per e-mail."
     },
     "confirmation": {
       "title": "Reservering bevestigd!",
@@ -10297,7 +10286,7 @@
       "from": "Van {date}",
       "to": "tot {date}",
       "emailConfirmation": "Bevestigingsmail",
-      "confirmationSentTo": "Bevestiging verzonden naar",
+      "confirmationSentTo": "E-mail verzonden naar",
       "subtotalLabel": "Subtotaal",
       "depositLabel": "Borg",
       "totalLabel": "Totaal",
@@ -10322,7 +10311,8 @@
       "returnAddressLabel": "Retouradres",
       "discountLabel": "Actiekorting",
       "stepRequest3Delivery": "Als de aanvraag wordt geaccepteerd, wordt het materiaal op de geplande datum bij u bezorgd",
-      "stepPayment2Delivery": "Het materiaal wordt op de startdatum bij u bezorgd"
+      "stepPayment2Delivery": "Het materiaal wordt op de startdatum bij u bezorgd",
+      "payAtHandover": "U betaalt pas {method, select, delivery {bij levering} other {bij het ophalen}}, niet online."
     },
     "pay": {
       "subtitle": "Reservering #{number}",
@@ -10896,7 +10886,7 @@
       "reviews": "Reviews",
       "account": "Account",
       "myReservations": "Mijn huurorders",
-      "about": "About"
+      "about": "Over ons"
     },
     "error": {
       "title": "Oeps! Er is een fout opgetreden",
@@ -11056,25 +11046,25 @@
       "title": "Over {name}",
       "metaTitle": "Over ons - {name}",
       "metaDescription": "{name}: openingstijden, adres, contact en hoe huren werkt.",
-      "hoursTitle": "Opening hours",
-      "noHours": "Hours on request",
-      "closed": "Closed",
-      "closuresTitle": "Exceptional closures",
+      "hoursTitle": "Openingstijden",
+      "noHours": "Openingstijden op aanvraag",
+      "closed": "Gesloten",
+      "closuresTitle": "Uitzonderlijke sluitingen",
       "closureDailyHours": "elke dag van {start} tot {end}",
-      "servicesTitle": "How it works",
-      "paymentMode": "Book and pay online, instant confirmation",
-      "requestMode": "Booking request online, confirmed by the store",
-      "pickup": "Pickup and return in store",
+      "servicesTitle": "Zo werkt het",
+      "paymentMode": "Online boeken en betalen, direct bevestigd",
+      "requestMode": "Online aanvragen, bevestigd door de winkel",
+      "pickup": "Ophalen en terugbrengen in de winkel",
       "deliveryOptional": "Bezorging mogelijk",
       "deliveryRequired": "Bezorging op het adres van je keuze",
       "deliveryIncluded": "Bezorging inbegrepen",
       "deliveryRadius": "tot {distance}",
       "deliveryFree": "gratis vanaf {amount}",
-      "moreTitle": "Learn more",
-      "catalog": "Browse the catalog",
+      "moreTitle": "Meer informatie",
+      "catalog": "Bekijk de catalogus",
       "contact": "Contact opnemen",
-      "terms": "Terms and conditions",
-      "legal": "Legal notice",
+      "terms": "Algemene voorwaarden",
+      "legal": "Juridische informatie",
       "standardHours": "Standaard openingstijden",
       "currentSeason": "Actief"
     },

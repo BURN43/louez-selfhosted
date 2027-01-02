@@ -1120,11 +1120,15 @@
           "title": "Sezioni della pagina",
           "description": "I blocchi facoltativi della home, dopo il catalogo.",
           "reassurance": "Riga di rassicurazione",
-          "reassuranceDescription": "Conferma, pagamento sicuro, ritiro o consegna, sotto la ricerca.",
+          "reassuranceDescription": "Conferma, pagamento sicuro, ritiro o consegna, accanto all'indirizzo.",
           "reviews": "Recensioni Google",
-          "reviewsDescription": "La valutazione nell'header e la sezione recensioni, quando il Booster recensioni è configurato.",
+          "reviewsDescription": "La valutazione accanto all'indirizzo e la sezione recensioni, quando il Booster recensioni è configurato.",
           "map": "Indirizzo e mappa",
           "mapDescription": "Dove ritirare l'attrezzatura, con i tuoi contatti."
+        },
+        "heroHeading": {
+          "label": "Titolo",
+          "help": "La riga grande della home page. Se vuota, viene creata dalle categorie o dal nome del negozio."
         }
       },
       "contact": {
@@ -5317,38 +5321,9 @@
           "title": "Pagina iniziale",
           "description": "L'intestazione che i clienti vedono all'arrivo: foto, layout, posizione del testo."
         },
-        "heroLayout": {
-          "title": "Layout",
-          "description": "Come foto e testo si dividono l'intestazione.",
-          "cover": "Foto sullo sfondo",
-          "coverDescription": "Nome e ricerca sopra foto a tutta larghezza.",
-          "split": "Foto accanto",
-          "splitDescription": "Testo su sfondo chiaro, la foto incorniciata accanto."
-        },
-        "heroAlign": {
-          "title": "Posizione del testo",
-          "topStart": "In alto a sinistra",
-          "topCenter": "In alto al centro",
-          "topEnd": "In alto a destra",
-          "middleStart": "Al centro a sinistra",
-          "middleCenter": "Al centro",
-          "middleEnd": "Al centro a destra",
-          "bottomStart": "In basso a sinistra",
-          "bottomCenter": "In basso al centro",
-          "bottomEnd": "In basso a destra",
-          "hint": "Senza foto, il testo è sempre centrato."
-        },
         "catalog": {
           "title": "Catalogo",
           "description": "Ciò che i clienti vedono dopo l'intestazione."
-        },
-        "catalogBrowseMode": {
-          "title": "Visualizzazione del catalogo",
-          "description": "Scegli cosa vedono per primo i tuoi clienti dopo aver selezionato le date.",
-          "products": "Tutti i prodotti",
-          "productsDescription": "I tuoi clienti vedono subito l'elenco completo dei prodotti.",
-          "categories": "Per categorie",
-          "categoriesDescription": "I tuoi clienti scelgono prima una categoria (con immagine), poi vedono i relativi prodotti."
         },
         "maxDiscount": {
           "title": "Limitare la visualizzazione degli sconti",
@@ -9463,7 +9438,7 @@
       "menu": "Menu",
       "signIn": "Accedi",
       "secure": "Pagamento sicuro",
-      "about": "About"
+      "about": "Chi siamo"
     },
     "status": {
       "open": "Aperto",
@@ -9503,7 +9478,12 @@
       "nextImage": "Foto successiva",
       "goToImage": "Foto {index} di {count}",
       "seeReviews": "Vedi le recensioni Google · {rating} su 5",
-      "freeCancellation": "Cancellazione gratuita"
+      "freeCancellation": "Cancellazione gratuita",
+      "headingOne": "Noleggio {item}",
+      "headingTwo": "Noleggio {first} e {second}",
+      "headingStore": "Noleggia da {store}",
+      "lineRequest": "Scegli le date e invia la richiesta online.",
+      "linePayment": "Scegli le date e prenota online."
     },
     "home": {
       "ourCategories": "Le nostre categorie",
@@ -9749,7 +9729,8 @@
         "proratedPrice": "Prezzo calcolato proporzionalmente",
         "pickupDayUnbilled": "Ritiro dalle {time}: il giorno del ritiro non è fatturato.",
         "depositNotCharged": "Preautorizzazione, non addebitata",
-        "includedWithRental": "Incluso con questo noleggio"
+        "includedWithRental": "Incluso con questo noleggio",
+        "freeForPeriod": "Disponibile in queste date"
       },
       "askForQuote": "Richiedi un preventivo",
       "acceptedPaymentMethods": "Metodi di pagamento accettati",
@@ -9762,7 +9743,8 @@
         "selectedCount": "{count, plural, one {# accessorio selezionato} other {# accessori selezionati}}",
         "edit": "Modifica"
       },
-      "securePaymentLabel": "Pagamento sicuro"
+      "securePaymentLabel": "Pagamento sicuro",
+      "perUnit": "/ {period}"
     },
     "quickAdd": {
       "chooseDates": "Scegli le date",
@@ -9855,7 +9837,10 @@
       "applyDates": "Applica date",
       "timezoneNotice": "Orari indicati nel fuso orario di {city}",
       "chooseDates": "Scegli le date",
-      "validate": "Conferma"
+      "validate": "Conferma",
+      "choosePeriod": "Scegli le date",
+      "chooseDate": "Scegli la data",
+      "showAvailable": "Mostra i disponibili"
     },
     "availability": {
       "title": "Prodotti disponibili",
@@ -9865,7 +9850,6 @@
         "title": "Sfoglia per categoria",
         "allProductsDescription": "Vedi tutto ciò che è disponibile per le tue date",
         "others": "Altri",
-        "othersDescription": "Prodotti senza categoria",
         "backToCategories": "Categorie",
         "availableCount": "{count, plural, =0 {Nessuno disponibile} one {# disponibile} other {# disponibili}}"
       },
@@ -9929,7 +9913,7 @@
       "emptyDescription": "Aggiungi prodotti dal catalogo",
       "period": "Periodo di noleggio",
       "itemsPlural": "{count, plural, one {# articolo} other {# articoli}}",
-      "continueShopping": "Continua lo shopping",
+      "continueShopping": "Noleggia altri articoli",
       "viewCatalog": "Vedi catalogo",
       "item": "Articolo",
       "quantity": "Qtà",
@@ -9982,7 +9966,11 @@
       "depositHold": "cauzione non addebitata",
       "checking": "Verifica della disponibilità…",
       "checkoutBlocked": "Modifica gli articoli non disponibili prima di continuare.",
-      "free": "Gratuito"
+      "free": "Gratuito",
+      "rental": "Noleggio",
+      "rentalTotal": "Totale noleggio",
+      "depositRefunded": "Cauzione, rimborsata",
+      "next": "Continua"
     },
     "checkout": {
       "title": "Completa la mia prenotazione",
@@ -10283,7 +10271,8 @@
         "rateLimited": "Troppi tentativi: riprova tra qualche minuto. Puoi prenotare subito."
       },
       "googleRating": "{rating}/5 su Google",
-      "googleRatingWithCount": "{rating}/5 su Google · {count} recensioni"
+      "googleRatingWithCount": "{rating}/5 su Google · {count} recensioni",
+      "requestNotice": "Verifichiamo la richiesta e la confermiamo via e-mail."
     },
     "confirmation": {
       "title": "Prenotazione confermata!",
@@ -10297,7 +10286,7 @@
       "from": "Dal {date}",
       "to": "al {date}",
       "emailConfirmation": "Email di conferma",
-      "confirmationSentTo": "Conferma inviata a",
+      "confirmationSentTo": "E-mail inviata a",
       "subtotalLabel": "Subtotale",
       "depositLabel": "Deposito",
       "totalLabel": "Totale",
@@ -10322,7 +10311,8 @@
       "returnAddressLabel": "Indirizzo di reso",
       "discountLabel": "Sconto promozionale",
       "stepRequest3Delivery": "Se accettata, l'attrezzatura ti verrà consegnata alla data prevista",
-      "stepPayment2Delivery": "L'attrezzatura ti verrà consegnata alla data di inizio"
+      "stepPayment2Delivery": "L'attrezzatura ti verrà consegnata alla data di inizio",
+      "payAtHandover": "Il pagamento avviene solo {method, select, delivery {alla consegna} other {al ritiro}}, non online."
     },
     "pay": {
       "subtitle": "Prenotazione #{number}",
@@ -10896,7 +10886,7 @@
       "reviews": "Recensioni",
       "account": "Account",
       "myReservations": "I miei noleggi",
-      "about": "About"
+      "about": "Chi siamo"
     },
     "error": {
       "title": "Ops! Si è verificato un errore",
@@ -11056,25 +11046,25 @@
       "title": "Informazioni su {name}",
       "metaTitle": "Chi siamo - {name}",
       "metaDescription": "{name}: orari di apertura, indirizzo, contatti e come funziona il noleggio.",
-      "hoursTitle": "Opening hours",
-      "noHours": "Hours on request",
-      "closed": "Closed",
-      "closuresTitle": "Exceptional closures",
+      "hoursTitle": "Orari di apertura",
+      "noHours": "Orari su richiesta",
+      "closed": "Chiuso",
+      "closuresTitle": "Chiusure straordinarie",
       "closureDailyHours": "ogni giorno dalle {start} alle {end}",
-      "servicesTitle": "How it works",
-      "paymentMode": "Book and pay online, instant confirmation",
-      "requestMode": "Booking request online, confirmed by the store",
-      "pickup": "Pickup and return in store",
+      "servicesTitle": "Come funziona",
+      "paymentMode": "Prenotazione e pagamento online, conferma immediata",
+      "requestMode": "Richiesta online, confermata dal negozio",
+      "pickup": "Ritiro e restituzione in negozio",
       "deliveryOptional": "Consegna disponibile",
       "deliveryRequired": "Consegna all'indirizzo che preferisci",
       "deliveryIncluded": "Consegna inclusa",
       "deliveryRadius": "fino a {distance}",
       "deliveryFree": "gratuita da {amount}",
-      "moreTitle": "Learn more",
-      "catalog": "Browse the catalog",
+      "moreTitle": "Scopri di più",
+      "catalog": "Sfoglia il catalogo",
       "contact": "Contattaci",
-      "terms": "Terms and conditions",
-      "legal": "Legal notice",
+      "terms": "Termini e condizioni",
+      "legal": "Note legali",
       "standardHours": "Orari standard",
       "currentSeason": "In corso"
     },

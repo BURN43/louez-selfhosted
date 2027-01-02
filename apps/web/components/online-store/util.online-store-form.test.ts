@@ -69,16 +69,14 @@ const store: OnlineStoreEditorStore = {
     mode: "dark",
     primaryColor: "#0d9488",
     heroImages: ["https://s3/s1/logo/hero-1.jpg"],
-    heroLayout: "split",
-    heroAlign: "end",
-    heroVerticalAlign: "center",
-    catalogBrowseMode: "categories",
+    heroHeading: "Roulez dès ce matin",
     maxDiscountPercent: 30,
     announcement: { enabled: true, text: "Fermé le 15 août", href: null },
     homeSections: { map: false, reviews: true, reassurance: true },
     shareImageUrl: "https://s3/s1/logo/share.jpg",
     headerPhone: true,
   },
+  categories: [],
   homeSeo: {
     locale: "fr",
     messages: { homeTitle: "{store}", description: "{store}" },
@@ -95,7 +93,7 @@ test("defaults read every section from the row", () => {
   assert.equal(baseline.identity.tagline, "Vélos et paddles à Carnac");
   assert.equal(baseline.identity.themeMode, "dark");
   assert.equal(baseline.identity.locale, "fr");
-  assert.equal(baseline.home.heroLayout, "split");
+  assert.equal(baseline.home.heroHeading, "Roulez dès ce matin");
   assert.equal(baseline.home.maxDiscountEnabled, true);
   assert.equal(baseline.home.announcementEnabled, true);
   assert.equal(baseline.home.showMap, false);
@@ -122,9 +120,7 @@ test("a store without theme or settings gets the storefront defaults", () => {
   assert.equal(defaults.identity.primaryColor, "#2563eb");
   assert.equal(defaults.identity.locale, "");
   assert.deepEqual(defaults.home.heroImages, []);
-  assert.equal(defaults.home.heroLayout, "split");
-  assert.equal(defaults.home.heroAlign, "end");
-  assert.equal(defaults.home.heroVerticalAlign, "center");
+  assert.equal(defaults.home.heroHeading, "");
   assert.equal(defaults.home.maxDiscountEnabled, false);
   assert.equal(defaults.home.showMap, true);
   assert.equal(defaults.contact.channels.layout, "full");
@@ -281,7 +277,7 @@ test("reordered legacy hero images block the save, untouched ones are left out",
   });
 
   const untouched = clone(legacyBaseline);
-  untouched.home.catalogBrowseMode = "products";
+  untouched.home.heroHeading = "";
   const payload = buildOnlineStorePayload({ value: untouched, baseline: legacyBaseline });
   assert.ok(payload?.home);
   assert.equal("heroImages" in payload.home, false);

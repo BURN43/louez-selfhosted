@@ -14,7 +14,7 @@ import { ProductImage } from "@/components/product/product-image";
 import { useMissingImages } from "@/hooks/use-missing-images";
 import { canOptimizeImage } from "@/lib/storage/image-optimizer";
 
-const IMAGE_ASPECT_RATIO = 4 / 3;
+const IMAGE_ASPECT_RATIO = 3 / 2;
 const VIDEO_ASPECT_RATIO = 16 / 9;
 
 type GalleryItem = { kind: "image"; src: string } | { kind: "video"; src: string };
@@ -32,8 +32,8 @@ const prefersReducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
- * One snap track for every screen: swipe on phones (dots underneath),
- * thumbnails on desktop drive the same track. Any slide opens the lightbox,
+ * One snap track for every screen, edge to edge on phones; the square
+ * thumbnails under it drive the same track. Any slide opens the lightbox,
  * the video included.
  */
 export const ProductGallery = ({
@@ -119,18 +119,18 @@ export const ProductGallery = ({
       <ProductImage
         src={null}
         alt={productName}
-        containerClassName={cn("w-full rounded-2xl", className)}
+        containerClassName={cn("aspect-3/2 w-full rounded-none", className)}
       />
     );
   }
 
   return (
-    <div className={cn("flex flex-col gap-l", className)}>
+    <div className={cn("flex min-w-0 flex-col gap-1.5 lg:gap-2", className)}>
       <ul
         ref={trackRef}
         onScroll={handleTrackScroll}
         aria-label={t("gallery.label", { name: productName })}
-        className="flex snap-x snap-mandatory overflow-x-auto corner-xl bg-muted [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="-mx-xl flex snap-x snap-mandatory overflow-x-auto bg-muted lg:mx-zero [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {items.map((item, index) => (
           <li
@@ -145,21 +145,21 @@ export const ProductGallery = ({
               type="button"
               onClick={() => openLightbox(index)}
               aria-label={item.kind === "video" ? t("gallery.video") : t("gallery.zoom")}
-              className="relative block w-full cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="relative block w-full cursor-zoom-in focus-visible:-outline-offset-4"
             >
               {item.kind === "image" ? (
                 <ProductImage
                   src={item.src}
                   alt={itemAlt(index)}
-                  sizes="(min-width: 1024px) 60vw, 100vw"
+                  sizes="(min-width: 1376px) 760px, (min-width: 1024px) 56vw, 100vw"
                   priority={index === 0}
                   inset={false}
                   className="object-cover"
-                  containerClassName="w-full rounded-none"
+                  containerClassName="aspect-3/2 w-full rounded-none"
                   onError={() => markMissing(item.src)}
                 />
               ) : (
-                <span className="relative block aspect-4/3 w-full bg-muted">
+                <span className="relative block aspect-3/2 w-full bg-muted">
                   <video
                     src={item.src}
                     preload="metadata"
@@ -171,8 +171,7 @@ export const ProductGallery = ({
                     <span
                       className={cn(
                         "flex size-14 items-center justify-center",
-                        "corner-full",
-                        "bg-background/90 text-foreground shadow-raised",
+                        "bg-foreground text-background",
                       )}
                     >
                       <PlayIcon aria-hidden className="ml-xxs size-6" />
@@ -182,34 +181,24 @@ export const ProductGallery = ({
               )}
               <span
                 className={cn(
-                  "absolute right-3 bottom-3 flex items-center gap-s",
-                  "corner-full px-l py-xs",
-                  "text-body-s font-medium",
-                  "bg-background/80 text-foreground backdrop-blur-sm",
+                  "absolute end-3 bottom-3 flex items-center gap-s px-m py-xs",
+                  "bg-foreground text-body-s text-background tabular-nums",
+                  items.length === 1 && "lg:hidden",
                 )}
               >
-                <ExpandIcon aria-hidden className="size-3.5" />
-                {items.length > 1
-                  ? t("gallery.counter", { current: index + 1, total: items.length })
-                  : t("gallery.zoom")}
+                {items.length > 1 ? (
+                  t("gallery.counter", { current: index + 1, total: items.length })
+                ) : (
+                  <ExpandIcon aria-hidden className="size-4" />
+                )}
               </span>
             </button>
           </li>
         ))}
       </ul>
 
-      {/* No dots on phones: the counter on the slide already says where we are,
-          and a 44 px tap row under the image bought nothing. Desktop padding —
-          pulled back by the negative margin — keeps the selected thumbnail's
-          ring offset inside the scroll box instead of clipped. */}
       {items.length > 1 ? (
-        <ul
-          className={cn(
-            "hidden gap-m overflow-x-auto [scrollbar-width:none]",
-            "-m-s p-s",
-            "lg:flex [&::-webkit-scrollbar]:hidden",
-          )}
-        >
+        <ul className="grid auto-cols-[calc((100%-4*0.375rem)/5)] grid-flow-col gap-1.5 overflow-x-auto [scrollbar-width:none] lg:auto-cols-[calc((100%-4*0.5rem)/5)] lg:gap-2 [&::-webkit-scrollbar]:hidden">
           {items.map((item, index) => (
             <li key={`thumb-${item.src}-${index}`}>
               <button
@@ -218,34 +207,25 @@ export const ProductGallery = ({
                 onDoubleClick={() => openLightbox(index)}
                 aria-current={selectedIndex === index ? "true" : undefined}
                 aria-label={item.kind === "video" ? t("gallery.video") : itemAlt(index)}
-                className={cn(
-                  "block shrink-0 overflow-hidden",
-                  "corner-m",
-                  "transition-[opacity,box-shadow] duration-200",
-                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                  selectedIndex === index
-                    ? "ring-2 ring-foreground ring-offset-2 ring-offset-background"
-                    : "opacity-70 hover:opacity-100",
-                )}
+                className="relative block aspect-square w-full overflow-hidden focus-visible:-outline-offset-4"
               >
                 {item.kind === "image" ? (
                   <ProductImage
                     src={item.src}
                     alt=""
-                    sizes="80px"
-                    containerClassName="w-20 rounded-lg"
+                    sizes="(min-width: 1024px) 150px, 20vw"
+                    inset={false}
+                    containerClassName="absolute inset-0 aspect-auto rounded-none"
                   />
                 ) : (
-                  <span
-                    className={cn(
-                      "flex aspect-4/3 w-20 items-center justify-center",
-                      "corner-m",
-                      "bg-muted text-muted-foreground",
-                    )}
-                  >
+                  <span className="flex size-full items-center justify-center bg-muted text-muted-foreground">
                     <PlayIcon aria-hidden className="size-5" />
                   </span>
                 )}
+                {/* Over the photo: an outline on the button would be clipped by it. */}
+                {selectedIndex === index ? (
+                  <span aria-hidden className="absolute inset-0 border-2 border-foreground" />
+                ) : null}
               </button>
             </li>
           ))}

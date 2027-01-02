@@ -3363,45 +3363,10 @@ export const manifest: Manifest = {
             "description": "The home page's banner photos, in order, 5 at most; [] removes them."
           },
           {
-            "name": "heroLayout",
-            "flag": "hero-layout",
+            "name": "heroHeading",
+            "flag": "hero-heading",
             "kind": "string",
-            "enum": [
-              "cover",
-              "split"
-            ],
-            "description": "cover: the photo fills the banner behind the text; split: text and photo side by side."
-          },
-          {
-            "name": "heroAlign",
-            "flag": "hero-align",
-            "kind": "string",
-            "enum": [
-              "start",
-              "center",
-              "end"
-            ],
-            "description": "Where the banner text sits."
-          },
-          {
-            "name": "heroVerticalAlign",
-            "flag": "hero-vertical-align",
-            "kind": "string",
-            "enum": [
-              "start",
-              "center",
-              "end"
-            ]
-          },
-          {
-            "name": "catalogBrowseMode",
-            "flag": "catalog-browse-mode",
-            "kind": "string",
-            "enum": [
-              "products",
-              "categories"
-            ],
-            "description": "Whether the home page lists products or categories first."
+            "description": "The home page's large title; empty makes it from the store's categories, else its name."
           }
         ]
       },

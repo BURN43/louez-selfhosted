@@ -123,10 +123,7 @@ export async function updateOnlineStore(actor: SettingsActor, input: UpdateOnlin
 
     if (home) {
       if (home.heroImages !== undefined) theme.heroImages = home.heroImages;
-      theme.heroLayout = home.heroLayout;
-      theme.heroAlign = home.heroAlign;
-      theme.heroVerticalAlign = home.heroVerticalAlign;
-      theme.catalogBrowseMode = home.catalogBrowseMode;
+      if (home.heroHeading !== undefined) theme.heroHeading = home.heroHeading;
       theme.maxDiscountPercent = home.maxDiscountPercent;
       theme.announcement = home.announcement;
       theme.homeSections = home.homeSections;
@@ -207,11 +204,7 @@ export const toAppearanceView = (row: {
     darkLogoUrl: row.darkLogoUrl || null,
     faviconUrl: row.faviconUrl || null,
     heroImages: theme.heroImages ?? [],
-    // Same defaults as the storefront (apps/web/lib/utils/util.store-hero.ts).
-    heroLayout: theme.heroLayout ?? "split",
-    heroAlign: theme.heroAlign ?? "end",
-    heroVerticalAlign: theme.heroVerticalAlign ?? "center",
-    catalogBrowseMode: theme.catalogBrowseMode ?? "products",
+    heroHeading: theme.heroHeading ?? "",
   };
 };
 
@@ -229,10 +222,7 @@ export async function updateAppearance(actor: SettingsActor, input: UpdateAppear
     if (input.mode !== undefined) theme.mode = input.mode;
     if (input.primaryColor !== undefined) theme.primaryColor = input.primaryColor;
     if (input.heroImages !== undefined) theme.heroImages = input.heroImages;
-    if (input.heroLayout !== undefined) theme.heroLayout = input.heroLayout;
-    if (input.heroAlign !== undefined) theme.heroAlign = input.heroAlign;
-    if (input.heroVerticalAlign !== undefined) theme.heroVerticalAlign = input.heroVerticalAlign;
-    if (input.catalogBrowseMode !== undefined) theme.catalogBrowseMode = input.catalogBrowseMode;
+    if (input.heroHeading !== undefined) theme.heroHeading = input.heroHeading;
     const next = {
       theme,
       logoUrl: input.logoUrl === undefined ? row.logoUrl : input.logoUrl,

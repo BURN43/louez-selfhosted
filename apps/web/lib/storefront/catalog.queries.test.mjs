@@ -9,10 +9,14 @@ import { drizzle } from "drizzle-orm/mysql-proxy";
 import { productUnits, products } from "@louez/db/schema";
 
 const source = readFileSync(new URL("./catalog.queries.ts", import.meta.url), "utf8");
-const querySource = source.slice(
-  source.indexOf("const escapeLikePattern"),
-  source.indexOf("/** Price the index"),
-);
+const between = (start, end) => {
+  const from = source.indexOf(start);
+  return source.slice(from, source.indexOf(end, from));
+};
+const querySource = [
+  between("const hasFleetOf", "/**"),
+  between("const escapeLikePattern", "/** Price the index"),
+].join("\n");
 const compiled = stripTypeScriptTypes(querySource);
 
 const loadRules = (db) =>

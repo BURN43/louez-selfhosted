@@ -1120,11 +1120,15 @@
           "title": "Bereiche der Seite",
           "description": "Die optionalen Blöcke der Startseite, nach dem Katalog.",
           "reassurance": "Vertrauenszeile",
-          "reassuranceDescription": "Bestätigung, sichere Zahlung, Abholung oder Lieferung, unter der Suche.",
+          "reassuranceDescription": "Bestätigung, sichere Zahlung, Abholung oder Lieferung, bei der Adresse.",
           "reviews": "Google-Bewertungen",
-          "reviewsDescription": "Die Bewertung im Header und der Bewertungsbereich, sobald der Bewertungs-Booster eingerichtet ist.",
+          "reviewsDescription": "Die Bewertung bei der Adresse und der Bewertungsbereich, sobald der Bewertungs-Booster eingerichtet ist.",
           "map": "Adresse und Karte",
           "mapDescription": "Wo das Material abgeholt wird, mit Ihren Kontaktmöglichkeiten."
+        },
+        "heroHeading": {
+          "label": "Überschrift",
+          "help": "Die große Zeile auf der Startseite. Leer gelassen entsteht sie aus Ihren Kategorien oder dem Shopnamen."
         }
       },
       "contact": {
@@ -5317,38 +5321,9 @@
           "title": "Startseite",
           "description": "Der Kopfbereich, den Ihre Kunden zuerst sehen: Fotos, Layout, Textposition."
         },
-        "heroLayout": {
-          "title": "Layout",
-          "description": "Wie sich Fotos und Text den Kopfbereich teilen.",
-          "cover": "Foto im Hintergrund",
-          "coverDescription": "Name und Suche über Fotos in voller Breite.",
-          "split": "Foto daneben",
-          "splitDescription": "Text auf hellem Hintergrund, das Foto gerahmt daneben."
-        },
-        "heroAlign": {
-          "title": "Textposition",
-          "topStart": "Oben links",
-          "topCenter": "Oben Mitte",
-          "topEnd": "Oben rechts",
-          "middleStart": "Mitte links",
-          "middleCenter": "Mitte",
-          "middleEnd": "Mitte rechts",
-          "bottomStart": "Unten links",
-          "bottomCenter": "Unten Mitte",
-          "bottomEnd": "Unten rechts",
-          "hint": "Ohne Foto ist der Text immer zentriert."
-        },
         "catalog": {
           "title": "Katalog",
           "description": "Was Kunden nach dem Kopfbereich sehen."
-        },
-        "catalogBrowseMode": {
-          "title": "Katalogansicht",
-          "description": "Wählen Sie, was Ihre Kunden nach der Auswahl ihrer Mietdaten zuerst sehen.",
-          "products": "Alle Produkte",
-          "productsDescription": "Ihre Kunden sehen direkt die vollständige Produktliste.",
-          "categories": "Nach Kategorien",
-          "categoriesDescription": "Ihre Kunden wählen zuerst eine Kategorie (mit Bild) und sehen anschließend deren Produkte."
         },
         "maxDiscount": {
           "title": "Rabattanzeige begrenzen",
@@ -9463,7 +9438,7 @@
       "menu": "Menü",
       "signIn": "Anmelden",
       "secure": "Sichere Zahlung",
-      "about": "About"
+      "about": "Über uns"
     },
     "status": {
       "open": "Geöffnet",
@@ -9503,12 +9478,17 @@
       "nextImage": "Nächstes Foto",
       "goToImage": "Foto {index} von {count}",
       "seeReviews": "Google-Bewertungen ansehen · {rating} von 5",
-      "freeCancellation": "Kostenlose Stornierung"
+      "freeCancellation": "Kostenlose Stornierung",
+      "headingOne": "{item} mieten",
+      "headingTwo": "{first} und {second} mieten",
+      "headingStore": "Mieten bei {store}",
+      "lineRequest": "Zeitraum wählen und online anfragen.",
+      "linePayment": "Zeitraum wählen und online buchen."
     },
     "home": {
       "ourCategories": "Unsere Kategorien",
       "categoriesDesc": "Entdecken Sie unsere Produktauswahl nach Kategorie",
-      "ourProducts": "Unsere Produkte",
+      "ourProducts": "Alle Produkte",
       "productsDesc": "Entdecken Sie unsere Auswahl an Mietprodukten",
       "productsAvailable": "Produkte verfügbar",
       "categoriesLabel": "Kategorien",
@@ -9749,7 +9729,8 @@
         "proratedPrice": "Anteilig berechneter Preis",
         "pickupDayUnbilled": "Abholung ab {time}: Abholtag wird nicht berechnet.",
         "depositNotCharged": "Kartenreservierung, keine Belastung",
-        "includedWithRental": "In dieser Miete enthalten"
+        "includedWithRental": "In dieser Miete enthalten",
+        "freeForPeriod": "In diesem Zeitraum frei"
       },
       "askForQuote": "Angebot anfordern",
       "acceptedPaymentMethods": "Akzeptierte Zahlungsmethoden",
@@ -9762,7 +9743,8 @@
         "selectedCount": "{count, plural, one {# Zubehör ausgewählt} other {# Zubehöre ausgewählt}}",
         "edit": "Ändern"
       },
-      "securePaymentLabel": "Sichere Zahlung"
+      "securePaymentLabel": "Sichere Zahlung",
+      "perUnit": "pro {period}"
     },
     "quickAdd": {
       "chooseDates": "Wählen Sie Ihre Daten",
@@ -9855,7 +9837,10 @@
       "applyDates": "Datum anwenden",
       "timezoneNotice": "Zeiten in {city}-Zeit angezeigt",
       "chooseDates": "Daten wählen",
-      "validate": "Bestätigen"
+      "validate": "Bestätigen",
+      "choosePeriod": "Zeitraum wählen",
+      "chooseDate": "Datum wählen",
+      "showAvailable": "Freie Produkte zeigen"
     },
     "availability": {
       "title": "Verfügbare Produkte",
@@ -9865,7 +9850,6 @@
         "title": "Nach Kategorie stöbern",
         "allProductsDescription": "Alles ansehen, was für Ihre Daten verfügbar ist",
         "others": "Sonstige",
-        "othersDescription": "Produkte ohne Kategorie",
         "backToCategories": "Kategorien",
         "availableCount": "{count, plural, =0 {Nichts verfügbar} one {# verfügbar} other {# verfügbar}}"
       },
@@ -9924,12 +9908,12 @@
       "maxReached": "Maximale Menge für dieses Produkt erreicht"
     },
     "cart": {
-      "title": "Mein Warenkorb",
+      "title": "Warenkorb",
       "empty": "Ihr Warenkorb ist leer",
       "emptyDescription": "Fügen Sie Produkte aus dem Katalog hinzu",
       "period": "Mietzeitraum",
       "itemsPlural": "{count, plural, one {# Artikel} other {# Artikel}}",
-      "continueShopping": "Weiter einkaufen",
+      "continueShopping": "Weitere Artikel mieten",
       "viewCatalog": "Katalog ansehen",
       "item": "Artikel",
       "quantity": "Menge",
@@ -9982,7 +9966,11 @@
       "depositHold": "Kaution nicht belastet",
       "checking": "Verfügbarkeit wird geprüft…",
       "checkoutBlocked": "Ändern Sie nicht verfügbare Artikel, bevor Sie fortfahren.",
-      "free": "Kostenlos"
+      "free": "Kostenlos",
+      "rental": "Miete",
+      "rentalTotal": "Miete gesamt",
+      "depositRefunded": "Kaution, wird erstattet",
+      "next": "Weiter"
     },
     "checkout": {
       "title": "Reservierung abschließen",
@@ -9992,7 +9980,7 @@
       "summary": "Ihre Bestellung",
       "dayAbbreviation": "T",
       "steps": {
-        "contact": "Kontakt",
+        "contact": "Ihre Daten",
         "delivery": "Lieferung",
         "address": "Adresse",
         "confirm": "Bestätigung",
@@ -10283,7 +10271,8 @@
         "rateLimited": "Zu viele Versuche: Versuchen Sie es in ein paar Minuten erneut. Sie können sofort buchen."
       },
       "googleRating": "{rating}/5 bei Google",
-      "googleRatingWithCount": "{rating}/5 bei Google · {count} Bewertungen"
+      "googleRatingWithCount": "{rating}/5 bei Google · {count} Bewertungen",
+      "requestNotice": "Wir prüfen Ihre Anfrage und bestätigen sie Ihnen per E-Mail."
     },
     "confirmation": {
       "title": "Reservierung bestätigt!",
@@ -10297,7 +10286,7 @@
       "from": "Von {date}",
       "to": "bis {date}",
       "emailConfirmation": "Bestätigungs-E-Mail",
-      "confirmationSentTo": "Bestätigung gesendet an",
+      "confirmationSentTo": "E-Mail gesendet an",
       "subtotalLabel": "Zwischensumme",
       "depositLabel": "Kaution",
       "totalLabel": "Gesamt",
@@ -10322,7 +10311,8 @@
       "returnAddressLabel": "Rückgabeadresse",
       "discountLabel": "Aktionsrabatt",
       "stepRequest3Delivery": "Wenn sie angenommen wird, wird Ihnen die Ausrüstung zum geplanten Datum geliefert",
-      "stepPayment2Delivery": "Die Ausrüstung wird Ihnen zum Startdatum geliefert"
+      "stepPayment2Delivery": "Die Ausrüstung wird Ihnen zum Startdatum geliefert",
+      "payAtHandover": "Sie zahlen erst {method, select, delivery {bei der Lieferung} other {bei der Abholung}}, nicht online."
     },
     "pay": {
       "subtitle": "Reservierung #{number}",
@@ -10896,7 +10886,7 @@
       "reviews": "Bewertungen",
       "account": "Konto",
       "myReservations": "Meine Mieten",
-      "about": "About"
+      "about": "Über uns"
     },
     "error": {
       "title": "Ups! Ein Fehler ist aufgetreten",
@@ -11056,25 +11046,25 @@
       "title": "Über {name}",
       "metaTitle": "Über uns - {name}",
       "metaDescription": "{name}: Öffnungszeiten, Adresse, Kontakt und Ablauf der Miete.",
-      "hoursTitle": "Opening hours",
-      "noHours": "Hours on request",
-      "closed": "Closed",
-      "closuresTitle": "Exceptional closures",
+      "hoursTitle": "Öffnungszeiten",
+      "noHours": "Öffnungszeiten auf Anfrage",
+      "closed": "Geschlossen",
+      "closuresTitle": "Sonderschließungen",
       "closureDailyHours": "jeden Tag von {start} bis {end}",
-      "servicesTitle": "How it works",
-      "paymentMode": "Book and pay online, instant confirmation",
-      "requestMode": "Booking request online, confirmed by the store",
-      "pickup": "Pickup and return in store",
+      "servicesTitle": "So funktioniert es",
+      "paymentMode": "Online buchen und bezahlen, sofort bestätigt",
+      "requestMode": "Online anfragen, der Shop bestätigt",
+      "pickup": "Abholung und Rückgabe vor Ort",
       "deliveryOptional": "Lieferung möglich",
       "deliveryRequired": "Lieferung an die Adresse Ihrer Wahl",
       "deliveryIncluded": "Lieferung inklusive",
       "deliveryRadius": "bis zu {distance}",
       "deliveryFree": "kostenlos ab {amount}",
-      "moreTitle": "Learn more",
-      "catalog": "Browse the catalog",
+      "moreTitle": "Mehr erfahren",
+      "catalog": "Katalog ansehen",
       "contact": "Kontakt aufnehmen",
-      "terms": "Terms and conditions",
-      "legal": "Legal notice",
+      "terms": "Allgemeine Geschäftsbedingungen",
+      "legal": "Impressum",
       "standardHours": "Reguläre Öffnungszeiten",
       "currentSeason": "Aktiv"
     },

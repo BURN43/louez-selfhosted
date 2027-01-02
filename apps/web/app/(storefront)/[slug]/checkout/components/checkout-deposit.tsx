@@ -1,11 +1,10 @@
 "use client";
 
-import { CircleHelp } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-import { Tooltip, TooltipPopup, TooltipTrigger } from "@louez/ui";
-
+import { HelpTip } from "@/components/storefront/ui/help-tip";
 import { Price } from "@/components/storefront/ui/price";
+import { useStore } from "@/contexts/store-context";
 import { useFormatMoney } from "@/hooks/use-format-money";
 
 import type { ReservationMode } from "../checkout.types";
@@ -18,27 +17,24 @@ export const CheckoutDeposit = ({
   reservationMode: ReservationMode;
 }) => {
   const t = useTranslations("storefront.checkout");
+  const tCart = useTranslations("storefront.cart");
+  const { onlinePaymentEnabled = true } = useStore();
   const formatMoney = useFormatMoney();
+  // A card hold is only promised by a store that can take one.
+  const label = onlinePaymentEnabled ? t("depositLabel") : t("pricing.deposit");
+  const help = (() => {
+    if (!onlinePaymentEnabled) return tCart("depositNote");
+    if (reservationMode === "payment") return t("depositAuthorizationInfo");
+    return t("depositInfo", { amount: formatMoney(amount) });
+  })();
 
   return (
     <div className="flex items-center justify-between gap-l text-body-m">
       <span className="inline-flex items-center gap-xs text-muted-foreground">
-        {t("depositLabel")}
-        <Tooltip>
-          <TooltipTrigger
-            data-demo-target="checkout-deposit-help"
-            type="button"
-            aria-label={t("depositLabel")}
-            className="inline-flex size-6 items-center justify-center corner-full text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <CircleHelp aria-hidden="true" className="size-3.5" />
-          </TooltipTrigger>
-          <TooltipPopup className="max-w-64">
-            {reservationMode === "payment"
-              ? t("depositAuthorizationInfo")
-              : t("depositInfo", { amount: formatMoney(amount) })}
-          </TooltipPopup>
-        </Tooltip>
+        {label}
+        <HelpTip demoTarget="checkout-deposit-help" label={label}>
+          {help}
+        </HelpTip>
       </span>
       <Price amount={amount} size="sm" className="shrink-0" />
     </div>

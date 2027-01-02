@@ -100,6 +100,7 @@ const store: OnlineStoreEditorStore = {
   allowSearchIndexing: true,
   settings: null,
   theme: { mode: "light", primaryColor: "#2563eb" },
+  categories: [],
   homeSeo: {
     locale: "en",
     messages: { homeTitle: "{store}", description: "{store}" },

@@ -4,7 +4,7 @@ import { StoreHeader } from "@/components/storefront/store-header";
 import { HeaderSearchCapsuleView } from "@/components/storefront/shell/header-search-capsule-view";
 import { CartTriggerView } from "@/components/storefront/cart/cart-trigger-view";
 import type { RentalPeriodValue } from "@/components/storefront/date-picker/core/types";
-import { DEMO_RULES } from "@/lib/landing-demos/fixtures";
+import { DEMO_RULES, getDemoNavigation } from "@/lib/landing-demos/fixtures";
 import { getDemoCustomer } from "@/lib/landing-demos/reservations";
 import { PORTAL_STORE } from "@/lib/landing-demos/portal";
 
@@ -22,6 +22,7 @@ export const PortalSceneFrame = ({
 }) => (
   <div
     className="h-dvh overflow-y-auto bg-background"
+    data-storefront
     data-demo-target="portal-scroll"
     onClickCapture={(event) => {
       if (!(event.target instanceof Element)) return;
@@ -35,6 +36,7 @@ export const PortalSceneFrame = ({
       <StoreHeader
         storeName={PORTAL_STORE.storeName}
         homeHref="#"
+        navigation={getDemoNavigation()}
         accountPrefetch={false}
         customerInitials={signedIn ? "CM" : null}
         customerIdentity={signedIn ? getDemoCustomer(0) : null}

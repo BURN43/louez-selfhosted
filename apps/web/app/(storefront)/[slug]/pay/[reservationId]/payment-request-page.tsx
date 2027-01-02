@@ -109,7 +109,7 @@ export const PaymentRequestPage = ({
           <span className="text-body-s text-muted-foreground">
             {t(`requestKind.${paymentRequest.type}`)}
           </span>
-          <Price amount={paymentRequest.amount} size="xl" tone="primary" />
+          <Price amount={paymentRequest.amount} size="xl" />
         </div>
 
         <p className="text-pretty text-body-m text-muted-foreground">

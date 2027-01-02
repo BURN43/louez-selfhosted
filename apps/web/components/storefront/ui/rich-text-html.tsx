@@ -4,7 +4,7 @@ type RichTextSize = "sm" | "base" | "lg";
 
 const SIZE_CLASS_NAME: Record<RichTextSize, string> = {
   sm: "prose-sm",
-  base: "prose-sm sm:prose-base",
+  base: "prose-base",
   lg: "prose-base sm:prose-lg",
 };
 

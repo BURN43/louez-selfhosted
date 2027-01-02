@@ -1,0 +1,333 @@
+/* The storefront's look: white page, black ink, 1px lines, 4px controls, square
+   images, Archivo. Everything hangs on `data-storefront`, which the storefront
+   shell and the landing demos' shop scenes carry, so the back office, the
+   partner space and the bare embed never read a line of it.
+
+   The `:root:has()` half reaches what is portalled to <body> (sheets, dialogs,
+   popovers); the other half outranks a nested `.light` or `.dark`. */
+
+/* The editor's miniature borrows the shop's heading voice inside the back office. */
+.storefront-sketch-heading {
+  font-family: "Archivo", sans-serif;
+  font-weight: 800;
+  font-stretch: 110%;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  hyphenate-limit-chars: 14 5 5;
+}
+
+/* Archivo variable (weight and width axes), self-hosted like Inter. SIL OFL 1.1,
+   licence next to the files. Other scripts fall through to Inter and the
+   system's own faces. */
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("/fonts/Archivo/web/Archivo-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("/fonts/Archivo/web/Archivo-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF,
+    U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* The one heading voice: shop title, section titles, product name, prices. */
+@utility storefront-heading {
+  font-weight: 800;
+  font-stretch: 110%;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  /* Only what is long: "Autohänger" goes to the next line whole. */
+  hyphenate-limit-chars: 14 5 5;
+  -webkit-hyphenate-limit-before: 5;
+  -webkit-hyphenate-limit-after: 5;
+}
+
+:root:has([data-storefront]),
+:root [data-storefront] {
+  --font-body: "Archivo", "Inter Variable", "Inter Variable Fallback", sans-serif;
+  --font-display: var(--font-body);
+  --weight-body-regular: 400;
+  --weight-body-medium: 500;
+  --weight-body-heavy: 700;
+
+  --size-s: 14px;
+  --line-s: 20px;
+  --letter-spacing-s: 0em;
+  --size-m: 16px;
+  --line-m: 23px;
+  --size-l: 18px;
+  --line-l: 25px;
+  --size-xl: 22px;
+  --line-xl: 26px;
+  --size-xxl: 27px;
+  --line-xxl: 30px;
+
+  --radius-xs: 2px;
+  --radius-s: 4px;
+  --radius-m: 4px;
+  --radius-l: 0px;
+  --radius-xl: 0px;
+  /* shadcn steps are `calc(var(--radius) ± n)`: all of them clamp to square. */
+  --radius: -16px;
+
+  --hairline: 0 0 0 1px var(--border);
+  --hairline-hover: 0 0 0 1px var(--input);
+  --shadow-card: 0 0 0 1px var(--border);
+  --shadow-raised: 0 0 0 1px var(--border);
+  --shadow-overlay: 0 0 0 1px var(--border);
+
+  /* The store's colour fills its main actions. Text, links and focus are ink. */
+  --primary-ink: var(--foreground);
+  --ring: var(--foreground);
+}
+
+:root:not(.dark):has([data-storefront]),
+:root:not(.dark) [data-storefront]:not(.dark) {
+  --foreground: #111111;
+  --card-foreground: #111111;
+  --popover-foreground: #111111;
+  --muted: #efefed;
+  --muted-foreground: #5b5b5b;
+  --border: #dcdcda;
+  --input: #767676;
+  --inverse: #111111;
+  --success-ink: #17603a;
+}
+
+/* globals.css names a CJK stack per language on every element in it. */
+:root:has([data-storefront]):lang(zh),
+:root:has([data-storefront]) :lang(zh) {
+  --font-body: "Archivo", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+:root:has([data-storefront]):lang(ja),
+:root:has([data-storefront]) :lang(ja) {
+  --font-body: "Archivo", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+}
+:root:has([data-storefront]):lang(ko),
+:root:has([data-storefront]) :lang(ko) {
+  --font-body: "Archivo", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+/* The footer is black in a light store and in a dark one. */
+:root [data-storefront] [data-slot="store-footer"] {
+  --background: #111111;
+  --foreground: #ffffff;
+  --muted-foreground: #b5b5b5;
+}
+
+:root:has([data-storefront]) {
+  :is([data-slot="dialog-title"], [data-slot="drawer-title"]) {
+    font-weight: 800;
+    font-stretch: 110%;
+    letter-spacing: -0.02em;
+  }
+
+  :is([data-slot="badge"], [data-slot$="-badge"]) {
+    border-radius: 2px;
+    font-size: var(--size-s);
+    line-height: var(--line-s);
+  }
+  :is([data-slot="chip"], [data-slot="radio-card"]) {
+    border-radius: 4px;
+  }
+
+  /* Flat buttons: no inner highlight, a full outline on focus. */
+  [data-slot="button"] {
+    --tw-shadow: 0 0 #0000;
+    font-size: var(--size-m);
+    line-height: var(--line-m);
+  }
+  [data-slot="button"][data-variant="outline"] {
+    border-color: var(--input);
+  }
+  [data-slot="button"][data-variant="default"] {
+    font-weight: 700;
+  }
+  :is([data-slot="button"], a, button):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  /* Fields: flat, 48px, and 16px text so that iOS never zooms into one. */
+  :is(input, select, textarea) {
+    font-size: 16px;
+  }
+  :is(
+    [data-slot="input-control"],
+    [data-slot="select-trigger"],
+    [data-slot="textarea-control"],
+    [data-slot="input-group"]
+  ) {
+    font-size: 16px;
+    &:not(:has([aria-invalid="true"]), [aria-invalid="true"]) {
+      border-color: var(--input);
+    }
+    &::before {
+      box-shadow: none;
+    }
+  }
+  :is([data-slot="select-trigger"], [data-slot="input-group"]) {
+    min-height: 48px;
+  }
+  input[data-slot="input"] {
+    height: 46px;
+    line-height: 46px;
+  }
+  [data-slot="label"] {
+    font-size: var(--size-m);
+  }
+
+  [data-slot="input-quantity-group"] {
+    height: 46px;
+    box-shadow: none;
+  }
+
+  /* The checkout's step bar is ink; the store's colour is for its button. */
+  [data-slot="progress-segment"] {
+    background: var(--border);
+    &[data-filled] {
+      background: var(--foreground);
+    }
+  }
+
+  /* The store's colour belongs to the main actions: small controls are ink. */
+  :is(
+    [data-slot="checkbox"],
+    [data-slot="radio"],
+    [data-slot="switch"],
+    [data-slot="slider-control"],
+    [data-slot="radio-card"],
+    [data-slot="icon-tile"],
+    [data-slot="badge"]
+  ) {
+    --primary: var(--foreground);
+    --primary-foreground: var(--background);
+  }
+
+  /* The calendar: ink on the two chosen days, the store's colour between. */
+  [data-slot="calendar"] {
+    :is([data-range-start="true"], [data-range-end="true"], [data-selected-single="true"]) {
+      background: var(--foreground);
+      color: var(--background);
+      font-weight: 700;
+      border-radius: 0;
+    }
+    [data-range-middle="true"]:not([data-range-start="true"], [data-range-end="true"]) {
+      background: color-mix(in oklab, var(--primary) 26%, var(--background));
+    }
+    /* One plain size and ink: the shared button dims what it wraps. */
+    button[data-day] {
+      font-size: var(--size-m);
+      line-height: 1;
+    }
+    button[data-day] > span {
+      font-size: inherit;
+      opacity: 1;
+    }
+    .rdp-day:not(.rdp-disabled, .rdp-selected, .rdp-outside) button[data-day] {
+      color: var(--foreground);
+    }
+    .rdp-weekday {
+      font-size: var(--size-s);
+    }
+    .rdp-dropdown_root {
+      border-color: transparent;
+    }
+    .rdp-caption_label {
+      font-size: var(--size-m);
+      font-weight: 600;
+    }
+  }
+
+  :is([data-slot="dialog-backdrop"], [data-slot="drawer-backdrop"]) {
+    background: rgb(0 0 0 / 0.55);
+    backdrop-filter: none;
+  }
+
+  /* The close button is a plain cross, as in the header. */
+  :is([data-slot="dialog-popup"], [data-slot="drawer-popup"]) > [data-slot="button"] {
+    background: transparent;
+    color: var(--foreground);
+  }
+
+  /* A phone on its side: header, list and totals scroll as one. */
+  @media (max-height: 500px) and (max-width: 1023px) {
+    [data-slot="drawer-popup"] {
+      overflow-y: auto;
+      > * {
+        flex: none;
+      }
+      > :has([data-slot="drawer-panel"]) {
+        height: auto;
+      }
+    }
+  }
+
+  /* While a field is typed in, the keyboard takes the bottom edge: the product
+     bar goes, a form's bar waits at the end of the form. */
+  @media (max-width: 1023px) and (pointer: coarse) {
+    &:has(
+        :is(input:not([type="checkbox"], [type="radio"]), textarea):focus:not(
+            [data-slot="action-bar"] *
+          )
+      )
+      [data-slot="action-bar"] {
+      &[data-placement="sticky"] {
+        position: static;
+      }
+      &[data-placement="fixed"] {
+        display: none;
+      }
+    }
+  }
+
+  /* Sheets from the bottom edge keep a soft top on phones. */
+  @media (max-width: 639px) {
+    :is([data-slot="dialog-popup"], [data-slot="drawer-popup"]) {
+      border-radius: 12px 12px 0 0;
+    }
+  }
+}
+
+/* A finger gets 44px on every control, whatever its size variant. In `base`, so
+   that a taller `min-h-*` on the control itself still wins. */
+@layer base {
+  @media (pointer: coarse) {
+    :root:has([data-storefront]) {
+      :is(
+        [data-slot="button"]:not([data-slot="calendar"] *),
+        [data-slot="chip"],
+        [data-slot="collapsible-trigger"],
+        [data-slot="input-group"] button,
+        [data-slot="input-quantity-group"] button
+      ) {
+        min-width: 44px;
+        min-height: 44px;
+      }
+      [data-slot="checkbox"]::after {
+        content: "";
+        position: absolute;
+        inset: -14px;
+      }
+      [data-slot="slider-control"] {
+        padding-block: 20px;
+      }
+    }
+  }
+}

@@ -13,6 +13,7 @@ export const CatalogLayout = ({
   totalCount,
   showSidebar,
   sidebar,
+  search,
   activeCount,
   sort,
   onSortChange,
@@ -24,36 +25,40 @@ export const CatalogLayout = ({
   totalCount: number;
   showSidebar: boolean;
   sidebar: ReactNode;
+  /** The search and the period, above the list on phones. */
+  search?: ReactNode;
   activeCount: number;
   sort: CatalogSort;
   onSortChange: (sort: CatalogSort) => void;
   activeFilters: ReactNode;
   children: ReactNode;
 }) => (
-  <StorefrontSection
-    spacing="tight"
-    className="pb-[calc(var(--space-xxl)*4/3)] sm:pb-[calc(var(--space-xxl)*2)]"
-  >
-    <div className="flex flex-col gap-xxl lg:flex-row lg:gap-[calc(var(--space-xxl)*5/3)]">
+  <StorefrontSection spacing="tight" className="pb-9 lg:pb-16">
+    {/* Phones have no search in the header row: the page carries it. */}
+    <div className="mb-xl lg:hidden">{search}</div>
+    <div className="flex flex-col gap-xxl lg:flex-row lg:gap-12">
       {showSidebar ? (
-        <aside className="hidden w-60 shrink-0 lg:sticky lg:top-20 lg:block lg:max-h-[calc(100dvh-6rem)] lg:self-start lg:overflow-y-auto">
+        <aside className="hidden w-60 shrink-0 lg:sticky lg:top-28 lg:block lg:max-h-[calc(100dvh-8rem)] lg:self-start lg:overflow-y-auto">
           {sidebar}
         </aside>
       ) : null}
-      <div className="flex min-w-0 flex-1 flex-col gap-xl sm:gap-xxl">
-        <div className="flex flex-wrap items-end justify-between gap-l">
-          <CatalogHeader title={title} count={count} />
-          <div className="flex shrink-0 items-center gap-m">
-            <CatalogFiltersDrawer
-              activeCount={activeCount}
-              resultCount={count}
-              className={cn("h-11 shrink-0 gap-s px-l sm:h-9", showSidebar && "lg:hidden")}
-            >
-              {sidebar}
-            </CatalogFiltersDrawer>
-            {totalCount > 1 ? <CatalogSortSelect value={sort} onChange={onSortChange} /> : null}
-          </div>
-        </div>
+      <div className="flex min-w-0 flex-1 flex-col gap-xl lg:gap-xxl">
+        <CatalogHeader
+          title={title}
+          count={count}
+          actions={
+            <>
+              <CatalogFiltersDrawer
+                activeCount={activeCount}
+                resultCount={count}
+                className={cn("h-11 shrink-0 gap-s px-l", showSidebar && "lg:hidden")}
+              >
+                {sidebar}
+              </CatalogFiltersDrawer>
+              {totalCount > 1 ? <CatalogSortSelect value={sort} onChange={onSortChange} /> : null}
+            </>
+          }
+        />
         {activeFilters}
         {children}
       </div>

@@ -697,12 +697,12 @@ const onlineStoreIdentityInputSchema = z.object({
   }),
 });
 
+/** Three short lines of the home page's large title. */
+export const STORE_HERO_HEADING_MAX_LENGTH = 80;
+
 const onlineStoreHomeInputSchema = z.object({
   heroImages: z.array(s3UrlSchema).max(5).optional(),
-  heroLayout: z.enum(["cover", "split"]),
-  heroAlign: z.enum(["start", "center", "end"]),
-  heroVerticalAlign: z.enum(["start", "center", "end"]),
-  catalogBrowseMode: z.enum(["products", "categories"]),
+  heroHeading: z.string().trim().max(STORE_HERO_HEADING_MAX_LENGTH).optional(),
   maxDiscountPercent: z.number().int().min(0).max(100).nullable(),
   announcement: z.object({
     enabled: z.boolean(),

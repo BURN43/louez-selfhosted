@@ -12,10 +12,9 @@ interface QuickAddButtonProps {
 }
 
 /**
- * The one-tap add of a product card: a bar floating at the bottom of the
- * card image, which clips it while it is parked. It rides up from under the
- * image on hover or keyboard focus, on the same eased overshoot the buttons
- * use, and simply stays out where there is no hover.
+ * The one-tap add of a product card: a bar at the bottom of the card image.
+ * It appears on hover or keyboard focus; touch screens get a square button
+ * in the corner instead.
  */
 export const QuickAddButton = ({ label, onClick, className }: QuickAddButtonProps) => (
   <Button
@@ -31,19 +30,18 @@ export const QuickAddButton = ({ label, onClick, className }: QuickAddButtonProp
       onClick();
     }}
     className={cn(
-      // Floating 6px inside the image frame: its 8px radius is concentric
-      // with the frame's 14px (outer radius = inner radius + gap).
-      "absolute inset-x-1 bottom-1 z-10 h-8 corner-l font-medium",
-      // Parked below the frame — its full height plus the 6px gap.
+      // Parked under the frame, which clips it. Where nothing hovers it is a
+      // square in the corner, always there and clear of the photo.
+      "absolute inset-x-1.5 bottom-1.5 z-10 h-11",
       "translate-y-[calc(100%+0.375rem)] pointer-coarse:translate-y-0",
+      "pointer-coarse:inset-x-auto pointer-coarse:end-0 pointer-coarse:bottom-0 pointer-coarse:size-11 pointer-coarse:px-0",
       // Shown on hover and on keyboard focus only: `:focus-within` would keep
       // it out after a click, once the cart drawer hands the focus back.
       "group-hover:translate-y-0 focus-visible:translate-y-0 group-has-[a:focus-visible]:translate-y-0",
-      "motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.34,1.4,0.64,1)]",
       className,
     )}
   >
-    <BagPlusIcon className="size-4" />
-    {label}
+    <BagPlusIcon className="size-4 pointer-coarse:size-5.5" />
+    <span className="pointer-coarse:sr-only">{label}</span>
   </Button>
 );

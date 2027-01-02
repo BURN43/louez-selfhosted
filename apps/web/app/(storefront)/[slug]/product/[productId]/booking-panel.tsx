@@ -188,13 +188,19 @@ export const BookingPanel = ({
     period !== null && availability.isChecking && availability.maxQuantity === undefined;
   const blockingAccessories = findBlockingRequiredAccessories(accessories, quantity);
   const blockedReason = capacity.isSelectionUnavailable
-    ? t("storefront.product.selectionUnavailable")
+    ? t(
+        period && !hasAxes
+          ? "storefront.dateSelection.availabilityUnavailable"
+          : "storefront.product.selectionUnavailable",
+      )
     : blockingAccessories.length > 0
       ? t("storefront.product.requiredAccessoryOutOfStock")
       : null;
   const ctaLabel = isFirstCheck
     ? t("storefront.product.booking.checking")
-    : t("storefront.product.addToCart");
+    : period
+      ? t("storefront.product.addToCart")
+      : t("storefront.dateSelection.choosePeriod");
   const isCtaDisabled = blockedReason !== null || isFirstCheck;
 
   // An empty cart takes the dates, so the header and the next products show
@@ -210,7 +216,7 @@ export const BookingPanel = ({
 
   const openPeriodPicker = () => {
     setIsPeriodOpen(true);
-    periodFieldRef.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+    periodFieldRef.current?.scrollIntoView({ block: "start" });
   };
 
   const handleReserve = () => {

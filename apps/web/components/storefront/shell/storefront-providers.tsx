@@ -15,6 +15,7 @@ import { CartProvider } from "@/contexts/cart-context";
 import { CatalogPeriodProvider } from "@/contexts/catalog-period-context";
 import { StoreProvider } from "@/contexts/store-context";
 import { StorefrontSearchProvider } from "@/contexts/storefront-search-context";
+import { getEffectiveReservationMode, isStripeChargeable } from "@/lib/reservation-mode";
 import type { StorefrontStore } from "@/lib/storefront/get-store-by-slug";
 import { getStorePeriodRules } from "@/lib/utils/util.store-period-rules";
 
@@ -58,6 +59,9 @@ export const StorefrontProviders = ({
       basePath={basePath}
       periodRules={getStorePeriodRules(settings)}
       deliveryAvailability={getDeliveryAvailability(settings.delivery, store)}
+      onlinePaymentEnabled={
+        getEffectiveReservationMode(store) === "payment" || isStripeChargeable(store)
+      }
     >
       <CatalogNavigationProvider>{content}</CatalogNavigationProvider>
     </StoreProvider>

@@ -1,25 +1,32 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import type { ReactNode } from "react";
 
-import { SectionHeader } from "@/components/storefront/ui/section-header";
+import { useTranslations } from "next-intl";
 
 interface CatalogHeaderProps {
   title: string;
   /** Products matching the filters; "N produits", never "disponibles" without dates. */
   count: number;
+  /** Filter and sort, on the title's line; below it when a long name takes the row. */
+  actions: ReactNode;
 }
 
-/** Page title of the catalog: the category name or "Catalogue", with the product count. */
-export const CatalogHeader = ({ title, count }: CatalogHeaderProps) => {
+/** Title row of the catalog: the category name or "Catalogue", its controls and the product count. */
+export const CatalogHeader = ({ title, count, actions }: CatalogHeaderProps) => {
   const t = useTranslations("storefront.availability");
 
   return (
-    <SectionHeader
-      level="h1"
-      title={title}
-      description={t("productCountPlural", { count })}
-      className="mb-zero sm:mb-zero"
-    />
+    <div data-slot="section-header">
+      <div className="flex flex-wrap items-center justify-between gap-x-l gap-y-m">
+        <h1 className="storefront-heading min-w-0 text-body-xxl text-balance lg:text-display-m">
+          {title}
+        </h1>
+        <div className="flex shrink-0 items-center gap-m">{actions}</div>
+      </div>
+      <p className="mt-xs text-body-m text-muted-foreground sm:text-body-l">
+        {t("productCountPlural", { count })}
+      </p>
+    </div>
   );
 };

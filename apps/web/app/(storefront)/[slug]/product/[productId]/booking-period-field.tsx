@@ -4,10 +4,6 @@ import type { SeasonalCalendarPricing } from "@/lib/utils/util.storefront-season
 
 import type { Ref } from "react";
 
-import { useTranslations } from "next-intl";
-
-import { Label } from "@louez/ui";
-
 import type { RentalPeriodValue } from "@/components/storefront/date-picker/core/types";
 import { RentalPeriodPicker } from "@/components/storefront/date-picker/rental-period-picker";
 
@@ -41,11 +37,8 @@ export const BookingPeriodField = ({
   productId,
   ref,
 }: BookingPeriodFieldProps) => {
-  const t = useTranslations("storefront.product");
-
   return (
-    <div data-demo-target="product-period" ref={ref} className="flex scroll-mt-24 flex-col gap-s">
-      <Label className="text-body-m font-medium">{t("booking.dates")}</Label>
+    <div data-demo-target="product-period" ref={ref} className="scroll-mt-24">
       <RentalPeriodPicker
         seasonalPricing={seasonalPricing}
         layout="inline"

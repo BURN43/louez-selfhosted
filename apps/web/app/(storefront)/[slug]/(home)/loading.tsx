@@ -1,56 +1,43 @@
 import { Skeleton } from "@louez/ui";
 
-import { ProductGridSkeleton } from "@/components/storefront/product/product-grid-skeleton";
+import { STOREFRONT_CONTAINER_CLASS_NAME } from "@/components/storefront/ui/storefront-container.constants";
 import { StorefrontSection } from "@/components/storefront/ui/storefront-section";
+import { cn } from "@louez/utils";
 
-/** Same bands as the page: hero, inventory, reassurance line, location. */
+/** Same bands as the page: title, photo and button, category tiles, one product. */
 const StoreLoading = () => (
   <div aria-busy="true" aria-hidden="true">
-    <section className="-mt-14 flex min-h-[70svh] items-end bg-muted md:-mt-16">
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-xxl px-xl [--hero-header-clearance:calc(var(--space-xxl)*4)] pt-(--hero-header-clearance) pb-[calc(var(--space-xxl)*4/3)] sm:px-xxl sm:pb-[calc(var(--space-xxl)*2)] lg:px-[calc(var(--space-xxl)*4/3)]">
-        <div className="flex max-w-3xl flex-col gap-l">
-          <div className="flex gap-m">
-            <Skeleton className="h-8 w-28 corner-full" />
-            <Skeleton className="h-8 w-16 corner-full" />
-          </div>
-          <Skeleton className="h-8 w-64 sm:h-9 sm:w-80" />
-          <Skeleton className="h-5 w-72 max-w-full" />
-        </div>
-        <Skeleton className="h-40 w-full max-w-2xl corner-xl" />
+    <div
+      className={cn(
+        STOREFRONT_CONTAINER_CLASS_NAME,
+        "flex flex-col lg:grid lg:h-145 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:grid-rows-[1fr_auto_auto_1fr] lg:gap-x-6",
+      )}
+    >
+      <div className="flex flex-col gap-s pt-m lg:row-start-2 lg:gap-m lg:pt-zero">
+        <Skeleton className="h-8 w-full lg:h-16" />
+        <Skeleton className="h-8 w-1/2 lg:h-16" />
+        <Skeleton className="mt-l hidden h-6 w-2/3 lg:block" />
       </div>
-    </section>
+      <Skeleton className="-mx-xl mt-m h-[min(54vw,15rem)] lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:-me-12 lg:ms-zero lg:mt-zero lg:h-full" />
+      <Skeleton className="mt-s h-14 corner-s lg:row-start-3 lg:mt-7 lg:h-16" />
+    </div>
 
-    <StorefrontSection>
-      <div className="mb-xl flex items-end justify-between sm:mb-xxl">
-        <Skeleton className="h-7 w-40" />
-        <Skeleton className="h-5 w-16" />
-      </div>
-      <ProductGridSkeleton />
+    <StorefrontSection
+      spacing="none"
+      className="pt-5 lg:pt-4"
+      contentClassName="grid grid-cols-2 gap-2.5 lg:gap-4"
+    >
+      {[0, 1].map((tile) => (
+        <Skeleton key={tile} className="h-46 lg:h-118" />
+      ))}
     </StorefrontSection>
 
-    <StorefrontSection spacing="tight">
-      <div className="flex flex-wrap justify-center gap-xxl">
-        {Array.from({ length: 3 }, (_, index) => (
-          <Skeleton key={index} className="h-5 w-36" />
-        ))}
-      </div>
-    </StorefrontSection>
-
-    <StorefrontSection>
-      <Skeleton className="mb-xl h-7 w-32 sm:mb-xxl" />
-      <div className="grid gap-xxl lg:grid-cols-2 lg:gap-[calc(var(--space-xxl)*4/3)]">
-        <div className="flex flex-col gap-m">
-          {Array.from({ length: 3 }, (_, index) => (
-            <div key={index} className="flex items-center gap-l py-s">
-              <Skeleton className="size-11 corner-full" />
-              <div className="flex flex-col gap-s">
-                <Skeleton className="h-3 w-16" />
-                <Skeleton className="h-4 w-40" />
-              </div>
-            </div>
-          ))}
-        </div>
-        <Skeleton className="h-64 corner-xl sm:h-80" />
+    <StorefrontSection contentClassName="grid gap-l lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-x-14">
+      <Skeleton className="aspect-3/2 w-full" />
+      <div className="flex flex-col gap-l">
+        <Skeleton className="h-8 w-3/4 lg:h-11" />
+        <Skeleton className="h-8 w-1/3 lg:h-11" />
+        <Skeleton className="h-14 w-full corner-s lg:h-16" />
       </div>
     </StorefrontSection>
   </div>

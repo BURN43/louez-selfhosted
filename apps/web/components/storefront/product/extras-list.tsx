@@ -1,9 +1,9 @@
 "use client";
 
-import { CircleHelp } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-import { Badge, Tooltip, TooltipPopup, TooltipTrigger } from "@louez/ui";
+import { Badge } from "@louez/ui";
+import { HelpTip } from "@/components/storefront/ui/help-tip";
 import { isFixedPriceProduct, pricingModeToMinutes } from "@louez/utils";
 
 import { ProductImage } from "@/components/product/product-image";
@@ -77,15 +77,7 @@ export const ExtrasList = ({ accessories, quantity, showHeading = true }: Extras
                   {accessory.name}
                   {units > 1 ? <span className="text-muted-foreground"> ×{units}</span> : null}
                 </span>
-                <Tooltip>
-                  <TooltipTrigger
-                    aria-label={t("booking.requiredHelp")}
-                    className="inline-flex size-6 shrink-0 items-center justify-center corner-full text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    <CircleHelp aria-hidden="true" className="size-3.5" />
-                  </TooltipTrigger>
-                  <TooltipPopup className="max-w-64">{t("booking.requiredHelp")}</TooltipPopup>
-                </Tooltip>
+                <HelpTip label={t("booking.requiredHelp")}>{t("booking.requiredHelp")}</HelpTip>
               </span>
               {isShort ? (
                 <Badge variant="failed">{t("booking.shortage")}</Badge>

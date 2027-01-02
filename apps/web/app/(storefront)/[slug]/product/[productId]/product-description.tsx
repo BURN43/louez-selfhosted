@@ -1,7 +1,6 @@
 import { useTranslations } from "next-intl";
 
 import { RichTextHtml } from "@/components/storefront/ui/rich-text-html";
-import { SectionHeader } from "@/components/storefront/ui/section-header";
 
 import { hasRichTextContent } from "@louez/utils";
 
@@ -21,12 +20,9 @@ export const ProductDescription = ({ html, className }: ProductDescriptionProps)
 
   return (
     <section aria-labelledby="product-description" className={className}>
-      <SectionHeader
-        id="product-description"
-        level="h2"
-        title={t("description")}
-        className="mb-l"
-      />
+      <h2 id="product-description" className="sr-only">
+        {t("description")}
+      </h2>
       <RichTextHtml
         safeHtml={html}
         size="base"

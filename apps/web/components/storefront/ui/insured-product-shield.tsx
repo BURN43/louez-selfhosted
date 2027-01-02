@@ -2,7 +2,7 @@
 
 import { ShieldCheck } from "lucide-react";
 
-import { Tooltip, TooltipPopup, TooltipTrigger } from "@louez/ui";
+import { HelpTip } from "@/components/storefront/ui/help-tip";
 import { cn } from "@louez/utils";
 
 interface InsuredProductShieldProps {
@@ -19,20 +19,11 @@ export const InsuredProductShield = ({
   applied = true,
   className,
 }: InsuredProductShieldProps) => (
-  <Tooltip>
-    <TooltipTrigger
-      type="button"
-      aria-label={label}
-      className={cn(
-        "inline-flex size-6 shrink-0 items-center justify-center",
-        "corner-full",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-        applied ? "text-success" : "text-muted-foreground",
-        className,
-      )}
-    >
-      <ShieldCheck aria-hidden="true" className="size-3.5" />
-    </TooltipTrigger>
-    <TooltipPopup className="max-w-64">{label}</TooltipPopup>
-  </Tooltip>
+  <HelpTip
+    className={cn(applied ? "text-success" : "text-muted-foreground", className)}
+    icon={<ShieldCheck aria-hidden="true" className="size-4" />}
+    label={label}
+  >
+    {label}
+  </HelpTip>
 );

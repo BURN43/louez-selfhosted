@@ -1120,11 +1120,15 @@
           "title": "页面部分",
           "description": "主页的可选块，位于目录之后。",
           "reassurance": "放心线",
-          "reassuranceDescription": "在搜索栏下方显示：确认、安全支付、取货或配送。",
+          "reassuranceDescription": "在地址旁显示：确认、安全支付、取货或配送。",
           "reviews": "谷歌评论",
-          "reviewsDescription": "设置评论助推器后，标题和评论部分中的评级。",
+          "reviewsDescription": "设置评论助推器后，在地址旁和评论部分显示评级。",
           "map": "地址和地图",
           "mapDescription": "在哪里领取设备以及您的联系渠道。"
+        },
+        "heroHeading": {
+          "label": "标题",
+          "help": "首页的大标题。留空时将根据您的分类或店铺名称生成。"
         }
       },
       "contact": {
@@ -5672,38 +5676,9 @@
           "title": "主页",
           "description": "客户登陆的标题：照片、布局、文本位置。"
         },
-        "heroLayout": {
-          "title": "布局",
-          "description": "照片和文本如何共享标题。",
-          "cover": "照片背后",
-          "coverDescription": "命名并搜索全角照片。",
-          "split": "旁边的照片",
-          "splitDescription": "纯色背景上的文字，旁边镶有照片。"
-        },
-        "heroAlign": {
-          "title": "文字位置",
-          "topStart": "左上",
-          "topCenter": "顶部中心",
-          "topEnd": "右上",
-          "middleStart": "中左",
-          "middleCenter": "中心",
-          "middleEnd": "中右",
-          "bottomStart": "左下角",
-          "bottomCenter": "底部中心",
-          "bottomEnd": "右下角",
-          "hint": "如果没有照片，文本始终居中。"
-        },
         "catalog": {
           "title": "目录",
           "description": "客户在标题后看到的内容。"
-        },
-        "catalogBrowseMode": {
-          "title": "目录展示",
-          "description": "选择客户在选择日期后首先看到的内容。",
-          "products": "所有产品",
-          "productsDescription": "客户可以立即看到完整的产品列表。",
-          "categories": "按类别",
-          "categoriesDescription": "客户首先选择一个类别（带有图像），然后查看其产品。"
         },
         "maxDiscount": {
           "title": "限时折扣显示",
@@ -9503,7 +9478,12 @@
       "nextImage": "下一张照片",
       "goToImage": "{count} 的照片 {index}",
       "seeReviews": "查看 Google 评论 · {rating}（满分 5 分）",
-      "freeCancellation": "免费取消"
+      "freeCancellation": "免费取消",
+      "headingOne": "{item}租赁",
+      "headingTwo": "{first}与{second}租赁",
+      "headingStore": "在 {store} 租赁",
+      "lineRequest": "选择租期，在线提交申请。",
+      "linePayment": "选择租期，在线预订。"
     },
     "home": {
       "ourCategories": "我们的类别",
@@ -9749,7 +9729,8 @@
         "proratedPrice": "按比例分配的价格",
         "pickupDayUnbilled": "{time} 之后取货：取货当天不计费。",
         "depositNotCharged": "持卡，未扣费",
-        "includedWithRental": "包含在本次租赁中"
+        "includedWithRental": "包含在本次租赁中",
+        "freeForPeriod": "该租期可租"
       },
       "askForQuote": "申请报价",
       "acceptedPaymentMethods": "支持的支付方式",
@@ -9762,7 +9743,8 @@
         "selectedCount": "{count, plural, other {已选择 # 件配件}}",
         "edit": "修改"
       },
-      "securePaymentLabel": "安全支付"
+      "securePaymentLabel": "安全支付",
+      "perUnit": "/ {period}"
     },
     "quickAdd": {
       "chooseDates": "选择您的日期",
@@ -9855,7 +9837,10 @@
       "applyDates": "申请日期",
       "timezoneNotice": "时间显示为{city}时间",
       "chooseDates": "选择您的日期",
-      "validate": "确认"
+      "validate": "确认",
+      "choosePeriod": "选择租期",
+      "chooseDate": "选择日期",
+      "showAvailable": "查看可租商品"
     },
     "availability": {
       "title": "可用产品",
@@ -9865,7 +9850,6 @@
         "title": "按类别浏览",
         "allProductsDescription": "查看适合您日期的所有内容",
         "others": "其他",
-        "othersDescription": "没有类别的产品",
         "backToCategories": "类别",
         "availableCount": "{count,plural,one{# 可用} other{# 可用} =0{无可用}}"
       },
@@ -9929,7 +9913,7 @@
       "emptyDescription": "从目录添加产品",
       "period": "租赁期限",
       "itemsPlural": "{count,plural,one{# 项目} other{# 项目}}",
-      "continueShopping": "继续购物",
+      "continueShopping": "继续选择租赁商品",
       "viewCatalog": "查看目录",
       "item": "项目",
       "quantity": "数量",
@@ -9982,7 +9966,11 @@
       "depositHold": "未收取押金",
       "checking": "正在检查可用性...",
       "checkoutBlocked": "在继续之前更新不可用的项目。",
-      "free": "免费"
+      "free": "免费",
+      "rental": "租金",
+      "rentalTotal": "租金合计",
+      "depositRefunded": "押金，可退还",
+      "next": "继续"
     },
     "checkout": {
       "title": "完成我的预订",
@@ -10283,7 +10271,8 @@
         "rateLimited": "尝试次数过多：请几分钟后再试。您可以立即预订。"
       },
       "googleRating": "Google 评分 {rating}/5",
-      "googleRatingWithCount": "Google 评分 {rating}/5 · {count} 条评价"
+      "googleRatingWithCount": "Google 评分 {rating}/5 · {count} 条评价",
+      "requestNotice": "我们会审核您的请求，并通过电子邮件确认。"
     },
     "confirmation": {
       "title": "预订已确认！",
@@ -10297,7 +10286,7 @@
       "from": "来自 {date}",
       "to": "至 {date}",
       "emailConfirmation": "确认邮件",
-      "confirmationSentTo": "确认信息已发送至",
+      "confirmationSentTo": "电子邮件已发送至",
       "subtotalLabel": "小计",
       "depositLabel": "押金",
       "totalLabel": "总计",
@@ -10322,7 +10311,8 @@
       "returnAddressLabel": "归还地址",
       "discountLabel": "促销折扣",
       "stepRequest3Delivery": "如获接受，设备将在预定日期送达",
-      "stepPayment2Delivery": "设备将在开始日期送达"
+      "stepPayment2Delivery": "设备将在开始日期送达",
+      "payAtHandover": "您只需在{method, select, delivery {送货时} other {取货时}}付款，无需在线支付。"
     },
     "pay": {
       "subtitle": "预订#{number}",

@@ -1120,11 +1120,15 @@
           "title": "Page sections",
           "description": "The optional blocks of the home page, after the catalog.",
           "reassurance": "Reassurance line",
-          "reassuranceDescription": "Confirmation, secure payment, pickup or delivery, under the search.",
+          "reassuranceDescription": "Confirmation, secure payment, pickup or delivery, beside the address.",
           "reviews": "Google reviews",
-          "reviewsDescription": "The rating in the header and the reviews section, once the Review booster is set up.",
+          "reviewsDescription": "The rating beside the address and the reviews section, once the Review booster is set up.",
           "map": "Address and map",
           "mapDescription": "Where to pick up the equipment, with your contact channels."
+        },
+        "heroHeading": {
+          "label": "Heading",
+          "help": "The large line on the home page. Left empty, it is made from your categories or the store name."
         }
       },
       "contact": {
@@ -5673,38 +5677,9 @@
           "title": "Home page",
           "description": "The header your customers land on: photos, layout, text position."
         },
-        "heroLayout": {
-          "title": "Layout",
-          "description": "How photos and text share the header.",
-          "cover": "Photo behind",
-          "coverDescription": "Name and search over full-width photos.",
-          "split": "Photo beside",
-          "splitDescription": "Text on a plain background, the photo framed next to it."
-        },
-        "heroAlign": {
-          "title": "Text position",
-          "topStart": "Top left",
-          "topCenter": "Top centre",
-          "topEnd": "Top right",
-          "middleStart": "Middle left",
-          "middleCenter": "Centre",
-          "middleEnd": "Middle right",
-          "bottomStart": "Bottom left",
-          "bottomCenter": "Bottom centre",
-          "bottomEnd": "Bottom right",
-          "hint": "Without a photo, the text is always centred."
-        },
         "catalog": {
           "title": "Catalog",
           "description": "What customers see after the header."
-        },
-        "catalogBrowseMode": {
-          "title": "Catalog display",
-          "description": "Choose what customers see first after selecting their dates.",
-          "products": "All products",
-          "productsDescription": "Customers see the full product list right away.",
-          "categories": "By category",
-          "categoriesDescription": "Customers choose a category first (with an image), then see its products."
         },
         "maxDiscount": {
           "title": "Limit discount display",
@@ -9503,7 +9478,12 @@
       "nextImage": "Next photo",
       "goToImage": "Photo {index} of {count}",
       "seeReviews": "See Google reviews · {rating} out of 5",
-      "freeCancellation": "Free cancellation"
+      "freeCancellation": "Free cancellation",
+      "headingOne": "Rent {item}",
+      "headingTwo": "Rent {first} and {second}",
+      "headingStore": "Rent from {store}",
+      "lineRequest": "Choose your dates and send a request online.",
+      "linePayment": "Choose your dates and book online."
     },
     "home": {
       "ourCategories": "Our categories",
@@ -9749,7 +9729,8 @@
         "proratedPrice": "Prorated price",
         "pickupDayUnbilled": "Pickup from {time}: pickup day not billed.",
         "depositNotCharged": "Card hold, not charged",
-        "includedWithRental": "Included with this rental"
+        "includedWithRental": "Included with this rental",
+        "freeForPeriod": "Available for these dates"
       },
       "askForQuote": "Ask for a quote",
       "acceptedPaymentMethods": "Accepted payment methods",
@@ -9762,7 +9743,8 @@
         "selectedCount": "{count, plural, one {# accessory selected} other {# accessories selected}}",
         "edit": "Edit"
       },
-      "securePaymentLabel": "Secure payment"
+      "securePaymentLabel": "Secure payment",
+      "perUnit": "per {period}"
     },
     "quickAdd": {
       "chooseDates": "Choose your dates",
@@ -9855,7 +9837,10 @@
       "applyDates": "Apply dates",
       "timezoneNotice": "Times shown in {city} time",
       "chooseDates": "Pick your dates",
-      "validate": "Confirm"
+      "validate": "Confirm",
+      "choosePeriod": "Choose dates",
+      "chooseDate": "Choose a date",
+      "showAvailable": "Show what's available"
     },
     "availability": {
       "title": "Available products",
@@ -9865,7 +9850,6 @@
         "title": "Browse by category",
         "allProductsDescription": "See everything available for your dates",
         "others": "Others",
-        "othersDescription": "Products without a category",
         "backToCategories": "Categories",
         "availableCount": "{count, plural, =0 {None available} one {# available} other {# available}}"
       },
@@ -9929,7 +9913,7 @@
       "emptyDescription": "Add products from the catalog",
       "period": "Rental period",
       "itemsPlural": "{count, plural, one {# item} other {# items}}",
-      "continueShopping": "Continue shopping",
+      "continueShopping": "Rent more items",
       "viewCatalog": "View catalog",
       "item": "Item",
       "quantity": "Qty",
@@ -9982,7 +9966,11 @@
       "depositHold": "deposit not charged",
       "checking": "Checking availability…",
       "checkoutBlocked": "Update unavailable items before continuing.",
-      "free": "Free"
+      "free": "Free",
+      "rental": "Rental",
+      "rentalTotal": "Rental total",
+      "depositRefunded": "Deposit, refunded",
+      "next": "Continue"
     },
     "checkout": {
       "title": "Complete my reservation",
@@ -10283,7 +10271,8 @@
         "rateLimited": "Too many tries: try again in a few minutes. You can book right away."
       },
       "googleRating": "{rating}/5 on Google",
-      "googleRatingWithCount": "{rating}/5 on Google · {count} reviews"
+      "googleRatingWithCount": "{rating}/5 on Google · {count} reviews",
+      "requestNotice": "We check your request and confirm it by email."
     },
     "confirmation": {
       "title": "Reservation confirmed!",
@@ -10297,7 +10286,7 @@
       "from": "From {date}",
       "to": "to {date}",
       "emailConfirmation": "Confirmation email",
-      "confirmationSentTo": "Confirmation sent to",
+      "confirmationSentTo": "Email sent to",
       "subtotalLabel": "Subtotal",
       "depositLabel": "Deposit",
       "totalLabel": "Total",
@@ -10322,7 +10311,8 @@
       "returnAddressLabel": "Return address",
       "discountLabel": "Promo discount",
       "stepRequest3Delivery": "If accepted, the equipment will be delivered to you on the scheduled date",
-      "stepPayment2Delivery": "The equipment will be delivered to you on the start date"
+      "stepPayment2Delivery": "The equipment will be delivered to you on the start date",
+      "payAtHandover": "You only pay {method, select, delivery {on delivery} other {on pickup}}, not online."
     },
     "pay": {
       "subtitle": "Reservation #{number}",

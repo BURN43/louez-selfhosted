@@ -88,12 +88,11 @@ export const CatalogCategoryList = ({
               onClick={() => onSelect(row.id)}
               className={cn(
                 "flex w-full items-center justify-between gap-l",
-                "corner-s px-l py-l",
+                "min-h-11 corner-s px-m py-m",
                 "text-left text-body-m",
                 "transition-colors",
-                "lg:py-m",
                 "hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background",
-                row.isSelected ? "bg-muted font-medium text-foreground" : "text-muted-foreground",
+                row.isSelected ? "bg-muted font-heavy text-foreground" : "text-foreground",
                 isExhausted && !row.isSelected && "opacity-60",
               )}
             >

@@ -1120,11 +1120,15 @@
           "title": "ページセクション",
           "description": "ホームページのカタログの後のオプションのブロック。",
           "reassurance": "安心ライン",
-          "reassuranceDescription": "確認、安全な支払い、受け取りまたは配達を検索欄の下に表示します。",
+          "reassuranceDescription": "確認、安全な支払い、受け取りまたは配達を住所の近くに表示します。",
           "reviews": "Googleのレビュー",
-          "reviewsDescription": "レビュー ブースターが設定されると、ヘッダーとレビュー セクションの評価が表示されます。",
+          "reviewsDescription": "レビュー ブースターが設定されると、住所の近くとレビュー セクションに評価が表示されます。",
           "map": "住所と地図",
           "mapDescription": "機器を受け取る場所と連絡先。"
+        },
+        "heroHeading": {
+          "label": "見出し",
+          "help": "トップページの大きな一行です。空欄の場合は、カテゴリーまたは店舗名から作成されます。"
         }
       },
       "contact": {
@@ -5672,38 +5676,9 @@
           "title": "ホームページ",
           "description": "顧客がアクセスするヘッダー: 写真、レイアウト、テキストの位置。"
         },
-        "heroLayout": {
-          "title": "レイアウト",
-          "description": "写真とテキストがヘッダーを共有する方法。",
-          "cover": "後ろの写真",
-          "coverDescription": "全幅の写真に名前を付けて検索します。",
-          "split": "横の写真",
-          "splitDescription": "無地の背景にテキストが表示され、その隣に写真が額装されています。"
-        },
-        "heroAlign": {
-          "title": "テキストの位置",
-          "topStart": "左上",
-          "topCenter": "中央上部",
-          "topEnd": "右上",
-          "middleStart": "中段左",
-          "middleCenter": "センター",
-          "middleEnd": "中右",
-          "bottomStart": "左下",
-          "bottomCenter": "中央下",
-          "bottomEnd": "右下",
-          "hint": "写真がない場合、テキストは常に中央に表示されます。"
-        },
         "catalog": {
           "title": "カタログ",
           "description": "ヘッダーの後に顧客が目にするもの。"
-        },
-        "catalogBrowseMode": {
-          "title": "カタログ表示",
-          "description": "顧客が日付を選択した後、最初に表示される内容を選択します。",
-          "products": "すべての製品",
-          "productsDescription": "顧客はすぐに完全な製品リストを確認できます。",
-          "categories": "カテゴリ別",
-          "categoriesDescription": "顧客は最初にカテゴリ (画像付き) を選択し、次にその製品を表示します。"
         },
         "maxDiscount": {
           "title": "限度額割引表示",
@@ -9503,7 +9478,12 @@
       "nextImage": "次の写真",
       "goToImage": "写真 {index} の {count}",
       "seeReviews": "Google レビューを見る · {rating} (5 点中)",
-      "freeCancellation": "キャンセル無料"
+      "freeCancellation": "キャンセル無料",
+      "headingOne": "{item}のレンタル",
+      "headingTwo": "{first}と{second}のレンタル",
+      "headingStore": "{store}でレンタル",
+      "lineRequest": "期間を選んで、オンラインでお申し込みください。",
+      "linePayment": "期間を選んで、オンラインでご予約ください。"
     },
     "home": {
       "ourCategories": "私たちのカテゴリー",
@@ -9749,7 +9729,8 @@
         "proratedPrice": "日割り価格",
         "pickupDayUnbilled": "{time} 以降の受け取り：受け取り日は請求されません。",
         "depositNotCharged": "カード保留、チャージなし",
-        "includedWithRental": "このレンタルに含まれています"
+        "includedWithRental": "このレンタルに含まれています",
+        "freeForPeriod": "この期間は利用できます"
       },
       "askForQuote": "見積もりを依頼",
       "acceptedPaymentMethods": "ご利用可能な決済方法",
@@ -9762,7 +9743,8 @@
         "selectedCount": "{count, plural, other {#点のアクセサリーを選択中}}",
         "edit": "変更"
       },
-      "securePaymentLabel": "安全な決済"
+      "securePaymentLabel": "安全な決済",
+      "perUnit": "/ {period}"
     },
     "quickAdd": {
       "chooseDates": "日付を選択してください",
@@ -9855,7 +9837,10 @@
       "applyDates": "申請日",
       "timezoneNotice": "時間は{city}時間で表示されます",
       "chooseDates": "日付を選択してください",
-      "validate": "確認する"
+      "validate": "確認する",
+      "choosePeriod": "期間を選ぶ",
+      "chooseDate": "日付を選ぶ",
+      "showAvailable": "空きのある商品を見る"
     },
     "availability": {
       "title": "利用可能な製品",
@@ -9865,7 +9850,6 @@
         "title": "カテゴリ別に閲覧する",
         "allProductsDescription": "あなたの日付に利用可能なものをすべて表示",
         "others": "その他",
-        "othersDescription": "カテゴリのない商品",
         "backToCategories": "カテゴリー",
         "availableCount": "{count,plural,one{# 利用可能} other{# 利用可能} =0{利用可能なものはありません}}"
       },
@@ -9929,7 +9913,7 @@
       "emptyDescription": "カタログから商品を追加する",
       "period": "レンタル期間",
       "itemsPlural": "{count,plural,one{# アイテム} other{# アイテム}}",
-      "continueShopping": "買い物を続ける",
+      "continueShopping": "ほかの商品もレンタルする",
       "viewCatalog": "カタログを見る",
       "item": "アイテム",
       "quantity": "数量",
@@ -9982,7 +9966,11 @@
       "depositHold": "デポジットが請求されない",
       "checking": "空き状況を確認中…",
       "checkoutBlocked": "続行する前に、使用できないアイテムを更新してください。",
-      "free": "無料"
+      "free": "無料",
+      "rental": "レンタル料",
+      "rentalTotal": "レンタル料合計",
+      "depositRefunded": "保証金（返金されます）",
+      "next": "次へ"
     },
     "checkout": {
       "title": "予約を完了してください",
@@ -10283,7 +10271,8 @@
         "rateLimited": "試行回数が多すぎます。数分後にもう一度お試しください。予約はすぐにできます。"
       },
       "googleRating": "Google評価 {rating}/5",
-      "googleRatingWithCount": "Google評価 {rating}/5 · {count}件のレビュー"
+      "googleRatingWithCount": "Google評価 {rating}/5 · {count}件のレビュー",
+      "requestNotice": "ご依頼内容を確認し、メールでご連絡します。"
     },
     "confirmation": {
       "title": "予約確定しました！",
@@ -10297,7 +10286,7 @@
       "from": "{date}から",
       "to": "{date}まで",
       "emailConfirmation": "確認メール",
-      "confirmationSentTo": "確認の送信先",
+      "confirmationSentTo": "メールの送信先",
       "subtotalLabel": "小計",
       "depositLabel": "保証金",
       "totalLabel": "合計",
@@ -10322,7 +10311,8 @@
       "returnAddressLabel": "返送先住所",
       "discountLabel": "プロモーション割引",
       "stepRequest3Delivery": "承認された場合、機材は予定日にお届けします",
-      "stepPayment2Delivery": "機材は開始日にお届けします"
+      "stepPayment2Delivery": "機材は開始日にお届けします",
+      "payAtHandover": "お支払いは{method, select, delivery {配達時} other {受け取り時}}です。オンラインでの支払いはありません。"
     },
     "pay": {
       "subtitle": "予約番号 #{number}",

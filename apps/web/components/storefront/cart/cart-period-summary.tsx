@@ -1,13 +1,13 @@
 "use client";
 
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 
 import { cn } from "@louez/utils";
 
+import { DateTimeField } from "@/components/storefront/date-picker/date-time-field";
 import type { CartPeriod } from "@/contexts/cart-context";
 import { useStoreTimezone } from "@/contexts/store-context";
 import { formatDetailedDuration } from "@/lib/utils/duration";
-import { formatRentalPeriod } from "@/lib/utils/store-date";
 
 interface CartPeriodSummaryProps {
   period: CartPeriod | null;
@@ -23,8 +23,8 @@ const toPeriodValue = (period: CartPeriod): { start: Date; end: Date } | null =>
 };
 
 /**
- * The cart's rental period, stated rather than offered: the dates on one
- * side, how long they add up to on the other. The period is picked in the
+ * The cart's rental period, stated rather than offered: the two dates as the
+ * period fields show them, how long they add up to under them. The period is picked in the
  * catalogue and on the product page, so a control here would be a third
  * entry point for something the cart only reports. Nothing is rendered
  * without a period. When the pickup day is not billed, the length is the
@@ -32,7 +32,6 @@ const toPeriodValue = (period: CartPeriod): { start: Date; end: Date } | null =>
  */
 export const CartPeriodSummary = ({ period, billedDays, className }: CartPeriodSummaryProps) => {
   const t = useTranslations("storefront.dateSelection");
-  const locale = useLocale();
   const timezone = useStoreTimezone();
   const value = period ? toPeriodValue(period) : null;
 
@@ -49,20 +48,20 @@ export const CartPeriodSummary = ({ period, billedDays, className }: CartPeriodS
       });
 
   return (
-    <div
-      className={cn(
-        "flex flex-wrap items-baseline justify-between gap-x-l gap-y-xs",
-        "corner-xl px-xl py-l",
-        "text-body-m",
-        "bg-muted",
-        className,
-      )}
-      data-slot="cart-period-summary"
-    >
-      <span className="min-w-0 font-medium">
-        {formatRentalPeriod(value.start, value.end, { timezone, locale, style: "long" })}
-      </span>
-      <span className="shrink-0 text-muted-foreground">{duration}</span>
+    <div className={cn("flex flex-col gap-m", className)} data-slot="cart-period-summary">
+      <div className="grid grid-cols-2 divide-x divide-input corner-m edge-s border-input">
+        {(["start", "end"] as const).map((field) => (
+          <DateTimeField
+            key={field}
+            label={t(field === "start" ? "startLabel" : "endLabel")}
+            value={value[field]}
+            placeholder=""
+            timezone={timezone}
+            className="px-l py-m"
+          />
+        ))}
+      </div>
+      <p className="text-body-m text-muted-foreground">{duration}</p>
     </div>
   );
 };

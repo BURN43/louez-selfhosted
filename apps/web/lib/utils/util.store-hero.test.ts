@@ -1,52 +1,27 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { resolveStoreHeroPresentation } from "./util.store-hero";
+import { resolveStoreHeroHeading } from "./util.store-hero";
 
-test("a store that never chose gets the photo beside, text on the right, vertically centred", () => {
-  assert.deepEqual(resolveStoreHeroPresentation({ theme: null, imageCount: 2 }), {
-    shape: "split",
-    align: "end",
-    verticalAlign: "center",
-    textOnPhoto: false,
+const resolve = (categoryNames: string[], heroHeading?: string) =>
+  resolveStoreHeroHeading({ heroHeading, storeName: "Shop", categoryNames });
+
+test("the store's own title wins, blanks aside", () => {
+  assert.deepEqual(resolve(["Bikes"], "  Ride today "), { kind: "custom", text: "Ride today" });
+  assert.equal(resolve(["Bikes"], "   ").kind, "headingOne");
+});
+
+test("without one, one or two categories make the title", () => {
+  assert.deepEqual(resolve(["Bikes"]), { kind: "headingOne", values: { item: "Bikes" } });
+  assert.deepEqual(resolve(["Bikes", "Tents"]), {
+    kind: "headingTwo",
+    values: { first: "Bikes", second: "Tents" },
   });
 });
 
-test("the cover layout keeps the chosen position", () => {
-  assert.deepEqual(
-    resolveStoreHeroPresentation({
-      theme: { heroLayout: "cover", heroAlign: "end", heroVerticalAlign: "start" },
-      imageCount: 1,
-    }),
-    { shape: "cover", align: "end", verticalAlign: "start", textOnPhoto: true },
-  );
-});
-
-test("without a photo both layouts collapse to the centred band", () => {
-  for (const heroLayout of ["cover", "split"] as const) {
-    assert.deepEqual(
-      resolveStoreHeroPresentation({
-        theme: { heroLayout, heroAlign: "start", heroVerticalAlign: "start" },
-        imageCount: 0,
-      }),
-      { shape: "band", align: "center", verticalAlign: "center", textOnPhoto: false },
-    );
-  }
-});
-
-test("the split layout has no horizontal centre: it reads as start, the vertical position stays", () => {
-  assert.deepEqual(
-    resolveStoreHeroPresentation({
-      theme: { heroLayout: "split", heroAlign: "center", heroVerticalAlign: "start" },
-      imageCount: 3,
-    }),
-    { shape: "split", align: "start", verticalAlign: "start", textOnPhoto: false },
-  );
-  assert.equal(
-    resolveStoreHeroPresentation({
-      theme: { heroLayout: "split", heroAlign: "end" },
-      imageCount: 3,
-    }).align,
-    "end",
-  );
+test("none, many or long categories fall back to the store's name", () => {
+  const fallback = { kind: "headingStore", values: { store: "Shop" } };
+  assert.deepEqual(resolve([]), fallback);
+  assert.deepEqual(resolve(["A", "B", "C"]), fallback);
+  assert.deepEqual(resolve(["Construction machinery", "Scaffolding and ladders"]), fallback);
 });

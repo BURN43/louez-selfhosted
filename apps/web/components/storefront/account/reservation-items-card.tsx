@@ -126,7 +126,7 @@ export const ReservationItemsCard = ({
                 {labels.total}
               </DescriptionTerm>
               <DescriptionDetails>
-                <Price currency={currency} amount={row.amount} size="lg" tone="primary" />
+                <Price currency={currency} amount={row.amount} size="lg" />
               </DescriptionDetails>
             </DescriptionItem>
           ) : (

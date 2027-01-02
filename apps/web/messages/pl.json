@@ -1120,11 +1120,15 @@
           "title": "Sekcje strony",
           "description": "Opcjonalne bloki strony głównej, po katalogu.",
           "reassurance": "Linia zaufania",
-          "reassuranceDescription": "Potwierdzenie, bezpieczna płatność, odbiór lub dostawa, pod wyszukiwarką.",
+          "reassuranceDescription": "Potwierdzenie, bezpieczna płatność, odbiór lub dostawa, przy adresie.",
           "reviews": "Opinie Google",
-          "reviewsDescription": "Ocena w nagłówku i sekcja opinii, gdy Booster opinii jest skonfigurowany.",
+          "reviewsDescription": "Ocena przy adresie i sekcja opinii, gdy Booster opinii jest skonfigurowany.",
           "map": "Adres i mapa",
           "mapDescription": "Gdzie odebrać sprzęt, wraz z Twoimi danymi kontaktowymi."
+        },
+        "heroHeading": {
+          "label": "Nagłówek",
+          "help": "Duży napis na stronie głównej. Jeśli pozostanie pusty, powstanie z kategorii lub nazwy sklepu."
         }
       },
       "contact": {
@@ -5317,38 +5321,9 @@
           "title": "Strona główna",
           "description": "Nagłówek, który klienci widzą po wejściu: zdjęcia, układ, położenie tekstu."
         },
-        "heroLayout": {
-          "title": "Układ",
-          "description": "Jak zdjęcia i tekst dzielą nagłówek.",
-          "cover": "Zdjęcie w tle",
-          "coverDescription": "Nazwa i wyszukiwarka na zdjęciach na całą szerokość.",
-          "split": "Zdjęcie obok",
-          "splitDescription": "Tekst na jasnym tle, zdjęcie w ramce obok."
-        },
-        "heroAlign": {
-          "title": "Położenie tekstu",
-          "topStart": "Lewy górny róg",
-          "topCenter": "Góra, środek",
-          "topEnd": "Prawy górny róg",
-          "middleStart": "Środek, lewo",
-          "middleCenter": "Środek",
-          "middleEnd": "Środek, prawo",
-          "bottomStart": "Lewy dolny róg",
-          "bottomCenter": "Dół, środek",
-          "bottomEnd": "Prawy dolny róg",
-          "hint": "Bez zdjęcia tekst jest zawsze wyśrodkowany."
-        },
         "catalog": {
           "title": "Katalog",
           "description": "Co klienci widzą po nagłówku."
-        },
-        "catalogBrowseMode": {
-          "title": "Widok katalogu",
-          "description": "Wybierz, co klienci zobaczą najpierw po wybraniu dat.",
-          "products": "Wszystkie produkty",
-          "productsDescription": "Klienci od razu zobaczą pełną listę produktów.",
-          "categories": "Według kategorii",
-          "categoriesDescription": "Klienci najpierw wybierają kategorię (z obrazem), a następnie widzą jej produkty."
         },
         "maxDiscount": {
           "title": "Ogranicz wyświetlanie rabatów",
@@ -9463,7 +9438,7 @@
       "menu": "Menu",
       "signIn": "Zaloguj się",
       "secure": "Bezpieczna płatność",
-      "about": "About"
+      "about": "O nas"
     },
     "status": {
       "open": "Otwarte",
@@ -9503,7 +9478,12 @@
       "nextImage": "Następne zdjęcie",
       "goToImage": "Zdjęcie {index} z {count}",
       "seeReviews": "Zobacz opinie Google · {rating} na 5",
-      "freeCancellation": "Bezpłatne anulowanie"
+      "freeCancellation": "Bezpłatne anulowanie",
+      "headingOne": "Wynajem: {item}",
+      "headingTwo": "Wynajem: {first} i {second}",
+      "headingStore": "Wynajmij w {store}",
+      "lineRequest": "Wybierz termin i wyślij zapytanie online.",
+      "linePayment": "Wybierz termin i zarezerwuj online."
     },
     "home": {
       "ourCategories": "Nasze kategorie",
@@ -9749,7 +9729,8 @@
         "proratedPrice": "Cena obliczona proporcjonalnie",
         "pickupDayUnbilled": "Odbiór od {time}: dzień odbioru bez opłaty.",
         "depositNotCharged": "Blokada na karcie, bez obciążenia",
-        "includedWithRental": "W cenie tego wynajmu"
+        "includedWithRental": "W cenie tego wynajmu",
+        "freeForPeriod": "Dostępny w tym terminie"
       },
       "askForQuote": "Poproś o wycenę",
       "acceptedPaymentMethods": "Akceptowane metody płatności",
@@ -9762,7 +9743,8 @@
         "selectedCount": "{count, plural, one {# wybrane akcesorium} other {# wybranych akcesoriów}}",
         "edit": "Zmień"
       },
-      "securePaymentLabel": "Bezpieczna płatność"
+      "securePaymentLabel": "Bezpieczna płatność",
+      "perUnit": "/ {period}"
     },
     "quickAdd": {
       "chooseDates": "Wybierz daty",
@@ -9855,7 +9837,10 @@
       "applyDates": "Zastosuj daty",
       "timezoneNotice": "Godziny wyświetlane w czasie {city}",
       "chooseDates": "Wybierz daty",
-      "validate": "Zatwierdź"
+      "validate": "Zatwierdź",
+      "choosePeriod": "Wybierz termin",
+      "chooseDate": "Wybierz datę",
+      "showAvailable": "Pokaż dostępne produkty"
     },
     "availability": {
       "title": "Dostępne produkty",
@@ -9865,7 +9850,6 @@
         "title": "Przeglądaj według kategorii",
         "allProductsDescription": "Zobacz wszystko, co jest dostępne w Twoim terminie",
         "others": "Pozostałe",
-        "othersDescription": "Produkty bez kategorii",
         "backToCategories": "Kategorie",
         "availableCount": "{count, plural, =0 {Brak dostępnych} one {# dostępny} few {# dostępne} many {# dostępnych} other {# dostępnych}}"
       },
@@ -9929,7 +9913,7 @@
       "emptyDescription": "Dodaj produkty z katalogu",
       "period": "Okres wynajmu",
       "itemsPlural": "{count, plural, one {# przedmiot} few {# przedmioty} many {# przedmiotów} other {# przedmiotów}}",
-      "continueShopping": "Kontynuuj zakupy",
+      "continueShopping": "Wypożycz więcej",
       "viewCatalog": "Zobacz katalog",
       "item": "Przedmiot",
       "quantity": "Ilość",
@@ -9982,7 +9966,11 @@
       "depositHold": "kaucja bez obciążenia",
       "checking": "Sprawdzanie dostępności…",
       "checkoutBlocked": "Zmień niedostępne produkty przed kontynuowaniem.",
-      "free": "Gratis"
+      "free": "Gratis",
+      "rental": "Wynajem",
+      "rentalTotal": "Wynajem łącznie",
+      "depositRefunded": "Kaucja, zwrotna",
+      "next": "Dalej"
     },
     "checkout": {
       "title": "Dokończ rezerwację",
@@ -10283,7 +10271,8 @@
         "rateLimited": "Zbyt wiele prób: spróbuj ponownie za kilka minut. Możesz zarezerwować od razu."
       },
       "googleRating": "{rating}/5 w Google",
-      "googleRatingWithCount": "{rating}/5 w Google · {count} opinii"
+      "googleRatingWithCount": "{rating}/5 w Google · {count} opinii",
+      "requestNotice": "Sprawdzimy zapytanie i potwierdzimy je e-mailem."
     },
     "confirmation": {
       "title": "Rezerwacja potwierdzona!",
@@ -10297,7 +10286,7 @@
       "from": "Od {date}",
       "to": "do {date}",
       "emailConfirmation": "Email z potwierdzeniem",
-      "confirmationSentTo": "Potwierdzenie wysłane do",
+      "confirmationSentTo": "E-mail wysłany do",
       "subtotalLabel": "Suma częściowa",
       "depositLabel": "Kaucja",
       "totalLabel": "Suma",
@@ -10322,7 +10311,8 @@
       "returnAddressLabel": "Adres zwrotu",
       "discountLabel": "Rabat promocyjny",
       "stepRequest3Delivery": "Jeśli prośba zostanie zaakceptowana, sprzęt zostanie dostarczony w zaplanowanym terminie",
-      "stepPayment2Delivery": "Sprzęt zostanie dostarczony w dniu rozpoczęcia"
+      "stepPayment2Delivery": "Sprzęt zostanie dostarczony w dniu rozpoczęcia",
+      "payAtHandover": "Płatność następuje dopiero {method, select, delivery {przy dostawie} other {przy odbiorze}}, nie online."
     },
     "pay": {
       "subtitle": "Rezerwacja #{number}",
@@ -10896,7 +10886,7 @@
       "reviews": "Opinie",
       "account": "Konto",
       "myReservations": "Moje wypożyczenia",
-      "about": "About"
+      "about": "O nas"
     },
     "error": {
       "title": "Ups! Wystąpił błąd",

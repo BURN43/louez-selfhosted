@@ -89,6 +89,7 @@ export const CheckoutAddressFields = withForm({
                   ariaInvalid={hasError}
                   showMapPicker={false}
                   autoComplete="address-line1"
+                  enterKeyHint="next"
                 />
                 {hasError && (
                   <FieldError className="text-body-s">
@@ -108,6 +109,7 @@ export const CheckoutAddressFields = withForm({
                 placeholder={t("postalCodePlaceholder")}
                 inputMode="numeric"
                 autoComplete="postal-code"
+                enterKeyHint="next"
               />
             )}
           </form.AppField>
@@ -117,6 +119,7 @@ export const CheckoutAddressFields = withForm({
                 label={t("city")}
                 placeholder={t("cityPlaceholder")}
                 autoComplete="address-level2"
+                enterKeyHint="done"
               />
             )}
           </form.AppField>

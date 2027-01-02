@@ -1120,11 +1120,15 @@
           "title": "Bagian halaman",
           "description": "Blok opsional halaman beranda, setelah katalog.",
           "reassurance": "Garis kepastian",
-          "reassuranceDescription": "Konfirmasi, pembayaran aman, pengambilan atau pengiriman, di bawah pencarian.",
+          "reassuranceDescription": "Konfirmasi, pembayaran aman, pengambilan atau pengiriman, di dekat alamat.",
           "reviews": "ulasan Google",
-          "reviewsDescription": "Peringkat di bagian header dan ulasan, setelah penguat Ulasan disiapkan.",
+          "reviewsDescription": "Peringkat di dekat alamat dan bagian ulasan, setelah penguat Ulasan disiapkan.",
           "map": "Alamat dan peta",
           "mapDescription": "Tempat mengambil peralatan, dengan saluran kontak Anda."
+        },
+        "heroHeading": {
+          "label": "Judul",
+          "help": "Baris besar di halaman beranda. Jika kosong, dibuat dari kategori atau nama toko Anda."
         }
       },
       "contact": {
@@ -5672,38 +5676,9 @@
           "title": "Halaman rumah",
           "description": "Header yang dikunjungi pelanggan Anda: foto, tata letak, posisi teks."
         },
-        "heroLayout": {
-          "title": "Tata Letak",
-          "description": "Bagaimana foto dan teks membagikan header.",
-          "cover": "Foto di belakang",
-          "coverDescription": "Beri nama dan telusuri foto berukuran penuh.",
-          "split": "Foto di samping",
-          "splitDescription": "Teks dengan latar belakang polos, foto dibingkai di sebelahnya."
-        },
-        "heroAlign": {
-          "title": "Posisi teks",
-          "topStart": "Kiri atas",
-          "topCenter": "Tengah atas",
-          "topEnd": "Kanan atas",
-          "middleStart": "Kiri tengah",
-          "middleCenter": "Pusat",
-          "middleEnd": "Kanan tengah",
-          "bottomStart": "Kiri bawah",
-          "bottomCenter": "Tengah bawah",
-          "bottomEnd": "Kanan bawah",
-          "hint": "Tanpa foto, teks selalu berada di tengah."
-        },
         "catalog": {
           "title": "Katalog",
           "description": "Apa yang dilihat pelanggan setelah header."
-        },
-        "catalogBrowseMode": {
-          "title": "Tampilan katalog",
-          "description": "Pilih apa yang pertama kali dilihat pelanggan setelah memilih tanggal mereka.",
-          "products": "Semua produk",
-          "productsDescription": "Pelanggan langsung melihat daftar produk lengkap.",
-          "categories": "Berdasarkan kategori",
-          "categoriesDescription": "Pelanggan memilih kategori terlebih dahulu (dengan gambar), lalu melihat produknya."
         },
         "maxDiscount": {
           "title": "Batasi tampilan diskon",
@@ -9463,7 +9438,7 @@
       "menu": "Tidak bisa",
       "signIn": "Masuk",
       "secure": "Pembayaran aman",
-      "about": "Tentang"
+      "about": "Tentang kami"
     },
     "status": {
       "open": "Buka",
@@ -9503,7 +9478,12 @@
       "nextImage": "Foto selanjutnya",
       "goToImage": "Foto {index} dari {count}",
       "seeReviews": "Lihat ulasan Google · {rating} dari 5",
-      "freeCancellation": "Pembatalan gratis"
+      "freeCancellation": "Pembatalan gratis",
+      "headingOne": "Sewa {item}",
+      "headingTwo": "Sewa {first} dan {second}",
+      "headingStore": "Sewa di {store}",
+      "lineRequest": "Pilih tanggal dan kirim permintaan secara online.",
+      "linePayment": "Pilih tanggal dan pesan secara online."
     },
     "home": {
       "ourCategories": "Kategori kami",
@@ -9749,7 +9729,8 @@
         "proratedPrice": "Harga prorata",
         "pickupDayUnbilled": "Pengambilan mulai {time}: hari pengambilan tidak ditagih.",
         "depositNotCharged": "Penahanan kartu, tidak dikenakan biaya",
-        "includedWithRental": "Termasuk dalam sewa ini"
+        "includedWithRental": "Termasuk dalam sewa ini",
+        "freeForPeriod": "Tersedia pada periode ini"
       },
       "askForQuote": "Minta penawaran",
       "acceptedPaymentMethods": "Metode pembayaran yang diterima",
@@ -9762,7 +9743,8 @@
         "selectedCount": "{count, plural, other {# aksesori dipilih}}",
         "edit": "Ubah"
       },
-      "securePaymentLabel": "Pembayaran aman"
+      "securePaymentLabel": "Pembayaran aman",
+      "perUnit": "per {period}"
     },
     "quickAdd": {
       "chooseDates": "Pilih tanggal Anda",
@@ -9855,7 +9837,10 @@
       "applyDates": "Terapkan tanggal",
       "timezoneNotice": "Waktu ditampilkan dalam waktu {city}",
       "chooseDates": "Pilih tanggal Anda",
-      "validate": "Konfirmasikan"
+      "validate": "Konfirmasikan",
+      "choosePeriod": "Pilih periode",
+      "chooseDate": "Pilih tanggal",
+      "showAvailable": "Lihat yang tersedia"
     },
     "availability": {
       "title": "Produk yang tersedia",
@@ -9865,7 +9850,6 @@
         "title": "Telusuri berdasarkan kategori",
         "allProductsDescription": "Lihat semua yang tersedia untuk tanggal Anda",
         "others": "Lainnya",
-        "othersDescription": "Produk tanpa kategori",
         "backToCategories": "Kategori",
         "availableCount": "{count,plural,one{# tersedia} other{# tersedia} =0{Tidak ada yang tersedia}}"
       },
@@ -9929,7 +9913,7 @@
       "emptyDescription": "Tambahkan produk dari katalog",
       "period": "Masa sewa",
       "itemsPlural": "{count,plural,one{# barang} other{# item}}",
-      "continueShopping": "Lanjutkan berbelanja",
+      "continueShopping": "Sewa barang lainnya",
       "viewCatalog": "Lihat katalog",
       "item": "Barang",
       "quantity": "Jumlah",
@@ -9982,7 +9966,11 @@
       "depositHold": "deposit tidak dikenakan biaya",
       "checking": "Memeriksa ketersediaan…",
       "checkoutBlocked": "Perbarui item yang tidak tersedia sebelum melanjutkan.",
-      "free": "Gratis"
+      "free": "Gratis",
+      "rental": "Sewa",
+      "rentalTotal": "Total sewa",
+      "depositRefunded": "Deposit, dikembalikan",
+      "next": "Lanjutkan"
     },
     "checkout": {
       "title": "Selesaikan reservasi saya",
@@ -10283,7 +10271,8 @@
         "rateLimited": "Terlalu banyak percobaan: coba lagi dalam beberapa menit. Anda bisa langsung memesan."
       },
       "googleRating": "{rating}/5 di Google",
-      "googleRatingWithCount": "{rating}/5 di Google · {count} ulasan"
+      "googleRatingWithCount": "{rating}/5 di Google · {count} ulasan",
+      "requestNotice": "Kami memeriksa permintaan Anda dan mengonfirmasinya melalui email."
     },
     "confirmation": {
       "title": "Reservasi dikonfirmasi!",
@@ -10297,7 +10286,7 @@
       "from": "Dari {date}",
       "to": "ke {date}",
       "emailConfirmation": "Email konfirmasi",
-      "confirmationSentTo": "Konfirmasi dikirim ke",
+      "confirmationSentTo": "Email dikirim ke",
       "subtotalLabel": "Subtotal",
       "depositLabel": "Uang jaminan",
       "totalLabel": "Jumlah",
@@ -10322,7 +10311,8 @@
       "returnAddressLabel": "Alamat pengirim",
       "discountLabel": "Diskon promo",
       "stepRequest3Delivery": "Jika diterima, peralatan akan diantar kepada Anda pada tanggal yang dijadwalkan",
-      "stepPayment2Delivery": "Peralatan akan diantar kepada Anda pada tanggal mulai"
+      "stepPayment2Delivery": "Peralatan akan diantar kepada Anda pada tanggal mulai",
+      "payAtHandover": "Anda baru membayar {method, select, delivery {saat pengantaran} other {saat pengambilan}}, bukan online."
     },
     "pay": {
       "subtitle": "Reservasi #{number}",
@@ -10896,7 +10886,7 @@
       "reviews": "Ulasan",
       "account": "Akun",
       "myReservations": "Sewa saya",
-      "about": "Tentang"
+      "about": "Tentang kami"
     },
     "error": {
       "title": "Ups! Terjadi kesalahan",

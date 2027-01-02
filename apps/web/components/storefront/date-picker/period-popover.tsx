@@ -23,6 +23,7 @@ interface PeriodPopoverProps {
   minDate?: Date;
   /** The one product the period is for: the calendar and "Valider" check its stock. */
   productId?: string;
+  applyLabel?: string;
   onApply: (period: RentalPeriodValue) => void;
   /** The trigger: a `PopoverTrigger` (or a chip rendering one). */
   children: ReactNode;
@@ -38,6 +39,7 @@ export const PeriodPopover = ({
   rules,
   minDate,
   productId,
+  applyLabel,
   onApply,
   children,
 }: PeriodPopoverProps) => {
@@ -52,7 +54,7 @@ export const PeriodPopover = ({
         finalFocus={autoFocus}
         align="start"
         animateContent={false}
-        className="w-auto max-w-[calc(100vw-2rem)] shadow-raised"
+        className="w-auto min-w-(--anchor-width) max-w-[calc(100vw-2rem)] shadow-raised"
       >
         <PeriodEditor
           seasonalPricing={seasonalPricing}
@@ -61,6 +63,7 @@ export const PeriodPopover = ({
           rules={rules}
           minDate={minDate}
           productId={productId}
+          applyLabel={applyLabel}
           variant="popover"
           onApply={(period) => {
             onApply(period);

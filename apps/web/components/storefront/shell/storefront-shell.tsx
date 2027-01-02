@@ -17,12 +17,14 @@ import {
   type StoreThemeInput,
 } from "@/lib/theme/util.store-theme";
 import { resolveStoreAnnouncement } from "@/lib/utils/util.store-announcement";
+import type { StoreNavigation } from "@/lib/utils/util.store-navigation";
 import { getStorePeriodRules } from "@/lib/utils/util.store-period-rules";
 
 interface StorefrontShellProps {
   store: StorefrontStore;
   theme: StoreThemeInput;
   variant: StorefrontShellVariant;
+  navigation: StoreNavigation;
   advisorEnabled: boolean;
   /** The footer credit's trade page; null on a self-hosted instance. */
   louezCredit: LouezCreditTarget | null;
@@ -48,6 +50,7 @@ export const StorefrontShell = ({
   store,
   theme,
   variant,
+  navigation,
   advisorEnabled,
   louezCredit,
   hideLouezBranding = false,
@@ -86,17 +89,27 @@ export const StorefrontShell = ({
 
   return (
     <div
+      // Turns on the storefront's look (`styles/storefront.css`).
+      data-storefront=""
       className={cn(
         "flex min-h-dvh flex-col bg-background text-foreground",
         getStoreThemeClassName(theme.mode),
       )}
     >
+      <link
+        rel="preload"
+        href="/fonts/Archivo/web/Archivo-latin.woff2"
+        as="font"
+        type="font/woff2"
+        crossOrigin="anonymous"
+      />
       {themeHead}
       {ownerNotice}
       {announcement ? <AnnouncementBar announcement={announcement} /> : null}
       <StoreHeader
         storeName={store.name}
         logoUrl={logoUrl}
+        navigation={navigation}
         phone={headerPhone}
         websiteUrl={websiteUrl}
         customerInitials={customerInitials}

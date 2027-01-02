@@ -16,14 +16,9 @@ const CatalogLoading = () => {
   const activeCount = countActiveCatalogFilters(readCatalogFilters(searchParams));
 
   return (
-    <StorefrontSection
-      spacing="tight"
-      className="pb-[calc(var(--space-xxl)*4/3)] sm:pb-[calc(var(--space-xxl)*2)]"
-    >
-      <div
-        className="flex flex-col gap-xxl lg:flex-row lg:gap-[calc(var(--space-xxl)*5/3)]"
-        aria-hidden="true"
-      >
+    <StorefrontSection spacing="tight" className="pb-9 lg:pb-16">
+      <Skeleton className="mb-xl h-13 w-full corner-s lg:hidden" />
+      <div className="flex flex-col gap-xxl lg:flex-row lg:gap-12" aria-hidden="true">
         <div className="hidden w-60 shrink-0 flex-col gap-xxl lg:flex">
           <div>
             <div className="flex h-8 items-center justify-between">
@@ -71,21 +66,21 @@ const CatalogLoading = () => {
           ))}
         </div>
 
-        <div className="flex min-w-0 flex-1 flex-col gap-xl sm:gap-xxl">
-          <div className="flex flex-wrap items-end justify-between gap-l">
-            <div>
-              <Skeleton className="h-7.5 w-40 sm:h-9 sm:w-48" />
-              <Skeleton className="mt-xs h-5 w-24 sm:h-6" />
+        <div className="flex min-w-0 flex-1 flex-col gap-xl lg:gap-xxl">
+          <div>
+            <div className="flex flex-wrap items-center justify-between gap-x-l gap-y-m">
+              <Skeleton className="h-7.5 w-40 lg:h-11 lg:w-48" />
+              <div className="flex shrink-0 items-center gap-m">
+                <Skeleton className="h-11 w-24 corner-s lg:hidden" />
+                <Skeleton className="h-11 w-11 corner-s sm:w-40" />
+              </div>
             </div>
-            <div className="flex shrink-0 items-center gap-m">
-              <Skeleton className="h-11 w-24 corner-s sm:h-9 lg:hidden" />
-              <Skeleton className="h-11 w-40 corner-s sm:h-9" />
-            </div>
+            <Skeleton className="mt-xs h-5 w-24 sm:h-6" />
           </div>
           {activeCount > 0 ? (
             <div className="flex flex-wrap items-center gap-m">
               {Array.from({ length: activeCount }, (_, index) => (
-                <Skeleton key={index} className="h-8.5 w-28 corner-full" />
+                <Skeleton key={index} className="h-11 w-28 corner-s" />
               ))}
             </div>
           ) : null}

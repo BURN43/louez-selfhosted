@@ -601,6 +601,7 @@ export const CheckoutForm = ({
               form={form}
               reservationMode={reservationMode}
               logisticsLabel={logisticsLabel}
+              isOutboundDelivery={delivery.outboundMethod === "address"}
               tulipInsurance={tulipInsurance}
               tulipQuote={tulipQuote}
               advisorGate={advisorGate}

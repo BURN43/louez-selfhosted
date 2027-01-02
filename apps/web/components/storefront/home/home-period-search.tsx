@@ -1,7 +1,5 @@
 "use client";
 
-import { useState } from "react";
-
 import { useRouter } from "next/navigation";
 
 import { HomePeriodSearchView } from "@/components/storefront/home/home-period-search-view";
@@ -12,32 +10,23 @@ import { useStorefrontBasePath } from "@/contexts/store-context";
 import { resolveStorefrontHref } from "@/lib/util.storefront-href";
 import { parseRentalPeriod, type RentalPeriodRules } from "@/lib/utils/util.rental-period";
 
-type HomePeriodSearchTone = "floating" | "flat";
-
 interface HomePeriodSearchProps {
   rules: RentalPeriodRules;
-  /** `floating` casts the overlay shadow (on a photo or a band); `flat` is a bordered block on the page surface. */
-  tone?: HomePeriodSearchTone;
 }
 
 /**
- * The hero's period search: two fields and one always-enabled CTA. The
- * period becomes the cart's, then the visitor lands on the catalog filtered
- * on those dates.
+ * The hero's period button. The period becomes the cart's, then the visitor
+ * lands on the catalog filtered on those dates.
  */
-export const HomePeriodSearch = ({ rules, tone = "floating" }: HomePeriodSearchProps) => {
+export const HomePeriodSearch = ({ rules }: HomePeriodSearchProps) => {
   const router = useRouter();
   const basePath = useStorefrontBasePath() ?? "";
-  const { period: cartPeriod } = useCartState();
+  const { period } = useCartState();
   const { setPeriod } = useCartActions();
-  const [value, setValue] = useState<RentalPeriodValue | null>(null);
 
-  const shownValue =
-    value ?? (cartPeriod ? parseRentalPeriod(cartPeriod.startDate, cartPeriod.endDate) : null);
-
-  const search = (period: RentalPeriodValue) => {
-    const startDate = period.start.toISOString();
-    const endDate = period.end.toISOString();
+  const search = (next: RentalPeriodValue) => {
+    const startDate = next.start.toISOString();
+    const endDate = next.end.toISOString();
     setPeriod(startDate, endDate);
     const params = new URLSearchParams({ startDate, endDate });
     router.push(resolveStorefrontHref(basePath, `/catalog?${params.toString()}`));
@@ -46,13 +35,8 @@ export const HomePeriodSearch = ({ rules, tone = "floating" }: HomePeriodSearchP
   return (
     <HomePeriodSearchView
       rules={rules}
-      tone={tone}
-      value={shownValue}
-      onChange={(period) => {
-        setValue(period);
-        search(period);
-      }}
-      onSubmit={search}
+      value={period ? parseRentalPeriod(period.startDate, period.endDate) : null}
+      onChange={search}
     />
   );
 };

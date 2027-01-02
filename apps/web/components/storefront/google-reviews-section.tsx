@@ -41,7 +41,7 @@ export const GoogleReviewsSection = async ({ details }: GoogleReviewsSectionProp
             href={details.mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-11 items-center gap-m corner-full bg-background px-xl text-body-m font-medium shadow-card transition-shadow hover:shadow-raised"
+            className="inline-flex h-11 items-center gap-m corner-s edge-s bg-background px-xl text-body-m font-medium hover:bg-muted"
             aria-label={
               formattedRating
                 ? t("ratingLink", { rating: formattedRating, count: reviewCount })

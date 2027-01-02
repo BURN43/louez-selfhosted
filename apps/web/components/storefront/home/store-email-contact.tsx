@@ -44,7 +44,7 @@ export const StoreEmailContact = ({
           aria-hidden
           className={cn(
             "flex size-11 shrink-0 items-center justify-center",
-            "corner-full",
+            "corner-s",
             "bg-muted text-muted-foreground",
             iconClassName,
           )}

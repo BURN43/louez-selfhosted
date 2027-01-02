@@ -84,17 +84,10 @@ export const ProductCard = ({
     : null;
 
   const shellClassName = cn(
-    "relative flex h-full flex-col gap-m",
-    "corner-xl",
-    "text-left",
-    "bg-card outline-none",
-    // Browsing: the hairline of the resting card darkens under the pointer.
-    // No elevation — the image zoom below is what answers the hover. The ring
-    // follows the title link, the only thing here a keyboard can focus.
-    !selection && [
-      "shadow-card transition-shadow duration-150 group-hover:ring-1 group-hover:ring-foreground/12",
-      "has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ring",
-    ],
+    "relative flex h-full flex-col text-start outline-none",
+    // Browsing: the focus ring follows the title link, the only thing here a keyboard can focus.
+    !selection &&
+      "has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-ring",
     // Picking: the card is the button, and it sits in a carousel that clips
     // its edges, so its outline is drawn inside it, by the overlay below.
     selection && "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
@@ -102,66 +95,56 @@ export const ProductCard = ({
 
   const content = (
     <>
-      {/* Inset image: a frame of card around it, its radius concentric with
-          the card's own (outer radius = inner radius + padding). */}
-      <div className="p-xs pb-zero">
-        <div className="relative aspect-4/3 overflow-hidden corner-l shadow-hairline bg-muted">
-          <ProductImage
-            src={product.images?.[0]}
-            alt={product.name}
-            sizes={PRODUCT_CARD_IMAGE_SIZES}
-            priority={priority}
-            inset={false}
-            containerClassName="absolute inset-0 rounded-none"
-            className={cn(
-              // The 4/3 frame crops the zoom, so the card itself never moves.
-              // `scale` is its own property in Tailwind v4, not part of `transform`.
-              "motion-safe:transition-[opacity,scale] motion-safe:duration-400 motion-safe:ease-out motion-safe:group-hover:scale-[1.04]",
-              isUnavailable && "opacity-60 grayscale",
-            )}
-          />
-          <div className="pointer-events-none absolute left-2 top-2 flex flex-col items-start gap-xs">
-            {pricing.promoPercent > 0 && !isUnavailable ? (
-              <Badge variant="promo" className="shadow-card">
-                -{pricing.promoPercent}%
-              </Badge>
-            ) : null}
-            {shownAvailability ? (
-              <AvailabilityBadge
-                status={shownAvailability.status}
-                availableQuantity={shownAvailability.availableQuantity}
-                className="shadow-card"
-              />
-            ) : null}
-            <ProductDeliveryBadge deliveryMode={product.deliveryMode} className="shadow-card" />
-          </div>
-          {selection ? (
-            <span
-              aria-hidden="true"
-              className={cn(
-                "absolute right-2 top-2 flex size-6 items-center justify-center",
-                "corner-full edge-s",
-                "bg-background/90 text-transparent shadow-card backdrop-blur transition-colors",
-                selection.selected && "border-primary bg-primary text-primary-foreground",
-              )}
-            >
-              <CheckIcon className="size-3.5" />
-            </span>
+      <div className="relative aspect-4/3 overflow-hidden bg-muted">
+        <ProductImage
+          src={product.images?.[0]}
+          alt={product.name}
+          sizes={PRODUCT_CARD_IMAGE_SIZES}
+          priority={priority}
+          inset={false}
+          containerClassName="absolute inset-0 rounded-none"
+          className={isUnavailable ? "opacity-60 grayscale" : undefined}
+        />
+        <div className="pointer-events-none absolute inset-x-2 top-2 flex flex-col items-start gap-xs">
+          {pricing.promoPercent > 0 && !isUnavailable ? (
+            <Badge variant="promo">-{pricing.promoPercent}%</Badge>
           ) : null}
-
-          {onQuickAdd ? <QuickAddButton label={t("addToCart")} onClick={onQuickAdd} /> : null}
+          {shownAvailability ? (
+            <AvailabilityBadge
+              status={shownAvailability.status}
+              availableQuantity={shownAvailability.availableQuantity}
+            />
+          ) : null}
+          <ProductDeliveryBadge
+            deliveryMode={product.deliveryMode}
+            className="h-auto max-w-full whitespace-normal"
+          />
         </div>
+        {selection ? (
+          <span
+            aria-hidden="true"
+            className={cn(
+              "absolute right-2 top-2 flex size-6 items-center justify-center",
+              "edge-s border-input bg-background text-transparent",
+              selection.selected && "border-foreground bg-foreground text-background",
+            )}
+          >
+            <CheckIcon className="size-3.5" />
+          </span>
+        ) : null}
+
+        {onQuickAdd ? <QuickAddButton label={t("addToCart")} onClick={onQuickAdd} /> : null}
       </div>
 
-      <div className="flex flex-1 flex-col justify-between gap-xs px-m pb-m">
-        <h3 className="line-clamp-2 text-body-m font-medium sm:text-body-l">
+      <div className={cn("flex flex-1 flex-col gap-xs pt-m", selection && "px-m pb-m")}>
+        <h3 className="text-body-m font-heavy hyphens-auto [overflow-wrap:anywhere] lg:text-body-l">
           {href === undefined ? (
             product.name
           ) : (
             // Stretched link: the pseudo-element covers the card, so the whole
             // surface navigates without a button ever nesting inside a link.
             <StorefrontLink
-              className="outline-none after:absolute after:inset-0 after:corner-xl"
+              className="outline-none underline-offset-4 after:absolute after:inset-0 group-hover:underline"
               href={href}
               data-demo-target="product-link"
             >
@@ -185,10 +168,10 @@ export const ProductCard = ({
         <span
           aria-hidden="true"
           className={cn(
-            "pointer-events-none absolute inset-0 corner-xl ring-inset transition-shadow duration-200",
+            "pointer-events-none absolute inset-0 ring-inset",
             selection.selected
-              ? "ring-2 ring-primary"
-              : "ring-1 ring-border group-hover:ring-foreground/16",
+              ? "ring-2 ring-foreground"
+              : "ring-1 ring-border group-hover:ring-input",
           )}
         />
       ) : null}

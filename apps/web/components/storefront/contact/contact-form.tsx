@@ -133,6 +133,7 @@ export const ContactForm = ({
               <field.Input
                 label={t("firstName")}
                 autoComplete="given-name"
+                enterKeyHint="next"
                 className={FIELD_CLASS_NAME}
               />
             )}
@@ -142,6 +143,7 @@ export const ContactForm = ({
               <field.Input
                 label={t("lastName")}
                 autoComplete="family-name"
+                enterKeyHint="next"
                 className={FIELD_CLASS_NAME}
               />
             )}
@@ -155,6 +157,7 @@ export const ContactForm = ({
               type="email"
               inputMode="email"
               autoComplete="email"
+              enterKeyHint="next"
               className={FIELD_CLASS_NAME}
             />
           )}
@@ -168,6 +171,7 @@ export const ContactForm = ({
                 type="tel"
                 inputMode="tel"
                 autoComplete="tel"
+                enterKeyHint="next"
                 className={FIELD_CLASS_NAME}
               />
             )}

@@ -3,9 +3,7 @@ import {
   ArrowRightIcon,
   CalendarIcon,
   CheckCircle2Icon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
-  ClockIcon,
+  LayersIcon,
   MailIcon,
   MapPinIcon,
   PackageIcon,
@@ -14,13 +12,18 @@ import {
   StarIcon,
   TruckIcon,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { cn, stripHtml } from "@louez/utils";
 
-import { resolveStoreHeroPresentation } from "@/lib/utils/util.store-hero";
+import { resolveStoreHeroHeading } from "@/lib/utils/util.store-hero";
 
 import type { OnlineStoreDevice } from "../online-store.constants";
-import { type OnlineStoreFormValues, getContrastColor } from "../util.online-store-form";
+import {
+  type OnlineStoreEditorStore,
+  type OnlineStoreFormValues,
+  getContrastColor,
+} from "../util.online-store-form";
 import { SketchBar } from "./sketch-bar";
 import { SketchContactRow } from "./sketch-contact-row";
 import { SKETCH_TRANSITION, type SketchPalette } from "./sketch-palette";
@@ -30,403 +33,186 @@ interface SketchHomePageProps {
   device: OnlineStoreDevice;
   values: OnlineStoreFormValues;
   name: string;
+  categories: OnlineStoreEditorStore["categories"];
   reduceMotion: boolean;
 }
 
-const ALIGN_ITEMS = {
-  start: "items-start",
-  center: "items-center",
-  end: "items-end",
-} as const;
-
-const TEXT_ALIGN = {
-  start: "text-left",
-  center: "text-center",
-  end: "text-right",
-} as const;
-
-const ALIGN_JUSTIFY = {
-  start: "justify-start",
-  center: "justify-center",
-  end: "justify-end",
-} as const;
-
-const VERTICAL_ITEMS = {
-  start: "items-start",
-  center: "items-center",
-  end: "items-end",
-} as const;
-
-const SCRIM = {
-  start: "bg-linear-to-b from-black/70 via-black/30 via-55% to-transparent to-95%",
-  center: "bg-black/40",
-  end: "bg-linear-to-t from-black/75 via-black/30 via-45% to-transparent to-90%",
-} as const;
-
-const TILES = [0, 1, 2, 3, 4, 5, 6, 7] as const;
+const PRODUCTS = [0, 1, 2, 3] as const;
 const REVIEW_CARDS = [0, 1, 2] as const;
 const STARS = [0, 1, 2, 3, 4] as const;
 const REASSURANCE_ICONS = [CheckCircle2Icon, ShieldCheckIcon, TruckIcon] as const;
 
 /**
- * The home page drawn at the storefront's own sizes: header aside, the hero
- * in the chosen layout with the period search, the inventory grid, the
- * reviews band, the location block. Real photos and words where they carry
- * meaning, bars the size of the text everywhere else.
+ * The home page drawn at the storefront's own sizes: title, photo and
+ * period button, the category tiles, products, the reviews, the location
+ * block. Real photos and words where they carry meaning, bars the size of
+ * the text everywhere else.
  */
 export const SketchHomePage = ({
   palette: p,
   device,
   values,
   name,
+  categories,
   reduceMotion,
 }: SketchHomePageProps) => {
+  const t = useTranslations("storefront");
   const { identity, home, contact } = values;
   const phone = device === "phone";
-  const hero = resolveStoreHeroPresentation({
-    theme: {
-      heroLayout: home.heroLayout,
-      heroAlign: home.heroAlign,
-      heroVerticalAlign: home.heroVerticalAlign,
-    },
-    imageCount: home.heroImages.length,
-  });
   const photo = home.heroImages[0];
   const primary = identity.primaryColor;
-  const onPrimary = getContrastColor(primary) === "white" ? "#ffffff" : "#09090b";
+  const onPrimary = getContrastColor(primary) === "white" ? "#ffffff" : "#111111";
   const tagline = stripHtml(identity.tagline).trim();
-  const description = tagline ? "" : stripHtml(identity.description).trim();
   const transition = reduceMotion ? { duration: 0 } : SKETCH_TRANSITION;
-  const onPhoto = hero.textOnPhoto;
-  // The split layout aligns the column, not the text inside it; a phone stacks it.
-  const textAlign = hero.shape === "split" || phone ? "start" : hero.align;
-  const gutter = phone ? "px-xl" : "px-[calc(var(--space-xxl)*4/3)]";
+  const gutter = phone ? "px-xl" : "px-12";
+  const heading = resolveStoreHeroHeading({
+    heroHeading: home.heroHeading,
+    storeName: name,
+    categoryNames: categories.map((category) => category.name),
+  });
 
-  const badges = (
-    <div className="flex flex-wrap items-center gap-m">
-      <span
-        className={cn(
-          "flex h-7 items-center gap-m corner-full px-l",
-          onPhoto ? "bg-white/90" : cn("edge-s", p.line, p.surface),
-        )}
-      >
+  const practicalInfo = (
+    <div className="flex flex-wrap items-center gap-x-xxl gap-y-l">
+      <span className="flex items-center gap-m">
         <span className="size-2 corner-full bg-emerald-500" />
-        <SketchBar className={cn("h-2.5 w-20", onPhoto ? "bg-zinc-300" : p.inkSoft)} />
+        <SketchBar className={cn("h-2.5 w-20", p.ink)} />
       </span>
       {home.showReviews ? (
-        <span
-          className={cn(
-            "flex h-7 items-center gap-s corner-full px-l",
-            onPhoto ? "bg-white/90" : cn("edge-s", p.line, p.surface),
-          )}
-        >
-          <StarIcon className="size-3.5 fill-amber-400 text-amber-400" />
-          <SketchBar className={cn("h-2.5 w-8", onPhoto ? "bg-zinc-400" : p.ink)} />
-          <SketchBar className={cn("h-2 w-8", onPhoto ? "bg-zinc-300" : p.inkSoft)} />
+        <span className="flex items-center gap-s">
+          <StarIcon className="size-4 fill-amber-400 text-amber-400" />
+          <SketchBar className={cn("h-2.5 w-8", p.ink)} />
         </span>
       ) : null}
+      {home.showReassurance
+        ? REASSURANCE_ICONS.map((Icon, index) => (
+            <span key={index} className="inline-flex items-center gap-s">
+              <Icon className="size-4 shrink-0" />
+              <SketchBar className={cn("h-2.5", index === 1 ? "w-24" : "w-28", p.ink)} />
+            </span>
+          ))
+        : null}
     </div>
   );
 
-  const lead = tagline ? (
-    <p
-      className={cn(
-        "max-w-prose text-pretty",
-        "text-body-l",
-        onPhoto ? "text-white/85" : p.textSoft,
-      )}
-    >
-      {tagline}
-    </p>
-  ) : description ? (
-    <p
-      className={cn(
-        "line-clamp-3 max-w-prose text-pretty",
-        "text-body-l",
-        onPhoto ? "text-white/85" : p.textSoft,
-      )}
-    >
-      {description}
-    </p>
-  ) : (
-    <div className={cn("flex w-full max-w-md flex-col gap-m", ALIGN_ITEMS[textAlign])}>
-      <SketchBar className={cn("h-3.5 w-full", onPhoto ? "bg-white/60" : p.inkSoft)} />
-      <SketchBar className={cn("h-3.5 w-2/3", onPhoto ? "bg-white/60" : p.inkSoft)} />
-    </div>
-  );
-
-  const searchCard = (
+  const hero = (
     <div
       className={cn(
-        "w-full max-w-2xl corner-xl transition-colors duration-300",
-        phone ? "p-xl" : "p-xxl",
-        hero.shape === "split"
-          ? cn("edge-s", p.line, p.surface)
-          : "bg-white text-zinc-900 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.35)]",
+        "mx-auto flex w-full max-w-360",
+        gutter,
+        phone ? "flex-col" : cn("gap-x-6", photo ? "h-145 items-center" : "py-16"),
       )}
     >
-      <div className={cn("grid gap-l", phone ? "grid-cols-1" : "grid-cols-2")}>
-        {["pickup", "return"].map((key) => (
-          <div key={key} className="flex flex-col gap-m">
-            <SketchBar
-              className={cn("h-2.5 w-12", hero.shape === "split" ? p.inkSoft : "bg-zinc-300")}
-            />
-            <div
-              className={cn(
-                "flex h-11 items-center justify-between corner-m edge-s px-l",
-                hero.shape === "split" ? p.line : "border-zinc-200/70",
-              )}
-            >
-              <span
-                className={cn(
-                  "flex items-center gap-m",
-                  hero.shape === "split" ? p.textSoft : "text-zinc-400",
-                )}
-              >
-                <CalendarIcon className="size-4" />
-                <SketchBar
-                  className={cn("h-3 w-14", hero.shape === "split" ? p.fill : "bg-zinc-100")}
-                />
-              </span>
-              <span
-                className={cn(
-                  "flex items-center gap-m",
-                  hero.shape === "split" ? p.textSoft : "text-zinc-400",
-                )}
-              >
-                <ClockIcon className="size-4" />
-                <SketchBar
-                  className={cn("h-3 w-10", hero.shape === "split" ? p.fill : "bg-zinc-100")}
-                />
-              </span>
-            </div>
-          </div>
-        ))}
-      </div>
-      <div
-        className={cn(
-          "flex h-11 items-center justify-center gap-m",
-          "mt-l corner-m",
-          "transition-colors duration-300",
-        )}
-        style={{ backgroundColor: primary, color: onPrimary }}
-      >
-        <SketchBar className="h-3 w-32 bg-current opacity-80" />
-        <ArrowRightIcon className="size-4" />
-      </div>
-    </div>
-  );
-
-  const reassurance = (
-    <AnimatePresence initial={false}>
-      {home.showReassurance ? (
-        <motion.div
-          key="reassurance"
-          initial={{ opacity: 0, height: 0 }}
-          animate={{ opacity: 1, height: "auto" }}
-          exit={{ opacity: 0, height: 0 }}
-          transition={transition}
-          className={cn("flex w-full overflow-hidden", ALIGN_JUSTIFY[textAlign])}
-        >
-          <div
-            className={cn(
-              "flex flex-wrap items-center gap-x-xxl gap-y-s text-body-m",
-              onPhoto ? "text-white/80" : p.textSoft,
-            )}
-          >
-            {REASSURANCE_ICONS.map((Icon, index) => (
-              <span key={index} className="inline-flex items-center gap-s">
-                <Icon className="size-4 shrink-0" />
-                <SketchBar
-                  className={cn(
-                    "h-3",
-                    index === 1 ? "w-24" : "w-28",
-                    onPhoto ? "bg-white/70" : p.inkSoft,
-                  )}
-                />
-              </span>
-            ))}
-          </div>
-        </motion.div>
-      ) : null}
-    </AnimatePresence>
-  );
-
-  const textBlock = (
-    <motion.div
-      layout={!reduceMotion}
-      transition={transition}
-      className={cn("flex w-full flex-col gap-xxl", ALIGN_ITEMS[textAlign], TEXT_ALIGN[textAlign])}
-    >
-      <div className={cn("flex max-w-3xl flex-col gap-l", ALIGN_ITEMS[textAlign])}>
-        {badges}
-        <h1
-          className={cn(
-            "text-balance font-heavy",
-            phone ? "text-body-xxl" : "text-display-s",
-            onPhoto ? "text-white" : p.text,
-          )}
-        >
-          {name}
-        </h1>
-        {lead}
-      </div>
-      <div className={cn("flex w-full", ALIGN_JUSTIFY[textAlign])}>{searchCard}</div>
-      {reassurance}
-    </motion.div>
-  );
-
-  const dots =
-    home.heroImages.length > 1 ? (
-      <div
-        className={cn(
-          "absolute right-8 bottom-6 flex h-9 items-center gap-m",
-          "corner-full px-l",
-          "bg-black/60 text-white",
-        )}
-      >
-        <ChevronLeftIcon className="size-4" />
-        {home.heroImages.map((image, index) => (
+      <div className={cn("flex min-w-0 flex-col", phone ? "contents" : "flex-[5] gap-7")}>
+        <div className={cn("flex flex-col gap-6", phone && "pt-m")}>
           <span
-            key={image}
-            className={cn("h-1.5 corner-full bg-white", index === 0 ? "w-4" : "w-1.5 opacity-60")}
-          />
-        ))}
-        <ChevronRightIcon className="size-4" />
-      </div>
-    ) : null;
-
-  const tiles = (
-    <div className={cn("grid", phone ? "grid-cols-2 gap-l" : "grid-cols-4 gap-xl")}>
-      {TILES.map((index) => (
-        <div
-          key={index}
-          className={cn(
-            "overflow-hidden corner-xl edge-s p-xs pb-zero transition-colors duration-300",
-            p.line,
-            p.surface,
-          )}
-        >
-          <div
             className={cn(
-              "flex aspect-4/3 items-center justify-center corner-l",
-              p.fillSoft,
-              p.icon,
+              "storefront-sketch-heading [overflow-wrap:anywhere]",
+              phone ? "text-[2.125rem] leading-none" : "text-[3.75rem] leading-none",
             )}
           >
-            <PackageIcon className="size-8 opacity-60" />
-          </div>
-          <div className="flex flex-col gap-s px-m pt-l pb-l">
-            <SketchBar className={cn("h-3.5", index % 3 === 0 ? "w-2/3" : "w-3/4", p.ink)} />
-            {home.catalogBrowseMode === "categories" ? (
-              <>
-                <SketchBar className={cn("h-2.5 w-full", p.inkSoft)} />
-                <SketchBar className={cn("h-2.5 w-16", p.inkSoft)} />
-              </>
-            ) : (
-              <div
-                aria-hidden
-                className="h-3 w-20 corner-full transition-colors duration-300"
-                style={{ backgroundColor: primary }}
-              />
-            )}
-          </div>
+            {heading.kind === "custom" ? heading.text : t(`hero.${heading.kind}`, heading.values)}
+          </span>
+          {phone ? null : tagline ? (
+            <span className={cn("text-body-l", p.textSoft)}>{tagline}</span>
+          ) : (
+            <SketchBar className={cn("h-3.5 w-72", p.inkSoft)} />
+          )}
         </div>
-      ))}
+        <div
+          className={cn(
+            "flex items-center justify-center gap-l corner-s font-heavy transition-colors duration-300",
+            phone ? "order-last mt-s h-14 text-body-l" : "h-16 text-body-l",
+          )}
+          style={{ backgroundColor: primary, color: onPrimary }}
+        >
+          <CalendarIcon className="size-5.5" />
+          {t("dateSelection.choosePeriod")}
+        </div>
+      </div>
+      {photo ? (
+        <div
+          className={cn(
+            "relative overflow-hidden",
+            phone ? "-mx-xl mt-m h-52" : "-me-12 h-full min-w-0 flex-[8]",
+          )}
+        >
+          <img
+            src={photo}
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover object-[50%_58%]"
+          />
+        </div>
+      ) : null}
     </div>
   );
 
   return (
     <div data-slot="sketch-home">
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.div
-          key={hero.shape}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={transition}
-        >
-          {hero.shape === "cover" ? (
-            <div
-              className={cn(
-                "relative flex overflow-hidden bg-zinc-900 text-white",
-                phone ? "min-h-147.5" : "min-h-140",
-                VERTICAL_ITEMS[hero.verticalAlign],
-              )}
-            >
-              {photo ? (
-                <img src={photo} alt="" className="absolute inset-0 h-full w-full object-cover" />
-              ) : null}
-              <div className={cn("absolute inset-0", SCRIM[hero.verticalAlign])} />
-              <div
-                className={cn(
-                  "relative mx-auto flex w-full max-w-7xl flex-col",
-                  gutter,
-                  phone
-                    ? "[--hero-header-clearance:calc(var(--space-xxl)*10/3)] pt-(--hero-header-clearance) pb-[calc(var(--space-xxl)*8/3)]"
-                    : "[--hero-header-clearance:calc(var(--space-xxl)*4)] pt-(--hero-header-clearance) pb-[calc(var(--space-xxl)*5/3)]",
-                  ALIGN_ITEMS[textAlign],
-                )}
-              >
-                {textBlock}
-              </div>
-              {dots}
-            </div>
-          ) : hero.shape === "split" ? (
-            <div
-              className={cn(
-                "mx-auto grid w-full max-w-7xl",
-                gutter,
-                phone
-                  ? "gap-xxl py-xxl"
-                  : cn(
-                      "grid-cols-[5fr_6fr] gap-[calc(var(--space-xxl)*2)] py-[calc(var(--space-xxl)*2)]",
-                      VERTICAL_ITEMS[hero.verticalAlign],
-                    ),
-              )}
-            >
-              <div
-                className={cn(
-                  "relative overflow-hidden corner-xl",
-                  phone ? "aspect-16/10" : "aspect-5/4",
-                  p.fillSoft,
-                  !phone && hero.align === "end" ? "order-first" : "order-last",
-                )}
-              >
-                {photo ? (
-                  <img src={photo} alt="" className="absolute inset-0 h-full w-full object-cover" />
-                ) : null}
-              </div>
-              <div className="flex max-w-2xl flex-col">{textBlock}</div>
-            </div>
-          ) : (
-            <div className={cn("transition-colors duration-300", p.band)}>
-              <div
-                className={cn(
-                  "mx-auto flex w-full max-w-7xl flex-col items-center",
-                  gutter,
-                  phone ? "py-[calc(var(--space-xxl)*5/3)]" : "py-[calc(var(--space-xxl)*7/3)]",
-                )}
-              >
-                {textBlock}
-              </div>
-            </div>
-          )}
-        </motion.div>
-      </AnimatePresence>
+      {hero}
 
-      <div
-        className={cn(
-          "mx-auto w-full max-w-7xl",
-          gutter,
-          phone ? "py-[calc(var(--space-xxl)*4/3)]" : "py-[calc(var(--space-xxl)*2)]",
-        )}
-      >
-        <div className="mb-xxl flex items-end justify-between">
-          <SketchBar className={cn("h-7", phone ? "w-44" : "w-64", p.ink)} />
-          <SketchBar className={cn("h-3.5 w-16", p.ink)} />
+      {categories.length > 0 ? (
+        <div
+          className={cn(
+            "mx-auto grid w-full max-w-360",
+            gutter,
+            phone ? "gap-2.5 pt-5" : "gap-4 pt-4",
+            categories.length === 1
+              ? "grid-cols-1"
+              : phone || categories.length === 2
+                ? "grid-cols-2"
+                : [3, 5, 6].includes(categories.length)
+                  ? "grid-cols-3"
+                  : "grid-cols-4",
+          )}
+        >
+          {categories.map((category) => (
+            <div key={category.name} className="flex flex-col border border-current">
+              <div
+                className={cn(
+                  "relative flex items-center justify-center",
+                  phone ? "h-34" : categories.length > 2 ? "h-64" : "h-100",
+                  p.fillSoft,
+                )}
+              >
+                {category.imageUrl ? (
+                  <img
+                    src={category.imageUrl}
+                    alt=""
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
+                ) : (
+                  <LayersIcon className={cn("size-8", p.icon)} />
+                )}
+              </div>
+              <div
+                className={cn(
+                  "flex flex-1 items-center justify-between gap-m bg-zinc-950 text-white",
+                  phone ? "min-h-12 px-l text-body-m" : "min-h-18 px-xxl text-body-xl",
+                )}
+              >
+                <span className="min-w-0 font-heavy [overflow-wrap:anywhere]">{category.name}</span>
+                <ArrowRightIcon className="size-5 shrink-0" />
+              </div>
+            </div>
+          ))}
         </div>
-        {tiles}
+      ) : null}
+
+      <div className={cn("mx-auto w-full max-w-360", gutter, phone ? "py-9" : "py-16")}>
+        <SketchBar className={cn("mb-xl h-7", phone ? "w-44" : "w-64", p.ink)} />
+        <div className={cn("grid", phone ? "grid-cols-2 gap-2.5" : "grid-cols-4 gap-4")}>
+          {PRODUCTS.map((index) => (
+            <div key={index} className="flex flex-col gap-m">
+              <div
+                className={cn("flex aspect-4/3 items-center justify-center", p.fillSoft, p.icon)}
+              >
+                <PackageIcon className="size-8 opacity-60" />
+              </div>
+              <SketchBar className={cn("h-3.5", index % 3 === 0 ? "w-2/3" : "w-3/4", p.ink)} />
+              <SketchBar className={cn("h-3 w-20", p.ink)} />
+            </div>
+          ))}
+        </div>
       </div>
 
       <AnimatePresence initial={false}>
@@ -442,18 +228,13 @@ export const SketchHomePage = ({
             <div className={cn("transition-colors duration-300", p.band)}>
               <div
                 className={cn(
-                  "mx-auto w-full max-w-7xl",
+                  "mx-auto w-full max-w-360",
                   gutter,
                   phone ? "py-[calc(var(--space-xxl)*4/3)]" : "py-[calc(var(--space-xxl)*2)]",
                 )}
               >
                 <div className="mb-xxl flex flex-wrap items-center gap-xl">
-                  <span
-                    className={cn(
-                      "flex h-11 items-center gap-m corner-full px-xl shadow-sm",
-                      p.surface,
-                    )}
-                  >
+                  <span className={cn("flex h-11 items-center gap-m")}>
                     <StarIcon className="size-5 fill-amber-400 text-amber-400" />
                     <SketchBar className={cn("h-3 w-8", p.ink)} />
                     <SketchBar className={cn("h-2.5 w-10", p.inkSoft)} />
@@ -464,7 +245,7 @@ export const SketchHomePage = ({
                   {REVIEW_CARDS.slice(0, phone ? 1 : 3).map((index) => (
                     <div
                       key={index}
-                      className={cn("flex flex-col gap-l corner-xl p-xxl shadow-sm", p.surface)}
+                      className={cn("flex flex-col gap-l edge-s p-xxl", p.line, p.surface)}
                     >
                       <div className="flex gap-xxs">
                         {STARS.map((star) => (
@@ -501,7 +282,7 @@ export const SketchHomePage = ({
           >
             <div
               className={cn(
-                "mx-auto grid w-full max-w-7xl",
+                "mx-auto grid w-full max-w-360",
                 gutter,
                 phone
                   ? "gap-xxl py-[calc(var(--space-xxl)*4/3)]"
@@ -510,6 +291,7 @@ export const SketchHomePage = ({
             >
               <div className="flex flex-col gap-xxl">
                 <SketchBar className={cn("h-7 w-32", p.ink)} />
+                {practicalInfo}
                 <div className="flex flex-col gap-xl">
                   <SketchContactRow palette={p} icon={MapPinIcon} text={contact.address.trim()} />
                   {contact.channels.phone && contact.phone.trim() ? (
@@ -522,16 +304,23 @@ export const SketchHomePage = ({
               </div>
               <div
                 className={cn(
-                  "relative flex items-center justify-center corner-xl transition-colors duration-300",
+                  "relative flex items-center justify-center transition-colors duration-300",
                   phone ? "h-64" : "h-96",
                   p.fillSoft,
                 )}
               >
-                <MapPinIcon className="size-10" style={{ color: primary }} />
+                <MapPinIcon className="size-10" />
               </div>
             </div>
           </motion.div>
-        ) : null}
+        ) : (
+          <div
+            key="practical-info"
+            className={cn("mx-auto w-full max-w-360", gutter, phone ? "py-9" : "py-16")}
+          >
+            {practicalInfo}
+          </div>
+        )}
       </AnimatePresence>
     </div>
   );

@@ -38,13 +38,13 @@ export const StoreContactDetails = ({
             href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex min-h-11 items-start gap-l corner-xl px-l py-m transition-colors hover:bg-muted/40 outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="group flex min-h-11 items-start gap-l corner-s px-l py-m transition-colors hover:bg-muted/40 outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <span
               aria-hidden
               className={cn(
                 "flex size-11 shrink-0 items-center justify-center",
-                "corner-full",
+                "corner-s",
                 "bg-muted text-muted-foreground",
                 iconClassName,
               )}

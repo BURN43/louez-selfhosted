@@ -1,4 +1,8 @@
-import { IMAGE_UPLOAD_MIME_TYPES, storeInfoSchema } from "@louez/validations";
+import {
+  IMAGE_UPLOAD_MIME_TYPES,
+  STORE_HERO_HEADING_MAX_LENGTH,
+  storeInfoSchema,
+} from "@louez/validations";
 import { z } from "zod";
 
 import { apiError } from "../platform/errors";
@@ -56,10 +60,7 @@ export const appearanceView = z.object({
   darkLogoUrl: z.string().nullable(),
   faviconUrl: z.string().nullable(),
   heroImages: z.array(z.string()),
-  heroLayout: z.enum(["cover", "split"]),
-  heroAlign: z.enum(["start", "center", "end"]),
-  heroVerticalAlign: z.enum(["start", "center", "end"]),
-  catalogBrowseMode: z.enum(["products", "categories"]),
+  heroHeading: z.string(),
 });
 
 export const updateAppearanceInput = z.object({
@@ -83,18 +84,14 @@ export const updateAppearanceInput = z.object({
     .max(5)
     .optional()
     .describe("The home page's banner photos, in order, 5 at most; [] removes them."),
-  heroLayout: z
-    .enum(["cover", "split"])
+  heroHeading: z
+    .string()
+    .trim()
+    .max(STORE_HERO_HEADING_MAX_LENGTH)
     .optional()
     .describe(
-      "cover: the photo fills the banner behind the text; split: text and photo side by side.",
+      "The home page's large title; empty makes it from the store's categories, else its name.",
     ),
-  heroAlign: z.enum(["start", "center", "end"]).optional().describe("Where the banner text sits."),
-  heroVerticalAlign: z.enum(["start", "center", "end"]).optional(),
-  catalogBrowseMode: z
-    .enum(["products", "categories"])
-    .optional()
-    .describe("Whether the home page lists products or categories first."),
 });
 export type UpdateAppearanceInput = z.infer<typeof updateAppearanceInput>;
 

@@ -5,10 +5,9 @@ import { useTranslations } from "next-intl";
 import { Badge } from "@louez/ui";
 import { cn } from "@louez/utils";
 
-import { useFormatMoney } from "@/hooks/use-format-money";
+import { useFormatPrice } from "@/hooks/use-format-price";
 
 type PriceSize = "sm" | "md" | "lg" | "xl";
-type PriceTone = "default" | "primary";
 
 interface PriceProps {
   amount: number;
@@ -23,8 +22,6 @@ interface PriceProps {
   /** Plain suffix without the slash ("Forfait", "TTC"). */
   label?: string | null;
   size?: PriceSize;
-  /** `primary` is for the one total that matters on the screen. */
-  tone?: PriceTone;
   /** An amount held in another currency than the store's (`useFormatMoney`). */
   currency?: string;
   /** Render a "Free" badge instead of "€0.00" when `amount === 0`. */
@@ -38,14 +35,14 @@ const AMOUNT_CLASS_NAMES: Record<PriceSize, string> = {
   sm: "text-body-m",
   md: "text-body-l",
   lg: "text-body-xl",
-  xl: "text-body-xxl",
+  xl: "storefront-heading text-display-xs lg:text-display-m",
 };
 
 const SUFFIX_CLASS_NAMES: Record<PriceSize, string> = {
   sm: "text-body-s",
   md: "text-body-s",
-  lg: "text-body-m",
-  xl: "text-body-m",
+  lg: "text-body-s",
+  xl: "text-body-m lg:text-body-l",
 };
 
 /**
@@ -59,13 +56,12 @@ export const Price = ({
   per,
   label,
   size = "md",
-  tone = "default",
   currency,
   showFreeBadge = false,
   freeLabel,
   className,
 }: PriceProps) => {
-  const formatMoney = useFormatMoney();
+  const format = useFormatPrice();
   const t = useTranslations("storefront.product");
   const suffix = per ? `/ ${per}` : label;
 
@@ -80,19 +76,18 @@ export const Price = ({
   return (
     <span
       className={cn(
-        "inline-flex flex-wrap items-baseline gap-x-xs tabular-nums",
-        tone === "primary" ? "text-primary" : "text-foreground",
+        "inline-flex flex-wrap items-baseline gap-x-xs text-foreground tabular-nums",
         className,
       )}
       data-slot="price"
     >
       {compareAt != null && compareAt > amount ? (
         <s className={cn("font-regular text-muted-foreground", SUFFIX_CLASS_NAMES[size])}>
-          {formatMoney(compareAt, { currency })}
+          {format(compareAt, currency)}
         </s>
       ) : null}
       <data value={amount} className={cn("font-heavy", AMOUNT_CLASS_NAMES[size])}>
-        {formatMoney(amount, { currency })}
+        {format(amount, currency)}
       </data>
       {suffix ? (
         <span className={cn("font-regular text-muted-foreground", SUFFIX_CLASS_NAMES[size])}>

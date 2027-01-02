@@ -67,6 +67,8 @@ export const CatalogPriceFilter = ({
     <div className="flex flex-col gap-l" data-slot="catalog-price-filter">
       <Slider
         aria-label={t("price")}
+        getAriaLabel={() => t("price")}
+        getAriaValueText={(formattedValue, value) => formatWhole(value)}
         min={bounds.min}
         max={bounds.max}
         step={stepOf(bounds)}

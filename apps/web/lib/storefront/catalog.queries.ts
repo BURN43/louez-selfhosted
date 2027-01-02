@@ -172,6 +172,8 @@ export interface CatalogCategoriesSummary {
   uncategorizedProductIds: string[];
   /** Every active product of the store. */
   totalCount: number;
+  /** Active products the store has no copy of: the default filter hides them. */
+  outOfStockProductIds: string[];
 }
 
 /** One variant axis the sidebar offers, with every value the store's units carry. */
@@ -230,13 +232,17 @@ export interface CatalogPriceIndex {
 const activeProductsOf = (storeId: string) =>
   and(eq(products.storeId, storeId), eq(products.status, "active"));
 
+/** The store owns at least this many copies, or does not count them. */
+const hasFleetOf = (quantity: number) =>
+  or(eq(products.stockKind, "untracked"), gte(effectiveProductQuantitySql(), quantity));
+
 /**
  * The store's categories with their active product counts, read once per
  * request (metadata, page and title share it).
  */
 export const loadCatalogCategories = cache(
   async (storeId: string): Promise<CatalogCategoriesSummary> => {
-    const [rows, links, activeRows] = await Promise.all([
+    const [rows, links, activeRows, stockedRows] = await Promise.all([
       db
         .select({
           id: categories.id,
@@ -258,6 +264,10 @@ export const loadCatalogCategories = cache(
         .innerJoin(products, eq(products.id, productCategories.productId))
         .where(activeProductsOf(storeId)),
       db.select({ id: products.id }).from(products).where(activeProductsOf(storeId)),
+      db
+        .select({ id: products.id })
+        .from(products)
+        .where(and(activeProductsOf(storeId), hasFleetOf(1))),
     ]);
 
     const productIdsByCategoryId = new Map<string, string[]>();
@@ -268,6 +278,7 @@ export const loadCatalogCategories = cache(
       productIdsByCategoryId.set(link.categoryId, ids);
       categorized.add(link.productId);
     }
+    const stocked = new Set(stockedRows.map((row) => row.id));
     const uncategorizedProductIds = activeRows
       .map((row) => row.id)
       .filter((id) => !categorized.has(id));
@@ -289,6 +300,7 @@ export const loadCatalogCategories = cache(
       uncategorizedCount: uncategorizedProductIds.length,
       uncategorizedProductIds,
       totalCount: activeRows.length,
+      outOfStockProductIds: activeRows.map((row) => row.id).filter((id) => !stocked.has(id)),
     };
   },
 );
@@ -474,9 +486,7 @@ const buildProductConditions = ({
 
   // Narrow by fleet size first; dated availability is checked before pagination.
   if (typeof quantity === "number" && quantity >= 1) {
-    conditions.push(
-      or(eq(products.stockKind, "untracked"), gte(effectiveProductQuantitySql(), quantity)),
-    );
+    conditions.push(hasFleetOf(quantity));
   }
 
   const attributeConditions = Object.entries(attributes ?? {}).flatMap(([axis, values]) => {

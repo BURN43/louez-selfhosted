@@ -1120,11 +1120,15 @@
           "title": "Разделы страницы",
           "description": "Необязательные блоки главной страницы после каталога.",
           "reassurance": "Линия уверенности",
-          "reassuranceDescription": "Подтверждение, безопасная оплата, самовывоз или доставка под поиском.",
+          "reassuranceDescription": "Подтверждение, безопасная оплата, самовывоз или доставка, рядом с адресом.",
           "reviews": "Google обзоры",
-          "reviewsDescription": "Рейтинг в шапке и разделе отзывов, после настройки бустера отзывов.",
+          "reviewsDescription": "Рейтинг рядом с адресом и раздел отзывов, после настройки бустера отзывов.",
           "map": "Адрес и карта",
           "mapDescription": "Где забрать оборудование, с вашими каналами связи."
+        },
+        "heroHeading": {
+          "label": "Заголовок",
+          "help": "Крупная строка на главной странице. Если оставить пустой, она составится из категорий или названия магазина."
         }
       },
       "contact": {
@@ -5672,38 +5676,9 @@
           "title": "Домашняя страница",
           "description": "Заголовок, на который попадают ваши клиенты: фотографии, макет, положение текста."
         },
-        "heroLayout": {
-          "title": "Макет",
-          "description": "Как фотографии и текст разделяют заголовок.",
-          "cover": "Фото сзади",
-          "coverDescription": "Назовите и выполните поиск по фотографиям в полный рост.",
-          "split": "Фото рядом",
-          "splitDescription": "Текст на простом фоне, рядом с ним фотография в рамке."
-        },
-        "heroAlign": {
-          "title": "Позиция текста",
-          "topStart": "Вверху слева",
-          "topCenter": "Верхний центр",
-          "topEnd": "Вверху справа",
-          "middleStart": "Средний левый",
-          "middleCenter": "Центр",
-          "middleEnd": "Средний правый",
-          "bottomStart": "Внизу слева",
-          "bottomCenter": "Нижний центр",
-          "bottomEnd": "Внизу справа",
-          "hint": "Без фотографии текст всегда центрируется."
-        },
         "catalog": {
           "title": "Каталог",
           "description": "Что видят клиенты после заголовка."
-        },
-        "catalogBrowseMode": {
-          "title": "Дисплей каталога",
-          "description": "Выберите, что клиенты увидят первым после выбора дат.",
-          "products": "Все продукты",
-          "productsDescription": "Клиенты сразу видят полный список товаров.",
-          "categories": "По категориям",
-          "categoriesDescription": "Покупатели сначала выбирают категорию (с изображением), затем видят ее товары."
         },
         "maxDiscount": {
           "title": "Ограничить отображение скидки",
@@ -9463,7 +9438,7 @@
       "menu": "Меню",
       "signIn": "Войти",
       "secure": "Безопасная оплата",
-      "about": "О"
+      "about": "О нас"
     },
     "status": {
       "open": "Открыть",
@@ -9503,7 +9478,12 @@
       "nextImage": "Следующее фото",
       "goToImage": "Фотография {index} {count}",
       "seeReviews": "Посмотреть обзоры Google · {rating} из 5",
-      "freeCancellation": "Бесплатная отмена"
+      "freeCancellation": "Бесплатная отмена",
+      "headingOne": "Аренда: {item}",
+      "headingTwo": "Аренда: {first} и {second}",
+      "headingStore": "Аренда в {store}",
+      "lineRequest": "Выберите даты и отправьте заявку онлайн.",
+      "linePayment": "Выберите даты и забронируйте онлайн."
     },
     "home": {
       "ourCategories": "Наши категории",
@@ -9749,7 +9729,8 @@
         "proratedPrice": "Пропорциональная цена",
         "pickupDayUnbilled": "Выдача с {time}: день выдачи не оплачивается.",
         "depositNotCharged": "Карта заблокирована, оплата не взимается",
-        "includedWithRental": "Включено в аренду"
+        "includedWithRental": "Включено в аренду",
+        "freeForPeriod": "Свободно на эти даты"
       },
       "askForQuote": "Запросить расчёт",
       "acceptedPaymentMethods": "Принимаемые способы оплаты",
@@ -9762,7 +9743,8 @@
         "selectedCount": "{count, plural, one {Выбран # аксессуар} few {Выбрано # аксессуара} other {Выбрано # аксессуаров}}",
         "edit": "Изменить"
       },
-      "securePaymentLabel": "Безопасная оплата"
+      "securePaymentLabel": "Безопасная оплата",
+      "perUnit": "/ {period}"
     },
     "quickAdd": {
       "chooseDates": "Выберите даты",
@@ -9855,7 +9837,10 @@
       "applyDates": "Применить даты",
       "timezoneNotice": "Время указано во времени {city}.",
       "chooseDates": "Выберите даты",
-      "validate": "Подтвердить"
+      "validate": "Подтвердить",
+      "choosePeriod": "Выбрать даты",
+      "chooseDate": "Выбрать дату",
+      "showAvailable": "Показать доступные"
     },
     "availability": {
       "title": "Доступные продукты",
@@ -9865,7 +9850,6 @@
         "title": "Просмотр по категориям",
         "allProductsDescription": "Посмотрите все, что доступно на ваши даты",
         "others": "Другие",
-        "othersDescription": "Товары без категории",
         "backToCategories": "Категории",
         "availableCount": "{count,plural,one{# доступен} few{# доступны} many{# доступных} other{# доступен} =0{Нет доступных}}"
       },
@@ -9929,7 +9913,7 @@
       "emptyDescription": "Добавляйте товары из каталога",
       "period": "Срок аренды",
       "itemsPlural": "{count,plural,one{# предмет} few{# предмета} many{# предметов} other{# шт.}}",
-      "continueShopping": "Продолжить покупки",
+      "continueShopping": "Арендовать ещё",
       "viewCatalog": "Посмотреть каталог",
       "item": "Товар",
       "quantity": "Кол-во",
@@ -9982,7 +9966,11 @@
       "depositHold": "депозит не взимается",
       "checking": "Проверка доступности…",
       "checkoutBlocked": "Прежде чем продолжить, обновите недоступные элементы.",
-      "free": "Бесплатно"
+      "free": "Бесплатно",
+      "rental": "Аренда",
+      "rentalTotal": "Итого за аренду",
+      "depositRefunded": "Залог, возвращается",
+      "next": "Далее"
     },
     "checkout": {
       "title": "Завершить мое бронирование",
@@ -10283,7 +10271,8 @@
         "rateLimited": "Слишком много попыток: повторите через несколько минут. Забронировать можно сразу."
       },
       "googleRating": "{rating}/5 в Google",
-      "googleRatingWithCount": "{rating}/5 в Google · {count} отзывов"
+      "googleRatingWithCount": "{rating}/5 в Google · {count} отзывов",
+      "requestNotice": "Мы проверим вашу заявку и подтвердим её по электронной почте."
     },
     "confirmation": {
       "title": "Бронирование подтверждено!",
@@ -10297,7 +10286,7 @@
       "from": "От {date}",
       "to": "до {date}",
       "emailConfirmation": "Электронное письмо с подтверждением",
-      "confirmationSentTo": "Подтверждение отправлено на",
+      "confirmationSentTo": "Письмо отправлено на",
       "subtotalLabel": "Итого",
       "depositLabel": "Залог",
       "totalLabel": "Итого",
@@ -10322,7 +10311,8 @@
       "returnAddressLabel": "Обратный адрес",
       "discountLabel": "Промо-скидка",
       "stepRequest3Delivery": "Если заявка будет принята, оборудование доставят вам в назначенный день",
-      "stepPayment2Delivery": "Оборудование доставят вам в день начала аренды"
+      "stepPayment2Delivery": "Оборудование доставят вам в день начала аренды",
+      "payAtHandover": "Оплата производится только {method, select, delivery {при доставке} other {при получении}}, не онлайн."
     },
     "pay": {
       "subtitle": "Бронирование №{number}",
@@ -10896,7 +10886,7 @@
       "reviews": "Отзывы",
       "account": "Аккаунт",
       "myReservations": "Моя аренда",
-      "about": "О"
+      "about": "О нас"
     },
     "error": {
       "title": "Упс! Произошла ошибка",

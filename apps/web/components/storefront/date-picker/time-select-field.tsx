@@ -89,10 +89,10 @@ export const TimeSelectField = ({
           id={id}
           aria-current={expected ? "step" : undefined}
           className={cn(
-            "h-11 min-w-0 tabular-nums sm:h-9",
+            "h-11 min-w-0 tabular-nums",
             "transition-[border-color,box-shadow] duration-200",
             stacked ? "w-full" : "w-28",
-            expected && "border-primary ring-3 ring-primary/15",
+            expected && "border-foreground ring-1 ring-foreground",
           )}
         >
           <SelectValue placeholder="--:--">{isEmpty ? emptyMessage : value}</SelectValue>

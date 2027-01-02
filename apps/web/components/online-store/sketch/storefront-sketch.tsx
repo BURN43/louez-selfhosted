@@ -79,7 +79,6 @@ export const StorefrontSketch = ({
         <SketchAnnouncementBar
           enabled={home.announcementEnabled}
           text={home.announcementText}
-          primaryColor={identity.primaryColor}
           reduceMotion={reduceMotion}
         />
         <SketchHeader
@@ -87,7 +86,7 @@ export const StorefrontSketch = ({
           device={device}
           name={name}
           logoUrl={logoUrl}
-          primaryColor={identity.primaryColor}
+          links={store.categories.map((category) => category.name)}
           showPhone={contact.headerPhone && contact.phone.trim() !== ""}
           websiteUrl={contact.social.website.trim() || null}
         />
@@ -105,6 +104,7 @@ export const StorefrontSketch = ({
                 device={device}
                 values={values}
                 name={name}
+                categories={store.categories}
                 reduceMotion={reduceMotion}
               />
             ) : page === "contact" ? (
@@ -121,7 +121,6 @@ export const StorefrontSketch = ({
           </motion.div>
         </AnimatePresence>
         <SketchFooter
-          palette={p}
           device={device}
           name={name}
           contact={contact}

@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { ProductPageContent } from "@/app/(storefront)/[slug]/product/[productId]/product-page-content";
 import { BookingPanelView } from "@/app/(storefront)/[slug]/product/[productId]/booking-panel-view";
+import { ProductDescription } from "@/app/(storefront)/[slug]/product/[productId]/product-description";
 import { RelatedProductsView } from "@/app/(storefront)/[slug]/product/[productId]/related-products-view";
 import { useBookingPrice } from "@/app/(storefront)/[slug]/product/[productId]/use-booking-price";
 import { ProductRentalInformation } from "@/components/storefront/product/product-rental-information";
@@ -12,7 +13,8 @@ import { StoreHeader } from "@/components/storefront/store-header";
 import { HeaderSearchCapsuleView } from "@/components/storefront/shell/header-search-capsule-view";
 import { CartTriggerView } from "@/components/storefront/cart/cart-trigger-view";
 import type { RentalPeriodValue } from "@/components/storefront/date-picker/core/types";
-import { DEMO_RULES } from "@/lib/landing-demos/fixtures";
+import { DEMO_RULES, getDemoCategories } from "@/lib/landing-demos/fixtures";
+import { buildStoreNavigation } from "@/lib/utils/util.store-navigation";
 import { getDemoProductPage } from "@/lib/landing-demos/product-page";
 import { useDemoLocale } from "@/components/landing-demos/use-demo-locale";
 
@@ -57,6 +59,7 @@ export const StorefrontProductPage = ({
 
   return (
     <div
+      data-storefront
       data-demo-target="product-page"
       onClickCapture={(event) => {
         if (event.target instanceof Element && event.target.closest("a")) {
@@ -72,6 +75,7 @@ export const StorefrontProductPage = ({
       <StoreHeader
         storeName={store.name}
         homeHref={demoHref()}
+        navigation={buildStoreNavigation(catalog?.categories ?? getDemoCategories(locale))}
         showAccount={!catalog}
         accountPrefetch={false}
         periodRules={DEMO_RULES}
@@ -99,7 +103,10 @@ export const StorefrontProductPage = ({
             product={product}
             booking={booking}
             information={
-              <ProductRentalInformation store={store} deliveryMode={product.deliveryMode} />
+              <>
+                <ProductDescription html={product.description} />
+                <ProductRentalInformation store={store} deliveryMode={product.deliveryMode} />
+              </>
             }
             period={period}
             periodRules={DEMO_RULES}
@@ -116,14 +123,13 @@ export const StorefrontProductPage = ({
             price={price}
             ctaLabel={t("addToCart")}
             handleReserve={() => onReserve(quantity)}
-            getCategoryHref={demoHref}
           />
         }
         relatedProducts={
           <RelatedProductsView
             products={relatedProducts}
             period={cartPeriod}
-            className="min-w-0 border-t pt-8 sm:pt-10"
+            className="mt-9 min-w-0 lg:mt-16"
             getProductHref={demoHref}
             onQuickAdd={(product) => onQuickAdd(product.id)}
           />

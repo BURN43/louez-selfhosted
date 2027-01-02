@@ -12,6 +12,7 @@ import {
   type StoreTheme,
 } from "@louez/types";
 import {
+  STORE_HERO_HEADING_MAX_LENGTH,
   STORE_SEO_LIMITS,
   type UpdateOnlineStoreClientInput,
   optionalContactEmailSchema,
@@ -26,11 +27,6 @@ import { stripHtml } from "@louez/utils";
 import { type Locale, defaultLocale } from "@/i18n/config";
 import type { OnlineStoreSection } from "./online-store.constants";
 import { getContrastColor as getWcagContrastColor } from "@/lib/utils/colors";
-import {
-  DEFAULT_HERO_ALIGN,
-  DEFAULT_HERO_LAYOUT,
-  DEFAULT_HERO_VERTICAL_ALIGN,
-} from "@/lib/utils/util.store-hero";
 
 export const MAX_HERO_IMAGES = 5;
 export const DEFAULT_PRIMARY_COLOR = "#2563eb";
@@ -63,10 +59,8 @@ export interface OnlineStoreIdentityValues {
 
 export interface OnlineStoreHomeValues {
   heroImages: string[];
-  heroLayout: "cover" | "split";
-  heroAlign: "start" | "center" | "end";
-  heroVerticalAlign: "start" | "center" | "end";
-  catalogBrowseMode: "products" | "categories";
+  /** Empty: the storefront makes the title from the categories, else the name. */
+  heroHeading: string;
   maxDiscountEnabled: boolean;
   maxDiscountPercent: number;
   announcementEnabled: boolean;
@@ -153,6 +147,8 @@ export interface OnlineStoreEditorStore {
   allowSearchIndexing: boolean;
   settings: StoreSettings | null;
   theme: StoreTheme | null;
+  /** The home's category tiles, for the sketch. */
+  categories: { name: string; imageUrl: string | null }[];
   /** What the automatic search text of the home page is written from, see `previewHomeSeo`. */
   homeSeo: OnlineStoreHomeSeoSource;
 }
@@ -231,10 +227,10 @@ export const createOnlineStoreFormSchema = (t: OnlineStoreValidationTranslator) 
     }),
     home: z.object({
       heroImages: z.array(z.string()).max(MAX_HERO_IMAGES, t("maxItems", { max: MAX_HERO_IMAGES })),
-      heroLayout: z.enum(["cover", "split"]),
-      heroAlign: z.enum(["start", "center", "end"]),
-      heroVerticalAlign: z.enum(["start", "center", "end"]),
-      catalogBrowseMode: z.enum(["products", "categories"]),
+      heroHeading: z
+        .string()
+        .trim()
+        .max(STORE_HERO_HEADING_MAX_LENGTH, t("maxLength", { max: STORE_HERO_HEADING_MAX_LENGTH })),
       maxDiscountEnabled: z.boolean(),
       maxDiscountPercent: z
         .number()
@@ -342,10 +338,7 @@ export const buildOnlineStoreDefaults = (store: OnlineStoreEditorStore): OnlineS
     },
     home: {
       heroImages: theme?.heroImages ?? [],
-      heroLayout: theme?.heroLayout ?? DEFAULT_HERO_LAYOUT,
-      heroAlign: theme?.heroAlign ?? DEFAULT_HERO_ALIGN,
-      heroVerticalAlign: theme?.heroVerticalAlign ?? DEFAULT_HERO_VERTICAL_ALIGN,
-      catalogBrowseMode: theme?.catalogBrowseMode ?? "products",
+      heroHeading: theme?.heroHeading ?? "",
       maxDiscountEnabled: theme?.maxDiscountPercent != null,
       maxDiscountPercent: theme?.maxDiscountPercent ?? 50,
       announcementEnabled: theme?.announcement?.enabled ?? false,
@@ -488,10 +481,7 @@ export const buildOnlineStorePayload = ({
     if (hasLegacyHero && !keepsLegacyHero) return null;
 
     payload.home = {
-      heroLayout: home.heroLayout,
-      heroAlign: home.heroAlign,
-      heroVerticalAlign: home.heroVerticalAlign,
-      catalogBrowseMode: home.catalogBrowseMode,
+      heroHeading: home.heroHeading.trim(),
       maxDiscountPercent: home.maxDiscountEnabled ? home.maxDiscountPercent : null,
       announcement: {
         enabled: home.announcementEnabled,
@@ -662,6 +652,7 @@ export const ONLINE_STORE_EMPTY_VALUES: OnlineStoreFormValues = buildOnlineStore
   allowSearchIndexing: true,
   settings: null,
   theme: null,
+  categories: [],
   homeSeo: {
     locale: defaultLocale,
     messages: { homeTitle: "", description: "" },

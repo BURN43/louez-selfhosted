@@ -53,7 +53,7 @@ export const CheckoutSummaryBar = (props: CheckoutSummaryBarProps) => {
           </span>
           {dates && <span className="truncate text-body-s text-muted-foreground">{dates}</span>}
         </div>
-        <span className="text-body-s text-muted-foreground">
+        <span className="text-body-s text-muted-foreground max-[359px]:sr-only">
           {open ? t("summaryBar.hide") : t("summaryBar.show")}
         </span>
         <ChevronDown

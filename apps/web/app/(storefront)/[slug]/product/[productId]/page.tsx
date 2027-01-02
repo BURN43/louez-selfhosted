@@ -42,6 +42,7 @@ import { BookingPanel } from "./booking-panel";
 import { ComplementaryAccessories } from "./complementary-accessories";
 import { ProductExtrasProvider } from "./product-extras-context";
 
+import { ProductDescription } from "./product-description";
 import { ProductSummary } from "./product-summary";
 import { sanitizeRichTextHtml } from "@/lib/util.rich-text";
 
@@ -194,6 +195,13 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
           href: place.showReviews ? "#reviews" : (place.details?.mapsUrl ?? null),
         }
       : null;
+  // Sanitised here, on the server: the panel around it is a client component.
+  const information = (
+    <>
+      <ProductDescription html={sanitizeRichTextHtml(product.description) || null} />
+      <ProductRentalInformation store={store} deliveryMode={product.deliveryMode} />
+    </>
+  );
   const summary = (
     <ProductSummary
       product={product}
@@ -216,17 +224,14 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
 
       <ProductExtrasProvider>
         <ProductPageContent
-          // The description renders in a client component: sanitised here, on the server.
-          product={{ ...product, description: sanitizeRichTextHtml(product.description) || null }}
+          product={product}
           bookingColumn={
             booking.isAvailable ? (
               <BookingPanel
                 product={product}
                 booking={booking}
                 accessories={accessories}
-                information={
-                  <ProductRentalInformation store={store} deliveryMode={product.deliveryMode} />
-                }
+                information={information}
                 ratingSummary={ratingSummary}
                 cancellationPolicy={store.settings.cancellationPolicy}
                 canRequestQuote={store.hasContact}
@@ -246,6 +251,7 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
                   }
                   tone="card"
                 />
+                <ProductDescription html={sanitizeRichTextHtml(product.description) || null} />
               </div>
             )
           }
@@ -253,15 +259,12 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
             booking.isAvailable ? (
               <ComplementaryAccessories
                 accessories={accessories}
-                className="min-w-0 edge-t-s pt-[calc(var(--space-xxl)*4/3)] sm:pt-[calc(var(--space-xxl)*5/3)]"
+                className="mt-9 min-w-0 lg:mt-16"
               />
             ) : null
           }
           relatedProducts={
-            <RelatedProducts
-              products={relatedProducts}
-              className="min-w-0 edge-t-s pt-[calc(var(--space-xxl)*4/3)] sm:pt-[calc(var(--space-xxl)*5/3)]"
-            />
+            <RelatedProducts products={relatedProducts} className="mt-9 min-w-0 lg:mt-16" />
           }
         />
       </ProductExtrasProvider>

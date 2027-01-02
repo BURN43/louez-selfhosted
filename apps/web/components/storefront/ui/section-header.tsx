@@ -24,8 +24,8 @@ interface SectionHeaderProps {
 }
 
 const HEADING_CLASS_NAMES: Record<SectionHeadingLevel, string> = {
-  h1: "text-body-xxl font-heavy sm:text-display-xs",
-  h2: "text-body-xl font-heavy sm:text-body-xxl",
+  h1: "storefront-heading text-body-xxl lg:text-display-m",
+  h2: "storefront-heading text-body-xxl lg:text-display-xs",
   h3: "text-body-l font-heavy",
 };
 
@@ -51,7 +51,7 @@ export const SectionHeader = ({
   return (
     <div
       className={cn(
-        "mb-xl flex gap-xl sm:mb-xxl",
+        "mb-xl flex gap-xl lg:mb-xxl",
         align === "center" ? "flex-col items-center text-center" : "items-end justify-between",
         className,
       )}

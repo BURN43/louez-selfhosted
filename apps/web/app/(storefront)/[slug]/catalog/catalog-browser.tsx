@@ -10,6 +10,7 @@ import { Alert, AlertAction, AlertDescription, Button } from "@louez/ui";
 import { cn } from "@louez/utils";
 
 import { PageTracker } from "@/components/storefront/page-tracker";
+import { HeaderSearchCapsule } from "@/components/storefront/shell/header-search-capsule";
 import { ProductGrid } from "@/components/storefront/product/product-grid";
 import { ProductGridSkeleton } from "@/components/storefront/product/product-grid-skeleton";
 import { useProductCardAvailability } from "@/components/storefront/product/use-product-card-availability";
@@ -51,6 +52,8 @@ interface CatalogBrowserProps {
   uncategorizedProductIds: string[];
   /** Every active product of the store, for the "all" row. */
   totalCount: number;
+  /** Active products without a copy, which the "available only" filter hides. */
+  outOfStockProductIds: string[];
   /** The variant axes the store's units carry, for the sidebar. */
   attributeAxes: CatalogAttributeAxis[];
   /** The range the prices span for the browsed period, for the price filter. */
@@ -73,6 +76,7 @@ export const CatalogBrowser = ({
   uncategorizedCount,
   uncategorizedProductIds,
   totalCount,
+  outOfStockProductIds,
   attributeAxes,
   priceBounds: initialPriceBounds,
   filters: serverFilters,
@@ -141,6 +145,32 @@ export const CatalogBrowser = ({
     [categories, uncategorizedProductIds, period, storeAvailability],
   );
 
+  // The rows count what the list shows: without a copy, a product is hidden by default.
+  const listed = useMemo(() => {
+    const counts = filters.availableOnly
+      ? countAvailableByCategory(
+          categories,
+          uncategorizedProductIds,
+          new Map(outOfStockProductIds.map((id) => [id, 0])),
+        )
+      : null;
+    return {
+      categories: categories.map((category) => ({
+        ...category,
+        productCount: counts?.byCategoryId.get(category.id) ?? category.productCount,
+      })),
+      uncategorizedCount: counts?.uncategorized ?? uncategorizedCount,
+      totalCount: counts?.total ?? totalCount,
+    };
+  }, [
+    filters.availableOnly,
+    categories,
+    uncategorizedProductIds,
+    outOfStockProductIds,
+    uncategorizedCount,
+    totalCount,
+  ]);
+
   const handleShowAll = () => {
     clearSearch();
     update({ ...CLEAR_CATALOG_FILTERS_PATCH, search: null });
@@ -165,9 +195,9 @@ export const CatalogBrowser = ({
   const sidebar = (
     <CatalogSidebar
       showCategories={showCategories}
-      categories={categories}
-      uncategorizedCount={uncategorizedCount}
-      totalCount={totalCount}
+      categories={listed.categories}
+      uncategorizedCount={listed.uncategorizedCount}
+      totalCount={listed.totalCount}
       availableCounts={availableCounts}
       attributeAxes={attributeAxes}
       priceBounds={priceBounds}
@@ -187,6 +217,7 @@ export const CatalogBrowser = ({
         totalCount={totalCount}
         showSidebar={showSidebar}
         sidebar={sidebar}
+        search={<HeaderSearchCapsule rules={rules} />}
         activeCount={countActiveCatalogFilters(filters)}
         sort={filters.sort}
         onSortChange={(sort) => update({ sort })}
@@ -251,7 +282,7 @@ export const CatalogBrowser = ({
               variant="outline"
               onClick={pages.loadMore}
               disabled={pages.isLoadingMore}
-              className="h-12 w-full self-center lg:h-10 lg:w-auto lg:min-w-48"
+              className="h-12 w-full self-center lg:w-auto lg:min-w-48"
             >
               {t("catalog.loadMore")}
             </Button>

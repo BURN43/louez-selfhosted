@@ -14,8 +14,8 @@ export interface StoreThemeInput {
   primaryColor: string;
 }
 
-/** Theme of a store that never picked one: light, platform blue. */
-export const DEFAULT_STORE_THEME: StoreThemeInput = { mode: "light", primaryColor: "#0066FF" };
+/** Theme of a store that never picked one: light, near-black. */
+export const DEFAULT_STORE_THEME: StoreThemeInput = { mode: "light", primaryColor: "#111111" };
 
 /**
  * `theme-color` of the viewport meta per mode. `dark` is the hex form of

@@ -6,7 +6,7 @@ import { Badge } from "@louez/ui";
  */
 export const CheckoutDeliveryLegSummary = ({ summary }: { summary: string | null }) =>
   summary ? (
-    <Badge variant="overlay" className="corner-full px-l py-xs text-body-s tabular-nums">
+    <Badge variant="overlay" className="corner-s px-l py-xs text-body-s tabular-nums">
       {summary}
     </Badge>
   ) : null;

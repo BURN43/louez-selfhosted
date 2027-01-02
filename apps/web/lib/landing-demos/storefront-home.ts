@@ -1,9 +1,10 @@
 import type { BusinessHours } from "@louez/types";
 
 import type { Locale } from "@/i18n/config";
-import { getDemoProducts } from "@/lib/landing-demos/fixtures";
+import { getDemoCategories, getDemoProducts } from "@/lib/landing-demos/fixtures";
 import { getStorefrontHomeDemoText } from "@/lib/landing-demos/text.storefront-home";
 import type { StoreThemeInput } from "@/lib/theme/util.store-theme";
+import { buildCategoryTiles } from "@/lib/utils/util.category-tiles";
 import type { StoreReassuranceKey } from "@/lib/utils/util.store-reassurance";
 
 const openDay = { isOpen: true, ranges: [{ openTime: "09:00", closeTime: "18:00" }] };
@@ -29,6 +30,7 @@ export const STOREFRONT_HOME_THEME: StoreThemeInput = {
 
 export const getStorefrontHomeDemo = (locale: Locale) => {
   const text = getStorefrontHomeDemoText(locale);
+  const products = getDemoProducts(locale);
 
   return {
     name: "Maison du Vélo",
@@ -47,6 +49,12 @@ export const getStorefrontHomeDemo = (locale: Locale) => {
       "securePayment",
       "localPickup",
     ] satisfies StoreReassuranceKey[],
-    products: getDemoProducts(locale).slice(0, 8),
+    categoryTiles: buildCategoryTiles(
+      getDemoCategories(locale),
+      products.flatMap(({ id, images, categoryIds }) =>
+        categoryIds.map((categoryId) => ({ productId: id, categoryId, images })),
+      ),
+    ),
+    products: products.slice(0, 8),
   };
 };

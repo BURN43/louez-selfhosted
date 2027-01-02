@@ -246,6 +246,7 @@ export default async function CatalogPage({ params, searchParams }: CatalogPageP
         uncategorizedCount={summary.uncategorizedCount}
         uncategorizedProductIds={summary.uncategorizedProductIds}
         totalCount={summary.totalCount}
+        outOfStockProductIds={summary.outOfStockProductIds}
         attributeAxes={attributeAxes}
         priceBounds={priceIndex.bounds}
         filters={filters}

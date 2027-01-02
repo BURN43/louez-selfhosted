@@ -16,7 +16,7 @@ import { getStorefrontBillingDetail } from "@/lib/utils/util.storefront-product-
 import { Price } from "@/components/storefront/ui/price";
 import { StorefrontLink } from "@/components/storefront/ui/storefront-link";
 import { type CartItem } from "@/contexts/cart-context";
-import { useFormatMoney } from "@/hooks/use-format-money";
+import { useFormatPrice } from "@/hooks/use-format-price";
 import { calculateCartItemPrice } from "@/lib/utils/cart-pricing";
 import { getRequiredAccessoryLineMinimumQuantity } from "@/lib/utils/cart-required-accessories";
 
@@ -42,8 +42,8 @@ const formatAttributes = (attributes: Record<string, string> | undefined): strin
 };
 
 /**
- * One cart line: image, name, variant, quantity stepper and the line total on
- * the right. A required accessory cannot be removed or go below its minimum.
+ * One cart line: image, name, variant, then the quantity stepper with the
+ * line total on its right. A required accessory cannot be removed or go below its minimum.
  */
 export const CartLineItem = ({
   item,
@@ -57,7 +57,7 @@ export const CartLineItem = ({
   globalEndDate = null,
 }: CartLineItemProps) => {
   const t = useTranslations("storefront.cart");
-  const formatMoney = useFormatMoney();
+  const formatPrice = useFormatPrice();
 
   const priceResult = calculateCartItemPrice(item, globalStartDate, globalEndDate);
   const { subtotal, seasonalSegments } = priceResult;
@@ -70,6 +70,13 @@ export const CartLineItem = ({
   const isUnavailable = Boolean(item.unavailableReason);
   const stepperMax =
     maximumQuantity === null ? undefined : Math.max(minimumQuantity, maximumQuantity);
+
+  const amountDetail = [
+    item.quantity > 1 && subtotal > 0 ? `${item.quantity} × ${formatPrice(unitPrice)}` : null,
+    isFixedPriceProduct(item) ? t("fixedPrice") : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
 
   return (
     <div
@@ -85,8 +92,12 @@ export const CartLineItem = ({
         <ProductImage
           src={item.productImage}
           alt={item.productName}
-          sizes="96px"
-          containerClassName={cn("shrink-0 rounded-lg", isRequiredLine ? "h-12" : "h-16")}
+          sizes="104px"
+          inset={false}
+          containerClassName={cn(
+            "aspect-square shrink-0 rounded-none",
+            isRequiredLine ? "size-14" : "size-26",
+          )}
         />
       </StorefrontLink>
 
@@ -96,7 +107,7 @@ export const CartLineItem = ({
             <StorefrontLink
               href={productHref}
               onClick={onNavigate}
-              className="line-clamp-2 text-body-m font-medium hover:underline focus-visible:underline sm:text-body-l"
+              className="relative block text-body-l font-heavy underline-offset-4 hyphens-auto [overflow-wrap:anywhere] before:absolute before:inset-x-0 before:-inset-y-2.5 hover:underline"
             >
               {item.productName}
             </StorefrontLink>
@@ -108,8 +119,34 @@ export const CartLineItem = ({
                 {t("requiredWith", { name: parent.name })}
               </p>
             ) : null}
+            {amountDetail ? (
+              <p className="text-body-s text-muted-foreground">{amountDetail}</p>
+            ) : null}
             <ProductDeliveryBadge deliveryMode={item.deliveryMode} className="mt-xs" />
           </div>
+          {!isRequiredLine ? (
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-lg"
+              className="-me-m -mt-m size-11 shrink-0 text-muted-foreground"
+              aria-label={t("removeItem", { name: item.productName })}
+              onClick={() => onRemove(item.lineId)}
+            >
+              <Trash2Icon aria-hidden className="size-4" />
+            </Button>
+          ) : null}
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-m">
+          <InputQuantity
+            value={item.quantity}
+            onChange={(quantity) => onQuantityChange(item.lineId, quantity)}
+            min={minimumQuantity}
+            max={stepperMax}
+            ariaLabel={t("quantityOf", { name: item.productName })}
+            touch
+          />
           <Price
             amount={subtotal}
             size="sm"
@@ -117,38 +154,6 @@ export const CartLineItem = ({
             freeLabel={isRequiredLine ? t("included") : undefined}
             className="shrink-0"
           />
-        </div>
-
-        <div className="flex items-center justify-between gap-l">
-          <InputQuantity
-            value={item.quantity}
-            onChange={(quantity) => onQuantityChange(item.lineId, quantity)}
-            min={minimumQuantity}
-            max={stepperMax}
-            bare
-            ariaLabel={t("quantityOf", { name: item.productName })}
-            touch
-          />
-          <p className="min-w-0 flex-1 truncate text-body-s text-muted-foreground">
-            {subtotal === 0 && isRequiredLine
-              ? t("included")
-              : subtotal === 0
-                ? t("free")
-                : `${formatMoney(unitPrice)} × ${item.quantity}`}
-            {isFixedPriceProduct(item) ? ` · ${t("fixedPrice")}` : null}
-          </p>
-          {!isRequiredLine ? (
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon-lg"
-              className="shrink-0 text-muted-foreground lg:size-9"
-              aria-label={t("removeItem", { name: item.productName })}
-              onClick={() => onRemove(item.lineId)}
-            >
-              <Trash2Icon aria-hidden className="size-4" />
-            </Button>
-          ) : null}
         </div>
 
         <BillingDetail
@@ -160,7 +165,7 @@ export const CartLineItem = ({
           <FieldError className="text-body-s">
             {t(`unavailable.${item.unavailableReason}`)}
           </FieldError>
-        ) : maximumQuantity !== null && item.quantity >= maximumQuantity ? (
+        ) : maximumQuantity !== null && maximumQuantity > 1 && item.quantity >= maximumQuantity ? (
           <p className="text-body-s text-muted-foreground">{t("maxReached")}</p>
         ) : null}
       </div>

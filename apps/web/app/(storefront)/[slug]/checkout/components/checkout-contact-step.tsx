@@ -163,6 +163,7 @@ export const CheckoutContactStep = withForm({
                   label={t("email")}
                   type="email"
                   inputMode="email"
+                  enterKeyHint="next"
                   autoComplete="email"
                   placeholder={t("emailPlaceholder")}
                   {...(testModeEmail
@@ -182,6 +183,7 @@ export const CheckoutContactStep = withForm({
                     label={t("firstName")}
                     placeholder={t("firstNamePlaceholder")}
                     autoComplete="given-name"
+                    enterKeyHint="next"
                   />
                 )}
               </form.AppField>
@@ -191,6 +193,7 @@ export const CheckoutContactStep = withForm({
                     label={t("lastName")}
                     placeholder={t("lastNamePlaceholder")}
                     autoComplete="family-name"
+                    enterKeyHint="next"
                   />
                 )}
               </form.AppField>
@@ -202,6 +205,7 @@ export const CheckoutContactStep = withForm({
                   label={t("phone")}
                   placeholder={t("phonePlaceholder")}
                   autoComplete="tel"
+                  enterKeyHint="next"
                   defaultCountry={storeCountry}
                 />
               )}
@@ -241,7 +245,7 @@ export const CheckoutContactStep = withForm({
               />
 
               <Collapsible defaultOpen={hasNotes}>
-                <CollapsibleTrigger className="text-body-m text-muted-foreground transition-colors duration-200 hover:text-foreground">
+                <CollapsibleTrigger className="min-h-11 text-body-m underline underline-offset-4">
                   {t("notesDisclosure")}
                 </CollapsibleTrigger>
                 <CollapsiblePanel>
@@ -252,7 +256,6 @@ export const CheckoutContactStep = withForm({
                           label={t("notes")}
                           placeholder={t("notesPlaceholder")}
                           rows={3}
-                          className="text-body-l sm:text-body-m"
                         />
                       )}
                     </form.AppField>
@@ -269,7 +272,7 @@ export const CheckoutContactStep = withForm({
             size="lg"
             onClick={onContinue}
             isPending={isCustomFieldsLoading}
-            className="h-12 w-full lg:h-10 lg:w-auto lg:ml-auto"
+            className="h-13 w-full px-xxl lg:ms-auto lg:w-auto"
           >
             {t("continue")}
             <ArrowRight data-slot="icon" />

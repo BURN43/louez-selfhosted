@@ -1,12 +1,10 @@
 import { AnimatePresence, motion } from "framer-motion";
 
-import { getContrastColor } from "../util.online-store-form";
 import { SKETCH_TRANSITION } from "./sketch-palette";
 
 interface SketchAnnouncementBarProps {
   enabled: boolean;
   text: string;
-  primaryColor: string;
   reduceMotion: boolean;
 }
 
@@ -14,11 +12,9 @@ interface SketchAnnouncementBarProps {
 export const SketchAnnouncementBar = ({
   enabled,
   text,
-  primaryColor,
   reduceMotion,
 }: SketchAnnouncementBarProps) => {
   const visible = enabled && text.trim() !== "";
-  const color = getContrastColor(primaryColor) === "white" ? "#ffffff" : "#09090b";
 
   return (
     <AnimatePresence initial={false}>
@@ -32,10 +28,7 @@ export const SketchAnnouncementBar = ({
           className="overflow-hidden"
           data-slot="sketch-announcement"
         >
-          <p
-            className="truncate px-xl py-m text-center text-body-m transition-colors duration-300"
-            style={{ backgroundColor: primaryColor, color }}
-          >
+          <p className="truncate bg-[#111111] px-xl py-m text-center text-body-m text-white">
             {text}
           </p>
         </motion.div>

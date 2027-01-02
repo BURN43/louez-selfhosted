@@ -20,7 +20,7 @@ import { SectionHeader } from "@/components/storefront/ui/section-header";
 import type { CartItem } from "@/contexts/cart-context";
 import { useDiscountVisibility, useStoreTimezone } from "@/contexts/store-context";
 import { useFormatLocale } from "@/hooks/use-format-locale";
-import { useFormatMoney } from "@/hooks/use-format-money";
+import { useFormatPrice } from "@/hooks/use-format-price";
 import { calculateCartItemPrice, cartBilledWindow } from "@/lib/utils/cart-pricing";
 import { groupCartLinesByParent } from "@/lib/utils/cart-required-accessories";
 import { getDetailedDuration } from "@/lib/utils/duration";
@@ -122,8 +122,9 @@ export const CheckoutOrderSummary = ({
   className,
 }: CheckoutOrderSummaryProps) => {
   const t = useTranslations("storefront.checkout");
+  const tCart = useTranslations("storefront.cart");
   const tDates = useTranslations("storefront.dateSelection");
-  const formatMoney = useFormatMoney();
+  const formatPrice = useFormatPrice();
   const { intl: formatLocale } = useFormatLocale();
   const timezone = useStoreTimezone();
   const isDiscountVisible = useDiscountVisibility();
@@ -141,7 +142,7 @@ export const CheckoutOrderSummary = ({
   const insuranceValue = (() => {
     if (insuranceState === "unavailable") return t("insuranceOptionalUnavailableShort");
     if (insuranceState === "included") return t("insuranceIncluded");
-    if (tulipQuote.appliedAmount > 0) return formatMoney(tulipQuote.appliedAmount);
+    if (tulipQuote.appliedAmount > 0) return formatPrice(tulipQuote.appliedAmount);
     return isCoverApplied ? t("insuranceOptionalEnabled") : t("insuranceOptionalDisabled");
   })();
 
@@ -212,10 +213,10 @@ export const CheckoutOrderSummary = ({
           <Button
             type="button"
             variant="ghost"
-            size="icon-sm"
+            size="icon-lg"
             onClick={onEditDates}
             aria-label={t("advanceNotice.editDates")}
-            className="shrink-0"
+            className="-my-m -me-m size-11 shrink-0"
           >
             <CalendarDays />
           </Button>
@@ -244,7 +245,8 @@ export const CheckoutOrderSummary = ({
                 src={item.productImage}
                 alt={item.productName}
                 sizes="56px"
-                containerClassName="h-12 shrink-0"
+                inset={false}
+                containerClassName="aspect-square size-14 shrink-0 rounded-none"
               />
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-xs">
@@ -264,7 +266,7 @@ export const CheckoutOrderSummary = ({
                     ? t("included")
                     : priceResult.subtotal === 0
                       ? t("free")
-                      : `${item.quantity} × ${formatMoney(priceResult.subtotal / Math.max(1, item.quantity))}${
+                      : `${item.quantity} × ${formatPrice(priceResult.subtotal / Math.max(1, item.quantity))}${
                           isFixedPriceProduct(item) ? ` · ${t("fixedPrice")}` : ""
                         }`}
                 </p>
@@ -311,17 +313,17 @@ export const CheckoutOrderSummary = ({
           <>
             <SummaryRow
               label={t("pricing.subtotal")}
-              value={<s>{formatMoney(originalSubtotal)}</s>}
+              value={<s>{formatPrice(originalSubtotal)}</s>}
               tone="muted"
             />
             <SummaryRow
               label={t("pricing.discount")}
-              value={`-${formatMoney(totalSavings)}`}
+              value={`-${formatPrice(totalSavings)}`}
               tone="success"
             />
           </>
         ) : (
-          <SummaryRow label={t("pricing.subtotal")} value={formatMoney(subtotal)} />
+          <SummaryRow label={t("pricing.subtotal")} value={formatPrice(subtotal)} />
         )}
 
         {promo && discountAmount > 0 && (
@@ -331,7 +333,7 @@ export const CheckoutOrderSummary = ({
                 ? t("promoCode.discount", { code: promo.code })
                 : t("promoCode.partnerPerk")
             }
-            value={`-${formatMoney(discountAmount)}`}
+            value={`-${formatPrice(discountAmount)}`}
             tone="success"
           />
         )}
@@ -340,7 +342,7 @@ export const CheckoutOrderSummary = ({
           <SummaryRow
             label={t("deliveryFee")}
             value={
-              !deliveryFeeReady ? "—" : deliveryFee === 0 ? t("free") : formatMoney(deliveryFee)
+              !deliveryFeeReady ? "—" : deliveryFee === 0 ? t("free") : formatPrice(deliveryFee)
             }
             tone={deliveryFeeReady && deliveryFee === 0 ? "success" : "default"}
           />
@@ -358,8 +360,10 @@ export const CheckoutOrderSummary = ({
         <Separator />
 
         <div className="flex items-baseline justify-between gap-l">
-          <span className="text-body-l font-medium">{t("pricing.total")}</span>
-          <Price amount={totals.total} size="lg" tone="primary" />
+          <span className="text-body-l font-medium">
+            {reservationMode === "request" ? tCart("total") : t("pricing.total")}
+          </span>
+          <Price amount={totals.total} size="lg" />
         </div>
 
         {totals.isPartialPayment && (
@@ -369,7 +373,7 @@ export const CheckoutOrderSummary = ({
               value={<Price amount={totals.amountDueNow} size="sm" />}
             />
             <p className="text-body-s text-muted-foreground">
-              {t("remainingAtPickup", { amount: formatMoney(totals.remainingAmount) })}
+              {t("remainingAtPickup", { amount: formatPrice(totals.remainingAmount) })}
             </p>
           </>
         )}

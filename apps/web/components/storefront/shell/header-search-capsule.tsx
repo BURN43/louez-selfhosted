@@ -8,10 +8,11 @@ import { parseRentalPeriod, type RentalPeriodRules } from "@/lib/utils/util.rent
 interface HeaderSearchCapsuleProps {
   rules: RentalPeriodRules;
   className?: string;
+  autoFocus?: boolean;
 }
 
 /** Connect the shared header controls to the storefront search and cart. */
-export const HeaderSearchCapsule = ({ rules, className }: HeaderSearchCapsuleProps) => {
+export const HeaderSearchCapsule = ({ rules, className, autoFocus }: HeaderSearchCapsuleProps) => {
   const { draft, setDraft, clear, submit } = useStorefrontSearch();
   const { period } = useCartState();
   const { setPeriod, setPricingMode } = useCartActions();
@@ -20,6 +21,7 @@ export const HeaderSearchCapsule = ({ rules, className }: HeaderSearchCapsulePro
     <HeaderSearchCapsuleView
       rules={rules}
       className={className}
+      autoFocus={autoFocus}
       query={draft}
       period={period ? parseRentalPeriod(period.startDate, period.endDate) : null}
       onQueryChange={setDraft}

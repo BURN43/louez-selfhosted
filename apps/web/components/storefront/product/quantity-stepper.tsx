@@ -32,7 +32,6 @@ export const QuantityStepper = ({ value, max, onChange, disabled, hint }: Quanti
         min={1}
         max={max === null ? undefined : Math.max(1, max)}
         disabled={disabled}
-        bare
         ariaLabel={t("quantity")}
         touch
       />

@@ -8,6 +8,7 @@ import { useTranslations } from "next-intl";
 
 import { Dialog, DialogHeader, DialogPopup, DialogTitle } from "@louez/ui";
 
+import { useCloseOnBack } from "@/hooks/use-close-on-back";
 import type { RentalPeriodRules } from "@/lib/utils/util.rental-period";
 
 import type { RentalPeriodField, RentalPeriodValue } from "./core/types";
@@ -24,6 +25,7 @@ interface PeriodSheetProps {
   title?: string;
   /** The one product the period is for: the calendar and "Valider" check its stock. */
   productId?: string;
+  applyLabel?: string;
   onApply: (period: RentalPeriodValue) => void;
 }
 
@@ -42,10 +44,12 @@ export const PeriodSheet = ({
   minDate,
   title,
   productId,
+  applyLabel,
   onApply,
 }: PeriodSheetProps) => {
   const { autoFocus, modal } = useContext(PeriodInteractionContext);
   const t = useTranslations("storefront.dateSelection");
+  useCloseOnBack(open && modal !== false, () => onOpenChange(false));
 
   return (
     <Dialog modal={modal} open={open} onOpenChange={onOpenChange}>
@@ -58,7 +62,7 @@ export const PeriodSheet = ({
         className="sm:max-w-md"
       >
         <DialogHeader>
-          <DialogTitle>{title ?? t("modifyDates")}</DialogTitle>
+          <DialogTitle>{title ?? t(value ? "modifyDates" : "choosePeriod")}</DialogTitle>
         </DialogHeader>
         <PeriodEditor
           seasonalPricing={seasonalPricing}
@@ -67,6 +71,7 @@ export const PeriodSheet = ({
           rules={rules}
           minDate={minDate}
           productId={productId}
+          applyLabel={applyLabel}
           variant="sheet"
           onApply={(period) => {
             onApply(period);

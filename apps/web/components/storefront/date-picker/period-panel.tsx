@@ -8,7 +8,7 @@ import {
 
 import { useContext, useId } from "react";
 import { addYears, startOfMonth, format } from "date-fns";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 import { Calendar } from "@louez/ui";
 import { FieldError } from "@louez/ui/components/field";
@@ -27,6 +27,7 @@ import { useFormatLocale } from "@/hooks/use-format-locale";
 import type { RentalDateCoreState } from "./core/types";
 import { PeriodInteractionContext } from "./period-interaction-context";
 import { PeriodCalendarDayButton } from "./period-calendar-day-button";
+import { formatPeriodDay } from "./util.period-day";
 import { TimeSelectField } from "./time-select-field";
 import { useDayRefusalMessage } from "./use-day-refusal-message";
 import { usePeriodIssueMessage } from "./use-period-issue-message";
@@ -70,6 +71,7 @@ export const PeriodPanel = ({
   const formatMoney = useFormatMoney();
   const formatPeriod = usePeriodLabel();
   const { dateFns: dateLocale } = useFormatLocale();
+  const locale = useLocale();
   const issueMessage = usePeriodIssueMessage();
   const refusalMessage = useDayRefusalMessage();
   const fieldId = useId();
@@ -94,7 +96,13 @@ export const PeriodPanel = ({
   const seasonTones = [...groupSeasonsByTone(seasonalPricing, SEASON_TONE_COUNT)];
 
   const calendar = (
-    <div className={cn(!isPopover && "@container [&_[data-slot=calendar]]:w-full")}>
+    <div
+      className={cn(
+        !isPopover &&
+          // The smallest phones: seven 44px days need more than the sheet's own width.
+          "@container max-[359px]:-mx-4.5 [&_[data-slot=calendar]]:w-full",
+      )}
+    >
       <Calendar
         mode="range"
         numberOfMonths={months ?? (isPopover ? 2 : 1)}
@@ -156,6 +164,31 @@ export const PeriodPanel = ({
     </div>
   );
 
+  // The sheet states the two days over the calendar; a tap hands it that day.
+  const days = (["start", "end"] as const).map((field) => {
+    const date = field === "start" ? core.startDate : core.endDate;
+    const isExpected = core.expectedField === field;
+    return (
+      <button
+        key={field}
+        type="button"
+        aria-pressed={isExpected}
+        onClick={() => core.openField(field)}
+        className={cn(
+          "flex min-h-13 min-w-0 flex-col items-start text-start edge-b-m",
+          isExpected ? "border-foreground" : "border-border",
+        )}
+      >
+        <span className="text-body-s text-muted-foreground">
+          {t(field === "start" ? "startLabel" : "endLabel")}
+        </span>
+        <span className="truncate text-body-m font-heavy">
+          {date ? formatPeriodDay(date, locale) : t("chooseDate")}
+        </span>
+      </button>
+    );
+  });
+
   const times = (
     <div
       className={cn(
@@ -191,6 +224,7 @@ export const PeriodPanel = ({
 
   return (
     <div className={cn("flex flex-col", isPopover ? "gap-l" : "gap-xl", className)}>
+      {isPopover ? null : <div className="grid grid-cols-2 gap-l">{days}</div>}
       {calendar}
       {visibleSeasonalPricing?.seasons.length ? (
         <SeasonalCalendarLegend pricing={visibleSeasonalPricing} />

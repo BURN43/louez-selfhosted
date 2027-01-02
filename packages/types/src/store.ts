@@ -581,14 +581,8 @@ export interface StoreTheme {
   mode: "light" | "dark";
   primaryColor: string;
   heroImages?: string[];
-  /** Home hero layout. 'cover' (default) = the text over full-width photos; 'split' = the text beside a framed photo. Without photos both render the same centred band. */
-  heroLayout?: "cover" | "split";
-  /** Where the hero text sits. 'center' by default; ignored without photos (always centred). */
-  heroAlign?: "start" | "center" | "end";
-  /** Vertical position of the hero text: top, middle or bottom. 'end' (bottom) by default; ignored without photos. */
-  heroVerticalAlign?: "start" | "center" | "end";
-  /** How the storefront catalog is browsed. 'products' (default) = flat product grid. 'categories' = category cards first, then products. */
-  catalogBrowseMode?: "products" | "categories";
+  /** Title of the home page. Empty or absent: made from the store's categories, else its name. */
+  heroHeading?: string;
   maxDiscountPercent?: number | null;
   /** The line above the header; absent or disabled means no bar. */
   announcement?: StoreAnnouncement;

@@ -12,6 +12,7 @@ interface StoreLocationViewProps {
   address: string;
   contact: Pick<StoreContactChannels, "phone" | "sms" | "whatsapp" | "email">;
   map?: ReactNode;
+  practicalInfo?: ReactNode;
   autoFocus?: boolean;
 }
 
@@ -21,6 +22,7 @@ export const StoreLocationView = ({
   address,
   contact,
   map,
+  practicalInfo,
   autoFocus = true,
 }: StoreLocationViewProps) => {
   const t = useTranslations("storefront.home");
@@ -30,6 +32,7 @@ export const StoreLocationView = ({
       <div className="grid gap-xxl lg:grid-cols-2 lg:gap-[calc(var(--space-xxl)*4/3)]">
         <div>
           <SectionHeader id="store-location-title" title={t("findUs")} />
+          {practicalInfo ? <div className="mb-xl">{practicalInfo}</div> : null}
           <StoreContactDetails
             address={address}
             phone={contact.phone}

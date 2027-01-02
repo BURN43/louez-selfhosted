@@ -29,7 +29,7 @@ export const qaStores: QaStore[] = [
     slug: "catalogue",
     name: "Grand catalogue",
     count: 64,
-    theme: { catalogBrowseMode: "categories", heroLayout: "split" },
+    theme: { heroHeading: "Rent your gear" },
   },
   { slug: "produits", name: "Variantes et accessoires", count: 12 },
   {

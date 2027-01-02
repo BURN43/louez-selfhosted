@@ -69,7 +69,7 @@ export const CheckoutFulfillmentMapPanel = ({
                 aria-label={isExpanded ? t("mapCollapse") : t("mapExpand")}
                 className={cn(
                   "flex size-8 shrink-0 items-center justify-center",
-                  "corner-full",
+                  "corner-s",
                   "pointer-events-auto bg-background/95 shadow-raised backdrop-blur",
                   "hover:bg-accent",
                 )}
@@ -92,7 +92,7 @@ export const CheckoutFulfillmentMapPanel = ({
                   rel="noopener noreferrer"
                   className={cn(
                     "inline-flex items-center gap-s",
-                    "corner-full px-l py-s",
+                    "corner-s px-l py-s",
                     "text-body-s font-medium",
                     "pointer-events-auto bg-background/95 shadow-raised backdrop-blur",
                     "hover:bg-accent",

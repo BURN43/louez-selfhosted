@@ -7,7 +7,7 @@ import { HeaderSearchCapsuleView } from "@/components/storefront/shell/header-se
 import type { RentalPeriodValue } from "@/components/storefront/date-picker/core/types";
 import { PeriodInteractionContext } from "@/components/storefront/date-picker/period-interaction-context";
 import { CHECKOUT_DEMO_STORE } from "@/lib/landing-demos/checkout";
-import { DEMO_RULES } from "@/lib/landing-demos/fixtures";
+import { DEMO_RULES, getDemoNavigation } from "@/lib/landing-demos/fixtures";
 import { getDemoCustomer } from "@/lib/landing-demos/reservations";
 
 export const CheckoutSceneFrame = ({
@@ -21,6 +21,7 @@ export const CheckoutSceneFrame = ({
 }) => (
   <div
     className="h-dvh overflow-y-auto bg-background"
+    data-storefront
     data-demo-target="checkout-scroll"
     onClickCapture={(event) => {
       if (event.target instanceof Element && event.target.closest("a")) event.preventDefault();
@@ -31,6 +32,7 @@ export const CheckoutSceneFrame = ({
         <StoreHeader
           storeName={CHECKOUT_DEMO_STORE.name}
           homeHref="#"
+          navigation={getDemoNavigation()}
           homePrefetch={false}
           accountPrefetch={false}
           customerInitials="CM"

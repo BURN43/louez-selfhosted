@@ -1,7 +1,6 @@
 "use client";
 
-import { CircleHelp } from "lucide-react";
-import { Tooltip, TooltipTrigger, TooltipPopup } from "@louez/ui";
+import { HelpTip } from "@/components/storefront/ui/help-tip";
 import {
   DescriptionDetails,
   DescriptionItem,
@@ -12,8 +11,9 @@ import type { SeasonalPricingConfig } from "@louez/utils";
 
 import { useTranslations } from "next-intl";
 
-import { useStorePickupDayUnbilledRule } from "@/contexts/store-context";
+import { useStore, useStorePickupDayUnbilledRule } from "@/contexts/store-context";
 import { Price } from "@/components/storefront/ui/price";
+import { ProductFacts } from "@/components/storefront/product/product-facts";
 import { BillingDetail } from "@/components/storefront/product/billing-detail";
 import { SeasonSwatch } from "@/components/storefront/ui/season-swatch";
 import {
@@ -29,6 +29,10 @@ interface PriceSummaryProps {
   seasons?: SeasonalPricingConfig[];
   /** Rented duration ("3 jours") or "Forfait", shown next to the subtotal. */
   durationLabel: string | null;
+  /** What the subtotal multiplies: shown as "2 jours × 40 €" when it does. */
+  rate: { amount: number; quantity: number; units: number };
+  /** The product's own deposit, shown before there is anything to price. */
+  baseDeposit: number;
 }
 
 /**
@@ -36,26 +40,60 @@ interface PriceSummaryProps {
  * applied, each extra, the total — and the deposit on its own line, since
  * it is a hold on the card and never part of the total.
  */
-export const PriceSummary = ({ price, seasons, durationLabel }: PriceSummaryProps) => {
+export const PriceSummary = ({
+  price,
+  seasons,
+  durationLabel,
+  rate,
+  baseDeposit,
+}: PriceSummaryProps) => {
   const t = useTranslations("storefront.product");
   const ts = useTranslations("storefront.seasonalPricing");
+  const tCart = useTranslations("storefront.cart");
+  const { onlinePaymentEnabled = true } = useStore();
   const pickupDayUnbilledRule = useStorePickupDayUnbilledRule();
 
   if (!price.isPriced) {
-    return null;
+    return (
+      <ProductFacts
+        facts={
+          baseDeposit > 0
+            ? [{ label: t("deposit"), value: <Price amount={baseDeposit} size="sm" /> }]
+            : []
+        }
+      />
+    );
   }
 
   // Several seasons split the subtotal: they read as its detail lines rather
   // than as a block of their own, so the card keeps one column of amounts.
   const shares = getSeasonalPriceShares(price.seasonalSegments ?? [], getSeasonToneMap(seasons));
 
+  // Tiers, seasons and prorated rates do not multiply out: they keep the plain duration.
+  const isPlainRate =
+    rate.units > 0 &&
+    Math.abs(rate.units * rate.amount * rate.quantity - price.subtotal) < 0.005 &&
+    price.discountPercent === null;
+  // The subtotal is the total while nothing else joins it.
+  const hasTotal = price.extras.length > 0 || price.discountPercent !== null || shares.length > 1;
+
   return (
     <div className="flex flex-col gap-l">
-      <DescriptionList>
+      <DescriptionList className="[&>*]:edge-b-s [&>*]:py-3 gap-zero">
         <DescriptionItem>
           <DescriptionTerm>
-            {t("subtotal")}
-            {durationLabel ? ` · ${durationLabel}` : null}
+            {durationLabel ?? t("subtotal")}
+            {isPlainRate ? (
+              <>
+                {" × "}
+                <Price
+                  amount={rate.amount}
+                  size="sm"
+                  className="text-inherit [&>data]:font-regular"
+                />
+                {rate.quantity > 1 ? ` × ${rate.quantity}` : null}
+              </>
+            ) : null}
             <BillingDetail detail={price.billingDetail} className="mt-xs" />
             {price.billedWindow && pickupDayUnbilledRule ? (
               <span
@@ -113,28 +151,24 @@ export const PriceSummary = ({ price, seasons, durationLabel }: PriceSummaryProp
             </DescriptionDetails>
           </DescriptionItem>
         ))}
-        <DescriptionItem emphasis="total">
-          <DescriptionTerm className="text-body-l">{t("total")}</DescriptionTerm>
-          <DescriptionDetails>
-            <Price amount={price.total} size="lg" tone="primary" />
-          </DescriptionDetails>
-        </DescriptionItem>
+        {hasTotal ? (
+          <DescriptionItem emphasis="total">
+            <DescriptionTerm className="text-body-l">{t("total")}</DescriptionTerm>
+            <DescriptionDetails>
+              <Price amount={price.total} size="lg" />
+            </DescriptionDetails>
+          </DescriptionItem>
+        ) : null}
         {price.deposit > 0 ? (
           <DescriptionItem>
             <DescriptionTerm className="inline-flex items-center gap-xs">
               {t("booking.depositHold")}
-              <Tooltip>
-                <TooltipTrigger
-                  aria-label={t("booking.depositHold")}
-                  className="inline-flex size-6 items-center justify-center corner-full text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  <CircleHelp aria-hidden="true" className="size-3.5" />
-                </TooltipTrigger>
-                <TooltipPopup className="max-w-64">{t("booking.depositNotCharged")}</TooltipPopup>
-              </Tooltip>
+              <HelpTip label={t("booking.depositHold")}>
+                {onlinePaymentEnabled ? t("booking.depositNotCharged") : tCart("depositNote")}
+              </HelpTip>
             </DescriptionTerm>
             <DescriptionDetails>
-              <Price amount={price.deposit} size="sm" className="text-muted-foreground" />
+              <Price amount={price.deposit} size="sm" />
             </DescriptionDetails>
           </DescriptionItem>
         ) : null}

@@ -5,14 +5,13 @@ import { useTranslations } from "next-intl";
 
 import { Slider, Switch } from "@louez/ui";
 import { FieldError } from "@louez/ui/components/field";
-import { SegmentedControl, SegmentedControlItem } from "@louez/ui/components/segmented-control";
+
+import { STORE_HERO_HEADING_MAX_LENGTH } from "@louez/validations";
 
 import { getFieldError } from "@/hooks/form/form-context";
 import { withForm } from "@/hooks/form/form";
 
 import { HeroImagesField } from "../fields/hero-images-field";
-import { HeroLayoutField } from "../fields/hero-layout-field";
-import { HeroPositionField } from "../fields/hero-position-field";
 import { PanelGroup } from "../panel/panel-group";
 import { PanelSwitchRow } from "../panel/panel-switch-row";
 import { useRevealWhileInvalid } from "../use-reveal-while-invalid";
@@ -25,9 +24,8 @@ import {
 import type { OnlineStoreSectionProps } from "./online-store-section.types";
 
 /**
- * The home hero, the announcement line, the catalog's first screen, the
- * optional blocks. Layout and text position only mean something on a photo,
- * so they show once the hero has one.
+ * The home's title and photos, the announcement line, the advertised
+ * discounts, the optional blocks.
  */
 export const HomeSection = withForm({
   ...onlineStoreFormOptions,
@@ -36,10 +34,6 @@ export const HomeSection = withForm({
     const t = useTranslations("dashboard.onlineStore.home");
     const tCommon = useTranslations("common");
     const tAppearance = useTranslations("dashboard.settings.appearanceSettings");
-    const hasHeroImages = useStore(form.store, (state) => state.values.home.heroImages.length > 0);
-    const heroLayout = useStore(form.store, (state) => state.values.home.heroLayout);
-    const heroAlign = useStore(form.store, (state) => state.values.home.heroAlign);
-    const heroVerticalAlign = useStore(form.store, (state) => state.values.home.heroVerticalAlign);
     const submissionAttempts = useStore(form.store, (state) => state.submissionAttempts);
     // Values behind a switch that is off are still checked: shown while they are invalid.
     const announcementInvalid = useStore(form.store, (state) =>
@@ -54,6 +48,16 @@ export const HomeSection = withForm({
     return (
       <>
         <PanelGroup title={t("header")}>
+          <form.AppField name="home.heroHeading">
+            {(field) => (
+              <field.Input
+                label={`${t("heroHeading.label")} (${tCommon("optional")})`}
+                description={t("heroHeading.help")}
+                maxLength={STORE_HERO_HEADING_MAX_LENGTH}
+              />
+            )}
+          </form.AppField>
+
           <form.Field name="home.heroImages">
             {(field) => (
               <HeroImagesField
@@ -69,35 +73,6 @@ export const HomeSection = withForm({
               />
             )}
           </form.Field>
-
-          {hasHeroImages ? (
-            <>
-              <form.Field name="home.heroLayout">
-                {(field) => (
-                  <HeroLayoutField
-                    value={field.state.value}
-                    onChange={(layout) => {
-                      field.handleChange(layout);
-                      // The split layout has no centre.
-                      if (layout === "split" && form.getFieldValue("home.heroAlign") === "center") {
-                        form.setFieldValue("home.heroAlign", "start");
-                      }
-                    }}
-                  />
-                )}
-              </form.Field>
-
-              <HeroPositionField
-                align={heroAlign}
-                verticalAlign={heroVerticalAlign}
-                layout={heroLayout}
-                onChange={(position) => {
-                  form.setFieldValue("home.heroAlign", position.align);
-                  form.setFieldValue("home.heroVerticalAlign", position.verticalAlign);
-                }}
-              />
-            </>
-          ) : null}
         </PanelGroup>
 
         <form.Field name="home.announcementEnabled">
@@ -140,24 +115,6 @@ export const HomeSection = withForm({
         </form.Field>
 
         <PanelGroup title={tAppearance("catalog.title")}>
-          <form.Field name="home.catalogBrowseMode">
-            {(field) => (
-              <SegmentedControl
-                fullWidth
-                aria-label={tAppearance("catalogBrowseMode.title")}
-                value={field.state.value}
-                onValueChange={(next) => field.handleChange(next)}
-              >
-                <SegmentedControlItem value="products">
-                  {tAppearance("catalogBrowseMode.products")}
-                </SegmentedControlItem>
-                <SegmentedControlItem value="categories">
-                  {tAppearance("catalogBrowseMode.categories")}
-                </SegmentedControlItem>
-              </SegmentedControl>
-            )}
-          </form.Field>
-
           <form.Field name="home.maxDiscountEnabled">
             {(enabledField) => (
               <>

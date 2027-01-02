@@ -12,7 +12,6 @@ import { cn } from "@louez/utils";
 
 import { Price } from "@/components/storefront/ui/price";
 import type { CartSummary } from "@/contexts/cart-context";
-import { useFormatMoney } from "@/hooks/use-format-money";
 
 interface CartTotalsProps {
   summary: CartSummary;
@@ -25,51 +24,50 @@ interface CartTotalsProps {
  */
 export const CartTotals = ({ summary, className }: CartTotalsProps) => {
   const t = useTranslations("storefront.cart");
-  const formatMoney = useFormatMoney();
   const { savings, originalSubtotal } = summary.displayableSavings;
   const showSavings = savings > 0;
 
   return (
     // `data-slot="cart-totals"` stays: the landing demos point at it.
-    <DescriptionList className={cn("gap-s", className)} data-slot="cart-totals">
+    <DescriptionList
+      className={cn("gap-zero [&>*]:py-3 [&>*:not(:last-child)]:edge-b-s", className)}
+      data-slot="cart-totals"
+    >
       {showSavings ? (
         <>
           <DescriptionItem>
-            <DescriptionTerm>{t("subtotal")}</DescriptionTerm>
-            <DescriptionDetails className="text-muted-foreground line-through">
-              {formatMoney(originalSubtotal)}
+            <DescriptionTerm>{t("rental")}</DescriptionTerm>
+            <DescriptionDetails className="line-through">
+              <Price amount={originalSubtotal} size="sm" />
             </DescriptionDetails>
           </DescriptionItem>
           <DescriptionItem>
             <DescriptionTerm className="text-success">{t("discount")}</DescriptionTerm>
             <DescriptionDetails className="text-success">
-              −{formatMoney(savings)}
+              −<Price amount={savings} size="sm" className="text-inherit" />
             </DescriptionDetails>
           </DescriptionItem>
         </>
       ) : (
         <DescriptionItem>
-          <DescriptionTerm>{t("subtotal")}</DescriptionTerm>
-          <DescriptionDetails className="text-muted-foreground">
-            {formatMoney(summary.subtotal)}
+          <DescriptionTerm>{t("rental")}</DescriptionTerm>
+          <DescriptionDetails>
+            <Price amount={summary.subtotal} size="sm" />
           </DescriptionDetails>
         </DescriptionItem>
       )}
       {summary.deposit > 0 ? (
         <DescriptionItem>
-          <DescriptionTerm>
-            {t("deposit")}
-            <span className="ml-xs text-body-s">· {t("depositHold")}</span>
-          </DescriptionTerm>
-          <DescriptionDetails className="text-muted-foreground">
-            {formatMoney(summary.deposit)}
+          <DescriptionTerm>{t("depositRefunded")}</DescriptionTerm>
+          <DescriptionDetails>
+            <Price amount={summary.deposit} size="sm" />
           </DescriptionDetails>
         </DescriptionItem>
       ) : null}
-      <DescriptionItem emphasis="total" className="mt-xs">
-        <DescriptionTerm className="text-body-l">{t("total")}</DescriptionTerm>
+      <DescriptionItem emphasis="total" className="edge-t-none">
+        <DescriptionTerm className="text-body-l">{t("rentalTotal")}</DescriptionTerm>
         <DescriptionDetails>
-          <Price amount={summary.total} size="lg" tone="primary" />
+          <Price amount={summary.total} size="lg" />
         </DescriptionDetails>
       </DescriptionItem>
     </DescriptionList>

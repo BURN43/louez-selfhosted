@@ -80,7 +80,7 @@ export const StoreStatusBadge = ({
       role="status"
       variant={status.isOpen ? "success" : "failed"}
       size="lg"
-      className={cn("h-8 gap-m corner-full px-l text-body-m", className)}
+      className={cn("h-8 gap-m px-m text-body-m", className)}
     >
       {describeStatus(status, t, locale, timezone)}
     </Badge>

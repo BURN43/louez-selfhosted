@@ -65,7 +65,7 @@ const ConfirmingView = (props: BookingPanelViewProps) => {
 };
 
 let BookingPanel: typeof import("./booking-panel").BookingPanel;
-let ProductBreadcrumb: typeof import("./product-breadcrumb").ProductBreadcrumb;
+let StorefrontLink: typeof import("@/components/storefront/ui/storefront-link").StorefrontLink;
 let ProductGrid: typeof import("@/components/storefront/product/product-grid").ProductGrid;
 let QuickAddProvider: typeof import("@/components/storefront/product/quick-add-provider").QuickAddProvider;
 let HeaderSearchCapsule: typeof import("@/components/storefront/shell/header-search-capsule").HeaderSearchCapsule;
@@ -76,7 +76,7 @@ before(async () => {
   ({ BookingPanelView } = await import("./booking-panel-view"));
   mock.module("./booking-panel-view", { namedExports: { BookingPanelView: ConfirmingView } });
   ({ BookingPanel } = await import("./booking-panel"));
-  ({ ProductBreadcrumb } = await import("./product-breadcrumb"));
+  ({ StorefrontLink } = await import("@/components/storefront/ui/storefront-link"));
   ({ ProductGrid } = await import("@/components/storefront/product/product-grid"));
   ({ QuickAddProvider } = await import("@/components/storefront/product/quick-add-provider"));
   ({ HeaderSearchCapsule } = await import("@/components/storefront/shell/header-search-capsule"));
@@ -191,7 +191,9 @@ const Catalog = () => {
 
 const ProductPage = ({ id }: { id: string }) => (
   <>
-    <ProductBreadcrumb productName={id} category={null} />
+    <nav>
+      <StorefrontLink href="/catalog">Catalogue</StorefrontLink>
+    </nav>
     <BookingPanel product={product(id)} booking={BOOKING} accessories={[]} information={null} />
   </>
 );
@@ -305,11 +307,12 @@ const confirm = async (trigger: string, from: number, to: number) => {
   await click('[data-demo-target="period-apply"]');
 };
 
-/** The days the page's two fields show, both in June. */
+/** The days the page's two fields show, both in June, as in "Mon, Jun 10". */
 const pageDays = () =>
-  [...document.querySelectorAll("main [data-period-field]")].flatMap((field) =>
-    [...(field.textContent ?? "").matchAll(/(\d+) Jun/g)].map(([, day]) => Number(day)),
-  );
+  [...document.querySelectorAll("main [data-period-field] span")].flatMap((line) => {
+    const day = /^\w+, Jun (\d+)$/.exec(line.textContent ?? "")?.[1];
+    return day ? [Number(day)] : [];
+  });
 /** The days the header's chip shows, as in "Jun 10 – 14". */
 const headerDays = () =>
   (document.querySelector(HEADER_DATES)?.textContent?.match(/\d+/g) ?? []).map(Number);

@@ -7,17 +7,22 @@ interface AnnouncementBarProps {
   announcement: StoreAnnouncementLine;
 }
 
-const LINK_CLASS_NAME = "text-primary-foreground underline-offset-4 hover:underline";
+const LINK_CLASS_NAME = "text-background underline underline-offset-4";
 
 /**
- * One centred line above the header in the store's colour: a closure, a
+ * One centred line above the header: a closure, a
  * promo code, an event. Linked when the store gave it an href; another
  * site opens in a new tab, a store page navigates in place.
  */
 export const AnnouncementBar = ({
   announcement: { text, href, external },
 }: AnnouncementBarProps) => (
-  <Alert layout="banner" variant="primary" role={null} className="text-balance">
+  <Alert
+    layout="banner"
+    variant="primary"
+    role={null}
+    className="bg-foreground text-balance text-background"
+  >
     {href === null ? (
       <p>{text}</p>
     ) : external ? (

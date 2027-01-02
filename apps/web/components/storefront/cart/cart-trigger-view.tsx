@@ -19,12 +19,12 @@ export const CartTriggerView = ({
       variant="ghost"
       size="icon-lg"
       aria-label={count > 0 ? t("openWithCount", { count }) : t("open")}
-      className={cn("relative size-12 corner-full", className)}
+      className={cn("relative size-12", className)}
       onClick={open}
     >
-      <ShoppingBagIcon aria-hidden className="size-5" />
+      <ShoppingBagIcon aria-hidden className="size-5.5" />
       {count > 0 ? (
-        <Badge aria-hidden variant="default" size="count" className="absolute -top-0.5 -right-0.5">
+        <Badge aria-hidden variant="default" size="count" className="absolute top-1 right-0.5">
           {count > 99 ? "99+" : count}
         </Badge>
       ) : null}

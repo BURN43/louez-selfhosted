@@ -23,9 +23,11 @@ import { getDemoStorefrontGuide } from "@/lib/demo/demo-storefront";
 import { isEmbedRequest } from "@/lib/embed/util.embed-request";
 import { getStorePlan } from "@/lib/plan-limits";
 import { getStoreBySlug } from "@/lib/storefront/get-store-by-slug";
+import { loadCatalogCategories } from "@/lib/storefront/catalog.queries";
 import { loadLouezCreditTarget } from "@/lib/storefront/louez-credit.queries";
 import { DEFAULT_STORE_THEME, type StoreThemeInput } from "@/lib/theme/util.store-theme";
 import { getStorefrontPathPrefix } from "@/lib/util.storefront-host";
+import { buildStoreNavigation } from "@/lib/utils/util.store-navigation";
 import { getCustomerInitials } from "@/lib/utils/util.storefront-chrome";
 
 import { getCustomerSession } from "./account/actions";
@@ -66,18 +68,27 @@ export const StorefrontLayoutContent = async ({ children, params }: StorefrontLa
   // customer session only matters where the account button is shown; the footer
   // credit, wherever there is a footer (unless the store is white-labeled on Ultra).
   const checkWhiteLabel = variant === "store" && isBillingEnabled();
-  const [messages, basePath, advisorEnabled, customerSession, storePlan, demoGuide, tCommon] =
-    await Promise.all([
-      getMessages(),
-      getStorefrontPathPrefix(store.slug),
-      variant === "bare" ? Promise.resolve(false) : isAdvisorActiveForStore(store),
-      variant === "store" ? getCustomerSession(store.slug) : Promise.resolve(null),
-      checkWhiteLabel ? getStorePlan(store.id) : Promise.resolve(null),
-      variant === "store" && store.demoVertical
-        ? getDemoStorefrontGuide(store)
-        : Promise.resolve(null),
-      getTranslations("common"),
-    ]);
+  const [
+    messages,
+    basePath,
+    advisorEnabled,
+    customerSession,
+    storePlan,
+    demoGuide,
+    tCommon,
+    catalog,
+  ] = await Promise.all([
+    getMessages(),
+    getStorefrontPathPrefix(store.slug),
+    variant === "bare" ? Promise.resolve(false) : isAdvisorActiveForStore(store),
+    variant === "store" ? getCustomerSession(store.slug) : Promise.resolve(null),
+    checkWhiteLabel ? getStorePlan(store.id) : Promise.resolve(null),
+    variant === "store" && store.demoVertical
+      ? getDemoStorefrontGuide(store)
+      : Promise.resolve(null),
+    getTranslations("common"),
+    variant === "bare" ? Promise.resolve(null) : loadCatalogCategories(store.id),
+  ]);
 
   // A self-hosted instance shows no credit; the source code offer is on `/legal` (AGPL-3.0 section 13).
   const hideLouezBranding =
@@ -102,6 +113,7 @@ export const StorefrontLayoutContent = async ({ children, params }: StorefrontLa
           store={store}
           theme={theme}
           variant={variant}
+          navigation={buildStoreNavigation(catalog?.categories ?? [])}
           advisorEnabled={advisorEnabled}
           louezCredit={louezCredit}
           hideLouezBranding={hideLouezBranding}

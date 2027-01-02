@@ -1,7 +1,5 @@
 /**
- * Reserved `?category=` values of the catalog. Kept identical to the ones
- * `category-browse-grid.tsx` exports so both surfaces read one URL contract:
- * `all` = browse everything (explicit choice in categories mode), and
+ * Reserved `?category=` values of the catalog: `all` = browse everything, and
  * `uncategorized` = products linked to no category ("Autres").
  */
 export const ALL_CATEGORIES_VALUE = "all";
@@ -19,6 +17,3 @@ export const DEFAULT_CATALOG_SORT: CatalogSort = "recommended";
 
 export const isCatalogSort = (value: string | null | undefined): value is CatalogSort =>
   CATALOG_SORT_VALUES.some((sort) => sort === value);
-
-/** Category tiles only replace the grid once there is something to choose between. */
-export const MIN_BROWSABLE_CATEGORIES = 2;

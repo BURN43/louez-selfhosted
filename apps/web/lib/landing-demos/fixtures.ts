@@ -8,6 +8,7 @@ import type { ReservationItemsDisplay } from "@/app/(dashboard)/dashboard/reserv
 import type { RentalPeriodRules } from "@/lib/utils/util.rental-period";
 import type { Locale } from "@/i18n/config";
 import { getDemoText } from "./text";
+import { buildStoreNavigation, type StoreNavigation } from "@/lib/utils/util.store-navigation";
 
 // Studio photos of unbranded bikes (public/demo/velo), in the style of the other demo shops.
 export const DEMO_PRODUCTS: (StorefrontCatalogProduct & { categoryIds: string[] })[] = [
@@ -144,6 +145,9 @@ export const getDemoCategories = (locale?: Locale): typeof DEMO_CATEGORIES => {
     name: names[category.id] ?? category.name,
   }));
 };
+
+export const getDemoNavigation = (locale?: Locale): StoreNavigation =>
+  buildStoreNavigation(getDemoCategories(locale));
 
 export const DEMO_RULES = {
   pricingMode: "day",

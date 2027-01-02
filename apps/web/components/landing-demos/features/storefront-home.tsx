@@ -2,6 +2,8 @@
 
 import { useRef, useState } from "react";
 
+import { useTranslations } from "next-intl";
+
 import { toCalendarDay } from "@louez/utils";
 
 import type { FeatureSceneProps } from "@/components/landing-demos/feature-demo.types";
@@ -11,11 +13,13 @@ import { CartEmptyState } from "@/components/storefront/cart/cart-empty-state";
 import { CartPanelView } from "@/components/storefront/cart/cart-panel-view";
 import { CartTriggerView } from "@/components/storefront/cart/cart-trigger-view";
 import { PeriodInteractionContext } from "@/components/storefront/date-picker/period-interaction-context";
+import { CategoryTiles } from "@/components/storefront/home/category-tiles";
 import { GoogleRatingPill } from "@/components/storefront/home/google-rating-pill";
 import { HomeInventoryView } from "@/components/storefront/home/home-inventory-view";
 import { HomePeriodSearchView } from "@/components/storefront/home/home-period-search-view";
 import { StoreHero } from "@/components/storefront/home/store-hero";
 import { StoreLocationView } from "@/components/storefront/home/store-location-view";
+import { StorePracticalInfo } from "@/components/storefront/home/store-practical-info";
 import { StoreReassurance } from "@/components/storefront/home/store-reassurance";
 import { ProductGridView } from "@/components/storefront/product/product-grid-view";
 import { AnnouncementBar } from "@/components/storefront/shell/announcement-bar";
@@ -23,8 +27,9 @@ import { HeaderSearchCapsuleView } from "@/components/storefront/shell/header-se
 import { StoreFooter } from "@/components/storefront/store-footer";
 import { StoreHeader } from "@/components/storefront/store-header";
 import { StoreStatusBadge } from "@/components/storefront/store-status-badge";
+import { StorefrontSection } from "@/components/storefront/ui/storefront-section";
 import { getDemoCart } from "@/lib/landing-demos/cart";
-import { DEMO_RULES } from "@/lib/landing-demos/fixtures";
+import { DEMO_RULES, getDemoNavigation } from "@/lib/landing-demos/fixtures";
 import { getDemoToday } from "@/lib/landing-demos/reservations";
 import {
   getStorefrontHomeDemo,
@@ -35,6 +40,7 @@ import { buildStoreThemeStyle } from "@/lib/theme/util.store-theme";
 import { getStoreStatus } from "@/lib/utils/util.store-status";
 
 export const StorefrontHomeScene = ({ period: initialPeriod }: FeatureSceneProps) => {
+  const t = useTranslations("storefront.hero");
   const locale = useDemoLocale();
   const shop = getStorefrontHomeDemo(locale);
   const [period, setPeriod] = useState(initialPeriod);
@@ -67,6 +73,7 @@ export const StorefrontHomeScene = ({ period: initialPeriod }: FeatureSceneProps
     >
       <div
         ref={scrollRef}
+        data-storefront
         data-demo-scene="storefront-home"
         data-demo-target="home-scroll"
         data-dashboard-content
@@ -80,6 +87,7 @@ export const StorefrontHomeScene = ({ period: initialPeriod }: FeatureSceneProps
         <StoreHeader
           storeName={shop.name}
           logoUrl={shop.logoUrl}
+          navigation={getDemoNavigation(locale)}
           phone={shop.phone}
           homeHref="/demos/landing/storefront-home"
           homePrefetch={false}
@@ -103,48 +111,25 @@ export const StorefrontHomeScene = ({ period: initialPeriod }: FeatureSceneProps
         />
         <main className="pb-[env(safe-area-inset-bottom,0px)]">
           <StoreHero
-            name={shop.name}
+            heading={t("headingStore", { store: shop.name })}
             tagline={shop.tagline}
-            description={null}
-            backgroundImages={shop.heroImages}
-            shape="cover"
-            align="center"
-            verticalAlign="center"
-            badges={
-              <>
-                <StoreStatusBadge
-                  businessHours={STOREFRONT_HOME_HOURS}
-                  timezone={DEMO_RULES.timezone}
-                  initialStatus={getStoreStatus(
-                    STOREFRONT_HOME_HOURS,
-                    DEMO_RULES.timezone,
-                    getDemoToday(initialPeriod),
-                  )}
-                  className="bg-background/90 backdrop-blur"
-                />
-                <GoogleRatingPill rating={shop.rating} reviewCount={shop.reviewCount} href={null} />
-              </>
-            }
-            footer={
-              <StoreReassurance
-                items={shop.reassurance}
-                tone="onPhoto"
-                className="justify-center"
-              />
-            }
+            defaultLine={t("linePayment")}
+            images={shop.heroImages}
           >
             <HomePeriodSearchView
               rules={DEMO_RULES}
               value={period}
-              onChange={setPeriod}
-              onSubmit={(next) => {
+              onChange={(next) => {
                 setPeriod(next);
                 showInventory();
               }}
             />
           </StoreHero>
+          <StorefrontSection spacing="none" className="pt-5 lg:pt-4">
+            <CategoryTiles tiles={shop.categoryTiles} />
+          </StorefrontSection>
           <div ref={inventoryRef} data-demo-target="home-inventory">
-            <HomeInventoryView kind="products" linkPrefetch={false}>
+            <HomeInventoryView linkPrefetch={false}>
               <ProductGridView
                 products={products}
                 period={cart.period}
@@ -163,6 +148,29 @@ export const StorefrontHomeScene = ({ period: initialPeriod }: FeatureSceneProps
             address={shop.address}
             contact={{ phone: shop.phone, email: shop.email, sms: true, whatsapp: null }}
             autoFocus={false}
+            practicalInfo={
+              <StorePracticalInfo
+                badges={
+                  <>
+                    <StoreStatusBadge
+                      businessHours={STOREFRONT_HOME_HOURS}
+                      timezone={DEMO_RULES.timezone}
+                      initialStatus={getStoreStatus(
+                        STOREFRONT_HOME_HOURS,
+                        DEMO_RULES.timezone,
+                        getDemoToday(initialPeriod),
+                      )}
+                    />
+                    <GoogleRatingPill
+                      rating={shop.rating}
+                      reviewCount={shop.reviewCount}
+                      href={null}
+                    />
+                  </>
+                }
+                reassurance={<StoreReassurance items={shop.reassurance} />}
+              />
+            }
           />
         </main>
         <StoreFooter

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { hexToOklch } from "@/lib/theme/util.store-theme";
+import { DEFAULT_STORE_THEME, hexToOklch } from "@/lib/theme/util.store-theme";
 
 import { readableInkOn, relativeLuminance, storeColorVariables, storeInitial } from "./util.perks";
 
@@ -51,7 +51,10 @@ test("storeColorVariables wears the store colour, and falls back on a broken one
     "--primary-foreground": LIGHT_INK,
     "--ring": hexToOklch("#1E3A8A"),
   });
-  assert.equal(storeColorVariables("not-a-colour")["--primary"], hexToOklch("#0066FF"));
+  assert.equal(
+    storeColorVariables("not-a-colour")["--primary"],
+    hexToOklch(DEFAULT_STORE_THEME.primaryColor),
+  );
 });
 
 test("storeInitial takes the first letter, accented ones included", () => {

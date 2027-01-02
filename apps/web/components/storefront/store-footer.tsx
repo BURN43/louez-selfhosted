@@ -8,6 +8,7 @@ import { cn } from "@louez/utils";
 
 import { SOCIAL_NETWORK_LABELS, SocialNetworkIcon } from "@/components/shared/social-network-icon";
 import { useChromeVariant } from "@/components/storefront/shell/use-chrome-variant";
+import { STOREFRONT_CONTAINER_CLASS_NAME } from "@/components/storefront/ui/storefront-container.constants";
 import { StorefrontLink } from "@/components/storefront/ui/storefront-link";
 import { LanguageSwitcher } from "@/components/ui/language-switcher";
 import { resolveLouezCreditHref, type LouezCreditTarget } from "@/lib/storefront/util.louez-credit";
@@ -39,15 +40,15 @@ interface StoreFooterProps {
 }
 
 const LINK_CLASS_NAME =
-  "inline-flex min-h-11 items-center text-body-m text-foreground/60 transition-colors hover:text-foreground sm:not-pointer-coarse:min-h-9";
-const HEADING_CLASS_NAME = "text-body-s font-heavy tracking-wider text-foreground uppercase";
+  "inline-flex min-h-11 items-center text-body-m text-foreground/75 transition-colors hover:text-foreground hover:underline underline-offset-4";
+const HEADING_CLASS_NAME = "text-body-m font-heavy text-foreground";
 /** Pulled back by the icon's inset so the glyphs line up with the rows above. */
 const SOCIAL_LIST_CLASS_NAME = "-ms-l flex flex-wrap items-center sm:-ms-l";
 const SOCIAL_LINK_CLASS_NAME =
-  "flex size-11 items-center justify-center corner-full text-foreground/60 transition-colors hover:text-foreground sm:not-pointer-coarse:size-9";
+  "flex size-11 items-center justify-center text-foreground/75 hover:text-foreground";
 
 /**
- * Footer on the muted band: contact, navigation, legal, account. Two columns
+ * Footer on a black band, in any store theme: contact, navigation, legal, account. Two columns
  * on phones, four from `sm`. Checkout gets the minimal variant
  * (legal links and copyright only) so nothing competes with the form.
  */
@@ -72,7 +73,10 @@ export const StoreFooter = ({
   const note = footerNote?.trim();
 
   const legalLinks = (
-    <nav aria-label={t("legalInfo")} className="flex flex-col">
+    <nav
+      aria-label={t("legalInfo")}
+      className="flex min-w-0 flex-col hyphens-auto [overflow-wrap:anywhere]"
+    >
       <StorefrontLink prefetch={linkPrefetch} href="/terms" className={LINK_CLASS_NAME}>
         {t("cgv")}
       </StorefrontLink>
@@ -87,13 +91,13 @@ export const StoreFooter = ({
       className={cn(
         "flex flex-col items-start gap-l",
         "text-body-s",
-        "text-foreground/60",
+        "text-foreground/75",
         "sm:flex-row sm:items-center sm:justify-between",
         variant !== "compact" && "mt-[calc(var(--space-xxl)*4/3)] edge-t-s pt-xxl",
       )}
     >
       <div className="flex flex-col gap-xs">
-        {note ? <p className="text-body-s text-foreground/60 whitespace-pre-line">{note}</p> : null}
+        {note ? <p className="text-body-s text-foreground/75 whitespace-pre-line">{note}</p> : null}
         <p>
           &copy; {currentYear} {storeName}. {t("allRightsReserved")}
         </p>
@@ -103,7 +107,7 @@ export const StoreFooter = ({
           <>
             <LanguageSwitcher
               variant="compact"
-              className="text-foreground/60 hover:text-foreground"
+              className="text-foreground/75 hover:text-foreground"
             />
             {!hideLouezBranding ? <span aria-hidden>·</span> : null}
           </>
@@ -145,14 +149,8 @@ export const StoreFooter = ({
 
   if (variant === "compact") {
     return (
-      <footer data-slot="store-footer" className="bg-muted py-xxl">
-        <div
-          className={cn(
-            "flex w-full max-w-7xl flex-col gap-l",
-            "mx-auto px-xl",
-            "sm:px-xxl lg:px-[calc(var(--space-xxl)*4/3)]",
-          )}
-        >
+      <footer data-slot="store-footer" className="dark bg-background py-xxl text-foreground">
+        <div className={cn(STOREFRONT_CONTAINER_CLASS_NAME, "flex flex-col gap-l")}>
           <div className="flex flex-wrap gap-x-xxl">{legalLinks}</div>
           {bottomRow}
         </div>
@@ -161,19 +159,16 @@ export const StoreFooter = ({
   }
 
   return (
-    <footer
-      data-slot="store-footer"
-      className="bg-muted py-[calc(var(--space-xxl)*4/3)] sm:py-[calc(var(--space-xxl)*2)]"
-    >
-      <div className="mx-auto w-full max-w-7xl px-xl sm:px-xxl lg:px-[calc(var(--space-xxl)*4/3)]">
+    <footer data-slot="store-footer" className="dark bg-background py-9 text-foreground lg:py-14">
+      <div className={STOREFRONT_CONTAINER_CLASS_NAME}>
         <div className="grid grid-cols-2 gap-x-xxl gap-y-[calc(var(--space-xxl)*4/3)] sm:grid-cols-4">
           <div className="col-span-2 flex flex-col gap-l sm:col-span-1">
-            <p className="text-body-l font-heavy text-foreground">{storeName}</p>
+            <p className="storefront-heading text-body-xl text-foreground">{storeName}</p>
             <div className="flex flex-col text-body-m">
               {email ? (
                 <a href={`mailto:${email}`} className={cn(LINK_CLASS_NAME, "gap-m")}>
                   <MailIcon aria-hidden className="size-4 shrink-0" />
-                  <span className="truncate">{email}</span>
+                  <span className="min-w-0 [overflow-wrap:anywhere]">{email}</span>
                 </a>
               ) : null}
               {phone ? (
@@ -205,7 +200,7 @@ export const StoreFooter = ({
                       aria-label={SOCIAL_NETWORK_LABELS[network]}
                       className={SOCIAL_LINK_CLASS_NAME}
                     >
-                      <SocialNetworkIcon network={network} className="size-5 sm:size-4" />
+                      <SocialNetworkIcon network={network} className="size-5" />
                     </a>
                   </li>
                 ))}
@@ -213,7 +208,7 @@ export const StoreFooter = ({
             ) : null}
           </div>
 
-          <div className="flex flex-col gap-m">
+          <div className="flex min-w-0 flex-col gap-m">
             <p className={HEADING_CLASS_NAME}>{t("navigation")}</p>
             <nav aria-label={t("navigation")} className="flex flex-col">
               <StorefrontLink prefetch={linkPrefetch} href="/catalog" className={LINK_CLASS_NAME}>
@@ -231,14 +226,13 @@ export const StoreFooter = ({
             </nav>
           </div>
 
-          {/* « Geschäftsbedingungen » is wider than a column of a 320px phone. */}
-          <div className="flex min-w-0 flex-col gap-m wrap-anywhere hyphens-auto">
+          <div className="flex min-w-0 flex-col gap-m">
             <p className={HEADING_CLASS_NAME}>{t("legalInfo")}</p>
             {legalLinks}
           </div>
 
           {showAccount ? (
-            <div className="flex flex-col gap-m">
+            <div className="flex min-w-0 flex-col gap-m">
               <p className={HEADING_CLASS_NAME}>{t("account")}</p>
               <nav aria-label={t("account")} className="flex flex-col">
                 <StorefrontLink

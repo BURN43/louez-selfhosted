@@ -103,7 +103,10 @@ const LegalNoticePage = async ({ params }: LegalNoticePageProps) => {
               <DescriptionItem>
                 <DescriptionTerm>{t("legalNotice.email")}</DescriptionTerm>
                 <DescriptionDetails>
-                  <a href={`mailto:${store.email}`} className="underline underline-offset-4">
+                  <a
+                    href={`mailto:${store.email}`}
+                    className="inline-flex min-h-11 items-center underline underline-offset-4"
+                  >
                     {store.email}
                   </a>
                 </DescriptionDetails>
@@ -113,7 +116,10 @@ const LegalNoticePage = async ({ params }: LegalNoticePageProps) => {
               <DescriptionItem>
                 <DescriptionTerm>{t("legalNotice.phone")}</DescriptionTerm>
                 <DescriptionDetails>
-                  <a href={`tel:${store.phone}`} className="underline underline-offset-4">
+                  <a
+                    href={`tel:${store.phone}`}
+                    className="inline-flex min-h-11 items-center underline underline-offset-4"
+                  >
                     {store.phone}
                   </a>
                 </DescriptionDetails>

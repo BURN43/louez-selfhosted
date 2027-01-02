@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { Dialog, DialogHeader, DialogPopup, DialogTitle, Progress } from "@louez/ui";
+import { useCloseOnBack } from "@/hooks/use-close-on-back";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import type { QuickAddStep } from "./use-quick-add";
 
@@ -34,6 +35,7 @@ export const QuickAddDialogView = ({
 }) => {
   const t = useTranslations("storefront");
   const isDesktop = useMediaQuery("(min-width: 640px)");
+  useCloseOnBack(isOpen && modal !== false, onDismiss);
   const reducedMotion = useReducedMotion();
   const current = step ? steps.indexOf(step) : -1;
   // The frame follows the content's height, measured rather than `auto`,

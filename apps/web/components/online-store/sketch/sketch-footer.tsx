@@ -8,16 +8,18 @@ import { SocialNetworkIcon } from "@/components/shared/social-network-icon";
 import type { OnlineStoreDevice } from "../online-store.constants";
 import type { OnlineStoreContactValues } from "../util.online-store-form";
 import { SketchBar } from "./sketch-bar";
-import type { SketchPalette } from "./sketch-palette";
+import { SKETCH_PALETTE } from "./sketch-palette";
 
 interface SketchFooterProps {
-  palette: SketchPalette;
   device: OnlineStoreDevice;
   name: string;
   contact: OnlineStoreContactValues;
   social: Record<StoreSocialNetwork, string>;
   footerNote: string;
 }
+
+/** Black in a light store and in a dark one. */
+const p = SKETCH_PALETTE.dark;
 
 /** Link columns: the number of rows each one holds on the real footer. */
 const LINK_COLUMNS = [4, 2, 2] as const;
@@ -27,14 +29,7 @@ const LINK_COLUMNS = [4, 2, 2] as const;
  * rows and social icons, three link columns, then the bottom row with the
  * note, the copyright and the language switcher.
  */
-export const SketchFooter = ({
-  palette: p,
-  device,
-  name,
-  contact,
-  social,
-  footerNote,
-}: SketchFooterProps) => {
+export const SketchFooter = ({ device, name, contact, social, footerNote }: SketchFooterProps) => {
   const phone = device === "phone";
   const networks = STORE_SOCIAL_NETWORKS.filter((network) => social[network].trim() !== "");
   const note = footerNote.trim();
@@ -48,14 +43,12 @@ export const SketchFooter = ({
     <div
       className={cn(
         "transition-colors duration-300",
-        phone
-          ? "px-xl py-[calc(var(--space-xxl)*4/3)]"
-          : "px-[calc(var(--space-xxl)*4/3)] py-[calc(var(--space-xxl)*2)]",
-        p.band,
+        phone ? "px-xl py-[calc(var(--space-xxl)*4/3)]" : "px-12 py-[calc(var(--space-xxl)*2)]",
+        "bg-[#111111] text-white",
       )}
       data-slot="sketch-footer"
     >
-      <div className="mx-auto w-full max-w-7xl">
+      <div className="mx-auto w-full max-w-360">
         <div
           className={cn(
             "grid gap-x-xxl gap-y-[calc(var(--space-xxl)*4/3)]",
@@ -63,7 +56,7 @@ export const SketchFooter = ({
           )}
         >
           <div className={cn("flex flex-col gap-l", phone && "col-span-2")}>
-            <span className={cn("truncate text-body-l font-heavy", p.text)}>{name}</span>
+            <span className={cn("truncate text-body-xl font-heavy", p.text)}>{name}</span>
             <div className="flex flex-col">
               {rows.map(({ key, icon: Icon, value }) => (
                 <span

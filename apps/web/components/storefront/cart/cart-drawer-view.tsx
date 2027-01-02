@@ -1,5 +1,6 @@
 "use client";
 import type { ReactNode } from "react";
+import { ArrowRightIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import {
   Button,
@@ -13,6 +14,7 @@ import {
 import { StorefrontLink } from "@/components/storefront/ui/storefront-link";
 import type { CartSummary } from "@/contexts/cart-context";
 import { useMediaQuery } from "@/hooks/use-media-query";
+import { useCloseOnBack } from "@/hooks/use-close-on-back";
 import { CartTotals } from "./cart-totals";
 
 /** Why the checkout button is disabled, as a `storefront.cart` key. */
@@ -56,6 +58,8 @@ export const CartDrawerView = ({
 }: CartDrawerViewProps) => {
   const t = useTranslations("storefront.cart");
   const isSidePanel = useMediaQuery("(min-width: 1024px)");
+  // `modal` is off in a preview, which must not touch the page's history.
+  useCloseOnBack(isOpen && modal, close);
   return (
     <Drawer
       modal={modal}
@@ -66,12 +70,12 @@ export const CartDrawerView = ({
       <DrawerPopup
         initialFocus={autoFocus}
         finalFocus={autoFocus}
-        showCloseButton={isSidePanel}
+        showCloseButton
         variant="inset"
-        className="lg:max-w-md"
+        className="max-lg:h-[calc(100dvh-3rem)] max-lg:max-h-[calc(100dvh-3rem)] lg:max-w-md"
       >
         <DrawerHeader>
-          <DrawerTitle className="flex items-baseline gap-m text-body-xl font-heavy">
+          <DrawerTitle className="storefront-heading flex items-baseline gap-m text-body-xxl">
             {t("title")}
             {summary.count > 0 ? (
               <span className="text-body-m font-regular text-muted-foreground">
@@ -90,17 +94,17 @@ export const CartDrawerView = ({
         )}
 
         {isEmpty ? null : (
-          <DrawerFooter variant="bare" className="flex-col gap-l sm:flex-col">
+          <DrawerFooter variant="bare" className="flex-col gap-m sm:flex-col">
             <CartTotals summary={summary} />
             {blockedReasonKey ? (
               <div className="flex flex-col gap-xs">
                 <Button
                   type="button"
                   size="xl"
-                  className="w-full disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100"
+                  className="h-14 w-full text-body-l disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100"
                   disabled
                 >
-                  {t("checkout")}
+                  {t("next")}
                 </Button>
                 <p className="text-center text-body-s text-muted-foreground">
                   {t(blockedReasonKey)}
@@ -109,7 +113,7 @@ export const CartDrawerView = ({
             ) : (
               <Button
                 size="xl"
-                className="w-full"
+                className="h-14 w-full text-body-l"
                 type="button"
                 disabled={checkoutDisabled}
                 onClick={onCheckout}
@@ -120,10 +124,16 @@ export const CartDrawerView = ({
                   ) : undefined
                 }
               >
-                {t("checkout")}
+                {t("next")}
+                <ArrowRightIcon aria-hidden className="size-5" />
               </Button>
             )}
-            <Button variant="tertiary" size="xl" className="w-full" onClick={close}>
+            <Button
+              variant="ghost"
+              size="xl"
+              className="h-11 w-full underline underline-offset-4"
+              onClick={close}
+            >
               {t("continueShopping")}
             </Button>
           </DrawerFooter>

@@ -4,7 +4,7 @@ import { Radio } from "@louez/ui";
 import { radioCardVariants } from "@louez/ui/components/radio-card";
 import { cn } from "@louez/utils";
 
-/** What an option costs, as its pill says it: an amount, a rate, a distance offered, "Free". */
+/** What an option costs, as its label says it: an amount, a rate, a distance offered, "Free". */
 export interface CheckoutOptionPrice {
   label: string;
   isFree: boolean;
@@ -26,10 +26,10 @@ interface CheckoutMethodOptionProps {
  * One way to receive or return the equipment, carrying its own price so the
  * cost of each option is legible before it is chosen rather than after.
  *
- * Drawn with the pill recipe of `RadioCard` (the checked one on the store's
- * colour, keyboard focus ringed). The enclosing group is a plain `RadioGroup`
+ * Drawn with the pill recipe of `RadioCard` (the checked one in ink, keyboard
+ * focus ringed; the storefront squares its corners). The enclosing group is a plain `RadioGroup`
  * owned by the callers, so the recipe is applied here rather than through
- * `RadioCardGroup`'s context. Full-width rows on phones, pills from `sm`.
+ * `RadioCardGroup`'s context. Full-width rows on phones, side by side from `sm`.
  */
 export const CheckoutMethodOption = ({
   value,
@@ -56,7 +56,7 @@ export const CheckoutMethodOption = ({
     {label}
     <span
       className={cn(
-        "corner-full px-m py-xxs text-body-s font-heavy tabular-nums",
+        "corner-s px-m py-xxs text-body-s font-heavy tabular-nums",
         isSelected
           ? isFree
             ? "bg-success/25 text-primary-foreground"

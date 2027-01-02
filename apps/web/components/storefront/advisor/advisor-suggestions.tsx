@@ -13,7 +13,7 @@ interface AdvisorSuggestionsProps {
 }
 
 const SUGGESTION_CLASS_NAME =
-  "min-h-11 corner-full edge-s px-xl text-left text-body-m text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:min-h-9";
+  "min-h-11 corner-s edge-s px-xl text-left text-body-m text-muted-foreground transition-colors hover:bg-muted hover:text-foreground";
 
 /**
  * Opening chips. Opened from checkout, the customer comes to check a choice,

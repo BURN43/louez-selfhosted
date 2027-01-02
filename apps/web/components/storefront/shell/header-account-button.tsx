@@ -3,7 +3,7 @@
 import { CalendarDaysIcon, UserIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Menu, MenuTrigger, MenuPopup, MenuItem, MenuSeparator } from "@louez/ui";
-import { IconTile } from "@louez/ui/components/icon-tile";
+import { HEADER_ICON_CLASS_NAME } from "@/components/storefront/shell/header.constants";
 import { LogoutButton } from "@/components/storefront/logout-button";
 import { StorefrontLink } from "@/components/storefront/ui/storefront-link";
 
@@ -15,8 +15,6 @@ interface HeaderAccountButtonProps {
 
 export const HeaderAccountButton = ({ initials, customer, prefetch }: HeaderAccountButtonProps) => {
   const t = useTranslations("storefront");
-  const className =
-    "flex h-12 items-center gap-m corner-full edge-s border-transparent px-s text-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none lg:border-border lg:ps-l";
 
   if (!customer)
     return (
@@ -24,34 +22,24 @@ export const HeaderAccountButton = ({ initials, customer, prefetch }: HeaderAcco
         href="/account/login"
         prefetch={prefetch}
         aria-label={t("header.signIn")}
-        className={className}
+        className={HEADER_ICON_CLASS_NAME}
       >
-        <span className="hidden text-body-m font-medium lg:inline">{t("header.signIn")}</span>
-        <IconTile size="sm" shape="round">
-          <UserIcon />
-        </IconTile>
+        <UserIcon aria-hidden className="size-5.5" />
       </StorefrontLink>
     );
 
   return (
     <Menu>
-      <MenuTrigger aria-label={t("header.myAccount")} className={className}>
-        <span className="hidden text-body-m font-medium lg:inline">{t("header.myAccount")}</span>
-        <IconTile
-          size="sm"
-          shape="round"
-          tone="primary"
-          variant="solid"
-          className="text-body-s font-heavy"
-        >
-          {initials || <UserIcon />}
-        </IconTile>
+      <MenuTrigger aria-label={t("header.myAccount")} className={HEADER_ICON_CLASS_NAME}>
+        {initials ? (
+          <span className="flex size-8 items-center justify-center corner-s bg-foreground text-body-s font-heavy text-background">
+            {initials}
+          </span>
+        ) : (
+          <UserIcon aria-hidden className="size-5.5" />
+        )}
       </MenuTrigger>
-      <MenuPopup
-        align="end"
-        sideOffset={8}
-        className="w-72 max-w-[calc(100vw-2rem)] corner-xl before:rounded-[calc(var(--radius-2xl)-1px)] [&_[data-slot=menu-item]]:rounded-[calc(var(--radius-2xl)-var(--spacing)-1px)]"
-      >
+      <MenuPopup align="end" sideOffset={8} className="w-72 max-w-[calc(100vw-2rem)]">
         <div className="px-l py-l">
           <p className="truncate text-body-m font-heavy">
             {`${customer.firstName} ${customer.lastName}`.trim()}

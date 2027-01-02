@@ -38,7 +38,7 @@ const isDarkMode = () =>
 
 /**
  * The store on a map, with a popup on the pin (name, address, directions).
- * Colours come from the theme tokens: the pin is the primary colour, the
+ * Colours come from the theme tokens: the pin is ink, the
  * popup a card surface.
  */
 export const StoreMap = ({
@@ -82,7 +82,7 @@ export const StoreMap = ({
         "[&_.maplibregl-ctrl-attrib]:bg-background/70! [&_.maplibregl-ctrl-attrib]:text-body-s [&_.maplibregl-ctrl-attrib_a]:text-muted-foreground!",
         "[&_.maplibregl-popup-content]:corner-xl! [&_.maplibregl-popup-content]:bg-card! [&_.maplibregl-popup-content]:p-xxl! [&_.maplibregl-popup-content]:font-body! [&_.maplibregl-popup-content]:ring-1 [&_.maplibregl-popup-content]:ring-border/50 [&_.maplibregl-popup-content]:text-foreground [&_.maplibregl-popup-content]:shadow-raised!",
         "[&_.maplibregl-popup-tip]:hidden",
-        "[&_.maplibregl-ctrl-group]:overflow-hidden [&_.maplibregl-ctrl-group]:corner-full! [&_.maplibregl-ctrl-group]:bg-background! [&_.maplibregl-ctrl-group]:shadow-raised! [&_.maplibregl-ctrl-group_button]:size-11! dark:[&_.maplibregl-ctrl-icon]:invert",
+        "[&_.maplibregl-ctrl-group]:overflow-hidden [&_.maplibregl-ctrl-group]:corner-s! [&_.maplibregl-ctrl-group]:bg-background! [&_.maplibregl-ctrl-group]:shadow-raised! [&_.maplibregl-ctrl-group_button]:size-11! dark:[&_.maplibregl-ctrl-icon]:invert",
         className,
       )}
       data-slot="store-map"
@@ -132,7 +132,7 @@ export const StoreMap = ({
               setIsPopupOpen((open) => !open);
             }}
           >
-            <MapPinMarker color="var(--primary)" />
+            <MapPinMarker color="var(--foreground)" />
           </Button>
         </Marker>
 
@@ -178,7 +178,7 @@ export const StoreMap = ({
                   href={directionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex min-h-11 items-center justify-center gap-m corner-full bg-muted px-xl text-body-m font-medium text-foreground no-underline transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring"
+                  className="flex min-h-11 items-center justify-center gap-m corner-s bg-muted px-xl text-body-m font-medium text-foreground no-underline transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring"
                 >
                   {t("storefront.home.getDirections")}
                   <ArrowUpRightIcon aria-hidden className="size-4" />

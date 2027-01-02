@@ -15,9 +15,7 @@ import {
 import { GoogleRatingPill } from "@/components/storefront/home/google-rating-pill";
 import { ProductDeliveryBadge } from "@/components/storefront/product/product-delivery-badge";
 import { CancellationPolicyNotice } from "@/components/storefront/ui/cancellation-policy-notice";
-import { CategoryPill } from "@/components/storefront/ui/category-pill";
 import { Price } from "@/components/storefront/ui/price";
-import { SectionHeader } from "@/components/storefront/ui/section-header";
 
 import type { ProductPageBooking, ProductPageProduct } from "@/lib/storefront/product-page.loader";
 import { getSeasonalHeadline } from "@/lib/utils/util.storefront-seasonal-pricing";
@@ -29,10 +27,6 @@ import {
 } from "@/contexts/store-context";
 
 import { usePeriodLabel } from "@/hooks/use-period-label";
-import {
-  buildCategoryBrowseHref,
-  getCategoryToken,
-} from "@/lib/utils/util.category-browse-entries";
 
 export interface ProductRatingSummary {
   rating: number;
@@ -42,7 +36,6 @@ export interface ProductRatingSummary {
 
 interface ProductSummaryProps {
   product: ProductPageProduct;
-  getCategoryHref?: (href: string) => string;
   ratingSummary?: ProductRatingSummary | null;
   cancellationPolicy?: CancellationPolicy | null;
   seasonalSegments?: PricingSegment[];
@@ -52,10 +45,9 @@ interface ProductSummaryProps {
   booking: Pick<ProductPageBooking, "isAvailable" | "unavailableReason" | "maxQuantity">;
 }
 
-/** Category, title, base rate, stock: what a visitor reads first. */
+/** Title, base rate, stock: what a visitor reads first. */
 export const ProductSummary = ({
   product,
-  getCategoryHref,
   ratingSummary,
   cancellationPolicy,
   booking,
@@ -85,47 +77,27 @@ export const ProductSummary = ({
           : pricingModeToMinutes(product.pricingMode),
       );
 
+  const suffix = isFixed ? t("fixedPricingLabel") : per ? t("perUnit", { period: per }) : null;
+  const deliveryBadge = getProductDeliveryBadge(product.deliveryMode, deliveryAvailability);
+
   return (
-    <div className="flex flex-col gap-l">
-      {product.category || ratingSummary ? (
-        <div className="flex flex-wrap items-center gap-s">
-          {product.category ? (
-            <CategoryPill
-              size="sm"
-              href={
-                getCategoryHref?.(buildCategoryBrowseHref(getCategoryToken(product.category))) ??
-                buildCategoryBrowseHref(getCategoryToken(product.category))
-              }
-            >
-              {product.category.name}
-            </CategoryPill>
-          ) : null}
-          {ratingSummary ? (
-            <GoogleRatingPill
-              rating={ratingSummary.rating}
-              reviewCount={ratingSummary.reviewCount}
-              href={ratingSummary.href}
-              className="h-7 edge-s bg-card px-l text-body-s pointer-coarse:h-9"
-            />
-          ) : null}
-        </div>
-      ) : null}
-      <SectionHeader level="h1" title={product.name} className="mb-zero sm:mb-zero" />
-      <div className="flex flex-wrap items-baseline gap-x-l gap-y-xs">
+    <div className="flex flex-col gap-s">
+      <h1 className="storefront-heading text-body-xxl text-balance lg:text-display-m">
+        {product.name}
+      </h1>
+      <div className="flex flex-wrap items-baseline gap-x-m gap-y-xs">
         {headline.mode === "from" ? (
           <span className="text-body-m text-muted-foreground">{ts("from")}</span>
         ) : null}
         <Price
           amount={offer.subtotal}
           compareAt={showsOffer ? headline.amount : null}
-          per={per}
-          label={isFixed ? t("fixedPricingLabel") : null}
+          label={suffix}
           size="xl"
           showFreeBadge
         />
         {showsOffer && <Badge variant="promo">−{offer.promotion?.percentage}%</Badge>}
       </div>
-      <CancellationPolicyNotice policy={cancellationPolicy} variant="badge" className="w-fit" />
       {headline.mode === "season" ? (
         <p className="text-body-m text-muted-foreground">
           {headline.seasonName ?? ts("baseSeason")}
@@ -133,18 +105,24 @@ export const ProductSummary = ({
       ) : headline.mode === "period" ? (
         <p className="text-body-m text-muted-foreground">{ts("averageRate")}</p>
       ) : null}
-      {getProductDeliveryBadge(product.deliveryMode, deliveryAvailability) ? (
-        <div>
+      {ratingSummary || deliveryBadge || !booking.isAvailable ? (
+        <div className="flex flex-wrap items-center gap-m">
+          {ratingSummary ? (
+            <GoogleRatingPill
+              rating={ratingSummary.rating}
+              reviewCount={ratingSummary.reviewCount}
+              href={ratingSummary.href}
+            />
+          ) : null}
           <ProductDeliveryBadge deliveryMode={product.deliveryMode} />
+          {!booking.isAvailable ? (
+            <Badge variant="failed">
+              {t(`unavailableReason.${booking.unavailableReason ?? "unavailable"}`)}
+            </Badge>
+          ) : null}
         </div>
       ) : null}
-      {!booking.isAvailable ? (
-        <div>
-          <Badge variant="failed">
-            {t(`unavailableReason.${booking.unavailableReason ?? "unavailable"}`)}
-          </Badge>
-        </div>
-      ) : null}
+      <CancellationPolicyNotice policy={cancellationPolicy} variant="badge" className="w-fit" />
     </div>
   );
 };

@@ -19,16 +19,12 @@ import type {
 } from "@louez/types";
 import type { StockQuantityLimit } from "@louez/utils";
 
-import type { CategoryBrowseEntry } from "@/components/storefront/category-browse-grid";
 import { getCachedPlaceDetails } from "@/lib/google-places/cache";
 import type { PlaceDetails } from "@/lib/google-places";
 import { mergeCurrentPlaceDetails } from "@/lib/google-places/util.place-summary";
 import { getStoreBySlug, type StorefrontStore } from "@/lib/storefront/get-store-by-slug";
 import type { AccessoryLink, StorefrontCatalogProduct } from "@/lib/storefront/storefront.types";
-import {
-  buildCategoryBrowseEntries,
-  type CategoryBrowseLabels,
-} from "@/lib/utils/util.category-browse-entries";
+import { buildCategoryTiles, type CategoryTile } from "@/lib/utils/util.category-tiles";
 import { resolveStoreHomeSections } from "@/lib/utils/util.store-home-sections";
 import { hasRichTextContent } from "@louez/utils";
 import { getStoreReassurance, type StoreReassuranceKey } from "@/lib/utils/util.store-reassurance";
@@ -46,11 +42,19 @@ const DEFAULT_STORE_SETTINGS: StoreSettings = {
   turnoverBufferMinutes: 0,
 };
 
-const DEFAULT_STORE_THEME: StoreTheme = { mode: "light", primaryColor: "#0066FF" };
+const DEFAULT_STORE_THEME: StoreTheme = { mode: "light", primaryColor: "#111111" };
+
+/** Up to this many products, the home presents each one in full instead of a grid. */
+const MAX_SHOWCASED_PRODUCTS = 2;
+
+export interface HomeShowcaseProduct extends StorefrontCatalogProduct {
+  /** Editor HTML from the dashboard, as stored. */
+  description: string | null;
+}
 
 export type HomeInventory =
-  | { kind: "categories"; entries: CategoryBrowseEntry[] }
-  | { kind: "products"; products: StorefrontCatalogProduct[] };
+  | { kind: "showcase"; products: HomeShowcaseProduct[] }
+  | { kind: "grid"; products: StorefrontCatalogProduct[] };
 
 export interface HomePlaceSummary {
   /** Google place details when reviews are configured; drives the reviews section. */
@@ -65,11 +69,10 @@ export interface HomePageData {
   settings: StoreSettings;
   theme: StoreTheme;
   heroImages: string[];
-  /** One-line pitch under the hero title; the description takes its place when null. */
+  /** One-line pitch under the hero title; a line about booking takes its place when null. */
   tagline: string | null;
-  /** Editor HTML from the dashboard, rendered as written under the hero title. */
-  description: string | null;
   status: StoreStatus | null;
+  categoryTiles: CategoryTile[];
   inventory: HomeInventory;
   reassurance: StoreReassuranceKey[];
   place: HomePlaceSummary;
@@ -201,17 +204,11 @@ export const getFeaturedProducts = async (storeId: string): Promise<StorefrontCa
   });
 };
 
-/**
- * Category tiles for the "categories" browse mode, or an empty list when the
- * store has fewer than two populated categories (the grid takes over).
- */
-export const getCategoryBrowseEntries = async (
-  storeId: string,
-  labels: CategoryBrowseLabels,
-): Promise<CategoryBrowseEntry[]> => {
+/** The store's populated categories, each with a photo when it or its products have one. */
+export const loadCategoryTiles = async (storeId: string): Promise<CategoryTile[]> => {
   const [storeCategories, productLinks] = await Promise.all([
     db.query.categories.findMany({
-      columns: { id: true, name: true, slug: true, description: true, imageUrl: true },
+      columns: { id: true, name: true, slug: true, imageUrl: true },
       where: eq(categories.storeId, storeId),
       orderBy: [categories.order],
     }),
@@ -227,7 +224,7 @@ export const getCategoryBrowseEntries = async (
       .orderBy(asc(products.displayOrder), desc(products.createdAt)),
   ]);
 
-  return buildCategoryBrowseEntries({ categories: storeCategories, productLinks, labels });
+  return buildCategoryTiles(storeCategories, productLinks);
 };
 
 /**
@@ -250,36 +247,38 @@ export const getStorePlaceSummary = cache(
   },
 );
 
-const loadInventory = async (
-  storeId: string,
-  theme: StoreTheme,
-  labels: CategoryBrowseLabels,
-): Promise<HomeInventory> => {
-  if (theme.catalogBrowseMode === "categories") {
-    const entries = await getCategoryBrowseEntries(storeId, labels);
-    if (entries.length > 0) return { kind: "categories", entries };
+const loadInventory = async (storeId: string): Promise<HomeInventory> => {
+  const featured = await getFeaturedProducts(storeId);
+  if (featured.length === 0 || featured.length > MAX_SHOWCASED_PRODUCTS) {
+    return { kind: "grid", products: featured };
   }
 
-  return { kind: "products", products: await getFeaturedProducts(storeId) };
+  // The same cached rows, read for the one field a grid card has no use for.
+  const rows = await readFeaturedProductRows(storeId);
+  const descriptions = new Map(rows.map((row) => [row.id, row.description]));
+  return {
+    kind: "showcase",
+    products: featured.map((product) => ({
+      ...product,
+      description: descriptions.get(product.id) ?? null,
+    })),
+  };
 };
 
 /**
  * Everything the home page renders, in one pass. Returns `null` for an
- * unknown store so the page can answer 404. `labels` are the translated
- * names of the reserved category tiles.
+ * unknown store so the page can answer 404.
  */
-export const loadHomePage = async (
-  slug: string,
-  labels: CategoryBrowseLabels,
-): Promise<HomePageData | null> => {
+export const loadHomePage = async (slug: string): Promise<HomePageData | null> => {
   const store = await getStoreBySlug(slug);
   if (!store) return null;
 
   const settings = store.settings ?? DEFAULT_STORE_SETTINGS;
   const theme = store.theme ?? DEFAULT_STORE_THEME;
 
-  const [inventory, place] = await Promise.all([
-    loadInventory(store.id, theme, labels),
+  const [categoryTiles, inventory, place] = await Promise.all([
+    loadCategoryTiles(store.id),
+    loadInventory(store.id),
     getStorePlaceSummary(store.reviewBoosterSettings ?? null),
   ]);
 
@@ -289,8 +288,8 @@ export const loadHomePage = async (
     theme,
     heroImages: theme.heroImages ?? [],
     tagline: hasRichTextContent(store.tagline) ? store.tagline : null,
-    description: store.description,
     status: getStoreStatus(settings.businessHours, settings.timezone),
+    categoryTiles,
     inventory,
     reassurance: getStoreReassurance({
       settings,

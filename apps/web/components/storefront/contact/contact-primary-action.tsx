@@ -37,7 +37,7 @@ export const ContactPrimaryAction = async ({ action }: ContactPrimaryActionProps
     <div className="flex flex-col items-center gap-xl corner-xl bg-muted px-xxl py-[calc(var(--space-xxl)*5/3)] text-center sm:py-[calc(var(--space-xxl)*7/3)]">
       <span
         aria-hidden
-        className="flex size-16 items-center justify-center corner-full bg-background text-primary"
+        className="flex size-16 items-center justify-center corner-s bg-background text-primary"
       >
         <Icon className="size-7" />
       </span>

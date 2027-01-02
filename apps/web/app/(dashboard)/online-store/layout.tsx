@@ -15,6 +15,7 @@ import { getActiveStoreTitleMetadata } from "@/lib/instance-branding";
 import { parseKeyboardShortcutOverrides } from "@/lib/keyboard-shortcuts";
 import { resolveStoreLocale } from "@/lib/i18n/store-locale";
 import { getCurrentStore } from "@/lib/store-context";
+import { loadCategoryTiles } from "@/lib/storefront/home.queries";
 import { loadCatalogCategories } from "@/lib/storefront/catalog.queries";
 import { listRentableCategoryNames } from "@/lib/storefront/util.store-seo-text";
 
@@ -78,6 +79,7 @@ export default async function OnlineStoreLayout({ children }: { children: React.
     allowSearchIndexing: store.allowSearchIndexing,
     settings,
     theme: store.theme,
+    categories: await loadCategoryTiles(store.id),
     homeSeo: {
       locale: storefrontLocale,
       messages: {

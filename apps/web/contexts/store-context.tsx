@@ -39,6 +39,8 @@ interface StoreContextValue {
   periodRules?: RentalPeriodRules;
   /** How the store hands rentals over (`getDeliveryAvailability`); absent outside the storefront. */
   deliveryAvailability?: DeliveryAvailability;
+  /** False when the store takes no payment online; absent outside the storefront. */
+  onlinePaymentEnabled?: boolean;
 }
 
 const StoreContext = createContext<StoreContextValue | undefined>(undefined);
@@ -61,6 +63,7 @@ interface StoreProviderProps {
   basePath?: string;
   periodRules?: RentalPeriodRules;
   deliveryAvailability?: DeliveryAvailability;
+  onlinePaymentEnabled?: boolean;
 }
 
 export const StoreProvider = ({
@@ -78,6 +81,7 @@ export const StoreProvider = ({
   basePath,
   periodRules,
   deliveryAvailability,
+  onlinePaymentEnabled,
 }: StoreProviderProps) => {
   // Set the store slug for the ORPC client synchronously during render,
   // so it's available before any child component makes API calls.
@@ -99,6 +103,7 @@ export const StoreProvider = ({
         basePath,
         periodRules,
         deliveryAvailability,
+        onlinePaymentEnabled,
       }}
     >
       {children}

@@ -32,7 +32,7 @@ export const CheckoutStepActions = ({ children }: { children: ReactNode }) => {
         ? createPortal(
             <div
               aria-hidden="true"
-              className="h-[calc(--spacing(24)+env(safe-area-inset-bottom,0px))] shrink-0 lg:hidden"
+              className="h-[calc(--spacing(24)+env(safe-area-inset-bottom,0px))] shrink-0 bg-foreground lg:hidden"
             />,
             portalTarget,
           )

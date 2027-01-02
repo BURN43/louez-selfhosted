@@ -46,7 +46,7 @@ export const GoogleReviewsWidget = ({ reviews }: GoogleReviewsWidgetProps) => {
             type="button"
             variant="outline"
             size="icon-lg"
-            className="pointer-events-auto size-11 -translate-x-1/2 corner-full bg-background shadow-raised lg:size-9"
+            className="pointer-events-auto size-11 -translate-x-1/2 corner-s edge-s bg-background"
             onClick={() => scrollReviews("previous")}
             aria-label={t("previous")}
           >
@@ -56,7 +56,7 @@ export const GoogleReviewsWidget = ({ reviews }: GoogleReviewsWidgetProps) => {
             type="button"
             variant="outline"
             size="icon-lg"
-            className="pointer-events-auto size-11 translate-x-1/2 corner-full bg-background shadow-raised lg:size-9"
+            className="pointer-events-auto size-11 translate-x-1/2 corner-s edge-s bg-background"
             onClick={() => scrollReviews("next")}
             aria-label={t("next")}
           >

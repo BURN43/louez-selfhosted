@@ -11,7 +11,7 @@ interface GoogleRatingPillProps {
   className?: string;
 }
 
-/** Google rating of the store as a pill; tapping it goes to the reviews. */
+/** Google rating of the store; tapping it goes to the reviews. */
 export const GoogleRatingPill = ({
   rating,
   reviewCount,
@@ -36,10 +36,7 @@ export const GoogleRatingPill = ({
     </>
   );
   const pillClassName = cn(
-    "inline-flex h-8 items-center gap-s",
-    "corner-full px-l",
-    "text-body-m font-medium",
-    "bg-background/90 text-foreground backdrop-blur",
+    "inline-flex min-h-8 items-center gap-s text-body-m font-medium text-foreground",
     className,
   );
 
@@ -54,7 +51,7 @@ export const GoogleRatingPill = ({
   return (
     <a
       href={href}
-      className={cn(pillClassName, "transition-colors hover:bg-background")}
+      className={cn(pillClassName, "min-h-11 underline-offset-4 hover:underline")}
       aria-label={t("seeReviews", { rating: formattedRating })}
       target={external ? "_blank" : undefined}
       rel={external ? "noopener noreferrer" : undefined}

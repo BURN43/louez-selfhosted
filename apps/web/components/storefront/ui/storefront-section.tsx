@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 
 import { cn } from "@louez/utils";
 
+import { STOREFRONT_CONTAINER_CLASS_NAME } from "@/components/storefront/ui/storefront-container.constants";
+
 type StorefrontSectionTone = "default" | "muted";
 type StorefrontSectionSpacing = "default" | "tight" | "none";
 type StorefrontSectionWidth = "default" | "narrow";
@@ -21,19 +23,19 @@ interface StorefrontSectionProps {
 }
 
 const SPACING_CLASS_NAMES: Record<StorefrontSectionSpacing, string> = {
-  default: "py-xl sm:py-[calc(var(--space-xxl)*2)]",
-  tight: "py-xl sm:py-xxl",
+  default: "py-9 lg:py-16",
+  tight: "py-l lg:py-7",
   none: "py-zero",
 };
 
 const WIDTH_CLASS_NAMES: Record<StorefrontSectionWidth, string> = {
-  default: "max-w-7xl",
+  default: "",
   narrow: "max-w-2xl",
 };
 
 /**
  * The page band every storefront section sits in: one horizontal gutter
- * (`px-4 sm:px-6 lg:px-8`), one content width, two vertical rhythms.
+ * (`storefront-container.constants.ts`), one content width, two vertical rhythms.
  * Pages compose these back to back; nothing else defines page padding.
  */
 export const StorefrontSection = ({
@@ -53,11 +55,7 @@ export const StorefrontSection = ({
     data-slot="storefront-section"
   >
     <div
-      className={cn(
-        "mx-auto w-full px-xl sm:px-xxl lg:px-[calc(var(--space-xxl)*4/3)]",
-        WIDTH_CLASS_NAMES[width],
-        contentClassName,
-      )}
+      className={cn(STOREFRONT_CONTAINER_CLASS_NAME, WIDTH_CLASS_NAMES[width], contentClassName)}
     >
       {children}
     </div>

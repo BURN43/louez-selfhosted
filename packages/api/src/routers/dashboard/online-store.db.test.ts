@@ -605,13 +605,13 @@ describe("online store procedures (database)", { skip: skipWithoutTestDatabase()
         primaryColor: "#0A7EA4",
         logoUrl: logoDone.url,
         heroImages: [heroDone.url],
-        heroLayout: "split",
+        heroHeading: "Rent a bike",
       },
       key(),
     );
     assert.equal(look.appearance.logoUrl, logoDone.url);
     assert.deepEqual(look.appearance.heroImages, [heroDone.url]);
-    assert.equal(look.appearance.heroLayout, "split");
+    assert.equal(look.appearance.heroHeading, "Rent a bike");
     assert.equal(look.appearance.mode, "light");
     assert.equal((events.at(-1) as { themeChanged?: boolean }).themeChanged, false);
 

@@ -67,6 +67,8 @@ interface AddressInputProps {
    * password managers are kept away so they do not cover the suggestions.
    */
   autoComplete?: string;
+  /** Label of the phone keyboard's enter key. */
+  enterKeyHint?: "next" | "done";
   /**
    * Values that go with the address, such as its postal code and city: a
    * change from anywhere voids the answers still pending, as an edit does.
@@ -100,6 +102,7 @@ export const AddressInput = ({
   source,
   autoFocus = true,
   autoComplete,
+  enterKeyHint,
   relatedValues,
   showSearchIcon = false,
 }: AddressInputProps) => {
@@ -484,6 +487,7 @@ export const AddressInput = ({
             aria-invalid={ariaInvalid}
             aria-describedby={showsChoiceHint ? hintId : undefined}
             autoComplete={autoComplete ?? "one-time-code"}
+            enterKeyHint={enterKeyHint}
             autoCorrect="off"
             autoCapitalize="off"
             spellCheck={false}

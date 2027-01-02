@@ -22,6 +22,7 @@ import {
 } from "@/lib/landing-demos/fixtures";
 import { getDemoCart } from "@/lib/landing-demos/cart";
 import { useDemoLocale } from "./use-demo-locale";
+import { buildStoreNavigation } from "@/lib/utils/util.store-navigation";
 import { getStorefrontProductPrice } from "@/lib/utils/util.storefront-product-pricing";
 import {
   applyCatalogParams,
@@ -114,6 +115,7 @@ export const StorefrontScene = ({
   );
   return (
     <div
+      data-storefront
       data-demo-scene="storefront"
       data-demo-catalog={compact ? "compact" : "full"}
       onClickCapture={(event) => {
@@ -123,6 +125,7 @@ export const StorefrontScene = ({
     >
       <StoreHeader
         storeName={catalog?.name ?? "Maison du Vélo"}
+        navigation={buildStoreNavigation(DEMO_CATEGORIES)}
         showAccount={!catalog}
         homeHref="/demos/landing/storefront"
         accountPrefetch={false}

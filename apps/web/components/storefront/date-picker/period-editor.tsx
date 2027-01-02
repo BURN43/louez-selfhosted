@@ -33,6 +33,8 @@ interface PeriodEditorProps {
   onApply: (period: RentalPeriodValue) => void;
   className?: string;
   productId?: string;
+  /** "Valider" by default; a surface that searches names what comes next. */
+  applyLabel?: string;
   /** A local availability source bypasses both live availability queries. */
   suppliedAvailability?: SuppliedPeriodAvailability;
 }
@@ -54,6 +56,7 @@ export const PeriodEditor = ({
   onApply,
   className,
   productId,
+  applyLabel,
   suppliedAvailability,
 }: PeriodEditorProps) => {
   const t = useTranslations("storefront.dateSelection");
@@ -120,7 +123,7 @@ export const PeriodEditor = ({
           {panel}
           {availabilityStatus}
         </DialogPanel>
-        <DialogFooter variant="bare" className="sm:flex-col-reverse sm:items-stretch">
+        <DialogFooter variant="bare">
           <Button
             data-demo-target="period-apply"
             size="xl"
@@ -129,9 +132,8 @@ export const PeriodEditor = ({
             disabled={!availability.canConfirm}
             isPending={availability.confirming}
           >
-            {t("validate")}
+            {applyLabel ?? t("validate")}
           </Button>
-          <PeriodSummary period={core.period} timezone={rules.timezone} />
         </DialogFooter>
       </>
     );
@@ -153,7 +155,7 @@ export const PeriodEditor = ({
           disabled={!availability.canConfirm}
           isPending={availability.confirming}
         >
-          {t("validate")}
+          {applyLabel ?? t("validate")}
         </Button>
       </div>
     </div>

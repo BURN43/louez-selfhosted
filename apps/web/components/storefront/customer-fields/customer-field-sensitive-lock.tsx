@@ -3,7 +3,7 @@
 import { Lock } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-import { Tooltip, TooltipPopup, TooltipTrigger } from "@louez/ui";
+import { HelpTip } from "@/components/storefront/ui/help-tip";
 
 import { useStore } from "@/contexts/store-context";
 
@@ -17,15 +17,8 @@ export const CustomerFieldSensitiveLock = () => {
   const note = t("sensitiveNote", { store: storeName });
 
   return (
-    <Tooltip>
-      <TooltipTrigger
-        type="button"
-        aria-label={note}
-        className="-my-xs inline-flex size-6 shrink-0 items-center justify-center corner-full text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-      >
-        <Lock aria-hidden className="size-3.5" />
-      </TooltipTrigger>
-      <TooltipPopup className="max-w-64">{note}</TooltipPopup>
-    </Tooltip>
+    <HelpTip className="-my-xs" icon={<Lock aria-hidden className="size-4" />} label={note}>
+      {note}
+    </HelpTip>
   );
 };
