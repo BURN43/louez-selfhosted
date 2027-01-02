@@ -38,6 +38,7 @@ const renderLogo = ({
           emailConfigured: true,
           googleAuthConfigured: true,
           billingEnabled,
+          sourceUrl: "https://git.example.com/rental/louez",
         }}
       >
         <NativeAppProvider value={nativeApp}>

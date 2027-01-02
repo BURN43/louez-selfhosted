@@ -21,6 +21,7 @@ const render = (props: MarketplaceCohortNoticeProps, billingEnabled = true) =>
           emailConfigured: true,
           googleAuthConfigured: true,
           billingEnabled,
+          sourceUrl: "https://git.example.com/rental/louez",
         }}
       >
         <MarketplaceCohortNotice {...props} />

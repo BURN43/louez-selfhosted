@@ -11,6 +11,7 @@ import { louezBillingSchema } from "@/lib/billing/mode";
 import { louezHostedBySchema } from "@/lib/hosting";
 import { louezInstanceNameSchema } from "@/lib/instance-branding";
 import { louezSearchIndexingSchema } from "@/lib/search-indexing";
+import { louezSourceUrlSchema } from "@/lib/source-code";
 import {
   publicEnvSchema,
   readPublicEnvRuntimeValues,
@@ -427,6 +428,10 @@ export const env = createEnv({
     // chosen and the installed app's name. Unset (the default): Louez.io and Louez.
     // Consumed through lib/instance-branding.ts at call time, like LOUEZ_MODE.
     LOUEZ_INSTANCE_NAME: louezInstanceNameSchema,
+    // Where this version's source is published (AGPL-3.0 section 13). Unset (the default):
+    // the upstream repository, right only for an unmodified instance. Consumed through
+    // lib/source-code.ts at call time, like LOUEZ_MODE.
+    LOUEZ_SOURCE_URL: louezSourceUrlSchema,
     // The private billing service (louez-billing docs/api, README §4.3 and §12). Ignored
     // unless LOUEZ_BILLING=cloud and BILLING_SERVICE_URL are both set; then
     // lib/billing-sync/config.ts checks them and the server refuses to start when one is
@@ -577,6 +582,7 @@ export const env = createEnv({
     LOUEZ_HOSTED_BY: process.env.LOUEZ_HOSTED_BY,
     LOUEZ_SEARCH_INDEXING: process.env.LOUEZ_SEARCH_INDEXING,
     LOUEZ_INSTANCE_NAME: process.env.LOUEZ_INSTANCE_NAME,
+    LOUEZ_SOURCE_URL: process.env.LOUEZ_SOURCE_URL,
     BILLING_SERVICE_URL: process.env.BILLING_SERVICE_URL,
     BILLING_PLAN_OFFERS: process.env.BILLING_PLAN_OFFERS,
     BILLING_EXTRA_FEATURES: process.env.BILLING_EXTRA_FEATURES,

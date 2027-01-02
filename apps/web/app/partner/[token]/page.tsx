@@ -23,7 +23,9 @@ import { PartnerSpaceQuickActions } from "@/components/partners/partner-space-qu
 import { PartnerSpaceNotifications } from "@/components/partners/partner-space-notifications";
 import { PartnerSpaceSection } from "@/components/partners/partner-space-section";
 import { getRequestFormatLocale } from "@/lib/i18n/format-locale.server";
+import { isBillingEnabled } from "@/lib/billing/mode";
 import { partnerLinkUrl } from "@/lib/partners/util.partner-link";
+import { getSourceUrl } from "@/lib/source-code";
 import { getStorefrontUrl } from "@/lib/storefront-url";
 import {
   DEFAULT_STORE_THEME,
@@ -62,6 +64,7 @@ export default async function PartnerSpacePage({
   if (!space) notFound();
 
   const t = await getTranslations("partnerSpace");
+  const tCommon = await getTranslations("common");
   const format = await getFormatter();
   const { intl: formatLocale } = await getRequestFormatLocale();
   const money = (amount: number) => formatCurrency(amount, space.currency, formatLocale);
@@ -320,8 +323,20 @@ export default async function PartnerSpacePage({
             {space.store.address && ` · ${space.store.address}`}
           </p>
           <p className="flex items-center gap-s">
-            {t("poweredBy")}
-            <Logo className="h-3.5 w-auto" />
+            {isBillingEnabled() && (
+              <>
+                {t("poweredBy")}
+                <Logo className="h-3.5 w-auto" />
+              </>
+            )}
+            <a
+              href={getSourceUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:underline"
+            >
+              {tCommon("sourceCode")}
+            </a>
           </p>
         </footer>
       </main>

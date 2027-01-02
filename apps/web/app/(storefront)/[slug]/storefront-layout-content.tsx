@@ -79,7 +79,9 @@ export const StorefrontLayoutContent = async ({ children, params }: StorefrontLa
       getTranslations("common"),
     ]);
 
-  const hideLouezBranding = Boolean(checkWhiteLabel && storePlan?.features.whiteLabel);
+  // A self-hosted instance shows no credit; the source code offer is on `/legal` (AGPL-3.0 section 13).
+  const hideLouezBranding =
+    !isBillingEnabled() || Boolean(checkWhiteLabel && storePlan?.features.whiteLabel);
   const louezCredit =
     variant === "bare" || hideLouezBranding ? null : await loadLouezCreditTarget(store);
 

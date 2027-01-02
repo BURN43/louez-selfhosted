@@ -14,11 +14,19 @@ import { LoginLegalNotice } from "./login-legal-notice";
 
 const SITE_POLICY = "https://louez.io/fr/legal/politique-confidentialite";
 
+const SOURCE_URL = "https://git.example.com/rental/louez";
+
 const render = (billingEnabled: boolean, standalone = false) =>
   renderToStaticMarkup(
     <NextIntlClientProvider locale="fr" timeZone="Europe/Paris" messages={messages}>
       <InstanceProvider
-        config={{ standalone, emailConfigured: true, googleAuthConfigured: true, billingEnabled }}
+        config={{
+          standalone,
+          emailConfigured: true,
+          googleAuthConfigured: true,
+          billingEnabled,
+          sourceUrl: SOURCE_URL,
+        }}
       >
         <LoginLegalNotice />
       </InstanceProvider>
@@ -45,4 +53,13 @@ test("Louez Cloud links louez.io's policy in the page's language, a standalone i
     /href="https:\/\/louez\.io\/fr\/legal\/politique-confidentialite"[^>]*>Politique de confidentialité</,
   );
   assert.match(render(false, true), /href="\/privacy"[^>]*>Politique de confidentialité</);
+});
+
+test("every instance links the source code of the running version", () => {
+  for (const html of [render(true), render(false), render(false, true)]) {
+    assert.match(
+      html,
+      /href="https:\/\/git\.example\.com\/rental\/louez"[^>]*>Code source \(AGPL-3\.0\)</,
+    );
+  }
 });

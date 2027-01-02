@@ -150,7 +150,18 @@ export default async function RootLayout({
     </ORPCProvider>
   );
   const page = isPublicDemo ? (
-    children
+    // The demos show Louez Cloud's features whatever this instance has; only the source is its own.
+    <InstanceProvider
+      config={{
+        standalone: false,
+        emailConfigured: true,
+        googleAuthConfigured: true,
+        billingEnabled: true,
+        sourceUrl: instanceConfig.sourceUrl,
+      }}
+    >
+      {children}
+    </InstanceProvider>
   ) : (
     <>
       {tracking.productAnalytics && <PostHogBootstrap />}

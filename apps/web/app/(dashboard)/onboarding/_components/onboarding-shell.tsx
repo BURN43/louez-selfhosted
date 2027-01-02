@@ -13,6 +13,7 @@ import { ArrowLeftIcon } from "@louez/ui/icons";
 import { cn } from "@louez/utils";
 
 import { useInstanceConfig } from "@/components/instance-provider";
+import { SourceCodeLink } from "@/components/shared/source-code-link";
 
 import {
   onboardingAnalyticsBaseProperties,
@@ -139,6 +140,7 @@ export function OnboardingShell({
               <p className="text-muted-foreground text-body-s">
                 © Louez {new Date().getFullYear()}
               </p>
+              <SourceCodeLink className="text-muted-foreground text-body-s underline underline-offset-4" />
               <Link
                 href="/account/delete"
                 className="text-muted-foreground text-body-s underline underline-offset-4"

@@ -4,14 +4,14 @@ import { useCallback, type MouseEvent } from "react";
 
 import { useLocale } from "next-intl";
 
-import { FileTextIcon, ShieldCheckIcon } from "@louez/ui/icons";
+import { CodeIcon, FileTextIcon, ShieldCheckIcon } from "@louez/ui/icons";
 
 import { useInstanceConfig } from "@/components/instance-provider";
 import { useNativeApp } from "@/hooks/use-native-app";
 import { legalLinks, type LegalLinkId } from "@/lib/legal/legal-links";
 import { openExternal } from "@/lib/native/capabilities";
 
-const ICONS = { privacy: ShieldCheckIcon, terms: FileTextIcon } satisfies Record<
+const ICONS = { privacy: ShieldCheckIcon, terms: FileTextIcon, source: CodeIcon } satisfies Record<
   LegalLinkId,
   unknown
 >;
@@ -24,7 +24,7 @@ const ICONS = { privacy: ShieldCheckIcon, terms: FileTextIcon } satisfies Record
  */
 export const useLegalLinks = () => {
   const locale = useLocale();
-  const { standalone, billingEnabled } = useInstanceConfig();
+  const { standalone, billingEnabled, sourceUrl } = useInstanceConfig();
   const { isNativeApp } = useNativeApp();
 
   const onOpen = useCallback(
@@ -37,7 +37,7 @@ export const useLegalLinks = () => {
     [isNativeApp],
   );
 
-  const links = legalLinks({ standalone, billingEnabled, locale }).map((link) => ({
+  const links = legalLinks({ standalone, billingEnabled, locale, sourceUrl }).map((link) => ({
     ...link,
     icon: ICONS[link.id],
   }));

@@ -9,6 +9,7 @@ import {
   Section,
   Text,
 } from "@react-email/components";
+import { isBillingEnabled } from "@/lib/billing/mode";
 import { getEmailTranslations, type EmailLocale } from "../i18n";
 import { DEFAULT_PRIMARY_COLOR, shell } from "./components/theme";
 
@@ -110,12 +111,14 @@ export function BaseLayout({
               <Text style={shell.footerText}>
                 {baseLayout.sentBy.replace("{storeName}", storeName)}. {baseLayout.ignoreIfNotYou}
               </Text>
-              <Text style={shell.footerLegal}>
-                {baseLayout.poweredBy}{" "}
-                <Link href="https://louez.io" style={shell.footerLink}>
-                  Louez.io
-                </Link>
-              </Text>
+              {isBillingEnabled() && (
+                <Text style={shell.footerLegal}>
+                  {baseLayout.poweredBy}{" "}
+                  <Link href="https://louez.io" style={shell.footerLink}>
+                    Louez.io
+                  </Link>
+                </Text>
+              )}
             </Section>
           </Container>
         </Section>

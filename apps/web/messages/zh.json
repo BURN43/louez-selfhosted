@@ -189,7 +189,8 @@
       "page": "第 {current} 页，共 {total} 页",
       "previous": "上一页",
       "next": "下一页"
-    }
+    },
+    "sourceCode": "源代码（AGPL-3.0）"
   },
   "auth": {
     "login": "登录",
@@ -9381,7 +9382,8 @@
     },
     "legalLinks": {
       "privacy": "隐私政策",
-      "terms": "服务条款"
+      "terms": "服务条款",
+      "source": "源代码（AGPL-3.0）"
     },
     "signingLink": {
       "title": {
@@ -10908,6 +10910,10 @@
       "hosting": {
         "title": "托管",
         "description": "该网站由 LumyCloud（地址：Quai de la Douane, LE GRAND LARGE, 29200 BREST, France）托管。"
+      },
+      "software": {
+        "title": "开源软件",
+        "description": "本网站使用经过修改的开源软件。您可以在此免费获取其源代码："
       },
       "intellectualProperty": {
         "title": "知识产权",

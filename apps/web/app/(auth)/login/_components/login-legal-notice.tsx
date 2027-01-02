@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 
 import { useInstanceConfig } from "@/components/instance-provider";
+import { SourceCodeLink } from "@/components/shared/source-code-link";
 import { privacyPolicyHref } from "@/lib/legal/privacy-policy";
 
 const VARIANT_CLASS_NAMES = {
@@ -25,7 +26,8 @@ const VARIANT_CLASS_NAMES = {
  * The sign-in page's legal footer. `/terms` is Louez Cloud's terms of service, which bind
  * only its customers, so an instance that does not bill its stores links the privacy
  * policy alone (louez-billing docs/plans/design.md §7.2). Louez Cloud's policy is louez.io's,
- * linked in the page's language; a standalone instance links its own page.
+ * linked in the page's language; a standalone instance links its own page. Every instance
+ * links its source code.
  */
 export function LoginLegalNotice({ variant = "default" }: { variant?: "default" | "reeent" }) {
   const t = useTranslations("auth");
@@ -56,6 +58,8 @@ export function LoginLegalNotice({ variant = "default" }: { variant?: "default" 
       ) : (
         privacyLink
       )}
+      <span aria-hidden> · </span>
+      <SourceCodeLink className={classNames.link} />
     </p>
   );
 }

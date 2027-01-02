@@ -49,6 +49,7 @@ import { usePushPrimerEntry } from "@/components/dashboard/push-primer";
 import { ReservationsPausedSidebarItem } from "@/components/dashboard/reservations-paused-sidebar-item";
 import { SidebarLink } from "@/components/dashboard/sidebar-link";
 import { LouezLockup } from "@/components/shared/louez-lockup";
+import { SourceCodeLink } from "@/components/shared/source-code-link";
 import { StoreSwitcher } from "@/components/dashboard/store-switcher";
 import { ThemeMenuSub } from "@/components/dashboard/theme-toggle";
 import { WhatsNewSidebarItem } from "@/components/dashboard/whats-new-sidebar-item";
@@ -495,6 +496,8 @@ export const DashboardSidebar = ({
             install={install}
             push={push}
           />
+          {/* Folded to the rail, the account menu still lists it. */}
+          <SourceCodeLink className="text-muted-foreground hover:text-foreground px-m text-body-s transition-colors hover:underline group-data-[collapsible=icon]:hidden" />
           {install.dialog}
           {push.dialog}
         </SidebarFooter>

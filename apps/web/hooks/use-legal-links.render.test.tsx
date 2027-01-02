@@ -31,6 +31,7 @@ const INSTANCE: InstanceConfig = {
   emailConfigured: true,
   googleAuthConfigured: true,
   billingEnabled: true,
+  sourceUrl: "https://git.example.com/rental/louez",
 };
 
 let unmount = () => {};
@@ -91,6 +92,7 @@ test("in the app, Louez Cloud's links open in the in-app browser", async () => {
     [
       "https://louez.io/fr/legal/politique-confidentialite",
       new URL("/terms", window.location.href).href,
+      "https://git.example.com/rental/louez",
     ],
   );
 });
@@ -100,7 +102,7 @@ test("on the web, the links open as links do, in a new tab", async () => {
 
   assert.deepEqual(
     links.map((link) => link.textContent),
-    ["privacy", "terms"],
+    ["privacy", "terms", "source"],
   );
   for (const link of links) assert.equal(click(link), true);
   assert.equal(openExternal.mock.callCount(), 0);

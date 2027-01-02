@@ -15,6 +15,7 @@ import { PageNumber } from "./page-number";
 import { formatStoreDate } from "@/lib/utils/store-date";
 import { getConfiguredFormatLocale } from "@/lib/i18n/configured-format-locale";
 import { env } from "@/env";
+import { isBillingEnabled } from "@/lib/billing/mode";
 import type { ContractSignatureMethod } from "@louez/db";
 import type { ReservationLocationSnapshot } from "@louez/types";
 import type { ContractCustomerFieldLine } from "./util.contract-customer-fields";
@@ -907,7 +908,7 @@ export function ContractDocument({
             <Text style={styles.footerLeft}>
               {store.name} {store.address ? `• ${store.address}` : ""}
             </Text>
-            <Text style={styles.footerCenter}>{t.footer.poweredBy}</Text>
+            <Text style={styles.footerCenter}>{isBillingEnabled() ? t.footer.poweredBy : ""}</Text>
             <Text style={styles.footerRight}>
               {t.footer.generatedOn.replace("{date}", formatDateOnly(doc.generatedAt))}
             </Text>

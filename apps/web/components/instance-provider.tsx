@@ -2,6 +2,8 @@
 
 import { createContext, useContext } from 'react'
 
+import { UPSTREAM_SOURCE_URL } from '@/lib/source-code'
+
 export interface InstanceConfig {
   /** Single-store, single-origin deployment (any LOUEZ_MODE but 'platform'). */
   standalone: boolean
@@ -14,6 +16,8 @@ export interface InstanceConfig {
    * upgrade, referral and billing prompt is hidden.
    */
   billingEnabled: boolean
+  /** Where the running version's source is published (LOUEZ_SOURCE_URL). */
+  sourceUrl: string
 }
 
 // Defaults mirror the platform/cloud deployment so a component rendered
@@ -23,6 +27,7 @@ const InstanceConfigContext = createContext<InstanceConfig>({
   emailConfigured: true,
   googleAuthConfigured: true,
   billingEnabled: true,
+  sourceUrl: UPSTREAM_SOURCE_URL,
 })
 
 /**

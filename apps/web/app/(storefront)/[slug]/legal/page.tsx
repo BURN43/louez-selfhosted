@@ -10,6 +10,7 @@ import {
   DescriptionTerm,
 } from "@louez/ui/components/description-list";
 
+import { SourceCodeLink } from "@/components/shared/source-code-link";
 import { LegalPageShell } from "@/components/storefront/shell/legal-page-shell";
 import { LegalSection } from "@/components/storefront/shell/legal-section";
 import { RichText } from "@/components/storefront/ui/rich-text";
@@ -127,6 +128,14 @@ const LegalNoticePage = async ({ params }: LegalNoticePageProps) => {
           <p>{t("hosting.description")}</p>
         </LegalSection>
       ) : null}
+
+      {/* The offer AGPL-3.0 section 13 requires: always shown, whatever the plan or settings. */}
+      <LegalSection title={t("software.title")}>
+        <p>
+          {t("software.description")}{" "}
+          <SourceCodeLink className="font-medium text-foreground underline underline-offset-4" />
+        </p>
+      </LegalSection>
 
       <LegalSection title={t("intellectualProperty.title")}>
         <p>{t("intellectualProperty.content1", { name: store.name })}</p>

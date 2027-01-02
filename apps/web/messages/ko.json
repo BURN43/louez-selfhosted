@@ -189,7 +189,8 @@
       "page": "{total}페이지 중 {current}페이지",
       "previous": "이전 페이지",
       "next": "다음 페이지"
-    }
+    },
+    "sourceCode": "소스 코드(AGPL-3.0)"
   },
   "auth": {
     "login": "로그인",
@@ -9381,7 +9382,8 @@
     },
     "legalLinks": {
       "privacy": "개인정보 처리방침",
-      "terms": "서비스 약관"
+      "terms": "서비스 약관",
+      "source": "소스 코드(AGPL-3.0)"
     },
     "signingLink": {
       "title": {
@@ -10908,6 +10910,10 @@
       "hosting": {
         "title": "호스팅",
         "description": "이 사이트는 LumyCloud, Quai de la Douane, LE GRAND LARGE, 29200 BREST, France에서 호스팅합니다."
+      },
+      "software": {
+        "title": "오픈 소스 소프트웨어",
+        "description": "이 웹사이트는 수정된 오픈 소스 소프트웨어를 사용합니다. 소스 코드는 여기에서 무료로 받을 수 있습니다:"
       },
       "intellectualProperty": {
         "title": "지적재산권",

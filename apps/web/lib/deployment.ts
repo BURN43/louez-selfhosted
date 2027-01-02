@@ -1,6 +1,7 @@
 import { isEmailConfigured } from '@louez/email'
 
 import { isBillingEnabled } from '@/lib/billing/mode'
+import { getSourceUrl } from '@/lib/source-code'
 
 /**
  * Deployment mode of this Louez instance.
@@ -37,5 +38,6 @@ export function getInstanceConfig() {
     emailConfigured: isEmailConfigured(),
     googleAuthConfigured: isGoogleAuthConfigured(),
     billingEnabled: isBillingEnabled(),
+    sourceUrl: getSourceUrl(),
   }
 }

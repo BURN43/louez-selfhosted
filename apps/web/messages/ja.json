@@ -189,7 +189,8 @@
       "page": "{current} / {total}ページ",
       "previous": "前のページ",
       "next": "次のページ"
-    }
+    },
+    "sourceCode": "ソースコード（AGPL-3.0）"
   },
   "auth": {
     "login": "ログイン",
@@ -9381,7 +9382,8 @@
     },
     "legalLinks": {
       "privacy": "プライバシーポリシー",
-      "terms": "利用規約"
+      "terms": "利用規約",
+      "source": "ソースコード（AGPL-3.0）"
     },
     "signingLink": {
       "title": {
@@ -10908,6 +10910,10 @@
       "hosting": {
         "title": "ホスティング",
         "description": "このサイトは、LumyCloud (Quai de la Douane、LE GRAND LARGE、29200 BREST、フランス) によってホストされています。"
+      },
+      "software": {
+        "title": "オープンソースソフトウェア",
+        "description": "このウェブサイトは、改変されたオープンソースソフトウェアを使用しています。ソースコードはこちらから無料で入手できます："
       },
       "intellectualProperty": {
         "title": "知的財産",

@@ -189,7 +189,8 @@
       "page": "Strona {current} z {total}",
       "previous": "Poprzednia strona",
       "next": "Następna strona"
-    }
+    },
+    "sourceCode": "Kod źródłowy (AGPL-3.0)"
   },
   "auth": {
     "login": "Zaloguj się",
@@ -9381,7 +9382,8 @@
     },
     "legalLinks": {
       "privacy": "Polityka prywatności",
-      "terms": "Regulamin"
+      "terms": "Regulamin",
+      "source": "Kod źródłowy (AGPL-3.0)"
     },
     "signingLink": {
       "title": {
@@ -10908,6 +10910,10 @@
       "hosting": {
         "title": "Hosting",
         "description": "Ta strona jest hostowana przez LumyCloud, Quai de la Douane, LE GRAND LARGE, 29200 BREST, Francja."
+      },
+      "software": {
+        "title": "Oprogramowanie open source",
+        "description": "Ta strona korzysta ze zmodyfikowanego oprogramowania open source. Jego kod źródłowy jest dostępny bezpłatnie tutaj:"
       },
       "intellectualProperty": {
         "title": "Własność intelektualna",

@@ -31,6 +31,9 @@ services:
       LOUEZ_SEARCH_INDEXING: ${LOUEZ_SEARCH_INDEXING:-on}
       # Unset: pages are titled Louez.io and the installed app Louez. See .env.example.
       LOUEZ_INSTANCE_NAME: ${LOUEZ_INSTANCE_NAME:-}
+      # A modified instance must link its own source (AGPL-3.0). Unset: the upstream
+      # repository, right only for an unmodified instance. See .env.example.
+      LOUEZ_SOURCE_URL: ${LOUEZ_SOURCE_URL:-}
       DATABASE_URL: mysql://louez:${DB_PASSWORD:-louez}@db:3306/louez
       NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-http://localhost:3000}
       NEXT_PUBLIC_APP_DOMAIN: ${NEXT_PUBLIC_APP_DOMAIN:-localhost:3000}
