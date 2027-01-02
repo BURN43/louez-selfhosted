@@ -5,10 +5,11 @@ import {
   reservations,
   type ContractSignatureMethod,
 } from "@louez/db";
-import { isSupportedLocale } from "@louez/types";
+import { documentsSignedWith, isSupportedLocale } from "@louez/types";
 import { and, eq } from "drizzle-orm";
 import { nanoid } from "nanoid";
 import type { SignedDocumentsPort } from "../platform/ports/signed-documents";
+import { enqueueDocumentEmail } from "./document-auto-send";
 import { ApiServiceError } from "./errors";
 import {
   insertSignedDocument,
@@ -171,6 +172,13 @@ export async function acceptReservationContract(params: {
       activityType: "contract_signed",
       metadata: { method, version: state.version, ...unkeptSignatureFacts(state, locked) },
       createdAt: signedAt,
+    });
+    await enqueueDocumentEmail(tx, {
+      storeId,
+      reservationId,
+      customerId: locked.customerId,
+      types: documentsSignedWith("contract"),
+      documentId: null,
     });
     return { ok: true, signedAt };
   });

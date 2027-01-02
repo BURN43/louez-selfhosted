@@ -194,7 +194,7 @@ const customerNotificationsOutput = z.object({
 });
 
 const EVENTS_SAID =
-  "customer_request_received, customer_request_accepted, customer_request_rejected, customer_reservation_confirmed, customer_reservation_cancelled, customer_reminder_pickup, customer_reminder_return, customer_payment_requested, customer_deposit_authorization_requested, customer_quote_sent, customer_quote_accepted, and customer_partial_return (the receipt of a partial return, by e-mail only)";
+  "customer_request_received, customer_request_accepted, customer_request_rejected, customer_reservation_confirmed, customer_reservation_cancelled, customer_reminder_pickup, customer_reminder_return, customer_payment_requested, customer_deposit_authorization_requested, customer_quote_sent, customer_quote_accepted, customer_partial_return (the receipt of a partial return, by e-mail only), and customer_reservation_completed (the thanks once everything is back, by e-mail only)";
 
 const getCustomerPreferences = storeProcedure
   .meta({

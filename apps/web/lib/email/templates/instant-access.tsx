@@ -1,3 +1,4 @@
+import type { EmailDesign } from "@louez/types";
 import { BaseLayout } from "./base-layout";
 import {
   CtaButton,
@@ -14,6 +15,7 @@ import { getEmailTranslations, getCurrencyFormatter, type EmailLocale } from "..
 interface InstantAccessEmailProps {
   storeName: string;
   logoUrl?: string | null;
+  design?: EmailDesign | null;
   primaryColor?: string;
   storeAddress?: string | null;
   storePhone?: string | null;
@@ -37,6 +39,7 @@ interface InstantAccessEmailProps {
 export function InstantAccessEmail({
   storeName,
   logoUrl,
+  design,
   primaryColor,
   storeAddress,
   storePhone,
@@ -65,6 +68,7 @@ export function InstantAccessEmail({
       preview={messages.subject.replace("{number}", reservationNumber)}
       storeName={storeName}
       logoUrl={logoUrl}
+      design={design}
       primaryColor={primaryColor}
       storeEmail={storeEmail}
       storePhone={storePhone}

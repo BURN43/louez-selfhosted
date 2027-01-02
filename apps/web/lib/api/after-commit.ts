@@ -118,7 +118,9 @@ function settingsPaths(
     case "promoCodes":
       return ["/dashboard/settings/promo-codes"];
     case "notifications":
-      return ["/dashboard/settings/notifications"];
+      return ["/dashboard/settings/notifications", "/dashboard/settings/emails"];
+    case "emailDelivery":
+      return ["/dashboard/settings/email-delivery"];
     case "reviewBooster":
       // The storefront shows the reviews.
       return ["/dashboard/settings/review-booster", `/${storeSlug}`];

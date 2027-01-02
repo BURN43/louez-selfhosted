@@ -138,7 +138,10 @@ const ORPC = {
   billing: `${ROUTERS}/billing.ts`,
   categories: `${ROUTERS}/categories.ts`,
   customerFields: `${ROUTERS}/customer-fields.ts`,
+  customerEmails: `${ROUTERS}/customer-emails.ts`,
   customers: `${ROUTERS}/customers.ts`,
+  emailDelivery: `${ROUTERS}/email-delivery.ts`,
+  reservationDocuments: `${ROUTERS}/reservation-documents.ts`,
   extras: `${ROUTERS}/extras.ts`,
   handoffs: `${ROUTERS}/handoffs.ts`,
   inbox: `${ROUTERS}/inbox.ts`,
@@ -191,6 +194,10 @@ const PASSWORD = "Password and passkeys stay with Better Auth, in the browser";
 const TEST_RESERVATION = "Dashboard onboarding, human session only";
 const VISIBILITY_GUIDE = "Dashboard guide, human session only";
 const EXTRAS = "Extras are set up in the dashboard, by a signed-in person";
+const CUSTOMER_EMAILS =
+  "The e-mail editor of the dashboard: a document of its own, edited by eye, with a test message to the signed-in member.";
+const EMAIL_DELIVERY = "The instance's mail account and its password: a signed-in person only";
+const DOCUMENT_EMAILS = "Documents go to a customer only when a signed-in person sends them";
 const PARTNER_LINKS =
   "Partner links: dashboard session only; writes need manage_settings, like promo codes";
 
@@ -1558,6 +1565,76 @@ export const capabilities = [
     sources: [procedure("notifications", "updateOwnerPhone")],
     kind: "write",
     plan: { lot: "6" },
+  },
+  {
+    id: "settings.saveCustomerEmail",
+    sources: [procedure("customerEmails", "save")],
+    kind: "write",
+    plan: { exclude: CUSTOMER_EMAILS },
+    actors: ["session"],
+  },
+  {
+    id: "settings.resetCustomerEmail",
+    sources: [procedure("customerEmails", "reset")],
+    kind: "write",
+    plan: { exclude: CUSTOMER_EMAILS },
+    actors: ["session"],
+  },
+  {
+    id: "settings.saveEmailDesign",
+    sources: [procedure("customerEmails", "saveDesign")],
+    kind: "write",
+    plan: { exclude: CUSTOMER_EMAILS },
+    actors: ["session"],
+  },
+  {
+    id: "settings.sendSampleCustomerEmail",
+    sources: [procedure("customerEmails", "sendSample")],
+    kind: "write",
+    plan: { exclude: CUSTOMER_EMAILS },
+    actors: ["session"],
+  },
+  {
+    id: "settings.saveEmailDelivery",
+    sources: [procedure("emailDelivery", "save")],
+    kind: "write",
+    plan: { exclude: EMAIL_DELIVERY },
+    actors: ["session"],
+  },
+  {
+    id: "settings.removeEmailDelivery",
+    sources: [procedure("emailDelivery", "remove")],
+    kind: "write",
+    plan: { exclude: EMAIL_DELIVERY },
+    actors: ["session"],
+  },
+  {
+    id: "settings.sendTestEmail",
+    sources: [procedure("emailDelivery", "sendTest")],
+    kind: "write",
+    plan: { exclude: EMAIL_DELIVERY },
+    actors: ["session"],
+  },
+  {
+    id: "reservations.listDocuments",
+    sources: [procedure("reservationDocuments", "list")],
+    kind: "read",
+    plan: { exclude: DOCUMENT_EMAILS },
+    actors: ["session"],
+  },
+  {
+    id: "reservations.sendDocuments",
+    sources: [procedure("reservationDocuments", "send")],
+    kind: "write",
+    plan: { exclude: DOCUMENT_EMAILS },
+    actors: ["session"],
+  },
+  {
+    id: "settings.setDocumentAutoSend",
+    sources: [procedure("reservationDocuments", "setAutoSend")],
+    kind: "write",
+    plan: { exclude: DOCUMENT_EMAILS },
+    actors: ["session"],
   },
   {
     id: "ui.subscribePush",

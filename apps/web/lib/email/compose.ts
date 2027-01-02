@@ -1,23 +1,18 @@
 import type { ReactElement } from "react";
-import type { EmailCustomContent } from "@louez/types";
+import type { EmailCustomContent, EmailDesign } from "@louez/types";
 
-import {
-  getEmailTranslations,
-  getEmailTranslator,
-  getDateFormatPatterns,
-  type EmailLocale,
-} from "./i18n";
-import { formatEmailDateInStoreTimezone } from "./date-time";
+import { getEmailTranslations, type EmailLocale } from "./i18n";
 import { reservationCurrency } from "@/lib/reservations/payment-billing-facts";
 import { toReservationEmailPlacesSource } from "./util.reservation-email-details";
 import type { EmailItem } from "./templates/components/items-table";
 import type { ReservationEmailPlacesSource } from "./templates/components/util.reservation-email-places";
-import { DEFAULT_PRIMARY_COLOR } from "./templates/components/theme";
+import { emailColorOf, emailDesignOf } from "./look";
+import { customerEmailSubject } from "./templates/customer-email";
 import { ContractEmail } from "./templates/contract";
 import { CustomMessageEmail } from "./templates/custom-message";
 import { DepositAuthorizationRequestEmail } from "./templates/deposit-authorization-request";
 import { InstantAccessEmail } from "./templates/instant-access";
-import { PartialReturnEmail, getPartialReturnEmailSubject } from "./templates/partial-return";
+import { PartialReturnEmail } from "./templates/partial-return";
 import { PaymentRequestEmail } from "./templates/payment-request";
 import { ReminderPickupEmail } from "./templates/reminder-pickup";
 import { ReminderReturnEmail } from "./templates/reminder-return";
@@ -41,6 +36,7 @@ export interface ComposeStore {
   emailSettings?: {
     pickupReminderContent?: EmailCustomContent;
     returnReminderContent?: EmailCustomContent;
+    design?: EmailDesign;
   } | null;
 }
 
@@ -54,8 +50,6 @@ export interface ComposedEmail {
   subject: string;
   element: ReactElement;
 }
-
-const primaryColorOf = (store: ComposeStore) => store.theme?.primaryColor || DEFAULT_PRIMARY_COLOR;
 
 interface ComposeReminderPickupParams {
   store: ComposeStore;
@@ -80,17 +74,13 @@ export function composeReminderPickupEmail({
   locale = "fr",
   logoUrl,
 }: ComposeReminderPickupParams): ComposedEmail {
-  const t = getEmailTranslations(locale);
   const customContent = store.emailSettings?.pickupReminderContent;
-  const subject = customContent?.subject
-    ? customContent.subject.replace("{number}", reservation.number)
-    : `${t.reminderPickup.subject} - ${store.name}`;
-
   const element = ReminderPickupEmail({
     ...toReservationEmailPlacesSource(reservation),
     storeName: store.name,
     logoUrl,
-    primaryColor: primaryColorOf(store),
+    primaryColor: emailColorOf(store),
+    design: emailDesignOf(store),
     storeAddress: store.address,
     storeEmail: store.email,
     storePhone: store.phone,
@@ -106,7 +96,7 @@ export function composeReminderPickupEmail({
     locale,
   });
 
-  return { subject, element };
+  return { subject: customerEmailSubject(element), element };
 }
 
 interface ComposeReminderReturnParams {
@@ -127,24 +117,13 @@ export function composeReminderReturnEmail({
   locale = "fr",
   logoUrl,
 }: ComposeReminderReturnParams): ComposedEmail {
-  const translate = getEmailTranslator(locale);
   const customContent = store.emailSettings?.returnReminderContent;
-  const formattedEndDate = formatEmailDateInStoreTimezone(
-    reservation.endDate,
-    locale,
-    getDateFormatPatterns(locale).short,
-    store.settings?.timezone,
-    store.settings?.country,
-  );
-  const subject =
-    customContent?.subject?.replace("{number}", reservation.number) ||
-    `${translate("reminderReturn.subject", { date: formattedEndDate })} - ${store.name}`;
-
   const element = ReminderReturnEmail({
     ...toReservationEmailPlacesSource(reservation),
     storeName: store.name,
     logoUrl,
-    primaryColor: primaryColorOf(store),
+    primaryColor: emailColorOf(store),
+    design: emailDesignOf(store),
     storeAddress: store.address,
     storeEmail: store.email,
     storePhone: store.phone,
@@ -158,7 +137,7 @@ export function composeReminderReturnEmail({
     locale,
   });
 
-  return { subject, element };
+  return { subject: customerEmailSubject(element), element };
 }
 
 interface ComposeInstantAccessParams {
@@ -197,7 +176,8 @@ export function composeInstantAccessEmail({
   const element = InstantAccessEmail({
     storeName: store.name,
     logoUrl,
-    primaryColor: primaryColorOf(store),
+    primaryColor: emailColorOf(store),
+    design: emailDesignOf(store),
     storeAddress: store.address,
     storePhone: store.phone,
     storeEmail: store.email,
@@ -250,7 +230,8 @@ export function composeContractEmail({
   const element = ContractEmail({
     storeName: store.name,
     logoUrl,
-    primaryColor: primaryColorOf(store),
+    primaryColor: emailColorOf(store),
+    design: emailDesignOf(store),
     storeEmail: store.email,
     storePhone: store.phone,
     storeAddress: store.address,
@@ -291,15 +272,11 @@ export function composeManualPaymentRequestEmail({
   locale = "fr",
   logoUrl,
 }: ComposeManualPaymentRequestParams): ComposedEmail {
-  const t = getEmailTranslations(locale);
-  const subject =
-    customSubject ||
-    `${t.paymentRequest.subject.replace("{number}", reservationNumber)} - ${store.name}`;
-
   const element = PaymentRequestEmail({
     storeName: store.name,
     logoUrl,
-    primaryColor: primaryColorOf(store),
+    primaryColor: emailColorOf(store),
+    design: emailDesignOf(store),
     storeAddress: store.address,
     storeEmail: store.email,
     storePhone: store.phone,
@@ -313,7 +290,7 @@ export function composeManualPaymentRequestEmail({
     currency: reservationCurrency(currency ?? null, store.settings ?? null),
   });
 
-  return { subject, element };
+  return { subject: customSubject || customerEmailSubject(element), element };
 }
 
 interface ComposeCustomMessageParams {
@@ -345,7 +322,8 @@ export function composeCustomMessageEmail({
   const element = CustomMessageEmail({
     storeName: store.name,
     logoUrl,
-    primaryColor: primaryColorOf(store),
+    primaryColor: emailColorOf(store),
+    design: emailDesignOf(store),
     storeEmail: store.email,
     storePhone: store.phone,
     storeAddress: store.address,
@@ -380,15 +358,11 @@ export function composeRequestRejectedEmail({
   locale = "fr",
   logoUrl,
 }: ComposeRequestRejectedParams): ComposedEmail {
-  const t = getEmailTranslations(locale);
-  const subject = customContent?.subject
-    ? customContent.subject.replace("{number}", reservationNumber)
-    : `${t.requestRejected.subject.replace("{number}", reservationNumber)} - ${store.name}`;
-
   const element = RequestRejectedEmail({
     storeName: store.name,
     logoUrl,
-    primaryColor: primaryColorOf(store),
+    primaryColor: emailColorOf(store),
+    design: emailDesignOf(store),
     storeEmail: store.email,
     storePhone: store.phone,
     storeAddress: store.address,
@@ -399,7 +373,7 @@ export function composeRequestRejectedEmail({
     locale,
   });
 
-  return { subject, element };
+  return { subject: customerEmailSubject(element), element };
 }
 
 /** What a partial return's receipt states: what came back, what is still out, until when. */
@@ -432,14 +406,11 @@ export function composePartialReturnEmail({
   locale = "fr",
   logoUrl,
 }: ComposePartialReturnParams): ComposedEmail {
-  const subject = customContent?.subject
-    ? customContent.subject.replace("{number}", reservationNumber)
-    : getPartialReturnEmailSubject(locale, reservationNumber, store.name);
-
   const element = PartialReturnEmail({
     storeName: store.name,
     logoUrl,
-    primaryColor: primaryColorOf(store),
+    primaryColor: emailColorOf(store),
+    design: emailDesignOf(store),
     storeAddress: store.address,
     storeEmail: store.email,
     storePhone: store.phone,
@@ -452,7 +423,7 @@ export function composePartialReturnEmail({
     locale,
   });
 
-  return { subject, element };
+  return { subject: customerEmailSubject(element), element };
 }
 
 interface ComposePaymentRequestParams {
@@ -485,15 +456,11 @@ export function composePaymentRequestEmail({
   locale = "fr",
   logoUrl,
 }: ComposePaymentRequestParams): ComposedEmail {
-  const t = getEmailTranslations(locale);
-  const subject = customContent?.subject
-    ? customContent.subject.replace("{number}", reservationNumber)
-    : `${t.paymentRequest.subject.replace("{number}", reservationNumber)} - ${store.name}`;
-
   const element = PaymentRequestEmail({
     storeName: store.name,
     logoUrl,
-    primaryColor: primaryColorOf(store),
+    primaryColor: emailColorOf(store),
+    design: emailDesignOf(store),
     storeAddress: store.address,
     storeEmail: store.email,
     storePhone: store.phone,
@@ -508,7 +475,7 @@ export function composePaymentRequestEmail({
     currency: reservationCurrency(currency ?? null, store.settings ?? null),
   });
 
-  return { subject, element };
+  return { subject: customerEmailSubject(element), element };
 }
 
 interface ComposeDepositAuthorizationRequestParams {
@@ -539,15 +506,11 @@ export function composeDepositAuthorizationRequestEmail({
   locale = "fr",
   logoUrl,
 }: ComposeDepositAuthorizationRequestParams): ComposedEmail {
-  const t = getEmailTranslations(locale);
-  const subject = customContent?.subject
-    ? customContent.subject.replace("{number}", reservationNumber)
-    : `${t.depositAuthorizationRequest.subject.replace("{number}", reservationNumber)} - ${store.name}`;
-
   const element = DepositAuthorizationRequestEmail({
     storeName: store.name,
     logoUrl,
-    primaryColor: primaryColorOf(store),
+    primaryColor: emailColorOf(store),
+    design: emailDesignOf(store),
     storeAddress: store.address,
     storeEmail: store.email,
     storePhone: store.phone,
@@ -561,5 +524,5 @@ export function composeDepositAuthorizationRequestEmail({
     currency: reservationCurrency(currency ?? null, store.settings ?? null),
   });
 
-  return { subject, element };
+  return { subject: customerEmailSubject(element), element };
 }

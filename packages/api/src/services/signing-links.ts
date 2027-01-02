@@ -11,7 +11,7 @@ import {
   type SignedDocumentType,
   type Transaction,
 } from "@louez/db";
-import { isSupportedLocale, type SupportedLocale } from "@louez/types";
+import { documentsSignedWith, isSupportedLocale, type SupportedLocale } from "@louez/types";
 import { and, eq, gt, isNull, ne } from "drizzle-orm";
 import { nanoid } from "nanoid";
 
@@ -29,6 +29,7 @@ import type {
   SignedDocumentsPort,
   SignedDocumentTarget,
 } from "../platform/ports/signed-documents";
+import { enqueueDocumentEmail } from "./document-auto-send";
 import { documentNumberOf } from "./document-numbers";
 import { CONTRACT_SIGNABLE_STATUSES } from "./reservation-sign";
 import {
@@ -426,14 +427,15 @@ export interface LinkSignature {
  * as the document's new version. Refused with `DOCUMENT_STALE` unless the
  * document, read under the reservation's lock, and the PDF rendered before it
  * both have the fingerprint the link was made with: the customer signs what
- * the page showed, or nothing. The link closes with the signature.
+ * the page showed, or nothing. The link closes with the signature. The ids are
+ * of the e-mail that takes the document to the customer.
  */
 export async function signWithLink(
   token: string,
   signature: LinkSignature,
   rendered: RenderedSignedDocument,
   documents: Pick<SignedDocumentsPort, "fingerprint">,
-): Promise<{ documentId: string; version: number }> {
+): Promise<{ documentId: string; version: number; effectIds: string[] }> {
   const opened = await openSigningLink(token);
   if (!opened) throw signingErrors.linkNotFound(token.slice(0, 21));
   const documentId = nanoid();
@@ -557,6 +559,13 @@ export async function signWithLink(
       .where(
         and(openLinks(reservation.id, link.documentType, signedAt), ne(signingLinks.id, link.id)),
       );
-    return { documentId, version: link.documentVersion };
+    const effectIds = await enqueueDocumentEmail(tx, {
+      storeId: opened.storeId,
+      reservationId: reservation.id,
+      customerId: reservation.customerId,
+      types: documentsSignedWith(link.documentType),
+      documentId: null,
+    });
+    return { documentId, version: link.documentVersion, effectIds };
   });
 }

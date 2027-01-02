@@ -1,29 +1,18 @@
-import { BaseLayout } from "./base-layout";
+import type { EmailCustomContent } from "@louez/types";
+
+import { getCurrencyFormatter, getEmailTranslations, type EmailLocale } from "../i18n";
 import {
   CtaButton,
-  EmailHeading,
-  EmailText,
-  FooterNote,
-  ItemsTable,
-  ReservationPeriod,
-  StoreNote,
-  getReservationEmailPlaces,
-  getReservationEmailTotals,
-  resolveCustomContent,
   type EmailItem,
   type ReservationEmailAmounts,
   type ReservationEmailPlacesSource,
 } from "./components";
-import { getEmailTranslations, getCurrencyFormatter, type EmailLocale } from "../i18n";
-import type { EmailCustomContent } from "@louez/types";
+import { customerEmail, type EmailStoreProps } from "./customer-email";
+import { periodValues } from "./email-date";
+import { BookingBlock } from "./reservation-email-blocks";
 
-interface QuoteSentEmailProps extends ReservationEmailAmounts, ReservationEmailPlacesSource {
-  storeName: string;
-  logoUrl?: string | null;
-  primaryColor?: string;
-  storeAddress?: string | null;
-  storeEmail?: string | null;
-  storePhone?: string | null;
+interface QuoteSentEmailProps
+  extends EmailStoreProps, ReservationEmailAmounts, ReservationEmailPlacesSource {
   storeTimezone?: string | null;
   storeCountry?: string | null;
   customerFirstName: string;
@@ -32,6 +21,7 @@ interface QuoteSentEmailProps extends ReservationEmailAmounts, ReservationEmailP
   endDate: Date;
   items: EmailItem[];
   reservationUrl: string;
+  /** The store's own version of the e-mail, or its older settings. */
   customContent?: EmailCustomContent;
   locale?: EmailLocale;
   currency?: string;
@@ -44,6 +34,7 @@ export function QuoteSentEmail({
   storeAddress,
   storeEmail,
   storePhone,
+  design,
   storeTimezone,
   storeCountry,
   customerFirstName,
@@ -58,72 +49,53 @@ export function QuoteSentEmail({
   ...reservation
 }: QuoteSentEmailProps) {
   const t = getEmailTranslations(locale);
-  const messages = t.quoteSent;
-  const tc = t.common;
-  const formatCurrency = getCurrencyFormatter(locale, currency);
+  const money = getCurrencyFormatter(locale, currency);
+  const clock = { locale, storeTimezone, storeCountry };
+  const period = periodValues({ startDate, endDate }, clock);
 
-  const { greeting, message } = resolveCustomContent(
+  return customerEmail({
+    storeName,
+    logoUrl,
+    primaryColor,
+    storeAddress,
+    storeEmail,
+    storePhone,
+    design,
+    template: "customer_quote_sent",
+    locale,
     customContent,
-    {
-      greeting: tc.greeting,
-      signature: `${tc.regards}\n${tc.team.replace("{storeName}", storeName)}`,
+    status: "quote",
+    values: {
+      name: customerFirstName,
+      number: reservationNumber,
+      storeName,
+      ...period.values,
+      total: money(reservation.total),
+      deposit: money(reservation.deposit ?? 0),
     },
-    { name: customerFirstName, number: reservationNumber },
-  );
-
-  const places = getReservationEmailPlaces(reservation, {
-    name: storeName,
-    address: storeAddress ?? null,
+    subjectValues: period.subjectValues,
+    blocks: {
+      booking: (
+        <BookingBlock
+          {...reservation}
+          {...clock}
+          storeName={storeName}
+          storeAddress={storeAddress}
+          startDate={startDate}
+          endDate={endDate}
+          items={items}
+          currency={currency}
+        />
+      ),
+      button: (
+        <CtaButton
+          href={reservationUrl}
+          label={t.quoteSent.viewQuote}
+          primaryColor={primaryColor}
+        />
+      ),
+    },
   });
-  const totals = getReservationEmailTotals(reservation, tc, locale);
-
-  return (
-    <BaseLayout
-      preview={messages.subject.replace("{number}", reservationNumber)}
-      storeName={storeName}
-      logoUrl={logoUrl}
-      primaryColor={primaryColor}
-      storeEmail={storeEmail}
-      storePhone={storePhone}
-      storeAddress={storeAddress}
-      locale={locale}
-    >
-      <EmailHeading
-        status={{ value: "quote", locale }}
-        subtitle={tc.reservationNumber.replace("{number}", reservationNumber)}
-      >
-        {messages.title}
-      </EmailHeading>
-
-      <EmailText>{greeting}</EmailText>
-
-      <EmailText>
-        {messages.body.replace("{number}", reservationNumber).replace("{store}", storeName)}
-      </EmailText>
-
-      <StoreNote message={message} primaryColor={primaryColor} />
-
-      <ReservationPeriod
-        startDate={startDate}
-        endDate={endDate}
-        locale={locale}
-        storeTimezone={storeTimezone}
-        storeCountry={storeCountry}
-        places={places}
-      />
-
-      <ItemsTable
-        items={items}
-        totals={totals}
-        formatCurrency={formatCurrency}
-        quantityLabel={tc.quantity}
-      />
-
-      <CtaButton href={reservationUrl} label={messages.viewQuote} primaryColor={primaryColor} />
-
-      <FooterNote>{messages.expiry}</FooterNote>
-    </BaseLayout>
-  );
 }
 
 export default QuoteSentEmail;

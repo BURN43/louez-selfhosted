@@ -163,9 +163,12 @@ export function createReservationEffectSenders(
           imageUrl: getEmailItemImageUrl(item.image),
         }));
 
-        if (payload.notification === "customer_reservation_cancelled") {
+        if (
+          payload.notification === "customer_reservation_cancelled" ||
+          payload.notification === "customer_reservation_completed"
+        ) {
           return deps.sendCustomerNotificationChannel(
-            "customer_reservation_cancelled",
+            payload.notification,
             { ...ctx, items, storefrontUrl: getStorefrontUrl(store.slug) },
             payload.channel,
             beforeSend,

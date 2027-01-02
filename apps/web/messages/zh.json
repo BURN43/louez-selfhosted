@@ -4293,6 +4293,55 @@
         "add": "添加为明细",
         "lineName": "超出里程：{extra} 公里 × {price}",
         "lineDescription": "读数 {start} 至 {end}，含 {km} 公里"
+      },
+      "documentEmail": {
+        "send": "发送给客户",
+        "sendNamed": "通过邮件发送{document}",
+        "title": "发送文件",
+        "description": "文件以 PDF 附件形式发送。",
+        "documents": "文件",
+        "to": "收件人",
+        "message": "留言",
+        "messageHint": "附加在邮件常规文字之外。",
+        "submit": "发送",
+        "sent": "已发送至 {email}",
+        "none": "尚无已完成的文件。合同在确认后可用，交接单和发票在生成后可用。",
+        "notConfigured": "请先连接邮箱，才能发送邮件。",
+        "setUp": "设置邮件",
+        "history": "已发送",
+        "historyTo": "{date} 发送至 {email}",
+        "historyBy": "发送人：{name}",
+        "historyAuto": "自动发送",
+        "status": {
+          "sending": "发送中",
+          "failed": "未发送"
+        },
+        "types": {
+          "contract": "租赁合同",
+          "departure_inspection": "交付检查单",
+          "return_inspection": "归还检查单",
+          "invoice": "发票",
+          "credit_note": "贷项通知单",
+          "deposit_statement": "押金结算单",
+          "supplement": "补收费用",
+          "correction": "发票更正",
+          "cancellation": "冲销发票"
+        },
+        "sendByEmail": "通过邮件发送",
+        "share": "分享",
+        "shareNamed": "分享{document}",
+        "shareDescription": "以 PDF 形式通过 WhatsApp、邮件或其他应用分享。",
+        "downloadedInstead": "无法分享，已下载 PDF。",
+        "pdfFailed": "无法加载 PDF，请刷新页面。",
+        "printNamed": "打印{document}",
+        "downloadNamed": "下载{document}",
+        "sendingTo": "正在发送至 {email}",
+        "sentTo": "已发送至 {email}",
+        "notSentTo": "未能发送至 {email}",
+        "sendAgain": "重新发送",
+        "correct": "更换地址或重新发送",
+        "missingAddress": "客户邮箱地址",
+        "changeCustomerAddress": "修改客户的邮箱地址"
       }
     },
     "customers": {
@@ -6076,7 +6125,11 @@
             "label": "部分归还",
             "description": "租赁期间部分物品归还时发送的回执"
           },
-          "emailOnly": "仅通过电子邮件发送"
+          "emailOnly": "仅通过电子邮件发送",
+          "customer_reservation_completed": {
+            "label": "感谢",
+            "description": "全部归还且预订完成时"
+          }
         },
         "reminderTiming": {
           "pickupLabel": "取货提醒提前时间",
@@ -6101,7 +6154,9 @@
           "digestTimeDescription": "发送摘要的时间（您商店的时区）。"
         },
         "customerTemplates": {
-          "title": "自定义模板"
+          "title": "自定义模板",
+          "email": "编辑邮件",
+          "sms": "编辑短信"
         },
         "templateSheet": {
           "insertVariable": "插入：",
@@ -6129,7 +6184,23 @@
           "smsMessage": "短信",
           "clearMessage": "清除消息"
         },
-        "templateSaved": "模板已保存"
+        "templateSaved": "模板已保存",
+        "documents": {
+          "title": "自动发送文件",
+          "description": "以 PDF 形式发送至客户邮箱。",
+          "types": {
+            "departure_inspection": "交付检查单",
+            "return_inspection": "归还检查单",
+            "invoice": "发票",
+            "contract": "租赁合同"
+          },
+          "when": {
+            "departure_inspection": "签署后",
+            "return_inspection": "签署后",
+            "invoice": "开具后发送，包括贷项通知单",
+            "contract": "签署后"
+          }
+        }
       },
       "promoCodes": {
         "title": "促销代码",
@@ -8437,6 +8508,171 @@
           "straps": "捆绑带",
           "blank": "自定义项目"
         }
+      },
+      "emailDelivery": {
+        "title": "邮件发送",
+        "description": "用于向客户发送邮件的邮箱",
+        "active": "邮件发送正常",
+        "via": "通过 {host}",
+        "sendTest": "给我发送测试邮件",
+        "testSent": "测试邮件已发送至 {email}",
+        "inactive": "目前尚未发送任何邮件",
+        "inactiveDescription": "连接您的邮箱后，客户将收到确认和提醒，您也可以通过邮件发送文件。",
+        "managedByServer": "邮箱已在服务器上设置（SMTP_HOST、SMTP_USER、SMTP_PASSWORD、SMTP_FROM），并优先生效。如需在此更改，请先从服务器移除这些值。",
+        "keyMissing": "目前还无法安全保存密码",
+        "keyMissingDescription": "服务器缺少 INTEGRATION_ENCRYPTION_KEY。由服务器管理员设置一次后，即可在此连接邮箱。",
+        "setUp": "连接邮箱",
+        "account": "邮箱",
+        "accountDescription": "保存时会登录一次，以检查设置是否正确。",
+        "provider": "服务商",
+        "otherProvider": "其他服务商",
+        "notes": {
+          "gmail": "Gmail 需要使用应用专用密码，而不是平时的密码。开启两步验证后，可在 Google 账号的“安全性”中创建。",
+          "microsoft": "自 2026 年底起，Microsoft 默认关闭用密码登录发送邮件（“SMTP AUTH”），以后将完全停用。如果登录被拒绝，需由 Microsoft 365 管理员先行开启。长期来看，选择其他服务商更稳妥。"
+        },
+        "fromName": "发件人名称",
+        "fromNameHint": "客户在收件箱中看到的名称。",
+        "fromAddress": "邮箱地址",
+        "host": "服务器",
+        "port": "端口",
+        "username": "用户名",
+        "usernameHint": "如果与邮箱地址相同，请留空。",
+        "password": "邮箱密码",
+        "appPassword": "应用专用密码",
+        "passwordHint": "加密保存，之后不再显示。",
+        "passwordKept": "已保存。仅在更改时填写。",
+        "save": "检查并保存",
+        "saved": "邮箱已连接",
+        "remove": "断开邮箱",
+        "removeTitle": "断开邮箱？",
+        "removeDescription": "之后将不再向客户发送邮件。"
+      },
+      "customerEmails": {
+        "title": "客户邮件",
+        "description": "客户收到的每一个字。",
+        "allEmails": "所有邮件",
+        "sent": {
+          "automatically": "自动发送",
+          "byHand": "手动发送"
+        },
+        "sendThis": "发送“{email}”",
+        "subject": "主题",
+        "subjectMissing": "请输入主题。",
+        "message": "邮件正文",
+        "toolbar": "文本格式",
+        "insertPlaceholder": "占位符",
+        "addLink": "链接",
+        "linkRefused": "链接必须以 https:// 开头。",
+        "width": "视图",
+        "computer": "电脑",
+        "phone": "手机",
+        "sendSample": "给我发测试邮件",
+        "sampleSent": "测试邮件已发送至 {email}",
+        "languageNote": "您的文字用于{language}预订。使用其他语言的客户会收到其语言的标准文本。",
+        "reset": "恢复标准文本",
+        "resetTitle": "恢复标准文本？",
+        "resetText": "您为此邮件编写的文字将被删除。",
+        "saved": "邮件已保存",
+        "noDelivery": "尚未发送任何邮件：未连接邮箱。",
+        "setUpDelivery": "设置邮件",
+        "hiddenBlock": "{block}：已隐藏",
+        "showBlock": "显示",
+        "hideBlock": "隐藏{block}",
+        "moveUp": "上移{block}",
+        "moveDown": "下移{block}",
+        "addText": "在下方添加文字",
+        "emptyBlock": "{block}：未填写",
+        "placeholders": {
+          "name": "客户姓名",
+          "number": "预订编号",
+          "storeName": "店铺名称",
+          "start": "取货",
+          "end": "归还",
+          "total": "总额",
+          "deposit": "押金",
+          "amount": "金额"
+        },
+        "blocks": {
+          "logo": "标志",
+          "status": "预订状态",
+          "booking": "预订概览",
+          "returned": "归还情况",
+          "amount": "金额",
+          "documents": "文件",
+          "button": "按钮",
+          "contract": "签名",
+          "legal": "合同与条款",
+          "shop": "商店链接",
+          "contact": "地址"
+        },
+        "emails": {
+          "customer_request_received": {
+            "name": "已收到申请",
+            "when": "收到申请时。"
+          },
+          "customer_request_accepted": {
+            "name": "申请已接受",
+            "when": "您接受申请时。"
+          },
+          "customer_request_rejected": {
+            "name": "拒绝申请",
+            "when": "您拒绝申请时。"
+          },
+          "customer_reservation_confirmed": {
+            "name": "预订已确认",
+            "when": "付款后，或您自行创建预订时。"
+          },
+          "customer_reminder_pickup": {
+            "name": "明天取货",
+            "when": "取货前发送。提前多久可在“通知”中设置。"
+          },
+          "customer_reminder_return": {
+            "name": "明天归还",
+            "when": "归还前发送。提前多久可在“通知”中设置。"
+          },
+          "customer_partial_return": {
+            "name": "部分归还",
+            "when": "部分租赁物归还时。"
+          },
+          "customer_reservation_completed": {
+            "name": "感谢",
+            "when": "全部归还并完成预订时。"
+          },
+          "customer_reservation_cancelled": {
+            "name": "预订已取消",
+            "when": "您取消预订时。"
+          },
+          "customer_quote_sent": {
+            "name": "报价",
+            "when": "您发送报价时。"
+          },
+          "customer_payment_requested": {
+            "name": "付款",
+            "when": "您请求在线付款时。"
+          },
+          "customer_deposit_authorization_requested": {
+            "name": "押金",
+            "when": "您请求银行卡押金时。"
+          },
+          "documents": {
+            "name": "文件",
+            "when": "附有合同、交接记录和发票。"
+          }
+        },
+        "design": {
+          "title": "所有邮件的外观",
+          "description": "适用于所有客户邮件。",
+          "logo": "标志",
+          "logoHelp": "未设置图片时使用店铺标志。",
+          "storeColor": "使用店铺颜色",
+          "font": "字体",
+          "fontSystem": "默认",
+          "footer": "页脚",
+          "footerPlaceholder": "周一至周五 9–18 点，周六 9–13 点",
+          "footerHelp": "下方始终显示店铺名称、地址和联系方式。",
+          "saved": "外观已保存",
+          "button": "外观"
+        }
       }
     },
     "commandPalette": {
@@ -8634,6 +8870,8 @@
       "menu": "菜单",
       "productsUnits": "设备和标签",
       "settingsExtras": "附加项目",
+      "settingsEmailDelivery": "邮件发送",
+      "settingsEmails": "客户邮件",
       "invoices": "发票",
       "settingsPrinters": "打印机"
     },
@@ -9540,7 +9778,7 @@
       },
       "issue": {
         "title": "创建发票",
-        "description": "请核对信息。发票一经开具便无法修改，只能冲销。系统不会自动发送给客户。",
+        "description": "请核对信息。发票一经开具便无法修改，只能冲销。",
         "missing": "暂时无法创建发票：",
         "customer": "客户",
         "period": "服务期间",
@@ -12282,6 +12520,27 @@
     "identityCheckNotConfirmed": "仅适用于交付前的已确认预订。",
     "unitHuExpired": "已分配设备的车辆年检 (HU) 已过期。",
     "extraNotAvailable": "“{name}”不再适用于此预订。请检查您的附加项目。",
+    "emailDeliveryNotEditable": "邮件发送由服务器设置。",
+    "emailDeliveryPasswordRequired": "请输入邮箱密码。",
+    "emailDelivery": {
+      "auth": "登录被拒绝。请检查地址和密码。",
+      "host": "未找到该服务器。请检查名称。",
+      "connection": "服务器没有响应。请检查服务器和端口，或稍后重试。",
+      "tls": "无法建立安全连接。请检查端口（通常为 465 或 587）。",
+      "sender": "服务商不接受此发件地址。",
+      "unknown": "操作未成功。请检查信息后重试。",
+      "tooManyTries": "尝试次数过多。请等待十分钟。"
+    },
+    "documentEmail": {
+      "notConfigured": "尚未连接邮箱。请前往“设置 > 邮件发送”。",
+      "documentGone": "所选文件已不存在，请重新选择。",
+      "tooLarge": "文件总大小超过 8 MB，请分两封邮件发送。",
+      "alreadySending": "此邮件正在发送。",
+      "failed": "邮件未发送，请重试。",
+      "tooMany": "短时间内邮件过多，请稍后再试。"
+    },
+    "sampleEmailNotSent": "测试邮件未发送，请重试。",
+    "sampleEmailTooMany": "短时间内测试邮件过多，请稍后再试。",
     "printDocumentInvalid": "文档太大，无法打印。",
     "printerNotChosen": "请先在设置中选择打印机。",
     "printerNotFound": "该打印机已不存在。"
@@ -12896,7 +13155,8 @@
             "reservation_cancelled": "预订已取消",
             "quote_sent": "报价",
             "booking_confirmed": "预订已确认",
-            "reservation_modified": "预订已修改"
+            "reservation_modified": "预订已修改",
+            "reservation_completed": "感谢"
           }
         }
       }

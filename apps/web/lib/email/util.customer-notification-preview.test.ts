@@ -59,12 +59,22 @@ const CARRIED: CustomerNotificationPreviewEvent[] = [
   "thank_you_review",
 ];
 
+const WITHOUT_BUTTON: CustomerNotificationPreviewEvent[] = [
+  "customer_request_received",
+  "customer_request_rejected",
+  "customer_reservation_cancelled",
+  "customer_reminder_return",
+];
+
 describe("the template preview renders the email the event sends", () => {
   for (const eventType of CARRIED) {
     test(`${eventType}: the store's message and subject, in its branding`, async () => {
       const { subject, html } = await preview(eventType);
       assert.match(html, /Pensez à prendre une pièce d&#x27;identité\./);
-      assert.match(html, /#0e7490/, "the store's colour");
+      // The colour is the button's: an e-mail with nothing to press has none.
+      if (!WITHOUT_BUTTON.includes(eventType)) {
+        assert.match(html, /#0e7490/, "the store's colour");
+      }
       assert.match(html, /Ar Mor Location/);
       assert.match(html, /cdn\.example\.test\/logo\.png/, "the store's logo");
       assert.ok(subject.startsWith("Votre réservation #"), subject);

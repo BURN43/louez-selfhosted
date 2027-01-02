@@ -1,6 +1,8 @@
 import type { CustomerFormLayout, CustomerProfileSettings } from "./customer";
 import type { ExtraMileage } from "./extra";
 import type { AppliedProductPromotion } from "./product-promotion";
+import type { EmailDesign, EmailDocument, StoreEmail } from "./email-document";
+import { AUTO_SENT_DOCUMENT_TYPES, type AutoSentDocumentType } from "./reservation-document";
 export interface TimeRange {
   openTime: string; // "HH:mm" e.g. "09:00"
   closeTime: string; // "HH:mm" e.g. "18:00"
@@ -612,6 +614,8 @@ export interface EmailCustomContent {
   greeting?: string;
   message?: string;
   signature?: string;
+  /** The whole e-mail as the store edited it; the fields above, older, count without it. */
+  document?: EmailDocument;
 }
 
 /**
@@ -667,6 +671,9 @@ export interface EmailSettings {
   pickupReminderContent?: EmailCustomContent;
   returnReminderContent?: EmailCustomContent;
   requestAcceptedContent?: EmailCustomContent;
+
+  /** The look of the customer e-mails. */
+  design?: EmailDesign;
 }
 
 export interface ProductSnapshot {
@@ -1107,6 +1114,7 @@ export type CustomerNotificationEventType =
   | "customer_reservation_cancelled"
   | "customer_reminder_pickup"
   | "customer_reminder_return"
+  | "customer_reservation_completed"
   | "customer_payment_requested"
   | "customer_deposit_authorization_requested"
   | "customer_quote_sent"
@@ -1121,6 +1129,7 @@ export const CUSTOMER_NOTIFICATION_EVENT_TYPES: CustomerNotificationEventType[] 
   "customer_reservation_cancelled",
   "customer_reminder_pickup",
   "customer_reminder_return",
+  "customer_reservation_completed",
   "customer_payment_requested",
   "customer_deposit_authorization_requested",
   "customer_quote_sent",
@@ -1128,27 +1137,24 @@ export const CUSTOMER_NOTIFICATION_EVENT_TYPES: CustomerNotificationEventType[] 
   "customer_partial_return",
 ];
 
-/** The customer events a store may also send by SMS: all but the partial return's receipt, e-mail only. */
+/** The customer events that go by e-mail only: the partial return's receipt and the thanks. */
+type CustomerEmailOnlyEventType = "customer_partial_return" | "customer_reservation_completed";
+
+/** The customer events a store may also send by SMS. */
 export type CustomerSmsNotificationEventType = Exclude<
   CustomerNotificationEventType,
-  "customer_partial_return"
+  CustomerEmailOnlyEventType
 >;
 
 /** Whether a customer event is offered by SMS as well as by e-mail. */
 export const customerNotificationOffersSms = (
   eventType: CustomerNotificationEventType,
-): eventType is CustomerSmsNotificationEventType => eventType !== "customer_partial_return";
+): eventType is CustomerSmsNotificationEventType =>
+  eventType !== "customer_partial_return" && eventType !== "customer_reservation_completed";
 
-/** The customer events whose message a store may customize: all but the partial return's receipt, fixed for now. */
-export type CustomerTemplateNotificationEventType = Exclude<
-  CustomerNotificationEventType,
-  "customer_partial_return"
->;
-
-/** Whether a store may customize a customer event's message. */
-export const customerNotificationOffersTemplate = (
-  eventType: CustomerNotificationEventType,
-): eventType is CustomerTemplateNotificationEventType => eventType !== "customer_partial_return";
+/** The customer events whose SMS, and older e-mail fields, a store may customize. */
+export type CustomerTemplateNotificationEventType = CustomerSmsNotificationEventType;
+export const customerNotificationOffersTemplate = customerNotificationOffersSms;
 
 export interface CustomerNotificationChannelConfig {
   enabled: boolean;
@@ -1160,6 +1166,8 @@ export interface CustomerNotificationTemplate {
   subject?: string;
   emailMessage?: string;
   smsMessage?: string;
+  /** The e-mail as edited in the e-mail editor; it replaces the two fields above. */
+  email?: StoreEmail;
 }
 
 export interface CustomerNotificationSettings {
@@ -1172,12 +1180,17 @@ export interface CustomerNotificationSettings {
   customer_reservation_cancelled: CustomerNotificationChannelConfig;
   customer_reminder_pickup: CustomerNotificationChannelConfig;
   customer_reminder_return: CustomerNotificationChannelConfig;
+  /** Everything is back: the store's thanks. By e-mail only, off until the store turns it on. */
+  customer_reservation_completed: CustomerNotificationChannelConfig;
   customer_payment_requested: CustomerNotificationChannelConfig;
   customer_deposit_authorization_requested: CustomerNotificationChannelConfig;
   customer_quote_sent: CustomerNotificationChannelConfig;
   customer_quote_accepted: CustomerNotificationChannelConfig;
   /** Part of the items came back during the rental: the receipt. By e-mail only. */
   customer_partial_return: CustomerNotificationChannelConfig;
+
+  /** The documents e-mailed by themselves, by type; absent until the store changes one (`autoSentDocumentsOf`). */
+  autoSentDocuments?: AutoSentDocumentType[];
 
   // Custom templates
   templates: {
@@ -1193,6 +1206,9 @@ export interface CustomerNotificationSettings {
     customer_quote_sent?: CustomerNotificationTemplate;
     customer_quote_accepted?: CustomerNotificationTemplate;
     customer_partial_return?: CustomerNotificationTemplate;
+    customer_reservation_completed?: CustomerNotificationTemplate;
+    /** The e-mail that carries the reservation's documents. */
+    documents?: CustomerNotificationTemplate;
   };
 
   // Automatic reminder settings
@@ -1215,6 +1231,9 @@ export const DEFAULT_CUSTOMER_NOTIFICATION_SETTINGS: CustomerNotificationSetting
   // Reminders - email enabled by default (SMS disabled due to cost)
   customer_reminder_pickup: { enabled: true, email: true, sms: false },
   customer_reminder_return: { enabled: true, email: true, sms: false },
+
+  // The thanks - off by default: the store never sent it before
+  customer_reservation_completed: { enabled: true, email: false, sms: false },
 
   // Payment requests - email enabled by default
   customer_payment_requested: { enabled: true, email: true, sms: false },
@@ -1240,6 +1259,11 @@ export const DEFAULT_CUSTOMER_NOTIFICATION_SETTINGS: CustomerNotificationSetting
     returnReminderHours: 24,
   },
 };
+
+/** The documents the store e-mails by themselves: every one, until it turns some off. */
+export const autoSentDocumentsOf = (
+  settings: CustomerNotificationSettings | null | undefined,
+): readonly AutoSentDocumentType[] => settings?.autoSentDocuments ?? AUTO_SENT_DOCUMENT_TYPES;
 
 /**
  * A store's customer notification settings, with the default of every event

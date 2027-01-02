@@ -7,6 +7,7 @@ import {
 } from "@louez/types";
 import { getLogoForLightBackground, type ReservationLegFields } from "@louez/utils";
 
+import { resolveReservationEmailLocale, type EmailLocale } from "@/lib/email/i18n";
 import { resolveEmailLogo } from "@/lib/email/logo";
 import { getEmailItemImageUrl } from "@/lib/email/util.email-item-image";
 import { toReservationEmailPlacesSource } from "@/lib/email/util.reservation-email-details";
@@ -138,7 +139,10 @@ export async function toManualEmailRenderContext(
     logoUrl: logo.url,
     showPaymentCta: !isPaid && isStripeEnabled,
     contractSigned: reservation.signedAt !== null,
-    notificationContent: notificationContentOf(store),
+    notificationContent: notificationContentOf(
+      store,
+      resolveReservationEmailLocale(reservation.locale, store.settings?.country),
+    ),
   };
 }
 
@@ -149,6 +153,7 @@ export async function toManualEmailRenderContext(
  */
 function notificationContentOf(
   store: ManualReservationEmailStore,
+  locale: EmailLocale,
 ): ManualEmailRenderContext["notificationContent"] {
   const templates = withCustomerNotificationDefaults(store.customerNotificationSettings).templates;
   const emailSettings = store.emailSettings ?? null;
@@ -157,21 +162,25 @@ function notificationContentOf(
       "customer_request_rejected",
       templates?.customer_request_rejected,
       emailSettings,
+      locale,
     ),
     partialReturn: mergeTemplateWithLegacy(
       "customer_partial_return",
       templates?.customer_partial_return,
       emailSettings,
+      locale,
     ),
     paymentRequested: mergeTemplateWithLegacy(
       "customer_payment_requested",
       templates?.customer_payment_requested,
       emailSettings,
+      locale,
     ),
     depositAuthorizationRequested: mergeTemplateWithLegacy(
       "customer_deposit_authorization_requested",
       templates?.customer_deposit_authorization_requested,
       emailSettings,
+      locale,
     ),
   };
 }

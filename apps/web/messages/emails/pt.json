@@ -476,5 +476,26 @@
     "expired": "expirada, era válida até {date}",
     "cta": "Ver unidades",
     "footer": "Depois da inspeção, indique a nova data na unidade."
+  },
+  "deliveryTest": {
+    "subject": "E-mail de teste: o envio funciona",
+    "title": "O envio funciona",
+    "body": "Este e-mail de teste chegou. Os e-mails aos clientes seguem o mesmo caminho."
+  },
+  "documents": {
+    "subject": "Os seus documentos da reserva {number}",
+    "title": "Os seus documentos",
+    "body": "Em anexo encontra os seus documentos em PDF. Se tiver dúvidas, responda a este e-mail.",
+    "types": {
+      "contract": "Contrato de aluguer",
+      "departure_inspection": "Relatório de entrega",
+      "return_inspection": "Relatório de devolução",
+      "invoice": "Fatura",
+      "credit_note": "Nota de crédito",
+      "deposit_statement": "Acerto da caução",
+      "supplement": "Cobrança posterior",
+      "correction": "Correção de fatura",
+      "cancellation": "Fatura de anulação"
+    }
   }
 }

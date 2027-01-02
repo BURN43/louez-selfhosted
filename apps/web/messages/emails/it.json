@@ -476,5 +476,26 @@
     "expired": "scaduto, era valido fino al {date}",
     "cta": "Vedi le unità",
     "footer": "Dopo il controllo, inserisci la nuova data nell’unità."
+  },
+  "deliveryTest": {
+    "subject": "E-mail di prova: l’invio funziona",
+    "title": "L’invio funziona",
+    "body": "Questa e-mail di prova è arrivata. Le e-mail ai clienti seguono la stessa strada."
+  },
+  "documents": {
+    "subject": "I vostri documenti per la prenotazione {number}",
+    "title": "I vostri documenti",
+    "body": "In allegato trovate i documenti in PDF. Per domande rispondete a questa e-mail.",
+    "types": {
+      "contract": "Contratto di noleggio",
+      "departure_inspection": "Verbale di consegna",
+      "return_inspection": "Verbale di restituzione",
+      "invoice": "Fattura",
+      "credit_note": "Nota di credito",
+      "deposit_statement": "Rendiconto della cauzione",
+      "supplement": "Addebito successivo",
+      "correction": "Correzione di fattura",
+      "cancellation": "Fattura di annullamento"
+    }
   }
 }

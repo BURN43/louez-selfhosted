@@ -16,7 +16,6 @@ test("uses the actual return date instead of a relative day in the French remind
     }),
   );
 
-  assert.match(html, /Rappel : retour de votre matériel le lundi 13 juillet 2026 à 17:00/);
   assert.match(html, /Le retour du matériel est prévu le lundi 13 juillet 2026 à 17:00\./);
   assert.doesNotMatch(html, /aujourd'hui/);
 });

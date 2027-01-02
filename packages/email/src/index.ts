@@ -1,4 +1,14 @@
-export { sendEmail, isEmailConfigured } from "./send";
+export { sendEmail } from "./send";
+export {
+  SMTP_PORTS,
+  isEmailConfigured,
+  refreshStoredSmtp,
+  setStoredSmtpSource,
+  smtpFromEnv,
+  smtpProblemOf,
+  verifySmtp,
+} from "./transport";
+export type { SmtpConfig, SmtpProblem } from "./transport";
 export type { EmailLocale, EmailAttachment, SendEmailOptions } from "./types";
 export { MagicLinkEmail } from "./templates/magic-link";
 export { OTPEmail, getOtpEmailSubject } from "./templates/otp";

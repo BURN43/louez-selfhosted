@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 
 import { correctInvoiceInput, type CorrectInvoiceInput } from "@louez/api/contracts/invoices";
@@ -27,41 +27,28 @@ import { useFormatLocale } from "@/hooks/use-format-locale";
 import { apiErrorCode } from "@/lib/orpc/errors";
 import { orpc } from "@/lib/orpc/react";
 
-import { IN_CARD_BUTTON } from "./split-action";
 import { parseAmountInput } from "./util.payment-amount-input";
 
 /** Lowers an issued German invoice by a document of its own, previewed before it is issued. */
-export const CorrectInvoiceButton = ({
+export const CorrectInvoiceDialog = ({
   invoiceId,
   number,
+  open,
+  onOpenChange,
 }: {
   invoiceId: string;
   number: string;
-}) => {
-  const t = useTranslations("dashboard.invoices.correct");
-  const [open, setOpen] = useState(false);
-  return (
-    <>
-      <Button
-        size="sm"
-        variant="outline"
-        className={IN_CARD_BUTTON}
-        aria-label={t("actionNamed", { number })}
-        data-attr="reservation-detail.invoice-correct"
-        onClick={() => setOpen(true)}
-      >
-        {t("action")}
-      </Button>
-      <Dialog open={open} onOpenChange={setOpen}>
-        <DialogPopup className="sm:max-w-lg">
-          {open ? (
-            <CorrectionForm invoiceId={invoiceId} number={number} onClose={() => setOpen(false)} />
-          ) : null}
-        </DialogPopup>
-      </Dialog>
-    </>
-  );
-};
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}) => (
+  <Dialog open={open} onOpenChange={onOpenChange}>
+    <DialogPopup className="sm:max-w-lg">
+      {open ? (
+        <CorrectionForm invoiceId={invoiceId} number={number} onClose={() => onOpenChange(false)} />
+      ) : null}
+    </DialogPopup>
+  </Dialog>
+);
 
 const CorrectionForm = ({
   invoiceId,
@@ -76,6 +63,7 @@ const CorrectionForm = ({
   const tInvoices = useTranslations("dashboard.invoices");
   const tCommon = useTranslations("common");
   const router = useRouter();
+  const queryClient = useQueryClient();
   const { intl } = useFormatLocale();
   const [mode, setMode] = useState<"discount" | "lines">("discount");
   const [discount, setDiscount] = useState("");
@@ -104,6 +92,10 @@ const CorrectionForm = ({
     ...orpc.dashboard.reservations.correctInvoice.mutationOptions(),
     onSuccess: (result) => {
       toastManager.add({ title: t("success", { number: result.number }), type: "success" });
+      // One more document to send.
+      void queryClient.invalidateQueries({
+        queryKey: orpc.dashboard.reservationDocuments.list.key(),
+      });
       onClose();
       router.refresh();
     },

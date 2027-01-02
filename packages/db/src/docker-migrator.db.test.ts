@@ -85,6 +85,7 @@ const RELEASE = [
   "0146_unit_records_and_numbers",
   "0147_product_extra",
   "0148_print_workstations",
+  "0149_mail_delivery",
 ];
 
 interface Journal {

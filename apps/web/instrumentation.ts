@@ -47,6 +47,12 @@ export async function register() {
       const { setupDatabase } = await import('@louez/db');
       await setupDatabase();
     }
+
+    // The SMTP settings saved in the dashboard, for an instance without SMTP_*.
+    if (process.env.NEXT_PHASE !== 'phase-production-build') {
+      const { primeStoredSmtp } = await import('./lib/email/stored-smtp');
+      await primeStoredSmtp();
+    }
   }
 }
 

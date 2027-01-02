@@ -11,6 +11,8 @@ import { integrationRequestsPort } from "@/lib/api/integration-requests-port";
 import { invoicesPort } from "@/lib/api/invoices-port";
 import { dispatchApiJobs } from "@/lib/api/jobs";
 import { marketplacePort } from "@/lib/api/marketplace-port";
+import { customerEmailsPort } from "./customer-emails-port";
+import { emailDeliveryPort } from "@/lib/api/email-delivery-port";
 import { ownerNotificationsPort } from "@/lib/api/owner-notifications-port";
 import { paymentRecordsPort } from "@/lib/api/payment-records-port";
 import { paymentRefundsPort } from "@/lib/api/payment-refunds-port";
@@ -37,6 +39,7 @@ import { apiStorage } from "@/lib/storage/api-storage";
 import { isSmsConfigured } from "@/lib/sms/client";
 import { getStripe, isConnectConfigured } from "@/lib/stripe/client";
 import { newStorePort } from "@/lib/stores/new-store-port";
+import { reservationDocumentsPort } from "@/lib/reservations/reservation-documents-port";
 import { signedDocumentsPort } from "@/lib/signing/signed-documents-port";
 
 /**
@@ -73,6 +76,9 @@ export const apiPorts: ApiPorts = {
   stripeRefunds: stripeRefundsPort,
   ownerNotifications: ownerNotificationsPort,
   printing: printingPort,
+  customerEmails: customerEmailsPort,
+  emailDelivery: emailDeliveryPort,
+  reservationDocuments: reservationDocumentsPort,
   reviewBooster: reviewBoosterPort,
   marketplace: marketplacePort,
   platformAdminSettings: platformAdminSettingsPort,

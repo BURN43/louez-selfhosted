@@ -4293,6 +4293,55 @@
         "add": "항목으로 추가",
         "lineName": "초과 주행거리: {extra} km × {price}",
         "lineDescription": "계기판 {start}~{end}, {km} km 포함"
+      },
+      "documentEmail": {
+        "send": "고객에게 보내기",
+        "sendNamed": "{document} 이메일로 보내기",
+        "title": "문서 보내기",
+        "description": "문서는 PDF로 이메일에 첨부됩니다.",
+        "documents": "문서",
+        "to": "받는 사람",
+        "message": "메시지",
+        "messageHint": "기본 문구에 추가됩니다.",
+        "submit": "보내기",
+        "sent": "{email}(으)로 보냈습니다",
+        "none": "아직 완성된 문서가 없습니다. 계약서는 확정 후, 점검 보고서와 청구서는 작성 후 사용할 수 있습니다.",
+        "notConfigured": "이메일을 보내려면 먼저 메일함을 연결하세요.",
+        "setUp": "이메일 설정",
+        "history": "보낸 내역",
+        "historyTo": "{date} {email}에게",
+        "historyBy": "보낸 사람: {name}",
+        "historyAuto": "자동 발송",
+        "status": {
+          "sending": "보내는 중",
+          "failed": "발송되지 않음"
+        },
+        "types": {
+          "contract": "대여 계약서",
+          "departure_inspection": "인도 점검 보고서",
+          "return_inspection": "반납 점검 보고서",
+          "invoice": "청구서",
+          "credit_note": "대변표",
+          "deposit_statement": "보증금 정산",
+          "supplement": "추가 청구",
+          "correction": "청구서 정정",
+          "cancellation": "취소 청구서"
+        },
+        "sendByEmail": "이메일로 보내기",
+        "share": "공유",
+        "shareNamed": "{document} 공유",
+        "shareDescription": "WhatsApp, 메일 또는 다른 앱으로 PDF를 보냅니다.",
+        "downloadedInstead": "공유할 수 없어 PDF를 다운로드했습니다.",
+        "pdfFailed": "PDF를 불러오지 못했습니다. 페이지를 새로고침하세요.",
+        "printNamed": "{document} 인쇄",
+        "downloadNamed": "{document} 다운로드",
+        "sendingTo": "{email}(으)로 보내는 중",
+        "sentTo": "{email}(으)로 보냈습니다",
+        "notSentTo": "{email}(으)로 보내지 못했습니다",
+        "sendAgain": "다시 보내기",
+        "correct": "다른 주소로 또는 다시 보내기",
+        "missingAddress": "고객 이메일 주소",
+        "changeCustomerAddress": "고객 주소 변경"
       }
     },
     "customers": {
@@ -6076,7 +6125,11 @@
             "label": "부분 반납",
             "description": "대여 중 일부 상품이 반납될 때 보내는 영수증"
           },
-          "emailOnly": "이메일로만 발송"
+          "emailOnly": "이메일로만 발송",
+          "customer_reservation_completed": {
+            "label": "감사 인사",
+            "description": "모두 반납되어 예약이 완료될 때"
+          }
         },
         "reminderTiming": {
           "pickupLabel": "픽업 알림 발송 시점",
@@ -6101,7 +6154,9 @@
           "digestTimeDescription": "다이제스트를 보낼 시간(스토어의 시간대)입니다."
         },
         "customerTemplates": {
-          "title": "템플릿 맞춤설정"
+          "title": "템플릿 맞춤설정",
+          "email": "이메일 편집",
+          "sms": "문자 편집"
         },
         "templateSheet": {
           "insertVariable": "삽입:",
@@ -6129,7 +6184,23 @@
           "smsMessage": "SMS 메시지",
           "clearMessage": "메시지 지우기"
         },
-        "templateSaved": "템플릿이 저장되었습니다."
+        "templateSaved": "템플릿이 저장되었습니다.",
+        "documents": {
+          "title": "문서 자동 발송",
+          "description": "고객 이메일 주소로 PDF를 보냅니다.",
+          "types": {
+            "departure_inspection": "인도 점검 보고서",
+            "return_inspection": "반납 점검 보고서",
+            "invoice": "청구서",
+            "contract": "대여 계약서"
+          },
+          "when": {
+            "departure_inspection": "서명되면",
+            "return_inspection": "서명되면",
+            "invoice": "발행되면 발송 (대변표 포함)",
+            "contract": "서명되면"
+          }
+        }
       },
       "promoCodes": {
         "title": "프로모션 코드",
@@ -8437,6 +8508,171 @@
           "straps": "고정 벨트",
           "blank": "직접 만들기"
         }
+      },
+      "emailDelivery": {
+        "title": "이메일 발송",
+        "description": "고객에게 이메일을 보내는 메일함",
+        "active": "이메일이 발송되고 있습니다",
+        "via": "{host} 경유",
+        "sendTest": "나에게 테스트 메일 보내기",
+        "testSent": "{email}(으)로 테스트 메일을 보냈습니다",
+        "inactive": "아직 이메일이 발송되지 않습니다",
+        "inactiveDescription": "메일함을 연결하세요. 고객은 확인과 알림을 받고, 문서도 이메일로 보낼 수 있습니다.",
+        "managedByServer": "메일함은 서버(SMTP_HOST, SMTP_USER, SMTP_PASSWORD, SMTP_FROM)에 설정되어 있으며 우선 적용됩니다. 여기서 바꾸려면 서버에서 이 값을 제거하세요.",
+        "keyMissing": "아직 비밀번호를 안전하게 저장할 수 없습니다",
+        "keyMissingDescription": "서버에 INTEGRATION_ENCRYPTION_KEY가 없습니다. 서버 관리자가 한 번 설정하면 여기서 메일함을 연결할 수 있습니다.",
+        "setUp": "메일함 연결",
+        "account": "메일함",
+        "accountDescription": "저장할 때 한 번 로그인하여 설정을 확인합니다.",
+        "provider": "제공업체",
+        "otherProvider": "기타 제공업체",
+        "notes": {
+          "gmail": "Gmail은 일반 비밀번호 대신 앱 비밀번호가 필요합니다. 2단계 인증을 켠 뒤 Google 계정의 ‘보안’에서 만드세요.",
+          "microsoft": "Microsoft는 2026년 말부터 발송용 비밀번호 로그인(SMTP AUTH)을 기본적으로 끄고 있으며 이후 완전히 종료할 예정입니다. 로그인이 거부되면 Microsoft 365 관리자가 먼저 켜야 합니다. 장기적으로는 다른 제공업체가 안전합니다."
+        },
+        "fromName": "보내는 사람 이름",
+        "fromNameHint": "고객의 받은편지함에 표시되는 이름입니다.",
+        "fromAddress": "이메일 주소",
+        "host": "서버",
+        "port": "포트",
+        "username": "사용자 이름",
+        "usernameHint": "이메일 주소와 같으면 비워 두세요.",
+        "password": "메일함 비밀번호",
+        "appPassword": "앱 비밀번호",
+        "passwordHint": "암호화되어 저장되며 다시 표시되지 않습니다.",
+        "passwordKept": "저장되어 있습니다. 바뀐 경우에만 입력하세요.",
+        "save": "확인 후 저장",
+        "saved": "메일함이 연결되었습니다",
+        "remove": "메일함 연결 해제",
+        "removeTitle": "메일함 연결을 해제할까요?",
+        "removeDescription": "이후 고객에게 이메일이 발송되지 않습니다."
+      },
+      "customerEmails": {
+        "title": "고객 이메일",
+        "description": "고객이 받는 내용 그대로입니다.",
+        "allEmails": "모든 이메일",
+        "sent": {
+          "automatically": "자동",
+          "byHand": "직접 발송"
+        },
+        "sendThis": "“{email}” 보내기",
+        "subject": "제목",
+        "subjectMissing": "제목을 입력하세요.",
+        "message": "이메일 본문",
+        "toolbar": "텍스트 서식",
+        "insertPlaceholder": "자동 입력 항목",
+        "addLink": "링크",
+        "linkRefused": "링크는 https://로 시작해야 합니다.",
+        "width": "보기",
+        "computer": "컴퓨터",
+        "phone": "휴대폰",
+        "sendSample": "나에게 테스트 발송",
+        "sampleSent": "{email}(으)로 테스트를 보냈습니다",
+        "languageNote": "직접 쓴 내용은 {language} 예약에 쓰입니다. 다른 언어의 고객은 해당 언어의 기본 문구를 받습니다.",
+        "reset": "기본값으로 되돌리기",
+        "resetTitle": "기본값으로 되돌릴까요?",
+        "resetText": "이 이메일에 직접 쓴 내용이 삭제됩니다.",
+        "saved": "이메일을 저장했습니다",
+        "noDelivery": "아직 이메일이 발송되지 않습니다. 연결된 메일함이 없습니다.",
+        "setUpDelivery": "이메일 설정",
+        "hiddenBlock": "{block}: 숨김",
+        "showBlock": "표시",
+        "hideBlock": "{block} 숨기기",
+        "moveUp": "{block} 위로",
+        "moveDown": "{block} 아래로",
+        "addText": "아래에 텍스트 추가",
+        "emptyBlock": "{block}: 등록된 내용 없음",
+        "placeholders": {
+          "name": "고객 이름",
+          "number": "예약 번호",
+          "storeName": "매장 이름",
+          "start": "수령",
+          "end": "반납",
+          "total": "합계",
+          "deposit": "보증금",
+          "amount": "금액"
+        },
+        "blocks": {
+          "logo": "로고",
+          "status": "예약 상태",
+          "booking": "예약 내용",
+          "returned": "반납 현황",
+          "amount": "금액",
+          "documents": "서류",
+          "button": "버튼",
+          "contract": "서명",
+          "legal": "계약 및 약관",
+          "shop": "상점 링크",
+          "contact": "주소"
+        },
+        "emails": {
+          "customer_request_received": {
+            "name": "요청 접수",
+            "when": "요청이 들어오면 발송됩니다."
+          },
+          "customer_request_accepted": {
+            "name": "요청 승인",
+            "when": "요청을 승인하면 발송됩니다."
+          },
+          "customer_request_rejected": {
+            "name": "거절",
+            "when": "요청을 거절하면 발송됩니다."
+          },
+          "customer_reservation_confirmed": {
+            "name": "예약 확정",
+            "when": "결제 후 또는 직접 예약을 만들면 발송됩니다."
+          },
+          "customer_reminder_pickup": {
+            "name": "내일 수령",
+            "when": "수령 전에 발송됩니다. 시점은 알림에서 정합니다."
+          },
+          "customer_reminder_return": {
+            "name": "내일 반납",
+            "when": "반납 전에 발송됩니다. 시점은 알림에서 정합니다."
+          },
+          "customer_partial_return": {
+            "name": "일부 반납",
+            "when": "일부가 반납되면 발송됩니다."
+          },
+          "customer_reservation_completed": {
+            "name": "감사 인사",
+            "when": "모두 반납되어 예약을 완료하면 발송됩니다."
+          },
+          "customer_reservation_cancelled": {
+            "name": "예약 취소",
+            "when": "예약을 취소하면 발송됩니다."
+          },
+          "customer_quote_sent": {
+            "name": "견적",
+            "when": "견적을 보내면 발송됩니다."
+          },
+          "customer_payment_requested": {
+            "name": "결제",
+            "when": "온라인 결제를 요청하면 발송됩니다."
+          },
+          "customer_deposit_authorization_requested": {
+            "name": "보증금",
+            "when": "카드 보증금을 요청하면 발송됩니다."
+          },
+          "documents": {
+            "name": "서류",
+            "when": "계약서, 점검 보고서, 청구서가 첨부됩니다."
+          }
+        },
+        "design": {
+          "title": "모든 이메일의 모양",
+          "description": "모든 고객 이메일에 적용됩니다.",
+          "logo": "로고",
+          "logoHelp": "이미지가 없으면 매장 로고를 씁니다.",
+          "storeColor": "매장 색상 사용",
+          "font": "글꼴",
+          "fontSystem": "기본",
+          "footer": "바닥글",
+          "footerPlaceholder": "월–금 9–18시, 토 9–13시",
+          "footerHelp": "그 아래에 매장 이름, 주소, 연락처가 항상 표시됩니다.",
+          "saved": "모양을 저장했습니다",
+          "button": "모양"
+        }
       }
     },
     "commandPalette": {
@@ -8634,6 +8870,8 @@
       "menu": "메뉴",
       "productsUnits": "장비 및 라벨",
       "settingsExtras": "추가 옵션",
+      "settingsEmailDelivery": "이메일 발송",
+      "settingsEmails": "고객 이메일",
       "invoices": "청구서",
       "settingsPrinters": "프린터"
     },
@@ -9540,7 +9778,7 @@
       },
       "issue": {
         "title": "청구서 만들기",
-        "description": "내용을 확인하세요. 발행된 청구서는 변경할 수 없고 취소만 가능합니다. 고객에게 자동으로 전송되지 않습니다.",
+        "description": "내용을 확인하세요. 발행된 청구서는 변경할 수 없고 취소만 가능합니다.",
         "missing": "아직 청구서를 만들 수 없습니다:",
         "customer": "고객",
         "period": "서비스 기간",
@@ -12282,6 +12520,27 @@
     "identityCheckNotConfirmed": "인도 전 확정된 예약에서만 가능합니다.",
     "unitHuExpired": "배정된 장비의 차량 검사 (HU)가 만료되었습니다.",
     "extraNotAvailable": "“{name}”은(는) 더 이상 이 예약에 맞지 않습니다. 추가 옵션을 확인하세요.",
+    "emailDeliveryNotEditable": "이메일 발송은 서버에서 설정됩니다.",
+    "emailDeliveryPasswordRequired": "메일함 비밀번호를 입력하세요.",
+    "emailDelivery": {
+      "auth": "로그인이 거부되었습니다. 주소와 비밀번호를 확인하세요.",
+      "host": "서버를 찾을 수 없습니다. 이름을 확인하세요.",
+      "connection": "서버가 응답하지 않습니다. 서버와 포트를 확인하거나 나중에 다시 시도하세요.",
+      "tls": "보안 연결을 만들 수 없습니다. 포트(보통 465 또는 587)를 확인하세요.",
+      "sender": "제공업체가 이 발신 주소를 허용하지 않습니다.",
+      "unknown": "실패했습니다. 정보를 확인하고 다시 시도하세요.",
+      "tooManyTries": "시도 횟수가 너무 많습니다. 10분 기다려 주세요."
+    },
+    "documentEmail": {
+      "notConfigured": "연결된 메일함이 없습니다. 설정 > 이메일 발송에서 연결하세요.",
+      "documentGone": "선택한 문서가 더 이상 없습니다. 다시 선택하세요.",
+      "tooLarge": "문서 합계가 8MB를 초과합니다. 두 번에 나누어 보내세요.",
+      "alreadySending": "이메일을 보내는 중입니다.",
+      "failed": "이메일을 보내지 못했습니다. 다시 시도하세요.",
+      "tooMany": "짧은 시간에 너무 많은 이메일을 보냈습니다. 나중에 다시 시도하세요."
+    },
+    "sampleEmailNotSent": "테스트를 보내지 못했습니다. 다시 시도하세요.",
+    "sampleEmailTooMany": "테스트가 너무 많습니다. 나중에 다시 시도하세요.",
     "printDocumentInvalid": "문서가 너무 커서 인쇄할 수 없습니다.",
     "printerNotChosen": "먼저 설정에서 프린터를 선택하세요.",
     "printerNotFound": "이 프린터가 더 이상 없습니다."
@@ -12896,7 +13155,8 @@
             "reservation_cancelled": "예약 취소",
             "quote_sent": "견적",
             "booking_confirmed": "예약 확정",
-            "reservation_modified": "예약 변경"
+            "reservation_modified": "예약 변경",
+            "reservation_completed": "감사 인사"
           }
         }
       }

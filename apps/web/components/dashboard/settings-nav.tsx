@@ -128,7 +128,7 @@ export const SettingsNav = ({
   const messages = useMessages();
   const t = useTranslations("dashboard.settings.settingsNavigation");
 
-  const { billingEnabled } = useInstanceConfig();
+  const { billingEnabled, standalone } = useInstanceConfig();
   const hiddenModules = useHiddenModules();
   const availableItems = useMemo(
     () =>
@@ -138,10 +138,12 @@ export const SettingsNav = ({
         billingPagesEnabled,
         electronicInvoicingEnabled,
         isPlatformAdmin,
+        standalone,
         hiddenModules,
       }),
     [
       billingEnabled,
+      standalone,
       legacyBillingEnabled,
       billingPagesEnabled,
       isPlatformAdmin,

@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "next-intl";
 
 import type { GermanInvoiceProblem, InvoiceDraft } from "@louez/api/contracts/invoices";
@@ -10,6 +11,7 @@ import {
   Alert,
   AlertDescription,
   Button,
+  Checkbox,
   Dialog,
   DialogDescription,
   DialogFooter,
@@ -17,6 +19,7 @@ import {
   DialogPanel,
   DialogPopup,
   DialogTitle,
+  Label,
   Skeleton,
   toastManager,
 } from "@louez/ui";
@@ -30,23 +33,29 @@ import { reservationsMutations } from "@/lib/queries/reservations.queries";
 interface IssueInvoiceDialogProps {
   reservationId: string;
   customerId: string;
+  /** The customer's address, where the store can send the invoice to it. */
+  sendTo?: string;
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }
 
 /**
  * The German invoice of a booking, before it is issued for good: what it will state, or what is
- * still missing and where to fill it in. Nothing is sent to the customer.
+ * still missing and where to fill it in. Sent along, unless the box is unticked.
  */
 export const IssueInvoiceDialog = ({
   reservationId,
   customerId,
+  sendTo,
   open,
   onOpenChange,
 }: IssueInvoiceDialogProps) => {
   const t = useTranslations("dashboard.invoices");
   const tCommon = useTranslations("common");
   const router = useRouter();
+  const queryClient = useQueryClient();
+  const [isSent, setIsSent] = useState(true);
+  const tEmail = useTranslations("dashboard.reservations.documentEmail");
   const draftQuery = useQuery({
     ...orpc.dashboard.reservations.getInvoiceDraft.queryOptions({ input: { reservationId } }),
     enabled: open,
@@ -59,6 +68,9 @@ export const IssueInvoiceDialog = ({
     onSuccess: () => {
       toastManager.add({ title: t("issue.success"), type: "success" });
       onOpenChange(false);
+      void queryClient.invalidateQueries({
+        queryKey: orpc.dashboard.reservationDocuments.list.key(),
+      });
       router.refresh();
     },
     onError: (error) => {
@@ -94,6 +106,17 @@ export const IssueInvoiceDialog = ({
               <AlertDescription>{t("issue.otherCharges")}</AlertDescription>
             </Alert>
           ) : null}
+          {result?.draft && sendTo ? (
+            <Label className="flex min-h-11 cursor-pointer items-center gap-m font-regular">
+              <Checkbox checked={isSent} onCheckedChange={setIsSent} />
+              <span className="min-w-0">
+                {tEmail("send")}
+                <span className="block text-body-s text-muted-foreground [overflow-wrap:anywhere]">
+                  {sendTo}
+                </span>
+              </span>
+            </Label>
+          ) : null}
         </DialogPanel>
         <DialogFooter variant="stacked">
           <Button type="button" variant="ghost" size="lg" onClick={() => onOpenChange(false)}>
@@ -106,7 +129,9 @@ export const IssueInvoiceDialog = ({
               data-attr="reservation-detail.invoice-issue"
               isPending={issue.isPending}
               disabled={draftQuery.isFetching}
-              onClick={() => issue.mutate({ reservationId })}
+              onClick={() =>
+                issue.mutate({ reservationId, sendToCustomer: sendTo ? isSent : undefined })
+              }
             >
               {t("issue.confirm")}
             </Button>

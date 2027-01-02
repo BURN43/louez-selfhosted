@@ -17,6 +17,11 @@ const CUSTOMER = "gi_customer_000000001";
 mock.module("@/lib/evlog", {
   namedExports: { log: { info: () => {}, warn: () => {}, error: () => {} } },
 });
+// The contract and the reports are only listed here.
+mock.module("@/lib/pdf/generate", { namedExports: { generateContract: async () => null } });
+mock.module("@/lib/pdf/generate-inspection", {
+  namedExports: { getInspectionReportPdf: async () => null },
+});
 // No logo in the test store, and no storage to read one from.
 mock.module("@/lib/pdf/image-utils", {
   namedExports: { readStoreLogoForPdf: async () => null },
@@ -425,6 +430,65 @@ describe("German invoices (database)", { skip: skipWithoutTestDatabase() }, () =
       service.cancelGermanInvoice(OTHER_STORE, invoiceId),
       (error) => apiErrorCode(error) === "INVOICE_NOT_FOUND",
     );
+  });
+
+  test("the invoice goes to the customer when asked; the rest is listed by name, to send by hand", async () => {
+    await import("@louez/mcp/testing/cjs-named-exports");
+    const { listReservationDocuments, readReservationDocument } =
+      await import("@/lib/reservations/reservation-documents");
+    const { apiEffects, db, payments } = louezDb;
+    const queuedFor = (reservationId: string) =>
+      db
+        .select({ payload: apiEffects.payload })
+        .from(apiEffects)
+        .where(eq(apiEffects.reservationId, reservationId));
+
+    const quiet = await addReservation("gi_res_s_000000000001");
+    await service.issueGermanInvoice(STORE, quiet, false);
+    assert.deepEqual(await queuedFor(quiet), []);
+
+    const id = await addReservation("gi_res_t_000000000001");
+    const issued = await service.issueGermanInvoice(STORE, id, true);
+    await service.correctGermanInvoice(STORE, issued.invoiceId, {
+      reason: "Kratzer",
+      discount: "10.00",
+    });
+    await service.cancelGermanInvoice(STORE, issued.invoiceId);
+    const queued = await queuedFor(id);
+    assert.deepEqual(
+      queued.map(({ payload }) => payload),
+      [
+        {
+          storeId: STORE,
+          reservationId: id,
+          types: ["invoice"],
+          documentId: issued.invoiceId,
+          asked: true,
+        },
+      ],
+    );
+
+    const scope = { storeId: STORE, reservationId: id };
+    const names = async () =>
+      (await listReservationDocuments(scope)).map(({ name }) => name).sort();
+    const issuedNames = ["cancellation", "contract", "correction", "invoice"];
+    assert.deepEqual(await names(), issuedNames);
+    await db.insert(payments).values({
+      id: "gi_pay_s_000000000001",
+      reservationId: id,
+      amount: "50.00",
+      type: "deposit",
+      method: "cash",
+      status: "completed",
+      currency: "EUR",
+      paidAt: new Date("2027-01-12T08:00:00Z"),
+    });
+    assert.deepEqual(await names(), [...issuedNames, "deposit_statement"].sort());
+    const statement = (await listReservationDocuments(scope)).at(-1);
+    assert.ok(statement);
+    assert.equal(statement.finishedAt, null);
+    const file = await readReservationDocument(scope, statement, "de");
+    assert.equal(file?.pdf.subarray(0, 5).toString(), "%PDF-");
   });
 
   test("a refused invoice uses no number", async () => {

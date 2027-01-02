@@ -490,8 +490,6 @@ export const EMAIL_DOCUMENT_PREVIEWS: readonly EmailDocumentPreview[] = [
         ...baseProps(context),
         startDate,
         endDate,
-        depositAmount: deposit,
-        depositReturned: true,
         storefrontUrl: url,
       }),
     }),

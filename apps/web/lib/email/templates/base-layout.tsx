@@ -1,3 +1,5 @@
+import { Fragment } from "react";
+
 import {
   Body,
   Container,
@@ -9,28 +11,12 @@ import {
   Section,
   Text,
 } from "@react-email/components";
+import { EMAIL_FONTS, type EmailDesign } from "@louez/types";
+
 import { isBillingEnabled } from "@/lib/billing/mode";
 import { getEmailTranslations, type EmailLocale } from "../i18n";
+import { logoStyle } from "./components/store-logo";
 import { DEFAULT_PRIMARY_COLOR, shell } from "./components/theme";
-
-/**
- * The logo on a light chip of its own: mail apps that invert colours (Gmail on
- * a phone, Outlook) turn the letter black but leave images alone, so a
- * transparent logo with dark ink would vanish. Set on the image itself, the
- * white stays with it; on the white letter it does not show.
- *
- * The chip has no side padding, so the logo stays flush with the title and the
- * footer: a side inset would push it off that edge, and the negative margin
- * that could pull it back is stripped by Gmail, Outlook and Yahoo. The radius
- * stays within the vertical padding, so the rounded corners never clip the
- * image itself.
- */
-const logoStyle = {
-  ...shell.logo,
-  backgroundColor: "#ffffff",
-  padding: "6px 0",
-  borderRadius: "6px",
-};
 
 interface BaseLayoutProps {
   preview: string;
@@ -40,6 +26,10 @@ interface BaseLayoutProps {
   storeEmail?: string | null;
   storePhone?: string | null;
   storeAddress?: string | null;
+  /** The look the store chose for its e-mails: its typeface and its own footer lines. */
+  design?: EmailDesign | null;
+  /** The message places the logo itself. */
+  logoInBody?: boolean;
   locale?: EmailLocale;
   children: React.ReactNode;
 }
@@ -60,12 +50,67 @@ export function BaseLayout({
   storeEmail,
   storePhone,
   storeAddress,
+  design,
+  logoInBody = false,
   locale = "fr",
   children,
 }: BaseLayoutProps) {
-  const t = getEmailTranslations(locale);
-  const baseLayout = t.baseLayout;
+  const font = EMAIL_FONTS[design?.font ?? "system"];
 
+  return (
+    <Html lang={locale}>
+      <Head>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+      </Head>
+      <Preview>{preview}</Preview>
+      <Body style={font ? { ...shell.body, fontFamily: font } : shell.body}>
+        <Section style={shell.page}>
+          <Container style={shell.container}>
+            {!logoInBody && (
+              <Section style={shell.header}>
+                {logoUrl ? (
+                  <Img src={logoUrl} alt={storeName} height={32} style={logoStyle} />
+                ) : (
+                  <Text style={shell.wordmark}>{storeName}</Text>
+                )}
+              </Section>
+            )}
+            <Section style={shell.content}>{children}</Section>
+
+            <EmailFooter
+              storeName={storeName}
+              storeEmail={storeEmail}
+              storePhone={storePhone}
+              storeAddress={storeAddress}
+              lines={design?.footer}
+              locale={locale}
+            />
+          </Container>
+        </Section>
+      </Body>
+    </Html>
+  );
+}
+
+interface EmailFooterProps extends Pick<
+  BaseLayoutProps,
+  "storeName" | "storeEmail" | "storePhone" | "storeAddress"
+> {
+  /** What the store adds: register number, tax number, opening hours. */
+  lines?: string | null;
+  locale: EmailLocale;
+}
+
+/** Who sent the e-mail: every one ends with it, whatever the store changes above. */
+export const EmailFooter = ({
+  storeName,
+  storeEmail,
+  storePhone,
+  storeAddress,
+  lines,
+  locale,
+}: EmailFooterProps) => {
+  const { baseLayout } = getEmailTranslations(locale);
   const contactParts = [
     storeEmail && (
       <Link key="email" href={`mailto:${storeEmail}`} style={contactLink}>
@@ -80,52 +125,43 @@ export function BaseLayout({
   ].filter(Boolean);
 
   return (
-    <Html lang={locale}>
-      <Head />
-      <Preview>{preview}</Preview>
-      <Body style={shell.body}>
-        <Section style={shell.page}>
-          <Container style={shell.container}>
-            <Section style={shell.header}>
-              {logoUrl ? (
-                <Img src={logoUrl} alt={storeName} height={32} style={logoStyle} />
-              ) : (
-                <Text style={shell.wordmark}>{storeName}</Text>
-              )}
-            </Section>
-            <Section style={shell.content}>{children}</Section>
-
-            <Section style={shell.footer}>
-              <Text style={shell.footerName}>{storeName}</Text>
-              {storeAddress && <Text style={shell.footerContact}>{storeAddress}</Text>}
-              {contactParts.length > 0 && (
-                <Text style={shell.footerContact}>
-                  {contactParts.map((part, index) => (
-                    <span key={index}>
-                      {index > 0 && " · "}
-                      {part}
-                    </span>
-                  ))}
-                </Text>
-              )}
-              <Text style={shell.footerText}>
-                {baseLayout.sentBy.replace("{storeName}", storeName)}. {baseLayout.ignoreIfNotYou}
-              </Text>
-              {isBillingEnabled() && (
-                <Text style={shell.footerLegal}>
-                  {baseLayout.poweredBy}{" "}
-                  <Link href="https://louez.io" style={shell.footerLink}>
-                    Louez.io
-                  </Link>
-                </Text>
-              )}
-            </Section>
-          </Container>
-        </Section>
-      </Body>
-    </Html>
+    <Section style={shell.footer}>
+      <Text style={shell.footerName}>{storeName}</Text>
+      {storeAddress && <Text style={shell.footerContact}>{storeAddress}</Text>}
+      {contactParts.length > 0 && (
+        <Text style={shell.footerContact}>
+          {contactParts.map((part, index) => (
+            <span key={index}>
+              {index > 0 && " · "}
+              {part}
+            </span>
+          ))}
+        </Text>
+      )}
+      {lines && (
+        <Text style={shell.footerContact}>
+          {lines.split("\n").map((line, index) => (
+            <Fragment key={index}>
+              {index > 0 && <br />}
+              {line}
+            </Fragment>
+          ))}
+        </Text>
+      )}
+      <Text style={shell.footerText}>
+        {baseLayout.sentBy.replace("{storeName}", storeName)}. {baseLayout.ignoreIfNotYou}
+      </Text>
+      {isBillingEnabled() && (
+        <Text style={shell.footerLegal}>
+          {baseLayout.poweredBy}{" "}
+          <Link href="https://louez.io" style={shell.footerLink}>
+            Louez.io
+          </Link>
+        </Text>
+      )}
+    </Section>
   );
-}
+};
 
 /** The store's own contacts read as text, in the line's grey. */
 const contactLink = { color: shell.footerContact.color, textDecoration: "none" };

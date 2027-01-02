@@ -129,6 +129,7 @@ export const generateInvoice = sessionStoreProcedure("reservations.generateInvoi
     requirePort(context.ports.invoices).generateForReservation({
       storeId: context.actor.storeId,
       reservationId: input.reservationId,
+      sendToCustomer: input.sendToCustomer,
     }),
   );
 

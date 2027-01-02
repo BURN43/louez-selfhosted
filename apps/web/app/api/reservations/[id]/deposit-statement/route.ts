@@ -7,7 +7,7 @@ import { getCurrentStore } from "@/lib/store-context";
 const paramsSchema = z.object({ id: z.string().length(21) });
 
 /** The German deposit statement of a booking, as its payments stand now. */
-export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
+export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
   const parsed = paramsSchema.safeParse(await params);
   if (!parsed.success) return new Response("Invalid reservation", { status: 400 });
 
@@ -22,7 +22,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
   return new Response(new Uint8Array(statement.pdf), {
     headers: {
       "Cache-Control": "private, no-store",
-      "Content-Disposition": `attachment; filename="${fileName}"`,
+      "Content-Disposition": `${new URL(request.url).searchParams.has("inline") ? "inline" : "attachment"}; filename="${fileName}"`,
       "Content-Type": "application/pdf",
     },
   });

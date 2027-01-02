@@ -476,5 +476,26 @@
     "expired": "已过期，有效期至 {date}",
     "cta": "查看设备",
     "footer": "检验完成后，请在设备上填写新日期。"
+  },
+  "deliveryTest": {
+    "subject": "测试邮件：发送正常",
+    "title": "发送正常",
+    "body": "此测试邮件已送达。发给客户的邮件走同样的通道。"
+  },
+  "documents": {
+    "subject": "您的预订 {number} 相关文件",
+    "title": "您的文件",
+    "body": "您的文件已作为 PDF 附件随信附上。如有疑问，直接回复此邮件即可。",
+    "types": {
+      "contract": "租赁合同",
+      "departure_inspection": "交付检查单",
+      "return_inspection": "归还检查单",
+      "invoice": "发票",
+      "credit_note": "贷项通知单",
+      "deposit_statement": "押金结算单",
+      "supplement": "补收费用",
+      "correction": "发票更正",
+      "cancellation": "冲销发票"
+    }
   }
 }

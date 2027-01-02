@@ -476,5 +476,26 @@
     "expired": "expiré, était valable jusqu’au {date}",
     "cta": "Voir les unités",
     "footer": "Une fois le contrôle fait, indiquez la nouvelle date sur l’unité."
+  },
+  "deliveryTest": {
+    "subject": "E-mail test : l’envoi fonctionne",
+    "title": "L’envoi fonctionne",
+    "body": "Cet e-mail test est bien arrivé. Les e-mails à vos clients suivent le même chemin."
+  },
+  "documents": {
+    "subject": "Vos documents pour la réservation {number}",
+    "title": "Vos documents",
+    "body": "Vous trouverez vos documents en pièce jointe, au format PDF. Pour toute question, répondez simplement à cet e-mail.",
+    "types": {
+      "contract": "Contrat de location",
+      "departure_inspection": "État des lieux de départ",
+      "return_inspection": "État des lieux de retour",
+      "invoice": "Facture",
+      "credit_note": "Avoir",
+      "deposit_statement": "Décompte de caution",
+      "supplement": "Facturation complémentaire",
+      "correction": "Correction de facture",
+      "cancellation": "Facture d'annulation"
+    }
   }
 }

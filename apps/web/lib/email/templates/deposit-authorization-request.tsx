@@ -1,43 +1,23 @@
 import { Section } from "@react-email/components";
-import { BaseLayout } from "./base-layout";
-import {
-  CtaButton,
-  DetailRow,
-  EmailHeading,
-  EmailText,
-  FooterNote,
-  StoreNote,
-  resolveCustomContent,
-  styles,
-} from "./components";
 import type { EmailCustomContent } from "@louez/types";
-import { getEmailTranslations, getCurrencyFormatter, type EmailLocale } from "../i18n";
 
-interface DepositAuthorizationRequestEmailProps {
-  storeName: string;
-  logoUrl?: string | null;
-  primaryColor?: string;
-  storeAddress?: string | null;
-  storeEmail?: string | null;
-  storePhone?: string | null;
+import { getCurrencyFormatter, getEmailTranslations, type EmailLocale } from "../i18n";
+import { CtaButton, DetailRow, EmailText, FooterNote, styles } from "./components";
+import { customerEmail, type EmailStoreProps } from "./customer-email";
+
+interface DepositAuthorizationRequestEmailProps extends EmailStoreProps {
   customerFirstName: string;
   reservationNumber: string;
   depositAmount: number;
   authorizationUrl: string;
   customMessage?: string;
-  /** The store's template for this email: its message goes above the rest. */
+  /** The store's own version of the e-mail, or its older settings. */
   customContent?: EmailCustomContent;
   locale?: EmailLocale;
   currency?: string;
 }
 
 export function DepositAuthorizationRequestEmail({
-  storeName,
-  logoUrl,
-  primaryColor,
-  storeAddress,
-  storeEmail,
-  storePhone,
   customerFirstName,
   reservationNumber,
   depositAmount,
@@ -46,74 +26,46 @@ export function DepositAuthorizationRequestEmail({
   customContent,
   locale = "fr",
   currency = "EUR",
+  ...store
 }: DepositAuthorizationRequestEmailProps) {
   const t = getEmailTranslations(locale);
   const messages = t.depositAuthorizationRequest;
-  const tc = t.common;
-  const formatCurrency = getCurrencyFormatter(locale, currency);
+  const money = getCurrencyFormatter(locale, currency)(depositAmount);
 
-  const { greeting, message } = resolveCustomContent(
+  return customerEmail({
+    ...store,
+    template: "customer_deposit_authorization_requested",
+    locale,
     customContent,
-    { greeting: tc.greeting, signature: "" },
-    { name: customerFirstName, number: reservationNumber },
-  );
-
-  return (
-    <BaseLayout
-      preview={messages.subject.replace("{number}", reservationNumber)}
-      storeName={storeName}
-      logoUrl={logoUrl}
-      primaryColor={primaryColor}
-      storeEmail={storeEmail}
-      storePhone={storePhone}
-      storeAddress={storeAddress}
-      locale={locale}
-    >
-      <EmailHeading subtitle={tc.reservationNumber.replace("{number}", reservationNumber)}>
-        {messages.title}
-      </EmailHeading>
-
-      <EmailText>{greeting}</EmailText>
-
-      <EmailText>
-        {messages.body
-          .replace("{storeName}", storeName)
-          .replace("{amount}", formatCurrency(depositAmount))
-          .replace("{number}", reservationNumber)}
-      </EmailText>
-
-      <StoreNote message={message} primaryColor={primaryColor} />
-
-      <StoreNote message={customMessage} primaryColor={primaryColor} />
-
-      {/* How it works, condensed */}
-      <EmailText small>
-        {messages.step1} · {messages.step2}
-      </EmailText>
-      <EmailText small>
-        {messages.step3} · {messages.step4}
-      </EmailText>
-
-      {/* Deposit details */}
-      <Section style={styles.card}>
-        <DetailRow label={tc.deposit} value={formatCurrency(depositAmount)} emphasis="amount" />
-      </Section>
-
-      {/* CTA */}
-      <CtaButton
-        href={authorizationUrl}
-        label={messages.authorizeNow}
-        primaryColor={primaryColor}
-      />
-
-      <EmailText small>{messages.linkFallback}</EmailText>
-      <EmailText small style={{ wordBreak: "break-all" }}>
-        {authorizationUrl}
-      </EmailText>
-
-      <FooterNote>{messages.securePayment}</FooterNote>
-    </BaseLayout>
-  );
+    values: {
+      name: customerFirstName,
+      number: reservationNumber,
+      storeName: store.storeName,
+      amount: money,
+    },
+    blocks: {
+      amount: (
+        <Section style={styles.card}>
+          <DetailRow label={t.common.deposit} value={money} emphasis="amount" />
+        </Section>
+      ),
+      button: (
+        <>
+          <CtaButton
+            href={authorizationUrl}
+            label={messages.authorizeNow}
+            primaryColor={store.primaryColor}
+          />
+          <EmailText small>{messages.linkFallback}</EmailText>
+          <EmailText small style={{ wordBreak: "break-all" }}>
+            {authorizationUrl}
+          </EmailText>
+          <FooterNote>{messages.securePayment}</FooterNote>
+        </>
+      ),
+    },
+    note: customMessage,
+  });
 }
 
 export default DepositAuthorizationRequestEmail;

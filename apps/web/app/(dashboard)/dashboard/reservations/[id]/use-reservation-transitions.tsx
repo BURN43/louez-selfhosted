@@ -549,13 +549,17 @@ export const useReservationTransitions = (input: ReservationTransitionsInput) =>
     }
   };
 
-  const generateInvoice = () =>
+  const generateInvoice = (sendToCustomer?: boolean) =>
     generateInvoiceMutation.mutate(
-      { reservationId },
+      { reservationId, sendToCustomer },
       {
         onSuccess: () => {
           toastManager.add({ title: t("invoiceDocuments.generationSuccess"), type: "success" });
           startInvoiceRefresh(() => router.refresh());
+          // The documents and their e-mails have a new line.
+          void queryClient.invalidateQueries({
+            queryKey: orpc.dashboard.reservationDocuments.list.key(),
+          });
         },
         onError: () =>
           toastManager.add({ title: t("invoiceDocuments.generationError"), type: "error" }),

@@ -13,6 +13,8 @@ import {
 import { and, asc, eq, inArray, like, lt, lte, or, sql } from "drizzle-orm";
 import { nanoid } from "nanoid";
 
+import type { AutoSentDocumentType } from "@louez/types";
+
 import type { AiContentReportFacts, AiContentReportNotice } from "../contracts/ai-content-reports";
 import type { PlanOfferView } from "../contracts/billing";
 import type { ReportServerError } from "./error-reporting";
@@ -167,14 +169,16 @@ export type StoreLifecycleEvent = (typeof STORE_LIFECYCLE_EVENTS)[number];
 export interface ApiEffectPayloads {
   /**
    * The customer hears of a status change the store made, on one channel: the
-   * answer to their request or quote, or the store's cancellation.
+   * answer to their request or quote, the store's cancellation, or its thanks
+   * once everything is back.
    */
   "reservation.customerMessage": {
     channel: "email" | "sms";
     notification:
       | "customer_request_accepted"
       | "customer_request_rejected"
-      | "customer_reservation_cancelled";
+      | "customer_reservation_cancelled"
+      | "customer_reservation_completed";
     store: EffectStore;
     customer: {
       id: string;
@@ -313,6 +317,21 @@ export interface ApiEffectPayloads {
     locale: string | null;
     /** Who recorded the return, for the activity row; null for no person. */
     userId: string | null;
+  };
+  /**
+   * A document e-mailed to the customer by itself (services/document-auto-send.ts):
+   * a contract or a report once it is signed, an invoice once issued. Nothing
+   * is sent when the store turned it off since, no finished document is there,
+   * or the customer already got it.
+   */
+  "reservation.documentEmail": {
+    storeId: string;
+    reservationId: string;
+    types: AutoSentDocumentType[];
+    /** The one document (an invoice's id), or null for every finished one of these types. */
+    documentId: string | null;
+    /** A member asked for it: the store's setting does not count. */
+    asked: boolean;
   };
   /**
    * The customer's e-mail of a reservation created as a quote, with a link

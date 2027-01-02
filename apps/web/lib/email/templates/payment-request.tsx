@@ -1,26 +1,11 @@
 import { Hr, Section } from "@react-email/components";
-import { BaseLayout } from "./base-layout";
-import {
-  CtaButton,
-  DetailRow,
-  EmailHeading,
-  EmailText,
-  FooterNote,
-  Signature,
-  StoreNote,
-  resolveCustomContent,
-  styles,
-} from "./components";
 import type { EmailCustomContent } from "@louez/types";
-import { getEmailTranslations, getCurrencyFormatter, type EmailLocale } from "../i18n";
 
-interface PaymentRequestEmailProps {
-  storeName: string;
-  logoUrl?: string | null;
-  primaryColor?: string;
-  storeAddress?: string | null;
-  storeEmail?: string | null;
-  storePhone?: string | null;
+import { getCurrencyFormatter, getEmailTranslations, type EmailLocale } from "../i18n";
+import { CtaButton, DetailRow, FooterNote, styles } from "./components";
+import { customerEmail, type EmailStoreProps } from "./customer-email";
+
+interface PaymentRequestEmailProps extends EmailStoreProps {
   customerFirstName: string;
   reservationNumber: string;
   amount: number;
@@ -33,19 +18,13 @@ interface PaymentRequestEmailProps {
   description?: string;
   paymentUrl: string;
   customMessage?: string | null;
-  /** The store's template for this email: its message goes above the rest. */
+  /** The store's own version of the e-mail, or its older settings. */
   customContent?: EmailCustomContent;
   locale?: EmailLocale;
   currency?: string;
 }
 
 export function PaymentRequestEmail({
-  storeName,
-  logoUrl,
-  primaryColor,
-  storeAddress,
-  storeEmail,
-  storePhone,
   customerFirstName,
   reservationNumber,
   amount,
@@ -56,80 +35,50 @@ export function PaymentRequestEmail({
   customContent,
   locale = "fr",
   currency = "EUR",
+  ...store
 }: PaymentRequestEmailProps) {
   const t = getEmailTranslations(locale);
   const messages = t.paymentRequest;
-  const tc = t.common;
-  const formatCurrency = getCurrencyFormatter(locale, currency);
+  const money = getCurrencyFormatter(locale, currency)(amount);
   const isManual = variant === "manual";
 
-  const { greeting, message } = resolveCustomContent(
+  return customerEmail({
+    ...store,
+    template: isManual ? "manual_payment_request" : "customer_payment_requested",
+    locale,
     customContent,
-    { greeting: tc.greeting, signature: "" },
-    { name: customerFirstName, number: reservationNumber },
-  );
-
-  const body = isManual
-    ? messages.manualBody.replace("{number}", reservationNumber)
-    : messages.body
-        .replace("{storeName}", storeName)
-        .replace("{amount}", formatCurrency(amount))
-        .replace("{number}", reservationNumber);
-
-  return (
-    <BaseLayout
-      preview={messages.subject.replace("{number}", reservationNumber)}
-      storeName={storeName}
-      logoUrl={logoUrl}
-      primaryColor={primaryColor}
-      storeEmail={storeEmail}
-      storePhone={storePhone}
-      storeAddress={storeAddress}
-      locale={locale}
-    >
-      <EmailHeading
-        status={{ value: "paymentDue", locale }}
-        subtitle={tc.reservationNumber.replace("{number}", reservationNumber)}
-      >
-        {messages.title}
-      </EmailHeading>
-
-      <EmailText>{greeting}</EmailText>
-
-      <EmailText>{body}</EmailText>
-
-      <StoreNote message={message} primaryColor={primaryColor} />
-
-      <StoreNote message={customMessage} primaryColor={primaryColor} />
-
-      {/* Payment details */}
-      <Section style={styles.card}>
-        {!isManual && description && <DetailRow label={messages.description} value={description} />}
-
-        {!isManual && description && <Hr style={styles.hr} />}
-
-        <DetailRow label={messages.amountDue} value={formatCurrency(amount)} emphasis="amount" />
-      </Section>
-
-      {isManual && <EmailText>{messages.payPromptly}</EmailText>}
-
-      <CtaButton
-        href={paymentUrl}
-        label={
-          isManual
-            ? tc.viewReservation
-            : messages.payNow.replace("{amount}", formatCurrency(amount))
-        }
-        primaryColor={primaryColor}
-      />
-
-      {isManual ? (
-        <Signature text={tc.seeYouSoon.replace("{storeName}", storeName)} />
-      ) : (
-        <FooterNote>{messages.securePayment}</FooterNote>
-      )}
-    </BaseLayout>
-  );
+    status: "paymentDue",
+    values: {
+      name: customerFirstName,
+      number: reservationNumber,
+      storeName: store.storeName,
+      amount: money,
+    },
+    blocks: {
+      amount: (
+        <Section style={styles.card}>
+          {!isManual && description && (
+            <>
+              <DetailRow label={messages.description} value={description} />
+              <Hr style={styles.hr} />
+            </>
+          )}
+          <DetailRow label={messages.amountDue} value={money} emphasis="amount" />
+        </Section>
+      ),
+      button: (
+        <>
+          <CtaButton
+            href={paymentUrl}
+            label={isManual ? t.common.viewReservation : messages.payNow.replace("{amount}", money)}
+            primaryColor={store.primaryColor}
+          />
+          {!isManual && <FooterNote>{messages.securePayment}</FooterNote>}
+        </>
+      ),
+    },
+    note: customMessage,
+  });
 }
 
 export default PaymentRequestEmail;

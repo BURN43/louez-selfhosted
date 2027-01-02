@@ -162,13 +162,6 @@ describe("emails that state an amount", () => {
         }),
       sendPaymentFailedEmail: () =>
         send.sendPaymentFailedEmail({ ...base, reservation, paymentAmount: 120 }),
-      sendReservationCompletedEmail: () =>
-        send.sendReservationCompletedEmail({
-          ...base,
-          reservation: { ...reservation, startDate, endDate },
-          depositAmount: 120,
-          depositReturned: true,
-        }),
       sendReminderPickupAdminEmail: () =>
         send.sendReminderPickupAdminEmail({
           ...base,

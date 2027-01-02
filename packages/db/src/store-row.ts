@@ -56,6 +56,7 @@ type StoreSelect = typeof stores.$inferSelect;
 export interface StoreJson {
   settings: StoreSettings | null;
   theme: StoreTheme | null;
+  emailSettings: StoreSelect["emailSettings"];
   notificationSettings: StoreSelect["notificationSettings"];
   customerNotificationSettings: StoreSelect["customerNotificationSettings"];
   reviewBoosterSettings: StoreSelect["reviewBoosterSettings"];
@@ -64,6 +65,7 @@ export interface StoreJson {
 const jsonColumns = {
   settings: stores.settings,
   theme: stores.theme,
+  emailSettings: stores.emailSettings,
   notificationSettings: stores.notificationSettings,
   customerNotificationSettings: stores.customerNotificationSettings,
   reviewBoosterSettings: stores.reviewBoosterSettings,

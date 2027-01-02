@@ -8,13 +8,14 @@ import {
   StoreNote,
   resolveCustomContent,
 } from "./components";
-import type { EmailCustomContent } from "@louez/types";
+import type { EmailCustomContent, EmailDesign } from "@louez/types";
 import { getEmailTranslations, type EmailLocale } from "../i18n";
 import { formatEmailDateRange } from "../date-time";
 
 interface ThankYouReviewEmailProps {
   storeName: string;
   logoUrl?: string | null;
+  design?: EmailDesign | null;
   primaryColor?: string;
   storeAddress?: string | null;
   storeEmail?: string | null;
@@ -34,6 +35,7 @@ interface ThankYouReviewEmailProps {
 export function ThankYouReviewEmail({
   storeName,
   logoUrl,
+  design,
   primaryColor,
   storeAddress,
   storeEmail,
@@ -64,6 +66,7 @@ export function ThankYouReviewEmail({
       preview={messages.subject}
       storeName={storeName}
       logoUrl={logoUrl}
+      design={design}
       primaryColor={primaryColor}
       storeEmail={storeEmail}
       storePhone={storePhone}

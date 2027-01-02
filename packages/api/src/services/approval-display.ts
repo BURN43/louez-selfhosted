@@ -31,6 +31,7 @@ export const CHOICES = {
     "request_accepted",
     "request_rejected",
     "reservation_cancelled",
+    "reservation_completed",
     "quote_sent",
     "booking_confirmed",
     "reservation_modified",

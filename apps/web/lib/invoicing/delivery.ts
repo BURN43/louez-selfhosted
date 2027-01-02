@@ -4,8 +4,9 @@ import { and, asc, eq, isNull } from "drizzle-orm";
 
 import { latestSignedDocument, readSignedDocumentFile } from "@louez/api/services/signed-documents";
 import { db, documents, invoices, payments, reservations } from "@louez/db";
+import type { SentReservationDocument } from "@louez/types";
 
-import type { EmailAttachment } from "@/lib/email/client";
+import type { DocumentAttachment } from "@/lib/email/send";
 import { getLocaleFromCountry } from "@/lib/email/i18n";
 import { sendPaymentConfirmationEmail } from "@/lib/email/send";
 import { log } from "@/lib/evlog";
@@ -18,7 +19,7 @@ const MAX_DOCUMENT_ATTACHMENTS_BYTES = 8 * 1024 * 1024;
 const PDF_DATA_URL_PREFIX = "data:application/pdf;base64,";
 
 export interface InitialInvoiceEmailDelivery {
-  attachments: EmailAttachment[];
+  attachments: DocumentAttachment[];
   contractSignatureUrl?: string;
 }
 
@@ -26,7 +27,8 @@ function decodePdfAttachment(input: {
   fileName: string;
   fileUrl: string;
   cid: string;
-}): EmailAttachment | null {
+  document: SentReservationDocument;
+}): DocumentAttachment | null {
   if (!input.fileUrl.startsWith(PDF_DATA_URL_PREFIX)) return null;
 
   const content = Buffer.from(input.fileUrl.slice(PDF_DATA_URL_PREFIX.length), "base64");
@@ -34,7 +36,7 @@ function decodePdfAttachment(input: {
     return null;
   }
 
-  return { filename: input.fileName, content, cid: input.cid };
+  return { filename: input.fileName, content, cid: input.cid, document: input.document };
 }
 
 /**
@@ -44,7 +46,7 @@ function decodePdfAttachment(input: {
 async function readContractAttachment(scope: {
   storeId: string;
   reservationId: string;
-}): Promise<EmailAttachment | null> {
+}): Promise<DocumentAttachment | null> {
   const signed = await latestSignedDocument(db, scope.reservationId, "contract");
   const contract = signed
     ? await readSignedDocumentFile(scope, signed.id)
@@ -62,6 +64,7 @@ async function readContractAttachment(scope: {
         fileName: contract.fileName,
         fileUrl: contract.fileUrl,
         cid: `contract-${contract.id}`,
+        document: { key: `contract:${scope.reservationId}`, name: "contract", number: null },
       })
     : null;
 }
@@ -93,7 +96,7 @@ export async function prepareInitialInvoiceEmailDelivery(
 
   const initialInvoice = await db.query.invoices.findFirst({
     where: and(eq(invoices.reservationId, reservationId), eq(invoices.kind, "initial")),
-    columns: { id: true },
+    columns: { id: true, number: true },
     with: {
       document: {
         columns: { id: true, fileName: true, fileUrl: true },
@@ -115,11 +118,16 @@ export async function prepareInitialInvoiceEmailDelivery(
       fileName: initialInvoice.document.fileName,
       fileUrl: initialInvoice.document.fileUrl,
       cid: `invoice-${initialInvoice.id}`,
+      document: {
+        key: `invoice:${initialInvoice.id}`,
+        name: "invoice",
+        number: initialInvoice.number,
+      },
     }),
     await readContractAttachment({ storeId: initialInvoice.reservation.store.id, reservationId }),
   ];
 
-  const attachments: EmailAttachment[] = [];
+  const attachments: DocumentAttachment[] = [];
   let totalBytes = 0;
   for (const candidate of candidates) {
     if (!candidate) continue;

@@ -3,7 +3,10 @@ import {
   isCustomerReminder,
   resolveCustomerReminderChannels,
 } from "./util.customer-reminder-preferences";
-import { mergeTemplateWithLegacy } from "./util.customer-email-content";
+import {
+  mergeTemplateWithLegacy,
+  type LegacyCustomerEmailSettings,
+} from "./util.customer-email-content";
 /**
  * Customer Notification Dispatcher
  *
@@ -27,6 +30,8 @@ import {
   sendDepositAuthorizationRequestEmail,
   sendQuoteSentEmail,
   sendPartialReturnEmail,
+  sendReservationCompletedEmail,
+  type DocumentAttachment,
   type PartialReturnDetails,
 } from "@/lib/email/send";
 import {
@@ -44,13 +49,14 @@ import { getSmsQuotaStatus } from "@/lib/plan-limits";
 import { reservationCurrency } from "@/lib/reservations/payment-billing-facts";
 import { isSmsAccepted } from "@/lib/sms/delivery-record";
 import { planReservationDispatch, sendWithTestMark } from "@/lib/test-reservations/message-policy";
-import type { EmailAttachment } from "@/lib/email/client";
 import type { ReservationEmailDetails } from "@/lib/email/util.reservation-email-details";
 import {
   withCustomerNotificationDefaults,
   type CustomerNotificationEventType,
   type CustomerNotificationSettings,
   type CustomerNotificationTemplate,
+  type EmailCustomContent,
+  type EmailDesign,
 } from "@louez/types";
 
 export interface CustomerNotificationStore {
@@ -63,44 +69,7 @@ export interface CustomerNotificationStore {
   phone?: string | null;
   theme?: { mode?: "light" | "dark"; primaryColor?: string } | null;
   settings?: { country?: string; currency?: string; timezone?: string } | null;
-  emailSettings?: {
-    confirmationContent?: {
-      subject?: string;
-      greeting?: string;
-      message?: string;
-      signature?: string;
-    };
-    rejectionContent?: {
-      subject?: string;
-      greeting?: string;
-      message?: string;
-      signature?: string;
-    };
-    requestAcceptedContent?: {
-      subject?: string;
-      greeting?: string;
-      message?: string;
-      signature?: string;
-    };
-    requestReceivedContent?: {
-      subject?: string;
-      greeting?: string;
-      message?: string;
-      signature?: string;
-    };
-    pickupReminderContent?: {
-      subject?: string;
-      greeting?: string;
-      message?: string;
-      signature?: string;
-    };
-    returnReminderContent?: {
-      subject?: string;
-      greeting?: string;
-      message?: string;
-      signature?: string;
-    };
-  } | null;
+  emailSettings?: (LegacyCustomerEmailSettings & { design?: EmailDesign }) | null;
   customerNotificationSettings?: CustomerNotificationSettings | null;
 }
 
@@ -161,7 +130,7 @@ export interface CustomerNotificationContext {
   // Deposit authorization specific fields
   depositAuthorizationAmount?: number;
   depositAuthorizationUrl?: string;
-  documentAttachments?: EmailAttachment[];
+  documentAttachments?: DocumentAttachment[];
   contractSignatureUrl?: string;
   /** A partial return's receipt: what came back, what is still out, until when. */
   partialReturn?: PartialReturnDetails;
@@ -231,7 +200,12 @@ export async function dispatchCustomerNotification(
 
   // Get custom template if any, with backward compatibility
   const customTemplate = settings.templates?.[eventType];
-  const mergedContent = mergeTemplateWithLegacy(eventType, customTemplate, ctx.store.emailSettings);
+  const mergedContent = mergeTemplateWithLegacy(
+    eventType,
+    customTemplate,
+    ctx.store.emailSettings,
+    locale,
+  );
 
   // Send email if enabled
   if (channels.email && ctx.customer.email) {
@@ -311,6 +285,7 @@ export async function sendCustomerNotificationChannel(
       eventType,
       customTemplate,
       ctx.store.emailSettings,
+      locale,
     );
     await beforeSend();
     await sendCustomerEmail(eventType, ctx, locale, mergedContent, deliveryKey);
@@ -344,7 +319,7 @@ async function sendCustomerEmail(
   eventType: CustomerNotificationEventType,
   ctx: CustomerNotificationContext,
   locale: EmailLocale,
-  customContent?: { subject?: string; greeting?: string; message?: string; signature?: string },
+  customContent?: EmailCustomContent,
   /** The id of the `sent` log row, for the e-mails an outbox row may send again. */
   logId?: string,
 ) {
@@ -417,6 +392,14 @@ async function sendCustomerEmail(
         items: ctx.items || [],
         storefrontUrl: ctx.storefrontUrl,
         customContent,
+      });
+
+    case "customer_reservation_completed":
+      return sendReservationCompletedEmail({
+        ...emailParams,
+        storefrontUrl: ctx.storefrontUrl,
+        customContent,
+        logId,
       });
 
     case "customer_reminder_pickup":
@@ -580,7 +563,8 @@ async function sendCustomerSms(
     case "customer_quote_sent":
     case "customer_quote_accepted":
     case "customer_partial_return":
-      // SMS not implemented for quote events; a partial return's receipt is e-mail only
+    case "customer_reservation_completed":
+      // SMS not implemented for quote events; a partial return's receipt and the thanks are e-mail only
       return;
 
     default:
@@ -597,25 +581,7 @@ export function shouldSendCustomerNotification(
   settings: CustomerNotificationSettings | null | undefined,
   channel: "email" | "sms",
 ): boolean {
-  // Import defaults
-  const defaults: CustomerNotificationSettings = {
-    customer_request_received: { enabled: true, email: true, sms: false },
-    customer_request_accepted: { enabled: true, email: true, sms: false },
-    customer_request_rejected: { enabled: true, email: true, sms: false },
-    customer_reservation_confirmed: { enabled: true, email: true, sms: false },
-    customer_reservation_cancelled: { enabled: true, email: true, sms: false },
-    customer_reminder_pickup: { enabled: true, email: true, sms: false },
-    customer_reminder_return: { enabled: true, email: true, sms: false },
-    customer_payment_requested: { enabled: true, email: true, sms: false },
-    customer_deposit_authorization_requested: { enabled: true, email: true, sms: false },
-    customer_quote_sent: { enabled: true, email: true, sms: false },
-    customer_quote_accepted: { enabled: true, email: true, sms: false },
-    customer_partial_return: { enabled: true, email: true, sms: false },
-    templates: {},
-  };
-
-  const effectiveSettings = settings || defaults;
-  const prefs = effectiveSettings[eventType];
+  const prefs = withCustomerNotificationDefaults(settings)[eventType];
 
   return prefs.enabled && prefs[channel];
 }

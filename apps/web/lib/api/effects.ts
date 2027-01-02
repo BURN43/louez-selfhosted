@@ -15,6 +15,7 @@ import { log } from "@/lib/evlog";
 import { createRefundCreditNoteEffectSenders } from "@/lib/invoicing/refund-credit-note-effects";
 import { createDepositHoldEffectSenders } from "@/lib/reservations/deposit-hold-effects";
 import { withDemoStorePolicy } from "@/lib/demo/outbox-policy";
+import { createDocumentEmailEffectSenders } from "@/lib/reservations/document-email-effects";
 import { createReservationMessageEffectSenders } from "@/lib/reservations/reservation-message-effects";
 import { createRentalSessionEffectSenders } from "@/lib/reservations/rental-session-effects";
 import { createReservationEffectSenders } from "@/lib/reservations/status-change-effects";
@@ -46,6 +47,7 @@ export const apiEffectSenders: ApiEffectSenders = withDemoStorePolicy(
     ...createRentalSessionEffectSenders(),
     ...createStripeRefundEffectSenders(),
     ...createReservationMessageEffectSenders(),
+    ...createDocumentEmailEffectSenders(),
     ...createPartnerNotificationEffectSenders(),
     ...createSmsEffectSenders(),
     ...createStoreCreationEffectSenders(),

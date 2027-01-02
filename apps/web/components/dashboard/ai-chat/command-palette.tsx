@@ -144,7 +144,7 @@ export const DashboardCommandPalette = ({
   const { storeSlug, currency } = useStore();
   const { getAbsoluteUrl } = useStorefrontUrl(storeSlug);
   const { dismissFeature } = useWhatsNew();
-  const { billingEnabled } = useInstanceConfig();
+  const { billingEnabled, standalone } = useInstanceConfig();
   const hiddenModules = useHiddenModules();
 
   // The server can't tell Mac from PC: the shortcut appears once hydrated,
@@ -244,6 +244,7 @@ export const DashboardCommandPalette = ({
         billingPagesEnabled,
         electronicInvoicingEnabled,
         isPlatformAdmin,
+        standalone,
         hiddenModules,
       }).map((item) => ({
         ...item,
@@ -253,6 +254,7 @@ export const DashboardCommandPalette = ({
       })),
     [
       billingEnabled,
+      standalone,
       legacyBillingEnabled,
       billingPagesEnabled,
       isPlatformAdmin,

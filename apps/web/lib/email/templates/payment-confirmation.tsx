@@ -1,3 +1,4 @@
+import type { EmailDesign } from "@louez/types";
 import { Hr, Section, Text } from "@react-email/components";
 import { BaseLayout } from "./base-layout";
 import { Callout, CtaButton, DetailRow, EmailHeading, EmailText, styles } from "./components";
@@ -12,6 +13,7 @@ import { formatEmailDateInStoreTimezone, getStoreTimezoneLabel } from "../date-t
 interface PaymentConfirmationEmailProps {
   storeName: string;
   logoUrl?: string | null;
+  design?: EmailDesign | null;
   primaryColor?: string;
   storeAddress?: string | null;
   storeEmail?: string | null;
@@ -32,6 +34,7 @@ interface PaymentConfirmationEmailProps {
 export function PaymentConfirmationEmail({
   storeName,
   logoUrl,
+  design,
   primaryColor,
   storeAddress,
   storeEmail,
@@ -72,6 +75,7 @@ export function PaymentConfirmationEmail({
       preview={messages.subject.replace("{number}", reservationNumber)}
       storeName={storeName}
       logoUrl={logoUrl}
+      design={design}
       primaryColor={primaryColor}
       storeEmail={storeEmail}
       storePhone={storePhone}

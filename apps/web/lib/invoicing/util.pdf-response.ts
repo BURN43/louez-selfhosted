@@ -5,7 +5,12 @@ export function safePdfFileName(fileName: string): string {
   return sanitized.endsWith(".pdf") ? sanitized : `${sanitized || "invoice"}.pdf`;
 }
 
-export function buildPdfResponse(fileUrl: string, fileName: string): Response {
+export function buildPdfResponse(
+  fileUrl: string,
+  fileName: string,
+  /** Shown in the browser, to print from there, rather than downloaded. */
+  isInline = false,
+): Response {
   if (!fileUrl.startsWith(PDF_DATA_URL_PREFIX)) {
     return new Response("Invoice PDF not available", { status: 404 });
   }
@@ -18,7 +23,7 @@ export function buildPdfResponse(fileUrl: string, fileName: string): Response {
   return new Response(new Uint8Array(pdf), {
     headers: {
       "Content-Type": "application/pdf",
-      "Content-Disposition": `attachment; filename="${safePdfFileName(fileName)}"`,
+      "Content-Disposition": `${isInline ? "inline" : "attachment"}; filename="${safePdfFileName(fileName)}"`,
       "Cache-Control": "private, no-store",
     },
   });

@@ -1,43 +1,28 @@
-import { BaseLayout } from "./base-layout";
+import type { EmailCustomContent } from "@louez/types";
+
+import { getCurrencyFormatter, getEmailTranslations, type EmailLocale } from "../i18n";
 import {
-  Callout,
   CtaButton,
-  EmailHeading,
-  EmailText,
-  ItemsTable,
-  ReservationPeriod,
-  StoreNote,
-  getReservationEmailPlaces,
-  getReservationEmailTotals,
-  resolveCustomContent,
   type EmailItem,
   type ReservationEmailAmounts,
   type ReservationEmailPlacesSource,
 } from "./components";
-import { getEmailTranslations, getCurrencyFormatter, type EmailLocale } from "../i18n";
-import type { EmailCustomContent } from "@louez/types";
-
-interface ReservationItem extends EmailItem {
-  unitPrice: number;
-}
+import { customerEmail, type EmailStoreProps } from "./customer-email";
+import { periodValues } from "./email-date";
+import { BookingBlock, ContractBlock } from "./reservation-email-blocks";
 
 interface ReservationConfirmationEmailProps
-  extends ReservationEmailAmounts, ReservationEmailPlacesSource {
-  storeName: string;
-  logoUrl?: string | null;
-  primaryColor?: string;
-  storeAddress?: string | null;
-  storePhone?: string | null;
-  storeEmail?: string | null;
+  extends EmailStoreProps, ReservationEmailAmounts, ReservationEmailPlacesSource {
   storeTimezone?: string | null;
   storeCountry?: string | null;
   customerFirstName: string;
   reservationNumber: string;
   startDate: Date;
   endDate: Date;
-  items: ReservationItem[];
+  items: EmailItem[];
   reservationUrl: string;
   contractSignatureUrl?: string;
+  /** The store's own version of the e-mail, or its older settings. */
   customContent?: EmailCustomContent;
   locale?: EmailLocale;
   currency?: string;
@@ -48,8 +33,9 @@ export function ReservationConfirmationEmail({
   logoUrl,
   primaryColor,
   storeAddress,
-  storePhone,
   storeEmail,
+  storePhone,
+  design,
   storeTimezone,
   storeCountry,
   customerFirstName,
@@ -66,91 +52,60 @@ export function ReservationConfirmationEmail({
 }: ReservationConfirmationEmailProps) {
   const t = getEmailTranslations(locale);
   const messages = t.confirmReservation;
-  const tc = t.common;
-  const formatCurrency = getCurrencyFormatter(locale, currency);
-  const contractSignatureText =
-    typeof messages.contractSignature === "string"
-      ? messages.contractSignature
-      : t.requestAccepted.contractAvailable;
-  const contractSignatureLabel =
-    typeof messages.signContract === "string"
-      ? messages.signContract
-      : t.requestAccepted.viewContract;
+  const money = getCurrencyFormatter(locale, currency);
+  const clock = { locale, storeTimezone, storeCountry };
+  const period = periodValues({ startDate, endDate }, clock);
 
-  const { greeting, message } = resolveCustomContent(
+  return customerEmail({
+    storeName,
+    logoUrl,
+    primaryColor,
+    storeAddress,
+    storeEmail,
+    storePhone,
+    design,
+    template: "customer_reservation_confirmed",
+    locale,
     customContent,
-    {
-      greeting: tc.greeting,
-      signature: `${tc.regards}\n${tc.team.replace("{storeName}", storeName)}`,
+    status: "confirmed",
+    values: {
+      name: customerFirstName,
+      number: reservationNumber,
+      storeName,
+      ...period.values,
+      total: money(reservation.total),
+      deposit: money(reservation.deposit ?? 0),
     },
-    { name: customerFirstName, number: reservationNumber },
-  );
-
-  const places = getReservationEmailPlaces(reservation, {
-    name: storeName,
-    address: storeAddress ?? null,
+    subjectValues: period.subjectValues,
+    blocks: {
+      booking: (
+        <BookingBlock
+          {...reservation}
+          {...clock}
+          storeName={storeName}
+          storeAddress={storeAddress}
+          startDate={startDate}
+          endDate={endDate}
+          items={items}
+          currency={currency}
+        />
+      ),
+      button: (
+        <CtaButton
+          href={reservationUrl}
+          label={t.common.viewReservation}
+          primaryColor={primaryColor}
+        />
+      ),
+      contract: contractSignatureUrl && (
+        <ContractBlock
+          href={contractSignatureUrl}
+          text={messages.contractSignature}
+          label={messages.signContract}
+        />
+      ),
+    },
   });
-  const totals = getReservationEmailTotals(reservation, tc, locale);
-
-  return (
-    <BaseLayout
-      preview={
-        customContent?.subject?.replace("{number}", reservationNumber) ||
-        messages.subject.replace("{number}", reservationNumber)
-      }
-      storeName={storeName}
-      logoUrl={logoUrl}
-      primaryColor={primaryColor}
-      storeEmail={storeEmail}
-      storePhone={storePhone}
-      storeAddress={storeAddress}
-      locale={locale}
-    >
-      <EmailHeading
-        status={{ value: "confirmed", locale }}
-        subtitle={tc.reservationNumber.replace("{number}", reservationNumber)}
-      >
-        {messages.title}
-      </EmailHeading>
-
-      <EmailText>{greeting}</EmailText>
-
-      <EmailText>{messages.body.replace("{number}", reservationNumber)}</EmailText>
-
-      <StoreNote message={message} primaryColor={primaryColor} />
-
-      <ReservationPeriod
-        startDate={startDate}
-        endDate={endDate}
-        locale={locale}
-        storeTimezone={storeTimezone}
-        storeCountry={storeCountry}
-        places={places}
-      />
-
-      <ItemsTable
-        items={items}
-        totals={totals}
-        formatCurrency={formatCurrency}
-        quantityLabel={tc.quantity}
-      />
-
-      <CtaButton href={reservationUrl} label={tc.viewReservation} primaryColor={primaryColor} />
-
-      {contractSignatureUrl && (
-        <Callout>
-          <EmailText style={{ margin: "0" }}>{contractSignatureText}</EmailText>
-          <CtaButton
-            href={contractSignatureUrl}
-            label={contractSignatureLabel}
-            primaryColor={primaryColor}
-            variant="outline"
-            compact
-          />
-        </Callout>
-      )}
-    </BaseLayout>
-  );
 }
 
 export default ReservationConfirmationEmail;

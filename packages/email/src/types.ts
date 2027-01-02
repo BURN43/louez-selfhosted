@@ -5,7 +5,8 @@ export type EmailLocale = SupportedLocale;
 export interface EmailAttachment {
   filename: string;
   content: Buffer;
-  cid: string;
+  /** Set for an image the body shows; a document attached has none. */
+  cid?: string;
 }
 
 export interface SendEmailOptions {

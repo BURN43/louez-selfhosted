@@ -10,6 +10,7 @@ import {
   type InvoiceDraft,
   type InvoiceSupplementDraft,
 } from "@louez/api/contracts/invoices";
+import { enqueueDocumentEmail } from "@louez/api/services/document-auto-send";
 import { depositBalance } from "@louez/api/services/payment-amount";
 import {
   db,
@@ -384,6 +385,8 @@ const linkPayments = async (
 export const issueGermanInvoice = (
   storeId: string,
   reservationId: string,
+  /** Overrides the store's setting on sending it to the customer. */
+  sendToCustomer?: boolean,
 ): Promise<IssuedDocument> =>
   db.transaction(async (tx) => {
     await lockReservation(tx, storeId, reservationId);
@@ -401,6 +404,16 @@ export const issueGermanInvoice = (
       precedingInvoiceId: null,
     });
     await linkPayments(tx, issued.invoiceId, read.paymentIds);
+    if (sendToCustomer !== false) {
+      await enqueueDocumentEmail(tx, {
+        storeId,
+        reservationId,
+        customerId: read.customerId,
+        types: ["invoice"],
+        documentId: issued.invoiceId,
+        asked: sendToCustomer,
+      });
+    }
     return issued;
   });
 
@@ -685,13 +698,11 @@ export const cancelGermanInvoice = async (
 
 // ── The deposit ─────────────────────────────────────────────────────────────────
 
-/** The booking's deposit statement as a PDF; null without a deposit received, or a company page. */
-export const renderGermanDepositStatement = async (
-  storeId: string,
-  reservationId: string,
-): Promise<{ pdf: Buffer; fileName: string } | null> => {
+/** What the deposit statement says; null without a deposit received, or a company page. */
+const readDepositStatement = async (storeId: string, reservationId: string) => {
   const read = await readSource(db, storeId, reservationId);
   if (!read || !hasProfile(read.source)) return null;
+  const { source } = read;
   const standing = await findStandingInvoices(db, reservationId);
   const links = standing.length
     ? await db
@@ -721,9 +732,22 @@ export const renderGermanDepositStatement = async (
     read.currency,
     invoiceOf,
   );
-  if (statement.received.length === 0) return null;
-  const { seller, buyer } = buildParties(read.source);
-  const { reservationNumber } = read.source;
+  return statement.received.length > 0 ? { read, source, statement, timezone } : null;
+};
+
+export const hasGermanDepositStatement = async (storeId: string, reservationId: string) =>
+  (await readDepositStatement(storeId, reservationId)) !== null;
+
+/** The booking's deposit statement as a PDF; null when there is none to give. */
+export const renderGermanDepositStatement = async (
+  storeId: string,
+  reservationId: string,
+): Promise<{ pdf: Buffer; fileName: string } | null> => {
+  const found = await readDepositStatement(storeId, reservationId);
+  if (!found) return null;
+  const { read, source, statement, timezone } = found;
+  const { seller, buyer } = buildParties(source);
+  const { reservationNumber } = source;
   const pdf = await renderToBuffer(
     GermanDepositStatementDocument({
       statement,

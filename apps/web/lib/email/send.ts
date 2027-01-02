@@ -5,8 +5,9 @@ import { db } from "@louez/db";
 import { emailLogs } from "@louez/db";
 import { and, eq } from "drizzle-orm";
 import { getEmailTranslations, type EmailLocale } from "./i18n";
-import { getLogoForLightBackground } from "@louez/utils";
 import { resolveEmailLogo } from "./logo";
+import { emailColorOf, emailDesignOf, emailLogoOf } from "./look";
+import { customerEmailSubject } from "./templates/customer-email";
 import { reservationCurrency as currencyOfReservation } from "@/lib/reservations/payment-billing-facts";
 import {
   composeDepositAuthorizationRequestEmail,
@@ -18,7 +19,7 @@ import {
   composeRequestRejectedEmail,
   type PartialReturnDetails,
 } from "./compose";
-import type { EmailCustomContent } from "@louez/types";
+import type { EmailCustomContent, EmailDesign, SentReservationDocument } from "@louez/types";
 import {
   toReservationEmailProps,
   toReservationEmailPlacesSource,
@@ -95,6 +96,7 @@ interface Store {
     returnReminderContent?: import("@louez/types").EmailCustomContent;
     requestAcceptedContent?: import("@louez/types").EmailCustomContent;
     requestReceivedContent?: import("@louez/types").EmailCustomContent;
+    design?: EmailDesign;
   } | null;
 }
 
@@ -126,6 +128,11 @@ interface ReservationItem {
   imageUrl?: string | null;
 }
 
+/** An attached document of the reservation, logged with the e-mail that took it. */
+export interface DocumentAttachment extends EmailAttachment {
+  document: SentReservationDocument;
+}
+
 // Log email in database
 export async function logEmail({
   id,
@@ -138,6 +145,7 @@ export async function logEmail({
   status,
   messageId,
   error,
+  documents,
 }: {
   /**
    * The row's id, when the caller keys its record of a delivery on it (an
@@ -154,6 +162,8 @@ export async function logEmail({
   status: "sent" | "failed";
   messageId?: string;
   error?: string;
+  /** The reservation's documents it attached. */
+  documents?: SentReservationDocument[];
 }) {
   try {
     await db.insert(emailLogs).values({
@@ -167,6 +177,7 @@ export async function logEmail({
       status,
       messageId: messageId || null,
       error: error || null,
+      documents: documents?.length ? documents : null,
     });
   } catch (e) {
     console.error("Failed to log email:", e);
@@ -197,12 +208,13 @@ export async function sendVerificationCodeEmail({
 }) {
   const t = getEmailTranslations(locale);
   const subject = `${t.verificationCode.subject.replace("{code}", code)} - ${store.name}`;
-  const logo = await resolveEmailLogo(getLogoForLightBackground(store));
+  const logo = await resolveEmailLogo(emailLogoOf(store));
   const html = await render(
     VerificationCodeEmail({
       storeName: store.name,
       logoUrl: logo.url,
-      primaryColor: store.theme?.primaryColor || "#0066FF",
+      primaryColor: emailColorOf(store),
+      design: emailDesignOf(store),
       storeEmail: store.email,
       storePhone: store.phone,
       code,
@@ -266,42 +278,38 @@ export async function sendReservationConfirmationEmail({
   };
   items: ReservationItem[];
   reservationUrl: string;
-  documentAttachments?: EmailAttachment[];
+  documentAttachments?: DocumentAttachment[];
   contractSignatureUrl?: string;
   locale?: EmailLocale;
   /** The id of the e-mail's `sent` log row (`logEmail`). */
   logId?: string;
 }) {
-  const t = getEmailTranslations(locale);
   const customContent = store.emailSettings?.confirmationContent;
-  const subject = customContent?.subject
-    ? customContent.subject.replace("{number}", reservation.number)
-    : `${t.confirmReservation.subject.replace("{number}", reservation.number)} - ${store.name}`;
-
-  const logo = await resolveEmailLogo(getLogoForLightBackground(store));
-  const html = await render(
-    ReservationConfirmationEmail({
-      storeName: store.name,
-      logoUrl: logo.url,
-      primaryColor: store.theme?.primaryColor || "#0066FF",
-      storeAddress: store.address,
-      storePhone: store.phone,
-      storeEmail: store.email,
-      storeTimezone: store.settings?.timezone,
-      storeCountry: store.settings?.country,
-      customerFirstName: customer.firstName,
-      reservationNumber: reservation.number,
-      startDate: reservation.startDate,
-      endDate: reservation.endDate,
-      items,
-      ...toReservationEmailProps(reservation),
-      reservationUrl,
-      contractSignatureUrl,
-      customContent,
-      locale,
-      currency: currencyOf(store, reservation),
-    }),
-  );
+  const logo = await resolveEmailLogo(emailLogoOf(store));
+  const email = ReservationConfirmationEmail({
+    storeName: store.name,
+    logoUrl: logo.url,
+    primaryColor: emailColorOf(store),
+    design: emailDesignOf(store),
+    storeAddress: store.address,
+    storePhone: store.phone,
+    storeEmail: store.email,
+    storeTimezone: store.settings?.timezone,
+    storeCountry: store.settings?.country,
+    customerFirstName: customer.firstName,
+    reservationNumber: reservation.number,
+    startDate: reservation.startDate,
+    endDate: reservation.endDate,
+    items,
+    ...toReservationEmailProps(reservation),
+    reservationUrl,
+    contractSignatureUrl,
+    customContent,
+    locale,
+    currency: currencyOf(store, reservation),
+  });
+  const subject = customerEmailSubject(email);
+  const html = await render(email);
 
   try {
     const result = await sendEmail({
@@ -319,6 +327,7 @@ export async function sendReservationConfirmationEmail({
       subject,
       templateType: "reservation_confirmation",
       status: "sent",
+      documents: documentAttachments.map(({ document }) => document),
       messageId: result.messageId,
     });
     return { success: true };
@@ -365,13 +374,14 @@ export async function sendReservationModifiedEmail({
   /** The id of the e-mail's `sent` log row (`logEmail`). */
   logId?: string;
 }) {
-  const logo = await resolveEmailLogo(getLogoForLightBackground(store));
+  const logo = await resolveEmailLogo(emailLogoOf(store));
   const subject = `${getReservationModifiedEmailSubject(reservation.number, locale)} - ${store.name}`;
   const html = await render(
     ReservationModifiedEmail({
       storeName: store.name,
       logoUrl: logo.url,
-      primaryColor: store.theme?.primaryColor || "#0066FF",
+      primaryColor: emailColorOf(store),
+      design: emailDesignOf(store),
       storeAddress: store.address,
       storePhone: store.phone,
       storeEmail: store.email,
@@ -440,31 +450,27 @@ export async function sendRequestReceivedEmail({
   };
   locale?: EmailLocale;
 }) {
-  const t = getEmailTranslations(locale);
   const customContent = store.emailSettings?.requestReceivedContent;
-  const subject = customContent?.subject
-    ? customContent.subject.replace("{number}", reservation.number)
-    : `${t.requestReceived.subject.replace("{number}", reservation.number)} - ${store.name}`;
-
-  const logo = await resolveEmailLogo(getLogoForLightBackground(store));
-  const html = await render(
-    RequestReceivedEmail({
-      storeName: store.name,
-      logoUrl: logo.url,
-      primaryColor: store.theme?.primaryColor || "#0066FF",
-      storeEmail: store.email,
-      storePhone: store.phone,
-      storeAddress: store.address,
-      storeTimezone: store.settings?.timezone,
-      storeCountry: store.settings?.country,
-      customerFirstName: customer.firstName,
-      reservationNumber: reservation.number,
-      startDate: reservation.startDate,
-      endDate: reservation.endDate,
-      customContent,
-      locale,
-    }),
-  );
+  const logo = await resolveEmailLogo(emailLogoOf(store));
+  const email = RequestReceivedEmail({
+    storeName: store.name,
+    logoUrl: logo.url,
+    primaryColor: emailColorOf(store),
+    design: emailDesignOf(store),
+    storeEmail: store.email,
+    storePhone: store.phone,
+    storeAddress: store.address,
+    storeTimezone: store.settings?.timezone,
+    storeCountry: store.settings?.country,
+    customerFirstName: customer.firstName,
+    reservationNumber: reservation.number,
+    startDate: reservation.startDate,
+    endDate: reservation.endDate,
+    customContent,
+    locale,
+  });
+  const subject = customerEmailSubject(email);
+  const html = await render(email);
 
   try {
     const result = await sendEmail({
@@ -529,38 +535,34 @@ export async function sendRequestAcceptedEmail({
   paymentUrl?: string | null;
   locale?: EmailLocale;
 }) {
-  const t = getEmailTranslations(locale);
   const customContent = store.emailSettings?.requestAcceptedContent;
-  const subject = customContent?.subject
-    ? customContent.subject.replace("{number}", reservation.number)
-    : `${t.requestAccepted.subject.replace("{number}", reservation.number)} - ${store.name}`;
-
-  const logo = await resolveEmailLogo(getLogoForLightBackground(store));
-  const html = await render(
-    RequestAcceptedEmail({
-      storeName: store.name,
-      logoUrl: logo.url,
-      primaryColor: store.theme?.primaryColor || "#0066FF",
-      storeAddress: store.address,
-      storeEmail: store.email,
-      storePhone: store.phone,
-      storeTimezone: store.settings?.timezone,
-      storeCountry: store.settings?.country,
-      customerFirstName: customer.firstName,
-      reservationNumber: reservation.number,
-      startDate: reservation.startDate,
-      endDate: reservation.endDate,
-      items,
-      ...toReservationEmailProps(reservation),
-      reservationUrl,
-      contractUrl,
-      termsUrl,
-      paymentUrl,
-      customContent,
-      locale,
-      currency: currencyOf(store, reservation),
-    }),
-  );
+  const logo = await resolveEmailLogo(emailLogoOf(store));
+  const email = RequestAcceptedEmail({
+    storeName: store.name,
+    logoUrl: logo.url,
+    primaryColor: emailColorOf(store),
+    design: emailDesignOf(store),
+    storeAddress: store.address,
+    storeEmail: store.email,
+    storePhone: store.phone,
+    storeTimezone: store.settings?.timezone,
+    storeCountry: store.settings?.country,
+    customerFirstName: customer.firstName,
+    reservationNumber: reservation.number,
+    startDate: reservation.startDate,
+    endDate: reservation.endDate,
+    items,
+    ...toReservationEmailProps(reservation),
+    reservationUrl,
+    contractUrl,
+    termsUrl,
+    paymentUrl,
+    customContent,
+    locale,
+    currency: currencyOf(store, reservation),
+  });
+  const subject = customerEmailSubject(email);
+  const html = await render(email);
 
   try {
     const result = await sendEmail({
@@ -613,7 +615,7 @@ export async function sendRequestRejectedEmail({
   reason?: string | null;
   locale?: EmailLocale;
 }) {
-  const logo = await resolveEmailLogo(getLogoForLightBackground(store));
+  const logo = await resolveEmailLogo(emailLogoOf(store));
   // Composed as the dashboard previews it (lib/email/compose.ts).
   const { subject, element } = composeRequestRejectedEmail({
     store,
@@ -694,7 +696,7 @@ export async function renderReminderPickupEmail({
   additionalMessage,
   locale = "fr",
 }: ReminderPickupEmailParams): Promise<RenderedEmail> {
-  const logo = await resolveEmailLogo(getLogoForLightBackground(store));
+  const logo = await resolveEmailLogo(emailLogoOf(store));
   const { subject, element } = composeReminderPickupEmail({
     store,
     customer,
@@ -776,7 +778,7 @@ export async function renderReminderReturnEmail({
   additionalMessage,
   locale = "fr",
 }: ReminderReturnEmailParams): Promise<RenderedEmail> {
-  const logo = await resolveEmailLogo(getLogoForLightBackground(store));
+  const logo = await resolveEmailLogo(emailLogoOf(store));
   const { subject, element } = composeReminderReturnEmail({
     store,
     customer,
@@ -1783,7 +1785,7 @@ export async function renderInstantAccessEmail({
   additionalMessage,
   locale = "fr",
 }: InstantAccessEmailParams): Promise<RenderedEmail> {
-  const logo = await resolveEmailLogo(getLogoForLightBackground(store));
+  const logo = await resolveEmailLogo(emailLogoOf(store));
   const { subject, element } = composeInstantAccessEmail({
     store,
     customer,
@@ -1896,12 +1898,13 @@ export async function sendThankYouReviewEmail({
     ? customContent.subject.replace("{number}", reservation.number)
     : defaultSubject;
 
-  const logo = await resolveEmailLogo(getLogoForLightBackground(store));
+  const logo = await resolveEmailLogo(emailLogoOf(store));
   const html = await render(
     ThankYouReviewEmail({
       storeName: store.name,
       logoUrl: logo.url,
-      primaryColor: store.theme?.primaryColor || "#0066FF",
+      primaryColor: emailColorOf(store),
+      design: emailDesignOf(store),
       storeAddress: store.address,
       storePhone: store.phone,
       storeEmail: store.email,
@@ -1976,32 +1979,28 @@ export async function sendReservationCancelledEmail({
   customContent?: EmailCustomContent;
   locale?: EmailLocale;
 }) {
-  const t = getEmailTranslations(locale);
-  const subject = customContent?.subject
-    ? customContent.subject.replace("{number}", reservation.number)
-    : `${t.reservationCancelled.subject.replace("{number}", reservation.number)} - ${store.name}`;
-
-  const logo = await resolveEmailLogo(getLogoForLightBackground(store));
-  const html = await render(
-    ReservationCancelledEmail({
-      storeName: store.name,
-      logoUrl: logo.url,
-      primaryColor: store.theme?.primaryColor || "#0066FF",
-      storeAddress: store.address,
-      storeEmail: store.email,
-      storePhone: store.phone,
-      storeTimezone: store.settings?.timezone,
-      storeCountry: store.settings?.country,
-      customerFirstName: customer.firstName,
-      reservationNumber: reservation.number,
-      startDate: reservation.startDate,
-      endDate: reservation.endDate,
-      items,
-      storefrontUrl,
-      customContent,
-      locale,
-    }),
-  );
+  const logo = await resolveEmailLogo(emailLogoOf(store));
+  const email = ReservationCancelledEmail({
+    storeName: store.name,
+    logoUrl: logo.url,
+    primaryColor: emailColorOf(store),
+    design: emailDesignOf(store),
+    storeAddress: store.address,
+    storeEmail: store.email,
+    storePhone: store.phone,
+    storeTimezone: store.settings?.timezone,
+    storeCountry: store.settings?.country,
+    customerFirstName: customer.firstName,
+    reservationNumber: reservation.number,
+    startDate: reservation.startDate,
+    endDate: reservation.endDate,
+    items,
+    storefrontUrl,
+    customContent,
+    locale,
+  });
+  const subject = customerEmailSubject(email);
+  const html = await render(email);
 
   try {
     const result = await sendEmail({
@@ -2061,7 +2060,7 @@ export async function sendPartialReturnEmail({
   /** The id of the e-mail's `sent` log row (`logEmail`). */
   logId?: string;
 }) {
-  const logo = await resolveEmailLogo(getLogoForLightBackground(store));
+  const logo = await resolveEmailLogo(emailLogoOf(store));
   // Composed as the dashboard previews it (lib/email/compose.ts).
   const { subject, element } = composePartialReturnEmail({
     store,
@@ -2113,52 +2112,47 @@ export async function sendReservationCompletedEmail({
   store,
   customer,
   reservation,
-  depositAmount,
-  depositReturned,
   storefrontUrl,
+  customContent,
   locale = "fr",
+  logId,
 }: {
   to: string;
   store: Store;
   customer: Customer;
   reservation: {
-    /** Frozen at creation; null or absent for a reservation older than its own currency. */
-    currency?: string | null;
     id: string;
     number: string;
     startDate: Date;
     endDate: Date;
   };
-  depositAmount?: number | null;
-  depositReturned?: boolean;
   storefrontUrl?: string;
+  customContent?: EmailCustomContent;
   locale?: EmailLocale;
+  /** The id of the e-mail's `sent` log row (`logEmail`). */
+  logId?: string;
 }) {
-  const t = getEmailTranslations(locale);
-  const subject = `${t.reservationCompleted.subject.replace("{number}", reservation.number)} - ${store.name}`;
-
-  const logo = await resolveEmailLogo(getLogoForLightBackground(store));
-  const html = await render(
-    ReservationCompletedEmail({
-      storeName: store.name,
-      logoUrl: logo.url,
-      primaryColor: store.theme?.primaryColor || "#0066FF",
-      storeAddress: store.address,
-      storeEmail: store.email,
-      storePhone: store.phone,
-      storeTimezone: store.settings?.timezone,
-      storeCountry: store.settings?.country,
-      customerFirstName: customer.firstName,
-      reservationNumber: reservation.number,
-      startDate: reservation.startDate,
-      endDate: reservation.endDate,
-      depositAmount,
-      depositReturned,
-      storefrontUrl,
-      locale,
-      currency: currencyOf(store, reservation),
-    }),
-  );
+  const logo = await resolveEmailLogo(emailLogoOf(store));
+  const email = ReservationCompletedEmail({
+    storeName: store.name,
+    logoUrl: logo.url,
+    primaryColor: emailColorOf(store),
+    design: emailDesignOf(store),
+    storeAddress: store.address,
+    storeEmail: store.email,
+    storePhone: store.phone,
+    storeTimezone: store.settings?.timezone,
+    storeCountry: store.settings?.country,
+    customerFirstName: customer.firstName,
+    reservationNumber: reservation.number,
+    startDate: reservation.startDate,
+    endDate: reservation.endDate,
+    storefrontUrl,
+    customContent,
+    locale,
+  });
+  const subject = customerEmailSubject(email);
+  const html = await render(email);
 
   try {
     const result = await sendEmail({
@@ -2169,6 +2163,7 @@ export async function sendReservationCompletedEmail({
       fromName: store.name,
     });
     await logEmail({
+      id: logId,
       storeId: store.id,
       reservationId: reservation.id,
       to,
@@ -2219,19 +2214,20 @@ export async function sendPaymentConfirmationEmail({
   paymentDate: Date;
   paymentMethod?: string | null;
   reservationUrl?: string;
-  documentAttachments?: EmailAttachment[];
+  documentAttachments?: DocumentAttachment[];
   contractSignatureUrl?: string;
   locale?: EmailLocale;
 }) {
   const t = getEmailTranslations(locale);
   const subject = `${t.paymentConfirmation.subject.replace("{number}", reservation.number)} - ${store.name}`;
 
-  const logo = await resolveEmailLogo(getLogoForLightBackground(store));
+  const logo = await resolveEmailLogo(emailLogoOf(store));
   const html = await render(
     PaymentConfirmationEmail({
       storeName: store.name,
       logoUrl: logo.url,
-      primaryColor: store.theme?.primaryColor || "#0066FF",
+      primaryColor: emailColorOf(store),
+      design: emailDesignOf(store),
       storeAddress: store.address,
       storeEmail: store.email,
       storePhone: store.phone,
@@ -2264,6 +2260,7 @@ export async function sendPaymentConfirmationEmail({
       subject,
       templateType: "payment_confirmation",
       status: "sent",
+      documents: documentAttachments.map(({ document }) => document),
       messageId: result.messageId,
     });
     return { success: true };
@@ -2309,12 +2306,13 @@ export async function sendPaymentFailedEmail({
   const t = getEmailTranslations(locale);
   const subject = `${t.paymentFailed.subject.replace("{number}", reservation.number)} - ${store.name}`;
 
-  const logo = await resolveEmailLogo(getLogoForLightBackground(store));
+  const logo = await resolveEmailLogo(emailLogoOf(store));
   const html = await render(
     PaymentFailedEmail({
       storeName: store.name,
       logoUrl: logo.url,
-      primaryColor: store.theme?.primaryColor || "#0066FF",
+      primaryColor: emailColorOf(store),
+      design: emailDesignOf(store),
       storeAddress: store.address,
       storeEmail: store.email,
       storePhone: store.phone,
@@ -2390,7 +2388,7 @@ export async function sendPaymentRequestEmail({
   customContent?: EmailCustomContent;
   locale?: EmailLocale;
 }) {
-  const logo = await resolveEmailLogo(getLogoForLightBackground(store));
+  const logo = await resolveEmailLogo(emailLogoOf(store));
   // Composed as the dashboard previews it (lib/email/compose.ts).
   const { subject, element } = composePaymentRequestEmail({
     store,
@@ -2467,7 +2465,7 @@ export async function sendDepositAuthorizationRequestEmail({
   customContent?: EmailCustomContent;
   locale?: EmailLocale;
 }) {
-  const logo = await resolveEmailLogo(getLogoForLightBackground(store));
+  const logo = await resolveEmailLogo(emailLogoOf(store));
   // Composed as the dashboard previews it (lib/email/compose.ts).
   const { subject, element } = composeDepositAuthorizationRequestEmail({
     store,
@@ -2546,35 +2544,30 @@ export async function sendQuoteSentEmail({
   /** The id of the e-mail's `sent` log row (`logEmail`). */
   logId?: string;
 }) {
-  const t = getEmailTranslations(locale);
-  const defaultSubject = `${t.quoteSent.subject.replace("{number}", reservation.number)} - ${store.name}`;
-  const subject = customContent?.subject
-    ? customContent.subject.replace("{number}", reservation.number)
-    : defaultSubject;
-
-  const logo = await resolveEmailLogo(getLogoForLightBackground(store));
-  const html = await render(
-    QuoteSentEmail({
-      storeName: store.name,
-      logoUrl: logo.url,
-      primaryColor: store.theme?.primaryColor || "#0066FF",
-      storeAddress: store.address,
-      storeEmail: store.email,
-      storePhone: store.phone,
-      storeTimezone: store.settings?.timezone,
-      storeCountry: store.settings?.country,
-      customerFirstName: customer.firstName,
-      reservationNumber: reservation.number,
-      startDate: reservation.startDate,
-      endDate: reservation.endDate,
-      items,
-      ...toReservationEmailProps(reservation),
-      reservationUrl,
-      customContent,
-      locale,
-      currency: currencyOf(store, reservation),
-    }),
-  );
+  const logo = await resolveEmailLogo(emailLogoOf(store));
+  const email = QuoteSentEmail({
+    storeName: store.name,
+    logoUrl: logo.url,
+    primaryColor: emailColorOf(store),
+    design: emailDesignOf(store),
+    storeAddress: store.address,
+    storeEmail: store.email,
+    storePhone: store.phone,
+    storeTimezone: store.settings?.timezone,
+    storeCountry: store.settings?.country,
+    customerFirstName: customer.firstName,
+    reservationNumber: reservation.number,
+    startDate: reservation.startDate,
+    endDate: reservation.endDate,
+    items,
+    ...toReservationEmailProps(reservation),
+    reservationUrl,
+    customContent,
+    locale,
+    currency: currencyOf(store, reservation),
+  });
+  const subject = customerEmailSubject(email);
+  const html = await render(email);
 
   try {
     const result = await sendEmail({

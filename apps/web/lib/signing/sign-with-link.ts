@@ -4,6 +4,8 @@ import { signatureDate } from "@louez/api/services/signed-documents";
 import { openSigningLink, signingTarget, signWithLink } from "@louez/api/services/signing-links";
 import type { SigningLinkSubmitInput } from "@louez/validations";
 
+import { dispatchApiEffects } from "@/lib/api/effects";
+
 import { signedDocumentsPort } from "./signed-documents-port";
 
 /**
@@ -37,11 +39,12 @@ export async function submitLinkSignature(
     throw signingErrors.documentStale(link.reservationId);
   }
 
-  const { documentId } = await signWithLink(
+  const { documentId, effectIds } = await signWithLink(
     token,
     { ...drawn, ip: signatureIp, signedAt },
     rendered,
     signedDocumentsPort,
   );
+  dispatchApiEffects(effectIds);
   return { documentId, reservationId: link.reservationId, inspectionId: link.inspectionId };
 }

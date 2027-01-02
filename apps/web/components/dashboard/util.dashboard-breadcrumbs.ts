@@ -109,6 +109,14 @@ const staticBreadcrumbRoutes = [
     translationKey: "settingsNotifications",
   },
   {
+    href: "/dashboard/settings/emails",
+    translationKey: "settingsEmails",
+  },
+  {
+    href: "/dashboard/settings/email-delivery",
+    translationKey: "settingsEmailDelivery",
+  },
+  {
     href: "/dashboard/settings/payments",
     translationKey: "settingsPayments",
   },

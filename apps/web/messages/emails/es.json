@@ -476,5 +476,26 @@
     "expired": "caducada, era válida hasta el {date}",
     "cta": "Ver unidades",
     "footer": "Cuando la inspección esté hecha, indique la nueva fecha en la unidad."
+  },
+  "deliveryTest": {
+    "subject": "Correo de prueba: el envío funciona",
+    "title": "El envío funciona",
+    "body": "Este correo de prueba ha llegado. Los correos a sus clientes siguen el mismo camino."
+  },
+  "documents": {
+    "subject": "Sus documentos de la reserva {number}",
+    "title": "Sus documentos",
+    "body": "Adjuntamos sus documentos en PDF. Si tiene alguna pregunta, responda a este correo.",
+    "types": {
+      "contract": "Contrato de alquiler",
+      "departure_inspection": "Acta de entrega",
+      "return_inspection": "Acta de devolución",
+      "invoice": "Factura",
+      "credit_note": "Factura rectificativa",
+      "deposit_statement": "Liquidación de la fianza",
+      "supplement": "Cargo posterior",
+      "correction": "Corrección de factura",
+      "cancellation": "Factura de anulación"
+    }
   }
 }

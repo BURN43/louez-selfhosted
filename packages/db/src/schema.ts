@@ -1,4 +1,9 @@
-import type { CustomerFieldValues, CustomerSocialLinks, ProductPromotion } from "@louez/types";
+import type {
+  CustomerFieldValues,
+  CustomerSocialLinks,
+  ProductPromotion,
+  SentReservationDocument,
+} from "@louez/types";
 import { relations, sql } from "drizzle-orm";
 import {
   bigint,
@@ -3331,7 +3336,30 @@ export const emailLogs = mysqlTable("email_logs", {
   status: varchar("status", { length: 20 }).default("sent"),
   error: text("error"),
 
+  /** The member who sent it by hand; null for an automatic e-mail. */
+  sentByUserId: varchar("sent_by_user_id", { length: 21 }),
+  /** The reservation's documents it attached. */
+  documents: json("documents").$type<SentReservationDocument[]>(),
+
   sentAt: timestamp("sent_at", { mode: "date" }).defaultNow().notNull(),
+});
+
+/**
+ * The SMTP settings saved in the dashboard (Settings > E-mail delivery), for
+ * the whole instance: one row, `id` "default". Read only while the SMTP_*
+ * variables are not set (packages/email transport.ts).
+ */
+export const instanceSmtp = mysqlTable("instance_smtp", {
+  id: varchar("id", { length: 21 }).primaryKey(),
+  host: varchar("host", { length: 255 }).notNull(),
+  port: int("port").notNull(),
+  username: varchar("username", { length: 255 }).notNull(),
+  /** Encrypted by the app (apps/web lib/integrations/credentials.ts). Never leaves the server. */
+  encryptedPassword: text("encrypted_password").notNull(),
+  fromName: varchar("from_name", { length: 255 }).notNull(),
+  fromAddress: varchar("from_address", { length: 255 }).notNull(),
+  updatedByUserId: varchar("updated_by_user_id", { length: 21 }),
+  updatedAt: timestamp("updated_at", { mode: "date" }).defaultNow().notNull(),
 });
 
 export const smsLogs = mysqlTable("sms_logs", {

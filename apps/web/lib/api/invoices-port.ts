@@ -32,14 +32,14 @@ import { tryTransmitInvoiceNow } from "@/lib/invoicing/superpdp-transmission";
 
 /** The invoices the store issues, for the dashboard's procedures (`ApiPorts.invoices`). */
 export const invoicesPort: InvoicesPort = {
-  generateForReservation: async ({ storeId, reservationId }) => {
+  generateForReservation: async ({ storeId, reservationId, sendToCustomer }) => {
     const [store] = await db
       .select({ settings: stores.settings })
       .from(stores)
       .where(eq(stores.id, storeId))
       .limit(1);
     if (await isGermanStore(storeId, store?.settings ?? null)) {
-      await issueGermanInvoice(storeId, reservationId);
+      await issueGermanInvoice(storeId, reservationId, sendToCustomer);
       return { generatedCount: 1 };
     }
 
@@ -79,6 +79,7 @@ export const invoicesPort: InvoicesPort = {
       const result = await tryGenerateInvoiceForPayment(
         payment.id,
         "dashboard_generate_invoice_for_reservation",
+        sendToCustomer,
       );
       if (result.status === "generated") generatedCount += 1;
     }

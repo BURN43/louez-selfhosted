@@ -4293,6 +4293,55 @@
         "add": "Añadir como línea",
         "lineName": "Kilómetros adicionales: {extra} km × {price}",
         "lineDescription": "Lectura de {start} a {end}, {km} km incluidos"
+      },
+      "documentEmail": {
+        "send": "Enviar al cliente",
+        "sendNamed": "Enviar por correo: {document}",
+        "title": "Enviar documentos",
+        "description": "Los documentos se adjuntan al correo en PDF.",
+        "documents": "Documentos",
+        "to": "Destinatario",
+        "message": "Mensaje",
+        "messageHint": "Se añade al texto habitual del correo.",
+        "submit": "Enviar",
+        "sent": "Enviado a {email}",
+        "none": "Aún no hay documentos listos. El contrato está disponible desde la confirmación; los informes y facturas, cuando se crean.",
+        "notConfigured": "Conecte primero su buzón para poder enviar correos.",
+        "setUp": "Configurar el correo",
+        "history": "Enviados",
+        "historyTo": "{date} a {email}",
+        "historyBy": "por {name}",
+        "historyAuto": "automáticamente",
+        "status": {
+          "sending": "enviando",
+          "failed": "no enviado"
+        },
+        "types": {
+          "contract": "Contrato de alquiler",
+          "departure_inspection": "Acta de entrega",
+          "return_inspection": "Acta de devolución",
+          "invoice": "Factura",
+          "credit_note": "Factura rectificativa",
+          "deposit_statement": "Liquidación de la fianza",
+          "supplement": "Cargo posterior",
+          "correction": "Corrección de factura",
+          "cancellation": "Factura de anulación"
+        },
+        "sendByEmail": "Enviar por correo",
+        "share": "Compartir",
+        "shareNamed": "Compartir: {document}",
+        "shareDescription": "En PDF, por WhatsApp, correo u otra aplicación.",
+        "downloadedInstead": "No se pudo compartir; el PDF se ha descargado.",
+        "pdfFailed": "No se pudo cargar el PDF. Recargue la página.",
+        "printNamed": "Imprimir: {document}",
+        "downloadNamed": "Descargar: {document}",
+        "sendingTo": "Enviando a {email}",
+        "sentTo": "Enviado a {email}",
+        "notSentTo": "No enviado a {email}",
+        "sendAgain": "Enviar de nuevo",
+        "correct": "Otra dirección o enviar de nuevo",
+        "missingAddress": "Correo del cliente",
+        "changeCustomerAddress": "Cambiar la dirección del cliente"
       }
     },
     "customers": {
@@ -5721,7 +5770,11 @@
             "label": "Devolución parcial",
             "description": "Comprobante cuando parte del material vuelve durante el alquiler"
           },
-          "emailOnly": "Solo se envía por correo electrónico"
+          "emailOnly": "Solo se envía por correo electrónico",
+          "customer_reservation_completed": {
+            "label": "Gracias",
+            "description": "Cuando todo ha vuelto y la reserva está cerrada"
+          }
         },
         "reminderTiming": {
           "pickupLabel": "Anticipación recordatorio recogida",
@@ -5746,7 +5799,9 @@
           "digestTimeDescription": "Hora del día (zona horaria de su tienda) para enviar el resumen."
         },
         "customerTemplates": {
-          "title": "Personalizar plantilla"
+          "title": "Personalizar plantilla",
+          "email": "Editar el correo",
+          "sms": "Editar el SMS"
         },
         "templateSheet": {
           "insertVariable": "Insertar:",
@@ -5774,7 +5829,23 @@
           "smsMessage": "Mensaje SMS",
           "clearMessage": "Borrar mensaje"
         },
-        "templateSaved": "Plantilla guardada"
+        "templateSaved": "Plantilla guardada",
+        "documents": {
+          "title": "Enviar documentos automáticamente",
+          "description": "En PDF, al correo del cliente.",
+          "types": {
+            "departure_inspection": "Acta de entrega",
+            "return_inspection": "Acta de devolución",
+            "invoice": "Factura",
+            "contract": "Contrato de alquiler"
+          },
+          "when": {
+            "departure_inspection": "En cuanto está firmado",
+            "return_inspection": "En cuanto está firmado",
+            "invoice": "Al emitirla, también las rectificativas",
+            "contract": "En cuanto está firmado"
+          }
+        }
       },
       "promoCodes": {
         "title": "Códigos promocionales",
@@ -8437,6 +8508,171 @@
           "straps": "Correas de amarre",
           "blank": "Extra propio"
         }
+      },
+      "emailDelivery": {
+        "title": "Envío de correos",
+        "description": "El buzón desde el que se envían los correos a sus clientes",
+        "active": "Los correos se envían",
+        "via": "a través de {host}",
+        "sendTest": "Enviarme un correo de prueba",
+        "testSent": "Correo de prueba enviado a {email}",
+        "inactive": "Todavía no se envían correos",
+        "inactiveDescription": "Conecte su buzón. Sus clientes recibirán confirmaciones y recordatorios, y podrá enviar documentos por correo.",
+        "managedByServer": "El buzón está definido en el servidor (SMTP_HOST, SMTP_USER, SMTP_PASSWORD, SMTP_FROM), que tiene prioridad. Para cambiarlo aquí, elimine esos valores del servidor.",
+        "keyMissing": "La contraseña aún no se puede guardar de forma segura",
+        "keyMissingDescription": "Falta la clave INTEGRATION_ENCRYPTION_KEY en el servidor. Quien lo administra la crea una vez. Después podrá conectar el buzón aquí.",
+        "setUp": "Conectar un buzón",
+        "account": "Buzón",
+        "accountDescription": "Al guardar iniciamos sesión una vez para comprobar que todo es correcto.",
+        "provider": "Proveedor",
+        "otherProvider": "Otro proveedor",
+        "notes": {
+          "gmail": "Gmail necesita una contraseña de aplicación en lugar de la habitual. Créela en su cuenta de Google, en «Seguridad», con la verificación en dos pasos activada.",
+          "microsoft": "Desde finales de 2026 Microsoft desactiva por defecto el acceso con contraseña para el envío («SMTP AUTH») y más adelante lo eliminará. Si se rechaza el acceso, su administrador de Microsoft 365 debe activarlo primero. A largo plazo es más seguro otro proveedor."
+        },
+        "fromName": "Nombre del remitente",
+        "fromNameHint": "Así le ven sus clientes en su bandeja de entrada.",
+        "fromAddress": "Dirección de correo",
+        "host": "Servidor",
+        "port": "Puerto",
+        "username": "Nombre de usuario",
+        "usernameHint": "Déjelo vacío si es la dirección de correo.",
+        "password": "Contraseña del buzón",
+        "appPassword": "Contraseña de aplicación",
+        "passwordHint": "Se guarda cifrada y no se vuelve a mostrar.",
+        "passwordKept": "Guardada. Rellénela solo si ha cambiado.",
+        "save": "Comprobar y guardar",
+        "saved": "Buzón conectado",
+        "remove": "Desconectar el buzón",
+        "removeTitle": "¿Desconectar el buzón?",
+        "removeDescription": "No se enviarán más correos a los clientes."
+      },
+      "customerEmails": {
+        "title": "Correos a clientes",
+        "description": "Lo que reciben sus clientes, palabra por palabra.",
+        "allEmails": "Todos los correos",
+        "sent": {
+          "automatically": "Automáticos",
+          "byHand": "Enviados a mano"
+        },
+        "sendThis": "Enviar «{email}»",
+        "subject": "Asunto",
+        "subjectMissing": "Escriba un asunto.",
+        "message": "Texto del correo",
+        "toolbar": "Dar formato",
+        "insertPlaceholder": "Campo",
+        "addLink": "Enlace",
+        "linkRefused": "El enlace debe empezar por https://.",
+        "width": "Vista",
+        "computer": "Ordenador",
+        "phone": "Móvil",
+        "sendSample": "Enviarme una prueba",
+        "sampleSent": "Prueba enviada a {email}",
+        "languageNote": "Su texto se usa en las reservas en {language}. Los demás clientes reciben el texto estándar en su idioma.",
+        "reset": "Restablecer el texto estándar",
+        "resetTitle": "¿Restablecer el texto estándar?",
+        "resetText": "Se eliminará su texto de este correo.",
+        "saved": "Correo guardado",
+        "noDelivery": "Aún no sale ningún correo: no hay un buzón conectado.",
+        "setUpDelivery": "Configurar el correo",
+        "hiddenBlock": "{block}: oculto",
+        "showBlock": "Mostrar",
+        "hideBlock": "Ocultar {block}",
+        "moveUp": "Subir {block}",
+        "moveDown": "Bajar {block}",
+        "addText": "Añadir texto debajo",
+        "emptyBlock": "{block}: sin datos",
+        "placeholders": {
+          "name": "Nombre del cliente",
+          "number": "N.º de reserva",
+          "storeName": "Nombre de la tienda",
+          "start": "Recogida",
+          "end": "Devolución",
+          "total": "Total",
+          "deposit": "Fianza",
+          "amount": "Importe"
+        },
+        "blocks": {
+          "logo": "Logotipo",
+          "status": "Estado de la reserva",
+          "booking": "Resumen de la reserva",
+          "returned": "Estado de la devolución",
+          "amount": "Importe",
+          "documents": "Documentos",
+          "button": "Botón",
+          "contract": "Firma",
+          "legal": "Contrato y condiciones",
+          "shop": "Enlace a la tienda",
+          "contact": "Dirección"
+        },
+        "emails": {
+          "customer_request_received": {
+            "name": "Solicitud recibida",
+            "when": "En cuanto llega una solicitud."
+          },
+          "customer_request_accepted": {
+            "name": "Solicitud aceptada",
+            "when": "Cuando acepta una solicitud."
+          },
+          "customer_request_rejected": {
+            "name": "Rechazo",
+            "when": "Cuando rechaza una solicitud."
+          },
+          "customer_reservation_confirmed": {
+            "name": "Reserva confirmada",
+            "when": "Tras el pago o cuando crea una reserva usted mismo."
+          },
+          "customer_reminder_pickup": {
+            "name": "Recogida mañana",
+            "when": "Antes de la recogida. La antelación se ajusta en Notificaciones."
+          },
+          "customer_reminder_return": {
+            "name": "Devolución mañana",
+            "when": "Antes de la devolución. La antelación se ajusta en Notificaciones."
+          },
+          "customer_partial_return": {
+            "name": "Devolución parcial",
+            "when": "Cuando vuelve una parte del alquiler."
+          },
+          "customer_reservation_completed": {
+            "name": "Gracias",
+            "when": "Cuando todo ha vuelto y cierra la reserva."
+          },
+          "customer_reservation_cancelled": {
+            "name": "Reserva cancelada",
+            "when": "Cuando cancela una reserva."
+          },
+          "customer_quote_sent": {
+            "name": "Presupuesto",
+            "when": "Cuando envía un presupuesto."
+          },
+          "customer_payment_requested": {
+            "name": "Pago",
+            "when": "Cuando solicita un pago en línea."
+          },
+          "customer_deposit_authorization_requested": {
+            "name": "Fianza",
+            "when": "Cuando solicita una fianza con tarjeta."
+          },
+          "documents": {
+            "name": "Documentos",
+            "when": "Con el contrato, los informes y las facturas adjuntos."
+          }
+        },
+        "design": {
+          "title": "Aspecto de los correos",
+          "description": "Se aplica a todos los correos a clientes.",
+          "logo": "Logotipo",
+          "logoHelp": "Sin imagen propia se usa el logotipo de su tienda.",
+          "storeColor": "Usar el color de la tienda",
+          "font": "Fuente",
+          "fontSystem": "Estándar",
+          "footer": "Pie",
+          "footerPlaceholder": "Lun–vie 9–18 h, sáb 9–13 h",
+          "footerHelp": "El nombre, la dirección y el contacto de su tienda aparecen siempre debajo.",
+          "saved": "Aspecto guardado",
+          "button": "Aspecto"
+        }
       }
     },
     "commandPalette": {
@@ -8634,6 +8870,8 @@
       "menu": "Menú",
       "productsUnits": "Unidades y etiquetas",
       "settingsExtras": "Extras",
+      "settingsEmailDelivery": "Envío de correos",
+      "settingsEmails": "Correos a clientes",
       "invoices": "Facturas",
       "settingsPrinters": "Impresoras"
     },
@@ -9540,7 +9778,7 @@
       },
       "issue": {
         "title": "Crear factura",
-        "description": "Revisa los datos. Una factura emitida ya no se puede modificar, solo anular. No se envía nada automáticamente al cliente.",
+        "description": "Revisa los datos. Una factura emitida ya no se puede modificar, solo anular.",
         "missing": "La factura aún no se puede crear:",
         "customer": "Cliente",
         "period": "Periodo de servicio",
@@ -12282,6 +12520,27 @@
     "identityCheckNotConfirmed": "Solo es posible en una reserva confirmada, antes de la entrega.",
     "unitHuExpired": "La inspección técnica (HU) de una unidad asignada ha caducado.",
     "extraNotAvailable": "«{name}» ya no encaja con esta reserva. Revise sus extras.",
+    "emailDeliveryNotEditable": "El envío de correos se configura en el servidor.",
+    "emailDeliveryPasswordRequired": "Introduzca la contraseña del buzón.",
+    "emailDelivery": {
+      "auth": "Acceso rechazado. Compruebe la dirección y la contraseña.",
+      "host": "No se encontró este servidor. Compruebe el nombre.",
+      "connection": "El servidor no responde. Compruebe servidor y puerto o inténtelo más tarde.",
+      "tls": "No es posible una conexión segura. Compruebe el puerto (normalmente 465 o 587).",
+      "sender": "El proveedor no acepta esta dirección de remitente.",
+      "unknown": "No ha funcionado. Compruebe los datos e inténtelo de nuevo.",
+      "tooManyTries": "Demasiados intentos. Espere diez minutos."
+    },
+    "documentEmail": {
+      "notConfigured": "Aún no hay ningún buzón conectado. Hágalo en Ajustes > Envío de correos.",
+      "documentGone": "Un documento elegido ya no existe. Vuelva a elegir.",
+      "tooLarge": "Los documentos superan juntos 8 MB. Repártalos en dos correos.",
+      "alreadySending": "Este correo se está enviando.",
+      "failed": "El correo no se envió. Inténtelo de nuevo.",
+      "tooMany": "Demasiados correos en poco tiempo. Inténtelo más tarde."
+    },
+    "sampleEmailNotSent": "La prueba no se envió. Inténtelo de nuevo.",
+    "sampleEmailTooMany": "Demasiadas pruebas en poco tiempo. Inténtelo más tarde.",
     "printDocumentInvalid": "El documento es demasiado grande para imprimirlo.",
     "printerNotChosen": "Elige primero una impresora en los ajustes.",
     "printerNotFound": "Esta impresora ya no existe."
@@ -12896,7 +13155,8 @@
             "reservation_cancelled": "reserva cancelada",
             "quote_sent": "presupuesto",
             "booking_confirmed": "reserva confirmada",
-            "reservation_modified": "reserva modificada"
+            "reservation_modified": "reserva modificada",
+            "reservation_completed": "gracias"
           }
         }
       }

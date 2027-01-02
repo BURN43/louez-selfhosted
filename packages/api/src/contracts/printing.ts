@@ -1,24 +1,11 @@
+import { PRINT_DOCUMENTS, type PrintDocumentType } from "@louez/types";
 import { z } from "zod";
 
 import { apiError } from "../platform/errors";
 
 /** Printing without a dialog, on a computer of the store that runs the print client. */
 
-/**
- * Every document the store prints, in the order the settings list them. A new
- * one is an entry here, its name in the messages (`printing.documents`) and its
- * PDF in apps/web lib/api/printing-port.ts.
- */
-export const PRINT_DOCUMENTS = {
-  unit_label: "label",
-  /** Its cancellation, correction and deposit statement too. */
-  invoice: "a4",
-  rental_contract: "a4",
-  handover_protocol: "a4",
-  return_protocol: "a4",
-  incident_report: "a4",
-} as const satisfies Record<string, "label" | "a4">;
-export type PrintDocumentType = keyof typeof PRINT_DOCUMENTS;
+export { PRINT_DOCUMENTS, type PrintDocumentType };
 export const PRINT_DOCUMENT_TYPES = Object.keys(PRINT_DOCUMENTS) as PrintDocumentType[];
 export const A4_DOCUMENT_TYPES = PRINT_DOCUMENT_TYPES.filter(
   (type) => PRINT_DOCUMENTS[type] === "a4",

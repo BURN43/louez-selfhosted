@@ -18,6 +18,8 @@ import { dashboardInspectionsRouter } from "./inspections";
 import { dashboardIntegrationsRouter } from "./integrations";
 import { dashboardJobsRouter } from "./jobs";
 import { dashboardMarketplaceRouter } from "./marketplace";
+import { dashboardCustomerEmailsRouter } from "./customer-emails";
+import { dashboardEmailDeliveryRouter } from "./email-delivery";
 import { dashboardNotificationsRouter } from "./notifications";
 import { dashboardOnboardingRouter } from "./onboarding";
 import { dashboardOnlineStoreRouter } from "./online-store";
@@ -28,6 +30,7 @@ import { dashboardProductsRouter } from "./products";
 import { dashboardPurchaseInvoicesRouter } from "./purchase-invoices";
 import { dashboardPromoCodesRouter } from "./promo-codes";
 import { dashboardReferralRouter } from "./referral";
+import { dashboardReservationDocumentsRouter } from "./reservation-documents";
 import { dashboardReservationDetailsRouter } from "./reservation-details";
 import { dashboardReservationsRouter } from "./reservations";
 import { dashboardReviewBoosterRouter } from "./review-booster";
@@ -85,6 +88,7 @@ export const dashboardRouter = {
   promoCodes: dashboardPromoCodesRouter,
   reservations: dashboardReservationsRouter,
   reservationDetails: dashboardReservationDetailsRouter,
+  reservationDocuments: dashboardReservationDocumentsRouter,
   reviewBooster: dashboardReviewBoosterRouter,
   search: dashboardSearchRouter,
   settings: dashboardSettingsRouter,
@@ -102,6 +106,8 @@ export const dashboardRouter = {
   printing: dashboardPrintingRouter,
   products: dashboardProductsRouter,
   purchaseInvoices: dashboardPurchaseInvoicesRouter,
+  customerEmails: dashboardCustomerEmailsRouter,
+  emailDelivery: dashboardEmailDeliveryRouter,
   notifications: dashboardNotificationsRouter,
   referral: dashboardReferralRouter,
 };

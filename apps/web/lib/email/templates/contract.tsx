@@ -1,3 +1,4 @@
+import type { EmailDesign } from "@louez/types";
 import { BaseLayout } from "./base-layout";
 import { CtaButton, EmailHeading, EmailText, Signature, StoreNote } from "./components";
 import { getEmailTranslations, type EmailLocale } from "../i18n";
@@ -5,6 +6,7 @@ import { getEmailTranslations, type EmailLocale } from "../i18n";
 interface ContractEmailProps {
   storeName: string;
   logoUrl?: string | null;
+  design?: EmailDesign | null;
   primaryColor?: string;
   storeEmail?: string | null;
   storePhone?: string | null;
@@ -22,6 +24,7 @@ interface ContractEmailProps {
 export function ContractEmail({
   storeName,
   logoUrl,
+  design,
   primaryColor,
   storeEmail,
   storePhone,
@@ -42,6 +45,7 @@ export function ContractEmail({
       preview={messages.subject.replace("{number}", reservationNumber)}
       storeName={storeName}
       logoUrl={logoUrl}
+      design={design}
       primaryColor={primaryColor}
       storeEmail={storeEmail}
       storePhone={storePhone}

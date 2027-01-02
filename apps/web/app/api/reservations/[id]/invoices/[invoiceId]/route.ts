@@ -39,8 +39,9 @@ export async function GET(
     .limit(1);
   if (!invoice) return new Response("Invoice not found", { status: 404 });
 
+  const { searchParams } = new URL(request.url);
   // The electronic invoice alone; a German PDF carries the same XML inside.
-  if (new URL(request.url).searchParams.get("format") === "xml") {
+  if (searchParams.get("format") === "xml") {
     const { xml } = invoice.snapshot;
     if (typeof xml !== "string") return new Response("Invoice XML not found", { status: 404 });
     const fileName = invoice.fileName.replace(/\.pdf$/, ".xml").replace(/[^a-zA-Z0-9._-]/g, "-");
@@ -52,5 +53,5 @@ export async function GET(
       },
     });
   }
-  return buildPdfResponse(invoice.fileUrl, invoice.fileName);
+  return buildPdfResponse(invoice.fileUrl, invoice.fileName, searchParams.has("inline"));
 }

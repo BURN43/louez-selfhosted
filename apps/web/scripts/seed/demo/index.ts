@@ -540,6 +540,7 @@ function buildCustomerNotificationSettings(): CustomerNotificationSettings {
     customer_quote_sent: emailOnly,
     customer_quote_accepted: emailOnly,
     customer_partial_return: emailOnly,
+    customer_reservation_completed: { enabled: true, email: false, sms: false },
     templates: {
       customer_reminder_pickup: {
         smsMessage:

@@ -1119,7 +1119,12 @@ export const statusChangeSchema = z.object({
    */
   messagesNotSent: z.array(
     z.object({
-      message: z.enum(["request_accepted", "request_rejected", "reservation_cancelled"]),
+      message: z.enum([
+        "request_accepted",
+        "request_rejected",
+        "reservation_cancelled",
+        "reservation_completed",
+      ]),
       channel: z.enum(["email", "sms"]),
       reason: z.enum(["email_not_configured", "sms_not_configured"]),
     }),

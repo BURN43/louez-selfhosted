@@ -4940,7 +4940,7 @@ export const manifest: Manifest = {
       "method": "GET",
       "path": "/settings/customer-notifications",
       "summary": "Get Customer Notifications",
-      "description": "Lists the messages the store's customers get (`events`), each with whether it is sent (`enabled`), by e-mail and by SMS, and whether SMS is offered for it (`smsOffered`): customer_request_received, customer_request_accepted, customer_request_rejected, customer_reservation_confirmed, customer_reservation_cancelled, customer_reminder_pickup, customer_reminder_return, customer_payment_requested, customer_deposit_authorization_requested, customer_quote_sent, customer_quote_accepted, and customer_partial_return (the receipt of a partial return, by e-mail only). `links.dashboard` is the page of these settings in the Louez dashboard.",
+      "description": "Lists the messages the store's customers get (`events`), each with whether it is sent (`enabled`), by e-mail and by SMS, and whether SMS is offered for it (`smsOffered`): customer_request_received, customer_request_accepted, customer_request_rejected, customer_reservation_confirmed, customer_reservation_cancelled, customer_reminder_pickup, customer_reminder_return, customer_payment_requested, customer_deposit_authorization_requested, customer_quote_sent, customer_quote_accepted, customer_partial_return (the receipt of a partial return, by e-mail only), and customer_reservation_completed (the thanks once everything is back, by e-mail only). `links.dashboard` is the page of these settings in the Louez dashboard.",
       "pathParams": [],
       "query": [],
       "body": null,
@@ -4954,7 +4954,7 @@ export const manifest: Manifest = {
       "method": "PATCH",
       "path": "/settings/customer-notifications/{eventType}",
       "summary": "Update Customer Notification",
-      "description": "Turns one message the store's customers get on or off, on one `channel` (`email` or `sms`), with `enabled`. `eventType` is one of customer_request_received, customer_request_accepted, customer_request_rejected, customer_reservation_confirmed, customer_reservation_cancelled, customer_reminder_pickup, customer_reminder_return, customer_payment_requested, customer_deposit_authorization_requested, customer_quote_sent, customer_quote_accepted, and customer_partial_return (the receipt of a partial return, by e-mail only). Turning a channel on also turns the message on. Turning SMS on for a message sent by e-mail only is refused with 400. Returns every message's setting, as `GET /settings/customer-notifications` does, and `links.dashboard`.",
+      "description": "Turns one message the store's customers get on or off, on one `channel` (`email` or `sms`), with `enabled`. `eventType` is one of customer_request_received, customer_request_accepted, customer_request_rejected, customer_reservation_confirmed, customer_reservation_cancelled, customer_reminder_pickup, customer_reminder_return, customer_payment_requested, customer_deposit_authorization_requested, customer_quote_sent, customer_quote_accepted, customer_partial_return (the receipt of a partial return, by e-mail only), and customer_reservation_completed (the thanks once everything is back, by e-mail only). Turning a channel on also turns the message on. Turning SMS on for a message sent by e-mail only is refused with 400. Returns every message's setting, as `GET /settings/customer-notifications` does, and `links.dashboard`.",
       "pathParams": [
         {
           "name": "eventType",
@@ -4968,6 +4968,7 @@ export const manifest: Manifest = {
             "customer_reservation_cancelled",
             "customer_reminder_pickup",
             "customer_reminder_return",
+            "customer_reservation_completed",
             "customer_payment_requested",
             "customer_deposit_authorization_requested",
             "customer_quote_sent",

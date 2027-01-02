@@ -82,6 +82,7 @@ async function brandingFileNames(tx: Transaction, storeId: string) {
       darkLogoUrl: stores.darkLogoUrl,
       faviconUrl: stores.faviconUrl,
       theme: stores.theme,
+      emailSettings: stores.emailSettings,
     })
     .from(stores)
     .where(eq(stores.id, storeId));
@@ -92,6 +93,7 @@ async function brandingFileNames(tx: Transaction, storeId: string) {
     store.faviconUrl,
     ...(store.theme?.heroImages ?? []),
     store.theme?.shareImageUrl,
+    store.emailSettings?.design?.logoUrl,
   ].map(getImageKeyFromUrl);
 }
 

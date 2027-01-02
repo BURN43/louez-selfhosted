@@ -2,9 +2,9 @@
 
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { useTransition } from "react";
+import { useState, useTransition } from "react";
 import { useMutation } from "@tanstack/react-query";
-import { Download, RefreshCw } from "lucide-react";
+import { RefreshCw } from "lucide-react";
 
 import { Badge, Button, Tooltip, TooltipContent, TooltipTrigger, toastManager } from "@louez/ui";
 import { cn, formatCurrency } from "@louez/utils";
@@ -13,9 +13,10 @@ import { useFormatLocale } from "@/hooks/use-format-locale";
 import { germanDocumentType } from "@/lib/invoicing/german-document";
 import { reservationsMutations } from "@/lib/queries/reservations.queries";
 
-import { CancelInvoiceButton } from "./cancel-invoice-button";
-import { CorrectInvoiceButton } from "./correct-invoice-dialog";
-import { IN_CARD_BUTTON } from "./split-action";
+import { CancelInvoiceDialog } from "./cancel-invoice-dialog";
+import { CorrectInvoiceDialog } from "./correct-invoice-dialog";
+import { DocumentActions } from "./document-actions";
+import type { SplitActionChoice } from "./split-action";
 
 type TransmissionStatus =
   | "not_applicable"
@@ -59,6 +60,8 @@ export const InvoiceDocumentRow = ({
   canRecheck = true,
   german = false,
   isCancelled = false,
+  onSend,
+  sendLabel,
 }: {
   reservationId: string;
   invoice: ReservationInvoiceDocument;
@@ -69,6 +72,9 @@ export const InvoiceDocumentRow = ({
   /** Issued the German way: sent to no platform, corrected and cancelled by documents of their own. */
   german?: boolean;
   isCancelled?: boolean;
+  /** E-mails it to the customer; absent for who may not. */
+  onSend?: () => void;
+  sendLabel?: string;
 }) => {
   const t = useTranslations("dashboard.reservations.invoiceDocuments");
   const locale = useLocale();
@@ -79,6 +85,28 @@ export const InvoiceDocumentRow = ({
   const { mutate, isPending } = useMutation(reservationsMutations.recheckInvoiceTransmission());
   const lowers = german && invoice.type === "credit_note";
   const isRechecking = isPending || isRefreshing;
+  const tInvoices = useTranslations("dashboard.invoices");
+  const [dialog, setDialog] = useState<"correct" | "cancel" | null>(null);
+  const changes = german && !lowers && !isCancelled && !readOnly && canRecheck;
+  const href = `/api/reservations/${reservationId}/invoices/${invoice.id}`;
+  const download = () => window.location.assign(href);
+  const choices: SplitActionChoice[] = [
+    ...(onSend ? [{ id: "invoice-download", label: t("download"), onSelect: download }] : []),
+    ...(changes
+      ? [
+          {
+            id: "invoice-correct",
+            label: tInvoices("correct.action"),
+            onSelect: () => setDialog("correct"),
+          },
+          {
+            id: "invoice-cancel",
+            label: tInvoices("cancel.action"),
+            onSelect: () => setDialog("cancel"),
+          },
+        ]
+      : []),
+  ];
 
   const recheck = () =>
     mutate(
@@ -119,7 +147,12 @@ export const InvoiceDocumentRow = ({
           </span>
         </span>
       </span>
-      <span className={cn("flex items-center gap-xs", german ? "flex-wrap gap-y-l" : "shrink-0")}>
+      <span
+        className={cn(
+          "ms-auto flex items-center gap-xs",
+          german ? "flex-wrap gap-y-l" : "shrink-0",
+        )}
+      >
         {isCancelled ? <Badge variant="expired">{t("cancelled")}</Badge> : null}
         {german ? null : (
           <Badge variant={TRANSMISSION_BADGE_VARIANTS[invoice.transmissionStatus]}>
@@ -145,35 +178,34 @@ export const InvoiceDocumentRow = ({
             <TooltipContent>{t("recheck")}</TooltipContent>
           </Tooltip>
         ) : null}
-        <Button
-          size="sm"
-          variant="outline"
-          className={IN_CARD_BUTTON}
-          data-attr="reservation-detail.invoice-download"
+        <DocumentActions
+          dataAttr={onSend ? "invoice-send" : "invoice-download"}
+          name={invoice.number}
+          onMain={onSend ?? download}
+          print={{ key: `invoice:${invoice.id}`, href }}
+          more={choices}
           disabled={readOnly}
-          render={
-            readOnly ? undefined : (
-              <a
-                href={`/api/reservations/${reservationId}/invoices/${invoice.id}`}
-                aria-label={t("downloadNamed", { number: invoice.number })}
-              />
-            )
-          }
         >
-          <Download data-slot="icon" />
-          {t("download")}
-        </Button>
-        {german && !lowers && !isCancelled && !readOnly && canRecheck ? (
-          <>
-            <CorrectInvoiceButton invoiceId={invoice.id} number={invoice.number} />
-            <CancelInvoiceButton
-              reservationId={reservationId}
-              invoiceId={invoice.id}
-              number={invoice.number}
-            />
-          </>
-        ) : null}
+          {onSend ? sendLabel : t("download")}
+        </DocumentActions>
       </span>
+      {changes ? (
+        <>
+          <CorrectInvoiceDialog
+            invoiceId={invoice.id}
+            number={invoice.number}
+            open={dialog === "correct"}
+            onOpenChange={(open) => setDialog(open ? "correct" : null)}
+          />
+          <CancelInvoiceDialog
+            reservationId={reservationId}
+            invoiceId={invoice.id}
+            number={invoice.number}
+            open={dialog === "cancel"}
+            onOpenChange={(open) => setDialog(open ? "cancel" : null)}
+          />
+        </>
+      ) : null}
     </li>
   );
 };

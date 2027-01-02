@@ -160,7 +160,11 @@ export const updateCustomerNotificationTemplate = async ({
       ...currentSettings,
       templates: {
         ...currentSettings.templates,
-        [input.eventType]: input.template,
+        // The e-mail itself is edited on its own page: its text stays.
+        [input.eventType]: {
+          ...input.template,
+          email: currentSettings.templates?.[input.eventType]?.email,
+        },
       },
     };
 

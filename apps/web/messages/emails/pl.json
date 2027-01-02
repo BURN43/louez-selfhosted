@@ -476,5 +476,26 @@
     "expired": "wygasło, było ważne do {date}",
     "cta": "Zobacz egzemplarze",
     "footer": "Po przeglądzie wpisz nową datę przy egzemplarzu."
+  },
+  "deliveryTest": {
+    "subject": "E-mail testowy: wysyłka działa",
+    "title": "Wysyłka działa",
+    "body": "Ten e-mail testowy dotarł. E-maile do klientów idą tą samą drogą."
+  },
+  "documents": {
+    "subject": "Dokumenty do rezerwacji {number}",
+    "title": "Twoje dokumenty",
+    "body": "W załączniku znajdziesz dokumenty w PDF. W razie pytań odpowiedz na tę wiadomość.",
+    "types": {
+      "contract": "Umowa najmu",
+      "departure_inspection": "Protokół wydania",
+      "return_inspection": "Protokół zwrotu",
+      "invoice": "Faktura",
+      "credit_note": "Korekta faktury",
+      "deposit_statement": "Rozliczenie kaucji",
+      "supplement": "Dopłata",
+      "correction": "Korekta faktury",
+      "cancellation": "Faktura anulująca"
+    }
   }
 }

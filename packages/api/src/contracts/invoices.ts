@@ -4,7 +4,11 @@ import { apiError } from "../platform/errors";
 
 /** The invoices the store issues for its reservations, and the ones it receives. */
 
-export const generateReservationInvoiceInput = z.object({ reservationId: z.string().length(21) });
+export const generateReservationInvoiceInput = z.object({
+  reservationId: z.string().length(21),
+  /** E-mails the invoices issued now to the customer, or not; absent, the store's setting decides. */
+  sendToCustomer: z.boolean().optional(),
+});
 /** How many of the reservation's payments got their invoice now. */
 export const generateReservationInvoiceOutput = z.object({ generatedCount: z.number().int() });
 

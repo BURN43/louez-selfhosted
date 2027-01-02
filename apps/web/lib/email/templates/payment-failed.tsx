@@ -1,3 +1,4 @@
+import type { EmailDesign } from "@louez/types";
 import { BaseLayout } from "./base-layout";
 import { CtaButton, EmailHeading, EmailText, FooterNote } from "./components";
 import { getEmailTranslations, getCurrencyFormatter, type EmailLocale } from "../i18n";
@@ -5,6 +6,7 @@ import { getEmailTranslations, getCurrencyFormatter, type EmailLocale } from "..
 interface PaymentFailedEmailProps {
   storeName: string;
   logoUrl?: string | null;
+  design?: EmailDesign | null;
   primaryColor?: string;
   storeAddress?: string | null;
   storeEmail?: string | null;
@@ -21,6 +23,7 @@ interface PaymentFailedEmailProps {
 export function PaymentFailedEmail({
   storeName,
   logoUrl,
+  design,
   primaryColor,
   storeAddress,
   storeEmail,
@@ -44,6 +47,7 @@ export function PaymentFailedEmail({
       preview={messages.subject.replace("{number}", reservationNumber)}
       storeName={storeName}
       logoUrl={logoUrl}
+      design={design}
       primaryColor={primaryColor}
       storeEmail={storeEmail}
       storePhone={storePhone}

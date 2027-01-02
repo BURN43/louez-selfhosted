@@ -47,6 +47,7 @@ import type { Credential, Transport } from "../platform/actor";
 import { raiseConfirmation, type ConfirmationRefusal } from "../platform/confirmation";
 import { sha256, stableStringify } from "../platform/hash";
 import { amendEffectPayload, enqueueEffects, supersedeEffects } from "../platform/effects";
+import { enqueueDocumentEmail } from "./document-auto-send";
 import { enqueueRentalSessionsExpiry } from "./rental-sessions";
 import type { ApiEvent, ApiEventStore, ApiPorts } from "../platform/ports";
 import type { ApprovalPresentation } from "./approval-display";
@@ -79,7 +80,7 @@ import {
  * A reservation status change the store asks for, from the dashboard's
  * status menu and cancel button, the API and agents: the transaction, its
  * confirmation, and its effects. The customer is told of an acceptance, a
- * rejection and a cancellation, on the channels the store's customer
+ * rejection, a cancellation and a completion, on the channels the store's customer
  * notification settings give each; a cancellation the customer makes from
  * the online store never comes here.
  *
@@ -407,6 +408,7 @@ function customerMessageOf(
   if (takesStock(from, to)) return "request_accepted";
   if (to === "rejected") return "request_rejected";
   if (to === "cancelled") return "reservation_cancelled";
+  if (to === "completed") return "reservation_completed";
   return null;
 }
 
@@ -438,6 +440,7 @@ const CHANNEL_NAMES = { email: "e-mail", sms: "SMS" } as const;
 const MESSAGE_NAMES: Record<CustomerStatusMessage, string> = {
   request_accepted: "request accepted",
   request_rejected: "request rejected",
+  reservation_completed: "thanks for the rental",
   reservation_cancelled: "reservation cancelled",
 };
 
@@ -836,6 +839,18 @@ export async function changeStoreReservationStatus(
             messages: [...preview.messages, ...(preview.messagesNotSent ?? [])],
           }),
         );
+        // Picked up with a report nobody signed: the signed contract waits for it no longer.
+        if (change.to === "ongoing" && !pickedUpUnsigned && !catchUp) {
+          effectIds.push(
+            ...(await enqueueDocumentEmail(tx, {
+              storeId,
+              reservationId: id,
+              customerId: locked.customerId,
+              types: ["contract"],
+              documentId: null,
+            })),
+          );
+        }
         // A rental withdrawn owes nothing more: its open sessions are expired.
         const sessionEffectIds = isFeeVoidingReservationStatus(change.to)
           ? await enqueueRentalSessionsExpiry(tx, storeId, id)

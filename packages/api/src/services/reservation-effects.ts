@@ -61,13 +61,15 @@ type CustomerNotification = ApiEffectPayloads["reservation.customerMessage"]["no
 export type CustomerStatusMessage =
   | "request_accepted"
   | "request_rejected"
-  | "reservation_cancelled";
+  | "reservation_cancelled"
+  | "reservation_completed";
 
 /** The customer notification event of each message, as the store's settings name it. */
 export const CUSTOMER_STATUS_NOTIFICATION: Record<CustomerStatusMessage, CustomerNotification> = {
   request_accepted: "customer_request_accepted",
   request_rejected: "customer_request_rejected",
   reservation_cancelled: "customer_reservation_cancelled",
+  reservation_completed: "customer_reservation_completed",
 };
 
 /**

@@ -1,7 +1,12 @@
 import { render } from "@react-email/render";
+import type { ReactElement } from "react";
+
 import type {
   CustomerNotificationTemplate,
   CustomerTemplateNotificationEventType,
+  EmailCustomContent,
+  EmailDesign,
+  EmailTemplateKey,
 } from "@louez/types";
 
 import {
@@ -9,24 +14,26 @@ import {
   type LegacyCustomerEmailSettings,
 } from "@/lib/notifications/util.customer-email-content";
 
-import {
-  composeReminderPickupEmail,
-  composeReminderReturnEmail,
-  type ComposeStore,
-  type ComposedEmail,
-} from "./compose";
+import type { ComposeStore, ComposedEmail } from "./compose";
 import { getEmailTranslations, type EmailLocale } from "./i18n";
+import { emailColorOf, emailDesignOf } from "./look";
 import type { EmailItem } from "./templates/components";
-import { DEFAULT_PRIMARY_COLOR } from "./templates/components/theme";
+import { customerEmailSubject, type CustomerEmailProps } from "./templates/customer-email";
 import { DepositAuthorizationRequestEmail } from "./templates/deposit-authorization-request";
+import { PartialReturnEmail } from "./templates/partial-return";
 import { PaymentRequestEmail } from "./templates/payment-request";
 import { QuoteSentEmail } from "./templates/quote-sent";
+import { ReminderPickupEmail } from "./templates/reminder-pickup";
+import { ReminderReturnEmail } from "./templates/reminder-return";
 import { RequestAcceptedEmail } from "./templates/request-accepted";
 import { RequestReceivedEmail } from "./templates/request-received";
 import { RequestRejectedEmail } from "./templates/request-rejected";
 import { ReservationCancelledEmail } from "./templates/reservation-cancelled";
+import { ReservationCompletedEmail } from "./templates/reservation-completed";
 import { ReservationConfirmationEmail } from "./templates/reservation-confirmation";
+import { ReservationDocumentsEmail } from "./templates/reservation-documents";
 import { ThankYouReviewEmail } from "./templates/thank-you-review";
+import { toReservationEmailPlacesSource } from "./util.reservation-email-details";
 
 /** An event whose email the store can preview while it edits its template. */
 export type CustomerNotificationPreviewEvent =
@@ -39,10 +46,10 @@ export interface CustomerNotificationPreviewInput {
   store: ComposeStore & {
     /** Resolved by the caller (`resolveEmailLogo(…, { preview: true })`). */
     logoUrl: string | null;
-    emailSettings?: LegacyCustomerEmailSettings | null;
+    emailSettings?: (LegacyCustomerEmailSettings & { design?: EmailDesign }) | null;
   };
   /** The template being edited, saved or not; none falls back as the send does. */
-  template?: Pick<CustomerNotificationTemplate, "subject" | "emailMessage">;
+  template?: Pick<CustomerNotificationTemplate, "subject" | "emailMessage" | "email">;
   /** The lines the sample reservation lists: a few of the store's own products. */
   items: EmailItem[];
   locale: EmailLocale;
@@ -65,6 +72,127 @@ const samplePeriod = (now: Date) => {
   };
 };
 
+interface SampleEmailParams {
+  store: CustomerNotificationPreviewInput["store"];
+  content: EmailCustomContent | undefined;
+  items: EmailItem[];
+  locale: EmailLocale;
+  now?: Date;
+}
+
+const sampleProps = ({ store, locale }: Pick<SampleEmailParams, "store" | "locale">) => ({
+  storeName: store.name,
+  logoUrl: store.logoUrl,
+  primaryColor: emailColorOf(store),
+  design: emailDesignOf(store),
+  storeAddress: store.address,
+  storeEmail: store.email,
+  storePhone: store.phone,
+  storeTimezone: store.settings?.timezone,
+  storeCountry: store.settings?.country,
+  customerFirstName: SAMPLE_CUSTOMER.firstName,
+  reservationNumber: SAMPLE_NUMBER,
+  locale,
+});
+
+/**
+ * One of the e-mails the store edits, for a sample reservation of its own
+ * products. Its props hold what the editor draws: the values of the
+ * placeholders and the blocks.
+ */
+export const sampleCustomerEmail = (
+  key: EmailTemplateKey,
+  { store, content, items, locale, now = new Date() }: SampleEmailParams,
+): ReactElement<CustomerEmailProps> => {
+  const { startDate, endDate } = samplePeriod(now);
+  const currency = store.settings?.currency || "EUR";
+  const total = items.reduce((sum, item) => sum + item.totalPrice, 0);
+  const shared = { ...sampleProps({ store, locale }), customContent: content };
+  const period = { startDate, endDate };
+  const priced = { items, subtotal: total, total, currency };
+  // The sample is picked up and brought back at the store, at its address.
+  const atStore = toReservationEmailPlacesSource({ placesRecorded: true });
+
+  switch (key) {
+    case "customer_request_received":
+      return RequestReceivedEmail({ ...shared, ...period });
+    case "customer_request_accepted":
+      return RequestAcceptedEmail({
+        ...shared,
+        ...period,
+        ...priced,
+        reservationUrl: SAMPLE_URL,
+        contractUrl: SAMPLE_URL,
+      });
+    case "customer_request_rejected":
+      return RequestRejectedEmail(shared);
+    case "customer_reservation_confirmed":
+      return ReservationConfirmationEmail({
+        ...shared,
+        ...period,
+        ...priced,
+        items: items.map((item) => ({ ...item, unitPrice: item.totalPrice / item.quantity })),
+        reservationUrl: SAMPLE_URL,
+        contractSignatureUrl: SAMPLE_URL,
+      });
+    case "customer_reservation_cancelled":
+      return ReservationCancelledEmail({
+        ...shared,
+        ...period,
+        items,
+        storefrontUrl: SAMPLE_URL,
+      });
+    case "customer_reservation_completed":
+      return ReservationCompletedEmail({ ...shared, ...period, storefrontUrl: SAMPLE_URL });
+    case "customer_reminder_pickup":
+      return ReminderPickupEmail({
+        ...shared,
+        ...atStore,
+        startDate,
+        reservationUrl: SAMPLE_URL,
+        contractSignatureUrl: SAMPLE_URL,
+      });
+    case "customer_reminder_return":
+      return ReminderReturnEmail({ ...shared, ...atStore, endDate });
+    case "customer_partial_return":
+      return PartialReturnEmail({
+        ...shared,
+        endDate,
+        returnedAt: now,
+        returned: items.slice(0, 1),
+        stillOut: items.slice(1),
+        depositHeld: false,
+      });
+    case "customer_payment_requested":
+      // What the payment is for comes with each request; the sample names none.
+      return PaymentRequestEmail({
+        ...shared,
+        amount: total,
+        description: "",
+        paymentUrl: SAMPLE_URL,
+        currency,
+      });
+    case "customer_deposit_authorization_requested":
+      return DepositAuthorizationRequestEmail({
+        ...shared,
+        depositAmount: total,
+        authorizationUrl: SAMPLE_URL,
+        currency,
+      });
+    case "customer_quote_sent":
+      return QuoteSentEmail({ ...shared, ...period, ...priced, reservationUrl: SAMPLE_URL });
+    case "documents":
+      return ReservationDocumentsEmail({
+        ...shared,
+        reservationUrl: SAMPLE_URL,
+        documents: [
+          { key: "contract", name: "contract", number: null },
+          { key: "invoice", name: "invoice", number: null },
+        ],
+      });
+  }
+};
+
 /**
  * The email a customer notification event sends, composed as its send
  * composes it (`dispatchCustomerNotification` → `lib/email/send.ts`), with
@@ -83,176 +211,35 @@ export function composeCustomerNotificationPreview({
   locale,
   now = new Date(),
 }: CustomerNotificationPreviewInput): ComposedEmail {
-  const t = getEmailTranslations(locale);
-  const { startDate, endDate } = samplePeriod(now);
-  const currency = store.settings?.currency || "EUR";
-  const total = items.reduce((sum, item) => sum + item.totalPrice, 0);
-  const amounts = { subtotal: total, total };
-  const withNumber = (subject: string) => subject.replaceAll("{number}", SAMPLE_NUMBER);
-  const fromStore = (subject: string) => `${withNumber(subject)} - ${store.name}`;
-
-  const shared = {
-    storeName: store.name,
-    logoUrl: store.logoUrl,
-    primaryColor: store.theme?.primaryColor || DEFAULT_PRIMARY_COLOR,
-    storeAddress: store.address,
-    storeEmail: store.email,
-    storePhone: store.phone,
-    storeTimezone: store.settings?.timezone,
-    storeCountry: store.settings?.country,
-    customerFirstName: SAMPLE_CUSTOMER.firstName,
-    reservationNumber: SAMPLE_NUMBER,
-    locale,
-  };
-
   if (eventType === "thank_you_review") {
     // As lib/review-booster/automation.ts sends it: the template's subject and message.
     const review = template && { subject: template.subject, message: template.emailMessage };
+    const withNumber = (subject: string) => subject.replaceAll("{number}", SAMPLE_NUMBER);
     return {
-      subject: review?.subject ? withNumber(review.subject) : fromStore(t.thankYouReview.subject),
+      subject: review?.subject
+        ? withNumber(review.subject)
+        : `${withNumber(getEmailTranslations(locale).thankYouReview.subject)} - ${store.name}`,
       element: ThankYouReviewEmail({
-        ...shared,
-        startDate,
-        endDate,
+        ...sampleProps({ store, locale }),
+        ...samplePeriod(now),
         reviewUrl: SAMPLE_URL,
         customContent: review,
       }),
     };
   }
 
-  const content = mergeTemplateWithLegacy(eventType, template, store.emailSettings);
-  const customSubject = (fallback: string) =>
-    content?.subject ? withNumber(content.subject) : fromStore(fallback);
-
-  switch (eventType) {
-    case "customer_request_received":
-      return {
-        subject: customSubject(t.requestReceived.subject),
-        element: RequestReceivedEmail({ ...shared, startDate, endDate, customContent: content }),
-      };
-
+  const element = sampleCustomerEmail(
     // A quote accepted takes the request-accepted email, with its own content.
-    case "customer_request_accepted":
-    case "customer_quote_accepted":
-      return {
-        subject: customSubject(t.requestAccepted.subject),
-        element: RequestAcceptedEmail({
-          ...shared,
-          startDate,
-          endDate,
-          items,
-          ...amounts,
-          reservationUrl: SAMPLE_URL,
-          contractUrl: SAMPLE_URL,
-          customContent: content,
-          currency,
-        }),
-      };
-
-    case "customer_request_rejected":
-      return {
-        subject: customSubject(t.requestRejected.subject),
-        element: RequestRejectedEmail({ ...shared, customContent: content }),
-      };
-
-    case "customer_reservation_confirmed":
-      return {
-        subject: customSubject(t.confirmReservation.subject),
-        element: ReservationConfirmationEmail({
-          ...shared,
-          startDate,
-          endDate,
-          items: items.map((item) => ({ ...item, unitPrice: item.totalPrice / item.quantity })),
-          ...amounts,
-          reservationUrl: SAMPLE_URL,
-          customContent: content,
-          currency,
-        }),
-      };
-
-    case "customer_reservation_cancelled":
-      return {
-        subject: customSubject(t.reservationCancelled.subject),
-        element: ReservationCancelledEmail({
-          ...shared,
-          startDate,
-          endDate,
-          items,
-          customContent: content,
-        }),
-      };
-
-    case "customer_reminder_pickup":
-    case "customer_reminder_return": {
-      // The send hands the content in through the store's email settings, as here.
-      const pickup = eventType === "customer_reminder_pickup";
-      const composeStore: ComposeStore = {
-        ...store,
-        emailSettings: pickup
-          ? { pickupReminderContent: content }
-          : { returnReminderContent: content },
-      };
-      const composeArgs = {
-        store: composeStore,
-        customer: SAMPLE_CUSTOMER,
-        locale,
-        logoUrl: store.logoUrl,
-      };
-      return pickup
-        ? composeReminderPickupEmail({
-            ...composeArgs,
-            // The sample is picked up and brought back at the store, at its address.
-            reservation: { number: SAMPLE_NUMBER, startDate, placesRecorded: true },
-            reservationUrl: SAMPLE_URL,
-          })
-        : composeReminderReturnEmail({
-            ...composeArgs,
-            reservation: { number: SAMPLE_NUMBER, endDate, placesRecorded: true },
-          });
-    }
-
-    case "customer_payment_requested":
-      // The template's message, above the note typed with each request.
-      return {
-        subject: customSubject(t.paymentRequest.subject),
-        element: PaymentRequestEmail({
-          ...shared,
-          amount: total,
-          // What the payment is for comes with each request; the sample names none.
-          description: "",
-          paymentUrl: SAMPLE_URL,
-          customContent: content,
-          currency,
-        }),
-      };
-
-    case "customer_deposit_authorization_requested":
-      return {
-        subject: customSubject(t.depositAuthorizationRequest.subject),
-        element: DepositAuthorizationRequestEmail({
-          ...shared,
-          depositAmount: total,
-          authorizationUrl: SAMPLE_URL,
-          customContent: content,
-          currency,
-        }),
-      };
-
-    case "customer_quote_sent":
-      return {
-        subject: customSubject(t.quoteSent.subject),
-        element: QuoteSentEmail({
-          ...shared,
-          startDate,
-          endDate,
-          items,
-          ...amounts,
-          reservationUrl: SAMPLE_URL,
-          customContent: content,
-          currency,
-        }),
-      };
-  }
+    eventType === "customer_quote_accepted" ? "customer_request_accepted" : eventType,
+    {
+      store,
+      content: mergeTemplateWithLegacy(eventType, template, store.emailSettings, locale),
+      items,
+      locale,
+      now,
+    },
+  );
+  return { subject: customerEmailSubject(element), element };
 }
 
 /** {@link composeCustomerNotificationPreview}, rendered: the subject line and the email's HTML. */

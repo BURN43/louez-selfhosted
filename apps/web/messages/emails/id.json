@@ -476,5 +476,26 @@
     "expired": "kedaluwarsa, berlaku sampai {date}",
     "cta": "Lihat unit",
     "footer": "Setelah pemeriksaan selesai, isi tanggal baru pada unit."
+  },
+  "deliveryTest": {
+    "subject": "Email uji coba: pengiriman berfungsi",
+    "title": "Pengiriman berfungsi",
+    "body": "Email uji coba ini sudah sampai. Email ke pelanggan dikirim lewat jalur yang sama."
+  },
+  "documents": {
+    "subject": "Dokumen untuk pemesanan {number}",
+    "title": "Dokumen Anda",
+    "body": "Dokumen Anda terlampir dalam format PDF. Jika ada pertanyaan, cukup balas email ini.",
+    "types": {
+      "contract": "Kontrak sewa",
+      "departure_inspection": "Laporan serah terima",
+      "return_inspection": "Laporan pengembalian",
+      "invoice": "Faktur",
+      "credit_note": "Nota kredit",
+      "deposit_statement": "Perhitungan deposit",
+      "supplement": "Tagihan susulan",
+      "correction": "Koreksi faktur",
+      "cancellation": "Faktur pembatalan"
+    }
   }
 }

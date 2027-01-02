@@ -1,31 +1,20 @@
 import { Link } from "@react-email/components";
-import { BaseLayout } from "./base-layout";
+import type { EmailCustomContent } from "@louez/types";
+
+import { getCurrencyFormatter, getEmailTranslations, type EmailLocale } from "../i18n";
 import {
   CtaButton,
-  EmailHeading,
-  EmailText,
   FooterNote,
-  ItemsTable,
-  ReservationPeriod,
-  StoreNote,
-  emailTheme,
-  getReservationEmailPlaces,
-  getReservationEmailTotals,
-  resolveCustomContent,
   type EmailItem,
   type ReservationEmailAmounts,
   type ReservationEmailPlacesSource,
 } from "./components";
-import { getEmailTranslations, getCurrencyFormatter, type EmailLocale } from "../i18n";
-import type { EmailCustomContent } from "@louez/types";
+import { customerEmail, type EmailStoreProps } from "./customer-email";
+import { periodValues } from "./email-date";
+import { BookingBlock, quietLink } from "./reservation-email-blocks";
 
-interface RequestAcceptedEmailProps extends ReservationEmailAmounts, ReservationEmailPlacesSource {
-  storeName: string;
-  logoUrl?: string | null;
-  primaryColor?: string;
-  storeAddress?: string | null;
-  storeEmail?: string | null;
-  storePhone?: string | null;
+interface RequestAcceptedEmailProps
+  extends EmailStoreProps, ReservationEmailAmounts, ReservationEmailPlacesSource {
   storeTimezone?: string | null;
   storeCountry?: string | null;
   customerFirstName: string;
@@ -37,6 +26,7 @@ interface RequestAcceptedEmailProps extends ReservationEmailAmounts, Reservation
   contractUrl: string;
   termsUrl?: string | null;
   paymentUrl?: string | null;
+  /** The store's own version of the e-mail, or its older settings. */
   customContent?: EmailCustomContent;
   locale?: EmailLocale;
   currency?: string;
@@ -49,6 +39,7 @@ export function RequestAcceptedEmail({
   storeAddress,
   storeEmail,
   storePhone,
+  design,
   storeTimezone,
   storeCountry,
   customerFirstName,
@@ -67,95 +58,70 @@ export function RequestAcceptedEmail({
 }: RequestAcceptedEmailProps) {
   const t = getEmailTranslations(locale);
   const messages = t.requestAccepted;
-  const tc = t.common;
-  const formatCurrency = getCurrencyFormatter(locale, currency);
+  const money = getCurrencyFormatter(locale, currency);
+  const clock = { locale, storeTimezone, storeCountry };
+  const period = periodValues({ startDate, endDate }, clock);
 
-  const { greeting, message } = resolveCustomContent(
+  return customerEmail({
+    storeName,
+    logoUrl,
+    primaryColor,
+    storeAddress,
+    storeEmail,
+    storePhone,
+    design,
+    template: "customer_request_accepted",
+    locale,
     customContent,
-    {
-      greeting: tc.greeting,
-      signature: `${tc.regards}\n${tc.team.replace("{storeName}", storeName)}`,
+    status: "confirmed",
+    values: {
+      name: customerFirstName,
+      number: reservationNumber,
+      storeName,
+      ...period.values,
+      total: money(reservation.total),
+      deposit: money(reservation.deposit ?? 0),
     },
-    { name: customerFirstName, number: reservationNumber },
-  );
-
-  const places = getReservationEmailPlaces(reservation, {
-    name: storeName,
-    address: storeAddress ?? null,
+    subjectValues: period.subjectValues,
+    blocks: {
+      booking: (
+        <BookingBlock
+          {...reservation}
+          {...clock}
+          storeName={storeName}
+          storeAddress={storeAddress}
+          startDate={startDate}
+          endDate={endDate}
+          items={items}
+          currency={currency}
+        />
+      ),
+      button: (
+        <CtaButton
+          href={paymentUrl || reservationUrl}
+          label={paymentUrl ? messages.proceedPayment : t.common.viewReservation}
+          primaryColor={primaryColor}
+        />
+      ),
+      legal: (
+        <FooterNote>
+          {termsUrl ? messages.legalAcceptance : messages.contractAvailable}
+          <br />
+          <Link href={contractUrl} style={quietLink}>
+            {messages.viewContract}
+          </Link>
+          {termsUrl && (
+            <>
+              {" · "}
+              <Link href={termsUrl} style={quietLink}>
+                {messages.viewTerms}
+              </Link>
+            </>
+          )}
+        </FooterNote>
+      ),
+    },
   });
-  const totals = getReservationEmailTotals(reservation, tc, locale);
-
-  return (
-    <BaseLayout
-      preview={
-        customContent?.subject?.replace("{number}", reservationNumber) ||
-        messages.subject.replace("{number}", reservationNumber)
-      }
-      storeName={storeName}
-      logoUrl={logoUrl}
-      primaryColor={primaryColor}
-      storeEmail={storeEmail}
-      storePhone={storePhone}
-      storeAddress={storeAddress}
-      locale={locale}
-    >
-      <EmailHeading
-        status={{ value: "confirmed", locale }}
-        subtitle={tc.reservationNumber.replace("{number}", reservationNumber)}
-      >
-        {messages.title}
-      </EmailHeading>
-
-      <EmailText>{greeting}</EmailText>
-
-      <EmailText>{messages.body.replace("{number}", reservationNumber)}</EmailText>
-
-      <StoreNote message={message} primaryColor={primaryColor} />
-
-      <ReservationPeriod
-        startDate={startDate}
-        endDate={endDate}
-        locale={locale}
-        storeTimezone={storeTimezone}
-        storeCountry={storeCountry}
-        places={places}
-      />
-
-      <ItemsTable
-        items={items}
-        totals={totals}
-        formatCurrency={formatCurrency}
-        quantityLabel={tc.quantity}
-      />
-
-      <CtaButton
-        href={paymentUrl || reservationUrl}
-        label={paymentUrl ? messages.proceedPayment : tc.viewReservation}
-        primaryColor={primaryColor}
-      />
-
-      <FooterNote>
-        {termsUrl ? messages.legalAcceptance : messages.contractAvailable}
-        <br />
-        <Link href={contractUrl} style={legalLink}>
-          {messages.viewContract}
-        </Link>
-        {termsUrl && (
-          <>
-            {" · "}
-            <Link href={termsUrl} style={legalLink}>
-              {messages.viewTerms}
-            </Link>
-          </>
-        )}
-      </FooterNote>
-    </BaseLayout>
-  );
 }
-
-const legalLink = {
-  color: emailTheme.colors.muted,
-  textDecoration: "underline",
-};
 
 export default RequestAcceptedEmail;

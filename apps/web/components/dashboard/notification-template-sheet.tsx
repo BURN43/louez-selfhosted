@@ -40,6 +40,8 @@ import {
 interface NotificationTemplateSheetProps {
   autoFocus?: boolean;
   modal?: boolean;
+  /** The SMS alone: the e-mail is edited on its own page, and keeps its text here. */
+  smsOnly?: boolean;
   renderSmsPreview?: (message: string) => ReactNode;
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -567,6 +569,7 @@ export function NotificationTemplateSheet({
   store,
   autoFocus = true,
   modal = true,
+  smsOnly = false,
   renderSmsPreview,
 }: NotificationTemplateSheetProps) {
   const t = useTranslations("dashboard.settings.notifications.templateSheet");
@@ -575,7 +578,7 @@ export function NotificationTemplateSheet({
   const smsVariables: readonly SmsVariable[] =
     eventType === "thank_you_review" ? REVIEW_SMS_VARIABLES : SMS_VARIABLES;
 
-  const [activeTab, setActiveTab] = useState<"email" | "sms">("email");
+  const [activeTab, setActiveTab] = useState<"email" | "sms">(smsOnly ? "sms" : "email");
 
   // Get defaults
   const defaultSubject = useMemo(() => {
@@ -603,9 +606,9 @@ export function NotificationTemplateSheet({
       setSubject(template?.subject || defaultSubject);
       setEmailMessage(template?.emailMessage || "");
       setSmsMessage(template?.smsMessage || defaultSms);
-      setActiveTab("email");
+      setActiveTab(smsOnly ? "sms" : "email");
     }
-  }, [open, eventType, template, defaultSubject, defaultSms]);
+  }, [open, eventType, template, defaultSubject, defaultSms, smsOnly]);
 
   // Check if customized
   const isSubjectCustomized = subject !== defaultSubject;
@@ -614,8 +617,12 @@ export function NotificationTemplateSheet({
   // Handle save
   const handleSave = () => {
     onSave({
-      subject: isSubjectCustomized ? subject : undefined,
-      emailMessage: emailMessage.trim() || undefined,
+      ...(smsOnly
+        ? { subject: template?.subject, emailMessage: template?.emailMessage }
+        : {
+            subject: isSubjectCustomized ? subject : undefined,
+            emailMessage: emailMessage.trim() || undefined,
+          }),
       smsMessage: isSmsCustomized ? smsMessage : undefined,
     });
     onOpenChange(false);
@@ -786,22 +793,24 @@ export function NotificationTemplateSheet({
           </div>
           {/* Switching the preview changes nothing: it stays live for a
               read-only member and in the landing demo, as the buttons were. */}
-          <DisabledControlsProvider disabled={false}>
-            <SegmentedControl
-              value={activeTab}
-              onValueChange={(next) => setActiveTab(next as "email" | "sms")}
-              className="shrink-0 self-start sm:self-auto"
-            >
-              <SegmentedControlItem value="email">
-                <Mail className="size-3.5" />
-                Email
-              </SegmentedControlItem>
-              <SegmentedControlItem value="sms" data-demo-target="notification-template-sms">
-                <Smartphone className="size-3.5" />
-                SMS
-              </SegmentedControlItem>
-            </SegmentedControl>
-          </DisabledControlsProvider>
+          {!smsOnly && (
+            <DisabledControlsProvider disabled={false}>
+              <SegmentedControl
+                value={activeTab}
+                onValueChange={(next) => setActiveTab(next as "email" | "sms")}
+                className="shrink-0 self-start sm:self-auto"
+              >
+                <SegmentedControlItem value="email">
+                  <Mail className="size-3.5" />
+                  Email
+                </SegmentedControlItem>
+                <SegmentedControlItem value="sms" data-demo-target="notification-template-sms">
+                  <Smartphone className="size-3.5" />
+                  SMS
+                </SegmentedControlItem>
+              </SegmentedControl>
+            </DisabledControlsProvider>
+          )}
         </DialogHeader>
 
         {/* Content - Two columns */}

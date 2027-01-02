@@ -28,6 +28,7 @@ import {
   Mail,
   PackageCheck,
   PackageOpen,
+  Paperclip,
   Pencil,
   Printer,
   ReceiptText,
@@ -135,7 +136,10 @@ import {
   ReservationPhoneView,
 } from "./reservation-phone-view";
 import { CustomerSection, ReadingSection, WhenSentence } from "./reservation-reading-sections";
+import { ConfirmInvoiceDialog } from "./confirm-invoice-dialog";
+import { SendDocumentsDialog } from "./send-documents-dialog";
 import { SendEmailModal } from "./send-email-modal";
+import { useDocumentEmails } from "./use-document-emails";
 import { IN_CARD_BUTTON } from "./split-action";
 import {
   UnifiedPaymentSection,
@@ -383,6 +387,8 @@ function ReservationDetailView({
   const [billingOpen, setBillingOpen] = useState(false);
   const [notesOpen, setNotesOpen] = useState(false);
   const [emailOpen, setEmailOpen] = useState(false);
+  const [isConfirmingInvoice, setIsConfirmingInvoice] = useState(false);
+  const documentEmails = useDocumentEmails(reservationId, canWrite && !readOnly, !readOnly);
   const [archiveOpen, setArchiveOpen] = useState(false);
   const [itemDetailsOpen, setItemDetailsOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -664,12 +670,16 @@ function ReservationDetailView({
     identityUnchecked,
     onPaymentAction: requestPaymentAction,
   });
-  // Germany: the dialog shows the invoice first. Elsewhere each paid payment gets its own.
   const [issueInvoiceOpen, setIssueInvoiceOpen] = useState(false);
   const [supplementOpen, setSupplementOpen] = useState(false);
-  const generateInvoice = germanInvoicing
-    ? () => setIssueInvoiceOpen(true)
-    : transitions.generateInvoice;
+  // Germany: the dialog shows the invoice first. Elsewhere each paid payment gets its own,
+  // issued at once where there is nobody to send it to.
+  const generateInvoice = () => {
+    if (germanInvoicing) return setIssueInvoiceOpen(true);
+    const { data } = documentEmails;
+    if (data && (!data.canSend || !data.to)) transitions.generateInvoice();
+    else setIsConfirmingInvoice(true);
+  };
   const accessLink = useReservationAccessLink(reservationId, status);
   const declineDateChange = useMutation({
     ...reservationsMutations.rejectReturnDateChange(),
@@ -1170,6 +1180,14 @@ function ReservationDetailView({
           disabledReason: readOnlyReason ?? noEmail,
           onSelect: () => setEmailOpen(true),
         },
+        {
+          id: "send-documents",
+          icon: <Paperclip />,
+          label: t("documentEmail.title"),
+          disabledReason:
+            readOnlyReason ?? (documentEmails.openSend ? undefined : tCommon("loading")),
+          onSelect: () => documentEmails.openSend?.(),
+        },
         // The access link signs in without an address: a phone customer gets it too.
         {
           id: "view-as-customer",
@@ -1591,6 +1609,7 @@ function ReservationDetailView({
               onDownloadContract={downloadContract}
               onOpenPreparationSheet={openPreparationSheet}
               onEditNotes={() => setNotesOpen(true)}
+              documentEmails={documentEmails}
               storeId={storeId}
             />
             <ReadingSection
@@ -1789,6 +1808,23 @@ function ReservationDetailView({
           sentEmails={reservation.sentEmails ?? []}
         />
       ) : null}
+      {documentEmails.data && documentEmails.sending.count > 0 ? (
+        <SendDocumentsDialog
+          key={documentEmails.sending.count}
+          reservationId={reservationId}
+          data={documentEmails.data}
+          preselected={documentEmails.sending.keys}
+          formatDate={format.dateTime}
+          open={documentEmails.sending.open}
+          onOpenChange={documentEmails.setOpen}
+        />
+      ) : null}
+      <ConfirmInvoiceDialog
+        open={isConfirmingInvoice}
+        onOpenChange={setIsConfirmingInvoice}
+        to={documentEmails.data?.to ?? ""}
+        onIssue={transitions.generateInvoice}
+      />
       {archiveBlockers ? (
         <ReservationArchiveDialog
           open={archiveOpen}
@@ -1828,6 +1864,7 @@ function ReservationDetailView({
         <IssueInvoiceDialog
           reservationId={reservationId}
           customerId={reservation.customer.id}
+          sendTo={documentEmails.data?.canSend ? documentEmails.data.to : undefined}
           open={issueInvoiceOpen}
           onOpenChange={setIssueInvoiceOpen}
         />

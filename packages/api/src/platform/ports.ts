@@ -19,10 +19,13 @@ import type { AccountPort } from "./ports/account";
 import type { AiPort } from "./ports/ai";
 import type { BillingSettingsPort } from "./ports/billing-settings";
 import type { RefusalLogEvent } from "./refusal-log";
+import type { CustomerEmailsPort } from "./ports/customer-emails";
+import type { EmailDeliveryPort } from "./ports/email-delivery";
 import type { MarketplacePort } from "./ports/marketplace";
 import type { OwnerNotificationsPort } from "./ports/owner-notifications";
 import type { PlatformAdminSettingsPort } from "./ports/platform-admin-settings";
 import type { PrintingPort } from "./ports/printing";
+import type { ReservationDocumentsPort } from "./ports/reservation-documents";
 import type { ReviewBoosterPort } from "./ports/review-booster";
 import type { SignedDocumentsPort } from "./ports/signed-documents";
 import type { StripeAccountPort } from "./ports/stripe-account";
@@ -145,6 +148,12 @@ export interface ApiPorts {
   ownerNotifications?: OwnerNotificationsPort;
   /** Draws what the store's printers print. */
   printing?: PrintingPort;
+  /** A reservation's documents and their e-mails. Absent where no procedure needs them. */
+  reservationDocuments?: ReservationDocumentsPort;
+  /** The instance's own e-mail transport. Absent where no procedure needs it. */
+  emailDelivery?: EmailDeliveryPort;
+  /** Renders and sends the customer e-mails a store edits. */
+  customerEmails?: CustomerEmailsPort;
   /** The Review Booster's plan and Google Places. Absent where no procedure needs it. */
   reviewBooster?: ReviewBoosterPort;
   /** The marketplace's directory and launch offer. Absent where no procedure needs it. */
@@ -855,6 +864,7 @@ export type SettingsSection =
   | "inspections"
   | "promoCodes"
   | "notifications"
+  | "emailDelivery"
   | "reviewBooster"
   | "reviewBoosterTemplate"
   | "marketplace"

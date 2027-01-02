@@ -117,6 +117,7 @@ describe("status change races (database)", { skip: skipWithoutTestDatabase() }, 
   let payment: typeof import("@louez/api/services/payment-reservation-status");
   let system: typeof import("@louez/api/services/system-reservation-status");
   let quotes: typeof import("@/app/(storefront)/[slug]/account/reservations/[reservationId]/actions");
+  let terms: typeof import("@louez/api/services/contract-terms");
   let inbox: typeof import("@louez/api/services/inbox");
   let testUrls: typeof import("@louez/api/platform/test-urls");
   let dispatched: string[] = [];
@@ -132,6 +133,7 @@ describe("status change races (database)", { skip: skipWithoutTestDatabase() }, 
     statusChange = await import("@louez/api/services/reservation-status");
     payment = await import("@louez/api/services/payment-reservation-status");
     system = await import("@louez/api/services/system-reservation-status");
+    terms = await import("@louez/api/services/contract-terms");
     inbox = await import("@louez/api/services/inbox");
     testUrls = await import("@louez/api/platform/test-urls");
 
@@ -173,6 +175,33 @@ describe("status change races (database)", { skip: skipWithoutTestDatabase() }, 
   // 21 characters, as nanoid ids: the quote action checks their shape.
   const nextId = (prefix: string) =>
     `${prefix}_${String(++counter).padStart(20 - prefix.length, "0")}`;
+
+  test("a pickup sends the contract once signed, and nothing for one that is not", async () => {
+    for (const signedAt of [new Date("2030-05-30T09:00:00Z"), null]) {
+      const { id } = await reservationOfLastUnit("confirmed");
+      const { reservations, apiEffects, db } = louezDb;
+      const { readContractTerms, contractTermsHash } = terms;
+      const current = await readContractTerms(db, id);
+      assert.ok(current);
+      await db
+        .update(reservations)
+        .set({ signedAt, signedTermsHash: signedAt && contractTermsHash(current) })
+        .where(eq(reservations.id, id));
+
+      await statusChange.changeStoreReservationStatus(caller(), { id, to: "ongoing" });
+
+      const queued = await db
+        .select({ payload: apiEffects.payload })
+        .from(apiEffects)
+        .where(
+          and(eq(apiEffects.reservationId, id), eq(apiEffects.type, "reservation.documentEmail")),
+        );
+      assert.deepEqual(
+        queued.map(({ payload }) => (payload as { types: string[] }).types),
+        signedAt ? [["contract"]] : [],
+      );
+    }
+  });
 
   /** A reservation of one consumable whose whole stock it takes once confirmed. */
   async function reservationOfLastUnit(status: "pending" | "quote" | "confirmed") {

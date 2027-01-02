@@ -7,6 +7,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { getLabelsById } from "@/app/(dashboard)/dashboard/products/units/queries";
 import { isLocale } from "@/lib/i18n/format-locale";
 import { generateContract } from "@/lib/pdf/generate";
+import { renderGermanDepositStatement } from "@/lib/invoicing/german-service";
 import { getInspectionReportPdf } from "@/lib/pdf/generate-inspection";
 import { renderLabelsPdf, renderTestPdf, testLineLength } from "@/lib/pdf/print-documents";
 import { storedPdfBuffer } from "@/lib/pdf/util.stored-pdf";
@@ -53,7 +54,9 @@ const PDF_OF: Record<PrintDocumentType, PdfOf> = {
       .from(invoices)
       .innerJoin(documents, eq(documents.id, invoices.documentId))
       .where(and(eq(invoices.id, id), eq(invoices.storeId, storeId)));
-    return invoice ? storedPdfBuffer(invoice) : null;
+    if (invoice) return storedPdfBuffer(invoice);
+    // The deposit statement shares the invoices' printer, and goes by its reservation.
+    return (await renderGermanDepositStatement(storeId, id))?.pdf ?? null;
   },
   rental_contract: async ({ storeId, ids: [id] }) => {
     const [reservation] = await db

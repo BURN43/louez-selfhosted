@@ -9,6 +9,7 @@ import {
   ClipboardCheck,
   ExternalLink,
   FileSignature,
+  Mail,
   MessagesSquare,
   NotebookPen,
   Pencil,
@@ -16,6 +17,7 @@ import {
   PiggyBank,
   Printer,
   ReceiptText,
+  Share2,
   Shield,
 } from "lucide-react";
 
@@ -26,17 +28,19 @@ import { Kbd } from "@louez/ui/components/kbd";
 import { cn, getSettledPaymentAmount } from "@louez/utils";
 
 import { AdvisorConversationSheet } from "@/components/dashboard/advisor-conversation-sheet";
-import { PrintButton } from "@/components/dashboard/printing/print-button";
 import { ReservationPartnerCard } from "@/components/dashboard/partners/reservation-partner-card";
 import { SigningLinkDialog } from "@/components/dashboard/signing-link-dialog";
 import { cancelledInvoiceIds } from "@/lib/invoicing/german-document";
 import { orpc } from "@/lib/orpc/react";
 import type { PaymentLike } from "@/lib/reservations/util.payment-status";
 
+import { DocumentActions } from "./document-actions";
 import { InvoiceDocumentRow, type ReservationInvoiceDocument } from "./invoice-documents-card";
 import { useReservationPage } from "./reservation-page-context";
 import { IconAction, ReadingSection } from "./reservation-reading-sections";
+import { SentDocumentsList } from "./sent-documents-list";
 import { IN_CARD_BUTTON, SplitAction, type SplitActionChoice } from "./split-action";
+import type { DocumentEmails } from "./use-document-emails";
 
 interface InspectionSummary {
   id: string;
@@ -88,10 +92,13 @@ const DocRow = ({
   </li>
 );
 
+/** How many sent e-mails show before the list is opened. */
+const SENT_SHOWN = 2;
+
 const rowButton = (dataAttr: string) => ({
   variant: "outline" as const,
   size: "sm" as const,
-  className: IN_CARD_BUTTON,
+  className: cn(IN_CARD_BUTTON, "pointer-coarse:min-h-11"),
   "data-attr": `reservation-detail.${dataAttr}`,
 });
 
@@ -117,6 +124,7 @@ export const ReservationDocumentsSection = ({
   onDownloadContract,
   onOpenPreparationSheet,
   onEditNotes,
+  documentEmails,
   storeId,
 }: {
   invoices: ReservationInvoiceDocument[];
@@ -136,11 +144,13 @@ export const ReservationDocumentsSection = ({
   onDownloadContract: () => void;
   onOpenPreparationSheet: () => void;
   onEditNotes: () => void;
+  documentEmails: DocumentEmails;
   storeId?: string;
 }) => {
   const t = useTranslations("dashboard.reservations");
   const tInspection = useTranslations("dashboard.settings.inspection");
   const tInvoices = useTranslations("dashboard.invoices");
+  const tEmail = useTranslations("dashboard.reservations.documentEmail");
   const tPages = useTranslations("dashboard.aiAssistant.pages");
   const { reservation, readOnly, canWrite, currency, format, shortcuts, figures } =
     useReservationPage();
@@ -177,6 +187,24 @@ export const ReservationDocumentsSection = ({
     enabled: !readOnly,
   });
 
+  const [allSentShown, setAllSentShown] = useState(false);
+  const { data: emails, openSend } = documentEmails;
+  const sendLabel = tEmail(emails?.canSend === false ? "share" : "sendByEmail");
+  const sendChoice = (key: string): SplitActionChoice[] => {
+    const document = emails?.documents.find((entry) => entry.key === key);
+    return document && openSend
+      ? [
+          {
+            id: `email-${document.name}`,
+            label: tEmail(emails?.canSend === false ? "shareNamed" : "sendNamed", {
+              document: tEmail(`types.${document.name}`),
+            }),
+            onSelect: () => openSend([key]),
+          },
+        ]
+      : [];
+  };
+
   const signedAt = reservation.signedAt ? new Date(reservation.signedAt) : null;
   const contractOutdated = reservation.contract.status === "outdated";
   // The contract's signed versions, each as it was signed; the one the main
@@ -200,6 +228,18 @@ export const ReservationDocumentsSection = ({
       onSelect: () =>
         window.open(`/api/reservations/${id}/signed-documents/${document.id}`, "_blank"),
     }));
+  const contractChoices: SplitActionChoice[] = [
+    {
+      id: "documents-download-contract",
+      label: t("actions.downloadContract"),
+      onSelect: onDownloadContract,
+    },
+    ...contractVersions,
+  ];
+  const contractSend = sendChoice(`contract:${id}`).at(0)?.onSelect;
+  const depositSend = sendChoice(`deposit_statement:${id}`).at(0)?.onSelect;
+  const downloadDepositStatement = () =>
+    window.location.assign(`/api/reservations/${id}/deposit-statement`);
   // Signed before Louez kept signed PDFs: the download is not the copy signed.
   const withSignedCopy = (signed: string) =>
     reservation.contract.signedVersionMissing
@@ -263,6 +303,7 @@ export const ReservationDocumentsSection = ({
             label: t("counter.documents.inspectionReport", { inspection: name }),
             onSelect: () => window.open(`/api/inspections/${inspection.id}/report`, "_blank"),
           },
+          ...sendChoice(`${kind}_inspection:${inspection.id}`),
         ]
       : []),
     // Its earlier signed versions, each as it was signed; the current one is the report.
@@ -320,6 +361,11 @@ export const ReservationDocumentsSection = ({
     : inspectionMain === "compare"
       ? t("counter.documents.compare")
       : t("counter.action.view");
+  // The report of the last finished inspection goes to the customer.
+  const lastInspection = isRecorded(returnInspection)
+    ? `return_inspection:${returnInspection?.id}`
+    : `departure_inspection:${departureInspection?.id}`;
+  const inspectionSend = sendChoice(lastInspection).at(0)?.onSelect;
   // Each inspection there is, to open on its own, when it is not the main action.
   const viewChoices: SplitActionChoice[] = (
     [
@@ -346,7 +392,18 @@ export const ReservationDocumentsSection = ({
   const internalNotes: string = reservation.internalNotes?.trim() ?? "";
 
   return (
-    <ReadingSection id="documents" title={t("counter.documents.title")}>
+    <ReadingSection
+      id="documents"
+      title={t("counter.documents.title")}
+      action={
+        openSend ? (
+          <Button {...rowButton("documents-send")} onClick={() => openSend()}>
+            {emails?.canSend === false ? <Share2 data-slot="icon" /> : <Mail data-slot="icon" />}
+            {emails?.canSend === false ? sendLabel : tEmail("title")}
+          </Button>
+        ) : null
+      }
+    >
       <ul className="@container/docs flex flex-col">
         <DocRow
           icon={<FileSignature />}
@@ -366,37 +423,23 @@ export const ReservationDocumentsSection = ({
                 : t("contract.unsignedBadge")
           }
           action={
-            <span className="flex flex-wrap items-center justify-end gap-s">
-              <PrintButton
-                documentType="rental_contract"
-                ids={[id]}
-                browser={`/api/reservations/${id}/contract?inline`}
-                size="sm"
-                className={IN_CARD_BUTTON}
-                disabled={!writes}
-              />
-              {contractVersions.length > 0 ? (
-                <SplitAction
-                  dataAttr="documents-download-contract"
-                  variant="outline"
-                  size="sm"
-                  onMain={onDownloadContract}
-                  more={contractVersions}
-                  moreLabel={t("counter.primary.moreFor", { action: t("contract.download") })}
-                >
-                  {t("contract.download")}
-                </SplitAction>
+            <DocumentActions
+              dataAttr={contractSend ? "documents-send-contract" : "documents-download-contract"}
+              name={t("contract.title")}
+              onMain={contractSend ?? onDownloadContract}
+              print={{ key: `contract:${id}`, href: `/api/reservations/${id}/contract` }}
+              more={contractSend ? contractChoices : contractVersions}
+              disabled={readOnly}
+            >
+              {contractSend ? (
+                sendLabel
               ) : (
-                <Button
-                  {...rowButton("documents-download-contract")}
-                  aria-label={t("actions.downloadContract")}
-                  onClick={onDownloadContract}
-                >
+                <>
                   {t("contract.download")}
                   <Kbd className="pointer-coarse:hidden">{shortcuts.contract}</Kbd>
-                </Button>
+                </>
               )}
-            </span>
+            </DocumentActions>
           }
         />
 
@@ -479,6 +522,8 @@ export const ReservationDocumentsSection = ({
                       canRecheck={writes}
                       german={germanInvoicing}
                       isCancelled={cancelledIds.has(invoice.id)}
+                      onSend={sendChoice(`invoice:${invoice.id}`).at(0)?.onSelect}
+                      sendLabel={sendLabel}
                     />
                   ))}
                 </ul>
@@ -497,15 +542,29 @@ export const ReservationDocumentsSection = ({
                 : tInvoices("deposit.settled")
             }
             action={
-              <Button
-                {...rowButton("deposit-statement")}
-                disabled={readOnly}
-                render={
-                  readOnly ? undefined : <a href={`/api/reservations/${id}/deposit-statement`} />
+              <DocumentActions
+                dataAttr={depositSend ? "deposit-send" : "deposit-statement"}
+                name={tInvoices("deposit.title")}
+                onMain={depositSend ?? downloadDepositStatement}
+                print={{
+                  key: `deposit_statement:${id}`,
+                  href: `/api/reservations/${id}/deposit-statement`,
+                }}
+                more={
+                  depositSend
+                    ? [
+                        {
+                          id: "deposit-statement",
+                          label: t("invoiceDocuments.download"),
+                          onSelect: downloadDepositStatement,
+                        },
+                      ]
+                    : []
                 }
+                disabled={readOnly}
               >
-                {t("invoiceDocuments.download")}
-              </Button>
+                {depositSend ? sendLabel : t("invoiceDocuments.download")}
+              </DocumentActions>
             }
           />
         ) : null}
@@ -545,6 +604,27 @@ export const ReservationDocumentsSection = ({
                 >
                   {t("counter.action.start")}
                 </SplitAction>
+              ) : inspectionSend && !inspectionMainIsDraft ? (
+                <DocumentActions
+                  dataAttr="inspection-send"
+                  name={t("counter.documents.inspection")}
+                  onMain={inspectionSend}
+                  print={{
+                    key: lastInspection,
+                    href: `/api/inspections/${lastInspection.split(":")[1]}/report`,
+                  }}
+                  more={[
+                    {
+                      id: `inspection-${inspectionMain}`,
+                      label: inspectionMainLabel,
+                      onSelect: () => router.push(inspectionHref(inspectionMain)),
+                    },
+                    ...viewChoices,
+                    ...reportChoices,
+                  ]}
+                >
+                  {sendLabel}
+                </DocumentActions>
               ) : departureInspection || returnInspection ? (
                 // Resume a draft, compare (both finished) or view; the others and the
                 // reports under the chevron.
@@ -658,6 +738,35 @@ export const ReservationDocumentsSection = ({
               conversationId={conversationOpen ? conversation.id : null}
               onOpenChange={setConversationOpen}
               showReservationLink={false}
+            />
+          </DocRow>
+        ) : null}
+        {emails && (emails.isWaiting || emails.sent.length > 0) ? (
+          <DocRow
+            icon={<Mail />}
+            label={tEmail("history")}
+            action={
+              emails.sent.length > SENT_SHOWN ? (
+                <Button
+                  {...rowButton("documents-sent-toggle")}
+                  aria-expanded={allSentShown}
+                  onClick={() => setAllSentShown((shown) => !shown)}
+                >
+                  {t("counter.documents.open")}
+                  <ChevronRight
+                    data-slot="icon"
+                    className={cn("transition-transform", allSentShown && "rotate-90")}
+                  />
+                </Button>
+              ) : null
+            }
+          >
+            <SentDocumentsList
+              className="ms-[calc(1rem+var(--space-m))]"
+              waitingFor={emails.isWaiting ? emails.to : undefined}
+              sent={emails.sent.slice(0, allSentShown ? undefined : SENT_SHOWN)}
+              formatDate={format.dateTime}
+              onResend={openSend}
             />
           </DocRow>
         ) : null}

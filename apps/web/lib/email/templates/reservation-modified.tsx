@@ -1,3 +1,4 @@
+import type { EmailDesign } from "@louez/types";
 import { supplementalMessages } from "@/lib/i18n/supplemental-messages";
 import { BaseLayout } from "./base-layout";
 import { CtaButton, EmailHeading, EmailText, ReservationPeriod } from "./components";
@@ -7,6 +8,7 @@ import { formatEmailDateInStoreTimezone } from "../date-time";
 interface ReservationModifiedEmailProps {
   storeName: string;
   logoUrl?: string | null;
+  design?: EmailDesign | null;
   primaryColor?: string;
   storeAddress?: string | null;
   storePhone?: string | null;
@@ -156,6 +158,7 @@ export function getReservationModifiedEmailSubject(
 export function ReservationModifiedEmail({
   storeName,
   logoUrl,
+  design,
   primaryColor,
   storeAddress,
   storePhone,
@@ -209,6 +212,7 @@ export function ReservationModifiedEmail({
       preview={messages.subject.replace("{number}", reservationNumber)}
       storeName={storeName}
       logoUrl={logoUrl}
+      design={design}
       primaryColor={primaryColor}
       storeEmail={storeEmail}
       storePhone={storePhone}

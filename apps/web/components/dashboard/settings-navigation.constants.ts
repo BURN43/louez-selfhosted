@@ -24,6 +24,7 @@ import {
   PricingIcon,
   RewardIcon,
   SearchIcon,
+  SendIcon,
   ShieldCheckIcon,
   StarIcon,
   StoreIcon,
@@ -46,6 +47,8 @@ export type SettingsNavigationItem = {
   labelPath: string;
   navigation: boolean;
   platformAdminOnly?: boolean;
+  /** Set for the whole instance: hidden on a multi-store one, but for its platform admins. */
+  instanceOperatorOnly?: boolean;
   /** Hidden unless the instance bills its stores (LOUEZ_BILLING=cloud). */
   requiresBilling?: boolean;
   /**
@@ -287,6 +290,27 @@ export const SETTINGS_NAVIGATION_ITEMS: SettingsNavigationItem[] = [
     navigation: true,
   },
   {
+    id: "emails",
+    href: "/dashboard/settings/emails",
+    icon: MailIcon,
+    labelPath: "dashboard.settings.customerEmails.title",
+    descriptionPath: "dashboard.settings.customerEmails.description",
+    searchPaths: ["dashboard.settings.customerEmails"],
+    group: "communication",
+    navigation: true,
+  },
+  {
+    id: "email-delivery",
+    href: "/dashboard/settings/email-delivery",
+    icon: SendIcon,
+    labelPath: "dashboard.settings.emailDelivery.title",
+    descriptionPath: "dashboard.settings.emailDelivery.description",
+    searchPaths: ["dashboard.settings.emailDelivery"],
+    group: "communication",
+    navigation: true,
+    instanceOperatorOnly: true,
+  },
+  {
     id: "review-booster",
     module: "reviewBooster",
     href: "/dashboard/settings/review-booster",
@@ -475,6 +499,7 @@ export const filterSettingsNavigationItems = ({
   billingPagesEnabled,
   electronicInvoicingEnabled,
   isPlatformAdmin,
+  standalone = false,
   hiddenModules = [],
 }: {
   billingEnabled: boolean;
@@ -482,11 +507,14 @@ export const filterSettingsNavigationItems = ({
   billingPagesEnabled: boolean;
   electronicInvoicingEnabled: boolean;
   isPlatformAdmin: boolean;
+  /** One store runs the whole instance. */
+  standalone?: boolean;
   hiddenModules?: readonly OptionalModule[];
 }): SettingsNavigationItem[] =>
   SETTINGS_NAVIGATION_ITEMS.filter(
     (item) =>
       (!item.platformAdminOnly || isPlatformAdmin) &&
+      (!item.instanceOperatorOnly || standalone || isPlatformAdmin) &&
       (!item.module || !hiddenModules.includes(item.module)) &&
       (!item.requiresBilling || billingEnabled) &&
       (!item.requiresLegacyBilling || legacyBillingEnabled) &&

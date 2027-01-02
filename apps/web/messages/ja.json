@@ -4293,6 +4293,55 @@
         "add": "明細に追加",
         "lineName": "超過距離：{extra} km × {price}",
         "lineDescription": "メーター{start}～{end}、{km} km込み"
+      },
+      "documentEmail": {
+        "send": "お客様に送信",
+        "sendNamed": "{document}をメールで送信",
+        "title": "書類を送信",
+        "description": "書類は PDF としてメールに添付されます。",
+        "documents": "書類",
+        "to": "宛先",
+        "message": "メッセージ",
+        "messageHint": "通常の文面に追加されます。",
+        "submit": "送信",
+        "sent": "{email} に送信しました",
+        "none": "まだ完成した書類はありません。契約書は予約確定後、報告書と請求書は作成後に利用できます。",
+        "notConfigured": "メールを送るには、まずメールボックスを接続してください。",
+        "setUp": "メールを設定",
+        "history": "送信済み",
+        "historyTo": "{date} {email} 宛",
+        "historyBy": "送信者：{name}",
+        "historyAuto": "自動送信",
+        "status": {
+          "sending": "送信中",
+          "failed": "未送信"
+        },
+        "types": {
+          "contract": "レンタル契約書",
+          "departure_inspection": "引き渡し報告書",
+          "return_inspection": "返却報告書",
+          "invoice": "請求書",
+          "credit_note": "返金伝票",
+          "deposit_statement": "保証金の精算",
+          "supplement": "追加請求",
+          "correction": "請求書の訂正",
+          "cancellation": "取消請求書"
+        },
+        "sendByEmail": "メールで送信",
+        "share": "共有",
+        "shareNamed": "{document}を共有",
+        "shareDescription": "PDFをWhatsAppやメールなどのアプリで送ります。",
+        "downloadedInstead": "共有できなかったため、PDFをダウンロードしました。",
+        "pdfFailed": "PDFを読み込めませんでした。ページを再読み込みしてください。",
+        "printNamed": "{document}を印刷",
+        "downloadNamed": "{document}をダウンロード",
+        "sendingTo": "{email} に送信中",
+        "sentTo": "{email} に送信しました",
+        "notSentTo": "{email} に送信できませんでした",
+        "sendAgain": "もう一度送信",
+        "correct": "別の宛先に送る・再送する",
+        "missingAddress": "お客様のメールアドレス",
+        "changeCustomerAddress": "お客様のアドレスを変更"
       }
     },
     "customers": {
@@ -6076,7 +6125,11 @@
             "label": "一部返却",
             "description": "レンタル中に商品の一部が返却されたときの受領書"
           },
-          "emailOnly": "メールのみで送信"
+          "emailOnly": "メールのみで送信",
+          "customer_reservation_completed": {
+            "label": "お礼",
+            "description": "すべて返却され予約が完了したとき"
+          }
         },
         "reminderTiming": {
           "pickupLabel": "受け取りリマインダーの送信タイミング",
@@ -6101,7 +6154,9 @@
           "digestTimeDescription": "ダイジェストを送信する時刻 (ストアのタイムゾーン)。"
         },
         "customerTemplates": {
-          "title": "テンプレートのカスタマイズ"
+          "title": "テンプレートのカスタマイズ",
+          "email": "メールを編集",
+          "sms": "SMSを編集"
         },
         "templateSheet": {
           "insertVariable": "挿入：",
@@ -6129,7 +6184,23 @@
           "smsMessage": "SMSメッセージ",
           "clearMessage": "明確なメッセージ"
         },
-        "templateSaved": "テンプレートが保存されました"
+        "templateSaved": "テンプレートが保存されました",
+        "documents": {
+          "title": "書類を自動送信",
+          "description": "PDF をお客様のメールアドレスに送信します。",
+          "types": {
+            "departure_inspection": "引き渡し報告書",
+            "return_inspection": "返却報告書",
+            "invoice": "請求書",
+            "contract": "レンタル契約書"
+          },
+          "when": {
+            "departure_inspection": "署名されたとき",
+            "return_inspection": "署名されたとき",
+            "invoice": "発行後に送信（返金伝票も）",
+            "contract": "署名されたとき"
+          }
+        }
       },
       "promoCodes": {
         "title": "プロモーションコード",
@@ -8437,6 +8508,171 @@
           "straps": "固定ベルト",
           "blank": "独自のオプション"
         }
+      },
+      "emailDelivery": {
+        "title": "メール送信",
+        "description": "お客様へのメールを送信するメールボックス",
+        "active": "メールは送信されています",
+        "via": "{host} 経由",
+        "sendTest": "自分にテストメールを送る",
+        "testSent": "{email} にテストメールを送信しました",
+        "inactive": "まだメールは送信されていません",
+        "inactiveDescription": "メールボックスを接続すると、お客様に確認やリマインダーが届き、書類もメールで送れます。",
+        "managedByServer": "メールボックスはサーバー側（SMTP_HOST、SMTP_USER、SMTP_PASSWORD、SMTP_FROM）で設定されており、そちらが優先されます。ここで変更するには、サーバーの値を削除してください。",
+        "keyMissing": "まだパスワードを安全に保存できません",
+        "keyMissingDescription": "サーバーに INTEGRATION_ENCRYPTION_KEY がありません。サーバー管理者が一度設定すれば、ここでメールボックスを接続できます。",
+        "setUp": "メールボックスを接続",
+        "account": "メールボックス",
+        "accountDescription": "保存時に一度ログインして設定を確認します。",
+        "provider": "プロバイダー",
+        "otherProvider": "その他",
+        "notes": {
+          "gmail": "Gmail では通常のパスワードではなくアプリ パスワードが必要です。2 段階認証を有効にしたうえで、Google アカウントの「セキュリティ」で作成してください。",
+          "microsoft": "Microsoft は 2026 年末から、送信時のパスワード認証（SMTP AUTH）を既定で無効にしており、将来は廃止する予定です。ログインが拒否された場合は、Microsoft 365 管理者が有効にする必要があります。長期的には他のプロバイダーが確実です。"
+        },
+        "fromName": "差出人名",
+        "fromNameHint": "お客様の受信トレイに表示される名前です。",
+        "fromAddress": "メールアドレス",
+        "host": "サーバー",
+        "port": "ポート",
+        "username": "ユーザー名",
+        "usernameHint": "メールアドレスと同じ場合は空欄にしてください。",
+        "password": "メールボックスのパスワード",
+        "appPassword": "アプリ パスワード",
+        "passwordHint": "暗号化して保存され、再表示されることはありません。",
+        "passwordKept": "保存済みです。変更した場合のみ入力してください。",
+        "save": "確認して保存",
+        "saved": "メールボックスを接続しました",
+        "remove": "メールボックスの接続を解除",
+        "removeTitle": "メールボックスの接続を解除しますか？",
+        "removeDescription": "以後、お客様へのメールは送信されません。"
+      },
+      "customerEmails": {
+        "title": "お客様へのメール",
+        "description": "お客様に届く文面そのままです。",
+        "allEmails": "すべてのメール",
+        "sent": {
+          "automatically": "自動",
+          "byHand": "手動で送信"
+        },
+        "sendThis": "「{email}」を送信",
+        "subject": "件名",
+        "subjectMissing": "件名を入力してください。",
+        "message": "メールの本文",
+        "toolbar": "書式",
+        "insertPlaceholder": "差し込み項目",
+        "addLink": "リンク",
+        "linkRefused": "リンクは https:// で始めてください。",
+        "width": "表示",
+        "computer": "パソコン",
+        "phone": "スマートフォン",
+        "sendSample": "自分にテスト送信",
+        "sampleSent": "{email} にテストを送信しました",
+        "languageNote": "編集した文面は{language}の予約に使われます。ほかの言語のお客様には、その言語の標準文面が届きます。",
+        "reset": "標準に戻す",
+        "resetTitle": "標準に戻しますか？",
+        "resetText": "このメールの編集内容は削除されます。",
+        "saved": "メールを保存しました",
+        "noDelivery": "まだメールは送信されません。メールボックスが接続されていません。",
+        "setUpDelivery": "メールを設定",
+        "hiddenBlock": "{block}：非表示",
+        "showBlock": "表示する",
+        "hideBlock": "{block}を非表示",
+        "moveUp": "{block}を上へ",
+        "moveDown": "{block}を下へ",
+        "addText": "下にテキストを追加",
+        "emptyBlock": "{block}：未登録",
+        "placeholders": {
+          "name": "お客様名",
+          "number": "予約番号",
+          "storeName": "店舗名",
+          "start": "受け取り",
+          "end": "返却",
+          "total": "合計",
+          "deposit": "保証金",
+          "amount": "金額"
+        },
+        "blocks": {
+          "logo": "ロゴ",
+          "status": "予約の状態",
+          "booking": "予約内容",
+          "returned": "返却状況",
+          "amount": "金額",
+          "documents": "書類",
+          "button": "ボタン",
+          "contract": "署名",
+          "legal": "契約と規約",
+          "shop": "ショップへのリンク",
+          "contact": "住所"
+        },
+        "emails": {
+          "customer_request_received": {
+            "name": "リクエスト受付",
+            "when": "リクエストが届いたとき。"
+          },
+          "customer_request_accepted": {
+            "name": "リクエスト承認",
+            "when": "リクエストを承認したとき。"
+          },
+          "customer_request_rejected": {
+            "name": "お断り",
+            "when": "リクエストを断ったとき。"
+          },
+          "customer_reservation_confirmed": {
+            "name": "予約確定",
+            "when": "お支払い後、またはご自身で予約を作成したとき。"
+          },
+          "customer_reminder_pickup": {
+            "name": "明日受け取り",
+            "when": "受け取りの前。何時間前かは「通知」で設定します。"
+          },
+          "customer_reminder_return": {
+            "name": "明日返却",
+            "when": "返却の前。何時間前かは「通知」で設定します。"
+          },
+          "customer_partial_return": {
+            "name": "一部返却",
+            "when": "一部が返却されたとき。"
+          },
+          "customer_reservation_completed": {
+            "name": "お礼",
+            "when": "すべて返却され、予約を完了したとき。"
+          },
+          "customer_reservation_cancelled": {
+            "name": "予約キャンセル",
+            "when": "予約をキャンセルしたとき。"
+          },
+          "customer_quote_sent": {
+            "name": "見積もり",
+            "when": "見積もりを送ったとき。"
+          },
+          "customer_payment_requested": {
+            "name": "お支払い",
+            "when": "オンライン決済を依頼したとき。"
+          },
+          "customer_deposit_authorization_requested": {
+            "name": "保証金",
+            "when": "カードでの保証金を依頼したとき。"
+          },
+          "documents": {
+            "name": "書類",
+            "when": "契約書、点検記録、請求書を添付します。"
+          }
+        },
+        "design": {
+          "title": "メールのデザイン",
+          "description": "お客様へのすべてのメールに適用されます。",
+          "logo": "ロゴ",
+          "logoHelp": "画像がなければ店舗のロゴを使います。",
+          "storeColor": "店舗の色を使う",
+          "font": "フォント",
+          "fontSystem": "標準",
+          "footer": "フッター",
+          "footerPlaceholder": "月〜金 9〜18時、土 9〜13時",
+          "footerHelp": "下に店舗名、住所、連絡先が必ず入ります。",
+          "saved": "デザインを保存しました",
+          "button": "デザイン"
+        }
       }
     },
     "commandPalette": {
@@ -8634,6 +8870,8 @@
       "menu": "メニュー",
       "productsUnits": "個体とラベル",
       "settingsExtras": "オプション",
+      "settingsEmailDelivery": "メール送信",
+      "settingsEmails": "お客様へのメール",
       "invoices": "請求書",
       "settingsPrinters": "プリンター"
     },
@@ -9540,7 +9778,7 @@
       },
       "issue": {
         "title": "請求書を作成",
-        "description": "内容を確認してください。発行した請求書は変更できず、取消のみ可能です。顧客への自動送信は行われません。",
+        "description": "内容を確認してください。発行した請求書は変更できず、取消のみ可能です。",
         "missing": "まだ請求書を作成できません：",
         "customer": "顧客",
         "period": "サービス期間",
@@ -12282,6 +12520,27 @@
     "identityCheckNotConfirmed": "引き渡し前の確定済み予約でのみ可能です。",
     "unitHuExpired": "割り当てた個体の車検 (HU) が切れています。",
     "extraNotAvailable": "「{name}」はこの予約に合わなくなりました。オプションを確認してください。",
+    "emailDeliveryNotEditable": "メール送信はサーバー側で設定されています。",
+    "emailDeliveryPasswordRequired": "メールボックスのパスワードを入力してください。",
+    "emailDelivery": {
+      "auth": "ログインが拒否されました。アドレスとパスワードを確認してください。",
+      "host": "サーバーが見つかりません。名前を確認してください。",
+      "connection": "サーバーが応答しません。サーバーとポートを確認するか、後でもう一度お試しください。",
+      "tls": "安全な接続ができません。ポート（通常 465 または 587）を確認してください。",
+      "sender": "プロバイダーがこの差出人アドレスを受け付けません。",
+      "unknown": "うまくいきませんでした。内容を確認してもう一度お試しください。",
+      "tooManyTries": "試行回数が多すぎます。10 分お待ちください。"
+    },
+    "documentEmail": {
+      "notConfigured": "メールボックスが未接続です。「設定 > メール送信」で接続してください。",
+      "documentGone": "選択した書類はもうありません。選び直してください。",
+      "tooLarge": "書類の合計が 8 MB を超えています。2 通に分けてください。",
+      "alreadySending": "このメールは送信中です。",
+      "failed": "メールを送信できませんでした。もう一度お試しください。",
+      "tooMany": "短時間に送信しすぎています。後でもう一度お試しください。"
+    },
+    "sampleEmailNotSent": "テストを送信できませんでした。もう一度お試しください。",
+    "sampleEmailTooMany": "テストの回数が多すぎます。しばらくしてからお試しください。",
     "printDocumentInvalid": "文書が大きすぎて印刷できません。",
     "printerNotChosen": "先に設定でプリンターを選んでください。",
     "printerNotFound": "このプリンターはもうありません。"
@@ -12896,7 +13155,8 @@
             "reservation_cancelled": "予約キャンセル",
             "quote_sent": "見積もり",
             "booking_confirmed": "予約確定",
-            "reservation_modified": "予約変更"
+            "reservation_modified": "予約変更",
+            "reservation_completed": "お礼"
           }
         }
       }

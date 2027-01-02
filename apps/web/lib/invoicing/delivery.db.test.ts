@@ -148,7 +148,7 @@ describe(
     }
 
     const contractOf = (attachments: EmailAttachment[]) => {
-      const contract = attachments.find((attachment) => attachment.cid.startsWith("contract-"));
+      const contract = attachments.find((attachment) => attachment.cid?.startsWith("contract-"));
       return { cid: contract?.cid, text: contract?.content.toString("ascii") };
     };
 

@@ -415,9 +415,12 @@ describe(
       const invoiceId = nextId("inv");
       const { reservations, purchaseInvoices } = client(MEMBER);
 
-      assert.deepEqual(await reservations.generateInvoice({ reservationId }), {
-        generatedCount: 2,
-      });
+      assert.deepEqual(
+        await reservations.generateInvoice({ reservationId, sendToCustomer: false }),
+        {
+          generatedCount: 2,
+        },
+      );
       assert.deepEqual(await reservations.recheckInvoiceTransmission({ invoiceId }), {
         transmissionStatus: "sent",
       });
@@ -429,7 +432,10 @@ describe(
 
       const received = { storeId: STORE, receivedInvoiceId: invoiceId };
       assert.deepEqual(asked, [
-        { port: "invoices.generate", input: { storeId: STORE, reservationId } },
+        {
+          port: "invoices.generate",
+          input: { storeId: STORE, reservationId, sendToCustomer: false },
+        },
         { port: "invoices.recheck", input: { storeId: STORE, invoiceId } },
         { port: "purchaseInvoices.acknowledge", input: received },
         { port: "purchaseInvoices.accept", input: received },

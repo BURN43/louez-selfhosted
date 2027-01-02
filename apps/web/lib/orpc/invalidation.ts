@@ -83,5 +83,7 @@ export async function invalidateReservationAll(queryClient: QueryClient, reserva
     invalidateReservationList(queryClient),
     invalidateReservationPoll(queryClient),
     invalidateReservationTimelines(queryClient),
+    // A document issued or cancelled is one more to send.
+    queryClient.invalidateQueries({ queryKey: orpc.dashboard.reservationDocuments.list.key() }),
   ]);
 }

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
-import { Pencil } from "lucide-react";
+import { Pencil, Smartphone } from "lucide-react";
 import { toastManager } from "@louez/ui";
 import { WarningIcon } from "@louez/ui/icons";
 import { Button } from "@louez/ui";
@@ -24,6 +24,9 @@ import { orpc } from "@/lib/orpc/react";
 import { ownerNotificationsMutations } from "@/lib/queries/notifications.queries";
 import { NotificationChannels } from "./notification-channels";
 import {
+  AUTO_SENT_DOCUMENT_TYPES,
+  type AutoSentDocumentType,
+  autoSentDocumentsOf,
   DEFAULT_NOTIFICATION_SETTINGS,
   NOTIFICATION_EVENTS_WITH_OWNER_EMAIL,
   type NotificationSettings,
@@ -105,6 +108,7 @@ const CUSTOMER_NOTIFICATION_EVENTS: CustomerNotificationEvent[] = [
   { type: "customer_reservation_confirmed", category: "reservation" },
   { type: "customer_reservation_cancelled", category: "reservation" },
   { type: "customer_partial_return", category: "reservation" },
+  { type: "customer_reservation_completed", category: "reservation" },
   { type: "customer_reminder_pickup", category: "reminder" },
   { type: "customer_reminder_return", category: "reminder" },
 ];
@@ -137,6 +141,9 @@ export const NotificationsForm = ({
   );
   const updateCustomerTemplateMutation = useMutation(
     orpc.dashboard.notifications.updateCustomerTemplate.mutationOptions(),
+  );
+  const setDocumentAutoSendMutation = useMutation(
+    orpc.dashboard.reservationDocuments.setAutoSend.mutationOptions(),
   );
   const updateReminderSettingsMutation = useMutation(
     orpc.dashboard.notifications.updateReminderSettings.mutationOptions(),
@@ -267,6 +274,23 @@ export const NotificationsForm = ({
     }
   };
 
+  const handleDocumentToggle = async (type: AutoSentDocumentType, enabled: boolean) => {
+    const apply = (on: boolean) =>
+      setCustomerSettings((prev) => {
+        const others = autoSentDocumentsOf(prev).filter((sent) => sent !== type);
+        return { ...prev, autoSentDocuments: on ? [...others, type] : others };
+      });
+    apply(enabled);
+    if (readOnly) return;
+    try {
+      await setDocumentAutoSendMutation.mutateAsync({ type, enabled });
+      toastManager.add({ title: t("saved"), type: "success" });
+    } catch {
+      apply(!enabled);
+      toastManager.add({ title: t("saveError"), type: "error" });
+    }
+  };
+
   const handleSaveWebhook = async (url: string) => {
     if (readOnly) {
       setDiscordWebhookUrl(url);
@@ -333,8 +357,10 @@ export const NotificationsForm = ({
   };
 
   // The partial return's receipt is not customizable: its row offers no template.
+  // The e-mails have a page of their own; the sheet keeps the SMS. The landing
+  // demo, which has one page, edits both in the sheet.
   const templateEditor = (eventType: CustomerNotificationEventType) =>
-    customerNotificationOffersTemplate(eventType)
+    customerNotificationOffersTemplate(eventType) && (readOnly || smsOffered)
       ? () => void handleOpenTemplateModal(eventType)
       : undefined;
 
@@ -481,7 +507,15 @@ export const NotificationsForm = ({
         config={customerSettings[event.type]}
         onToggle={handleCustomerToggle}
         onEditTemplate={templateEditor(event.type)}
-        editTemplateLabel={t("customerTemplates.title")}
+        editTemplateLabel={readOnly ? t("customerTemplates.title") : t("customerTemplates.sms")}
+        editEmail={
+          readOnly
+            ? undefined
+            : {
+                href: `/dashboard/settings/emails?mail=${event.type}`,
+                label: t("customerTemplates.email"),
+              }
+        }
         smsOffered={smsOffered}
         smsUnavailable={!offersSms ? t("customerEvents.emailOnly") : customerSmsReason}
         isPending={isTogglePending}
@@ -727,6 +761,27 @@ export const NotificationsForm = ({
                 }
               />
             </SettingsSection>
+
+            <SettingsSection title={t("documents.title")} description={t("documents.description")}>
+              <div>
+                {AUTO_SENT_DOCUMENT_TYPES.map((type) => (
+                  <label
+                    key={type}
+                    className="flex min-h-11 cursor-pointer items-center justify-between gap-xl edge-b-s py-l last:edge-none"
+                  >
+                    <EventLabel
+                      label={t(`documents.types.${type}`)}
+                      description={t(`documents.when.${type}`)}
+                    />
+                    <Switch
+                      checked={autoSentDocumentsOf(customerSettings).includes(type)}
+                      onCheckedChange={(checked) => void handleDocumentToggle(type, checked)}
+                      disabled={setDocumentAutoSendMutation.isPending}
+                    />
+                  </label>
+                ))}
+              </div>
+            </SettingsSection>
           </TabsPanel>
         </Tabs>
 
@@ -742,6 +797,7 @@ export const NotificationsForm = ({
             store={storeInfo}
             autoFocus={!readOnly}
             modal={!readOnly}
+            smsOnly={!readOnly}
             renderSmsPreview={renderSmsPreview}
           />
         )}
@@ -1014,6 +1070,8 @@ interface CustomerNotificationRowProps {
   /** Absent for a message the store cannot customize. */
   onEditTemplate?: () => void;
   editTemplateLabel: string;
+  /** The page where its e-mail is edited. */
+  editEmail?: { href: string; label: string };
   /** Whether this instance sends SMS at all: without it the row has no SMS cell. */
   smsOffered: boolean;
   /** Why SMS can't be used for this message; the cell shows its saved switch, greyed out. */
@@ -1029,6 +1087,7 @@ const CustomerNotificationRow = ({
   onToggle,
   onEditTemplate,
   editTemplateLabel,
+  editEmail,
   smsOffered,
   smsUnavailable,
   isPending,
@@ -1065,7 +1124,24 @@ const CustomerNotificationRow = ({
             )}
           </ChannelCell>
         )}
-        <div className="ml-auto flex sm:ml-zero sm:w-10 sm:justify-center">
+        <div className="ml-auto flex sm:ml-zero sm:min-w-10 sm:justify-center">
+          {editEmail && (
+            <Tooltip>
+              <TooltipTrigger
+                render={
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    aria-label={`${editEmail.label} · ${label}`}
+                    render={<Link href={editEmail.href} />}
+                  />
+                }
+              >
+                <Pencil className="size-4" aria-hidden="true" />
+              </TooltipTrigger>
+              <TooltipContent>{editEmail.label}</TooltipContent>
+            </Tooltip>
+          )}
           {onEditTemplate && (
             <Tooltip>
               <TooltipTrigger
@@ -1079,7 +1155,11 @@ const CustomerNotificationRow = ({
                   />
                 }
               >
-                <Pencil className="size-4" aria-hidden="true" />
+                {editEmail ? (
+                  <Smartphone className="size-4" aria-hidden="true" />
+                ) : (
+                  <Pencil className="size-4" aria-hidden="true" />
+                )}
               </TooltipTrigger>
               <TooltipContent>{editTemplateLabel}</TooltipContent>
             </Tooltip>

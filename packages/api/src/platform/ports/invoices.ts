@@ -20,6 +20,8 @@ export interface InvoicesPort {
   generateForReservation: (input: {
     storeId: string;
     reservationId: string;
+    /** Overrides the store's setting on sending them to the customer. */
+    sendToCustomer?: boolean;
   }) => Promise<{ generatedCount: number }>;
   /** What a German reservation's invoice would say, and what it still misses. */
   getDraft: (input: { storeId: string; reservationId: string }) => Promise<InvoiceDraft>;

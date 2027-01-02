@@ -476,5 +476,26 @@
     "expired": "verlopen, was geldig tot en met {date}",
     "cta": "Exemplaren bekijken",
     "footer": "Vul na de keuring de nieuwe datum in bij het exemplaar."
+  },
+  "deliveryTest": {
+    "subject": "Testmail: de verzending werkt",
+    "title": "De verzending werkt",
+    "body": "Deze testmail is aangekomen. E-mails aan uw klanten gaan dezelfde weg."
+  },
+  "documents": {
+    "subject": "Uw documenten bij boeking {number}",
+    "title": "Uw documenten",
+    "body": "In de bijlage vindt u uw documenten als pdf. Vragen? Beantwoord gewoon deze e-mail.",
+    "types": {
+      "contract": "Huurcontract",
+      "departure_inspection": "Overdrachtsrapport",
+      "return_inspection": "Retourrapport",
+      "invoice": "Factuur",
+      "credit_note": "Creditnota",
+      "deposit_statement": "Borgafrekening",
+      "supplement": "Naberekening",
+      "correction": "Factuurcorrectie",
+      "cancellation": "Annuleringsfactuur"
+    }
   }
 }

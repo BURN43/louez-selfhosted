@@ -4247,6 +4247,55 @@
         "add": "Als regel toevoegen",
         "lineName": "Extra kilometers: {extra} km × {price}",
         "lineDescription": "Stand {start} tot {end}, {km} km inbegrepen"
+      },
+      "documentEmail": {
+        "send": "Naar klant sturen",
+        "sendNamed": "{document} e-mailen",
+        "title": "Documenten versturen",
+        "description": "De documenten worden als pdf bijgevoegd.",
+        "documents": "Documenten",
+        "to": "Ontvanger",
+        "message": "Bericht",
+        "messageHint": "Komt bij de gebruikelijke tekst van de e-mail.",
+        "submit": "Versturen",
+        "sent": "Verstuurd naar {email}",
+        "none": "Er is nog geen document klaar. Het contract is er vanaf de bevestiging, rapporten en facturen zodra ze zijn gemaakt.",
+        "notConfigured": "Koppel eerst uw mailbox om e-mails te versturen.",
+        "setUp": "E-mail instellen",
+        "history": "Verstuurd",
+        "historyTo": "{date} naar {email}",
+        "historyBy": "door {name}",
+        "historyAuto": "automatisch",
+        "status": {
+          "sending": "wordt verzonden",
+          "failed": "niet verzonden"
+        },
+        "types": {
+          "contract": "Huurcontract",
+          "departure_inspection": "Overdrachtsrapport",
+          "return_inspection": "Retourrapport",
+          "invoice": "Factuur",
+          "credit_note": "Creditnota",
+          "deposit_statement": "Borgafrekening",
+          "supplement": "Naberekening",
+          "correction": "Factuurcorrectie",
+          "cancellation": "Annuleringsfactuur"
+        },
+        "sendByEmail": "Per e-mail versturen",
+        "share": "Delen",
+        "shareNamed": "{document} delen",
+        "shareDescription": "Als pdf via WhatsApp, mail of een andere app.",
+        "downloadedInstead": "Delen lukte niet; de pdf is gedownload.",
+        "pdfFailed": "De pdf kon niet worden geladen. Herlaad de pagina.",
+        "printNamed": "{document} afdrukken",
+        "downloadNamed": "{document} downloaden",
+        "sendingTo": "Wordt verstuurd naar {email}",
+        "sentTo": "Verstuurd naar {email}",
+        "notSentTo": "Niet verstuurd naar {email}",
+        "sendAgain": "Opnieuw versturen",
+        "correct": "Ander adres of opnieuw versturen",
+        "missingAddress": "E-mailadres van de klant",
+        "changeCustomerAddress": "Adres bij de klant wijzigen"
       }
     },
     "customers": {
@@ -5721,7 +5770,11 @@
             "label": "Gedeeltelijke retour",
             "description": "Bewijs wanneer een deel van de artikelen tijdens de verhuur terugkomt"
           },
-          "emailOnly": "Alleen per e-mail verzonden"
+          "emailOnly": "Alleen per e-mail verzonden",
+          "customer_reservation_completed": {
+            "label": "Bedankt",
+            "description": "Wanneer alles terug is en de boeking is afgerond"
+          }
         },
         "reminderTiming": {
           "pickupLabel": "Ophaalherinnering voorlooptijd",
@@ -5746,7 +5799,9 @@
           "digestTimeDescription": "Tijdstip van de dag (tijdzone van uw winkel) om de samenvatting te versturen."
         },
         "customerTemplates": {
-          "title": "Sjabloon aanpassen"
+          "title": "Sjabloon aanpassen",
+          "email": "E-mail bewerken",
+          "sms": "Sms bewerken"
         },
         "templateSheet": {
           "insertVariable": "Invoegen:",
@@ -5774,7 +5829,23 @@
           "smsMessage": "SMS-bericht",
           "clearMessage": "Bericht wissen"
         },
-        "templateSaved": "Sjabloon opgeslagen"
+        "templateSaved": "Sjabloon opgeslagen",
+        "documents": {
+          "title": "Documenten automatisch versturen",
+          "description": "Als pdf naar het e-mailadres van de klant.",
+          "types": {
+            "departure_inspection": "Overdrachtsrapport",
+            "return_inspection": "Retourrapport",
+            "invoice": "Factuur",
+            "contract": "Huurcontract"
+          },
+          "when": {
+            "departure_inspection": "Zodra het is ondertekend",
+            "return_inspection": "Zodra het is ondertekend",
+            "invoice": "Zodra opgemaakt, ook creditnota’s",
+            "contract": "Zodra het is ondertekend"
+          }
+        }
       },
       "promoCodes": {
         "title": "Actiecodes",
@@ -8437,6 +8508,171 @@
           "straps": "Spanbanden",
           "blank": "Eigen extra"
         }
+      },
+      "emailDelivery": {
+        "title": "E-mailverzending",
+        "description": "De mailbox waarmee uw e-mails naar klanten gaan",
+        "active": "E-mails worden verzonden",
+        "via": "via {host}",
+        "sendTest": "Testmail naar mij",
+        "testSent": "Testmail verzonden naar {email}",
+        "inactive": "Er worden nog geen e-mails verzonden",
+        "inactiveDescription": "Koppel uw mailbox. Klanten krijgen dan bevestigingen en herinneringen, en u kunt documenten e-mailen.",
+        "managedByServer": "De mailbox is op de server ingesteld (SMTP_HOST, SMTP_USER, SMTP_PASSWORD, SMTP_FROM) en gaat voor. Verwijder deze waarden van de server om hem hier te wijzigen.",
+        "keyMissing": "Het wachtwoord kan nog niet veilig worden opgeslagen",
+        "keyMissingDescription": "Op de server ontbreekt de sleutel INTEGRATION_ENCRYPTION_KEY. De beheerder maakt die één keer aan. Daarna kunt u de mailbox hier koppelen.",
+        "setUp": "Mailbox koppelen",
+        "account": "Mailbox",
+        "accountDescription": "Bij het opslaan melden we ons één keer aan om alles te controleren.",
+        "provider": "Provider",
+        "otherProvider": "Andere provider",
+        "notes": {
+          "gmail": "Gmail vraagt een app-wachtwoord in plaats van uw gewone wachtwoord. U maakt het in uw Google-account onder ‘Beveiliging’, zodra verificatie in twee stappen aan staat.",
+          "microsoft": "Sinds eind 2026 zet Microsoft aanmelden met wachtwoord voor verzenden (‘SMTP AUTH’) standaard uit en stopt er later mee. Wordt de aanmelding geweigerd, dan moet uw Microsoft 365-beheerder dit eerst aanzetten. Op termijn is een andere provider de veilige keuze."
+        },
+        "fromName": "Naam afzender",
+        "fromNameHint": "Zo zien klanten u in hun inbox.",
+        "fromAddress": "E-mailadres",
+        "host": "Server",
+        "port": "Poort",
+        "username": "Gebruikersnaam",
+        "usernameHint": "Leeg laten als het het e-mailadres is.",
+        "password": "Wachtwoord van de mailbox",
+        "appPassword": "App-wachtwoord",
+        "passwordHint": "Wordt versleuteld opgeslagen en nooit meer getoond.",
+        "passwordKept": "Opgeslagen. Alleen invullen als het is gewijzigd.",
+        "save": "Controleren en opslaan",
+        "saved": "Mailbox gekoppeld",
+        "remove": "Mailbox ontkoppelen",
+        "removeTitle": "Mailbox ontkoppelen?",
+        "removeDescription": "Er gaan dan geen e-mails meer naar klanten."
+      },
+      "customerEmails": {
+        "title": "E-mails aan klanten",
+        "description": "Wat uw klanten ontvangen, woord voor woord.",
+        "allEmails": "Alle e-mails",
+        "sent": {
+          "automatically": "Automatisch",
+          "byHand": "Met de hand verstuurd"
+        },
+        "sendThis": "“{email}” versturen",
+        "subject": "Onderwerp",
+        "subjectMissing": "Vul een onderwerp in.",
+        "message": "Tekst van de e-mail",
+        "toolbar": "Tekst opmaken",
+        "insertPlaceholder": "Invulveld",
+        "addLink": "Link",
+        "linkRefused": "De link moet met https:// beginnen.",
+        "width": "Weergave",
+        "computer": "Computer",
+        "phone": "Telefoon",
+        "sendSample": "Test naar mij sturen",
+        "sampleSent": "Test verstuurd naar {email}",
+        "languageNote": "Uw eigen tekst geldt voor boekingen in het {language}. Klanten met een andere taal krijgen de standaardtekst in hun taal.",
+        "reset": "Standaard herstellen",
+        "resetTitle": "Standaard herstellen?",
+        "resetText": "Uw eigen tekst van deze e-mail wordt verwijderd.",
+        "saved": "E-mail opgeslagen",
+        "noDelivery": "Er gaan nog geen e-mails uit: er is geen mailbox verbonden.",
+        "setUpDelivery": "E-mail instellen",
+        "hiddenBlock": "{block}: verborgen",
+        "showBlock": "Tonen",
+        "hideBlock": "{block} verbergen",
+        "moveUp": "{block} omhoog",
+        "moveDown": "{block} omlaag",
+        "addText": "Tekst eronder toevoegen",
+        "emptyBlock": "{block}: niets ingevuld",
+        "placeholders": {
+          "name": "Naam klant",
+          "number": "Boekingsnummer",
+          "storeName": "Naam winkel",
+          "start": "Ophalen",
+          "end": "Inleveren",
+          "total": "Totaal",
+          "deposit": "Borg",
+          "amount": "Bedrag"
+        },
+        "blocks": {
+          "logo": "Logo",
+          "status": "Boekingsstatus",
+          "booking": "Boekingsoverzicht",
+          "returned": "Stand van inlevering",
+          "amount": "Bedrag",
+          "documents": "Documenten",
+          "button": "Knop",
+          "contract": "Handtekening",
+          "legal": "Contract en voorwaarden",
+          "shop": "Link naar de winkel",
+          "contact": "Adres"
+        },
+        "emails": {
+          "customer_request_received": {
+            "name": "Aanvraag ontvangen",
+            "when": "Zodra een aanvraag binnenkomt."
+          },
+          "customer_request_accepted": {
+            "name": "Aanvraag geaccepteerd",
+            "when": "Wanneer u een aanvraag accepteert."
+          },
+          "customer_request_rejected": {
+            "name": "Afwijzing",
+            "when": "Wanneer u een aanvraag afwijst."
+          },
+          "customer_reservation_confirmed": {
+            "name": "Boeking bevestigd",
+            "when": "Na betaling, of wanneer u zelf een boeking maakt."
+          },
+          "customer_reminder_pickup": {
+            "name": "Ophalen morgen",
+            "when": "Voor het ophalen. Hoe lang ervoor stelt u in bij Meldingen."
+          },
+          "customer_reminder_return": {
+            "name": "Inleveren morgen",
+            "when": "Voor het inleveren. Hoe lang ervoor stelt u in bij Meldingen."
+          },
+          "customer_partial_return": {
+            "name": "Gedeeltelijke inlevering",
+            "when": "Wanneer een deel van de huur terug is."
+          },
+          "customer_reservation_completed": {
+            "name": "Bedankt",
+            "when": "Wanneer alles terug is en u de boeking afrondt."
+          },
+          "customer_reservation_cancelled": {
+            "name": "Boeking geannuleerd",
+            "when": "Wanneer u een boeking annuleert."
+          },
+          "customer_quote_sent": {
+            "name": "Offerte",
+            "when": "Wanneer u een offerte verstuurt."
+          },
+          "customer_payment_requested": {
+            "name": "Betaling",
+            "when": "Wanneer u een online betaling vraagt."
+          },
+          "customer_deposit_authorization_requested": {
+            "name": "Borg",
+            "when": "Wanneer u een borg per kaart vraagt."
+          },
+          "documents": {
+            "name": "Documenten",
+            "when": "Met contract, rapporten en facturen als bijlage."
+          }
+        },
+        "design": {
+          "title": "Uiterlijk van alle e-mails",
+          "description": "Geldt voor elke e-mail aan klanten.",
+          "logo": "Logo",
+          "logoHelp": "Zonder eigen afbeelding wordt het winkellogo gebruikt.",
+          "storeColor": "Winkelkleur gebruiken",
+          "font": "Lettertype",
+          "fontSystem": "Standaard",
+          "footer": "Voettekst",
+          "footerPlaceholder": "Ma–vr 9–18 uur, za 9–13 uur",
+          "footerHelp": "Naam, adres en contactgegevens van uw winkel staan er altijd onder.",
+          "saved": "Uiterlijk opgeslagen",
+          "button": "Uiterlijk"
+        }
       }
     },
     "commandPalette": {
@@ -8634,6 +8870,8 @@
       "menu": "Menu",
       "productsUnits": "Exemplaren en etiketten",
       "settingsExtras": "Extra's",
+      "settingsEmailDelivery": "E-mailverzending",
+      "settingsEmails": "E-mails aan klanten",
       "invoices": "Facturen",
       "settingsPrinters": "Printers"
     },
@@ -9540,7 +9778,7 @@
       },
       "issue": {
         "title": "Factuur maken",
-        "description": "Controleer de gegevens. Een uitgegeven factuur kan niet meer worden gewijzigd, alleen geannuleerd. Er wordt niets automatisch naar de klant gestuurd.",
+        "description": "Controleer de gegevens. Een uitgegeven factuur kan niet meer worden gewijzigd, alleen geannuleerd.",
         "missing": "De factuur kan nog niet worden gemaakt:",
         "customer": "Klant",
         "period": "Leveringsperiode",
@@ -12282,6 +12520,27 @@
     "identityCheckNotConfirmed": "Dit kan alleen bij een bevestigde reservering, vóór de overdracht.",
     "unitHuExpired": "De voertuigkeuring (HU) van een toegewezen exemplaar is verlopen.",
     "extraNotAvailable": "‘{name}’ past niet meer bij deze boeking. Controleer uw extra's.",
+    "emailDeliveryNotEditable": "De e-mailverzending wordt op de server ingesteld.",
+    "emailDeliveryPasswordRequired": "Vul het wachtwoord van de mailbox in.",
+    "emailDelivery": {
+      "auth": "Aanmelding geweigerd. Controleer adres en wachtwoord.",
+      "host": "Deze server is niet gevonden. Controleer de naam.",
+      "connection": "De server antwoordt niet. Controleer server en poort of probeer het later.",
+      "tls": "Geen veilige verbinding mogelijk. Controleer de poort (meestal 465 of 587).",
+      "sender": "De provider accepteert dit afzenderadres niet.",
+      "unknown": "Dat is niet gelukt. Controleer de gegevens en probeer opnieuw.",
+      "tooManyTries": "Te veel pogingen. Wacht tien minuten."
+    },
+    "documentEmail": {
+      "notConfigured": "Er is nog geen mailbox gekoppeld. Dat kan onder Instellingen > E-mailverzending.",
+      "documentGone": "Een gekozen document bestaat niet meer. Kies opnieuw.",
+      "tooLarge": "De documenten zijn samen groter dan 8 MB. Verdeel ze over twee e-mails.",
+      "alreadySending": "Deze e-mail wordt verzonden.",
+      "failed": "De e-mail is niet verzonden. Probeer het opnieuw.",
+      "tooMany": "Te veel e-mails in korte tijd. Probeer het later."
+    },
+    "sampleEmailNotSent": "De test is niet verstuurd. Probeer het opnieuw.",
+    "sampleEmailTooMany": "Te veel tests in korte tijd. Probeer het later opnieuw.",
     "printDocumentInvalid": "Het document is te groot om te printen.",
     "printerNotChosen": "Kies eerst een printer in de instellingen.",
     "printerNotFound": "Deze printer bestaat niet meer."
@@ -12896,7 +13155,8 @@
             "reservation_cancelled": "boeking geannuleerd",
             "quote_sent": "offerte",
             "booking_confirmed": "boeking bevestigd",
-            "reservation_modified": "boeking gewijzigd"
+            "reservation_modified": "boeking gewijzigd",
+            "reservation_completed": "bedankt"
           }
         }
       }

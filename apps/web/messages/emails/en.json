@@ -476,5 +476,26 @@
     "expired": "expired, was valid until {date}",
     "cta": "View units",
     "footer": "Enter the new date on the unit once the test is done."
+  },
+  "deliveryTest": {
+    "subject": "Test email: delivery works",
+    "title": "Delivery works",
+    "body": "This test email has arrived. Emails to your customers take the same way."
+  },
+  "documents": {
+    "subject": "Your documents for booking {number}",
+    "title": "Your documents",
+    "body": "Your documents are attached as PDFs. If you have a question, just reply to this email.",
+    "types": {
+      "contract": "Rental contract",
+      "departure_inspection": "Handover report",
+      "return_inspection": "Return report",
+      "invoice": "Invoice",
+      "credit_note": "Credit note",
+      "deposit_statement": "Deposit statement",
+      "supplement": "Later charge",
+      "correction": "Invoice correction",
+      "cancellation": "Cancellation invoice"
+    }
   }
 }

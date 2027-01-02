@@ -4293,6 +4293,55 @@
         "add": "Tambahkan sebagai baris",
         "lineName": "Kilometer tambahan: {extra} km × {price}",
         "lineDescription": "Angka {start} sampai {end}, termasuk {km} km"
+      },
+      "documentEmail": {
+        "send": "Kirim ke pelanggan",
+        "sendNamed": "Kirim {document} lewat email",
+        "title": "Kirim dokumen",
+        "description": "Dokumen dilampirkan ke email sebagai PDF.",
+        "documents": "Dokumen",
+        "to": "Penerima",
+        "message": "Pesan",
+        "messageHint": "Ditambahkan ke teks email biasa.",
+        "submit": "Kirim",
+        "sent": "Dikirim ke {email}",
+        "none": "Belum ada dokumen yang siap. Kontrak tersedia sejak konfirmasi, laporan dan faktur setelah dibuat.",
+        "notConfigured": "Hubungkan kotak surat Anda terlebih dahulu agar email dapat dikirim.",
+        "setUp": "Siapkan email",
+        "history": "Terkirim",
+        "historyTo": "{date} ke {email}",
+        "historyBy": "oleh {name}",
+        "historyAuto": "otomatis",
+        "status": {
+          "sending": "sedang dikirim",
+          "failed": "tidak terkirim"
+        },
+        "types": {
+          "contract": "Kontrak sewa",
+          "departure_inspection": "Laporan serah terima",
+          "return_inspection": "Laporan pengembalian",
+          "invoice": "Faktur",
+          "credit_note": "Nota kredit",
+          "deposit_statement": "Perhitungan deposit",
+          "supplement": "Tagihan susulan",
+          "correction": "Koreksi faktur",
+          "cancellation": "Faktur pembatalan"
+        },
+        "sendByEmail": "Kirim lewat email",
+        "share": "Bagikan",
+        "shareNamed": "Bagikan: {document}",
+        "shareDescription": "Sebagai PDF lewat WhatsApp, email, atau aplikasi lain.",
+        "downloadedInstead": "Gagal membagikan; PDF telah diunduh.",
+        "pdfFailed": "PDF gagal dimuat. Muat ulang halaman.",
+        "printNamed": "Cetak: {document}",
+        "downloadNamed": "Unduh: {document}",
+        "sendingTo": "Mengirim ke {email}",
+        "sentTo": "Terkirim ke {email}",
+        "notSentTo": "Gagal terkirim ke {email}",
+        "sendAgain": "Kirim lagi",
+        "correct": "Alamat lain atau kirim lagi",
+        "missingAddress": "Alamat email pelanggan",
+        "changeCustomerAddress": "Ubah alamat pelanggan"
       }
     },
     "customers": {
@@ -6076,7 +6125,11 @@
             "label": "Pengembalian sebagian",
             "description": "Tanda terima saat sebagian barang kembali selama masa sewa"
           },
-          "emailOnly": "Hanya dikirim lewat email"
+          "emailOnly": "Hanya dikirim lewat email",
+          "customer_reservation_completed": {
+            "label": "Terima kasih",
+            "description": "Saat semua kembali dan pemesanan selesai"
+          }
         },
         "reminderTiming": {
           "pickupLabel": "Penundaan pengingat penjemputan",
@@ -6101,7 +6154,9 @@
           "digestTimeDescription": "Waktu (zona waktu toko Anda) untuk mengirimkan intisari."
         },
         "customerTemplates": {
-          "title": "Sesuaikan templat"
+          "title": "Sesuaikan templat",
+          "email": "Edit email",
+          "sms": "Edit SMS"
         },
         "templateSheet": {
           "insertVariable": "Sisipkan:",
@@ -6129,7 +6184,23 @@
           "smsMessage": "pesan SMS",
           "clearMessage": "Pesan yang jelas"
         },
-        "templateSaved": "Templat disimpan"
+        "templateSaved": "Templat disimpan",
+        "documents": {
+          "title": "Kirim dokumen otomatis",
+          "description": "Sebagai PDF ke alamat email pelanggan.",
+          "types": {
+            "departure_inspection": "Laporan serah terima",
+            "return_inspection": "Laporan pengembalian",
+            "invoice": "Faktur",
+            "contract": "Kontrak sewa"
+          },
+          "when": {
+            "departure_inspection": "Setelah ditandatangani",
+            "return_inspection": "Setelah ditandatangani",
+            "invoice": "Setelah diterbitkan, termasuk nota kredit",
+            "contract": "Setelah ditandatangani"
+          }
+        }
       },
       "promoCodes": {
         "title": "Kode promo",
@@ -8437,6 +8508,171 @@
           "straps": "Tali pengikat",
           "blank": "Tambahan sendiri"
         }
+      },
+      "emailDelivery": {
+        "title": "Pengiriman email",
+        "description": "Kotak surat yang mengirim email ke pelanggan",
+        "active": "Email sedang dikirim",
+        "via": "melalui {host}",
+        "sendTest": "Kirimi saya email uji coba",
+        "testSent": "Email uji coba dikirim ke {email}",
+        "inactive": "Belum ada email yang dikirim",
+        "inactiveDescription": "Hubungkan kotak surat Anda. Pelanggan akan menerima konfirmasi dan pengingat, dan Anda dapat mengirim dokumen lewat email.",
+        "managedByServer": "Kotak surat diatur di server (SMTP_HOST, SMTP_USER, SMTP_PASSWORD, SMTP_FROM) dan lebih diutamakan. Untuk mengubahnya di sini, hapus nilai tersebut dari server.",
+        "keyMissing": "Kata sandi belum dapat disimpan dengan aman",
+        "keyMissingDescription": "Server belum memiliki INTEGRATION_ENCRYPTION_KEY. Pengelola server cukup membuatnya sekali. Setelah itu kotak surat dapat dihubungkan di sini.",
+        "setUp": "Hubungkan kotak surat",
+        "account": "Kotak surat",
+        "accountDescription": "Saat menyimpan, kami masuk sekali untuk memeriksa semuanya.",
+        "provider": "Penyedia",
+        "otherProvider": "Penyedia lain",
+        "notes": {
+          "gmail": "Gmail memerlukan sandi aplikasi, bukan sandi biasa. Buat di Akun Google pada bagian “Keamanan” setelah Verifikasi 2 Langkah aktif.",
+          "microsoft": "Sejak akhir 2026 Microsoft menonaktifkan login dengan kata sandi untuk pengiriman (“SMTP AUTH”) secara bawaan dan nantinya akan menghentikannya. Jika login ditolak, administrator Microsoft 365 harus mengaktifkannya dulu. Untuk jangka panjang, penyedia lain lebih aman."
+        },
+        "fromName": "Nama pengirim",
+        "fromNameHint": "Nama yang dilihat pelanggan di kotak masuk.",
+        "fromAddress": "Alamat email",
+        "host": "Server",
+        "port": "Port",
+        "username": "Nama pengguna",
+        "usernameHint": "Kosongkan jika sama dengan alamat email.",
+        "password": "Kata sandi kotak surat",
+        "appPassword": "Sandi aplikasi",
+        "passwordHint": "Disimpan terenkripsi dan tidak ditampilkan lagi.",
+        "passwordKept": "Tersimpan. Isi hanya jika berubah.",
+        "save": "Periksa dan simpan",
+        "saved": "Kotak surat terhubung",
+        "remove": "Putuskan kotak surat",
+        "removeTitle": "Putuskan kotak surat?",
+        "removeDescription": "Email tidak akan lagi dikirim ke pelanggan."
+      },
+      "customerEmails": {
+        "title": "Email ke pelanggan",
+        "description": "Yang diterima pelanggan, kata demi kata.",
+        "allEmails": "Semua email",
+        "sent": {
+          "automatically": "Otomatis",
+          "byHand": "Dikirim manual"
+        },
+        "sendThis": "Kirim “{email}”",
+        "subject": "Subjek",
+        "subjectMissing": "Masukkan subjek.",
+        "message": "Isi email",
+        "toolbar": "Format teks",
+        "insertPlaceholder": "Isian",
+        "addLink": "Tautan",
+        "linkRefused": "Tautan harus diawali https://.",
+        "width": "Tampilan",
+        "computer": "Komputer",
+        "phone": "Ponsel",
+        "sendSample": "Kirim uji ke saya",
+        "sampleSent": "Uji dikirim ke {email}",
+        "languageNote": "Teks Anda dipakai untuk pemesanan dalam {language}. Pelanggan lain menerima teks standar dalam bahasa mereka.",
+        "reset": "Kembalikan ke standar",
+        "resetTitle": "Kembalikan ke standar?",
+        "resetText": "Teks Anda untuk email ini akan dihapus.",
+        "saved": "Email disimpan",
+        "noDelivery": "Email belum terkirim: belum ada kotak surat yang terhubung.",
+        "setUpDelivery": "Siapkan email",
+        "hiddenBlock": "{block}: disembunyikan",
+        "showBlock": "Tampilkan",
+        "hideBlock": "Sembunyikan {block}",
+        "moveUp": "Naikkan {block}",
+        "moveDown": "Turunkan {block}",
+        "addText": "Tambah teks di bawah",
+        "emptyBlock": "{block}: belum diisi",
+        "placeholders": {
+          "name": "Nama pelanggan",
+          "number": "Nomor pemesanan",
+          "storeName": "Nama toko",
+          "start": "Pengambilan",
+          "end": "Pengembalian",
+          "total": "Total",
+          "deposit": "Deposit",
+          "amount": "Jumlah"
+        },
+        "blocks": {
+          "logo": "Logo",
+          "status": "Status pemesanan",
+          "booking": "Ringkasan pemesanan",
+          "returned": "Status pengembalian",
+          "amount": "Jumlah",
+          "documents": "Dokumen",
+          "button": "Tombol",
+          "contract": "Tanda tangan",
+          "legal": "Kontrak dan ketentuan",
+          "shop": "Tautan toko",
+          "contact": "Alamat"
+        },
+        "emails": {
+          "customer_request_received": {
+            "name": "Permintaan diterima",
+            "when": "Saat permintaan masuk."
+          },
+          "customer_request_accepted": {
+            "name": "Permintaan disetujui",
+            "when": "Saat Anda menyetujui permintaan."
+          },
+          "customer_request_rejected": {
+            "name": "Penolakan",
+            "when": "Saat Anda menolak permintaan."
+          },
+          "customer_reservation_confirmed": {
+            "name": "Pemesanan dikonfirmasi",
+            "when": "Setelah pembayaran, atau saat Anda membuat pemesanan."
+          },
+          "customer_reminder_pickup": {
+            "name": "Pengambilan besok",
+            "when": "Sebelum pengambilan. Atur jaraknya di Notifikasi."
+          },
+          "customer_reminder_return": {
+            "name": "Pengembalian besok",
+            "when": "Sebelum pengembalian. Atur jaraknya di Notifikasi."
+          },
+          "customer_partial_return": {
+            "name": "Pengembalian sebagian",
+            "when": "Saat sebagian sewa kembali."
+          },
+          "customer_reservation_completed": {
+            "name": "Terima kasih",
+            "when": "Saat semuanya kembali dan pemesanan selesai."
+          },
+          "customer_reservation_cancelled": {
+            "name": "Pemesanan dibatalkan",
+            "when": "Saat Anda membatalkan pemesanan."
+          },
+          "customer_quote_sent": {
+            "name": "Penawaran",
+            "when": "Saat Anda mengirim penawaran."
+          },
+          "customer_payment_requested": {
+            "name": "Pembayaran",
+            "when": "Saat Anda meminta pembayaran online."
+          },
+          "customer_deposit_authorization_requested": {
+            "name": "Deposit",
+            "when": "Saat Anda meminta deposit kartu."
+          },
+          "documents": {
+            "name": "Dokumen",
+            "when": "Dengan kontrak, laporan, dan faktur terlampir."
+          }
+        },
+        "design": {
+          "title": "Tampilan semua email",
+          "description": "Berlaku untuk semua email pelanggan.",
+          "logo": "Logo",
+          "logoHelp": "Tanpa gambar, logo toko dipakai.",
+          "storeColor": "Pakai warna toko",
+          "font": "Font",
+          "fontSystem": "Standar",
+          "footer": "Catatan kaki",
+          "footerPlaceholder": "Sen–Jum 9–18, Sab 9–13",
+          "footerHelp": "Nama, alamat, dan kontak toko selalu tercantum di bawahnya.",
+          "saved": "Tampilan disimpan",
+          "button": "Tampilan"
+        }
       }
     },
     "commandPalette": {
@@ -8634,6 +8870,8 @@
       "menu": "Menu",
       "productsUnits": "Unit dan label",
       "settingsExtras": "Tambahan",
+      "settingsEmailDelivery": "Pengiriman email",
+      "settingsEmails": "Email ke pelanggan",
       "invoices": "Faktur",
       "settingsPrinters": "Printer"
     },
@@ -9540,7 +9778,7 @@
       },
       "issue": {
         "title": "Buat faktur",
-        "description": "Periksa datanya. Faktur yang sudah diterbitkan tidak dapat diubah, hanya dibatalkan. Tidak ada yang dikirim otomatis ke pelanggan.",
+        "description": "Periksa datanya. Faktur yang sudah diterbitkan tidak dapat diubah, hanya dibatalkan.",
         "missing": "Faktur belum dapat dibuat:",
         "customer": "Pelanggan",
         "period": "Periode layanan",
@@ -12282,6 +12520,27 @@
     "identityCheckNotConfirmed": "Hanya untuk reservasi terkonfirmasi sebelum serah terima.",
     "unitHuExpired": "Uji kelaikan (HU) unit yang ditetapkan sudah kedaluwarsa.",
     "extraNotAvailable": "“{name}” tidak lagi sesuai dengan reservasi ini. Periksa item tambahan Anda.",
+    "emailDeliveryNotEditable": "Pengiriman email diatur di server.",
+    "emailDeliveryPasswordRequired": "Masukkan kata sandi kotak surat.",
+    "emailDelivery": {
+      "auth": "Login ditolak. Periksa alamat dan kata sandi.",
+      "host": "Server tidak ditemukan. Periksa namanya.",
+      "connection": "Server tidak merespons. Periksa server dan port, atau coba lagi nanti.",
+      "tls": "Koneksi aman tidak dapat dibuat. Periksa port (biasanya 465 atau 587).",
+      "sender": "Penyedia tidak menerima alamat pengirim ini.",
+      "unknown": "Tidak berhasil. Periksa datanya dan coba lagi.",
+      "tooManyTries": "Terlalu banyak percobaan. Tunggu sepuluh menit."
+    },
+    "documentEmail": {
+      "notConfigured": "Belum ada kotak surat yang terhubung. Buka Pengaturan > Pengiriman email.",
+      "documentGone": "Dokumen yang dipilih sudah tidak ada. Pilih lagi.",
+      "tooLarge": "Total dokumen lebih dari 8 MB. Bagi menjadi dua email.",
+      "alreadySending": "Email ini sedang dikirim.",
+      "failed": "Email tidak terkirim. Coba lagi.",
+      "tooMany": "Terlalu banyak email dalam waktu singkat. Coba lagi nanti."
+    },
+    "sampleEmailNotSent": "Email uji tidak terkirim. Coba lagi.",
+    "sampleEmailTooMany": "Terlalu banyak uji. Coba lagi nanti.",
     "printDocumentInvalid": "Dokumen terlalu besar untuk dicetak.",
     "printerNotChosen": "Pilih printer di pengaturan terlebih dahulu.",
     "printerNotFound": "Printer ini sudah tidak ada."
@@ -12896,7 +13155,8 @@
             "reservation_cancelled": "pemesanan dibatalkan",
             "quote_sent": "penawaran",
             "booking_confirmed": "pemesanan dikonfirmasi",
-            "reservation_modified": "pemesanan diubah"
+            "reservation_modified": "pemesanan diubah",
+            "reservation_completed": "terima kasih"
           }
         }
       }

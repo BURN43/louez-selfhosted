@@ -4293,6 +4293,55 @@
         "add": "Add as a line",
         "lineName": "Extra kilometres: {extra} km × {price}",
         "lineDescription": "Reading {start} to {end}, {km} km included"
+      },
+      "documentEmail": {
+        "send": "Send to customer",
+        "sendNamed": "Email {document}",
+        "title": "Send documents",
+        "description": "The documents are attached to the email as PDFs.",
+        "documents": "Documents",
+        "to": "Recipient",
+        "message": "Message",
+        "messageHint": "Added to the usual text of the email.",
+        "submit": "Send",
+        "sent": "Sent to {email}",
+        "none": "There is no finished document yet. The contract is there from the confirmation on, reports and invoices once they are made.",
+        "notConfigured": "Connect your mailbox first, so emails can be sent.",
+        "setUp": "Set up email",
+        "history": "Sent",
+        "historyTo": "{date} to {email}",
+        "historyBy": "by {name}",
+        "historyAuto": "automatically",
+        "status": {
+          "sending": "sending",
+          "failed": "not sent"
+        },
+        "types": {
+          "contract": "Rental contract",
+          "departure_inspection": "Handover report",
+          "return_inspection": "Return report",
+          "invoice": "Invoice",
+          "credit_note": "Credit note",
+          "deposit_statement": "Deposit statement",
+          "supplement": "Later charge",
+          "correction": "Invoice correction",
+          "cancellation": "Cancellation invoice"
+        },
+        "sendByEmail": "Send by email",
+        "share": "Share",
+        "shareNamed": "Share: {document}",
+        "shareDescription": "As a PDF through WhatsApp, mail or another app.",
+        "downloadedInstead": "Sharing did not work; the PDF was downloaded.",
+        "pdfFailed": "The PDF could not be loaded. Please reload the page.",
+        "printNamed": "Print: {document}",
+        "downloadNamed": "Download: {document}",
+        "sendingTo": "Sending to {email}",
+        "sentTo": "Sent to {email}",
+        "notSentTo": "Not sent to {email}",
+        "sendAgain": "Send again",
+        "correct": "Another address, or send again",
+        "missingAddress": "Customer’s email address",
+        "changeCustomerAddress": "Change the customer’s address"
       }
     },
     "customers": {
@@ -6077,7 +6126,11 @@
             "label": "Partial return",
             "description": "Receipt when part of the items comes back during the rental"
           },
-          "emailOnly": "Sent by email only"
+          "emailOnly": "Sent by email only",
+          "customer_reservation_completed": {
+            "label": "Thank you",
+            "description": "When everything is back and the booking is completed"
+          }
         },
         "reminderTiming": {
           "pickupLabel": "Pickup reminder delay",
@@ -6102,7 +6155,9 @@
           "digestTimeDescription": "Time of day (your store's timezone) to send the digest."
         },
         "customerTemplates": {
-          "title": "Customize template"
+          "title": "Customize template",
+          "email": "Edit email",
+          "sms": "Edit text message"
         },
         "templateSheet": {
           "insertVariable": "Insert:",
@@ -6130,7 +6185,23 @@
           "smsMessage": "SMS message",
           "clearMessage": "Clear message"
         },
-        "templateSaved": "Template saved"
+        "templateSaved": "Template saved",
+        "documents": {
+          "title": "Send documents automatically",
+          "description": "As a PDF to the customer’s email address.",
+          "types": {
+            "departure_inspection": "Handover report",
+            "return_inspection": "Return report",
+            "invoice": "Invoice",
+            "contract": "Rental contract"
+          },
+          "when": {
+            "departure_inspection": "Once it is signed",
+            "return_inspection": "Once it is signed",
+            "invoice": "Once issued, credit notes too",
+            "contract": "Once it is signed"
+          }
+        }
       },
       "promoCodes": {
         "title": "Promo codes",
@@ -8437,6 +8508,171 @@
           "straps": "Lashing straps",
           "blank": "Own extra"
         }
+      },
+      "emailDelivery": {
+        "title": "Email delivery",
+        "description": "The mailbox your emails to customers are sent from",
+        "active": "Emails are being sent",
+        "via": "via {host}",
+        "sendTest": "Send me a test email",
+        "testSent": "Test email sent to {email}",
+        "inactive": "No emails are sent yet",
+        "inactiveDescription": "Connect your mailbox. Customers then get confirmations and reminders, and you can send documents by email.",
+        "managedByServer": "The mailbox is set on the server (SMTP_HOST, SMTP_USER, SMTP_PASSWORD, SMTP_FROM), which takes precedence. To change it here, remove these values from the server.",
+        "keyMissing": "The password cannot be stored safely yet",
+        "keyMissingDescription": "The server has no INTEGRATION_ENCRYPTION_KEY. Whoever runs the server sets it once. You can then connect the mailbox here.",
+        "setUp": "Connect a mailbox",
+        "account": "Mailbox",
+        "accountDescription": "Saving signs in once to check that everything is right.",
+        "provider": "Provider",
+        "otherProvider": "Another provider",
+        "notes": {
+          "gmail": "Gmail needs an app password instead of your usual one. Create it in your Google account under “Security”, once 2-Step Verification is on.",
+          "microsoft": "Since the end of 2026 Microsoft turns off password sign-in for sending (“SMTP AUTH”) by default, and will end it later. If the sign-in is refused, your Microsoft 365 administrator has to turn it on first. In the long run another provider is the safer choice."
+        },
+        "fromName": "Sender name",
+        "fromNameHint": "How customers see you in their inbox.",
+        "fromAddress": "Email address",
+        "host": "Server",
+        "port": "Port",
+        "username": "Username",
+        "usernameHint": "Leave blank if it is the email address.",
+        "password": "Mailbox password",
+        "appPassword": "App password",
+        "passwordHint": "Stored encrypted and never shown again.",
+        "passwordKept": "Saved. Fill in only if it has changed.",
+        "save": "Check and save",
+        "saved": "Mailbox connected",
+        "remove": "Disconnect mailbox",
+        "removeTitle": "Disconnect the mailbox?",
+        "removeDescription": "No more emails will go out to customers."
+      },
+      "customerEmails": {
+        "title": "Customer emails",
+        "description": "What your customers receive, word for word.",
+        "allEmails": "All emails",
+        "sent": {
+          "automatically": "Automatic",
+          "byHand": "Sent by hand"
+        },
+        "sendThis": "Send “{email}”",
+        "subject": "Subject",
+        "subjectMissing": "Enter a subject.",
+        "message": "Email text",
+        "toolbar": "Format text",
+        "insertPlaceholder": "Placeholder",
+        "addLink": "Link",
+        "linkRefused": "The link must start with https://.",
+        "width": "View",
+        "computer": "Computer",
+        "phone": "Phone",
+        "sendSample": "Send me a test",
+        "sampleSent": "Test sent to {email}",
+        "languageNote": "Your own text is used for bookings in {language}. Customers with another language get the standard text in theirs.",
+        "reset": "Reset to standard",
+        "resetTitle": "Reset to standard?",
+        "resetText": "Your own text of this email is deleted.",
+        "saved": "Email saved",
+        "noDelivery": "No email goes out yet: no mailbox is connected.",
+        "setUpDelivery": "Set up email",
+        "hiddenBlock": "{block}: hidden",
+        "showBlock": "Show",
+        "hideBlock": "Hide {block}",
+        "moveUp": "Move {block} up",
+        "moveDown": "Move {block} down",
+        "addText": "Add text below",
+        "emptyBlock": "{block}: nothing on file",
+        "placeholders": {
+          "name": "Customer name",
+          "number": "Booking number",
+          "storeName": "Store name",
+          "start": "Pick-up",
+          "end": "Return",
+          "total": "Total",
+          "deposit": "Deposit",
+          "amount": "Amount"
+        },
+        "blocks": {
+          "logo": "Logo",
+          "status": "Booking status",
+          "booking": "Booking overview",
+          "returned": "What came back",
+          "amount": "Amount",
+          "documents": "Documents",
+          "button": "Button",
+          "contract": "Signature",
+          "legal": "Contract and terms",
+          "shop": "Shop link",
+          "contact": "Address"
+        },
+        "emails": {
+          "customer_request_received": {
+            "name": "Request received",
+            "when": "As soon as a request comes in."
+          },
+          "customer_request_accepted": {
+            "name": "Request accepted",
+            "when": "When you accept a request."
+          },
+          "customer_request_rejected": {
+            "name": "Request declined",
+            "when": "When you decline a request."
+          },
+          "customer_reservation_confirmed": {
+            "name": "Booking confirmed",
+            "when": "After payment, or when you create a booking yourself."
+          },
+          "customer_reminder_pickup": {
+            "name": "Pick-up tomorrow",
+            "when": "Before the pick-up. Set how long before under Notifications."
+          },
+          "customer_reminder_return": {
+            "name": "Return tomorrow",
+            "when": "Before the return. Set how long before under Notifications."
+          },
+          "customer_partial_return": {
+            "name": "Partial return",
+            "when": "When part of the rental is back."
+          },
+          "customer_reservation_completed": {
+            "name": "Thank you",
+            "when": "When everything is back and you complete the booking."
+          },
+          "customer_reservation_cancelled": {
+            "name": "Booking cancelled",
+            "when": "When you cancel a booking."
+          },
+          "customer_quote_sent": {
+            "name": "Quote",
+            "when": "When you send a quote."
+          },
+          "customer_payment_requested": {
+            "name": "Payment",
+            "when": "When you request an online payment."
+          },
+          "customer_deposit_authorization_requested": {
+            "name": "Deposit",
+            "when": "When you request a card deposit."
+          },
+          "documents": {
+            "name": "Documents",
+            "when": "With the contract, reports and invoices attached."
+          }
+        },
+        "design": {
+          "title": "Look of all emails",
+          "description": "Applies to every customer email.",
+          "logo": "Logo",
+          "logoHelp": "Without an image of its own, your store’s logo is used.",
+          "storeColor": "Use the store’s colour",
+          "font": "Font",
+          "fontSystem": "Standard",
+          "footer": "Footer",
+          "footerPlaceholder": "Mon–Fri 9–6, Sat 9–1",
+          "footerHelp": "Your store’s name, address and contact details always follow below.",
+          "saved": "Look saved",
+          "button": "Look"
+        }
       }
     },
     "commandPalette": {
@@ -8634,6 +8870,8 @@
       "menu": "Menu",
       "productsUnits": "Units and labels",
       "settingsExtras": "Extras",
+      "settingsEmailDelivery": "Email delivery",
+      "settingsEmails": "Customer emails",
       "invoices": "Invoices",
       "settingsPrinters": "Printers"
     },
@@ -9540,7 +9778,7 @@
       },
       "issue": {
         "title": "Create invoice",
-        "description": "Check the details. An issued invoice can no longer be changed, only cancelled. Nothing is sent to the customer automatically.",
+        "description": "Check the details. An issued invoice can no longer be changed, only cancelled.",
         "missing": "The invoice cannot be created yet:",
         "customer": "Customer",
         "period": "Service period",
@@ -12282,6 +12520,27 @@
     "identityCheckNotConfirmed": "Only a confirmed reservation, before pickup, can be marked.",
     "unitHuExpired": "The roadworthiness test (HU) of an assigned unit has expired.",
     "extraNotAvailable": "“{name}” does not fit this booking any more. Please check your extras.",
+    "emailDeliveryNotEditable": "Email delivery is set on the server.",
+    "emailDeliveryPasswordRequired": "Please enter the mailbox password.",
+    "emailDelivery": {
+      "auth": "Sign-in refused. Check the address and the password.",
+      "host": "This server was not found. Check its name.",
+      "connection": "The server does not answer. Check the server and the port, or try again later.",
+      "tls": "No secure connection possible. Check the port (usually 465 or 587).",
+      "sender": "The provider does not accept this sender address.",
+      "unknown": "That did not work. Check the details and try again.",
+      "tooManyTries": "Too many tries. Please wait ten minutes."
+    },
+    "documentEmail": {
+      "notConfigured": "No mailbox is connected yet. Connect one in Settings > Email delivery.",
+      "documentGone": "A chosen document is no longer there. Please choose again.",
+      "tooLarge": "The documents are over 8 MB together. Please split them over two emails.",
+      "alreadySending": "This email is being sent.",
+      "failed": "The email was not sent. Please try again.",
+      "tooMany": "Too many emails in a short time. Please try again later."
+    },
+    "sampleEmailNotSent": "The test email was not sent. Please try again.",
+    "sampleEmailTooMany": "Too many test emails in a short time. Please try again later.",
     "printDocumentInvalid": "The document is too large to print.",
     "printerNotChosen": "Choose a printer in the settings first.",
     "printerNotFound": "This printer no longer exists."
@@ -12896,7 +13155,8 @@
             "reservation_cancelled": "booking cancelled",
             "quote_sent": "quote",
             "booking_confirmed": "booking confirmed",
-            "reservation_modified": "booking modified"
+            "reservation_modified": "booking modified",
+            "reservation_completed": "thank you"
           }
         }
       }

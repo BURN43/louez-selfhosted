@@ -10,6 +10,7 @@ import {
   storeIntegrations,
   storeLegalProfiles,
 } from "@louez/db";
+import { enqueueDocumentEmail } from "@louez/api/services/document-auto-send";
 import { isStripeRefundRow, resolveReservationBilling } from "@louez/utils";
 import { and, eq, ne, sql } from "drizzle-orm";
 import { nanoid } from "nanoid";
@@ -76,6 +77,8 @@ export async function isStoreInvoiceGenerationEnabled(storeId: string): Promise<
 
 export async function generateInvoiceForPayment(
   paymentId: string,
+  /** Whether the customer gets it by e-mail; absent, the store's setting decides. */
+  sendToCustomer?: boolean,
 ): Promise<InvoiceGenerationResult> {
   return db.transaction(async (tx) => {
     await tx
@@ -324,6 +327,16 @@ export async function generateInvoiceForPayment(
       invoiceId,
       paymentId: payment.id,
     });
+    if (sendToCustomer !== false) {
+      await enqueueDocumentEmail(tx, {
+        storeId: payment.reservation.storeId,
+        reservationId: payment.reservation.id,
+        customerId: payment.reservation.customerId,
+        types: ["invoice"],
+        documentId: invoiceId,
+        asked: sendToCustomer,
+      });
+    }
 
     return {
       status: "generated",
@@ -350,6 +363,7 @@ async function tryGenerateInitialContract(reservationId: string, source: string)
 export async function tryGenerateInvoiceForPayment(
   paymentId: string,
   source: string,
+  sendToCustomer?: boolean,
 ): Promise<InvoiceGenerationResult> {
   try {
     // A test reservation gets no invoice, no number, no transmission. Where the
@@ -378,7 +392,7 @@ export async function tryGenerateInvoiceForPayment(
       });
       return skipped(eligibility.reason);
     }
-    const result = await generateInvoiceForPayment(paymentId);
+    const result = await generateInvoiceForPayment(paymentId, sendToCustomer);
     if (result.status !== "generated") return result;
 
     // Immediate transmission for connected stores (fire-and-forget; the cron
@@ -753,6 +767,13 @@ export async function generateCreditNoteForRefund(
       id: nanoid(),
       invoiceId,
       paymentId: refundPayment.id,
+    });
+    await enqueueDocumentEmail(tx, {
+      storeId: refundPayment.reservation.storeId,
+      reservationId: refundPayment.reservation.id,
+      customerId: refundPayment.reservation.customerId,
+      types: ["invoice"],
+      documentId: invoiceId,
     });
 
     return {

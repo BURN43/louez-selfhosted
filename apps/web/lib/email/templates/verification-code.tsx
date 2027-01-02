@@ -1,3 +1,4 @@
+import type { EmailDesign } from "@louez/types";
 import { Section, Text } from "@react-email/components";
 import { BaseLayout } from "./base-layout";
 import { EmailHeading, EmailText, FooterNote, styles } from "./components";
@@ -6,6 +7,7 @@ import { getEmailTranslations, type EmailLocale } from "../i18n";
 interface VerificationCodeEmailProps {
   storeName: string;
   logoUrl?: string | null;
+  design?: EmailDesign | null;
   primaryColor?: string;
   storeEmail?: string | null;
   storePhone?: string | null;
@@ -16,6 +18,7 @@ interface VerificationCodeEmailProps {
 export function VerificationCodeEmail({
   storeName,
   logoUrl,
+  design,
   primaryColor,
   storeEmail,
   storePhone,
@@ -30,6 +33,7 @@ export function VerificationCodeEmail({
       preview={messages.subject.replace("{code}", code)}
       storeName={storeName}
       logoUrl={logoUrl}
+      design={design}
       primaryColor={primaryColor}
       storeEmail={storeEmail}
       storePhone={storePhone}
