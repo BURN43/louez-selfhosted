@@ -1092,7 +1092,7 @@
         },
         "favicon": {
           "label": "ファビコン",
-          "description": "ブラウザタブと電話のホーム画面のアイコン。ファビコンがない場合は、ロゴが使用されます。",
+          "description": "ブラウザタブと電話のホーム画面のアイコン。ファビコンがない場合はロゴが、横長のロゴの場合はストア名の頭文字が使用されます。",
           "hint": "正方形の画像、512 × 512 ピクセルを推奨します。 PNG または JPG。"
         },
         "website": {
@@ -9727,7 +9727,8 @@
       "attributeChip": "{axis}: {value}",
       "priceBaseHint": "日付が選択される前の基本料金",
       "pricePeriodHint": "デートの合計",
-      "availableOfTotal": "{available} または {total} が利用可能"
+      "availableOfTotal": "{available} または {total} が利用可能",
+      "otherProducts": "その他の商品"
     },
     "product": {
       "viewDetails": "製品を見る",
@@ -9880,7 +9881,8 @@
         "edit": "変更"
       },
       "securePaymentLabel": "安全な決済",
-      "perUnit": "/ {period}"
+      "perUnit": "/ {period}",
+      "forDuration": "/ {duration}"
     },
     "quickAdd": {
       "chooseDates": "日付を選択してください",

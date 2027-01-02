@@ -1091,8 +1091,8 @@
           "description": "Das Logo im Header, das Icon im Browser-Tab."
         },
         "favicon": {
-          "label": "Favicon",
-          "description": "Das Icon im Browser-Tab und auf dem Startbildschirm des Smartphones. Ohne Favicon wird das Logo verwendet.",
+          "label": "App-Symbol",
+          "description": "Das Icon im Browser-Tab und auf dem Startbildschirm des Smartphones. Ohne eigenes Symbol wird das Logo verwendet, bei einem breiten Logo der Anfangsbuchstabe des Shops.",
           "hint": "Quadratisches Bild, 512 × 512 px empfohlen. PNG oder JPG."
         },
         "website": {
@@ -9549,14 +9549,14 @@
     },
     "notFound": {
       "title": "Diese Seite ist nicht verfügbar",
-      "description": "Das gesuchte Produkt oder die Seite existiert nicht mehr oder ist noch nicht online.",
-      "browseCatalog": "Zum Katalog"
+      "description": "Das gesuchte Gerät oder die Seite gibt es nicht mehr oder ist noch nicht online.",
+      "browseCatalog": "Alle Geräte ansehen"
     },
     "header": {
       "call": "Anrufen",
       "backToWebsite": "Zurück zur Website",
       "home": "Startseite",
-      "catalog": "Katalog",
+      "catalog": "Alle Geräte",
       "cart": "Warenkorb",
       "account": "Mein Konto",
       "myAccount": "Mein Konto",
@@ -9588,7 +9588,7 @@
     "hero": {
       "title": "Gerätevermietung",
       "subtitle": "Mieten Sie einfach alle Geräte, die Sie brauchen",
-      "cta": "Katalog ansehen",
+      "cta": "Alle Geräte ansehen",
       "tagline": "In wenigen Klicks buchen",
       "instantConfirmation": "Sofortige Bestätigung",
       "securePayment": "Sichere Zahlung",
@@ -9598,7 +9598,7 @@
       "simpleReservation": "Einfache Reservierung",
       "simpleReservationDesc": "In wenigen Klicks buchen",
       "securePaymentDesc": "100% sichere Transaktionen",
-      "localPickupDesc": "Holen Sie Ihre Ausrüstung einfach ab",
+      "localPickupDesc": "Holen Sie Ihr Gerät einfach ab",
       "reviewsBadge": "Bewertungen",
       "slides": "Fotos des Shops",
       "previousImage": "Vorheriges Foto",
@@ -9623,18 +9623,18 @@
       "confirmTitle": "Anfrage wird bestätigt",
       "confirmText": "Sie fragen online an. Wir prüfen den Zeitraum und melden uns mit der Bestätigung.",
       "ourCategories": "Unsere Kategorien",
-      "categoriesDesc": "Entdecken Sie unsere Produktauswahl nach Kategorie",
-      "ourProducts": "Alle Produkte",
+      "categoriesDesc": "Entdecken Sie unsere Geräte nach Kategorie",
+      "ourProducts": "Alle Geräte",
       "productsDesc": "Entdecken Sie unsere Auswahl an Mietprodukten",
-      "productsAvailable": "Produkte verfügbar",
+      "productsAvailable": "Geräte verfügbar",
       "categoriesLabel": "Kategorien",
       "viewAll": "Alle ansehen",
       "discover": "Entdecken",
-      "noProducts": "Derzeit keine Produkte verfügbar.",
+      "noProducts": "Derzeit keine Geräte verfügbar.",
       "readyBadge": "Vereinfachte Vermietung",
       "readyToRent": "Bereit zu mieten?",
-      "readyToRentDesc": "Durchsuchen Sie unseren Katalog und buchen Sie die benötigte Ausrüstung in wenigen Klicks.",
-      "exploreCatalog": "Katalog erkunden",
+      "readyToRentDesc": "Wählen Sie Ihr Gerät und fragen Sie es in wenigen Klicks an.",
+      "exploreCatalog": "Alle Geräte ansehen",
       "contactLabel": "Finden Sie uns",
       "contactTitle": "Standort & Kontakt",
       "findUs": "Finden Sie uns",
@@ -9654,7 +9654,7 @@
         "copySuccess": "E-Mail kopiert",
         "copyError": "E-Mail konnte nicht kopiert werden"
       },
-      "findUsDesc": "Besuchen Sie uns, um Ihre Ausrüstung abzuholen",
+      "findUsDesc": "Besuchen Sie uns, um Ihr Gerät abzuholen",
       "address": "Adresse",
       "phone": "Telefon",
       "email": "E-Mail",
@@ -9680,20 +9680,20 @@
       "ratingLink": "{rating} von 5 · {count, plural, one {# Bewertung} other {# Bewertungen}}"
     },
     "catalog": {
-      "title": "Katalog",
+      "title": "Alle Geräte",
       "selectDatesPrompt": "Wählen Sie Ihre Mietdaten, um Verfügbarkeit zu sehen und zu buchen",
       "selectDates": "Meine Daten wählen",
-      "browseProducts": "Produkte durchsuchen",
+      "browseProducts": "Geräte durchsuchen",
       "backToHome": "Zurück zur Startseite",
       "search": "Suchen",
-      "searchPlaceholder": "Produkt suchen...",
+      "searchPlaceholder": "Gerät suchen...",
       "categories": "Kategorien",
       "allCategories": "Alle Kategorien",
-      "allProducts": "Alle Produkte",
-      "noProducts": "Keine Produkte gefunden",
-      "noProductsFor": "Keine Produkte gefunden für \"{search}\".",
+      "allProducts": "Alle Geräte",
+      "noProducts": "Keine Geräte gefunden",
+      "noProductsFor": "Keine Geräte gefunden für „{search}“.",
       "noProductsDescription": "Versuchen Sie, Ihre Suchkriterien zu ändern",
-      "productCount": "{count, plural, =0 {Keine Produkte verfügbar} one {# Produkt verfügbar} other {# Produkte verfügbar}}",
+      "productCount": "{count, plural, =0 {Keine Geräte verfügbar} one {# Gerät verfügbar} other {# Geräte verfügbar}}",
       "available": "{count} verfügbar",
       "unavailable": "Nicht verfügbar",
       "consumableOutOfStock": "Verbrauchsartikel nicht vorrätig",
@@ -9718,19 +9718,20 @@
       "price": "Preis",
       "priceRange": "{min} – {max}",
       "availability": "Verfügbarkeit",
-      "showUnavailable": "Auch nicht verfügbare Produkte anzeigen",
+      "showUnavailable": "Auch nicht verfügbare Geräte anzeigen",
       "availableOnly": "Nur verfügbare",
       "availableOnlyHint": "Wählen Sie Ihre Daten, um zu filtern",
-      "showResults": "{count, plural, =0 {Keine Produkte} one {# Produkt anzeigen} other {# Produkte anzeigen}}",
+      "showResults": "{count, plural, =0 {Keine Geräte} one {# Gerät anzeigen} other {# Geräte anzeigen}}",
       "quantityLabel": "Anzahl Exemplare",
       "quantityChip": "Mindestens {count} Exemplare",
       "attributeChip": "{axis}: {value}",
       "priceBaseHint": "Grundtarife, vor der Wahl der Daten",
       "pricePeriodHint": "Gesamt für Ihre Daten",
-      "availableOfTotal": "{available} von {total} verfügbar"
+      "availableOfTotal": "{available} von {total} verfügbar",
+      "otherProducts": "Weitere Geräte"
     },
     "product": {
-      "viewDetails": "Produkt ansehen",
+      "viewDetails": "Gerät ansehen",
       "addToCart": "In den Warenkorb",
       "addedToCart": "{name} zum Warenkorb hinzugefügt",
       "goToCheckout": "Zur Kasse",
@@ -9791,10 +9792,10 @@
       "subtotal": "Zwischensumme",
       "characteristics": "Eigenschaften",
       "description": "Beschreibung",
-      "relatedProducts": "Ähnliche Produkte",
+      "relatedProducts": "Weitere Geräte",
       "breadcrumb": {
         "home": "Startseite",
-        "catalog": "Katalog",
+        "catalog": "Alle Geräte",
         "label": "Navigationspfad"
       },
       "bookingAttributes": "Konfiguration",
@@ -9818,7 +9819,7 @@
         "title": "{product} mieten{hasCity, select, yes { in {city}} other {}} — {store}",
         "description": "{product} mieten bei {store}{hasCity, select, yes { in {city}} other {}}, ab {price}. Verfügbarkeit prüfen und direkt online reservieren.",
         "storeNotFound": "Shop nicht gefunden",
-        "productNotFound": "Produkt nicht gefunden"
+        "productNotFound": "Gerät nicht gefunden"
       },
       "specs": {
         "category": "Kategorie",
@@ -9830,10 +9831,10 @@
         "consumable_out_of_stock": "Nicht vorrätig",
         "required_accessory_out_of_stock": "Ein erforderliches Zubehör ist nicht vorrätig"
       },
-      "unavailableHelp": "Dieses Produkt ist derzeit nicht zur Miete verfügbar. Entdecken Sie den übrigen Katalog.",
+      "unavailableHelp": "Dieses Gerät ist derzeit nicht zur Miete verfügbar. Sehen Sie sich die anderen Geräte an.",
       "requiredAccessoryOutOfStock": "Ein erforderliches Zubehör ist nicht vorrätig",
       "requiredAccessoriesIncluded": "Automatisch hinzugefügt: {names}",
-      "backToCatalog": "Zum Katalog",
+      "backToCatalog": "Alle Geräte ansehen",
       "rentalInformation": {
         "pickup": "Abholung vor Ort",
         "locations": "Abholort bei der Buchung auswählen",
@@ -9856,7 +9857,7 @@
         "reserve": "Buchen",
         "included": "Inklusive",
         "shortage": "Nicht genug Bestand",
-        "requiredHelp": "Dieser Artikel ist bei diesem Produkt Pflicht und wird zusammen mit ihm in den Warenkorb gelegt.",
+        "requiredHelp": "Dieser Artikel ist bei diesem Gerät Pflicht und wird zusammen mit ihm in den Warenkorb gelegt.",
         "extras": "Extras",
         "depositHold": "Kaution",
         "packageApplied": "Angewendete Pauschale: {period}",
@@ -9880,12 +9881,13 @@
         "edit": "Ändern"
       },
       "securePaymentLabel": "Sichere Zahlung",
-      "perUnit": "pro {period}"
+      "perUnit": "pro {period}",
+      "forDuration": "für {duration}"
     },
     "quickAdd": {
       "chooseDates": "Wählen Sie Ihre Daten",
       "chooseOptions": "Wählen Sie Ihre Ausführung",
-      "optionsIntro": "Dieses Produkt gibt es in mehreren Ausführungen. Wählen Sie Ihre und dann die Anzahl.",
+      "optionsIntro": "Dieses Gerät gibt es in mehreren Ausführungen. Wählen Sie Ihre und dann die Anzahl.",
       "steps": {
         "dates": "Daten",
         "options": "Ausführung",
@@ -9895,7 +9897,7 @@
     "accessories": {
       "productAdded": "Zum Warenkorb hinzugefügt",
       "youMightAlsoLike": "Das könnte Ihnen auch gefallen",
-      "requiredIncluded": "Das für dieses Produkt erforderliche Zubehör wurde automatisch in den Warenkorb gelegt.",
+      "requiredIncluded": "Das für dieses Gerät erforderliche Zubehör wurde automatisch in den Warenkorb gelegt.",
       "selectAccessories": "Zubehör zum Hinzufügen auswählen",
       "available": "{count, plural, one {# verfügbar} other {# verfügbar}}",
       "pricingUnit": {
@@ -9909,7 +9911,7 @@
     },
     "dateSelection": {
       "availabilityChecking": "Verfügbarkeit wird geprüft…",
-      "availabilityUnavailable": "Produkt in diesem Zeitraum nicht verfügbar. Wählen Sie andere Daten oder Uhrzeiten.",
+      "availabilityUnavailable": "In diesem Zeitraum nicht verfügbar. Wählen Sie andere Daten oder Uhrzeiten.",
       "availabilityRetry": "Verfügbarkeit konnte nicht geprüft werden. Erneut versuchen",
       "title": "Wann möchten Sie mieten?",
       "subtitle": "Wählen Sie Ihre Daten, um Verfügbarkeit zu sehen",
@@ -9976,12 +9978,12 @@
       "validate": "Bestätigen",
       "choosePeriod": "Zeitraum wählen",
       "chooseDate": "Datum wählen",
-      "showAvailable": "Freie Produkte zeigen"
+      "showAvailable": "Freie Geräte zeigen"
     },
     "availability": {
-      "title": "Verfügbare Produkte",
+      "title": "Verfügbare Geräte",
       "subtitle": "Von {startDate} bis {endDate}",
-      "productCountPlural": "{count, plural, =0 {Keine Produkte} one {# Produkt} other {# Produkte}}",
+      "productCountPlural": "{count, plural, =0 {Keine Geräte} one {# Gerät} other {# Geräte}}",
       "categoryBrowse": {
         "title": "Nach Kategorie stöbern",
         "allProductsDescription": "Alles ansehen, was für Ihre Daten verfügbar ist",
@@ -9996,7 +9998,7 @@
         "unavailable": "Nicht verfügbar"
       },
       "empty": {
-        "title": "Keine Produkte gefunden",
+        "title": "Keine Geräte gefunden",
         "description": "Versuchen Sie, Ihre Daten oder Filter zu ändern",
         "changeDates": "Daten ändern"
       },
@@ -10034,23 +10036,23 @@
       "stock": "{count} auf Lager",
       "stockPlural": "{count} auf Lager",
       "deposit": "Kaution: {amount}",
-      "depositInfo": "Die Kaution wird bei Rückgabe der Ausrüstung in gutem Zustand zurückgegeben.",
+      "depositInfo": "Die Kaution wird bei Rückgabe des Geräts in gutem Zustand zurückgegeben.",
       "total": "Gesamt für {duration}",
       "pricePerDay": "{price} / Tag",
       "pricePerHour": "{price} / Stunde",
       "pricePerWeek": "{price} / Woche",
       "addToCart": "In den Warenkorb",
       "updateCart": "Aktualisieren",
-      "maxReached": "Maximale Menge für dieses Produkt erreicht"
+      "maxReached": "Maximale Menge für dieses Gerät erreicht"
     },
     "cart": {
       "title": "Warenkorb",
       "empty": "Ihr Warenkorb ist leer",
-      "emptyDescription": "Fügen Sie Produkte aus dem Katalog hinzu",
+      "emptyDescription": "Wählen Sie zuerst ein Gerät und einen Zeitraum",
       "period": "Mietzeitraum",
       "itemsPlural": "{count, plural, one {# Artikel} other {# Artikel}}",
-      "continueShopping": "Weitere Artikel mieten",
-      "viewCatalog": "Katalog ansehen",
+      "continueShopping": "Weitere Geräte mieten",
+      "viewCatalog": "Alle Geräte ansehen",
       "item": "Artikel",
       "quantity": "Menge",
       "dates": "Daten",
@@ -10060,7 +10062,7 @@
       "discountedSubtotal": "Zwischensumme nach Rabatt",
       "youSave": "Sie sparen {amount}",
       "deposit": "Kaution",
-      "depositNote": "Die Kaution wird bei Rückgabe der Ausrüstung in gutem Zustand zurückgegeben.",
+      "depositNote": "Die Kaution wird bei Rückgabe der Geräte in gutem Zustand zurückgegeben.",
       "total": "Gesamt",
       "checkout": "Zur Kasse",
       "remove": "Entfernen",
@@ -10082,7 +10084,7 @@
       "requiredWith": "Erforderlich mit {name}",
       "included": "Inbegriffen",
       "unavailable": {
-        "product_unavailable": "Dieses Produkt ist nicht mehr verfügbar",
+        "product_unavailable": "Dieses Gerät ist nicht mehr verfügbar",
         "insufficient_stock": "Nicht genug Bestand für diese Menge",
         "required_accessory_unavailable": "Ein erforderliches Zubehör ist nicht vorrätig"
       },
@@ -10094,7 +10096,7 @@
       "undo": "Rückgängig",
       "resolveError": "Die Verfügbarkeit konnte nicht geprüft werden. Versuchen Sie es gleich noch einmal.",
       "deliveryConflict": "Abhol- und Lieferprodukte: Erstellen Sie zwei Reservierungen",
-      "deliveryUnavailable": "Einige Produkte können derzeit nicht geliefert werden",
+      "deliveryUnavailable": "Einige Geräte können derzeit nicht geliefert werden",
       "unavailableTitle": "{count, plural, one {# Artikel ist nicht mehr verfügbar} other {# Artikel sind nicht mehr verfügbar}}",
       "adjustTo": "Auf {count} reduzieren",
       "maxReached": "Maximale Menge erreicht",
@@ -10122,20 +10124,20 @@
         "confirm": "Bestätigung",
         "details": "Mietdetails"
       },
-      "deliveryDescription": "Wählen Sie, wie Sie Ihre Ausrüstung erhalten und zurückgeben",
+      "deliveryDescription": "Wählen Sie, wie Sie Ihre Geräte erhalten und zurückgeben",
       "deliveryRequiredDescription": "Lieferung ist für diese Bestellung erforderlich",
       "deliveryIncludedDescription": "Lieferung ist in Ihrer Bestellung enthalten",
       "pickupRequiredDescription": "Nur Abholung: {products}. Für diese Bestellung wird keine Lieferung angeboten.",
       "deliveryRequiredBanner": "Lieferung erforderlich",
       "deliveryIncludedBanner": "Lieferung inklusive",
-      "deliveryRequiredNote": "Dieses Produkt erfordert eine Lieferung",
+      "deliveryRequiredNote": "Dieses Gerät erfordert eine Lieferung",
       "deliveryIncludedNote": "Lieferkosten sind im Preis enthalten",
       "included": "Inklusive",
       "fulfillmentTitle": "Abholung und Rückgabe",
-      "outboundTitle": "Ausrüstung erhalten",
-      "returnTitle": "Ausrüstung zurückgeben",
-      "storePickup": "Abholung im Geschäft",
-      "storeReturn": "Rückgabe im Geschäft",
+      "outboundTitle": "Geräte erhalten",
+      "returnTitle": "Geräte zurückgeben",
+      "storePickup": "Abholung vor Ort",
+      "storeReturn": "Rückgabe vor Ort",
       "pickupAtLocation": "Abholung an einem Standort",
       "returnAtLocation": "Rückgabe an einem Standort",
       "storeLocationFallback": "Geschäft",
@@ -10143,7 +10145,7 @@
       "collectionCompact": "Rückholung",
       "deliverToAddress": "An meine Adresse liefern",
       "collectFromAddress": "Von meiner Adresse abholen",
-      "pickupOption": "Abholung im Geschäft",
+      "pickupOption": "Abholung vor Ort",
       "deliveryOption": "Hauslieferung",
       "deliveryAvailableFrom": "Lieferung ab einem Mietbetrag von {amount} verfügbar",
       "deliveryAreaSummary": "Liefergebiet {distance} · {price}",
@@ -10176,7 +10178,7 @@
       "free": "Kostenlos",
       "deliveryTooFar": "Leider liefern wir nicht weiter als {distance}",
       "differentReturnAddress": "Andere Rückgabeadresse",
-      "differentReturnAddressDescription": "Das Material wird an einer anderen Adresse abgeholt",
+      "differentReturnAddressDescription": "Die Geräte werden an einer anderen Adresse abgeholt",
       "returnAddress": "Rückgabeadresse",
       "returnDistance": "Rückgabeentfernung",
       "contactDescription": "Wir benötigen diese Informationen, um Sie zu kontaktieren",
@@ -10197,10 +10199,10 @@
       "insuranceOptionalDisabled": "Nicht ausgewählt",
       "insuranceOptionalUnavailable": "Der Versicherungsschutz ist vorübergehend nicht verfügbar. Ihre Reservierung wird ohne Schutz gesendet.",
       "insuranceOptionalUnavailableShort": "Nicht verfügbar",
-      "insuranceNoInsurableProducts": "Kein versicherbares Produkt in diesem Warenkorb.",
-      "insurancePartialCoverage": "{insured} versichertes/versicherte Produkt(e), {uninsured} nicht versichert.",
-      "insuranceCoveredProductTooltip": "Dieses Produkt wird für diese Miete durch den Bruch-/Diebstahlschutz gedeckt.",
-      "insuranceIncludedHelp": "Der Vermieter übernimmt die Kosten für den Schutz der entsprechend gekennzeichneten Produkte.",
+      "insuranceNoInsurableProducts": "Kein versicherbares Gerät in diesem Warenkorb.",
+      "insurancePartialCoverage": "{insured, plural, one {# Gerät versichert} other {# Geräte versichert}}, {uninsured} nicht versichert.",
+      "insuranceCoveredProductTooltip": "Dieses Gerät wird für diese Miete durch den Bruch-/Diebstahlschutz gedeckt.",
+      "insuranceIncludedHelp": "Der Vermieter übernimmt die Kosten für den Schutz der entsprechend gekennzeichneten Geräte.",
       "insuranceIncludedLabel": "Bruch-/Diebstahlschutz inklusive",
       "insuranceEligibleProductTooltip": "Für Bruch-/Diebstahlschutz berechtigt.",
       "insuranceEstimating": "Geschätzte Deckung wird berechnet...",
@@ -10252,7 +10254,7 @@
       "submitRequest": "Anfrage senden",
       "processing": "Wird verarbeitet...",
       "emptyCart": "Ihr Warenkorb ist leer",
-      "emptyCartDescription": "Fügen Sie Produkte hinzu, bevor Sie zur Kasse gehen",
+      "emptyCartDescription": "Wählen Sie zuerst ein Gerät und einen Zeitraum",
       "requestSent": "Ihre Reservierungsanfrage wurde gesendet!",
       "quantityLabel": "Menge",
       "errors": {
@@ -10276,7 +10278,7 @@
         "total": "Zu zahlender Betrag",
         "savingsBanner": "Sie sparen {amount} dank des Rabatts"
       },
-      "depositInfo": "Eine Reservierung von {amount} wird als Kaution auf Ihrer Karte hinterlegt. Dieser Betrag wird nicht belastet und bei Rückgabe der Ausrüstung freigegeben.",
+      "depositInfo": "Eine Reservierung von {amount} wird als Kaution auf Ihrer Karte hinterlegt. Dieser Betrag wird nicht belastet und bei Rückgabe der Geräte freigegeben.",
       "toPayNow": "Jetzt zu zahlen",
       "remainingAtPickup": "Restbetrag bei Abholung: {amount}",
       "payDeposit": "Anzahlung von {amount} bezahlen",
@@ -10293,7 +10295,7 @@
         "depositSaved": "Karte für Kaution gespeichert",
         "depositSavedDescription": "Ihre Karte wurde gespeichert. Bei Abholung wird eine Autorisierung von {amount} erstellt. Es wird kein Betrag eingezogen, wenn alles in gutem Zustand zurückgegeben wird.",
         "deposit": "Kaution",
-        "items": "Reservierte Produkte",
+        "items": "Reservierte Geräte",
         "emailSent": "Eine Bestätigungs-E-Mail wurde an {email} gesendet",
         "promoDiscount": "Aktionsrabatt",
         "backToStore": "Zurück zum Shop"
@@ -10355,7 +10357,7 @@
       },
       "notesDisclosure": "Notiz für den Vermieter hinzufügen",
       "yourAddress": "Ihre Adresse",
-      "viewCatalog": "Katalog ansehen",
+      "viewCatalog": "Alle Geräte ansehen",
       "fixedPrice": "Pauschale",
       "pricesIncludeTax": "Preise inkl. MwSt.",
       "pricesExcludeTax": "Preise zzgl. MwSt.",
@@ -10395,7 +10397,7 @@
       },
       "customFields": {
         "savedSummary": "Bereits hinterlegte Angaben",
-        "detailsIntro": "So kann {store} Ihre Ausrüstung vorbereiten."
+        "detailsIntro": "So kann {store} Ihre Geräte vorbereiten."
       },
       "partnerCode": {
         "question": "Kommen Sie über einen Partner?",
@@ -10428,26 +10430,26 @@
       "totalLabel": "Gesamt",
       "whatNext": "Nächste Schritte",
       "stepRequest1": "Wir prüfen Ihre Reservierungsanfrage",
-      "stepRequest2": "Sie erhalten eine Bestätigungs- oder Ablehnungs-E-Mail",
-      "stepRequest3": "Bei Annahme können Sie die Ausrüstung am geplanten Datum abholen",
+      "stepRequest2": "Sie erhalten unsere Antwort per E-Mail",
+      "stepRequest3": "Nach der Bestätigung holen Sie Ihr Gerät zum vereinbarten Termin ab",
       "stepPayment1": "Sie erhalten eine Bestätigungs-E-Mail mit Details",
       "stepPayment2": "Erscheinen Sie am Startdatum mit Ihrer Bestätigung",
-      "stepPayment3": "Geben Sie die Ausrüstung in gutem Zustand am Enddatum zurück",
+      "stepPayment3": "Geben Sie die Geräte in gutem Zustand am Enddatum zurück",
       "backToStore": "Zurück zur Startseite",
-      "viewReservation": "Meine Reservierung ansehen",
-      "outboundLegLabel": "Materialempfang",
-      "returnLegLabel": "Materialrückgabe",
+      "viewReservation": "Meine Miete ansehen",
+      "outboundLegLabel": "Übergabe",
+      "returnLegLabel": "Rückgabe",
       "deliveryLabel": "Lieferung an Ihre Adresse",
       "returnDeliveryLabel": "Abholung von Ihrer Adresse",
-      "storeReturnLabel": "Rückgabe im Geschäft",
-      "pickupAndReturnLabel": "Abholung und Rückgabe im Geschäft",
-      "pickupLabel": "Abholung im Geschäft",
+      "storeReturnLabel": "Rückgabe vor Ort",
+      "pickupAndReturnLabel": "Abholung und Rückgabe vor Ort",
+      "pickupLabel": "Abholung vor Ort",
       "deliveryFeeLabel": "Liefergebühr",
       "free": "Kostenlos",
       "returnAddressLabel": "Rückgabeadresse",
       "discountLabel": "Aktionsrabatt",
-      "stepRequest3Delivery": "Wenn sie angenommen wird, wird Ihnen die Ausrüstung zum geplanten Datum geliefert",
-      "stepPayment2Delivery": "Die Ausrüstung wird Ihnen zum Startdatum geliefert",
+      "stepRequest3Delivery": "Nach der Bestätigung wird Ihnen das Gerät zum vereinbarten Termin geliefert",
+      "stepPayment2Delivery": "Die Geräte werden Ihnen zum Startdatum geliefert",
       "payAtHandover": "Sie zahlen erst {method, select, delivery {bei der Lieferung} other {bei der Abholung}}, nicht online."
     },
     "pay": {
@@ -10493,7 +10495,7 @@
       "authorizeButton": "{amount} autorisieren",
       "authorizing": "Autorisierung läuft...",
       "securePayment": "Sichere Zahlung mit Stripe",
-      "infoBox": "Dieser Betrag wird nicht abgebucht. Er wird vorübergehend auf Ihrer Karte reserviert und freigegeben, wenn Sie die Ausrüstung in gutem Zustand zurückgeben.",
+      "infoBox": "Dieser Betrag wird nicht abgebucht. Er wird vorübergehend auf Ihrer Karte reserviert und freigegeben, wenn Sie die Geräte in gutem Zustand zurückgeben.",
       "processing": "Verarbeitung...",
       "redirecting": "Weiterleitung...",
       "paymentInitError": "Zahlung konnte nicht initialisiert werden. Bitte versuchen Sie es später erneut.",
@@ -10504,8 +10506,8 @@
         "title": "Kaution autorisiert!",
         "description": "Der Betrag von {amount} wurde vorübergehend auf Ihrer Karte reserviert.",
         "whatHappensNext": "Was passiert als nächstes?",
-        "willBeReleased": "Dieser Betrag wird am Ende Ihrer Miete automatisch freigegeben, wenn die Ausrüstung in gutem Zustand zurückgegeben wird. Es erfolgt keine Abbuchung, es sei denn, es liegt ein Schaden vor.",
-        "viewReservations": "Meine Reservierungen ansehen",
+        "willBeReleased": "Dieser Betrag wird am Ende Ihrer Miete automatisch freigegeben, wenn die Geräte in gutem Zustand zurückgegeben werden. Es erfolgt keine Abbuchung, es sei denn, es liegt ein Schaden vor.",
+        "viewReservations": "Meine Mieten ansehen",
         "backToStore": "Zurück zum Shop"
       },
       "errors": {
@@ -10565,12 +10567,12 @@
       "pending": "Ausstehend",
       "activeReservationsTitle": "Aktive Reservierungen",
       "reservationsHistory": "Reservierungsverlauf",
-      "myReservations": "Meine Reservierungen",
+      "myReservations": "Meine Mieten",
       "noReservations": "Keine Reservierungen",
       "noReservationsDescription": "Sie haben noch keine Reservierungen",
       "noHistory": "Kein Verlauf",
       "noHistoryDescription": "Ihre abgeschlossenen Reservierungen werden hier angezeigt",
-      "viewCatalog": "Katalog ansehen",
+      "viewCatalog": "Alle Geräte ansehen",
       "itemCount": "{count} Artikel",
       "reservationDetail": "Reservierungsdetails",
       "reservationNumber": "Reservierung #{number}",
@@ -10581,7 +10583,7 @@
       "end": "Ende",
       "pickedUpAt": "Abgeholt am",
       "returnedAt": "Zurückgegeben am",
-      "rentedItems": "Gemietete Artikel",
+      "rentedItems": "Gemietete Geräte",
       "quantityLabel": "Menge",
       "insuredProductTooltip": "Durch Bruch-/Diebstahlschutz abgedeckt",
       "unitPrice": "/ Einheit",
@@ -10603,7 +10605,7 @@
       "status": {
         "pending": "Ausstehend",
         "pendingFull": "Wartet auf Bestätigung",
-        "pendingDescription": "Sie können Ihre Anfrage stornieren, solange das Geschäft sie noch nicht bestätigt hat.",
+        "pendingDescription": "Sie können Ihre Anfrage stornieren, solange wir sie noch nicht bestätigt haben.",
         "pendingNextStep": "Der Shop prüft die Verfügbarkeit und antwortet per E-Mail an {email}.",
         "confirmed": "Bestätigt",
         "confirmedDescription": "Ihre Reservierung ist bestätigt",
@@ -10624,7 +10626,7 @@
         "declined": "Abgelehnt",
         "declinedDescription": "Sie haben dieses Angebot abgelehnt",
         "checkoutFailed": "Zahlung fehlgeschlagen · Reservierung storniert",
-        "checkoutFailedDescription": "Die Zahlung konnte nicht gestartet werden. Kontaktieren Sie das Geschäft für eine neue Reservierung.",
+        "checkoutFailedDescription": "Die Zahlung konnte nicht gestartet werden. Kontaktieren Sie uns für eine neue Reservierung.",
         "checkoutAmountTooSmall": "Reservierung storniert: Kartenzahlungen erfordern mindestens {minimumAmount, number} {currency}. Kontaktieren Sie das Geschäft für eine neue Reservierung."
       },
       "signContract": "Vertrag unterschreiben",
@@ -10678,7 +10680,7 @@
           "to_provide": {
             "badge": "Zu hinterlegen",
             "title": "Bei Abholung fällig",
-            "description": "Der Vermieter verlangt bei der Abholung eine Kaution von {amount}. Sie erhalten sie bei der Rückgabe zurück, wenn das Material in gutem Zustand ist."
+            "description": "Der Vermieter verlangt bei der Abholung eine Kaution von {amount}. Sie erhalten sie bei der Rückgabe zurück, wenn die Geräte in gutem Zustand sind."
           },
           "to_provide_online": {
             "badge": "Zu autorisieren",
@@ -10693,7 +10695,7 @@
           "held": {
             "badge": "Reserviert",
             "title": "Reservierung aktiv",
-            "description": "{amount} sind auf Ihrer Karte reserviert, nicht abgebucht. Die Reservierung wird bei Rückgabe des Materials in gutem Zustand aufgehoben."
+            "description": "{amount} sind auf Ihrer Karte reserviert, nicht abgebucht. Die Reservierung wird bei Rückgabe der Geräte in gutem Zustand aufgehoben."
           },
           "hold_expired": {
             "badge": "Abgelaufen",
@@ -10718,7 +10720,7 @@
           "collected": {
             "badge": "Erhalten",
             "title": "Kaution erhalten",
-            "description": "Der Vermieter hat Ihre Kaution von {amount} ({method}) am {date} erhalten. Sie erhalten sie bei der Rückgabe des Materials zurück."
+            "description": "Der Vermieter hat Ihre Kaution von {amount} ({method}) am {date} erhalten. Sie erhalten sie bei der Rückgabe der Geräte zurück."
           },
           "returned": {
             "badge": "Zurückgezahlt",
@@ -10740,8 +10742,8 @@
         "rejected": "Anfrage vom Vermieter abgelehnt",
         "cancelled": "Reservierung storniert",
         "cancelled_by_you": "Anfrage von Ihnen storniert",
-        "picked_up": "Material abgeholt",
-        "returned": "Material zurückgegeben",
+        "picked_up": "Geräte abgeholt",
+        "returned": "Geräte zurückgegeben",
         "quote_accepted": "Angebot angenommen",
         "quote_declined": "Angebot abgelehnt",
         "payment_received": "Online-Zahlung erhalten",
@@ -10859,8 +10861,8 @@
         "requested": "Anfrage gesendet",
         "quoteSent": "Angebot gesendet",
         "confirmed": "Reservierung bestätigt",
-        "pickedUp": "Ausrüstung abgeholt",
-        "returned": "Ausrüstung zurückgegeben"
+        "pickedUp": "Geräte abgeholt",
+        "returned": "Geräte zurückgegeben"
       },
       "actions": {
         "title": "Aktionen",
@@ -11019,7 +11021,7 @@
         "sound": "Louez, Software für Ton- und Lichtverleih"
       },
       "navigation": "Navigation",
-      "catalog": "Katalog",
+      "catalog": "Alle Geräte",
       "reviews": "Bewertungen",
       "account": "Konto",
       "myReservations": "Meine Mieten",
@@ -11036,7 +11038,7 @@
       "cgv": {
         "title": "Allgemeine Geschäftsbedingungen",
         "noCgv": "AGB sind noch nicht verfügbar.",
-        "contactSeller": "Bitte kontaktieren Sie den Verkäufer für weitere Informationen.",
+        "contactSeller": "Bitte fragen Sie uns, wir helfen Ihnen gern weiter.",
         "metaDescription": "Mietbedingungen von {name}: Buchung, Zahlung, Kaution und Stornierung."
       },
       "legalNotice": {
@@ -11099,7 +11101,7 @@
       "open": "Berater fragen",
       "title": "KI-Berater",
       "subtitle": "Antwortet sofort",
-      "welcome": "Hallo! Ich bin der Berater dieses Shops. Erzählen Sie mir von Ihrem Vorhaben und ich helfe Ihnen, die passende Ausrüstung zu finden.",
+      "welcome": "Hallo! Ich bin der Berater dieses Shops. Erzählen Sie mir von Ihrem Vorhaben und ich helfe Ihnen, das passende Gerät zu finden.",
       "placeholder": "Stellen Sie Ihre Frage…",
       "send": "Senden",
       "close": "Schließen",
@@ -11108,7 +11110,7 @@
       "validateChip": "Ich möchte meine Reservierung validieren lassen",
       "suggestions": {
         "recommend": "Was würden Sie mir empfehlen?",
-        "question": "Ich habe eine Frage zu einem Produkt",
+        "question": "Ich habe eine Frage zu einem Gerät",
         "practical": "Öffnungszeiten und praktische Infos"
       },
       "errors": {
@@ -11138,7 +11140,7 @@
       "email": "E-Mail",
       "phone": "Telefon",
       "message": "Nachricht",
-      "messagePlaceholder": "Beschreiben Sie Ihre Anfrage: Ausrüstung, Daten, Mengen…",
+      "messagePlaceholder": "Beschreiben Sie Ihre Anfrage: Gerät, Zeitraum, Menge …",
       "privacyNote": "Ihre Angaben werden nur von {name} verwendet, um Ihnen zu antworten.",
       "send": "Nachricht senden",
       "sending": "Wird gesendet…",
@@ -11174,7 +11176,7 @@
       },
       "quotePrefill": {
         "intro": "Hallo, ich möchte gerne ein Angebot anfordern für:",
-        "product": "Produkt",
+        "product": "Gerät",
         "quantity": "Menge",
         "period": "Gewünschter Zeitraum"
       }
@@ -11198,7 +11200,7 @@
       "deliveryRadius": "bis zu {distance}",
       "deliveryFree": "kostenlos ab {amount}",
       "moreTitle": "Mehr erfahren",
-      "catalog": "Katalog ansehen",
+      "catalog": "Alle Geräte ansehen",
       "contact": "Kontakt aufnehmen",
       "terms": "Allgemeine Geschäftsbedingungen",
       "legal": "Impressum",

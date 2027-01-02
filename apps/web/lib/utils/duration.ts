@@ -35,10 +35,8 @@ export function dateRangesOverlap(
  * clock: a visitor in another time zone still starts from the store's day.
  * Its hours are filtered apart, with `getMinStartDateTime`.
  */
-export const getMinStartDate = (
-  advanceNoticeMinutes: number,
-  timezone: string | undefined,
-): Date => toCalendarDay(getMinStartDateTime(advanceNoticeMinutes), timezone);
+export const getMinStartDate = (advanceNoticeMinutes: number, timezone: string | undefined): Date =>
+  toCalendarDay(getMinStartDateTime(advanceNoticeMinutes), timezone);
 
 /**
  * Calculate detailed duration breakdown (days, hours, and minutes)
@@ -62,28 +60,26 @@ export function getDetailedDuration(
 
 /**
  * Format detailed duration as localized string
- * Examples: "3 jours", "2 jours et 5h", "8h"
+ * Examples: "3 jours", "2 jours et 5 heures", "8 heures"
  */
 export function formatDetailedDuration(
   startDate: Date | string,
   endDate: Date | string,
-  translations: {
-    day: string;
-    days: string;
+  labels: {
+    days: (count: number) => string;
+    hours: (count: number) => string;
     and: string;
   },
 ): string {
   const { days, hours } = getDetailedDuration(startDate, endDate);
 
   if (days === 0) {
-    return `${hours}h`;
+    return labels.hours(hours);
   }
-
-  const dayLabel = days === 1 ? translations.day : translations.days;
 
   if (hours === 0) {
-    return `${days} ${dayLabel}`;
+    return labels.days(days);
   }
 
-  return `${days} ${dayLabel} ${translations.and} ${hours}h`;
+  return `${labels.days(days)} ${labels.and} ${labels.hours(hours)}`;
 }

@@ -1092,7 +1092,7 @@
         },
         "favicon": {
           "label": "favicon",
-          "description": "Ikon tab browser dan layar beranda ponsel. Tanpa favicon, logo yang digunakan.",
+          "description": "Ikon tab browser dan layar beranda ponsel. Tanpa favicon, logo yang digunakan, atau huruf awal toko jika logonya lebar.",
           "hint": "Gambar persegi, disarankan berukuran 512 × 512 piksel. PNG atau JPG."
         },
         "website": {
@@ -9727,7 +9727,8 @@
       "attributeChip": "{axis}: {value}",
       "priceBaseHint": "Tarif dasar, sebelum tanggal dipilih",
       "pricePeriodHint": "Total untuk tanggal Anda",
-      "availableOfTotal": "{available} dari {total} tersedia"
+      "availableOfTotal": "{available} dari {total} tersedia",
+      "otherProducts": "Produk lainnya"
     },
     "product": {
       "viewDetails": "Lihat produk",
@@ -9880,7 +9881,8 @@
         "edit": "Ubah"
       },
       "securePaymentLabel": "Pembayaran aman",
-      "perUnit": "per {period}"
+      "perUnit": "per {period}",
+      "forDuration": "untuk {duration}"
     },
     "quickAdd": {
       "chooseDates": "Pilih tanggal Anda",

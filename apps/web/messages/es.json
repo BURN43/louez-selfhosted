@@ -1092,7 +1092,7 @@
         },
         "favicon": {
           "label": "Favicon",
-          "description": "El icono de la pestaña y de la pantalla de inicio del móvil. Sin favicon, se usa el logo.",
+          "description": "El icono de la pestaña y de la pantalla de inicio del móvil. Sin favicon, se usa el logo, o la inicial de la tienda si el logo es ancho.",
           "hint": "Imagen cuadrada, 512 × 512 px recomendado. PNG o JPG."
         },
         "website": {
@@ -9727,7 +9727,8 @@
       "attributeChip": "{axis}: {value}",
       "priceBaseHint": "Tarifas base, antes de elegir las fechas",
       "pricePeriodHint": "Total para sus fechas",
-      "availableOfTotal": "{available} de {total} disponibles"
+      "availableOfTotal": "{available} de {total} disponibles",
+      "otherProducts": "Otros productos"
     },
     "product": {
       "viewDetails": "Ver producto",
@@ -9880,7 +9881,8 @@
         "edit": "Modificar"
       },
       "securePaymentLabel": "Pago seguro",
-      "perUnit": "por {period}"
+      "perUnit": "por {period}",
+      "forDuration": "por {duration}"
     },
     "quickAdd": {
       "chooseDates": "Elige tus fechas",

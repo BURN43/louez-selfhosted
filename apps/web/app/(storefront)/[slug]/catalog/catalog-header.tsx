@@ -22,7 +22,7 @@ export const CatalogHeader = ({ title, count, actions }: CatalogHeaderProps) => 
         <h1 className="storefront-heading min-w-0 text-body-xxl text-balance lg:text-display-m">
           {title}
         </h1>
-        <div className="flex shrink-0 items-center gap-m">{actions}</div>
+        {actions ? <div className="flex shrink-0 items-center gap-m">{actions}</div> : null}
       </div>
       <p className="mt-xs text-body-m text-muted-foreground sm:text-body-l">
         {t("productCountPlural", { count })}

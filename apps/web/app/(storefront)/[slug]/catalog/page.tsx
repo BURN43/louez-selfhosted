@@ -4,6 +4,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import {
+  SMALL_CATALOG_LIMIT,
   UNCATEGORIZED_CATEGORY_VALUE,
   isReservedCategoryValue,
 } from "@/lib/storefront/catalog.constants";
@@ -157,7 +158,8 @@ export default async function CatalogPage({ params, searchParams }: CatalogPageP
   // Downstream the category is always an id; only the URL speaks in slugs.
   const filters = category ? { ...urlFilters, category: category.id } : urlFilters;
 
-  const [t, tBrowse, page, priceIndex, attributeAxes] = await Promise.all([
+  const isSmallCatalog = summary.totalCount < SMALL_CATALOG_LIMIT;
+  const [t, tBrowse, page, priceIndex, attributeAxes, smallCatalog] = await Promise.all([
     getTranslations("storefront.catalog"),
     getTranslations("storefront.availability.categoryBrowse"),
     loadCatalogProducts({
@@ -176,6 +178,15 @@ export default async function CatalogPage({ params, searchParams }: CatalogPageP
     }),
     loadCatalogPriceIndex(store.id, filters.startDate, filters.endDate, store.settings?.timezone),
     loadCatalogAttributeAxes(store.id),
+    // A category or a search leaves one product or none: the others follow it.
+    isSmallCatalog
+      ? loadCatalogProducts({
+          storeId: store.id,
+          timezone: store.settings?.timezone,
+          category: null,
+          search: "",
+        })
+      : null,
   ]);
 
   const rules: RentalPeriodRules = {
@@ -251,6 +262,7 @@ export default async function CatalogPage({ params, searchParams }: CatalogPageP
         priceBounds={priceIndex.bounds}
         filters={filters}
         initialPage={page}
+        smallCatalog={smallCatalog?.products ?? null}
         initialDataUpdatedAt={Date.now()}
       />
     </>

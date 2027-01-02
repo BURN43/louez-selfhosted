@@ -94,11 +94,14 @@ export const ReservationListCard = ({
         </div>
 
         <div className="flex min-w-0 flex-1 flex-col gap-xs py-xs">
-          <div className="flex items-center gap-m">
-            <h3 className="truncate font-medium">{title}</h3>
+          {/* Phones have no room for name and status on one line: nothing is cut there. */}
+          <div className="flex flex-col items-start gap-xs sm:flex-row sm:items-center sm:gap-m">
+            <h3 className="min-w-0 font-medium [overflow-wrap:anywhere] max-sm:line-clamp-2 sm:truncate">
+              {title}
+            </h3>
             <ReservationStatusBadge status={reservation.status} className="shrink-0" />
           </div>
-          <p className="truncate text-body-m text-muted-foreground">
+          <p className="text-body-m text-muted-foreground sm:truncate">
             <span className="tabular-nums">#{reservation.number}</span>
             <span aria-hidden> · </span>
             {reservation.periodLabel}

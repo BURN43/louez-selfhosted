@@ -99,8 +99,8 @@ export const useProductCardPricing = (
   return {
     amount: result.subtotal,
     compareAt: showsDiscount ? result.originalSubtotal : null,
-    per: isFixed ? null : durationLabel,
-    label: fixedLabel,
+    per: null,
+    label: fixedLabel ?? t("storefront.product.forDuration", { duration: durationLabel }),
     promoPercent: showsDiscount ? Math.floor(percent) : 0,
   };
 };

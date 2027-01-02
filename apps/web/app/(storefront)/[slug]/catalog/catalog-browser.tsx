@@ -9,11 +9,14 @@ import { useTranslations } from "next-intl";
 import { Alert, AlertAction, AlertDescription, Button } from "@louez/ui";
 import { cn } from "@louez/utils";
 
+import { HomePriceList } from "@/components/storefront/home/home-price-list";
+import { HomePriceListView } from "@/components/storefront/home/home-price-list-view";
 import { PageTracker } from "@/components/storefront/page-tracker";
 import { HeaderSearchCapsule } from "@/components/storefront/shell/header-search-capsule";
 import { ProductGrid } from "@/components/storefront/product/product-grid";
 import { ProductGridSkeleton } from "@/components/storefront/product/product-grid-skeleton";
 import { useProductCardAvailability } from "@/components/storefront/product/use-product-card-availability";
+import { SectionHeader } from "@/components/storefront/ui/section-header";
 import { useStore } from "@/contexts/store-context";
 import { catalogQueries } from "@/lib/queries/catalog.queries";
 import { useStorefrontSearch } from "@/contexts/storefront-search-context";
@@ -61,6 +64,8 @@ interface CatalogBrowserProps {
   /** The filters the server page answers. */
   filters: CatalogFilters;
   initialPage: CatalogProductsPage;
+  /** All the products of a store with only a few, listed without filters; null otherwise. */
+  smallCatalog: CatalogProductsPage["products"] | null;
   initialDataUpdatedAt: number;
 }
 
@@ -81,6 +86,7 @@ export const CatalogBrowser = ({
   priceBounds: initialPriceBounds,
   filters: serverFilters,
   initialPage,
+  smallCatalog,
   initialDataUpdatedAt,
 }: CatalogBrowserProps) => {
   const t = useTranslations("storefront");
@@ -178,6 +184,11 @@ export const CatalogBrowser = ({
 
   const hidesUnavailable = filters.availableOnly;
   const visibleProducts = pages.products;
+  const isSmallCatalog = smallCatalog !== null;
+  const otherProducts =
+    smallCatalog && !isPending
+      ? smallCatalog.filter((product) => !visibleProducts.some(({ id }) => id === product.id))
+      : [];
 
   const title = getCatalogTitle(filters.category, categories, {
     catalog: t("catalog.title"),
@@ -214,21 +225,23 @@ export const CatalogBrowser = ({
       <CatalogLayout
         title={title}
         count={count}
-        totalCount={totalCount}
-        showSidebar={showSidebar}
+        showControls={!isSmallCatalog}
+        showSidebar={showSidebar && !isSmallCatalog}
         sidebar={sidebar}
         search={<HeaderSearchCapsule rules={rules} />}
         activeCount={countActiveCatalogFilters(filters)}
         sort={filters.sort}
         onSortChange={(sort) => update({ sort })}
         activeFilters={
-          <CatalogActiveFilters
-            filters={filters}
-            categories={categories}
-            attributeAxes={attributeAxes}
-            priceBounds={priceBounds}
-            update={update}
-          />
+          isSmallCatalog ? null : (
+            <CatalogActiveFilters
+              filters={filters}
+              categories={categories}
+              attributeAxes={attributeAxes}
+              priceBounds={priceBounds}
+              update={update}
+            />
+          )
         }
       >
         <div
@@ -260,15 +273,23 @@ export const CatalogBrowser = ({
             ) : query.isError ? null : (
               <CatalogEmptyState
                 search={search}
-                onShowAll={handleShowAll}
+                onShowAll={otherProducts.length > 0 ? undefined : handleShowAll}
                 onShowUnavailable={
-                  hidesUnavailable ? () => update({ availableOnly: false }) : undefined
+                  hidesUnavailable && !isSmallCatalog
+                    ? () => update({ availableOnly: false })
+                    : undefined
                 }
                 period={periodValue}
                 onPeriodChange={setPeriod}
                 rules={rules}
               />
             )
+          ) : isSmallCatalog ? (
+            <HomePriceListView
+              products={visibleProducts}
+              period={period}
+              availabilityByProductId={availabilityByProductId}
+            />
           ) : (
             <ProductGrid
               products={visibleProducts}
@@ -276,6 +297,17 @@ export const CatalogBrowser = ({
               availabilityByProductId={availabilityByProductId}
             />
           )}
+
+          {otherProducts.length > 0 ? (
+            <section aria-labelledby="other-products" className="mt-m lg:mt-xxl">
+              <SectionHeader
+                id="other-products"
+                title={t("catalog.otherProducts")}
+                className="mb-m lg:mb-xl"
+              />
+              <HomePriceList products={otherProducts} />
+            </section>
+          ) : null}
 
           {pages.hasMore && !isPending ? (
             <Button

@@ -152,7 +152,7 @@ export const StorefrontScene = ({
           others: t("availability.categoryBrowse.others"),
         })}
         count={visible.length}
-        totalCount={products.length}
+        showControls
         showSidebar
         sidebar={sidebar}
         activeCount={countActiveCatalogFilters(filters)}

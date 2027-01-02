@@ -1092,7 +1092,7 @@
         },
         "favicon": {
           "label": "파비콘",
-          "description": "브라우저 탭과 휴대폰 홈 화면의 아이콘입니다. 파비콘이 없으면 로고가 사용됩니다.",
+          "description": "브라우저 탭과 휴대폰 홈 화면의 아이콘입니다. 파비콘이 없으면 로고가 사용되며, 로고가 가로로 길면 스토어 이름의 첫 글자가 사용됩니다.",
           "hint": "정사각형 이미지, 512 × 512px 권장. PNG 또는 JPG."
         },
         "website": {
@@ -9727,7 +9727,8 @@
       "attributeChip": "{axis}: {value}",
       "priceBaseHint": "날짜 선택 전 기본 요율",
       "pricePeriodHint": "선택한 날짜의 합계",
-      "availableOfTotal": "{total}의 {available} 사용 가능"
+      "availableOfTotal": "{total}의 {available} 사용 가능",
+      "otherProducts": "기타 상품"
     },
     "product": {
       "viewDetails": "상품보기",
@@ -9880,7 +9881,8 @@
         "edit": "수정"
       },
       "securePaymentLabel": "안전한 결제",
-      "perUnit": "/ {period}"
+      "perUnit": "/ {period}",
+      "forDuration": "/ {duration}"
     },
     "quickAdd": {
       "chooseDates": "날짜를 선택하세요",

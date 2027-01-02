@@ -1092,7 +1092,7 @@
         },
         "favicon": {
           "label": "Favicon",
-          "description": "L'icône de l'onglet et de l'écran d'accueil sur téléphone. Sans favicon, le logo est utilisé.",
+          "description": "L'icône de l'onglet et de l'écran d'accueil sur téléphone. Sans favicon, le logo est utilisé, ou l'initiale de la boutique si le logo est large.",
           "hint": "Image carrée, 512 × 512 px conseillé. PNG ou JPG."
         },
         "website": {
@@ -9727,7 +9727,8 @@
       "attributeChip": "{axis} : {value}",
       "priceBaseHint": "Tarifs de base, avant choix des dates",
       "pricePeriodHint": "Total pour vos dates",
-      "availableOfTotal": "{available} disponibles sur {total}"
+      "availableOfTotal": "{available} disponibles sur {total}",
+      "otherProducts": "Autres produits"
     },
     "product": {
       "viewDetails": "Voir le produit",
@@ -9880,7 +9881,8 @@
         "edit": "Modifier"
       },
       "securePaymentLabel": "Paiement sécurisé",
-      "perUnit": "par {period}"
+      "perUnit": "par {period}",
+      "forDuration": "pour {duration}"
     },
     "quickAdd": {
       "chooseDates": "Choisissez vos dates",

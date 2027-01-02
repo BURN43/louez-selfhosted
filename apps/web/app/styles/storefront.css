@@ -1,5 +1,5 @@
-/* The storefront's look: white page, black ink, 1px lines, 4px controls, square
-   images, Archivo. Everything hangs on `data-storefront`, which the storefront
+/* The storefront's look: white page, black ink, 1px lines, one 6px corner for
+   controls, cards and images, Archivo. Everything hangs on `data-storefront`, which the storefront
    shell and the landing demos' shop scenes carry, so the back office, the
    partner space and the bare embed never read a line of it.
 
@@ -9,9 +9,8 @@
 /* The editor's miniature borrows the shop's heading voice inside the back office. */
 .storefront-sketch-heading {
   font-family: "Archivo", sans-serif;
-  font-weight: 800;
-  font-stretch: 110%;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  letter-spacing: -0.015em;
   overflow-wrap: anywhere;
   hyphens: auto;
   hyphenate-limit-chars: 14 5 5;
@@ -46,10 +45,9 @@
 
 /* The one heading voice: shop title, section titles, product name, prices. */
 @utility storefront-heading {
-  font-weight: 800;
-  font-stretch: 110%;
-  letter-spacing: -0.02em;
-  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
   overflow-wrap: anywhere;
   hyphens: auto;
   /* Only what is long: "Autohänger" goes to the next line whole. */
@@ -79,10 +77,10 @@
   --line-xxl: 30px;
 
   --radius-xs: 2px;
-  --radius-s: 4px;
-  --radius-m: 4px;
-  --radius-l: 0px;
-  --radius-xl: 0px;
+  --radius-s: 6px;
+  --radius-m: 6px;
+  --radius-l: 6px;
+  --radius-xl: 6px;
   /* shadcn steps are `calc(var(--radius) ± n)`: all of them clamp to square. */
   --radius: -16px;
 
@@ -133,9 +131,8 @@
 
 :root:has([data-storefront]) {
   :is([data-slot="dialog-title"], [data-slot="drawer-title"]) {
-    font-weight: 800;
-    font-stretch: 110%;
-    letter-spacing: -0.02em;
+    font-weight: 700;
+    letter-spacing: -0.015em;
   }
 
   :is([data-slot="badge"], [data-slot$="-badge"]) {
@@ -144,7 +141,7 @@
     line-height: var(--line-s);
   }
   :is([data-slot="chip"], [data-slot="radio-card"]) {
-    border-radius: 4px;
+    border-radius: 6px;
   }
 
   /* Flat buttons: no inner highlight, a full outline on focus. */
@@ -280,7 +277,8 @@
   }
 
   /* While a field is typed in, the keyboard takes the bottom edge: the product
-     bar goes, a form's bar waits at the end of the form. */
+     bar goes, a form's bar waits at the end of the form. The checkout's fixed bar
+     stays put: moving it as the field loses focus would make the tap on it miss. */
   @media (max-width: 1023px) and (pointer: coarse) {
     &:has(
         :is(input:not([type="checkbox"], [type="radio"]), textarea):focus:not(
@@ -291,10 +289,15 @@
       &[data-placement="sticky"] {
         position: static;
       }
-      &[data-placement="fixed"] {
+      &[data-placement="fixed"]:not(form *) {
         display: none;
       }
     }
+  }
+
+  /* A field scrolled to on focus stops above the checkout's fixed bar. */
+  form:has([data-slot="action-bar"][data-placement="fixed"]) :is(input, textarea) {
+    scroll-margin-bottom: 7rem;
   }
 
   /* Sheets from the bottom edge keep a soft top on phones. */

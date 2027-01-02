@@ -206,3 +206,26 @@ test("a caller's floor with no advance notice never reads as a 0 min wait", () =
   assert.deepEqual(getDayRefusal(day(12), picking, tomorrow), { code: "past" });
   assert.equal(getDayRefusal(day(13), picking, tomorrow), null);
 });
+
+test("a return time nobody chose follows the pickup's, so one night is one day", () => {
+  const fresh: RentalDateDraft = {
+    startTime: "09:00",
+    endTime: "18:00",
+    endIsAuto: false,
+    endTimeIsAuto: true,
+    activeField: null,
+  };
+  const started = getRentalDraftForDay(fresh, day(11), context);
+  const overnight = getRentalDraftForDay(started, day(12), context);
+  assert.deepEqual(overnight.endDate, day(12));
+  assert.equal(overnight.endTime, "09:00");
+
+  // Back on the pickup's own day, it is the evening again.
+  const hourly = { ...context, pricingMode: "hour", minRentalMinutes: 60 } as const;
+  const sameDay = getRentalDraftForDay(fresh, day(11), hourly);
+  assert.equal(sameDay.endTime, "18:00");
+  assert.equal(getRentalDraftForDay(sameDay, day(12), hourly).endTime, "09:00");
+
+  const chosen = { ...started, endTime: "17:00", endTimeIsAuto: false };
+  assert.equal(getRentalDraftForDay(chosen, day(12), context).endTime, "17:00");
+});

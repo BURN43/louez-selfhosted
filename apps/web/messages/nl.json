@@ -1092,7 +1092,7 @@
         },
         "favicon": {
           "label": "Favicon",
-          "description": "Het icoon van het browsertabblad en van het startscherm op de telefoon. Zonder favicon wordt het logo gebruikt.",
+          "description": "Het icoon van het browsertabblad en van het startscherm op de telefoon. Zonder favicon wordt het logo gebruikt, of de eerste letter van de winkel als het logo breed is.",
           "hint": "Vierkante afbeelding, 512 × 512 px aanbevolen. PNG of JPG."
         },
         "website": {
@@ -9727,7 +9727,8 @@
       "attributeChip": "{axis}: {value}",
       "priceBaseHint": "Basistarieven, voordat u datums kiest",
       "pricePeriodHint": "Totaal voor uw datums",
-      "availableOfTotal": "{available} van {total} beschikbaar"
+      "availableOfTotal": "{available} van {total} beschikbaar",
+      "otherProducts": "Andere producten"
     },
     "product": {
       "viewDetails": "Product bekijken",
@@ -9880,7 +9881,8 @@
         "edit": "Wijzigen"
       },
       "securePaymentLabel": "Veilig betalen",
-      "perUnit": "per {period}"
+      "perUnit": "per {period}",
+      "forDuration": "voor {duration}"
     },
     "quickAdd": {
       "chooseDates": "Kies je data",

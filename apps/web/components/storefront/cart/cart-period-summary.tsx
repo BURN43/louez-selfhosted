@@ -32,6 +32,7 @@ const toPeriodValue = (period: CartPeriod): { start: Date; end: Date } | null =>
  */
 export const CartPeriodSummary = ({ period, billedDays, className }: CartPeriodSummaryProps) => {
   const t = useTranslations("storefront.dateSelection");
+  const tCommon = useTranslations("common");
   const timezone = useStoreTimezone();
   const value = period ? toPeriodValue(period) : null;
 
@@ -42,8 +43,8 @@ export const CartPeriodSummary = ({ period, billedDays, className }: CartPeriodS
   const duration = billedDays
     ? t("billedDaysPickupDayUnbilled", { days: billedDays })
     : formatDetailedDuration(value.start, value.end, {
-        day: t("durationDay"),
-        days: t("durationDays"),
+        days: (count) => tCommon("days", { count }),
+        hours: (count) => tCommon("hours", { count }),
         and: t("and"),
       });
 

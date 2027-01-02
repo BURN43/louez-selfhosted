@@ -32,32 +32,37 @@ interface PriceRowProps {
   period: ProductCardPeriod | null;
   availability: ProductCardAvailability | null;
   priority: boolean;
+  /** The only row of the list: wide on desktop too, its photo beside its price. */
+  isAlone: boolean;
 }
 
-const PriceRow = ({ product, href, period, availability, priority }: PriceRowProps) => {
+const PriceRow = ({ product, href, period, availability, priority, isAlone }: PriceRowProps) => {
   const t = useTranslations("storefront");
   const pricing = useProductCardPricing(product, period);
   const current = availability ?? getStockAvailability(product);
-  const suffix =
-    pricing.label ??
-    (pricing.per
-      ? period
-        ? `/ ${pricing.per}`
-        : t("product.perUnit", { period: pricing.per })
-      : null);
 
   return (
     <StorefrontLink
       href={href}
       data-demo-target="product-link"
-      className="group grid w-full grid-cols-[7.25rem_minmax(0,1fr)] items-center gap-4 py-3.5 sm:grid-cols-[11.25rem_minmax(0,1fr)] sm:gap-6 lg:flex lg:flex-col lg:items-stretch lg:gap-4 lg:py-zero"
+      className={cn(
+        "group grid w-full grid-cols-[7.25rem_minmax(0,1fr)] items-center gap-4 py-3.5 sm:grid-cols-[11.25rem_minmax(0,1fr)] sm:gap-6 lg:py-zero",
+        isAlone
+          ? "lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-12"
+          : "lg:flex lg:flex-col lg:items-stretch lg:gap-4",
+      )}
     >
-      <span className="relative block h-26 overflow-hidden rounded-[6px] bg-muted sm:h-32.5 lg:h-70">
+      <span
+        className={cn(
+          "relative block h-26 overflow-hidden rounded-[6px] bg-muted sm:h-32.5",
+          isAlone ? "lg:h-96" : "lg:h-70",
+        )}
+      >
         {/* Cut-outs on white take the grey of the box, so every product stands on the same ground. */}
         <ProductImage
           src={product.images?.[0]}
           alt=""
-          sizes="(max-width: 639px) 116px, (max-width: 1023px) 180px, 33vw"
+          sizes={`(max-width: 639px) 116px, (max-width: 1023px) 180px, ${isAlone ? "66vw" : "33vw"}`}
           priority={priority}
           inset={false}
           containerClassName="absolute inset-0 aspect-auto rounded-none"
@@ -84,7 +89,8 @@ const PriceRow = ({ product, href, period, availability, priority }: PriceRowPro
           <Price
             amount={pricing.amount}
             compareAt={pricing.compareAt}
-            label={suffix}
+            per={pricing.per}
+            label={pricing.label}
             size="lg"
             showFreeBadge
           />
@@ -108,7 +114,7 @@ export const HomePriceListView = ({
     data-slot="home-price-list"
     className={cn(
       "max-lg:divide-y max-lg:divide-border max-lg:border-b max-lg:border-border",
-      "lg:grid lg:grid-cols-3 lg:gap-x-6 lg:gap-y-12",
+      products.length > 1 && "lg:grid lg:grid-cols-3 lg:gap-x-6 lg:gap-y-12",
     )}
   >
     {products.map((product, index) => (
@@ -119,6 +125,7 @@ export const HomePriceListView = ({
           period={period}
           availability={availabilityByProductId?.get(product.id) ?? null}
           priority={index < 3}
+          isAlone={products.length === 1}
         />
       </li>
     ))}

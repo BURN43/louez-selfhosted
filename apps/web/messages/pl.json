@@ -1092,7 +1092,7 @@
         },
         "favicon": {
           "label": "Favicon",
-          "description": "Ikona na karcie przeglądarki i na ekranie głównym telefonu. Bez favicony używane jest logo.",
+          "description": "Ikona na karcie przeglądarki i na ekranie głównym telefonu. Bez favicony używane jest logo, a przy szerokim logo pierwsza litera nazwy sklepu.",
           "hint": "Obraz kwadratowy, zalecane 512 × 512 px. PNG lub JPG."
         },
         "website": {
@@ -9727,7 +9727,8 @@
       "attributeChip": "{axis}: {value}",
       "priceBaseHint": "Stawki podstawowe, przed wyborem dat",
       "pricePeriodHint": "Łącznie za Twoje daty",
-      "availableOfTotal": "{available} z {total} dostępnych"
+      "availableOfTotal": "{available} z {total} dostępnych",
+      "otherProducts": "Inne produkty"
     },
     "product": {
       "viewDetails": "Zobacz produkt",
@@ -9880,7 +9881,8 @@
         "edit": "Zmień"
       },
       "securePaymentLabel": "Bezpieczna płatność",
-      "perUnit": "/ {period}"
+      "perUnit": "/ {period}",
+      "forDuration": "za {duration}"
     },
     "quickAdd": {
       "chooseDates": "Wybierz daty",

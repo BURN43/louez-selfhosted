@@ -11,6 +11,9 @@ export const isReservedCategoryValue = (value: string | null | undefined): boole
 /** Cards per server page: six rows of four on desktop, twelve rows of two on a phone. */
 export const CATALOG_PAGE_SIZE = 24;
 
+/** Below this many products everything fits one look: no filter, no sort, the price list. */
+export const SMALL_CATALOG_LIMIT = 4;
+
 export const CATALOG_SORT_VALUES = ["recommended", "priceAsc", "priceDesc"] as const;
 export type CatalogSort = (typeof CATALOG_SORT_VALUES)[number];
 export const DEFAULT_CATALOG_SORT: CatalogSort = "recommended";

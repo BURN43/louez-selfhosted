@@ -1092,7 +1092,7 @@
         },
         "favicon": {
           "label": "Фавикон",
-          "description": "Значок вкладки браузера и главного экрана телефона. Без значка используется логотип.",
+          "description": "Значок вкладки браузера и главного экрана телефона. Без значка используется логотип, а если он широкий — первая буква названия магазина.",
           "hint": "Квадратное изображение, рекомендуемый размер 512 × 512 пикселей. PNG или JPG."
         },
         "website": {
@@ -9727,7 +9727,8 @@
       "attributeChip": "{axis}: {value}",
       "priceBaseHint": "Базовые цены до выбора дат",
       "pricePeriodHint": "Итого на ваши даты",
-      "availableOfTotal": "{available} или {total} доступны"
+      "availableOfTotal": "{available} или {total} доступны",
+      "otherProducts": "Другие товары"
     },
     "product": {
       "viewDetails": "Посмотреть продукт",
@@ -9880,7 +9881,8 @@
         "edit": "Изменить"
       },
       "securePaymentLabel": "Безопасная оплата",
-      "perUnit": "/ {period}"
+      "perUnit": "/ {period}",
+      "forDuration": "за {duration}"
     },
     "quickAdd": {
       "chooseDates": "Выберите даты",

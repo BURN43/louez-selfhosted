@@ -182,6 +182,26 @@ interface DraftContext extends SlotContext {
   pricingMode: PricingMode;
 }
 
+/**
+ * The return's time on `endDay`: the customer's own, or the pickup's while none was chosen, so
+ * that one night is one day and not a day and nine hours. On the pickup's own day it is the evening.
+ */
+const fitEndTime = (
+  draft: RentalDateDraft,
+  endDay: Date,
+  startDay: Date | undefined,
+  startTime: string,
+  ctx: DraftContext,
+): string => {
+  const followsPickup = draft.endTimeIsAuto && startDay && !isSameCalendarDay(startDay, endDay);
+  const autoTime = followsPickup ? startTime : DEFAULT_END_TIME;
+  return ensureSelectedTime(
+    draft.endTimeIsAuto ? autoTime : draft.endTime,
+    getEndSlots(endDay, startDay, startTime, ctx),
+    "last",
+  );
+};
+
 /** Start a fresh range on `day`; the end follows the default rule and the times snap to open slots. */
 const beginRange = (draft: RentalDateDraft, day: Date, ctx: DraftContext): RentalDateDraft => {
   const endDate = getDefaultEndDateForStartDate({
@@ -192,20 +212,12 @@ const beginRange = (draft: RentalDateDraft, day: Date, ctx: DraftContext): Renta
     timezone: ctx.timezone,
   });
   const startTime = ensureSelectedTime(draft.startTime, getStartSlots(day, ctx), "first");
-  const endTime = ensureSelectedTime(
-    draft.endTime,
-    getEndSlots(endDate, day, startTime, ctx),
-    "last",
-  );
+  const endTime = fitEndTime(draft, endDate, day, startTime, ctx);
   return { ...draft, startDate: day, endDate, startTime, endTime, endIsAuto: true };
 };
 
 const endRange = (draft: RentalDateDraft, day: Date, ctx: DraftContext): RentalDateDraft => {
-  const endTime = ensureSelectedTime(
-    draft.endTime,
-    getEndSlots(day, draft.startDate, draft.startTime, ctx),
-    "last",
-  );
+  const endTime = fitEndTime(draft, day, draft.startDate, draft.startTime, ctx);
   return { ...draft, endDate: day, endTime, endIsAuto: false };
 };
 
@@ -217,11 +229,7 @@ const withStartTime = (
 ): RentalDateDraft => {
   const activeField = draft.activeField === "start" ? "end" : draft.activeField;
   if (!draft.endDate) return { ...draft, startTime: time, activeField };
-  const endTime = ensureSelectedTime(
-    draft.endTime,
-    getEndSlots(draft.endDate, draft.startDate, time, ctx),
-    "last",
-  );
+  const endTime = fitEndTime(draft, draft.endDate, draft.startDate, time, ctx);
   return { ...draft, startTime: time, endTime, activeField };
 };
 
@@ -335,6 +343,7 @@ const initialDraft = (options: RentalDateCoreOptions): RentalDateDraft => {
     startTime: start?.time ?? DEFAULT_START_TIME,
     endTime: end?.time ?? DEFAULT_END_TIME,
     endIsAuto: false,
+    endTimeIsAuto: !end,
     activeField: options.initialField ?? null,
   };
 };
@@ -503,7 +512,7 @@ export const useRentalDateCore = (options: RentalDateCoreOptions): RentalDateCor
   );
 
   const setEndTime = useCallback((time: string) => {
-    setDraft((prev) => ({ ...prev, endTime: time }));
+    setDraft((prev) => ({ ...prev, endTime: time, endTimeIsAuto: false }));
   }, []);
 
   const clear = useCallback(() => {

@@ -445,7 +445,7 @@ export const CheckoutForm = ({
   const pickupLabel =
     delivery.outboundMethod === "address"
       ? t("deliveryCompact")
-      : (selectedPickupLocation?.name ?? t("storeLocationFallback"));
+      : (selectedPickupLocation?.name ?? t("storePickup"));
   const returnLabel =
     delivery.returnMethod === "address"
       ? t("collectionCompact")

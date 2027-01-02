@@ -9,6 +9,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@louez/ui/components/carousel";
+import { HomePriceListView } from "@/components/storefront/home/home-price-list-view";
 import { ProductCard } from "@/components/storefront/product/product-card";
 import {
   buildProductHref,
@@ -16,6 +17,7 @@ import {
 } from "@/components/storefront/product/util.product-card";
 import { SectionHeader } from "@/components/storefront/ui/section-header";
 
+import { SMALL_CATALOG_LIMIT } from "@/lib/storefront/catalog.constants";
 import type { StorefrontCatalogProduct } from "@/lib/storefront/storefront.types";
 
 import type { ProductCardPeriod } from "@/components/storefront/product/util.product-card";
@@ -39,6 +41,20 @@ export const RelatedProductsView = ({
 
   if (products.length === 0) {
     return null;
+  }
+
+  // A handful reads like the home page's list; a carousel needs more to slide.
+  if (products.length < SMALL_CATALOG_LIMIT) {
+    return (
+      <section aria-labelledby="related-products" className={className}>
+        <SectionHeader
+          id="related-products"
+          title={t("storefront.product.relatedProducts")}
+          className="mb-m lg:mb-xl"
+        />
+        <HomePriceListView products={products} period={period} getProductHref={getProductHref} />
+      </section>
+    );
   }
 
   return (

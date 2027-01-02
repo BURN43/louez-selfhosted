@@ -1092,7 +1092,7 @@
         },
         "favicon": {
           "label": "Favicon",
-          "description": "The icon of the browser tab and of the phone home screen. Without a favicon, the logo is used.",
+          "description": "The icon of the browser tab and of the phone home screen. Without a favicon, the logo is used, or the store's initial when the logo is wide.",
           "hint": "Square image, 512 × 512 px recommended. PNG or JPG."
         },
         "website": {
@@ -9727,7 +9727,8 @@
       "attributeChip": "{axis}: {value}",
       "priceBaseHint": "Base rates, before dates are picked",
       "pricePeriodHint": "Total for your dates",
-      "availableOfTotal": "{available} of {total} available"
+      "availableOfTotal": "{available} of {total} available",
+      "otherProducts": "Other products"
     },
     "product": {
       "viewDetails": "View product",
@@ -9880,7 +9881,8 @@
         "edit": "Edit"
       },
       "securePaymentLabel": "Secure payment",
-      "perUnit": "per {period}"
+      "perUnit": "per {period}",
+      "forDuration": "for {duration}"
     },
     "quickAdd": {
       "chooseDates": "Choose your dates",

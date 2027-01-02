@@ -10,7 +10,7 @@ import { CatalogSortSelect } from "./catalog-sort-select";
 export const CatalogLayout = ({
   title,
   count,
-  totalCount,
+  showControls,
   showSidebar,
   sidebar,
   search,
@@ -22,7 +22,8 @@ export const CatalogLayout = ({
 }: {
   title: string;
   count: number;
-  totalCount: number;
+  /** Filter and sort; off where there is nothing to narrow down. */
+  showControls: boolean;
   showSidebar: boolean;
   sidebar: ReactNode;
   /** The search and the period, above the list on phones. */
@@ -47,16 +48,18 @@ export const CatalogLayout = ({
           title={title}
           count={count}
           actions={
-            <>
-              <CatalogFiltersDrawer
-                activeCount={activeCount}
-                resultCount={count}
-                className={cn("h-11 shrink-0 gap-s px-l", showSidebar && "lg:hidden")}
-              >
-                {sidebar}
-              </CatalogFiltersDrawer>
-              {totalCount > 1 ? <CatalogSortSelect value={sort} onChange={onSortChange} /> : null}
-            </>
+            showControls ? (
+              <>
+                <CatalogFiltersDrawer
+                  activeCount={activeCount}
+                  resultCount={count}
+                  className={cn("h-11 shrink-0 gap-s px-l", showSidebar && "lg:hidden")}
+                >
+                  {sidebar}
+                </CatalogFiltersDrawer>
+                <CatalogSortSelect value={sort} onChange={onSortChange} />
+              </>
+            ) : null
           }
         />
         {activeFilters}

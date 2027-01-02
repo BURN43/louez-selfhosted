@@ -95,7 +95,7 @@ export const ProductCard = ({
 
   const content = (
     <>
-      <div className="relative aspect-4/3 overflow-hidden bg-muted">
+      <div className="relative aspect-4/3 overflow-hidden corner-m bg-muted">
         <ProductImage
           src={product.images?.[0]}
           alt={product.name}
@@ -103,7 +103,11 @@ export const ProductCard = ({
           priority={priority}
           inset={false}
           containerClassName="absolute inset-0 rounded-none"
-          className={isUnavailable ? "opacity-60 grayscale" : undefined}
+          // Cut-outs on white take the grey of the box, as on the home page.
+          className={cn(
+            "object-contain mix-blend-multiply dark:mix-blend-normal",
+            isUnavailable && "opacity-60 grayscale",
+          )}
         />
         <div className="pointer-events-none absolute inset-x-2 top-2 flex flex-col items-start gap-xs">
           {pricing.promoPercent > 0 && !isUnavailable ? (

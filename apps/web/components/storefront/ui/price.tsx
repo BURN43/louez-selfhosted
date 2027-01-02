@@ -17,7 +17,7 @@ interface PriceProps {
    * only the discounted price shows.
    */
   compareAt?: number | null;
-  /** Billing period label ("jour", "3 jours"); rendered as "/ jour". */
+  /** Billing period label ("jour", "3 jours"); rendered as "par jour". */
   per?: string | null;
   /** Plain suffix without the slash ("Forfait", "TTC"). */
   label?: string | null;
@@ -63,7 +63,7 @@ export const Price = ({
 }: PriceProps) => {
   const format = useFormatPrice();
   const t = useTranslations("storefront.product");
-  const suffix = per ? `/ ${per}` : label;
+  const suffix = per ? t("perUnit", { period: per }) : label;
 
   if (showFreeBadge && amount === 0) {
     return (

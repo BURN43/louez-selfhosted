@@ -130,7 +130,7 @@ export const ProductGallery = ({
         ref={trackRef}
         onScroll={handleTrackScroll}
         aria-label={t("gallery.label", { name: productName })}
-        className="-mx-xl flex snap-x snap-mandatory overflow-x-auto bg-muted lg:mx-zero [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="-mx-xl flex snap-x snap-mandatory overflow-x-auto bg-muted lg:mx-zero lg:corner-m [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {items.map((item, index) => (
           <li
@@ -154,7 +154,7 @@ export const ProductGallery = ({
                   sizes="(min-width: 1376px) 760px, (min-width: 1024px) 56vw, 100vw"
                   priority={index === 0}
                   inset={false}
-                  className="object-cover"
+                  className="object-cover mix-blend-multiply dark:mix-blend-normal"
                   containerClassName="aspect-3/2 w-full rounded-none"
                   onError={() => markMissing(item.src)}
                 />
@@ -181,7 +181,7 @@ export const ProductGallery = ({
               )}
               <span
                 className={cn(
-                  "absolute end-3 bottom-3 flex items-center gap-s px-m py-xs",
+                  "absolute end-3 bottom-3 flex items-center gap-s corner-m px-m py-xs",
                   "bg-foreground text-body-s text-background tabular-nums",
                   items.length === 1 && "lg:hidden",
                 )}
@@ -207,7 +207,7 @@ export const ProductGallery = ({
                 onDoubleClick={() => openLightbox(index)}
                 aria-current={selectedIndex === index ? "true" : undefined}
                 aria-label={item.kind === "video" ? t("gallery.video") : itemAlt(index)}
-                className="relative block aspect-square w-full overflow-hidden focus-visible:-outline-offset-4"
+                className="relative block aspect-square w-full overflow-hidden corner-m bg-muted focus-visible:-outline-offset-4"
               >
                 {item.kind === "image" ? (
                   <ProductImage
@@ -215,6 +215,7 @@ export const ProductGallery = ({
                     alt=""
                     sizes="(min-width: 1024px) 150px, 20vw"
                     inset={false}
+                    className="mix-blend-multiply dark:mix-blend-normal"
                     containerClassName="absolute inset-0 aspect-auto rounded-none"
                   />
                 ) : (
@@ -224,7 +225,10 @@ export const ProductGallery = ({
                 )}
                 {/* Over the photo: an outline on the button would be clipped by it. */}
                 {selectedIndex === index ? (
-                  <span aria-hidden className="absolute inset-0 border-2 border-foreground" />
+                  <span
+                    aria-hidden
+                    className="absolute inset-0 corner-m border-2 border-foreground"
+                  />
                 ) : null}
               </button>
             </li>

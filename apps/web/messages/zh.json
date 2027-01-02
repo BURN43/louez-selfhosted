@@ -1092,7 +1092,7 @@
         },
         "favicon": {
           "label": "网站图标",
-          "description": "浏览器选项卡和电话主屏幕的图标。如果没有图标，则使用徽标。",
+          "description": "浏览器选项卡和电话主屏幕的图标。如果没有图标，则使用徽标；徽标较宽时，使用店铺名称的首字母。",
           "hint": "方形图像，推荐 512 × 512 像素。 PNG 或 JPG。"
         },
         "website": {
@@ -9727,7 +9727,8 @@
       "attributeChip": "{axis}: {value}",
       "priceBaseHint": "选择日期之前的基本费率",
       "pricePeriodHint": "您的日期总计",
-      "availableOfTotal": "{available} 或 {total} 可用"
+      "availableOfTotal": "{available} 或 {total} 可用",
+      "otherProducts": "其他商品"
     },
     "product": {
       "viewDetails": "查看产品",
@@ -9880,7 +9881,8 @@
         "edit": "修改"
       },
       "securePaymentLabel": "安全支付",
-      "perUnit": "/ {period}"
+      "perUnit": "/ {period}",
+      "forDuration": "/ {duration}"
     },
     "quickAdd": {
       "chooseDates": "选择您的日期",

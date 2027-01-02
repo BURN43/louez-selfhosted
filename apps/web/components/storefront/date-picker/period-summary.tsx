@@ -18,6 +18,7 @@ interface PeriodSummaryProps {
 /** Live summary line of the draft: "3–5 mars · 2 jours". */
 export const PeriodSummary = ({ period, timezone, className }: PeriodSummaryProps) => {
   const t = useTranslations("storefront.dateSelection");
+  const tCommon = useTranslations("common");
   const locale = useLocale();
 
   if (!period) {
@@ -25,8 +26,8 @@ export const PeriodSummary = ({ period, timezone, className }: PeriodSummaryProp
   }
 
   const duration = formatDetailedDuration(period.start, period.end, {
-    day: t("durationDay"),
-    days: t("durationDays"),
+    days: (count) => tCommon("days", { count }),
+    hours: (count) => tCommon("hours", { count }),
     and: t("and"),
   });
 

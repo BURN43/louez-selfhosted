@@ -33,6 +33,8 @@ export interface RentalDateDraft {
   endTime: string;
   /** The end was filled by the default rule, not tapped: the next tap on or after the start sets it. */
   endIsAuto: boolean;
+  /** The return's time was not chosen: it follows the pickup's, so a day stays a day. */
+  endTimeIsAuto?: boolean;
   activeField: RentalPeriodField | null;
 }
 

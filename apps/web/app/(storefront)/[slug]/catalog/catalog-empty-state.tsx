@@ -15,7 +15,8 @@ interface CatalogEmptyStateProps {
   /** The search term that found nothing, if any. */
   search: string;
   /** Clears category and search: back to every product. */
-  onShowAll: () => void;
+  /** Left out where the other products already follow. */
+  onShowAll?: () => void;
   onShowUnavailable?: () => void;
   period: RentalPeriodValue | null;
   onPeriodChange: (period: RentalPeriodValue) => void;
@@ -54,9 +55,11 @@ export const CatalogEmptyState = ({
               {t("showUnavailable")}
             </Button>
           ) : null}
-          <Button variant="ghost" size="lg" touch="lg" onClick={onShowAll}>
-            {t("clearFilters")}
-          </Button>
+          {onShowAll ? (
+            <Button variant="ghost" size="lg" touch="lg" onClick={onShowAll}>
+              {t("clearFilters")}
+            </Button>
+          ) : null}
         </div>
       }
     />
