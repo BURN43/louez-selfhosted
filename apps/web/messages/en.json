@@ -8612,7 +8612,8 @@
       "visibilityPartners": "Partners",
       "menu": "Menu",
       "productsUnits": "Units and labels",
-      "settingsExtras": "Extras"
+      "settingsExtras": "Extras",
+      "settingsPrinters": "Printers"
     },
     "notificationsCenter": {
       "title": "Notifications",
@@ -12100,7 +12101,10 @@
     "identityCheckDisabled": "This store does not check identity documents. Turn it on in the reservation settings.",
     "identityCheckNotConfirmed": "Only a confirmed reservation, before pickup, can be marked.",
     "unitHuExpired": "The roadworthiness test (HU) of an assigned unit has expired.",
-    "extraNotAvailable": "“{name}” does not fit this booking any more. Please check your extras."
+    "extraNotAvailable": "“{name}” does not fit this booking any more. Please check your extras.",
+    "printDocumentInvalid": "The document is too large to print.",
+    "printerNotChosen": "Choose a printer in the settings first.",
+    "printerNotFound": "This printer no longer exists."
   },
   "welcome": {
     "hello": "Welcome to Louez, {name}",
@@ -13066,11 +13070,7 @@
     "label": "Label",
     "edit": "Edit",
     "labelsTitle": "Labels",
-    "labelsHint": "In the print window, choose 100 % and no margins.",
-    "formats": {
-      "a4": "A4 sheet, 24 labels (70 × 37 mm)",
-      "roll": "Roll, 62 × 29 mm"
-    },
+    "labelsHint": "In the browser’s print window, choose 100 % and no margins.",
     "publicTitle": "Rental equipment",
     "publicText": "This code belongs to a rental company’s equipment. If you found the item, please contact the company you rented it from.",
     "publicLogin": "Team sign-in",
@@ -13105,5 +13105,97 @@
       "ownNamePlaceholder": "Optional, e.g. “the blue one”",
       "huUntil": "Inspection until"
     }
+  },
+  "printing": {
+    "title": "Printers",
+    "description": "A computer with a printer prints what you send from your phone or PC, without a print window.",
+    "empty": "No workstation yet. Add the computer your printer is plugged into.",
+    "add": "Add a workstation",
+    "addText": "You will recognize the computer by this name when you print.",
+    "name": "Name",
+    "namePlaceholder": "e.g. Office",
+    "next": "Continue",
+    "rename": "Rename",
+    "states": {
+      "new": "Not connected",
+      "online": "Online",
+      "offline": "Offline",
+      "blocked": "Key blocked"
+    },
+    "connectedSince": "Connected since {date}",
+    "lastSeen": "last online {date}",
+    "connect": "Connect a computer",
+    "reconnect": "Reconnect",
+    "block": "Block key",
+    "blockTitle": "{name}: block the key?",
+    "blockText": "The computer stops printing at once. Its printer settings stay, and you can reconnect it at any time.",
+    "remove": "Remove",
+    "removeTitle": "Remove {name}?",
+    "removeText": "The workstation and its printer settings are deleted.",
+    "connectTitle": "Connect {name}",
+    "connectText": "On the Windows computer your printer is plugged into:",
+    "stepDownload": "Download this program:",
+    "stepOpen": "Open the program. It asks for two things.",
+    "stepEnter": "Enter these two:",
+    "address": "Store address",
+    "code": "Code",
+    "validUntil": "Valid until {time}, once only.",
+    "newCode": "New code",
+    "connected": "{name} is connected",
+    "connectedText": "Now choose which printer takes which document.",
+    "choosePrinters": "Assign printers",
+    "noPrinters": "No printer found. Set up a printer on the computer.",
+    "paper": "Paper",
+    "a4Sheet": "A4 sheet, 24 labels",
+    "labelOf": "Label {width} × {height} mm",
+    "otherSize": "Other size",
+    "width": "Width (mm)",
+    "height": "Height (mm)",
+    "apply": "Apply",
+    "direct": "Direct mode",
+    "directHint": "Does the label print wrong or shifted? Try direct mode. It needs a printer that understands TSPL. If signs come out instead of a label, turn it off again.",
+    "setUp": "Assign a printer",
+    "testTitle": "Test print",
+    "testLine": "This line is {length} mm long.",
+    "status": {
+      "waiting": "Waiting for {computer}…",
+      "offline": "{computer} is offline. The job waits 10 minutes at most.",
+      "printing": "{computer} is handing over to {printer}…",
+      "printed": "Handed to the queue of {printer}",
+      "failed": "Not printed: {reason}",
+      "expired": "Not printed: {computer} was silent for 10 minutes.",
+      "unknown": "No answer from {computer}. Check the printer before you print again."
+    },
+    "reasons": {
+      "printer_missing": "The printer is no longer set up on the computer.",
+      "invalid_document": "The file was damaged.",
+      "paper_too_small": "A smaller paper is set in the printer driver. Set the label size there.",
+      "print_failed": "The computer could not print."
+    },
+    "routes": "What prints where?",
+    "routesText": "Choose the printer each document comes out of. Not assigned means the browser prints it, as before.",
+    "allA4": "All A4 documents",
+    "various": "Various",
+    "unassigned": "Not assigned",
+    "invoiceHint": "Cancellations, corrections and deposit statements too",
+    "documents": {
+      "unit_label": "Equipment label",
+      "invoice": "Invoice",
+      "rental_contract": "Rental contract",
+      "handover_protocol": "Handover report",
+      "return_protocol": "Return report",
+      "incident_report": "Damage report"
+    },
+    "more": "More",
+    "copies": "Copies",
+    "duplex": "Both sides",
+    "grayscale": "Black and white",
+    "print": "Print",
+    "otherWays": "Print another way",
+    "otherPrinter": "Another printer",
+    "inBrowser": "Print in the browser",
+    "sending": "Sending…",
+    "again": "Print again",
+    "installed": "Printers: {printers}"
   }
 }

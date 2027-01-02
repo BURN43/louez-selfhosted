@@ -8612,7 +8612,8 @@
       "visibilityPartners": "合作伙伴",
       "menu": "菜单",
       "productsUnits": "设备和标签",
-      "settingsExtras": "附加项目"
+      "settingsExtras": "附加项目",
+      "settingsPrinters": "打印机"
     },
     "notificationsCenter": {
       "title": "通知",
@@ -12100,7 +12101,10 @@
     "identityCheckDisabled": "本店未启用证件查验。请在预订设置中开启。",
     "identityCheckNotConfirmed": "仅适用于交付前的已确认预订。",
     "unitHuExpired": "已分配设备的车辆年检 (HU) 已过期。",
-    "extraNotAvailable": "“{name}”不再适用于此预订。请检查您的附加项目。"
+    "extraNotAvailable": "“{name}”不再适用于此预订。请检查您的附加项目。",
+    "printDocumentInvalid": "文档太大，无法打印。",
+    "printerNotChosen": "请先在设置中选择打印机。",
+    "printerNotFound": "该打印机已不存在。"
   },
   "welcome": {
     "hello": "欢迎来到 Louez，{name}",
@@ -13066,11 +13070,7 @@
     "label": "标签",
     "edit": "编辑",
     "labelsTitle": "标签",
-    "labelsHint": "在打印窗口中选择 100 % 且无边距。",
-    "formats": {
-      "a4": "A4 纸，24 个标签（70 × 37 mm）",
-      "roll": "卷装，62 × 29 mm"
-    },
+    "labelsHint": "在浏览器的打印窗口中选择 100 % 且无边距。",
     "publicTitle": "租赁设备",
     "publicText": "此代码属于租赁公司的设备。如果您捡到了它，请联系出租该设备的公司。",
     "publicLogin": "团队登录",
@@ -13105,5 +13105,97 @@
       "ownNamePlaceholder": "可选，例如“蓝色那台”",
       "huUntil": "年检有效期至"
     }
+  },
+  "printing": {
+    "title": "打印机",
+    "description": "连接打印机的电脑会直接打印您从手机或电脑发送的内容，无需打印窗口。",
+    "empty": "还没有工作站。请添加连接打印机的电脑。",
+    "add": "添加工作站",
+    "addText": "打印时可凭此名称识别电脑。",
+    "name": "名称",
+    "namePlaceholder": "例如：办公室",
+    "next": "继续",
+    "rename": "重命名",
+    "states": {
+      "new": "未连接",
+      "online": "在线",
+      "offline": "离线",
+      "blocked": "密钥已停用"
+    },
+    "connectedSince": "连接于 {date}",
+    "lastSeen": "上次在线 {date}",
+    "connect": "连接电脑",
+    "reconnect": "重新连接",
+    "block": "停用密钥",
+    "blockTitle": "{name}：停用密钥？",
+    "blockText": "该电脑将立即停止打印。打印机设置会保留，您可以随时重新连接。",
+    "remove": "删除",
+    "removeTitle": "删除 {name}？",
+    "removeText": "该工作站及其打印机设置将被删除。",
+    "connectTitle": "连接 {name}",
+    "connectText": "在连接打印机的 Windows 电脑上：",
+    "stepDownload": "下载此程序：",
+    "stepOpen": "打开程序，它会要求填写两项信息。",
+    "stepEnter": "填写以下两项：",
+    "address": "店铺地址",
+    "code": "代码",
+    "validUntil": "有效期至 {time}，仅限一次。",
+    "newCode": "新代码",
+    "connected": "{name} 已连接",
+    "connectedText": "现在请选择每种文档由哪台打印机打印。",
+    "choosePrinters": "分配打印机",
+    "noPrinters": "未找到打印机。请在电脑上设置打印机。",
+    "paper": "纸张",
+    "a4Sheet": "A4 纸，24 张标签",
+    "labelOf": "标签 {width} × {height} 毫米",
+    "otherSize": "其他尺寸",
+    "width": "宽度（毫米）",
+    "height": "高度（毫米）",
+    "apply": "应用",
+    "direct": "直接模式",
+    "directHint": "标签打印有误或偏移？请尝试直接模式。打印机需支持 TSPL。如果打印出字符而不是标签，请重新关闭。",
+    "setUp": "分配打印机",
+    "testTitle": "测试打印",
+    "testLine": "这条线长 {length} 毫米。",
+    "status": {
+      "waiting": "正在等待 {computer}…",
+      "offline": "{computer} 已离线。任务最多等待 10 分钟。",
+      "printing": "{computer} 正在交给 {printer}…",
+      "printed": "已交给 {printer} 的打印队列",
+      "failed": "未打印：{reason}",
+      "expired": "未打印：{computer} 已 10 分钟没有响应。",
+      "unknown": "{computer} 没有响应。再次打印前请先查看打印机。"
+    },
+    "reasons": {
+      "printer_missing": "电脑上已没有设置该打印机。",
+      "invalid_document": "文件已损坏。",
+      "paper_too_small": "打印机驱动中设置的纸张偏小。请在驱动中设置标签尺寸。",
+      "print_failed": "电脑无法打印。"
+    },
+    "routes": "什么在哪里打印？",
+    "routesText": "为每种文档选择打印机。未分配则与以前一样由浏览器打印。",
+    "allA4": "所有 A4 文档",
+    "various": "多台",
+    "unassigned": "未分配",
+    "invoiceHint": "包括作废、更正和押金结算单",
+    "documents": {
+      "unit_label": "设备标签",
+      "invoice": "发票",
+      "rental_contract": "租赁合同",
+      "handover_protocol": "交付报告",
+      "return_protocol": "归还报告",
+      "incident_report": "损坏报告"
+    },
+    "more": "更多",
+    "copies": "份数",
+    "duplex": "双面",
+    "grayscale": "黑白",
+    "print": "打印",
+    "otherWays": "其他打印方式",
+    "otherPrinter": "其他打印机",
+    "inBrowser": "在浏览器中打印",
+    "sending": "正在发送…",
+    "again": "重新打印",
+    "installed": "打印机：{printers}"
   }
 }

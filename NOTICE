@@ -27,3 +27,11 @@ Le Chat) come from Simple Icons (CC0 1.0) and Lobe Icons (MIT License,
 Copyright (c) 2023 LobeHub). The full license text, and the note that each
 mark belongs to its owner and is used only to name compatible assistants,
 without endorsement, are in packages/ui/src/icons/THIRD_PARTY_LICENSES.md.
+
+The print client (apps/print-client, distributed as Louez-Druck.exe)
+contains Rust crates under the MIT, Apache 2.0, BSD, ISC, Zlib, Unicode 3.0
+and CDLA-Permissive 2.0 licenses, among them hayro (PDF rendering), ureq and
+rustls (HTTPS). Their full license texts are published next to the program as
+Lizenzen.txt. QR codes on labels are drawn with qrcode-generator
+(https://github.com/kazuhikoarase/qrcode-generator), Copyright (c) 2009
+Kazuhiko Arase, licensed under the MIT License.

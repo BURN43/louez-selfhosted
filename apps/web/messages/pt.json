@@ -8612,7 +8612,8 @@
       "visibilityPartners": "Parceiros",
       "menu": "Menu",
       "productsUnits": "Unidades e etiquetas",
-      "settingsExtras": "Extras"
+      "settingsExtras": "Extras",
+      "settingsPrinters": "Impressoras"
     },
     "notificationsCenter": {
       "title": "Notificações",
@@ -12100,7 +12101,10 @@
     "identityCheckDisabled": "Esta loja não verifica documentos. Ative nas definições de reservas.",
     "identityCheckNotConfirmed": "Só é possível numa reserva confirmada, antes da entrega.",
     "unitHuExpired": "A inspeção técnica (HU) de uma unidade atribuída expirou.",
-    "extraNotAvailable": "“{name}” já não se adequa a esta reserva. Verifique os seus extras."
+    "extraNotAvailable": "“{name}” já não se adequa a esta reserva. Verifique os seus extras.",
+    "printDocumentInvalid": "O documento é demasiado grande para imprimir.",
+    "printerNotChosen": "Escolha primeiro uma impressora nas definições.",
+    "printerNotFound": "Esta impressora já não existe."
   },
   "welcome": {
     "hello": "Bem-vindo à Louez, {name}",
@@ -13066,11 +13070,7 @@
     "label": "Etiqueta",
     "edit": "Editar",
     "labelsTitle": "Etiquetas",
-    "labelsHint": "Na janela de impressão, escolha 100 % e sem margens.",
-    "formats": {
-      "a4": "Folha A4, 24 etiquetas (70 × 37 mm)",
-      "roll": "Rolo, 62 × 29 mm"
-    },
+    "labelsHint": "Na janela de impressão do navegador, escolha 100 % e sem margens.",
     "publicTitle": "Equipamento de aluguer",
     "publicText": "Este código pertence ao equipamento de uma empresa de aluguer. Se o encontrou, contacte a empresa que o alugou.",
     "publicLogin": "Acesso da equipa",
@@ -13105,5 +13105,97 @@
       "ownNamePlaceholder": "Opcional, p. ex. «a azul»",
       "huUntil": "Inspeção até"
     }
+  },
+  "printing": {
+    "title": "Impressoras",
+    "description": "Um computador com impressora imprime o que envia do telemóvel ou do PC, sem janela de impressão.",
+    "empty": "Ainda não há postos. Adicione o computador ligado à impressora.",
+    "add": "Adicionar posto",
+    "addText": "Com este nome reconhece o computador ao imprimir.",
+    "name": "Nome",
+    "namePlaceholder": "p. ex. Escritório",
+    "next": "Continuar",
+    "rename": "Mudar o nome",
+    "states": {
+      "new": "Não ligado",
+      "online": "Online",
+      "offline": "Offline",
+      "blocked": "Chave bloqueada"
+    },
+    "connectedSince": "Ligado desde {date}",
+    "lastSeen": "última vez online {date}",
+    "connect": "Ligar um computador",
+    "reconnect": "Ligar de novo",
+    "block": "Bloquear chave",
+    "blockTitle": "{name}: bloquear a chave?",
+    "blockText": "O computador deixa de imprimir de imediato. As definições das impressoras mantêm-se e pode voltar a ligá-lo a qualquer momento.",
+    "remove": "Remover",
+    "removeTitle": "Remover {name}?",
+    "removeText": "O posto e as definições das suas impressoras são eliminados.",
+    "connectTitle": "Ligar {name}",
+    "connectText": "No computador Windows ligado à impressora:",
+    "stepDownload": "Transfira este programa:",
+    "stepOpen": "Abra o programa. Ele pede dois dados.",
+    "stepEnter": "Introduza estes dois dados:",
+    "address": "Endereço da loja",
+    "code": "Código",
+    "validUntil": "Válido até às {time}, uma única vez.",
+    "newCode": "Novo código",
+    "connected": "{name} está ligado",
+    "connectedText": "Escolha agora que impressora imprime cada documento.",
+    "choosePrinters": "Atribuir impressoras",
+    "noPrinters": "Nenhuma impressora encontrada. Configure uma impressora no computador.",
+    "paper": "Papel",
+    "a4Sheet": "Folha A4, 24 etiquetas",
+    "labelOf": "Etiqueta {width} × {height} mm",
+    "otherSize": "Outra medida",
+    "width": "Largura (mm)",
+    "height": "Altura (mm)",
+    "apply": "Aplicar",
+    "direct": "Modo direto",
+    "directHint": "A etiqueta sai errada ou deslocada? Experimente o modo direto. Precisa de uma impressora que entenda TSPL. Se saírem sinais em vez de uma etiqueta, desative-o.",
+    "setUp": "Atribuir uma impressora",
+    "testTitle": "Impressão de teste",
+    "testLine": "Esta linha mede {length} mm.",
+    "status": {
+      "waiting": "À espera de {computer}…",
+      "offline": "{computer} está offline. O trabalho espera no máximo 10 minutos.",
+      "printing": "{computer} está a passar para {printer}…",
+      "printed": "Entregue à fila de {printer}",
+      "failed": "Não impresso: {reason}",
+      "expired": "Não impresso: {computer} não respondeu durante 10 minutos.",
+      "unknown": "Sem resposta de {computer}. Verifique a impressora antes de imprimir de novo."
+    },
+    "reasons": {
+      "printer_missing": "A impressora já não está configurada no computador.",
+      "invalid_document": "O ficheiro estava danificado.",
+      "paper_too_small": "No controlador da impressora está definido um papel mais pequeno. Defina aí a medida da etiqueta.",
+      "print_failed": "O computador não conseguiu imprimir."
+    },
+    "routes": "O que se imprime onde?",
+    "routesText": "Escolha a impressora de cada documento. Não atribuído: o navegador imprime, como antes.",
+    "allA4": "Todos os documentos A4",
+    "various": "Várias",
+    "unassigned": "Não atribuído",
+    "invoiceHint": "Também anulações, correções e acertos da caução",
+    "documents": {
+      "unit_label": "Etiqueta de equipamento",
+      "invoice": "Fatura",
+      "rental_contract": "Contrato de aluguer",
+      "handover_protocol": "Auto de entrega",
+      "return_protocol": "Auto de devolução",
+      "incident_report": "Relatório de danos"
+    },
+    "more": "Mais",
+    "copies": "Cópias",
+    "duplex": "Frente e verso",
+    "grayscale": "Preto e branco",
+    "print": "Imprimir",
+    "otherWays": "Imprimir de outra forma",
+    "otherPrinter": "Outra impressora",
+    "inBrowser": "Imprimir no navegador",
+    "sending": "A enviar…",
+    "again": "Imprimir de novo",
+    "installed": "Impressoras: {printers}"
   }
 }

@@ -101,6 +101,7 @@
     "posthog-js": "^1.467.2",
     "posthog-node": "^5.74.0",
     "qr-code-styling": "^1.9.2",
+    "qrcode-generator": "^1.5.2",
     "react": "19.3.1",
     "react-aria-components": "1.23.0",
     "react-day-picker": "^9.14.0",

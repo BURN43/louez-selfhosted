@@ -8612,7 +8612,8 @@
       "visibilityPartners": "パートナー",
       "menu": "メニュー",
       "productsUnits": "個体とラベル",
-      "settingsExtras": "オプション"
+      "settingsExtras": "オプション",
+      "settingsPrinters": "プリンター"
     },
     "notificationsCenter": {
       "title": "通知",
@@ -12100,7 +12101,10 @@
     "identityCheckDisabled": "このストアでは本人確認が無効です。予約設定で有効にしてください。",
     "identityCheckNotConfirmed": "引き渡し前の確定済み予約でのみ可能です。",
     "unitHuExpired": "割り当てた個体の車検 (HU) が切れています。",
-    "extraNotAvailable": "「{name}」はこの予約に合わなくなりました。オプションを確認してください。"
+    "extraNotAvailable": "「{name}」はこの予約に合わなくなりました。オプションを確認してください。",
+    "printDocumentInvalid": "文書が大きすぎて印刷できません。",
+    "printerNotChosen": "先に設定でプリンターを選んでください。",
+    "printerNotFound": "このプリンターはもうありません。"
   },
   "welcome": {
     "hello": "Louez へようこそ、{name}さん",
@@ -13066,11 +13070,7 @@
     "label": "ラベル",
     "edit": "編集",
     "labelsTitle": "ラベル",
-    "labelsHint": "印刷画面で 100 %、余白なしを選んでください。",
-    "formats": {
-      "a4": "A4 シート、24 枚（70 × 37 mm）",
-      "roll": "ロール、62 × 29 mm"
-    },
+    "labelsHint": "ブラウザの印刷画面で 100 %、余白なしを選んでください。",
     "publicTitle": "レンタル機材",
     "publicText": "このコードはレンタル会社の機材のものです。拾われた方は、貸し出した会社にご連絡ください。",
     "publicLogin": "スタッフのログイン",
@@ -13105,5 +13105,97 @@
       "ownNamePlaceholder": "任意（例：青いの）",
       "huUntil": "車検期限"
     }
+  },
+  "printing": {
+    "title": "プリンター",
+    "description": "スマートフォンやパソコンから送ったものを、プリンターにつながったパソコンが印刷画面なしで印刷します。",
+    "empty": "作業場所はまだありません。プリンターにつながったパソコンを追加してください。",
+    "add": "作業場所を追加",
+    "addText": "印刷するとき、この名前でパソコンを見分けます。",
+    "name": "名前",
+    "namePlaceholder": "例：オフィス",
+    "next": "次へ",
+    "rename": "名前を変更",
+    "states": {
+      "new": "未接続",
+      "online": "オンライン",
+      "offline": "オフライン",
+      "blocked": "キーをブロック済み"
+    },
+    "connectedSince": "{date}から接続",
+    "lastSeen": "最終オンライン {date}",
+    "connect": "パソコンを接続",
+    "reconnect": "再接続",
+    "block": "キーをブロック",
+    "blockTitle": "{name}：キーをブロックしますか？",
+    "blockText": "このパソコンはすぐに印刷しなくなります。プリンターの設定は残り、いつでも再接続できます。",
+    "remove": "削除",
+    "removeTitle": "{name}を削除しますか？",
+    "removeText": "作業場所とそのプリンター設定が削除されます。",
+    "connectTitle": "{name}を接続",
+    "connectText": "プリンターにつながったWindowsパソコンで：",
+    "stepDownload": "このプログラムをダウンロード：",
+    "stepOpen": "プログラムを開きます。2つの項目を聞かれます。",
+    "stepEnter": "次の2つを入力：",
+    "address": "ストアのアドレス",
+    "code": "コード",
+    "validUntil": "{time}まで有効、1回限り。",
+    "newCode": "新しいコード",
+    "connected": "{name}を接続しました",
+    "connectedText": "書類ごとに印刷するプリンターを選んでください。",
+    "choosePrinters": "プリンターを割り当てる",
+    "noPrinters": "プリンターが見つかりません。パソコンでプリンターを設定してください。",
+    "paper": "用紙",
+    "a4Sheet": "A4シート、ラベル24枚",
+    "labelOf": "ラベル {width} × {height} mm",
+    "otherSize": "その他のサイズ",
+    "width": "幅 (mm)",
+    "height": "高さ (mm)",
+    "apply": "適用",
+    "direct": "ダイレクトモード",
+    "directHint": "ラベルの印刷がおかしい、またはずれていますか？ダイレクトモードをお試しください。TSPLに対応したプリンターが必要です。ラベルの代わりに文字が出たら、オフに戻してください。",
+    "setUp": "プリンターを割り当てる",
+    "testTitle": "テスト印刷",
+    "testLine": "この線の長さは{length} mmです。",
+    "status": {
+      "waiting": "{computer}を待っています…",
+      "offline": "{computer}はオフラインです。ジョブは最長10分間待機します。",
+      "printing": "{computer}が{printer}に渡しています…",
+      "printed": "{printer}の印刷キューに渡しました",
+      "failed": "印刷されませんでした：{reason}",
+      "expired": "印刷されませんでした：{computer}が10分間応答しませんでした。",
+      "unknown": "{computer}から応答がありません。もう一度印刷する前にプリンターを確認してください。"
+    },
+    "reasons": {
+      "printer_missing": "このプリンターはパソコンに設定されていません。",
+      "invalid_document": "ファイルが破損していました。",
+      "paper_too_small": "プリンタードライバーの用紙が小さく設定されています。そこでラベルのサイズを設定してください。",
+      "print_failed": "パソコンで印刷できませんでした。"
+    },
+    "routes": "どこで何を印刷しますか？",
+    "routesText": "書類ごとに印刷するプリンターを選びます。未割り当ての場合は、これまでどおりブラウザーで印刷します。",
+    "allA4": "すべてのA4文書",
+    "various": "複数",
+    "unassigned": "未割り当て",
+    "invoiceHint": "取消、訂正、保証金の精算書も含む",
+    "documents": {
+      "unit_label": "機材ラベル",
+      "invoice": "請求書",
+      "rental_contract": "レンタル契約書",
+      "handover_protocol": "引き渡し報告書",
+      "return_protocol": "返却報告書",
+      "incident_report": "損傷報告書"
+    },
+    "more": "詳細",
+    "copies": "部数",
+    "duplex": "両面",
+    "grayscale": "白黒",
+    "print": "印刷",
+    "otherWays": "別の方法で印刷",
+    "otherPrinter": "別のプリンター",
+    "inBrowser": "ブラウザーで印刷",
+    "sending": "送信中…",
+    "again": "もう一度印刷",
+    "installed": "プリンター：{printers}"
   }
 }

@@ -36,7 +36,8 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
     return new NextResponse("Inspection not found", { status: 404 });
   }
 
-  const langParam = new URL(request.url).searchParams.get("lang");
+  const { searchParams } = new URL(request.url);
+  const langParam = searchParams.get("lang");
   const locale: SupportedLocale =
     langParam !== null && isLocale(langParam)
       ? langParam
@@ -58,7 +59,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   return new NextResponse(new Uint8Array(result.buffer), {
     headers: {
       "Content-Type": "application/pdf",
-      "Content-Disposition": `attachment; filename="${result.fileName}"`,
+      "Content-Disposition": `${searchParams.has("inline") ? "inline" : "attachment"}; filename="${result.fileName}"`,
       ...(result.locale ? { "Content-Language": result.locale } : {}),
     },
   });

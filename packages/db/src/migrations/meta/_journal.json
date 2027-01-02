@@ -1072,6 +1072,13 @@
       "when": 1798845028129,
       "tag": "0147_product_extra",
       "breakpoints": true
+    },
+    {
+      "idx": 148,
+      "version": "5",
+      "when": 1798850600913,
+      "tag": "0148_print_workstations",
+      "breakpoints": true
     }
   ]
 }

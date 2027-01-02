@@ -24,6 +24,7 @@ import { Kbd } from "@louez/ui/components/kbd";
 import { cn } from "@louez/utils";
 
 import { AdvisorConversationSheet } from "@/components/dashboard/advisor-conversation-sheet";
+import { PrintButton } from "@/components/dashboard/printing/print-button";
 import { ReservationPartnerCard } from "@/components/dashboard/partners/reservation-partner-card";
 import { SigningLinkDialog } from "@/components/dashboard/signing-link-dialog";
 import { orpc } from "@/lib/orpc/react";
@@ -62,14 +63,14 @@ const DocRow = ({
   children?: ReactNode;
 }) => (
   <li className="edge-t-s border-border py-m first:edge-t-none first:pt-zero">
-    <div className="flex min-h-8 items-center gap-m">
+    <div className="flex min-h-8 flex-wrap items-center gap-m">
       <span
         aria-hidden
         className="mt-[2px] flex size-4 shrink-0 self-start text-muted-foreground @min-[30rem]/docs:mt-zero @min-[30rem]/docs:self-center [&_svg]:size-4"
       >
         {icon}
       </span>
-      <span className="flex min-w-0 flex-1 flex-col @min-[30rem]/docs:block">
+      <span className="flex min-w-0 flex-1 basis-2/5 flex-col @min-[30rem]/docs:block">
         <span className="text-body-m">{label}</span>
         {detail ? (
           <span className="text-body-s text-pretty text-muted-foreground @min-[30rem]/docs:before:content-['_·_']">
@@ -77,7 +78,7 @@ const DocRow = ({
           </span>
         ) : null}
       </span>
-      {action ? <span className="shrink-0">{action}</span> : null}
+      {action ? <span className="ms-auto shrink-0">{action}</span> : null}
     </div>
     {children}
   </li>
@@ -340,27 +341,37 @@ export const ReservationDocumentsSection = ({
                 : t("contract.unsignedBadge")
           }
           action={
-            contractVersions.length > 0 ? (
-              <SplitAction
-                dataAttr="documents-download-contract"
-                variant="outline"
+            <span className="flex flex-wrap items-center justify-end gap-s">
+              <PrintButton
+                documentType="rental_contract"
+                ids={[id]}
+                browser={`/api/reservations/${id}/contract?inline`}
                 size="sm"
-                onMain={onDownloadContract}
-                more={contractVersions}
-                moreLabel={t("counter.primary.moreFor", { action: t("contract.download") })}
-              >
-                {t("contract.download")}
-              </SplitAction>
-            ) : (
-              <Button
-                {...rowButton("documents-download-contract")}
-                aria-label={t("actions.downloadContract")}
-                onClick={onDownloadContract}
-              >
-                {t("contract.download")}
-                <Kbd className="pointer-coarse:hidden">{shortcuts.contract}</Kbd>
-              </Button>
-            )
+                className={IN_CARD_BUTTON}
+                disabled={!writes}
+              />
+              {contractVersions.length > 0 ? (
+                <SplitAction
+                  dataAttr="documents-download-contract"
+                  variant="outline"
+                  size="sm"
+                  onMain={onDownloadContract}
+                  more={contractVersions}
+                  moreLabel={t("counter.primary.moreFor", { action: t("contract.download") })}
+                >
+                  {t("contract.download")}
+                </SplitAction>
+              ) : (
+                <Button
+                  {...rowButton("documents-download-contract")}
+                  aria-label={t("actions.downloadContract")}
+                  onClick={onDownloadContract}
+                >
+                  {t("contract.download")}
+                  <Kbd className="pointer-coarse:hidden">{shortcuts.contract}</Kbd>
+                </Button>
+              )}
+            </span>
           }
         />
 

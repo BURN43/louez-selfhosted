@@ -8612,7 +8612,8 @@
       "visibilityPartners": "Partnerzy",
       "menu": "Menu",
       "productsUnits": "Egzemplarze i etykiety",
-      "settingsExtras": "Dodatki"
+      "settingsExtras": "Dodatki",
+      "settingsPrinters": "Drukarki"
     },
     "notificationsCenter": {
       "title": "Powiadomienia",
@@ -12100,7 +12101,10 @@
     "identityCheckDisabled": "Ten sklep nie sprawdza dokumentów. Włącz to w ustawieniach rezerwacji.",
     "identityCheckNotConfirmed": "Możliwe tylko dla potwierdzonej rezerwacji, przed wydaniem.",
     "unitHuExpired": "Badanie techniczne (HU) przypisanego egzemplarza wygasło.",
-    "extraNotAvailable": "„{name}” nie pasuje już do tej rezerwacji. Sprawdź dodatki."
+    "extraNotAvailable": "„{name}” nie pasuje już do tej rezerwacji. Sprawdź dodatki.",
+    "printDocumentInvalid": "Dokument jest za duży, aby go wydrukować.",
+    "printerNotChosen": "Najpierw wybierz drukarkę w ustawieniach.",
+    "printerNotFound": "Ta drukarka już nie istnieje."
   },
   "welcome": {
     "hello": "Witaj w Louez, {name}",
@@ -13066,11 +13070,7 @@
     "label": "Etykieta",
     "edit": "Edytuj",
     "labelsTitle": "Etykiety",
-    "labelsHint": "W oknie drukowania wybierz 100 % i brak marginesów.",
-    "formats": {
-      "a4": "Arkusz A4, 24 etykiety (70 × 37 mm)",
-      "roll": "Rolka, 62 × 29 mm"
-    },
+    "labelsHint": "W oknie drukowania przeglądarki wybierz 100 % i brak marginesów.",
     "publicTitle": "Sprzęt z wypożyczalni",
     "publicText": "Ten kod należy do sprzętu wypożyczalni. Jeśli go znalazłeś, skontaktuj się z firmą, która go wynajęła.",
     "publicLogin": "Logowanie dla zespołu",
@@ -13105,5 +13105,97 @@
       "ownNamePlaceholder": "Opcjonalnie, np. „niebieska”",
       "huUntil": "Przegląd do"
     }
+  },
+  "printing": {
+    "title": "Drukarki",
+    "description": "Komputer z drukarką drukuje to, co wyślesz z telefonu lub komputera, bez okna drukowania.",
+    "empty": "Brak stanowisk. Dodaj komputer, do którego podłączona jest drukarka.",
+    "add": "Dodaj stanowisko",
+    "addText": "Po tej nazwie rozpoznasz komputer podczas drukowania.",
+    "name": "Nazwa",
+    "namePlaceholder": "np. Biuro",
+    "next": "Dalej",
+    "rename": "Zmień nazwę",
+    "states": {
+      "new": "Niepołączony",
+      "online": "Online",
+      "offline": "Offline",
+      "blocked": "Klucz zablokowany"
+    },
+    "connectedSince": "Połączono od {date}",
+    "lastSeen": "ostatnio online {date}",
+    "connect": "Połącz komputer",
+    "reconnect": "Połącz ponownie",
+    "block": "Zablokuj klucz",
+    "blockTitle": "{name}: zablokować klucz?",
+    "blockText": "Komputer natychmiast przestanie drukować. Ustawienia drukarek pozostaną i możesz połączyć go ponownie w każdej chwili.",
+    "remove": "Usuń",
+    "removeTitle": "Usunąć {name}?",
+    "removeText": "Stanowisko i ustawienia jego drukarek zostaną usunięte.",
+    "connectTitle": "Połącz: {name}",
+    "connectText": "Na komputerze z Windows, do którego podłączona jest drukarka:",
+    "stepDownload": "Pobierz ten program:",
+    "stepOpen": "Otwórz program. Zapyta o dwie rzeczy.",
+    "stepEnter": "Wpisz te dwie dane:",
+    "address": "Adres sklepu",
+    "code": "Kod",
+    "validUntil": "Ważny do {time}, tylko raz.",
+    "newCode": "Nowy kod",
+    "connected": "Połączono: {name}",
+    "connectedText": "Wybierz teraz, która drukarka drukuje który dokument.",
+    "choosePrinters": "Przypisz drukarki",
+    "noPrinters": "Nie znaleziono drukarki. Skonfiguruj drukarkę na komputerze.",
+    "paper": "Papier",
+    "a4Sheet": "Arkusz A4, 24 etykiety",
+    "labelOf": "Etykieta {width} × {height} mm",
+    "otherSize": "Inny rozmiar",
+    "width": "Szerokość (mm)",
+    "height": "Wysokość (mm)",
+    "apply": "Zastosuj",
+    "direct": "Tryb bezpośredni",
+    "directHint": "Etykieta drukuje się źle lub z przesunięciem? Wypróbuj tryb bezpośredni. Drukarka musi rozumieć TSPL. Jeśli zamiast etykiety pojawią się znaki, wyłącz go.",
+    "setUp": "Przypisz drukarkę",
+    "testTitle": "Wydruk próbny",
+    "testLine": "Ta linia ma {length} mm długości.",
+    "status": {
+      "waiting": "Oczekiwanie na {computer}…",
+      "offline": "{computer} jest offline. Zadanie czeka najwyżej 10 minut.",
+      "printing": "{computer} przekazuje do {printer}…",
+      "printed": "Przekazano do kolejki {printer}",
+      "failed": "Nie wydrukowano: {reason}",
+      "expired": "Nie wydrukowano: {computer} nie odpowiadał przez 10 minut.",
+      "unknown": "Brak odpowiedzi od {computer}. Sprawdź drukarkę, zanim wydrukujesz ponownie."
+    },
+    "reasons": {
+      "printer_missing": "Drukarka nie jest już skonfigurowana na komputerze.",
+      "invalid_document": "Plik był uszkodzony.",
+      "paper_too_small": "W sterowniku drukarki ustawiono mniejszy papier. Ustaw tam rozmiar etykiety.",
+      "print_failed": "Komputer nie mógł wydrukować."
+    },
+    "routes": "Co gdzie drukować?",
+    "routesText": "Wybierz drukarkę dla każdego dokumentu. Nieprzypisane: drukuje przeglądarka, jak dotąd.",
+    "allA4": "Wszystkie dokumenty A4",
+    "various": "Różne",
+    "unassigned": "Nieprzypisane",
+    "invoiceHint": "Także anulowania, korekty i rozliczenia kaucji",
+    "documents": {
+      "unit_label": "Etykieta sprzętu",
+      "invoice": "Faktura",
+      "rental_contract": "Umowa najmu",
+      "handover_protocol": "Protokół wydania",
+      "return_protocol": "Protokół zwrotu",
+      "incident_report": "Raport o szkodzie"
+    },
+    "more": "Więcej",
+    "copies": "Kopie",
+    "duplex": "Dwustronnie",
+    "grayscale": "Czarno-białe",
+    "print": "Drukuj",
+    "otherWays": "Drukuj inaczej",
+    "otherPrinter": "Inna drukarka",
+    "inBrowser": "Drukuj w przeglądarce",
+    "sending": "Wysyłanie…",
+    "again": "Drukuj ponownie",
+    "installed": "Drukarki: {printers}"
   }
 }

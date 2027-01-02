@@ -1,0 +1,67 @@
+name: Print client
+
+# Publishes apps/print-client for Windows, where the printer settings link to it:
+# the release "print-client" of this repository. Started by hand, or checked on a PR.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "apps/print-client/**"
+      - ".github/workflows/print-client.yml"
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: apps/print-client
+    shell: bash
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      # The assembler the encryption library needs is not on the runner.
+      AWS_LC_SYS_PREBUILT_NASM: 1
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal --component clippy
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked
+      - name: Build one file that needs nothing installed
+        env:
+          RUSTFLAGS: -C target-feature=+crt-static
+        run: cargo build --locked --release
+      - name: Gather the licences of what is inside
+        run: |
+          cargo vendor --locked vendor > /dev/null
+          find vendor -maxdepth 2 -type f \( -iname 'LICEN[CS]E*' -o -iname 'COPYING*' -o -iname 'NOTICE*' \) | sort |
+            while read -r file; do printf '\n\n===== %s =====\n\n' "${file#vendor/}"; cat "$file"; done > Lizenzen.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: print-client
+          path: |
+            apps/print-client/target/release/Louez-Druck.exe
+            apps/print-client/Lizenzen.txt
+
+  publish:
+    if: github.event_name == 'workflow_dispatch'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: print-client
+          path: files
+      - name: Replace the files of the release
+        working-directory: files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view print-client > /dev/null 2>&1 ||
+            gh release create print-client --latest=false --title "Louez-Druck" --notes "The print client for Windows 10 and 11. Connect it under Settings → Printers."
+          gh release upload print-client target/release/Louez-Druck.exe Lizenzen.txt --clobber

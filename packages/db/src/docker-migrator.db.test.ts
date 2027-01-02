@@ -84,6 +84,7 @@ const RELEASE = [
   "0145_payment_cancellation",
   "0146_unit_records_and_numbers",
   "0147_product_extra",
+  "0148_print_workstations",
 ];
 
 interface Journal {

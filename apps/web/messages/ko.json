@@ -8612,7 +8612,8 @@
       "visibilityPartners": "파트너",
       "menu": "메뉴",
       "productsUnits": "장비 및 라벨",
-      "settingsExtras": "추가 옵션"
+      "settingsExtras": "추가 옵션",
+      "settingsPrinters": "프린터"
     },
     "notificationsCenter": {
       "title": "알림",
@@ -12100,7 +12101,10 @@
     "identityCheckDisabled": "이 스토어는 신분증을 확인하지 않습니다. 예약 설정에서 켜세요.",
     "identityCheckNotConfirmed": "인도 전 확정된 예약에서만 가능합니다.",
     "unitHuExpired": "배정된 장비의 차량 검사 (HU)가 만료되었습니다.",
-    "extraNotAvailable": "“{name}”은(는) 더 이상 이 예약에 맞지 않습니다. 추가 옵션을 확인하세요."
+    "extraNotAvailable": "“{name}”은(는) 더 이상 이 예약에 맞지 않습니다. 추가 옵션을 확인하세요.",
+    "printDocumentInvalid": "문서가 너무 커서 인쇄할 수 없습니다.",
+    "printerNotChosen": "먼저 설정에서 프린터를 선택하세요.",
+    "printerNotFound": "이 프린터가 더 이상 없습니다."
   },
   "welcome": {
     "hello": "Louez에 오신 것을 환영합니다, {name}님",
@@ -13066,11 +13070,7 @@
     "label": "라벨",
     "edit": "수정",
     "labelsTitle": "라벨",
-    "labelsHint": "인쇄 창에서 100 %와 여백 없음을 선택하세요.",
-    "formats": {
-      "a4": "A4 용지, 라벨 24개 (70 × 37 mm)",
-      "roll": "롤, 62 × 29 mm"
-    },
+    "labelsHint": "브라우저 인쇄 창에서 100 %와 여백 없음을 선택하세요.",
     "publicTitle": "대여 장비",
     "publicText": "이 코드는 대여 업체 장비의 것입니다. 발견하셨다면 장비를 대여한 업체에 연락해 주세요.",
     "publicLogin": "직원 로그인",
@@ -13105,5 +13105,97 @@
       "ownNamePlaceholder": "선택 사항, 예: 파란 것",
       "huUntil": "검사 유효일"
     }
+  },
+  "printing": {
+    "title": "프린터",
+    "description": "휴대폰이나 PC에서 보낸 내용을 프린터가 연결된 컴퓨터가 인쇄 창 없이 인쇄합니다.",
+    "empty": "작업 장소가 아직 없습니다. 프린터가 연결된 컴퓨터를 추가하세요.",
+    "add": "작업 장소 추가",
+    "addText": "인쇄할 때 이 이름으로 컴퓨터를 구분합니다.",
+    "name": "이름",
+    "namePlaceholder": "예: 사무실",
+    "next": "계속",
+    "rename": "이름 변경",
+    "states": {
+      "new": "연결 안 됨",
+      "online": "온라인",
+      "offline": "오프라인",
+      "blocked": "키 차단됨"
+    },
+    "connectedSince": "{date}부터 연결됨",
+    "lastSeen": "마지막 온라인 {date}",
+    "connect": "컴퓨터 연결",
+    "reconnect": "다시 연결",
+    "block": "키 차단",
+    "blockTitle": "{name}: 키를 차단할까요?",
+    "blockText": "이 컴퓨터는 즉시 인쇄를 멈춥니다. 프린터 설정은 유지되며 언제든지 다시 연결할 수 있습니다.",
+    "remove": "삭제",
+    "removeTitle": "{name}을(를) 삭제할까요?",
+    "removeText": "작업 장소와 프린터 설정이 삭제됩니다.",
+    "connectTitle": "{name} 연결",
+    "connectText": "프린터가 연결된 Windows 컴퓨터에서:",
+    "stepDownload": "이 프로그램을 다운로드하세요:",
+    "stepOpen": "프로그램을 여세요. 두 가지 정보를 묻습니다.",
+    "stepEnter": "다음 두 가지를 입력하세요:",
+    "address": "스토어 주소",
+    "code": "코드",
+    "validUntil": "{time}까지 한 번만 사용할 수 있습니다.",
+    "newCode": "새 코드",
+    "connected": "{name} 연결됨",
+    "connectedText": "이제 문서마다 인쇄할 프린터를 선택하세요.",
+    "choosePrinters": "프린터 지정",
+    "noPrinters": "프린터를 찾을 수 없습니다. 컴퓨터에서 프린터를 설정하세요.",
+    "paper": "용지",
+    "a4Sheet": "A4 시트, 라벨 24장",
+    "labelOf": "라벨 {width} × {height} mm",
+    "otherSize": "다른 크기",
+    "width": "너비 (mm)",
+    "height": "높이 (mm)",
+    "apply": "적용",
+    "direct": "직접 모드",
+    "directHint": "라벨이 잘못되거나 밀려서 인쇄되나요? 직접 모드를 사용해 보세요. TSPL을 지원하는 프린터가 필요합니다. 라벨 대신 문자가 나오면 다시 끄세요.",
+    "setUp": "프린터 지정",
+    "testTitle": "테스트 인쇄",
+    "testLine": "이 선의 길이는 {length} mm입니다.",
+    "status": {
+      "waiting": "{computer} 대기 중…",
+      "offline": "{computer}이(가) 오프라인입니다. 작업은 최대 10분간 대기합니다.",
+      "printing": "{computer}에서 {printer}(으)로 전달 중…",
+      "printed": "{printer} 대기열에 전달됨",
+      "failed": "인쇄되지 않음: {reason}",
+      "expired": "인쇄되지 않음: {computer}이(가) 10분 동안 응답하지 않았습니다.",
+      "unknown": "{computer}에서 응답이 없습니다. 다시 인쇄하기 전에 프린터를 확인하세요."
+    },
+    "reasons": {
+      "printer_missing": "프린터가 더 이상 컴퓨터에 설정되어 있지 않습니다.",
+      "invalid_document": "파일이 손상되었습니다.",
+      "paper_too_small": "프린터 드라이버에 더 작은 용지가 설정되어 있습니다. 드라이버에서 라벨 크기를 설정하세요.",
+      "print_failed": "컴퓨터에서 인쇄하지 못했습니다."
+    },
+    "routes": "무엇을 어디에서 인쇄할까요?",
+    "routesText": "문서마다 인쇄할 프린터를 선택하세요. 지정하지 않으면 지금처럼 브라우저에서 인쇄합니다.",
+    "allA4": "모든 A4 문서",
+    "various": "여러 프린터",
+    "unassigned": "지정 안 됨",
+    "invoiceHint": "취소, 정정, 보증금 정산서 포함",
+    "documents": {
+      "unit_label": "장비 라벨",
+      "invoice": "청구서",
+      "rental_contract": "대여 계약서",
+      "handover_protocol": "인도 보고서",
+      "return_protocol": "반납 보고서",
+      "incident_report": "손상 보고서"
+    },
+    "more": "더 보기",
+    "copies": "매수",
+    "duplex": "양면",
+    "grayscale": "흑백",
+    "print": "인쇄",
+    "otherWays": "다른 방법으로 인쇄",
+    "otherPrinter": "다른 프린터",
+    "inBrowser": "브라우저에서 인쇄",
+    "sending": "보내는 중…",
+    "again": "다시 인쇄",
+    "installed": "프린터: {printers}"
   }
 }

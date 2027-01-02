@@ -8612,7 +8612,8 @@
       "visibilityPartners": "Socios",
       "menu": "Menú",
       "productsUnits": "Unidades y etiquetas",
-      "settingsExtras": "Extras"
+      "settingsExtras": "Extras",
+      "settingsPrinters": "Impresoras"
     },
     "notificationsCenter": {
       "title": "Notificaciones",
@@ -12100,7 +12101,10 @@
     "identityCheckDisabled": "Esta tienda no comprueba documentos. Actívalo en los ajustes de reservas.",
     "identityCheckNotConfirmed": "Solo es posible en una reserva confirmada, antes de la entrega.",
     "unitHuExpired": "La inspección técnica (HU) de una unidad asignada ha caducado.",
-    "extraNotAvailable": "«{name}» ya no encaja con esta reserva. Revise sus extras."
+    "extraNotAvailable": "«{name}» ya no encaja con esta reserva. Revise sus extras.",
+    "printDocumentInvalid": "El documento es demasiado grande para imprimirlo.",
+    "printerNotChosen": "Elige primero una impresora en los ajustes.",
+    "printerNotFound": "Esta impresora ya no existe."
   },
   "welcome": {
     "hello": "Bienvenido a Louez, {name}",
@@ -13066,11 +13070,7 @@
     "label": "Etiqueta",
     "edit": "Editar",
     "labelsTitle": "Etiquetas",
-    "labelsHint": "En la ventana de impresión, elija 100 % y sin márgenes.",
-    "formats": {
-      "a4": "Hoja A4, 24 etiquetas (70 × 37 mm)",
-      "roll": "Rollo, 62 × 29 mm"
-    },
+    "labelsHint": "En la ventana de impresión del navegador, elija 100 % y sin márgenes.",
     "publicTitle": "Equipo de alquiler",
     "publicText": "Este código pertenece a un equipo de una empresa de alquiler. Si lo ha encontrado, contacte con la empresa que lo alquiló.",
     "publicLogin": "Acceso del equipo",
@@ -13105,5 +13105,97 @@
       "ownNamePlaceholder": "Opcional, p. ej. «la azul»",
       "huUntil": "Inspección hasta"
     }
+  },
+  "printing": {
+    "title": "Impresoras",
+    "description": "Un ordenador con impresora imprime lo que envías desde el móvil o el PC, sin ventana de impresión.",
+    "empty": "Aún no hay puestos. Añade el ordenador conectado a la impresora.",
+    "add": "Añadir puesto",
+    "addText": "Con este nombre reconocerás el ordenador al imprimir.",
+    "name": "Nombre",
+    "namePlaceholder": "p. ej. Oficina",
+    "next": "Continuar",
+    "rename": "Cambiar nombre",
+    "states": {
+      "new": "Sin conectar",
+      "online": "En línea",
+      "offline": "Sin conexión",
+      "blocked": "Clave bloqueada"
+    },
+    "connectedSince": "Conectado desde {date}",
+    "lastSeen": "última conexión {date}",
+    "connect": "Conectar un ordenador",
+    "reconnect": "Volver a conectar",
+    "block": "Bloquear clave",
+    "blockTitle": "{name}: ¿bloquear la clave?",
+    "blockText": "El ordenador deja de imprimir de inmediato. Los ajustes de las impresoras se conservan y puedes volver a conectarlo cuando quieras.",
+    "remove": "Eliminar",
+    "removeTitle": "¿Eliminar {name}?",
+    "removeText": "Se eliminan el puesto y los ajustes de sus impresoras.",
+    "connectTitle": "Conectar {name}",
+    "connectText": "En el ordenador Windows conectado a la impresora:",
+    "stepDownload": "Descarga este programa:",
+    "stepOpen": "Abre el programa. Pide dos datos.",
+    "stepEnter": "Introduce estos dos datos:",
+    "address": "Dirección de la tienda",
+    "code": "Código",
+    "validUntil": "Válido hasta las {time}, una sola vez.",
+    "newCode": "Nuevo código",
+    "connected": "{name} está conectado",
+    "connectedText": "Elige ahora qué impresora imprime cada documento.",
+    "choosePrinters": "Asignar impresoras",
+    "noPrinters": "No se ha encontrado ninguna impresora. Configura una en el ordenador.",
+    "paper": "Papel",
+    "a4Sheet": "Hoja A4, 24 etiquetas",
+    "labelOf": "Etiqueta {width} × {height} mm",
+    "otherSize": "Otra medida",
+    "width": "Ancho (mm)",
+    "height": "Alto (mm)",
+    "apply": "Aplicar",
+    "direct": "Modo directo",
+    "directHint": "¿La etiqueta sale mal o desplazada? Prueba el modo directo. Necesita una impresora que entienda TSPL. Si salen signos en lugar de una etiqueta, desactívalo.",
+    "setUp": "Asignar una impresora",
+    "testTitle": "Impresión de prueba",
+    "testLine": "Esta línea mide {length} mm.",
+    "status": {
+      "waiting": "Esperando a {computer}…",
+      "offline": "{computer} está sin conexión. El trabajo espera 10 minutos como máximo.",
+      "printing": "{computer} lo envía a {printer}…",
+      "printed": "Entregado a la cola de {printer}",
+      "failed": "No impreso: {reason}",
+      "expired": "No impreso: {computer} no respondió durante 10 minutos.",
+      "unknown": "Sin respuesta de {computer}. Comprueba la impresora antes de volver a imprimir."
+    },
+    "reasons": {
+      "printer_missing": "La impresora ya no está configurada en el ordenador.",
+      "invalid_document": "El archivo estaba dañado.",
+      "paper_too_small": "En el controlador de la impresora hay un papel más pequeño. Ajusta allí la medida de la etiqueta.",
+      "print_failed": "El ordenador no pudo imprimir."
+    },
+    "routes": "¿Qué se imprime dónde?",
+    "routesText": "Elige por qué impresora sale cada documento. Sin asignar: lo imprime el navegador, como antes.",
+    "allA4": "Todos los documentos A4",
+    "various": "Varias",
+    "unassigned": "Sin asignar",
+    "invoiceHint": "También anulaciones, correcciones y liquidaciones de la fianza",
+    "documents": {
+      "unit_label": "Etiqueta de equipo",
+      "invoice": "Factura",
+      "rental_contract": "Contrato de alquiler",
+      "handover_protocol": "Acta de entrega",
+      "return_protocol": "Acta de devolución",
+      "incident_report": "Informe de daños"
+    },
+    "more": "Más",
+    "copies": "Copias",
+    "duplex": "Doble cara",
+    "grayscale": "Blanco y negro",
+    "print": "Imprimir",
+    "otherWays": "Imprimir de otro modo",
+    "otherPrinter": "Otra impresora",
+    "inBrowser": "Imprimir en el navegador",
+    "sending": "Enviando…",
+    "again": "Imprimir de nuevo",
+    "installed": "Impresoras: {printers}"
   }
 }

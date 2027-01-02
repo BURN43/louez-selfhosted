@@ -8612,7 +8612,8 @@
       "visibilityPartners": "Mitra",
       "menu": "Menu",
       "productsUnits": "Unit dan label",
-      "settingsExtras": "Tambahan"
+      "settingsExtras": "Tambahan",
+      "settingsPrinters": "Printer"
     },
     "notificationsCenter": {
       "title": "Pemberitahuan",
@@ -12100,7 +12101,10 @@
     "identityCheckDisabled": "Toko ini tidak memeriksa identitas. Aktifkan di pengaturan reservasi.",
     "identityCheckNotConfirmed": "Hanya untuk reservasi terkonfirmasi sebelum serah terima.",
     "unitHuExpired": "Uji kelaikan (HU) unit yang ditetapkan sudah kedaluwarsa.",
-    "extraNotAvailable": "“{name}” tidak lagi sesuai dengan reservasi ini. Periksa item tambahan Anda."
+    "extraNotAvailable": "“{name}” tidak lagi sesuai dengan reservasi ini. Periksa item tambahan Anda.",
+    "printDocumentInvalid": "Dokumen terlalu besar untuk dicetak.",
+    "printerNotChosen": "Pilih printer di pengaturan terlebih dahulu.",
+    "printerNotFound": "Printer ini sudah tidak ada."
   },
   "welcome": {
     "hello": "Selamat datang di Louez, {name}",
@@ -13066,11 +13070,7 @@
     "label": "Label",
     "edit": "Ubah",
     "labelsTitle": "Label",
-    "labelsHint": "Di jendela cetak, pilih 100 % dan tanpa margin.",
-    "formats": {
-      "a4": "Lembar A4, 24 label (70 × 37 mm)",
-      "roll": "Rol, 62 × 29 mm"
-    },
+    "labelsHint": "Di jendela cetak browser, pilih 100 % dan tanpa margin.",
     "publicTitle": "Peralatan sewa",
     "publicText": "Kode ini milik peralatan perusahaan penyewaan. Jika Anda menemukannya, hubungi perusahaan yang menyewakannya.",
     "publicLogin": "Masuk untuk tim",
@@ -13105,5 +13105,97 @@
       "ownNamePlaceholder": "Opsional, mis. “yang biru”",
       "huUntil": "Uji kelaikan sampai"
     }
+  },
+  "printing": {
+    "title": "Printer",
+    "description": "Komputer dengan printer mencetak apa yang Anda kirim dari ponsel atau PC, tanpa jendela cetak.",
+    "empty": "Belum ada tempat kerja. Tambahkan komputer yang tersambung ke printer.",
+    "add": "Tambah tempat kerja",
+    "addText": "Dengan nama ini Anda mengenali komputer saat mencetak.",
+    "name": "Nama",
+    "namePlaceholder": "mis. Kantor",
+    "next": "Lanjut",
+    "rename": "Ubah nama",
+    "states": {
+      "new": "Belum terhubung",
+      "online": "Online",
+      "offline": "Offline",
+      "blocked": "Kunci diblokir"
+    },
+    "connectedSince": "Terhubung sejak {date}",
+    "lastSeen": "terakhir online {date}",
+    "connect": "Hubungkan komputer",
+    "reconnect": "Hubungkan lagi",
+    "block": "Blokir kunci",
+    "blockTitle": "{name}: blokir kunci?",
+    "blockText": "Komputer langsung berhenti mencetak. Pengaturan printer tetap ada dan Anda dapat menghubungkannya lagi kapan saja.",
+    "remove": "Hapus",
+    "removeTitle": "Hapus {name}?",
+    "removeText": "Tempat kerja dan pengaturan printernya akan dihapus.",
+    "connectTitle": "Hubungkan {name}",
+    "connectText": "Di komputer Windows yang tersambung ke printer:",
+    "stepDownload": "Unduh program ini:",
+    "stepOpen": "Buka program. Program meminta dua data.",
+    "stepEnter": "Masukkan dua data ini:",
+    "address": "Alamat toko",
+    "code": "Kode",
+    "validUntil": "Berlaku hingga {time}, hanya sekali.",
+    "newCode": "Kode baru",
+    "connected": "{name} terhubung",
+    "connectedText": "Sekarang pilih printer untuk setiap dokumen.",
+    "choosePrinters": "Atur printer",
+    "noPrinters": "Printer tidak ditemukan. Siapkan printer di komputer.",
+    "paper": "Kertas",
+    "a4Sheet": "Lembar A4, 24 label",
+    "labelOf": "Label {width} × {height} mm",
+    "otherSize": "Ukuran lain",
+    "width": "Lebar (mm)",
+    "height": "Tinggi (mm)",
+    "apply": "Terapkan",
+    "direct": "Mode langsung",
+    "directHint": "Label tercetak salah atau bergeser? Coba mode langsung. Printer harus memahami TSPL. Jika yang keluar karakter, bukan label, matikan lagi.",
+    "setUp": "Tetapkan printer",
+    "testTitle": "Cetak uji",
+    "testLine": "Panjang garis ini {length} mm.",
+    "status": {
+      "waiting": "Menunggu {computer}…",
+      "offline": "{computer} sedang offline. Tugas menunggu paling lama 10 menit.",
+      "printing": "{computer} meneruskan ke {printer}…",
+      "printed": "Diserahkan ke antrean {printer}",
+      "failed": "Tidak tercetak: {reason}",
+      "expired": "Tidak tercetak: {computer} tidak merespons selama 10 menit.",
+      "unknown": "Tidak ada jawaban dari {computer}. Periksa printer sebelum mencetak lagi."
+    },
+    "reasons": {
+      "printer_missing": "Printer tidak lagi terpasang di komputer.",
+      "invalid_document": "Berkas rusak.",
+      "paper_too_small": "Driver printer memakai kertas yang lebih kecil. Atur ukuran label di sana.",
+      "print_failed": "Komputer tidak dapat mencetak."
+    },
+    "routes": "Apa dicetak di mana?",
+    "routesText": "Pilih printer untuk setiap dokumen. Belum ditetapkan: peramban yang mencetak, seperti sebelumnya.",
+    "allA4": "Semua dokumen A4",
+    "various": "Beragam",
+    "unassigned": "Belum ditetapkan",
+    "invoiceHint": "Juga pembatalan, koreksi, dan perhitungan deposit",
+    "documents": {
+      "unit_label": "Label peralatan",
+      "invoice": "Faktur",
+      "rental_contract": "Kontrak sewa",
+      "handover_protocol": "Berita acara serah terima",
+      "return_protocol": "Berita acara pengembalian",
+      "incident_report": "Laporan kerusakan"
+    },
+    "more": "Lainnya",
+    "copies": "Salinan",
+    "duplex": "Dua sisi",
+    "grayscale": "Hitam putih",
+    "print": "Cetak",
+    "otherWays": "Cetak dengan cara lain",
+    "otherPrinter": "Printer lain",
+    "inBrowser": "Cetak di peramban",
+    "sending": "Mengirim…",
+    "again": "Cetak lagi",
+    "installed": "Printer: {printers}"
   }
 }

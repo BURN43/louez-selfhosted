@@ -23,6 +23,7 @@ import { useFormatLocale } from "@/hooks/use-format-locale";
 import { useStoreTimezone } from "@/contexts/store-context";
 import type { ConditionRating, InspectionStatus, InspectionType } from "@louez/types";
 import { useBackTo } from "@/hooks/use-back-to";
+import { PrintButton } from "@/components/dashboard/printing/print-button";
 import { SigningLinkDialog } from "@/components/dashboard/signing-link-dialog";
 import { InspectionDraftFinish } from "./inspection-draft-finish";
 import { InspectionReopen } from "./inspection-reopen";
@@ -132,7 +133,7 @@ export function InspectionView({
   return (
     <div className="@container/detail mx-auto w-full max-w-3xl">
       {/* Header: the reservation page's own. */}
-      <header className="flex items-center gap-m">
+      <header className="flex flex-wrap items-center gap-m">
         <Tooltip>
           <TooltipTrigger
             render={
@@ -150,7 +151,7 @@ export function InspectionView({
           </TooltipTrigger>
           <TooltipContent>{t("wizard.back")}</TooltipContent>
         </Tooltip>
-        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-l gap-y-xs">
+        <div className="flex min-w-0 flex-1 basis-4/5 flex-wrap items-center gap-x-l gap-y-xs">
           <h1 className="min-w-0 font-display text-body-xl font-medium wrap-anywhere @min-[40rem]/detail:text-display-xs">
             {t(`wizard.${inspection.type}Inspection`)}
           </h1>
@@ -169,6 +170,14 @@ export function InspectionView({
             <PenLine data-slot="icon" />
             {t("card.sign")}
           </Button>
+        )}
+        {inspection.status !== "draft" && (
+          <PrintButton
+            documentType={inspection.type === "departure" ? "handover_protocol" : "return_protocol"}
+            ids={[inspection.id]}
+            browser={`/api/inspections/${inspection.id}/report?inline`}
+            disabled={readOnly}
+          />
         )}
         <Button
           variant="outline"

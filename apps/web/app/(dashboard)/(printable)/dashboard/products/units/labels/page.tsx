@@ -2,8 +2,11 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 
-import { env } from "@/env";
-import { getUnitsById } from "@/app/(dashboard)/dashboard/products/units/queries";
+import { MAX_PRINTED } from "@louez/api/contracts/printing";
+import { getPrintRoutes } from "@louez/api/services/printing";
+
+import { getLabelsById } from "@/app/(dashboard)/dashboard/products/units/queries";
+import { parseLabelSize } from "@/lib/labels/label-layout";
 import { getStorePageTitle } from "@/lib/instance-branding";
 import { getCurrentStore } from "@/lib/store-context";
 
@@ -11,9 +14,6 @@ import { UnitLabels } from "./unit-labels";
 
 // Reads the session and the active store: request-bound, like every dashboard page.
 export const instant = false;
-
-/** As many as the list shows at once. */
-const MAX_LABELS = 300;
 
 interface UnitLabelsPageProps {
   searchParams: Promise<{ ids?: string | string[]; format?: string | string[] }>;
@@ -31,21 +31,21 @@ const UnitLabelsPage = async ({ searchParams }: UnitLabelsPageProps) => {
   if (!store) redirect("/onboarding");
   const { ids, format } = await searchParams;
   const unitIds = [ids ?? []].flat().flatMap((value) => value.split(","));
-  const units = await getUnitsById(store.id, unitIds.filter(Boolean).slice(0, MAX_LABELS));
-  if (units.length === 0) redirect("/dashboard/products/units");
+  const [labels, { routes }] = await Promise.all([
+    getLabelsById(store.id, unitIds.filter(Boolean).slice(0, MAX_PRINTED)),
+    getPrintRoutes(store.id),
+  ]);
+  if (labels.length === 0) redirect("/dashboard/products/units");
 
-  return (
-    <UnitLabels
-      format={format === "roll" ? "roll" : "a4"}
-      labels={units.map(({ id, assetNumber, identifier, productName, storageLocation }) => ({
-        id,
-        number: assetNumber ?? identifier,
-        name: productName,
-        storageLocation,
-        url: new URL(`/u/${id}`, env.NEXT_PUBLIC_APP_URL).href,
-      }))}
-    />
-  );
+  const chosen = [format].flat()[0];
+  // Without a choice, the labels the store's own printer holds.
+  const size =
+    chosen === undefined
+      ? (routes.find(({ documentType }) => documentType === "unit_label")?.options.labelSize ??
+        null)
+      : parseLabelSize(chosen);
+
+  return <UnitLabels labels={labels} size={size} />;
 };
 
 export default UnitLabelsPage;

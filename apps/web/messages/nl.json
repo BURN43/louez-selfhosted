@@ -8612,7 +8612,8 @@
       "visibilityPartners": "Partners",
       "menu": "Menu",
       "productsUnits": "Exemplaren en etiketten",
-      "settingsExtras": "Extra's"
+      "settingsExtras": "Extra's",
+      "settingsPrinters": "Printers"
     },
     "notificationsCenter": {
       "title": "Meldingen",
@@ -12100,7 +12101,10 @@
     "identityCheckDisabled": "Deze winkel controleert geen identiteitsbewijzen. Zet het aan in de reserveringsinstellingen.",
     "identityCheckNotConfirmed": "Dit kan alleen bij een bevestigde reservering, vóór de overdracht.",
     "unitHuExpired": "De voertuigkeuring (HU) van een toegewezen exemplaar is verlopen.",
-    "extraNotAvailable": "‘{name}’ past niet meer bij deze boeking. Controleer uw extra's."
+    "extraNotAvailable": "‘{name}’ past niet meer bij deze boeking. Controleer uw extra's.",
+    "printDocumentInvalid": "Het document is te groot om te printen.",
+    "printerNotChosen": "Kies eerst een printer in de instellingen.",
+    "printerNotFound": "Deze printer bestaat niet meer."
   },
   "welcome": {
     "hello": "Welkom bij Louez, {name}",
@@ -13066,11 +13070,7 @@
     "label": "Etiket",
     "edit": "Bewerken",
     "labelsTitle": "Etiketten",
-    "labelsHint": "Kies in het printvenster 100 % en geen marges.",
-    "formats": {
-      "a4": "A4-vel, 24 etiketten (70 × 37 mm)",
-      "roll": "Rol, 62 × 29 mm"
-    },
+    "labelsHint": "Kies in het printvenster van de browser 100 % en geen marges.",
     "publicTitle": "Verhuurmateriaal",
     "publicText": "Deze code hoort bij materiaal van een verhuurbedrijf. Hebt u het gevonden, neem dan contact op met het bedrijf waar het gehuurd is.",
     "publicLogin": "Inloggen voor het team",
@@ -13105,5 +13105,97 @@
       "ownNamePlaceholder": "Optioneel, bijv. ‘de blauwe’",
       "huUntil": "Keuring tot"
     }
+  },
+  "printing": {
+    "title": "Printers",
+    "description": "Een computer met printer print wat je vanaf je telefoon of pc stuurt, zonder printvenster.",
+    "empty": "Nog geen werkplek. Voeg de computer toe waarop de printer is aangesloten.",
+    "add": "Werkplek toevoegen",
+    "addText": "Aan deze naam herken je de computer bij het printen.",
+    "name": "Naam",
+    "namePlaceholder": "bijv. Kantoor",
+    "next": "Verder",
+    "rename": "Naam wijzigen",
+    "states": {
+      "new": "Niet verbonden",
+      "online": "Online",
+      "offline": "Offline",
+      "blocked": "Sleutel geblokkeerd"
+    },
+    "connectedSince": "Verbonden sinds {date}",
+    "lastSeen": "laatst online {date}",
+    "connect": "Computer verbinden",
+    "reconnect": "Opnieuw verbinden",
+    "block": "Sleutel blokkeren",
+    "blockTitle": "{name}: sleutel blokkeren?",
+    "blockText": "De computer print vanaf nu niets meer. De printerinstellingen blijven en je kunt hem altijd opnieuw verbinden.",
+    "remove": "Verwijderen",
+    "removeTitle": "{name} verwijderen?",
+    "removeText": "De werkplek en de printerinstellingen worden verwijderd.",
+    "connectTitle": "{name} verbinden",
+    "connectText": "Op de Windows-computer waarop de printer is aangesloten:",
+    "stepDownload": "Download dit programma:",
+    "stepOpen": "Open het programma. Het vraagt om twee gegevens.",
+    "stepEnter": "Vul deze twee gegevens in:",
+    "address": "Winkeladres",
+    "code": "Code",
+    "validUntil": "Geldig tot {time}, eenmalig.",
+    "newCode": "Nieuwe code",
+    "connected": "{name} is verbonden",
+    "connectedText": "Kies nu welke printer welk document print.",
+    "choosePrinters": "Printers toewijzen",
+    "noPrinters": "Geen printer gevonden. Stel een printer in op de computer.",
+    "paper": "Papier",
+    "a4Sheet": "A4-vel, 24 etiketten",
+    "labelOf": "Etiket {width} × {height} mm",
+    "otherSize": "Ander formaat",
+    "width": "Breedte (mm)",
+    "height": "Hoogte (mm)",
+    "apply": "Toepassen",
+    "direct": "Directe modus",
+    "directHint": "Komt het etiket verkeerd of verschoven uit de printer? Probeer de directe modus. De printer moet TSPL begrijpen. Komen er tekens in plaats van een etiket, zet hem dan weer uit.",
+    "setUp": "Printer toewijzen",
+    "testTitle": "Testafdruk",
+    "testLine": "Deze lijn is {length} mm lang.",
+    "status": {
+      "waiting": "Wacht op {computer}…",
+      "offline": "{computer} is offline. De opdracht wacht hooguit 10 minuten.",
+      "printing": "{computer} geeft door aan {printer}…",
+      "printed": "Doorgegeven aan de wachtrij van {printer}",
+      "failed": "Niet geprint: {reason}",
+      "expired": "Niet geprint: {computer} reageerde 10 minuten niet.",
+      "unknown": "Geen antwoord van {computer}. Kijk bij de printer voordat je opnieuw print."
+    },
+    "reasons": {
+      "printer_missing": "De printer is niet meer ingesteld op de computer.",
+      "invalid_document": "Het bestand was beschadigd.",
+      "paper_too_small": "In het printerstuurprogramma is kleiner papier ingesteld. Stel daar het etiketformaat in.",
+      "print_failed": "De computer kon niet printen."
+    },
+    "routes": "Wat print waar?",
+    "routesText": "Kies uit welke printer elk document komt. Niet toegewezen betekent: de browser print, zoals voorheen.",
+    "allA4": "Alle A4-documenten",
+    "various": "Verschillend",
+    "unassigned": "Niet toegewezen",
+    "invoiceHint": "Ook annuleringen, correcties en borgafrekeningen",
+    "documents": {
+      "unit_label": "Apparaatetiket",
+      "invoice": "Factuur",
+      "rental_contract": "Huurcontract",
+      "handover_protocol": "Overdrachtsrapport",
+      "return_protocol": "Retourrapport",
+      "incident_report": "Schaderapport"
+    },
+    "more": "Meer",
+    "copies": "Exemplaren",
+    "duplex": "Dubbelzijdig",
+    "grayscale": "Zwart-wit",
+    "print": "Printen",
+    "otherWays": "Anders printen",
+    "otherPrinter": "Andere printer",
+    "inBrowser": "Printen in de browser",
+    "sending": "Wordt verzonden…",
+    "again": "Opnieuw printen",
+    "installed": "Printers: {printers}"
   }
 }

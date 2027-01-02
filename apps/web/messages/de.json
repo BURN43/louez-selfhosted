@@ -8612,7 +8612,8 @@
       "visibilityPartners": "Partner",
       "menu": "Menü",
       "productsUnits": "Geräte und Etiketten",
-      "settingsExtras": "Extras"
+      "settingsExtras": "Extras",
+      "settingsPrinters": "Drucker"
     },
     "notificationsCenter": {
       "title": "Benachrichtigungen",
@@ -12100,7 +12101,10 @@
     "identityCheckDisabled": "Die Ausweisprüfung ist ausgeschaltet. Sie lässt sich in den Buchungseinstellungen einschalten.",
     "identityCheckNotConfirmed": "Das geht nur bei einer bestätigten Buchung vor der Übergabe.",
     "unitHuExpired": "Die HU eines zugewiesenen Geräts ist abgelaufen.",
-    "extraNotAvailable": "„{name}“ passt nicht mehr zu dieser Buchung. Bitte prüfen Sie Ihre Extras."
+    "extraNotAvailable": "„{name}“ passt nicht mehr zu dieser Buchung. Bitte prüfen Sie Ihre Extras.",
+    "printDocumentInvalid": "Das Dokument ist zu groß zum Drucken.",
+    "printerNotChosen": "Wählen Sie zuerst einen Drucker in den Einstellungen.",
+    "printerNotFound": "Diesen Drucker gibt es nicht mehr."
   },
   "welcome": {
     "hello": "Willkommen bei Louez, {name}",
@@ -13066,11 +13070,7 @@
     "label": "Etikett",
     "edit": "Bearbeiten",
     "labelsTitle": "Etiketten",
-    "labelsHint": "Im Druckfenster 100 % und keine Ränder wählen.",
-    "formats": {
-      "a4": "A4-Bogen, 24 Etiketten (70 × 37 mm)",
-      "roll": "Rolle, 62 × 29 mm"
-    },
+    "labelsHint": "Im Druckfenster des Browsers 100 % und keine Ränder wählen.",
     "publicTitle": "Mietgerät",
     "publicText": "Dieser Code gehört zu einem Gerät einer Vermietung. Wenn Sie es gefunden haben, melden Sie sich bitte bei der Firma, bei der es gemietet wurde.",
     "publicLogin": "Anmeldung für das Team",
@@ -13105,5 +13105,97 @@
       "ownNamePlaceholder": "Freiwillig, z. B. „der Blaue“",
       "huUntil": "TÜV bis"
     }
+  },
+  "printing": {
+    "title": "Drucker",
+    "description": "Ein Computer mit Drucker druckt, was Sie am Handy oder PC senden, ohne Druckfenster.",
+    "empty": "Noch kein Arbeitsplatz. Fügen Sie den Computer hinzu, an dem der Drucker angeschlossen ist.",
+    "add": "Arbeitsplatz hinzufügen",
+    "addText": "Unter diesem Namen finden Sie den Computer beim Drucken wieder.",
+    "name": "Name",
+    "namePlaceholder": "z. B. Büro",
+    "next": "Weiter",
+    "rename": "Umbenennen",
+    "states": {
+      "new": "Nicht verbunden",
+      "online": "Online",
+      "offline": "Offline",
+      "blocked": "Schlüssel gesperrt"
+    },
+    "connectedSince": "Verbunden seit {date}",
+    "lastSeen": "zuletzt online {date}",
+    "connect": "Computer verbinden",
+    "reconnect": "Neu verbinden",
+    "block": "Schlüssel sperren",
+    "blockTitle": "{name}: Schlüssel sperren?",
+    "blockText": "Der Computer druckt ab sofort nichts mehr. Die Druckereinstellungen bleiben, Sie können ihn jederzeit neu verbinden.",
+    "remove": "Entfernen",
+    "removeTitle": "{name} entfernen?",
+    "removeText": "Der Arbeitsplatz und seine Druckereinstellungen werden gelöscht.",
+    "connectTitle": "{name} verbinden",
+    "connectText": "Am Windows-Computer, an dem der Drucker angeschlossen ist:",
+    "stepDownload": "Dieses Programm laden:",
+    "stepOpen": "Programm öffnen. Es fragt nach zwei Angaben.",
+    "stepEnter": "Diese beiden Angaben eintragen:",
+    "address": "Shop-Adresse",
+    "code": "Code",
+    "validUntil": "Gilt bis {time} und nur einmal.",
+    "newCode": "Neuer Code",
+    "connected": "{name} ist verbunden",
+    "connectedText": "Wählen Sie jetzt, welcher Drucker welches Dokument druckt.",
+    "choosePrinters": "Drucker zuordnen",
+    "noPrinters": "Kein Drucker gefunden. Richten Sie am Computer einen Drucker ein.",
+    "paper": "Papier",
+    "a4Sheet": "A4-Bogen, 24 Etiketten",
+    "labelOf": "Etikett {width} × {height} mm",
+    "otherSize": "Anderes Maß",
+    "width": "Breite (mm)",
+    "height": "Höhe (mm)",
+    "apply": "Übernehmen",
+    "direct": "Direktmodus",
+    "directHint": "Druckt das Etikett falsch oder verschoben? Direktmodus probieren. Er braucht einen Drucker, der TSPL versteht. Kommen Zeichen statt eines Etiketts, wieder ausschalten.",
+    "setUp": "Drucker zuordnen",
+    "testTitle": "Testdruck",
+    "testLine": "Diese Linie ist {length} mm lang.",
+    "status": {
+      "waiting": "Wartet auf {computer} …",
+      "offline": "{computer} ist offline. Der Auftrag wartet höchstens 10 Minuten.",
+      "printing": "{computer} übergibt an {printer} …",
+      "printed": "An die Warteschlange von {printer} übergeben",
+      "failed": "Nicht gedruckt: {reason}",
+      "expired": "Nicht gedruckt: {computer} hat sich 10 Minuten lang nicht gemeldet.",
+      "unknown": "Keine Antwort von {computer}. Sehen Sie am Drucker nach, bevor Sie noch einmal drucken."
+    },
+    "reasons": {
+      "printer_missing": "Der Drucker ist am Computer nicht mehr eingerichtet.",
+      "invalid_document": "Die Datei war beschädigt.",
+      "paper_too_small": "Im Druckertreiber ist ein kleineres Papier eingestellt. Stellen Sie dort das Etikettenmaß ein.",
+      "print_failed": "Der Computer konnte nicht drucken."
+    },
+    "routes": "Was druckt wo?",
+    "routesText": "Wählen Sie, aus welchem Drucker jedes Dokument kommt. Nicht zugeordnet heißt: Der Browser druckt wie bisher.",
+    "allA4": "Alle A4-Dokumente",
+    "various": "Verschieden",
+    "unassigned": "Nicht zugeordnet",
+    "invoiceHint": "Auch Storno, Korrektur und Kautionsabrechnung",
+    "documents": {
+      "unit_label": "Geräte-Etikett",
+      "invoice": "Rechnung",
+      "rental_contract": "Mietvertrag",
+      "handover_protocol": "Übergabeprotokoll",
+      "return_protocol": "Rückgabeprotokoll",
+      "incident_report": "Schadensbericht"
+    },
+    "more": "Mehr",
+    "copies": "Exemplare",
+    "duplex": "Beidseitig",
+    "grayscale": "Schwarzweiß",
+    "print": "Drucken",
+    "otherWays": "Anders drucken",
+    "otherPrinter": "Anderer Drucker",
+    "inBrowser": "Im Browser drucken",
+    "sending": "Wird gesendet …",
+    "again": "Nochmal drucken",
+    "installed": "Drucker: {printers}"
   }
 }

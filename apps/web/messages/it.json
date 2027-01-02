@@ -8612,7 +8612,8 @@
       "visibilityPartners": "Partner",
       "menu": "Menu",
       "productsUnits": "Unità ed etichette",
-      "settingsExtras": "Extra"
+      "settingsExtras": "Extra",
+      "settingsPrinters": "Stampanti"
     },
     "notificationsCenter": {
       "title": "Notifiche",
@@ -12100,7 +12101,10 @@
     "identityCheckDisabled": "Questo negozio non controlla i documenti. Attivalo nelle impostazioni delle prenotazioni.",
     "identityCheckNotConfirmed": "Possibile solo per una prenotazione confermata, prima della consegna.",
     "unitHuExpired": "La revisione (HU) di un’unità assegnata è scaduta.",
-    "extraNotAvailable": "“{name}” non è più adatto a questa prenotazione. Controlli gli extra."
+    "extraNotAvailable": "“{name}” non è più adatto a questa prenotazione. Controlli gli extra.",
+    "printDocumentInvalid": "Il documento è troppo grande per essere stampato.",
+    "printerNotChosen": "Scegli prima una stampante nelle impostazioni.",
+    "printerNotFound": "Questa stampante non esiste più."
   },
   "welcome": {
     "hello": "Benvenuto su Louez, {name}",
@@ -13066,11 +13070,7 @@
     "label": "Etichetta",
     "edit": "Modifica",
     "labelsTitle": "Etichette",
-    "labelsHint": "Nella finestra di stampa scelga 100 % e nessun margine.",
-    "formats": {
-      "a4": "Foglio A4, 24 etichette (70 × 37 mm)",
-      "roll": "Rotolo, 62 × 29 mm"
-    },
+    "labelsHint": "Nella finestra di stampa del browser scelga 100 % e nessun margine.",
     "publicTitle": "Attrezzatura a noleggio",
     "publicText": "Questo codice appartiene a un’attrezzatura di un noleggio. Se l’ha trovata, contatti l’azienda che l’ha noleggiata.",
     "publicLogin": "Accesso del team",
@@ -13105,5 +13105,97 @@
       "ownNamePlaceholder": "Facoltativo, ad es. «quello blu»",
       "huUntil": "Revisione fino al"
     }
+  },
+  "printing": {
+    "title": "Stampanti",
+    "description": "Un computer con stampante stampa ciò che invii dal telefono o dal PC, senza finestra di stampa.",
+    "empty": "Ancora nessuna postazione. Aggiungi il computer collegato alla stampante.",
+    "add": "Aggiungi postazione",
+    "addText": "Con questo nome riconoscerai il computer quando stampi.",
+    "name": "Nome",
+    "namePlaceholder": "ad es. Ufficio",
+    "next": "Continua",
+    "rename": "Rinomina",
+    "states": {
+      "new": "Non collegato",
+      "online": "Online",
+      "offline": "Offline",
+      "blocked": "Chiave bloccata"
+    },
+    "connectedSince": "Collegato dal {date}",
+    "lastSeen": "ultima volta online {date}",
+    "connect": "Collega un computer",
+    "reconnect": "Ricollega",
+    "block": "Blocca chiave",
+    "blockTitle": "{name}: bloccare la chiave?",
+    "blockText": "Il computer smette subito di stampare. Le impostazioni delle stampanti restano e puoi ricollegarlo in qualsiasi momento.",
+    "remove": "Rimuovi",
+    "removeTitle": "Rimuovere {name}?",
+    "removeText": "La postazione e le impostazioni delle sue stampanti vengono eliminate.",
+    "connectTitle": "Collega {name}",
+    "connectText": "Sul computer Windows collegato alla stampante:",
+    "stepDownload": "Scarica questo programma:",
+    "stepOpen": "Apri il programma. Chiede due dati.",
+    "stepEnter": "Inserisci questi due dati:",
+    "address": "Indirizzo del negozio",
+    "code": "Codice",
+    "validUntil": "Valido fino alle {time}, una sola volta.",
+    "newCode": "Nuovo codice",
+    "connected": "{name} è collegato",
+    "connectedText": "Ora scegli quale stampante stampa quale documento.",
+    "choosePrinters": "Assegna le stampanti",
+    "noPrinters": "Nessuna stampante trovata. Configura una stampante sul computer.",
+    "paper": "Carta",
+    "a4Sheet": "Foglio A4, 24 etichette",
+    "labelOf": "Etichetta {width} × {height} mm",
+    "otherSize": "Altra misura",
+    "width": "Larghezza (mm)",
+    "height": "Altezza (mm)",
+    "apply": "Applica",
+    "direct": "Modalità diretta",
+    "directHint": "L'etichetta esce sbagliata o spostata? Prova la modalità diretta. Serve una stampante che capisca TSPL. Se escono caratteri al posto dell'etichetta, disattivala.",
+    "setUp": "Assegna una stampante",
+    "testTitle": "Stampa di prova",
+    "testLine": "Questa linea è lunga {length} mm.",
+    "status": {
+      "waiting": "In attesa di {computer}…",
+      "offline": "{computer} è offline. Il lavoro attende al massimo 10 minuti.",
+      "printing": "{computer} lo passa a {printer}…",
+      "printed": "Consegnato alla coda di {printer}",
+      "failed": "Non stampato: {reason}",
+      "expired": "Non stampato: {computer} non ha risposto per 10 minuti.",
+      "unknown": "Nessuna risposta da {computer}. Controlla la stampante prima di ristampare."
+    },
+    "reasons": {
+      "printer_missing": "La stampante non è più configurata sul computer.",
+      "invalid_document": "Il file era danneggiato.",
+      "paper_too_small": "Nel driver della stampante è impostata una carta più piccola. Imposta lì la misura dell'etichetta.",
+      "print_failed": "Il computer non è riuscito a stampare."
+    },
+    "routes": "Cosa si stampa dove?",
+    "routesText": "Scegli da quale stampante esce ogni documento. Non assegnato: stampa il browser, come prima.",
+    "allA4": "Tutti i documenti A4",
+    "various": "Diverse",
+    "unassigned": "Non assegnato",
+    "invoiceHint": "Anche annullamenti, correzioni e conteggi della cauzione",
+    "documents": {
+      "unit_label": "Etichetta attrezzatura",
+      "invoice": "Fattura",
+      "rental_contract": "Contratto di noleggio",
+      "handover_protocol": "Verbale di consegna",
+      "return_protocol": "Verbale di restituzione",
+      "incident_report": "Rapporto danni"
+    },
+    "more": "Altro",
+    "copies": "Copie",
+    "duplex": "Fronte retro",
+    "grayscale": "Bianco e nero",
+    "print": "Stampa",
+    "otherWays": "Stampa in altro modo",
+    "otherPrinter": "Altra stampante",
+    "inBrowser": "Stampa nel browser",
+    "sending": "Invio in corso…",
+    "again": "Stampa di nuovo",
+    "installed": "Stampanti: {printers}"
   }
 }

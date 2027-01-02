@@ -22,6 +22,7 @@ import type { RefusalLogEvent } from "./refusal-log";
 import type { MarketplacePort } from "./ports/marketplace";
 import type { OwnerNotificationsPort } from "./ports/owner-notifications";
 import type { PlatformAdminSettingsPort } from "./ports/platform-admin-settings";
+import type { PrintingPort } from "./ports/printing";
 import type { ReviewBoosterPort } from "./ports/review-booster";
 import type { SignedDocumentsPort } from "./ports/signed-documents";
 import type { StripeAccountPort } from "./ports/stripe-account";
@@ -142,6 +143,8 @@ export interface ApiPorts {
   ai?: AiPort;
   /** The store's own Discord channel and phone. Absent where no procedure needs it. */
   ownerNotifications?: OwnerNotificationsPort;
+  /** Draws what the store's printers print. */
+  printing?: PrintingPort;
   /** The Review Booster's plan and Google Places. Absent where no procedure needs it. */
   reviewBooster?: ReviewBoosterPort;
   /** The marketplace's directory and launch offer. Absent where no procedure needs it. */

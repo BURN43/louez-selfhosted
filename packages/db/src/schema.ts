@@ -5251,6 +5251,101 @@ export type ApiKeyPermissions = {
   billing?: "none" | "read" | "write";
 };
 
+/** A PDF, kept until the computer it waits for has taken it. */
+const pdfBytes = customType<{ data: Buffer }>({ dataType: () => "mediumblob" });
+
+/** A computer of the store that prints, with a key that opens its print jobs and nothing else. */
+export const printWorkstations = mysqlTable(
+  "print_workstations",
+  {
+    id: id(),
+    storeId: varchar("store_id", { length: 21 })
+      .notNull()
+      .references(() => stores.id, { onDelete: "cascade" }),
+    name: varchar("name", { length: 100 }).notNull(),
+    /** SHA-256 of the one-time code that connects a computer to it, until it is used. */
+    codeHash: varchar("code_hash", { length: 64 }),
+    codeExpiresAt: timestamp("code_expires_at", { mode: "date" }),
+    /** SHA-256 of the key, which only the computer holds. Null: none connected, or blocked. */
+    keyHash: varchar("key_hash", { length: 64 }),
+    connectedAt: timestamp("connected_at", { mode: "date" }),
+    lastSeenAt: timestamp("last_seen_at", { mode: "date" }),
+    /** The printers installed there, as the computer last named them. */
+    installedPrinters: json("installed_printers")
+      .$type<{ name: string; dpi: number }[]>()
+      .notNull(),
+    createdAt: timestamp("created_at", { mode: "date" }).defaultNow().notNull(),
+  },
+  (table) => ({
+    storeIdx: index("print_workstations_store_idx").on(table.storeId),
+    codeHashUnique: unique("print_workstations_code_hash_unique").on(table.codeHash),
+    keyHashUnique: unique("print_workstations_key_hash_unique").on(table.keyHash),
+  }),
+);
+
+/** How a document is printed. */
+export interface PrintOptions {
+  copies: number;
+  /** On both sides, turned over the long edge. */
+  duplex: boolean;
+  grayscale: boolean;
+  /** The labels in the printer, in millimetres; null for A4. */
+  labelSize: { width: number; height: number } | null;
+  /**
+   * `driver` prints as any program does. `tspl` hands a label printer its own
+   * language, past a driver that scales or shifts: labels only.
+   */
+  mode: "driver" | "tspl";
+}
+
+/** The printer a type of document goes to. Without a row, the browser prints it. */
+export const printRoutes = mysqlTable(
+  "print_routes",
+  {
+    storeId: varchar("store_id", { length: 21 })
+      .notNull()
+      .references(() => stores.id, { onDelete: "cascade" }),
+    /** One of PRINT_DOCUMENTS (packages/api contracts/printing.ts). */
+    documentType: varchar("document_type", { length: 40 }).notNull(),
+    workstationId: varchar("workstation_id", { length: 21 })
+      .notNull()
+      .references(() => printWorkstations.id, { onDelete: "cascade" }),
+    /** As the computer names it. */
+    printer: varchar("printer", { length: 200 }).notNull(),
+    options: json("options").$type<PrintOptions>().notNull(),
+  },
+  (table) => ({ pk: primaryKey({ columns: [table.storeId, table.documentType] }) }),
+);
+
+/** A document on its way to a printer. Its PDF is dropped once taken or expired. */
+export const printJobs = mysqlTable(
+  "print_jobs",
+  {
+    id: id(),
+    storeId: varchar("store_id", { length: 21 })
+      .notNull()
+      .references(() => stores.id, { onDelete: "cascade" }),
+    workstationId: varchar("workstation_id", { length: 21 })
+      .notNull()
+      .references(() => printWorkstations.id, { onDelete: "cascade" }),
+    printer: varchar("printer", { length: 200 }).notNull(),
+    options: json("options").$type<PrintOptions>().notNull(),
+    title: varchar("title", { length: 100 }).notNull(),
+    pdf: pdfBytes("pdf"),
+    status: varchar("status", { length: 20 })
+      .$type<"waiting" | "printing" | "printed" | "failed">()
+      .default("waiting")
+      .notNull(),
+    error: varchar("error", { length: 300 }),
+    createdAt: timestamp("created_at", { mode: "date" }).defaultNow().notNull(),
+    takenAt: timestamp("taken_at", { mode: "date" }),
+  },
+  (table) => ({
+    nextIdx: index("print_jobs_next_idx").on(table.workstationId, table.status, table.createdAt),
+    storeCreatedIdx: index("print_jobs_store_created_idx").on(table.storeId, table.createdAt),
+  }),
+);
+
 export const apiKeys = mysqlTable(
   "api_keys",
   {

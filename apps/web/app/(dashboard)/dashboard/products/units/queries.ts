@@ -16,6 +16,8 @@ import {
 } from "@louez/db";
 import { shiftIsoDate, toStoreDate, UNIT_CHECK_NOTICE_DAYS, unitChecksOf } from "@louez/utils";
 
+import { env } from "@/env";
+
 /** More than a list is read for: past it, the search narrows. */
 export const UNIT_LIST_LIMIT = 300;
 
@@ -96,6 +98,18 @@ export const getUnitsById = (storeId: string, ids: string[]) =>
         .innerJoin(products, eq(products.id, productUnits.productId))
         .where(and(eq(products.storeId, storeId), inArray(productUnits.id, ids)))
         .orderBy(asc(productUnits.assetNumber), asc(productUnits.id));
+
+/** What the labels of these units say, on the screen and on paper. */
+export const getLabelsById = async (storeId: string, ids: string[]) =>
+  (await getUnitsById(storeId, ids)).map(
+    ({ id, assetNumber, identifier, productName, storageLocation }) => ({
+      id,
+      number: assetNumber ?? identifier,
+      name: productName,
+      storageLocation,
+      url: new URL(`/u/${id}`, env.NEXT_PUBLIC_APP_URL).href,
+    }),
+  );
 
 /** One unit of this store, or null. */
 export const getUnit = cache(

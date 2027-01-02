@@ -30,6 +30,7 @@ export type CapabilityDomain =
   | "inspections"
   | "inbox"
   | "handoffs"
+  | "printing"
   | "jobs"
   | "ui";
 
@@ -164,6 +165,7 @@ const ORPC = {
   platformAdmin: `${ROUTERS}/platform-admin.ts`,
   promoCodes: `${ROUTERS}/promo-codes.ts`,
   purchaseInvoices: `${ROUTERS}/purchase-invoices.ts`,
+  printing: `${ROUTERS}/printing.ts`,
   reviewBooster: `${ROUTERS}/review-booster.ts`,
   sms: `${ROUTERS}/sms.ts`,
 } as const;
@@ -2407,6 +2409,92 @@ export const capabilities = [
     sources: [route(ROUTE.files, "POST (kind=avatar)")],
     kind: "write",
     plan: { lot: "8" },
+  },
+
+  // --- The store's printers -----------------------------------------------
+  {
+    id: "printing.workstations",
+    sources: [procedure("printing", "workstations")],
+    kind: "read",
+    plan: { lot: "1" },
+    actors: ["session"],
+  },
+  {
+    id: "printing.createWorkstation",
+    sources: [procedure("printing", "createWorkstation")],
+    kind: "write",
+    plan: { lot: "1" },
+    actors: ["session"],
+  },
+  {
+    id: "printing.renameWorkstation",
+    sources: [procedure("printing", "renameWorkstation")],
+    kind: "write",
+    plan: { lot: "1" },
+    actors: ["session"],
+  },
+  {
+    id: "printing.createPairingCode",
+    sources: [procedure("printing", "createPairingCode")],
+    kind: "write",
+    plan: { lot: "1" },
+    actors: ["session"],
+  },
+  {
+    id: "printing.blockWorkstation",
+    sources: [procedure("printing", "blockWorkstation")],
+    kind: "write",
+    plan: { lot: "1" },
+    actors: ["session"],
+  },
+  {
+    id: "printing.removeWorkstation",
+    sources: [procedure("printing", "removeWorkstation")],
+    kind: "write",
+    plan: { lot: "1" },
+    actors: ["session"],
+  },
+  {
+    id: "printing.setRoute",
+    sources: [procedure("printing", "setRoute")],
+    kind: "write",
+    plan: { lot: "1" },
+    actors: ["session"],
+  },
+  {
+    id: "printing.setOptions",
+    sources: [procedure("printing", "setOptions")],
+    kind: "write",
+    plan: { lot: "1" },
+    actors: ["session"],
+  },
+  {
+    id: "printing.printTest",
+    sources: [procedure("printing", "printTest")],
+    kind: "write",
+    plan: { lot: "1" },
+    actors: ["session"],
+  },
+  {
+    id: "printing.routes",
+    sources: [procedure("printing", "routes")],
+    kind: "read",
+    plan: { lot: "1" },
+    actors: ["session"],
+  },
+  {
+    id: "printing.print",
+    sources: [procedure("printing", "print")],
+    kind: "write",
+    plan: { lot: "1" },
+    actors: ["session"],
+  },
+  {
+    id: "printing.job",
+    sources: [procedure("printing", "job")],
+    kind: "read",
+    plan: { lot: "1" },
+    actors: ["session"],
   },
 
   // --- API keys and agent connections (1) ---------------------------------

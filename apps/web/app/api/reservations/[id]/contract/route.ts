@@ -46,6 +46,7 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id: reservationId } = await params
+  const url = new URL(request.url)
 
   // Get store for user
   const store = await getCurrentStore()
@@ -82,13 +83,12 @@ export async function GET(
     return new NextResponse(new Uint8Array(archived.pdf), {
       headers: {
         'Content-Type': 'application/pdf',
-        'Content-Disposition': `attachment; filename="${archived.document.fileName}"`,
+        'Content-Disposition': `${url.searchParams.has('inline') ? 'inline' : 'attachment'}; filename="${archived.document.fileName}"`,
       },
     })
   }
 
   // Detect language from Accept-Language header or query parameter
-  const url = new URL(request.url)
   const langParam = url.searchParams.get('lang')
 
   let locale: SupportedLocale
@@ -150,7 +150,7 @@ export async function GET(
   return new NextResponse(new Uint8Array(pdfBuffer), {
     headers: {
       'Content-Type': 'application/pdf',
-      'Content-Disposition': `attachment; filename="${contract.fileName}"`,
+      'Content-Disposition': `${url.searchParams.has('inline') ? 'inline' : 'attachment'}; filename="${contract.fileName}"`,
       // The language of the copy served: a signed version's own, none when not known.
       ...(contract.locale ? { 'Content-Language': contract.locale } : {}),
     },

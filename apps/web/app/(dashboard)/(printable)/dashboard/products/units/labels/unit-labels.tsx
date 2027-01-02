@@ -2,17 +2,25 @@
 
 import { useCallback, useEffect, useState } from "react";
 
-import { ArrowLeft, Printer } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
+import type { LabelSize } from "@louez/api/contracts/printing";
 import { Button, toastManager } from "@louez/ui";
+import { cn } from "@louez/utils";
 
+import { PaperSelect } from "@/components/dashboard/printing/paper-select";
+import { PrintButton } from "@/components/dashboard/printing/print-button";
 import { useSigningLinkQrCode } from "@/components/dashboard/use-signing-link-qr-code";
+import {
+  A4_LABEL,
+  A4_LABELS_PER_SHEET,
+  getLabelLayout,
+  labelSizeKey,
+} from "@/lib/labels/label-layout";
 import { printDocument } from "@/lib/native/capabilities";
-
-/** 24 labels of 70 x 37 mm, without margins: a sheet every stationer sells. */
-const A4_LABELS_PER_SHEET = 24;
 
 interface UnitLabelData {
   id: string;
@@ -25,33 +33,56 @@ interface UnitLabelData {
 
 interface UnitLabelsProps {
   labels: UnitLabelData[];
-  /** Sheets of A4, or a roll of 62 x 29 mm labels. */
-  format: "a4" | "roll";
+  /** One label per page, or null for sheets of A4. */
+  size: LabelSize | null;
 }
 
-const UnitLabel = ({ label, onDrawn }: { label: UnitLabelData; onDrawn: (id: string) => void }) => {
+const UnitLabel = ({
+  label,
+  size,
+  onDrawn,
+}: {
+  label: UnitLabelData;
+  size: LabelSize;
+  onDrawn: (id: string) => void;
+}) => {
   const code = useSigningLinkQrCode(label.url);
+  const layout = getLabelLayout(size);
+  const qrStyle = { width: `${layout.qrSize}mm`, height: `${layout.qrSize}mm` };
 
   return (
-    <div className="flex h-full w-full items-center gap-[3mm] overflow-hidden p-[3mm] text-black outline-1 outline-border -outline-offset-1 print:outline-none">
+    <div
+      className={cn(
+        "flex h-full w-full items-center overflow-hidden text-black outline-1 outline-border -outline-offset-1 print:outline-none",
+        !layout.isWide && "flex-col",
+      )}
+      style={{ gap: `${layout.gap}mm`, padding: `${layout.padding}mm` }}
+    >
       {code ? (
         // eslint-disable-next-line @next/next/no-img-element -- drawn in the browser, a blob
         <img
           src={code}
           alt={label.url}
-          className="size-[23mm] shrink-0"
+          className="shrink-0"
+          style={qrStyle}
           onLoad={() => onDrawn(label.id)}
         />
       ) : (
-        <span className="size-[23mm] shrink-0" />
+        <span className="shrink-0" style={qrStyle} />
       )}
-      <div className="min-w-0 flex-1 leading-tight">
-        <p className="text-[12pt] font-bold whitespace-nowrap tabular-nums">{label.number}</p>
-        <p className="mt-[0.5mm] line-clamp-2 text-[8pt] break-words">{label.name}</p>
+      <div
+        className={cn("min-w-0 leading-tight", layout.isWide ? "flex-1" : "w-full")}
+        style={{ fontSize: `${layout.textSize}pt` }}
+      >
+        <p
+          className="font-bold whitespace-nowrap tabular-nums"
+          style={{ fontSize: `${layout.numberSize}pt` }}
+        >
+          {label.number}
+        </p>
+        <p className="line-clamp-2 break-words">{label.name}</p>
         {label.storageLocation ? (
-          <p className="mt-[1mm] line-clamp-2 text-[8pt] font-medium break-words">
-            {label.storageLocation}
-          </p>
+          <p className="line-clamp-2 font-bold break-words">{label.storageLocation}</p>
         ) : null}
       </div>
     </div>
@@ -59,20 +90,21 @@ const UnitLabel = ({ label, onDrawn }: { label: UnitLabelData; onDrawn: (id: str
 };
 
 /** The labels as they print, under the choice of paper that stays on the screen. */
-export const UnitLabels = ({ labels, format }: UnitLabelsProps) => {
+export const UnitLabels = ({ labels, size }: UnitLabelsProps) => {
   const t = useTranslations("assets");
-  const tPrint = useTranslations("dashboard.reservations.preparationSheet");
   const tErrors = useTranslations("errors");
-  // A label printed before its code is drawn would be blank: the button waits.
+  const router = useRouter();
+  const format = size ? labelSizeKey(size) : "a4";
+  // A label the browser prints before its code is drawn would be blank: the button waits.
   const [drawn, setDrawn] = useState<ReadonlySet<string>>(new Set());
   const onDrawn = useCallback((id: string) => setDrawn((current) => new Set(current).add(id)), []);
   useEffect(() => setDrawn(new Set()), [format]);
 
-  const perSheet = format === "a4" ? A4_LABELS_PER_SHEET : 1;
+  const perSheet = size ? 1 : A4_LABELS_PER_SHEET;
   const sheets = Array.from({ length: Math.ceil(labels.length / perSheet) }, (_, index) =>
     labels.slice(index * perSheet, (index + 1) * perSheet),
   );
-  const ids = labels.map(({ id }) => id).join(",");
+  const ids = labels.map(({ id }) => id);
   const print = () =>
     printDocument({ title: document.title }).catch(() =>
       toastManager.add({ title: tErrors("generic"), type: "error" }),
@@ -80,58 +112,57 @@ export const UnitLabels = ({ labels, format }: UnitLabelsProps) => {
 
   return (
     <div className="p-l print:p-zero">
-      <style>{`@page { size: ${format === "a4" ? "A4" : "62mm 29mm"}; margin: 0; }`}</style>
-      <div className="mx-auto mb-l max-w-3xl space-y-m print:hidden">
-        <div className="flex flex-wrap items-center justify-between gap-m">
-          <Button
-            variant="ghost"
-            className="max-sm:h-11"
-            render={<Link href="/dashboard/products/units" />}
-          >
-            <ArrowLeft className="size-4" />
-            {t("unitsTitle")}
-          </Button>
-          <Button
-            className="max-sm:h-11"
-            isPending={drawn.size < labels.length}
-            onClick={() => void print()}
-          >
-            <Printer className="size-4" />
-            {tPrint("print")}
-          </Button>
-        </div>
-        <div className="flex flex-wrap gap-m">
-          {(["a4", "roll"] as const).map((choice) => (
-            <Button
-              key={choice}
-              variant={choice === format ? "secondary" : "outline"}
-              aria-current={choice === format ? "true" : undefined}
-              className="max-sm:h-11"
-              render={
-                <Link
-                  replace
-                  href={`/dashboard/products/units/labels?ids=${ids}&format=${choice}`}
-                />
+      <style>{`@page { size: ${size ? `${size.width}mm ${size.height}mm` : "A4"}; margin: 0; }`}</style>
+      <div className="mx-auto mb-l max-w-3xl space-y-l print:hidden">
+        <Button
+          variant="ghost"
+          className="max-sm:h-11"
+          render={<Link href="/dashboard/products/units" />}
+        >
+          <ArrowLeft className="size-4" />
+          {t("unitsTitle")}
+        </Button>
+        <div className="space-y-m">
+          <div className="flex flex-wrap items-center gap-m">
+            <PaperSelect
+              allowA4
+              size={size}
+              onChange={(paper) =>
+                router.replace(
+                  `/dashboard/products/units/labels?ids=${ids.join(",")}&format=${paper ? labelSizeKey(paper) : "a4"}`,
+                )
               }
-            >
-              {t(`formats.${choice}`)}
-            </Button>
-          ))}
+            />
+            <PrintButton
+              variant="default"
+              documentType="unit_label"
+              ids={ids}
+              labelSize={size}
+              browser={() => void print()}
+              isReady={drawn.size >= labels.length}
+            />
+          </div>
+          <p className="text-muted-foreground text-body-m">{t("labelsHint")}</p>
         </div>
-        <p className="text-muted-foreground text-body-m">{t("labelsHint")}</p>
       </div>
       <div className="space-y-l overflow-x-auto print:space-y-zero print:overflow-visible">
         {sheets.map((sheet) => (
           <div
             key={sheet[0].id}
-            className={
-              format === "a4"
-                ? "mx-auto grid h-[296mm] w-[210mm] grid-cols-3 content-start bg-white [grid-auto-rows:37mm] max-sm:mx-zero print:break-after-page print:last:break-after-auto"
-                : "mx-auto h-[29mm] w-[62mm] bg-white print:break-after-page print:last:break-after-auto"
-            }
+            className={cn(
+              "mx-auto bg-white print:break-after-page print:last:break-after-auto",
+              !size &&
+                "grid h-[296mm] w-[210mm] grid-cols-3 content-start [grid-auto-rows:37mm] max-sm:mx-zero",
+            )}
+            style={size ? { width: `${size.width}mm`, height: `${size.height}mm` } : undefined}
           >
             {sheet.map((label) => (
-              <UnitLabel key={`${format}:${label.id}`} label={label} onDrawn={onDrawn} />
+              <UnitLabel
+                key={`${format}:${label.id}`}
+                label={label}
+                size={size ?? A4_LABEL}
+                onDrawn={onDrawn}
+              />
             ))}
           </div>
         ))}

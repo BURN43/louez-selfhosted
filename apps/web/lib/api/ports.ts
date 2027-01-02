@@ -22,6 +22,7 @@ import { stripeAccountPort } from "@/lib/api/stripe-account-port";
 import { stripeRefundsPort } from "@/lib/api/stripe-refunds-port";
 import { subscriptionsPort } from "@/lib/api/subscriptions-port";
 import { log } from "@/lib/evlog";
+import { printingPort } from "@/lib/api/printing-port";
 import { productImagesPort } from "@/lib/api/product-images";
 import { apiUrls } from "@/lib/api/urls";
 import { billingPort } from "@/lib/billing/billing-port";
@@ -71,6 +72,7 @@ export const apiPorts: ApiPorts = {
   paymentRefunds: paymentRefundsPort,
   stripeRefunds: stripeRefundsPort,
   ownerNotifications: ownerNotificationsPort,
+  printing: printingPort,
   reviewBooster: reviewBoosterPort,
   marketplace: marketplacePort,
   platformAdminSettings: platformAdminSettingsPort,

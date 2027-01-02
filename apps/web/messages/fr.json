@@ -8612,7 +8612,8 @@
       "visibilityPartners": "Partenaires",
       "menu": "Menu",
       "productsUnits": "Unités et étiquettes",
-      "settingsExtras": "Options"
+      "settingsExtras": "Options",
+      "settingsPrinters": "Imprimantes"
     },
     "notificationsCenter": {
       "title": "Notifications",
@@ -12100,7 +12101,10 @@
     "identityCheckDisabled": "Cette boutique ne vérifie pas les pièces d'identité. Activez-le dans les réglages des réservations.",
     "identityCheckNotConfirmed": "Possible seulement pour une réservation confirmée, avant la remise.",
     "unitHuExpired": "Le contrôle technique (HU) d’une unité attribuée a expiré.",
-    "extraNotAvailable": "« {name} » ne convient plus à cette réservation. Vérifiez vos options."
+    "extraNotAvailable": "« {name} » ne convient plus à cette réservation. Vérifiez vos options.",
+    "printDocumentInvalid": "Le document est trop volumineux pour être imprimé.",
+    "printerNotChosen": "Choisissez d'abord une imprimante dans les paramètres.",
+    "printerNotFound": "Cette imprimante n'existe plus."
   },
   "welcome": {
     "hello": "Bienvenue sur Louez, {name}",
@@ -13066,11 +13070,7 @@
     "label": "Étiquette",
     "edit": "Modifier",
     "labelsTitle": "Étiquettes",
-    "labelsHint": "Dans la fenêtre d’impression, choisissez 100 % et aucune marge.",
-    "formats": {
-      "a4": "Planche A4, 24 étiquettes (70 × 37 mm)",
-      "roll": "Rouleau, 62 × 29 mm"
-    },
+    "labelsHint": "Dans la fenêtre d’impression du navigateur, choisissez 100 % et aucune marge.",
     "publicTitle": "Matériel de location",
     "publicText": "Ce code appartient au matériel d’un loueur. Si vous avez trouvé cet objet, contactez l’entreprise qui l’a loué.",
     "publicLogin": "Connexion de l’équipe",
@@ -13105,5 +13105,97 @@
       "ownNamePlaceholder": "Facultatif, par ex. « le bleu »",
       "huUntil": "Contrôle jusqu’au"
     }
+  },
+  "printing": {
+    "title": "Imprimantes",
+    "description": "Un ordinateur relié à une imprimante imprime ce que vous envoyez depuis votre téléphone ou votre PC, sans fenêtre d'impression.",
+    "empty": "Aucun poste pour l'instant. Ajoutez l'ordinateur relié à l'imprimante.",
+    "add": "Ajouter un poste",
+    "addText": "Ce nom vous permettra de reconnaître l'ordinateur au moment d'imprimer.",
+    "name": "Nom",
+    "namePlaceholder": "p. ex. Bureau",
+    "next": "Continuer",
+    "rename": "Renommer",
+    "states": {
+      "new": "Non connecté",
+      "online": "En ligne",
+      "offline": "Hors ligne",
+      "blocked": "Clé bloquée"
+    },
+    "connectedSince": "Connecté depuis le {date}",
+    "lastSeen": "en ligne pour la dernière fois le {date}",
+    "connect": "Connecter un ordinateur",
+    "reconnect": "Reconnecter",
+    "block": "Bloquer la clé",
+    "blockTitle": "{name} : bloquer la clé ?",
+    "blockText": "L'ordinateur n'imprime plus rien dès maintenant. Les réglages des imprimantes restent et vous pouvez le reconnecter à tout moment.",
+    "remove": "Supprimer",
+    "removeTitle": "Supprimer {name} ?",
+    "removeText": "Le poste et les réglages de ses imprimantes sont supprimés.",
+    "connectTitle": "Connecter {name}",
+    "connectText": "Sur l'ordinateur Windows relié à l'imprimante :",
+    "stepDownload": "Téléchargez ce programme :",
+    "stepOpen": "Ouvrez le programme. Il demande deux informations.",
+    "stepEnter": "Saisissez ces deux informations :",
+    "address": "Adresse de la boutique",
+    "code": "Code",
+    "validUntil": "Valable jusqu'à {time}, une seule fois.",
+    "newCode": "Nouveau code",
+    "connected": "{name} est connecté",
+    "connectedText": "Choisissez maintenant quelle imprimante imprime quel document.",
+    "choosePrinters": "Attribuer les imprimantes",
+    "noPrinters": "Aucune imprimante trouvée. Installez une imprimante sur l'ordinateur.",
+    "paper": "Papier",
+    "a4Sheet": "Feuille A4, 24 étiquettes",
+    "labelOf": "Étiquette {width} × {height} mm",
+    "otherSize": "Autre format",
+    "width": "Largeur (mm)",
+    "height": "Hauteur (mm)",
+    "apply": "Appliquer",
+    "direct": "Mode direct",
+    "directHint": "L'étiquette sort mal ou décalée ? Essayez le mode direct. Il faut une imprimante qui comprend le TSPL. Si des caractères sortent à la place d'une étiquette, désactivez-le.",
+    "setUp": "Attribuer une imprimante",
+    "testTitle": "Page de test",
+    "testLine": "Cette ligne mesure {length} mm.",
+    "status": {
+      "waiting": "En attente de {computer}…",
+      "offline": "{computer} est hors ligne. L'impression attend 10 minutes au maximum.",
+      "printing": "{computer} transmet à {printer}…",
+      "printed": "Transmis à la file d'attente de {printer}",
+      "failed": "Non imprimé : {reason}",
+      "expired": "Non imprimé : {computer} n'a pas répondu pendant 10 minutes.",
+      "unknown": "Pas de réponse de {computer}. Vérifiez l'imprimante avant de réimprimer."
+    },
+    "reasons": {
+      "printer_missing": "L'imprimante n'est plus installée sur l'ordinateur.",
+      "invalid_document": "Le fichier était endommagé.",
+      "paper_too_small": "Un papier plus petit est réglé dans le pilote de l'imprimante. Réglez-y le format de l'étiquette.",
+      "print_failed": "L'ordinateur n'a pas pu imprimer."
+    },
+    "routes": "Qu'imprime-t-on où ?",
+    "routesText": "Choisissez l'imprimante de chaque document. Non attribué : le navigateur imprime comme avant.",
+    "allA4": "Tous les documents A4",
+    "various": "Plusieurs",
+    "unassigned": "Non attribué",
+    "invoiceHint": "Aussi les annulations, corrections et décomptes de caution",
+    "documents": {
+      "unit_label": "Étiquette d'équipement",
+      "invoice": "Facture",
+      "rental_contract": "Contrat de location",
+      "handover_protocol": "État des lieux de départ",
+      "return_protocol": "État des lieux de retour",
+      "incident_report": "Rapport de dommage"
+    },
+    "more": "Plus",
+    "copies": "Exemplaires",
+    "duplex": "Recto verso",
+    "grayscale": "Noir et blanc",
+    "print": "Imprimer",
+    "otherWays": "Imprimer autrement",
+    "otherPrinter": "Autre imprimante",
+    "inBrowser": "Imprimer dans le navigateur",
+    "sending": "Envoi…",
+    "again": "Réimprimer",
+    "installed": "Imprimantes : {printers}"
   }
 }

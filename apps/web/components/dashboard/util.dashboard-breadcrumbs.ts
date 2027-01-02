@@ -112,6 +112,10 @@ const staticBreadcrumbRoutes = [
     translationKey: "settingsPayments",
   },
   {
+    href: "/dashboard/settings/printers",
+    translationKey: "settingsPrinters",
+  },
+  {
     href: "/dashboard/settings/customer-fields",
     translationKey: "settingsCustomerFields",
   },

@@ -23,6 +23,7 @@ import { dashboardOnboardingRouter } from "./onboarding";
 import { dashboardOnlineStoreRouter } from "./online-store";
 import { dashboardPaymentsRouter } from "./payments";
 import { dashboardPlatformAdminRouter } from "./platform-admin";
+import { dashboardPrintingRouter } from "./printing";
 import { dashboardProductsRouter } from "./products";
 import { dashboardPurchaseInvoicesRouter } from "./purchase-invoices";
 import { dashboardPromoCodesRouter } from "./promo-codes";
@@ -98,6 +99,7 @@ export const dashboardRouter = {
   onboarding: dashboardOnboardingRouter,
   onlineStore: dashboardOnlineStoreRouter,
   payments: dashboardPaymentsRouter,
+  printing: dashboardPrintingRouter,
   products: dashboardProductsRouter,
   purchaseInvoices: dashboardPurchaseInvoicesRouter,
   notifications: dashboardNotificationsRouter,
