@@ -50,6 +50,7 @@ export type StoreWithFullData = {
   cgv: string | null;
   legalNotice: string | null;
   includeCgvInContract: boolean;
+  contractTemplateId: string | null;
   stripeAccountId: string | null;
   stripeOnboardingComplete: boolean | null;
   stripeChargesEnabled: boolean | null;

@@ -5,7 +5,8 @@ import { type ReactNode, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import {
-  ChevronRight,
+  ChevronDown,
+  ChevronUp,
   ClipboardCheck,
   ExternalLink,
   FileSignature,
@@ -19,13 +20,14 @@ import {
   ReceiptText,
   Share2,
   Shield,
+  TriangleAlert,
 } from "lucide-react";
 
 import type { SignedDocumentView } from "@louez/api/contracts/signing";
-import { depositBalance } from "@louez/api/services/payment-amount";
+import type { ReservationIncident } from "@louez/api/services/reservation-incidents";
 import { Badge, Button, Collapsible, CollapsiblePanel } from "@louez/ui";
 import { Kbd } from "@louez/ui/components/kbd";
-import { cn, getSettledPaymentAmount } from "@louez/utils";
+import { cn } from "@louez/utils";
 
 import { AdvisorConversationSheet } from "@/components/dashboard/advisor-conversation-sheet";
 import { ReservationPartnerCard } from "@/components/dashboard/partners/reservation-partner-card";
@@ -36,6 +38,7 @@ import type { PaymentLike } from "@/lib/reservations/util.payment-status";
 
 import { DocumentActions } from "./document-actions";
 import { InvoiceDocumentRow, type ReservationInvoiceDocument } from "./invoice-documents-card";
+import { IncidentReportActions } from "./incident-report-actions";
 import { useReservationPage } from "./reservation-page-context";
 import { IconAction, ReadingSection } from "./reservation-reading-sections";
 import { SentDocumentsList } from "./sent-documents-list";
@@ -117,6 +120,8 @@ export const ReservationDocumentsSection = ({
   generateInCounter,
   isGeneratingInvoice,
   onGenerateInvoice,
+  depositStillToReturn,
+  incidents,
   departureInspection,
   returnInspection,
   inspectable,
@@ -135,6 +140,10 @@ export const ReservationDocumentsSection = ({
   generateInCounter: boolean;
   isGeneratingInvoice: boolean;
   onGenerateInvoice: () => void;
+  /** What the customer gets back of it, as the whole page counts it. */
+  depositStillToReturn: number;
+  /** The problems reported on it, each with its report. */
+  incidents: ReservationIncident[];
   departureInspection: InspectionSummary | null;
   returnInspection: InspectionSummary | null;
   /** Inspections are on and the reservation has lines that can be inspected. */
@@ -152,8 +161,7 @@ export const ReservationDocumentsSection = ({
   const tInvoices = useTranslations("dashboard.invoices");
   const tEmail = useTranslations("dashboard.reservations.documentEmail");
   const tPages = useTranslations("dashboard.aiAssistant.pages");
-  const { reservation, readOnly, canWrite, currency, format, shortcuts, figures } =
-    useReservationPage();
+  const { reservation, readOnly, canWrite, format, shortcuts, figures } = useReservationPage();
   const router = useRouter();
   const cancelledIds = cancelledInvoiceIds(invoices);
   const payments: PaymentLike[] = reservation.payments ?? [];
@@ -164,11 +172,6 @@ export const ReservationDocumentsSection = ({
         payment.status === "completed" &&
         (payment.type === "deposit" || payment.type === "deposit_capture"),
     );
-  const depositStillToReturn = Math.max(
-    0,
-    depositBalance(payments, currency).returnable / 100 -
-      getSettledPaymentAmount(payments, "damage", currency),
-  );
   const [invoicesOpen, setInvoicesOpen] = useState(false);
   const [conversationOpen, setConversationOpen] = useState(false);
   // A finished inspection's report, handed to the customer to sign; the dialog
@@ -366,6 +369,11 @@ export const ReservationDocumentsSection = ({
     ? `return_inspection:${returnInspection?.id}`
     : `departure_inspection:${departureInspection?.id}`;
   const inspectionSend = sendChoice(lastInspection).at(0)?.onSelect;
+  const recordedInspection = isRecorded(returnInspection) ? "return" : "departure";
+  const inspectionPrint = {
+    key: lastInspection,
+    href: `/api/inspections/${lastInspection.split(":")[1]}/report`,
+  };
   // Each inspection there is, to open on its own, when it is not the main action.
   const viewChoices: SplitActionChoice[] = (
     [
@@ -450,8 +458,9 @@ export const ReservationDocumentsSection = ({
             { count: invoices.length },
           )}
           detail={
-            // A German booking's documents add up (corrections, later charges): the count says it.
-            germanInvoicing && invoices.length > 1
+            // The one invoice is right below. A German booking's documents add up
+            // (corrections, later charges): the count says it.
+            invoices.length === 1 || (germanInvoicing && invoices.length > 1)
               ? undefined
               : invoices.length > 0
                 ? invoices
@@ -471,7 +480,9 @@ export const ReservationDocumentsSection = ({
           }
           action={
             // Generate and the existing documents side by side: generating never hides them.
-            (canGenerateInvoice && !generateInCounter) || invoices.length > 0 ? (
+            (canGenerateInvoice && !generateInCounter) ||
+            onSupplementInvoice ||
+            invoices.length > 1 ? (
               <span className="flex flex-wrap justify-end gap-s">
                 {canGenerateInvoice && !generateInCounter ? (
                   <Button
@@ -492,17 +503,18 @@ export const ReservationDocumentsSection = ({
                     {tInvoices("supplement.action")}
                   </Button>
                 ) : null}
-                {invoices.length > 0 ? (
+                {invoices.length > 1 ? (
                   <Button
                     {...rowButton("invoices-toggle")}
                     aria-expanded={invoicesOpen}
                     onClick={() => setInvoicesOpen((open) => !open)}
                   >
-                    {t("counter.documents.open")}
-                    <ChevronRight
-                      data-slot="icon"
-                      className={cn("transition-transform", invoicesOpen && "rotate-90")}
-                    />
+                    {t(invoicesOpen ? "counter.documents.hide" : "counter.documents.show")}
+                    {invoicesOpen ? (
+                      <ChevronUp data-slot="icon" />
+                    ) : (
+                      <ChevronDown data-slot="icon" />
+                    )}
                   </Button>
                 ) : null}
               </span>
@@ -510,9 +522,13 @@ export const ReservationDocumentsSection = ({
           }
         >
           {invoices.length > 0 ? (
-            <Collapsible open={invoicesOpen} onOpenChange={setInvoicesOpen}>
-              <CollapsiblePanel>
-                <ul className="mt-m ms-[calc(1rem+var(--space-m))] flex flex-col">
+            <Collapsible
+              open={invoicesOpen || invoices.length === 1}
+              onOpenChange={setInvoicesOpen}
+            >
+              {/* The panel clips: the buttons' edges need their hairline of room. */}
+              <CollapsiblePanel className="-mx-px px-px">
+                <ul className="mt-m ms-[calc(1rem+var(--space-m))] flex flex-col pb-px">
                   {invoices.map((invoice) => (
                     <InvoiceDocumentRow
                       key={invoice.id}
@@ -569,6 +585,22 @@ export const ReservationDocumentsSection = ({
           />
         ) : null}
 
+        {incidents.map((incident) => (
+          <DocRow
+            key={incident.id}
+            icon={<TriangleAlert />}
+            label={tEmail("types.incident_report")}
+            detail={incident.itemName}
+            action={
+              <IncidentReportActions
+                incident={incident}
+                documentEmails={documentEmails}
+                disabled={readOnly}
+              />
+            }
+          />
+        ))}
+
         {showsInspection ? (
           <DocRow
             icon={<ClipboardCheck />}
@@ -592,27 +624,35 @@ export const ReservationDocumentsSection = ({
             })}
             action={
               startsInspection && inspectionToStart ? (
-                // Start the one due; the inspection already recorded (the departure,
-                // during the rental) and its report stay under the chevron.
-                <SplitAction
-                  dataAttr="inspection-start"
-                  variant="outline"
-                  size="sm"
-                  onMain={() => router.push(inspectionHref(inspectionToStart))}
-                  more={readOnly ? [] : [...viewChoices, ...reportChoices]}
-                  moreLabel={t("counter.primary.moreFor", { action: t("counter.action.start") })}
-                >
-                  {t("counter.action.start")}
-                </SplitAction>
+                // Start the one due, above the buttons of the one recorded (the
+                // departure, during the rental).
+                <span className="flex flex-col items-end gap-s">
+                  <Button
+                    {...rowButton("inspection-start")}
+                    onClick={() => router.push(inspectionHref(inspectionToStart))}
+                  >
+                    {t("counter.action.start")}
+                  </Button>
+                  {isRecorded(departureInspection) || isRecorded(returnInspection) ? (
+                    <DocumentActions
+                      dataAttr={inspectionSend ? "inspection-send" : "inspection-view"}
+                      name={t("counter.documents.inspection")}
+                      onMain={
+                        inspectionSend ?? (() => router.push(inspectionHref(recordedInspection)))
+                      }
+                      print={inspectionPrint}
+                      more={[...viewChoices, ...reportChoices]}
+                    >
+                      {inspectionSend ? sendLabel : t("counter.action.view")}
+                    </DocumentActions>
+                  ) : null}
+                </span>
               ) : inspectionSend && !inspectionMainIsDraft ? (
                 <DocumentActions
                   dataAttr="inspection-send"
                   name={t("counter.documents.inspection")}
                   onMain={inspectionSend}
-                  print={{
-                    key: lastInspection,
-                    href: `/api/inspections/${lastInspection.split(":")[1]}/report`,
-                  }}
+                  print={inspectionPrint}
                   more={[
                     {
                       id: `inspection-${inspectionMain}`,
@@ -752,11 +792,8 @@ export const ReservationDocumentsSection = ({
                   aria-expanded={allSentShown}
                   onClick={() => setAllSentShown((shown) => !shown)}
                 >
-                  {t("counter.documents.open")}
-                  <ChevronRight
-                    data-slot="icon"
-                    className={cn("transition-transform", allSentShown && "rotate-90")}
-                  />
+                  {t(allSentShown ? "counter.documents.hide" : "counter.documents.show")}
+                  {allSentShown ? <ChevronUp data-slot="icon" /> : <ChevronDown data-slot="icon" />}
                 </Button>
               ) : null
             }

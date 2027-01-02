@@ -1,3 +1,4 @@
+import type { DepositDeduction } from "@louez/api/services/deposit-deductions";
 import { isPaymentInCurrency, isStripeRefundRow, type SettledPaymentRow } from "@louez/utils";
 
 import { toCents } from "./core";
@@ -29,6 +30,8 @@ export const buildDepositStatement = (
   currency: string,
   /** The standing invoice each payment is stated on, and what it was for. */
   invoiceOf: ReadonlyMap<string, { number: string; reason: string }>,
+  /** What the return report keeps and no invoice charges yet. */
+  report: { day: string; deductions: readonly DepositDeduction[] },
 ): DepositStatement => {
   const rows = payments.filter(
     (payment) => payment.status === "completed" && isPaymentInCurrency(payment, currency),
@@ -82,6 +85,16 @@ export const buildDepositStatement = (
       reason: invoice?.reason ?? (row.notes?.trim() || null),
       invoiceNumber: invoice?.number ?? null,
     });
+  }
+  // A damage recorded by hand, without an invoice, is the report's own.
+  let recordedCents = sum(kept.filter((entry) => entry.invoiceNumber === null));
+  for (const { label, amount } of report.deductions) {
+    const openCents = Math.max(0, toCents(amount) - recordedCents);
+    recordedCents = Math.max(0, recordedCents - toCents(amount));
+    const cents = Math.min(heldCents, openCents);
+    if (cents <= 0) continue;
+    heldCents -= cents;
+    kept.push({ date: report.day, cents, reason: label, invoiceNumber: null });
   }
   return { received, kept, returned, openCents: heldCents };
 };

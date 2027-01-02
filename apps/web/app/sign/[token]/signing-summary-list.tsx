@@ -72,6 +72,16 @@ export const SigningSummaryList = ({ summary }: { summary: SigningSummary }) => 
     );
   }
 
+  const money = (amount: number) =>
+    format.number(amount, { style: "currency", currency: summary.currency });
+  const { settlement } = summary;
+  const refund = settlement
+    ? settlement.deductions.reduce(
+        (left, { amount }) => left - Number(amount),
+        Number(settlement.deposit),
+      )
+    : 0;
+
   return (
     <DescriptionList>
       {summary.items.map((item) => (
@@ -81,18 +91,46 @@ export const SigningSummaryList = ({ summary }: { summary: SigningSummary }) => 
             {item.notes && (
               <span className="block text-body-s text-muted-foreground">{item.notes}</span>
             )}
+            {item.defects.map(({ id, description, isUnsafe, isNew }) => (
+              <span key={id} className="block text-body-s text-foreground">
+                {isNew ? t("newDamage") : t("presentAtHandover")}: {description}
+                {isUnsafe ? ` (${t("unsafe")})` : ""}
+              </span>
+            ))}
           </DescriptionTerm>
           <DescriptionDetails>
             {item.condition ? t(`conditions.${item.condition}`) : "—"}
+            {item.isClean === false ? `, ${t("notClean")}` : ""}
           </DescriptionDetails>
         </DescriptionItem>
       ))}
-      <DescriptionItem>
-        <DescriptionTerm>{t("damage")}</DescriptionTerm>
-        <DescriptionDetails>
-          {summary.hasDamage ? t("damageFound") : t("noDamage")}
-        </DescriptionDetails>
-      </DescriptionItem>
+      {/* "None" would contradict the defects listed above. */}
+      {summary.hasDamage || summary.items.every(({ defects }) => defects.length === 0) ? (
+        <DescriptionItem>
+          <DescriptionTerm>{t("damage")}</DescriptionTerm>
+          <DescriptionDetails>
+            {summary.hasDamage ? t("damageFound") : t("noDamage")}
+          </DescriptionDetails>
+        </DescriptionItem>
+      ) : null}
+      {settlement ? (
+        <>
+          <DescriptionItem>
+            <DescriptionTerm>{t("deposit")}</DescriptionTerm>
+            <DescriptionDetails>{money(Number(settlement.deposit))}</DescriptionDetails>
+          </DescriptionItem>
+          {settlement.deductions.map((deduction, index) => (
+            <DescriptionItem key={index}>
+              <DescriptionTerm>{deduction.label}</DescriptionTerm>
+              <DescriptionDetails>{money(-Number(deduction.amount))}</DescriptionDetails>
+            </DescriptionItem>
+          ))}
+          <DescriptionItem emphasis="total">
+            <DescriptionTerm>{refund >= 0 ? t("refund") : t("owed")}</DescriptionTerm>
+            <DescriptionDetails>{money(Math.abs(refund))}</DescriptionDetails>
+          </DescriptionItem>
+        </>
+      ) : null}
     </DescriptionList>
   );
 };

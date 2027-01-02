@@ -35,6 +35,7 @@ import {
   Send,
   ShieldAlert,
   ShieldCheck,
+  TriangleAlert,
   Undo2,
   Wallet,
   XCircle,
@@ -42,6 +43,7 @@ import {
 
 import { describeShortfallLine } from "@louez/api/contracts/reservations";
 import { isArchivableReservationStatus } from "@louez/api/contracts/reservation-archive";
+import type { DepositDeduction } from "@louez/api/services/deposit-deductions";
 import type { ReservationItemDetailsView } from "@louez/api/services/customer-fields-online";
 import type { ConfirmationStockPreview } from "@louez/api/services/reservation-inventory";
 import { isReservationEditable } from "@louez/api/services/reservation-editable";
@@ -50,11 +52,12 @@ import {
   isRecordedInspection,
   type ContractSignatureMode,
 } from "@louez/types";
-import { Button, toastManager } from "@louez/ui";
+import { Alert, AlertDescription, AlertTitle, Button, toastManager } from "@louez/ui";
 import {
   cn,
   depositHoldRowKind,
   describeLineAttributes,
+  formatCurrency,
   getRentalOverpaid,
   getRentalRemaining,
   getReservationRentalAmount,
@@ -67,6 +70,7 @@ import { isPlaceholderCustomerEmail } from "@/components/dashboard/util.advisor-
 import { QueryErrorState } from "@/components/dashboard/shared/query-error-state";
 import { UnitAssignmentSelector } from "@/components/dashboard/unit-assignment-selector";
 import { canTraverseHistory } from "@/components/native/util.native-back";
+import { useFormatLocale } from "@/hooks/use-format-locale";
 import { useHideMobileTabBar } from "@/hooks/use-mobile-tab-bar-hidden";
 import { useNativeApp } from "@/hooks/use-native-app";
 import { getDashboardReservationBackHref } from "@/lib/dashboard/util.reservation-navigation";
@@ -107,6 +111,9 @@ import type { ReservationInvoiceDocument } from "./invoice-documents-card";
 import { SupplementInvoiceDialog } from "./supplement-invoice-dialog";
 import { PartialReturnDialog } from "./partial-return-dialog";
 import { ReservationArchiveDialog } from "./reservation-archive-dialog";
+import type { ReservationIncident } from "@louez/api/services/reservation-incidents";
+
+import { ReservationIncidents } from "./reservation-incidents";
 import { ReservationArchivedBanner } from "./reservation-archived-banner";
 import { ReservationBillingDialog } from "./reservation-billing-dialog";
 import {
@@ -114,6 +121,8 @@ import {
   PrimaryTransition,
   ReservationCounterPanel,
 } from "./reservation-counter-panel";
+import { CollectPaymentDialog } from "./collect-payment-dialog";
+import { isBothDue } from "./util.pickup-checklist";
 import { ReservationDocumentsSection } from "./reservation-documents-section";
 import {
   ReservationHeader,
@@ -210,6 +219,8 @@ interface ReservationDetailClientProps {
   storeTimezone?: string;
   smsConfigured: boolean;
   stripeConfigured: boolean;
+  /** The problems reported on its items. */
+  incidents?: ReservationIncident[];
   inspectionSettings: { enabled: boolean; mode: InspectionMode };
   contractSignatureMode?: ContractSignatureMode;
   /** The store marks confirmed reservations prepared (`reservationPreparationEnabled`). */
@@ -219,6 +230,10 @@ interface ReservationDetailClientProps {
   showStoreLocations: boolean;
   departureInspection: InspectionData | null;
   returnInspection: InspectionData | null;
+  /** What the return report keeps from the deposit, charged yet or not (`readDepositKeeping`). */
+  depositKept?: number;
+  /** Germany: the amounts of it no invoice charges yet. */
+  unbilledDeductions?: readonly DepositDeduction[];
   defaultPaymentMethod?: PaymentMethod;
   invoices: ReservationInvoiceDocument[];
   /** Germany: one invoice for the whole booking, previewed before it is issued. */
@@ -332,6 +347,7 @@ function ReservationDetailView({
   currency,
   storeTimezone,
   stripeConfigured,
+  incidents = [],
   inspectionSettings,
   contractSignatureMode = DEFAULT_CONTRACT_SIGNATURE_MODE,
   preparationEnabled = false,
@@ -343,6 +359,8 @@ function ReservationDetailView({
   invoices,
   germanInvoicing = false,
   canSupplementInvoice = false,
+  depositKept = 0,
+  unbilledDeductions = [],
   canGenerateInvoice,
   initialItemDetails,
   customerNote,
@@ -371,9 +389,18 @@ function ReservationDetailView({
   const now = useNow({ updateInterval: 60_000 });
   const inheritedDownloadContract = useContext(ContractDownloadContext);
   const writes = canWrite && !readOnly;
+  const { intl } = useFormatLocale();
 
   // ── Dialog state ─────────────────────────────────────────────────────────
   const [paymentAction, setPaymentAction] = useState<PaymentActionRequest | null>(null);
+  // Each opening is a choice of its own: `count` mounts the dialog anew.
+  const [collecting, setCollecting] = useState<{
+    open: boolean;
+    count: number;
+    rental: number;
+    deposit: number;
+    onClosed?: () => void;
+  }>({ open: false, count: 0, rental: 0, deposit: 0 });
   const paymentActionClosed = useRef<((outcome: PaymentActionOutcome) => void) | null>(null);
   const [ledger, setLedger] = useState<{ open: boolean; focus: PaymentLedgerFocus | null }>({
     open: false,
@@ -477,7 +504,13 @@ function ReservationDetailView({
   const rentalDue = getRentalRemaining(reservation, rentalPaid, currency);
   const depositAmount = parseFloat(reservation.depositAmount || "0");
   const depositTotals = getDepositTotals(payments);
-  const depositStillToReturn = getDepositStillToReturn(payments);
+  // What the return report keeps is not given back, recorded as a damage yet or not.
+  const depositStillToReturn = getDepositStillToReturn(payments, depositKept);
+  // A deposit given back whole lets go of what the report kept.
+  const unbilled =
+    depositTotals.collected > 0 && depositTotals.held === 0 && getDamageFees(payments) === 0
+      ? 0
+      : unbilledDeductions.reduce((sum, { amount }) => sum + Number(amount), 0);
   const hasLiveHold = hasLiveDepositAuthorization(reservation);
   const hasOnlinePaymentPending = payments.some(
     (payment: any) =>
@@ -655,7 +688,7 @@ function ReservationDetailView({
     rentalPaid,
     depositAmount,
     depositCollected: depositTotals.collected,
-    depositReturned: depositTotals.returned,
+    depositStillToReturn,
     depositHeld: depositTotals.held,
     hasActiveAuthorization: hasLiveHold,
     currency,
@@ -669,6 +702,14 @@ function ReservationDetailView({
     preparation,
     identityUnchecked,
     onPaymentAction: requestPaymentAction,
+    onCollectBoth: (due, onClosed) =>
+      setCollecting((current) => ({
+        open: true,
+        count: current.count + 1,
+        rental: due.rental.remaining,
+        deposit: due.deposit.remaining,
+        onClosed,
+      })),
   });
   const [issueInvoiceOpen, setIssueInvoiceOpen] = useState(false);
   const [supplementOpen, setSupplementOpen] = useState(false);
@@ -790,6 +831,25 @@ function ReservationDetailView({
     requestPaymentAction(kind, amount, options?.method);
   };
 
+  const { pickup } = transitions;
+  const collectBoth =
+    writes &&
+    (status === "confirmed" || status === "ongoing") &&
+    !hasOnlinePaymentPending &&
+    isBothDue(pickup)
+      ? {
+          amount: Math.round((pickup.rental.remaining + pickup.deposit.remaining) * 100) / 100,
+          open: () =>
+            setCollecting((current) => ({
+              open: true,
+              count: current.count + 1,
+              rental: pickup.rental.remaining,
+              deposit: pickup.deposit.remaining,
+            })),
+        }
+      : null;
+  const payAtCounter = () => (collectBoth ? collectBoth.open() : recordPayment());
+
   const downloadContract = () => {
     if (inheritedDownloadContract) {
       inheritedDownloadContract();
@@ -894,6 +954,11 @@ function ReservationDetailView({
     );
   };
 
+  const assignUnits = (itemId: string) => {
+    setUnitEditorItemId(itemId);
+    scrollToSection(`item-${itemId}`);
+  };
+
   const run = (action: CounterActionId) => {
     switch (action) {
       case "see-planning": {
@@ -911,10 +976,7 @@ function ReservationDetailView({
           stockPreview?.unitConflicts[0]?.reservationItemId ??
           items.find((item: any) => item.product?.trackUnits)?.id ??
           null;
-        if (conflictItem) {
-          setUnitEditorItemId(conflictItem);
-          scrollToSection(`item-${conflictItem}`);
-        }
+        if (conflictItem) assignUnits(conflictItem);
         return;
       }
       case "view-payments":
@@ -996,7 +1058,7 @@ function ReservationDetailView({
   const shortcuts = useReservationShortcuts(
     {
       transition: writes && model.primary ? runPrimary : null,
-      recordPayment: writes ? () => recordPayment() : null,
+      recordPayment: writes ? payAtCounter : null,
       edit: canEdit ? edit : null,
       contract: readOnly || !showContract ? null : downloadContract,
       actions: readOnly
@@ -1103,7 +1165,7 @@ function ReservationDetailView({
           label: t("payment.recordPayment"),
           shortcut: shortcuts.recordPayment,
           disabledReason: readOnlyReason,
-          onSelect: () => recordPayment(),
+          onSelect: payAtCounter,
         },
         {
           // The link goes by e-mail, by SMS or copied: no address is needed.
@@ -1165,6 +1227,17 @@ function ReservationDetailView({
                   readOnlyReason ??
                   (returnsInPart ? undefined : t("counter.disabled.nothingInPart")),
                 onSelect: () => setPartialReturnOpen(true),
+              },
+            ]
+          : []),
+        ...(status === "ongoing" || status === "completed"
+          ? [
+              {
+                id: "report-incident",
+                icon: <TriangleAlert />,
+                label: t("incident.report"),
+                disabledReason: readOnlyReason,
+                onSelect: () => router.push(`/dashboard/reservations/${reservationId}/problem`),
               },
             ]
           : []),
@@ -1487,6 +1560,7 @@ function ReservationDetailView({
         runSecondary: transitions.pickupIntent,
         run,
         recordPayment,
+        collectBoth,
         requestPaymentLink: () => requestPaymentAction("requestPayment"),
         openLedger,
         scrollToSection,
@@ -1539,10 +1613,44 @@ function ReservationDetailView({
         ) : null}
 
         {notice}
+        {germanInvoicing && writes && unbilled > 0 ? (
+          <Alert variant="info" className="mt-xl">
+            <ReceiptText />
+            <AlertTitle>
+              {tInvoices("unbilled.title", { amount: formatCurrency(unbilled, currency, intl) })}
+            </AlertTitle>
+            <AlertDescription>
+              <p>{unbilledDeductions.map(({ label }) => label).join(", ")}</p>
+              {canSupplementInvoice || canGenerateInvoice ? (
+                <Button
+                  size="sm"
+                  className="mt-m max-sm:min-h-11"
+                  onClick={canSupplementInvoice ? () => setSupplementOpen(true) : generateInvoice}
+                >
+                  {canSupplementInvoice
+                    ? tInvoices("supplement.action")
+                    : tInvoices("unbilled.invoiceFirst")}
+                </Button>
+              ) : null}
+            </AlertDescription>
+          </Alert>
+        ) : null}
+        {incidents.length > 0 ? (
+          <div className="mt-xl">
+            <ReservationIncidents
+              incidents={incidents}
+              currency={currency}
+              timezone={storeTimezone}
+              canWrite={writes}
+              documentEmails={documentEmails}
+            />
+          </div>
+        ) : null}
 
         {phonePage ? (
           <ReservationPhoneView
             onChangeReturn={canEdit ? edit : undefined}
+            onAssignUnits={writes ? assignUnits : undefined}
             detailsOpen={phoneDetailsOpen}
             onDetailsOpenChange={setPhoneDetailsOpen}
           />
@@ -1595,6 +1703,7 @@ function ReservationDetailView({
               preparationPending={transitions.isPreparing}
             />
             <ReservationDocumentsSection
+              depositStillToReturn={depositStillToReturn}
               invoices={invoices}
               germanInvoicing={germanInvoicing}
               canGenerateInvoice={canGenerateInvoice}
@@ -1602,6 +1711,7 @@ function ReservationDetailView({
               generateInCounter={status === "completed"}
               isGeneratingInvoice={transitions.isGeneratingInvoice}
               onGenerateInvoice={generateInvoice}
+              incidents={incidents}
               departureInspection={departureInspection}
               returnInspection={returnInspection}
               inspectable={inspectable}
@@ -1697,7 +1807,8 @@ function ReservationDetailView({
                     });
                     const action = quick.paymentAction;
                     // No method named on the button: the store's default one.
-                    if (action) recordPayment({ kind: action.kind, amount: action.amount });
+                    if (action?.kind === "both") payAtCounter();
+                    else if (action) recordPayment({ kind: action.kind, amount: action.amount });
                   }}
                 >
                   <Wallet data-slot="icon" />
@@ -1741,6 +1852,19 @@ function ReservationDetailView({
       </div>
 
       {transitions.dialogs}
+      <CollectPaymentDialog
+        key={collecting.count}
+        open={collecting.open}
+        onClose={(outcome) => {
+          setCollecting((current) => ({ ...current, open: false }));
+          if (outcome === "separately" && !collecting.onClosed) recordPayment();
+          else collecting.onClosed?.();
+        }}
+        reservationId={reservationId}
+        rental={collecting.rental}
+        deposit={collecting.deposit}
+        currency={currency}
+      />
 
       {/* The payments and their dialogs, mounted with the page: the counter,
           the menu and the bar open them; the panel shows the ledger. */}
@@ -1775,6 +1899,7 @@ function ReservationDetailView({
         status={status}
         currency={currency}
         depositStatus={reservation.depositStatus}
+        depositKept={depositKept}
         depositAuthorizationExpiresAt={toDate(reservation.depositAuthorizationExpiresAt)}
         stripePaymentMethodId={reservation.stripePaymentMethodId}
         customer={{

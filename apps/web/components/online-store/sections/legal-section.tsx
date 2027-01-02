@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 
+import Link from "next/link";
+
 import { useLocale, useTranslations } from "next-intl";
 
 import { Button, Tabs, TabsList, TabsPanel, TabsTab, toastManager } from "@louez/ui";
@@ -39,6 +41,7 @@ export const LegalSection = withForm({
   render: ({ form, store }) => {
     const locale = useLocale();
     const t = useTranslations("dashboard.settings.legalSettings");
+    const tContract = useTranslations("dashboard.settings.rentalContract");
     const tOnline = useTranslations("dashboard.onlineStore.legal");
     const { getAbsoluteUrl } = useStorefrontUrl(store.slug);
     const [activeTab, setActiveTab] = useState<LegalTab>("cgv");
@@ -73,17 +76,30 @@ export const LegalSection = withForm({
             </TabsList>
 
             <TabsPanel value="cgv">
-              <form.Field name="legal.cgv">
-                {(field) => (
-                  <RichTextEditor
-                    ariaLabel={t("cgv")}
-                    value={field.state.value}
-                    onChange={(value) => field.handleChange(value)}
-                    placeholder={t("cgvPlaceholder")}
-                    className="min-h-100"
-                  />
-                )}
-              </form.Field>
+              {store.hasRentalContract ? (
+                <div className="grid justify-items-start gap-l py-l">
+                  <p className="text-body-m text-muted-foreground">{tContract("shopNote")}</p>
+                  <Button
+                    variant="outline"
+                    touch
+                    render={<Link href="/dashboard/settings/contract" />}
+                  >
+                    {tContract("edit")}
+                  </Button>
+                </div>
+              ) : (
+                <form.Field name="legal.cgv">
+                  {(field) => (
+                    <RichTextEditor
+                      ariaLabel={t("cgv")}
+                      value={field.state.value}
+                      onChange={(value) => field.handleChange(value)}
+                      placeholder={t("cgvPlaceholder")}
+                      className="min-h-100"
+                    />
+                  )}
+                </form.Field>
+              )}
             </TabsPanel>
 
             <TabsPanel value="legal">
@@ -102,10 +118,14 @@ export const LegalSection = withForm({
           </Tabs>
 
           <div className="-mt-xs flex items-center justify-between gap-m">
-            <Button type="button" variant="ghost" size="sm" onClick={applyTemplate}>
-              <AccentSparklesIcon aria-hidden className="size-4 text-primary" />
-              {t("useTemplate")}
-            </Button>
+            {store.hasRentalContract && activeTab === "cgv" ? (
+              <span />
+            ) : (
+              <Button type="button" variant="ghost" size="sm" onClick={applyTemplate}>
+                <AccentSparklesIcon aria-hidden className="size-4 text-primary" />
+                {t("useTemplate")}
+              </Button>
+            )}
             <Button
               variant="ghost"
               size="sm"
@@ -123,19 +143,21 @@ export const LegalSection = withForm({
           </div>
         </PanelGroup>
 
-        <PanelGroup title={t("contractPdfSettingsTitle")}>
-          <form.Field name="legal.includeFullCgvInContract">
-            {(field) => (
-              <PanelSwitchRow
-                id={field.name}
-                label={t("includeFullCgvInContract")}
-                helper={t("includeFullCgvInContractHelp")}
-                checked={field.state.value}
-                onCheckedChange={field.handleChange}
-              />
-            )}
-          </form.Field>
-        </PanelGroup>
+        {store.hasRentalContract ? null : (
+          <PanelGroup title={t("contractPdfSettingsTitle")}>
+            <form.Field name="legal.includeFullCgvInContract">
+              {(field) => (
+                <PanelSwitchRow
+                  id={field.name}
+                  label={t("includeFullCgvInContract")}
+                  helper={t("includeFullCgvInContractHelp")}
+                  checked={field.state.value}
+                  onCheckedChange={field.handleChange}
+                />
+              )}
+            </form.Field>
+          </PanelGroup>
+        )}
 
         <PanelGroup title={tOnline("footerNote.label")}>
           <form.AppField name="legal.footerNote">

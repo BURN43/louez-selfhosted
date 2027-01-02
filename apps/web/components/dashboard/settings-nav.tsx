@@ -96,6 +96,7 @@ type SettingsNavProps = {
   /** The viewer may see the billing pages of this store ("Facturation"). */
   billingPagesEnabled?: boolean;
   electronicInvoicingEnabled?: boolean;
+  rentalContractEnabled?: boolean;
   /** Pages whose feature was started and left unfinished: marked "À terminer". */
   unfinishedSetups?: readonly SettingsNavigationUnfinishedId[];
   /** The settings page on screen, where it is not the one in the address bar: a demo scene. */
@@ -115,6 +116,7 @@ export const SettingsNav = ({
   legacyBillingEnabled = false,
   billingPagesEnabled = false,
   electronicInvoicingEnabled = true,
+  rentalContractEnabled = false,
   unfinishedSetups = [],
   pathname: suppliedPathname,
   onNavigate,
@@ -137,6 +139,7 @@ export const SettingsNav = ({
         legacyBillingEnabled,
         billingPagesEnabled,
         electronicInvoicingEnabled,
+        rentalContractEnabled,
         isPlatformAdmin,
         standalone,
         hiddenModules,
@@ -148,6 +151,7 @@ export const SettingsNav = ({
       billingPagesEnabled,
       isPlatformAdmin,
       electronicInvoicingEnabled,
+      rentalContractEnabled,
       hiddenModules,
     ],
   );

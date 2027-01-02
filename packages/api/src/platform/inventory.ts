@@ -27,6 +27,7 @@ export type CapabilityDomain =
   | "ai"
   | "sms"
   | "purchase_invoices"
+  | "incidents"
   | "inspections"
   | "inbox"
   | "handoffs"
@@ -164,6 +165,7 @@ const ORPC = {
   team: `${ROUTERS}/team.ts`,
   testReservations: `${ROUTERS}/test-reservations.ts`,
   visibility: `${ROUTERS}/visibility.ts`,
+  incidents: `${ROUTERS}/incidents.ts`,
   inspections: `${ROUTERS}/inspections.ts`,
   marketplace: `${ROUTERS}/marketplace.ts`,
   platformAdmin: `${ROUTERS}/platform-admin.ts`,
@@ -192,6 +194,7 @@ const UI_ONLY = "Interface preference, no business effect";
 const AI_CONTENT_REPORT = "A person reports what an AI showed them in the dashboard";
 const PASSWORD = "Password and passkeys stay with Better Auth, in the browser";
 const TEST_RESERVATION = "Dashboard onboarding, human session only";
+const RENTAL_CONTRACT = "The rental contract and its handover papers stay with a signed-in person";
 const VISIBILITY_GUIDE = "Dashboard guide, human session only";
 const EXTRAS = "Extras are set up in the dashboard, by a signed-in person";
 const CUSTOMER_EMAILS =
@@ -532,7 +535,11 @@ export const capabilities = [
   },
   {
     id: "reservations.recordPayment",
-    sources: [procedure("reservations", "recordPayment"), procedure("payments", "record")],
+    sources: [
+      procedure("reservations", "recordPayment"),
+      procedure("reservations", "collectRentalAndDeposit"),
+      procedure("payments", "record"),
+    ],
     kind: "write",
     sensitive: "money",
     plan: { lot: "2c" },
@@ -821,6 +828,34 @@ export const capabilities = [
     sources: [procedure("inspections", "complete")],
     kind: "write",
     plan: { lot: "2e" },
+  },
+  {
+    id: "incidents.create",
+    sources: [procedure("incidents", "create")],
+    kind: "write",
+    plan: { exclude: RENTAL_CONTRACT },
+    actors: ["session"],
+  },
+  {
+    id: "incidents.update",
+    sources: [procedure("incidents", "update")],
+    kind: "write",
+    plan: { exclude: RENTAL_CONTRACT },
+    actors: ["session"],
+  },
+  {
+    id: "incidents.release",
+    sources: [procedure("incidents", "release")],
+    kind: "write",
+    plan: { exclude: RENTAL_CONTRACT },
+    actors: ["session"],
+  },
+  {
+    id: "inspections.saveChecklist",
+    sources: [procedure("inspections", "saveChecklist")],
+    kind: "write",
+    plan: { exclude: RENTAL_CONTRACT },
+    actors: ["session"],
   },
   {
     id: "inspections.reopen",
@@ -1466,6 +1501,20 @@ export const capabilities = [
     sensitive: "money",
     plan: { lot: "6" },
     migrated: true,
+  },
+  {
+    id: "settings.updateCompanyIdentity",
+    sources: [procedure("settings", "updateCompanyIdentity")],
+    kind: "write",
+    plan: { exclude: RENTAL_CONTRACT },
+    actors: ["session"],
+  },
+  {
+    id: "settings.updateRentalContract",
+    sources: [procedure("settings", "updateRentalContract")],
+    kind: "write",
+    plan: { exclude: RENTAL_CONTRACT },
+    actors: ["session"],
   },
   {
     id: "settings.updateInspections",

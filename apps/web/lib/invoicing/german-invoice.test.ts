@@ -7,7 +7,6 @@ import {
   findGermanInvoiceProblems,
   type GermanInvoiceSource,
 } from "./german-invoice";
-import { germanSellerTaxFacts } from "./german-seller";
 import { buildGermanSupplement, findGermanSupplementProblems } from "./german-supplement";
 
 const legalProfile = {
@@ -244,33 +243,22 @@ test("a cancellation repeats the invoice as it was issued and names it", () => {
   assert.equal(cancellation.details.amountDue, "95.00");
 });
 
-test("the small business switch is off until the store says otherwise", () => {
-  const profile = { vatRegime: null };
-  assert.equal(germanSellerTaxFacts(profile).smallBusiness, false);
-  assert.equal(germanSellerTaxFacts({ vatRegime: "vat_exemption" }).smallBusiness, true);
-  // The company page's own fields, once the profile has them, win.
-  assert.deepEqual(
-    germanSellerTaxFacts({
-      vatRegime: "vat_exemption",
-      smallBusiness: false,
-      taxNumber: "12/345/67890",
-      ownerName: "Erika Muster",
-    }),
-    { smallBusiness: false, taxNumber: "12/345/67890", ownerName: "Erika Muster" },
-  );
-});
-
 const issuedInvoice = { number: "RE-2027-0001", issueDate: "2027-01-12" };
 const supplement = {
   source: { ...source, status: "completed" as const, payments: [] },
   invoice: issuedInvoice,
   newItemIds: new Set(["b"]),
+  deductions: [
+    { id: "r:0", label: "Reinigung", amount: "40.00", kind: "service" as const },
+    { id: "r:1", label: "Kratzer", amount: "80.00", kind: "damage" as const },
+  ],
 };
 
 test("a later charge for services is taxed as the rental is, and settled from the deposit", () => {
   const input = {
     compensation: false,
     itemIds: ["b"],
+    deductionIds: ["r:0"],
     charges: [{ description: "Mehrkilometer", quantity: 37, unitPrice: "0.25" }],
   };
   assert.deepEqual(findGermanSupplementProblems(supplement, input), []);
@@ -292,6 +280,7 @@ test("a later charge for services is taxed as the rental is, and settled from th
     ...issuedInvoice,
     itemIds: ["b"],
     itemsTotal: "20.00",
+    deductionIds: ["r:0"],
   });
 });
 
@@ -299,6 +288,7 @@ test("compensation for damage states no VAT", () => {
   const input = {
     compensation: true,
     itemIds: [],
+    deductionIds: ["r:1"],
     charges: [{ description: "Kratzer", quantity: 1, unitPrice: "80" }],
   };
   assert.deepEqual(findGermanSupplementProblems(supplement, input), []);
@@ -308,9 +298,15 @@ test("compensation for damage states no VAT", () => {
 });
 
 test("a later charge needs the booking's invoice, and never repeats one of its lines", () => {
-  const input = { compensation: false, itemIds: ["a"], charges: [] };
+  const input = { compensation: false, itemIds: ["a"], deductionIds: [], charges: [] };
   assert.deepEqual(findGermanSupplementProblems(supplement, input), ["alreadyInvoiced"]);
   assert.deepEqual(findGermanSupplementProblems({ ...supplement, invoice: null }, input), [
     "invoiceMissing",
   ]);
+  const reported = { compensation: false, itemIds: [], charges: [], deductionIds: ["r:1"] };
+  assert.deepEqual(
+    findGermanSupplementProblems(supplement, reported),
+    ["alreadyInvoiced"],
+    "a damage of the report is never charged as a service",
+  );
 });

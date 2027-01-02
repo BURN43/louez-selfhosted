@@ -21,7 +21,6 @@ import {
   recordedTaxExempt,
 } from "@louez/api/services/pricing-facts";
 
-
 import { STORE_KEY } from "./actions-test-stubs";
 import type { Product as FormProduct } from "./new/types";
 import { creationTotals } from "./new/utils/creation-totals";
@@ -1092,6 +1091,27 @@ describe("createManualReservation (database)", { skip: skipWithoutTestDatabase()
       const result = await actions.assignUnitsToReservationItem(itemId, [blueL]);
 
       assert.equal(result.error, undefined);
+    });
+
+    test("an accepted booking takes its units where there is nothing to choose", async () => {
+      const assignedOf = async (attributes: { size: string }[]) => {
+        const product = await trackedProduct(attributes, ["size"]);
+        const reservationId = await booked(product.id, 1);
+        await actions.assignOnlyUnits(reservationId);
+        const rows = await louezDb.db
+          .select({ unitId: louezDb.reservationItemUnits.productUnitId })
+          .from(louezDb.reservationItemUnits)
+          .innerJoin(
+            louezDb.reservationItems,
+            eq(louezDb.reservationItemUnits.reservationItemId, louezDb.reservationItems.id),
+          )
+          .where(eq(louezDb.reservationItems.reservationId, reservationId));
+        return [rows.map(({ unitId }) => unitId), product.unitIds];
+      };
+      const [given, only] = await assignedOf([{ size: "M" }]);
+      assert.deepEqual(given, only);
+      const [none] = await assignedOf([{ size: "M" }, { size: "M" }]);
+      assert.deepEqual(none, [], "the team picks one of the two");
     });
   });
 

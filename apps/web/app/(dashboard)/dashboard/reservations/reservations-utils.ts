@@ -97,7 +97,7 @@ export function getDepositReading(reservation: Reservation) {
     depositAmount: Number(reservation.depositAmount),
     depositCollected: totals.collected,
     depositReturned: totals.returned,
-    depositStillToReturn: getDepositStillToReturn(reservation.payments),
+    depositStillToReturn: getDepositStillToReturn(reservation.payments, reservation.depositKept),
     depositAuthorized: hasLiveDepositAuthorization(reservation),
   };
   const status = reservation.status ?? "pending";

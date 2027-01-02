@@ -322,6 +322,7 @@ describe("signing links (database)", { skip: skipWithoutTestDatabase() }, () => 
     token: string,
     text = "signed",
     checked: Pick<SignedDocumentsPort, "fingerprint"> = documents,
+    beforeSigning?: () => Promise<unknown>,
   ) {
     const opened = await links.openSigningLink(token);
     assert.ok(opened);
@@ -343,7 +344,26 @@ describe("signing links (database)", { skip: skipWithoutTestDatabase() }, () => 
       },
     });
     assert.ok(rendered);
-    return links.signWithLink(token, signature, { ...rendered, fileUrl: pdf(text) }, checked);
+    const beside = await links.contractBesideReport(opened);
+    const contract =
+      beside &&
+      (await documents.render(beside.target, {
+        locale: "fr",
+        signature: {
+          signedAt: signature.signedAt,
+          method: "signing_link",
+          ip: signature.ip,
+          drawn: { signerName: signature.signerName, image: signature.image },
+        },
+      }));
+    await beforeSigning?.();
+    return links.signWithLink(
+      token,
+      signature,
+      { ...rendered, fileUrl: pdf(text) },
+      checked,
+      contract,
+    );
   }
 
   const reservationRow = async (id: string) =>
@@ -1118,6 +1138,131 @@ describe("signing links (database)", { skip: skipWithoutTestDatabase() }, () => 
       (await client().createSigningLink({ id, documentType: "contract" })).status,
       "active",
     );
+  });
+
+  describe("a German store's handover", () => {
+    const setCountry = (country: string | undefined) =>
+      louezDb.db
+        .update(louezDb.stores)
+        .set({
+          settings: {
+            reservationMode: "payment",
+            advanceNoticeMinutes: 0,
+            locale: "de",
+            ...(country ? { country } : {}),
+          },
+        })
+        .where(orm.eq(louezDb.stores.id, STORE));
+    before(() => setCountry("DE"));
+    after(() => setCountry(undefined));
+
+    const accepted = async () => {
+      const id = await reservation();
+      await sign.acceptReservationContract({
+        reservationId: id,
+        storeId: STORE,
+        ip: "198.51.100.4",
+        method: "checkout",
+        documents,
+      });
+      await inspection(id);
+      return id;
+    };
+    const versions = async (id: string) =>
+      (await signedRows(id))
+        .map((row) => `${row.type} ${row.version} ${row.signatureMethod}`)
+        .sort();
+
+    test("one signature signs the report and the contract accepted online, which stays as version 1", async () => {
+      const id = await accepted();
+      const link = await client().createSigningLink({ id, documentType: "departure_inspection" });
+      assert.equal(link.includesContract, true);
+      await signOnPage(tokenOf(link.url));
+      assert.deepEqual(await versions(id), [
+        "contract 1 checkout",
+        "contract 2 signing_link",
+        "departure_inspection 1 signing_link",
+      ]);
+      const signed = await reservationRow(id);
+      assert.equal(signed?.signatureMethod, "signing_link");
+      assert.equal((await client().get({ id })).contract.status, "signed");
+    });
+
+    test("that signature, tapped twice, sends one e-mail with both documents", async () => {
+      const id = await accepted();
+      const emails = () =>
+        louezDb.db
+          .select({ payload: louezDb.apiEffects.payload })
+          .from(louezDb.apiEffects)
+          .where(
+            orm.and(
+              orm.eq(louezDb.apiEffects.reservationId, id),
+              orm.eq(louezDb.apiEffects.type, "reservation.documentEmail"),
+            ),
+          );
+      // The contract accepted online had its own, before the handover.
+      const before = (await emails()).length;
+      const link = await client().createSigningLink({ id, documentType: "departure_inspection" });
+      const taps = await Promise.allSettled([
+        signOnPage(tokenOf(link.url)),
+        signOnPage(tokenOf(link.url)),
+      ]);
+      assert.deepEqual(taps.map(({ status }) => status).sort(), ["fulfilled", "rejected"]);
+      const sent = (await emails()).slice(before);
+      assert.equal(sent.length, 1);
+      const signed = taps.find((tap) => tap.status === "fulfilled");
+      assert.equal(signed?.status === "fulfilled" && signed.value.effectIds.length, 1);
+      assert.match(JSON.stringify(sent[0]?.payload), /contract.*departure_inspection/);
+    });
+
+    test("a contract signed by hand already is not asked again", async () => {
+      const id = await reservation();
+      await inspection(id);
+      await signOnPage(
+        tokenOf((await client().createSigningLink({ id, documentType: "contract" })).url),
+      );
+      const link = await client().createSigningLink({ id, documentType: "departure_inspection" });
+      assert.equal(link.includesContract, false);
+      await signOnPage(tokenOf(link.url));
+      assert.deepEqual(await versions(id), [
+        "contract 1 signing_link",
+        "departure_inspection 1 signing_link",
+      ]);
+    });
+
+    test("the contract changed while the page was open: neither is signed", async () => {
+      const id = await accepted();
+      const link = await client().createSigningLink({ id, documentType: "departure_inspection" });
+      const change = () =>
+        louezDb.db
+          .update(louezDb.reservations)
+          .set({ totalAmount: "55.00" })
+          .where(orm.eq(louezDb.reservations.id, id));
+      assert.equal(
+        await codeOf(signOnPage(tokenOf(link.url), "signed", documents, change)),
+        "DOCUMENT_STALE",
+      );
+      assert.deepEqual(await versions(id), ["contract 1 checkout"]);
+    });
+
+    test("the contract beside the report shows payments: a key that may not read them gets no link", async () => {
+      const id = await accepted();
+      const withoutPayments = await apiKeyClient({
+        reservations: "write",
+        products: "none",
+        customers: "read",
+        categories: "none",
+        payments: "none",
+        analytics: "none",
+        settings: "none",
+      });
+      assert.equal(
+        await codeOf(
+          withoutPayments.createSigningLink({ id, documentType: "departure_inspection" }),
+        ),
+        "PERMISSION_DENIED",
+      );
+    });
   });
 
   test("a report changed while the page was open refuses the signature with DOCUMENT_STALE", async () => {

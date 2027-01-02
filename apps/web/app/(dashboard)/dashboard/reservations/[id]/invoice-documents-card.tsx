@@ -149,7 +149,7 @@ export const InvoiceDocumentRow = ({
       </span>
       <span
         className={cn(
-          "ms-auto flex items-center gap-xs",
+          "ms-auto flex items-center justify-end gap-xs",
           german ? "flex-wrap gap-y-l" : "shrink-0",
         )}
       >

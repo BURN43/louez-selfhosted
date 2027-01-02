@@ -2892,7 +2892,8 @@
           "signedWith": "{date} 已签署 · {method}",
           "invoices": "发票和贷记单（{count}）",
           "paidNothingInvoiced": "已付 {amount}，尚未开票",
-          "open": "打开",
+          "show": "显示",
+          "hide": "隐藏",
           "inspection": "检查",
           "inspectionDetail": "出租：{departure} · 归还：{return}",
           "inspectionStarted": "已开始",
@@ -4000,7 +4001,16 @@
             "confirm": "再次退款 {amount}"
           }
         },
-        "unpaidWarning": "此预订仍有 {formattedAmount} 待收取"
+        "unpaidWarning": "此预订仍有 {formattedAmount} 待收取",
+        "collect": {
+          "title": "收取 {amount}",
+          "description": "将分别记录两笔付款：租金和押金。",
+          "total": "合计",
+          "method": "客户如何付款？",
+          "received": "已收到",
+          "separately": "分开或部分收取",
+          "done": "租金和押金已收到"
+        }
       },
       "requestPaymentModal": {
         "title": "请求付款",
@@ -4283,6 +4293,119 @@
         "nothingToday": "今天没有安排。",
         "nothingAhead": "今天起没有安排。"
       },
+      "incident": {
+        "report": "报告问题",
+        "back": "返回预订",
+        "what": "发生了什么？",
+        "titles": {
+          "theft": "报告失窃",
+          "loss": "报告丢失",
+          "defect": "报告故障",
+          "accident": "报告事故"
+        },
+        "kinds": {
+          "theft": "失窃",
+          "loss": "丢失",
+          "defect": "故障",
+          "accident": "事故或损坏"
+        },
+        "kindHints": {
+          "theft": "物品被盗",
+          "loss": "物品或其中一部分不见了",
+          "defect": "有东西无法使用或坏了",
+          "accident": "租用期间发生事故或损坏"
+        },
+        "item": "哪件物品？",
+        "pickItem": "请选择物品",
+        "details": "详细信息",
+        "noticedDay": "发现日期",
+        "day": "发生日期",
+        "time": "时间",
+        "pickTime": "请填写日期和时间",
+        "place": "地点",
+        "extent": "缺少什么？",
+        "extents": {
+          "whole": "整件物品",
+          "part": "部件或配件"
+        },
+        "usability": "还能使用吗？",
+        "usabilities": {
+          "usable": "是",
+          "limited": "只能部分使用",
+          "unusable": "否"
+        },
+        "descriptions": {
+          "theft": "目前了解到什么？",
+          "loss": "目前了解到什么？",
+          "defect": "什么无法使用？",
+          "accident": "发生了什么？"
+        },
+        "describe": "请简单描述",
+        "missing": "还缺少一些信息",
+        "othersInvolved": "其他相关人员",
+        "othersHint": "姓名、电话、车牌号、证人",
+        "police": "警方",
+        "policeReference": "案件编号",
+        "policeStation": "派出所",
+        "addLater": "您可以稍后补充。",
+        "photos": "照片",
+        "offer": "物品",
+        "block": "停用物品",
+        "blockUnit": "从现在起无法再预订",
+        "blockStock": "库存减少 1，直到您恢复使用",
+        "laterBookings": "{count, plural, other {影响之后的 # 个预订}}",
+        "rent": "租金",
+        "rentDecisions": {
+          "ended": "此后不收租金",
+          "reduced": "减少租金",
+          "unchanged": "租金不变",
+          "open": "尚未决定"
+        },
+        "rentReduction": "退还客户的金额",
+        "rentNote": "根据合同给出的建议。此处不会付款。",
+        "rentBack": "退还 {amount}",
+        "deposit": "押金 {amount}",
+        "depositTitle": "押金",
+        "depositDecisions": {
+          "held": "保留至问题解决",
+          "unchanged": "按约定"
+        },
+        "depositHints": {
+          "held": "在归还记录中结算",
+          "unchanged": "归还时退还"
+        },
+        "save": "保存问题",
+        "saved": "问题已保存",
+        "reported": {
+          "theft": "已报告失窃",
+          "loss": "已报告丢失",
+          "defect": "已报告故障",
+          "accident": "已报告事故或损坏"
+        },
+        "stillMissing": "尚缺",
+        "complete": "补充",
+        "change": "更改",
+        "blockedSince": "自 {date} 起停用",
+        "released": "已恢复使用",
+        "release": "恢复使用",
+        "close": "结案",
+        "closedOn": "已于 {date} 结案",
+        "stillBlocked": "物品仍停用",
+        "reopen": "重新打开",
+        "reportTitle": "报告：{kind}",
+        "bookingNumber": "预订编号 {number}",
+        "createdOn": "创建于 {date}",
+        "customer": "客户",
+        "landlord": "出租方",
+        "itemTitle": "租赁物品",
+        "handedOver": "交付于 {date}",
+        "stateAtPickup": "取货时的状况",
+        "state": "状况",
+        "rentAndDeposit": "租金和押金",
+        "toAdd": "待补充",
+        "reportNote": "以上信息反映今天的情况，不代表承认责任。",
+        "signHere": "地点、日期、签名"
+      },
       "extraKm": {
         "title": "超出里程",
         "terms": "套餐：含 {km} 公里，之后每公里 {price}。",
@@ -4323,6 +4446,7 @@
           "invoice": "发票",
           "credit_note": "贷项通知单",
           "deposit_statement": "押金结算单",
+          "incident_report": "损坏报告",
           "supplement": "补收费用",
           "correction": "发票更正",
           "cancellation": "冲销发票"
@@ -7059,8 +7183,12 @@
           "tally": {
             "ok": "{count, plural, other {# 件正常}}",
             "wear": "{count} 件有磨损",
-            "damage": "{count} 件有损坏"
-          }
+            "damage": "{count} 件有损坏",
+            "open": "{count, plural, other {# 项未勾选}}",
+            "defects": "{count, plural, other {# 处缺陷}}",
+            "unsafe": "{count} 处不安全 / 不可使用"
+          },
+          "tickHint": "请勾选正常的项目。"
         },
         "conditions": {
           "excellent": "优秀",
@@ -7091,7 +7219,11 @@
           "name": "签字人姓名",
           "skip": "跳过",
           "skipDescription": "检查结果将被保存，无需签名",
-          "signedAt": "签署时间：{date}"
+          "signedAt": "签署时间：{date}",
+          "staffTitle": "您的签名",
+          "staffHint": "客户在您之后签名。",
+          "staffPlaceholder": "请在此签名",
+          "staffMissing": "缺少您的签名"
         },
         "summary": {
           "totalItems": "设备",
@@ -7160,7 +7292,153 @@
           "startInspection": "开始检查"
         },
         "modeSectionDescription": "确认客户已取走或归还设备时会发生什么。",
-        "contentSection": "照片、签名和报告"
+        "contentSection": "照片、签名和报告",
+        "points": {
+          "clean": "干净",
+          "required": "请填写",
+          "atPickup": "取货时：{value}",
+          "missing": "{count, plural, other {还有 # 项检查未完成}}",
+          "yes": "是",
+          "lastReading": "上次读数：{value}",
+          "belowLast": "低于上次读数，请检查。",
+          "asDefect": "将“{name}”记为缺陷",
+          "allInOrder": "全部正常",
+          "open": {
+            "title": "尚有未勾选的项目",
+            "description": "报告中将记录为：",
+            "no": "否",
+            "empty": "未填写",
+            "back": "返回",
+            "finish": "仍然完成"
+          }
+        },
+        "deposit": {
+          "title": "结算押金",
+          "description": "客户可以在记录中看到原因和金额。",
+          "collected": "已收押金",
+          "agreed": "约定押金，尚未登记为已付",
+          "cleaning": "清洁",
+          "fromContract": "来自合同",
+          "estimate": "预计费用",
+          "reason": "原因",
+          "amountOf": "{reason}的金额",
+          "add": "其他扣款",
+          "refund": "退还给 {name}",
+          "owed": "{name} 还需支付",
+          "noPayment": "此处不会付款。请在预订中登记退款。",
+          "late": "逾期归还",
+          "lateDays": "按合同计 {count, plural, other {# 天}}（不足一天按一天计）。如需收费请勾选。",
+          "isDamage": "这是损坏赔偿（不含增值税）"
+        },
+        "checklist": {
+          "title": "每类设备都有自己的检查清单",
+          "description": "交付和归还时检查的内容。拖车与挖掘机的检查项不同。",
+          "scope": "适用于",
+          "allItems": "所有物品",
+          "empty": "还没有检查清单。请用模板创建。",
+          "add": "添加检查项",
+          "newPoint": "新检查项",
+          "editPoint": "编辑检查项",
+          "name": "需要检查什么？",
+          "type": "类型",
+          "unit": "单位",
+          "unitPlaceholder": "例如：件、小时、公里",
+          "when": "何时",
+          "isRequired": "必须填写",
+          "required": "必填",
+          "types": {
+            "checkbox": "勾选",
+            "number": "数字",
+            "text": "文本"
+          },
+          "sides": {
+            "both": "取货和归还",
+            "departure": "仅取货",
+            "return": "仅归还"
+          },
+          "sidesShort": {
+            "both": "两者",
+            "departure": "取货",
+            "return": "归还"
+          },
+          "templates": {
+            "trailer": "拖车",
+            "excavator": "挖掘机 / 工程机械",
+            "plate": "平板夯",
+            "cutter": "混凝土切割机",
+            "vehicle": "车辆",
+            "blank": "空白"
+          },
+          "points": {
+            "pieces": "件",
+            "spareWheel": "备胎",
+            "registration": "车辆行驶证",
+            "licence": "已查看驾驶证",
+            "hours": "运行小时数",
+            "keys": "钥匙",
+            "fuel": "油箱已满",
+            "lights": "灯光正常",
+            "tires": "轮胎完好",
+            "coupling": "连接器和安全索完好",
+            "jockeyWheel": "支撑轮完好",
+            "tarp": "篷布和车厢无损坏",
+            "lock": "锁和钥匙齐全",
+            "fuelLevel": "油量",
+            "leaks": "机油和液压无泄漏",
+            "tracks": "履带或轮胎完好",
+            "attachments": "铲斗和附件",
+            "manual": "附有说明书",
+            "instruction": "已接受操作说明",
+            "oil": "机油液位正常",
+            "starts": "能启动并运转",
+            "plateIntact": "底板和手柄无损坏",
+            "mat": "附有橡胶垫",
+            "blade": "锯片无裂纹",
+            "guard": "防护罩牢固",
+            "water": "接水口不漏水",
+            "tools": "附有换片工具",
+            "odometer": "里程",
+            "bodywork": "车身和车窗无损坏",
+            "safetyKit": "三角牌、背心、急救箱齐全"
+          },
+          "create": "创建检查清单",
+          "edit": "编辑检查清单",
+          "pickTemplate": "选择模板。之后可以修改所有检查项。",
+          "listName": "清单名称",
+          "someItems": "特定物品",
+          "allHint": "这些检查项会加到每件物品上。",
+          "scopeHint": "类别或单个产品。产品自己的清单优先。",
+          "replaces": "这里已有检查清单，将被此清单替换。",
+          "pointCount": "{count, plural, other {# 项}}",
+          "moveUp": "上移“{name}”",
+          "moveDown": "下移“{name}”",
+          "confirmDelete": "确认删除",
+          "addPoint": "添加",
+          "applyPoint": "应用"
+        },
+        "defects": {
+          "existing": "已有缺陷",
+          "atPickup": "交付时已存在",
+          "newDamage": "新损坏",
+          "add": "添加缺陷",
+          "addDamage": "添加新损坏",
+          "none": "没有记录。",
+          "hint": "在您点击“已修复”之前，每次交付记录都会列出。",
+          "onProduct": "此商品的单件未分别管理：缺陷适用于整个商品。",
+          "what": "是什么问题？",
+          "placeholder": "例如：左侧有划痕",
+          "photo": "照片（可选）",
+          "openPhoto": "查看照片：{name}",
+          "unsafe": "不宜上路／不可使用",
+          "unsafeHint": "请在交付前修复缺陷或停用该设备。",
+          "fixed": "已修复",
+          "newHint": "归还完成后会保存为该设备的缺陷。",
+          "block": "停用设备",
+          "blocked": "设备已停用",
+          "blockedHint": "请为该预订分配另一件设备。",
+          "handOver": "仍然交付",
+          "pointNotOk": "{name}：否"
+        }
       },
       "payments": {
         "title": "付款方式",
@@ -8458,6 +8736,150 @@
         "daysHelp": "租赁标记为已归还后的自然日天数，1 至 {max} 天。从未扣款的银行卡预授权不计入：它会被释放，而不是退还。",
         "offHelp": "默认关闭。关闭后将隐藏跟进及其提醒，不会删除任何付款或历史记录。"
       },
+      "companyIdentity": {
+        "title": "公司",
+        "description": "这些信息只需在此填写。合同、交付记录、法律声明和商店都会使用。",
+        "edit": "打开公司信息",
+        "missing": "{count, plural, other {还缺 # 项信息}}",
+        "missingNames": {
+          "legalName": "公司名称",
+          "legalForm": "法律形式",
+          "ownerName": "业主或总经理",
+          "address": "地址",
+          "phone": "电话",
+          "email": "电子邮件",
+          "taxNumber": "税号（Steuernummer）"
+        },
+        "missingHints": {
+          "legalName": "未填写。会显示在合同和法律声明中。",
+          "legalForm": "未填写。会显示在合同和法律声明中。",
+          "ownerName": "未填写。如果是 GmbH 或 UG，请填写总经理。",
+          "address": "未填写。街道、邮编和城市会显示在合同和法律声明中。",
+          "phone": "未填写。会显示在合同和法律声明中。",
+          "email": "未填写。会显示在合同和法律声明中。",
+          "taxNumber": "未填写。发票需要此号码或增值税号（USt-IdNr.）。"
+        },
+        "name": {
+          "title": "名称",
+          "legalName": "公司名称",
+          "legalForm": "法律形式",
+          "choose": "请选择",
+          "owner": "业主",
+          "ownerHint": "如果是 GmbH 或 UG，请填写总经理"
+        },
+        "address": {
+          "title": "地址",
+          "street": "街道和门牌号",
+          "postalCode": "邮编",
+          "city": "城市",
+          "pickupHere": "客户在此取货",
+          "pickupHereHint": "关闭：使用单独的取货地址",
+          "pickup": "取货地址"
+        },
+        "contact": {
+          "title": "联系方式",
+          "phone": "电话",
+          "email": "电子邮件"
+        },
+        "tax": {
+          "title": "税务",
+          "smallBusiness": "小规模企业（Kleinunternehmer，§ 19 UStG）",
+          "smallBusinessHint": "开启：价格不含增值税，合同中会有说明。您可以在“税费”中更改税率。",
+          "taxNumber": "税号（Steuernummer）",
+          "vatNumber": "增值税号（USt-IdNr.，如有）"
+        },
+        "register": {
+          "title": "商业登记册（Handelsregister）",
+          "description": "仅在公司已登记时填写",
+          "court": "登记法院",
+          "number": "登记号"
+        },
+        "usedIn": {
+          "title": "信息显示在哪里",
+          "contract": "租赁合同",
+          "inspection": "交付和归还记录",
+          "legalNotice": "法律声明（Impressum）",
+          "missing": "缺少：{fields}",
+          "done": "已填完整"
+        },
+        "region": {
+          "title": "国家、时区和货币"
+        }
+      },
+      "rentalContract": {
+        "title": "租赁合同",
+        "description": "您的租赁合同和商店中的条款",
+        "edit": "打开租赁合同",
+        "shopNote": "这些条款来自您的租赁合同，只能在那里更改。",
+        "companyMissing": "合同还缺少公司信息",
+        "activeNote": "更改适用于新预订。现有合同保持不变。",
+        "inactiveNote": "您的合同尚未使用这些文本。请先检查，然后启用。",
+        "legalReview": "这些文本是草稿。使用前请让律师审核。",
+        "activate": "启用文本",
+        "preview": "预览",
+        "notSet": "尚未设置",
+        "missingValue": "缺少：{name}。此段落不会打印。",
+        "unknownName": "未知的值 {name}",
+        "printSection": "打印“{title}”",
+        "resetAll": "将所有文本恢复为默认",
+        "units": {
+          "years": "岁",
+          "hoursBefore": "小时前",
+          "dailyPrices": "日租价"
+        },
+        "values": {
+          "title": "数值",
+          "description": "会自动填入文本。",
+          "cleaningFee": "清洁",
+          "minimumAge": "最低年龄",
+          "lateReturnDays": "逾期归还，不足一天按一天计算",
+          "freeCancellationHours": "免费取消截止时间",
+          "lateCancellationDays": "此后收费",
+          "ownExpenses": "故障时客户可自行支出上限",
+          "excess": "每次损坏的自付额",
+          "abroad": "出境使用",
+          "shared": "取消期限同样适用于预订规则。",
+          "insuranceScope": "保险包含什么？"
+        },
+        "abroad": {
+          "forbidden": "不允许",
+          "on_request": "需咨询",
+          "allowed": "允许"
+        },
+        "sections": {
+          "title": "章节",
+          "description": "点按即可编辑。使用开关可将章节从合同中移除。"
+        },
+        "additions": {
+          "title": "按类别的附加条款",
+          "description": "仅在租用此类物品时才会出现在合同中。",
+          "onlyFor": "仅适用于类别 {category}",
+          "noCategory": "请选择类别，否则附加条款不会打印"
+        },
+        "editor": {
+          "title": "编辑章节",
+          "heading": "标题",
+          "text": "文本",
+          "textHint": "空一行表示新段落。行首输入“- ”表示列表。",
+          "category": "类别",
+          "chooseCategory": "选择类别",
+          "categoryHint": "仅在租用此类别的物品时，附加条款才会出现在合同中。",
+          "unknown": "合同无法识别这些值：{names}。它们将按原样打印。",
+          "insert": "插入数值",
+          "reset": "重置",
+          "apply": "应用"
+        },
+        "insured": "物品已投保",
+        "insuranceScopePlaceholder": "例如：盗窃和火灾",
+        "insurance": {
+          "open": "尚未说明",
+          "openHint": "合同中没有关于保险的说明。您可以随时在此补充。",
+          "no": "否",
+          "noHint": "合同写明设备损坏不由您投保。",
+          "yes": "是",
+          "yesHint": "合同中会写明出租方有保险，不作其他承诺。"
+        }
+      },
       "extras": {
         "title": "附加项目",
         "description": "客户可以为租赁添加的内容：里程套餐、保险、第二驾驶员、捆绑带。",
@@ -8507,7 +8929,9 @@
           "driver": "额外驾驶员",
           "straps": "捆绑带",
           "blank": "自定义项目"
-        }
+        },
+        "insuranceOpen": "在合同中说明设备是否投保后，将显示保险模板。",
+        "insuranceOpenLink": "在合同中说明"
       },
       "emailDelivery": {
         "title": "邮件发送",
@@ -9712,7 +10136,8 @@
       "title": {
         "contract": "请客户签署合同",
         "departure_inspection": "请客户签署出发报告",
-        "return_inspection": "请客户签署归还报告"
+        "return_inspection": "请客户签署归还报告",
+        "contract_and_report": "请客户签署合同和出发报告"
       },
       "helpLabel": "使用说明",
       "help": "建议让客户用自己的手机扫描二维码，或在未登录的平板上打开链接。您也可以在此设备上打开后交给客户：页面只显示此文件，绝不显示您的会话。链接仅可使用一次，15 分钟后过期。",
@@ -9879,12 +10304,17 @@
         "useDeposit": "从押金中抵扣（仍持有：{amount}）",
         "incomplete": "请填写每个项目的说明、数量和价格。",
         "success": "已开具补收费用 {number}",
-        "error": "无法创建补收费用。"
+        "error": "无法创建补收费用。",
+        "fromReport": "取自归还记录。移除的项目不会收费。"
       },
       "deposit": {
         "title": "押金结算单",
         "open": "仍需退还：{amount}",
         "settled": "已全部结清"
+      },
+      "unbilled": {
+        "title": "归还记录中尚未开票：{amount}",
+        "invoiceFirst": "先开具发票"
       }
     }
   },
@@ -11413,7 +11843,11 @@
         "email": "电子邮件",
         "phone": "电话",
         "address": "地址",
-        "metaDescription": "{name} 的法律声明：网站发布者、主机和联系方式。"
+        "metaDescription": "{name} 的法律声明：网站发布者、主机和联系方式。",
+        "owner": "业主",
+        "representedBy": "代表人",
+        "register": "登记册",
+        "vatNumber": "增值税识别号（USt-IdNr.）"
       },
       "hosting": {
         "title": "托管",
@@ -12051,7 +12485,11 @@
     "parties": {
       "landlord": "出租方",
       "customer": "客户",
-      "contact": "联系方式"
+      "contact": "联系方式",
+      "owner": "业主：{name}",
+      "representedBy": "代表人：{name}",
+      "vatNumber": "增值税号（USt-IdNr.）：{number}",
+      "taxNumber": "税号（Steuernummer）：{number}"
     },
     "period": {
       "start": "开始",
@@ -12067,7 +12505,11 @@
       "unitPrice": "单价",
       "total": "总计",
       "unitIdentifiers": "标识符：{identifiers}",
-      "insured": "包含破损/盗窃保险"
+      "insured": "包含破损/盗窃保险",
+      "assetNumber": "物品编号",
+      "mileageIncluded": "含 {km} 公里",
+      "mileageExtra": "超出部分每公里 {price}",
+      "mileageUnlimited": "不限公里数"
     },
     "totals": {
       "subtotalHT": "小计（不含增值税）",
@@ -12084,7 +12526,8 @@
       "includedHT": "其中不含增值税",
       "includedTax": "其中增值税 ({rate}%)",
       "includedTaxNoRate": "其中增值税",
-      "deposit": "押金"
+      "deposit": "押金",
+      "smallBusiness": "根据德国增值税法（UStG）第 19 条（§ 19），不收取增值税。"
     },
     "paymentTypes": {
       "rental": "出租",
@@ -12123,7 +12566,8 @@
       "onLink": "电子签署",
       "signerLabel": "签署人：",
       "signedOnLabel": "签署时间：",
-      "validatedOnLabel": "确认时间："
+      "validatedOnLabel": "确认时间：",
+      "termsIntro": "出租方和客户按以下租赁条款签订本合同。"
     },
     "conditions": {
       "condition1": "租用的设备运转良好",
@@ -12133,15 +12577,14 @@
     },
     "legal": {
       "text1": "该文件作为租赁合同和发票。它证明双方就在上述条件下租赁上述设备达成一致。",
-      "text2": "如果逾期付款，将按现行法定费率收取逾期付款罚款。恢复费用固定补偿：40 欧元。",
-      "companyInfo": "{name} - SIRET {siret}",
-      "tvaApplicable": "增值税 {tva}",
-      "tvaNotApplicable": "增值税不适用，艺术。 293 B 的 CGI"
+      "text2": "如果逾期付款，将按现行法定费率收取逾期付款罚款。恢复费用固定补偿：40 欧元。"
     },
     "footer": {
       "poweredBy": "技术支持 Louez.io",
-      "generatedOn": "{date} 上生成的文档"
-    }
+      "generatedOn": "{date} 上生成的文档",
+      "page": "第 {page} 页，共 {total} 页"
+    },
+    "previewWatermark": "样本"
   },
   "validation": {
     "required": "该字段为必填项",
@@ -12348,6 +12791,7 @@
     "invalidAmount": "金额无效",
     "amountExceedsDeposit": "金额超过收取押金",
     "amountExceedsDue": "金额超过剩余应付金额",
+    "amountsChanged": "应付金额已变更，请重新核对。",
     "paymentNotFound": "该付款已不存在。请刷新页面。",
     "amountTooPrecise": "该金额的小数位数超过了其货币允许的位数。",
     "currencyNotSupportedForPayments": "无法记录此货币的付款：Louez 不支持三位小数的货币。",
@@ -13168,7 +13612,8 @@
     "documents": {
       "contract": "租赁合同",
       "departure_inspection": "出发检查报告",
-      "return_inspection": "归还检查报告"
+      "return_inspection": "归还检查报告",
+      "contract_and_report": "租赁合同和出发报告"
     },
     "reservation": "预订 #{number}",
     "helpLabel": "帮助",
@@ -13197,7 +13642,8 @@
     "clear": "清除",
     "accept": {
       "contract": "我已阅读合同及租赁条款，并予以接受。",
-      "inspection": "我确认本报告所述的状况。"
+      "inspection": "我确认本报告所述的状况。",
+      "contract_and_report": "我已阅读租赁合同及其条款并予以接受。我确认出发报告所述的状况。"
     },
     "submit": "签署",
     "failed": "签名未能保存，请重试。",
@@ -13220,7 +13666,18 @@
     "unavailable": {
       "title": "文件不可用",
       "description": "目前无法显示。请向店铺索取新链接。"
-    }
+    },
+    "notClean": "不干净",
+    "refund": "退还给您",
+    "owed": "尚需支付",
+    "objection": {
+      "label": "我不同意其中一项记录。",
+      "reason": "哪里不对？"
+    },
+    "presentAtHandover": "交付时已存在",
+    "newDamage": "新损坏",
+    "unsafe": "不宜上路／不可使用",
+    "bothHint": "您的签名对两份文件均有效。"
   },
   "partnerSpace": {
     "metaTitle": "合作伙伴专区",

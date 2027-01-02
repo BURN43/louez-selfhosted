@@ -32,7 +32,26 @@
     "condition": "Stato",
     "photos": "Foto",
     "notes": "Note",
-    "photoUnavailable": "Foto non disponibile"
+    "photoUnavailable": "Foto non disponibile",
+    "point": "Controllo",
+    "departure": "Ritiro",
+    "return": "Riconsegna",
+    "cleanliness": "Pulizia",
+    "clean": "pulito",
+    "notClean": "non pulito",
+    "yes": "sì",
+    "no": "no",
+    "presentAtHandover": "Già presenti alla consegna",
+    "newDamage": "Nuovo danno",
+    "unsafe": "non idoneo alla circolazione / non utilizzabile"
+  },
+  "settlement": {
+    "title": "Cauzione",
+    "collected": "Cauzione ricevuta",
+    "agreed": "Cauzione concordata",
+    "refund": "Da restituire al cliente",
+    "owed": "Ancora da pagare dal cliente",
+    "proof": "Il cliente può dimostrare che non c'è stato alcun danno o che il danno è minore."
   },
   "signature": {
     "customerSignature": "Firma del cliente",
@@ -40,7 +59,9 @@
     "ipAddress": "Indirizzo IP",
     "notSigned": "Non firmato",
     "signer": "Firmatario",
-    "signedVersionMissing": "Versione firmata non conservata: verbale riprodotto dallo stato attuale."
+    "signedVersionMissing": "Versione firmata non conservata: verbale riprodotto dallo stato attuale.",
+    "staffSignature": "Firma del noleggiatore",
+    "objection": "Obiezioni del cliente"
   },
   "footer": {
     "poweredBy": "Generato da Louez.io",

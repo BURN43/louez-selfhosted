@@ -18,6 +18,7 @@ import { storeProcedure } from "../../platform/procedures";
 import { hidesTestReservation } from "../../platform/test-reservation-visibility";
 import { pdfBase64Of, readSignedDocumentFile } from "../../services/signed-documents";
 import {
+  contractBesideReport,
   createSigningLink as createLink,
   getSigningLink as getLink,
   revokeSigningLink as revokeLink,
@@ -89,6 +90,12 @@ export const createSigningLink = storeProcedure
   .output(createSigningLinkOutput)
   .handler(async ({ context, input }) => {
     await refuseUnreadable(context, input.id, input.documentType);
+    if (
+      !mayRead(context, "payments") &&
+      (await contractBesideReport({ reservationId: input.id, documentType: input.documentType }))
+    ) {
+      throw platformErrors.permissionDenied("payments:read");
+    }
     const documents = context.ports.signedDocuments;
     if (!documents) {
       throw apiError("INTERNAL_SERVER_ERROR", "NOT_AVAILABLE_TO_THIS_AGENT", {
@@ -99,7 +106,10 @@ export const createSigningLink = storeProcedure
       {
         storeId: context.actor.storeId,
         userId: context.actor.credential.userId,
-        storeLocale: context.store.settings?.locale,
+        storeLocale:
+          context.store.settings?.locale ??
+          // A store in Germany that chose no language writes German contracts.
+          (context.store.settings?.country === "DE" ? "de" : null),
         urls: context.ports.urls,
         documents,
       },

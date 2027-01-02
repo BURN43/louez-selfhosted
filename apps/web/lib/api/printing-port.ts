@@ -8,6 +8,7 @@ import { getLabelsById } from "@/app/(dashboard)/dashboard/products/units/querie
 import { isLocale } from "@/lib/i18n/format-locale";
 import { generateContract } from "@/lib/pdf/generate";
 import { renderGermanDepositStatement } from "@/lib/invoicing/german-service";
+import { renderIncidentReportPdf } from "@/lib/pdf/generate-incident";
 import { getInspectionReportPdf } from "@/lib/pdf/generate-inspection";
 import { renderLabelsPdf, renderTestPdf, testLineLength } from "@/lib/pdf/print-documents";
 import { storedPdfBuffer } from "@/lib/pdf/util.stored-pdf";
@@ -70,8 +71,8 @@ const PDF_OF: Record<PrintDocumentType, PdfOf> = {
   },
   handover_protocol: inspectionPdf("departure"),
   return_protocol: inspectionPdf("return"),
-  // No such document yet.
-  incident_report: async () => null,
+  incident_report: async ({ storeId, ids: [id] }) =>
+    (await renderIncidentReportPdf(storeId, id, await requestLocale()))?.buffer ?? null,
 };
 
 export const printingPort: PrintingPort = {

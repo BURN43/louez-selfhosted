@@ -148,7 +148,13 @@ export const ReservationPhoneHeader = ({
 };
 
 /** What goes out: the photo is how the team knows the machine. */
-const Items = ({ note }: { note: ReactNode }) => {
+const Items = ({
+  note,
+  onAssignUnits,
+}: {
+  note: ReactNode;
+  onAssignUnits?: (itemId: string) => void;
+}) => {
   const t = useTranslations("dashboard.reservations");
   const { reservation } = useReservationPage();
   const items = (Array.isArray(reservation.items) ? reservation.items : []) as any[];
@@ -178,6 +184,22 @@ const Items = ({ note }: { note: ReactNode }) => {
                 <p className="text-body-m text-muted-foreground">
                   {t("phone.pieces", { count: item.quantity })}
                 </p>
+              ) : null}
+              {item.assignedUnits?.length ? (
+                <p className="text-body-m text-muted-foreground">
+                  {item.assignedUnits
+                    .map((unit: { identifierSnapshot?: string | null }) => unit.identifierSnapshot)
+                    .filter(Boolean)
+                    .join(" · ")}
+                </p>
+              ) : onAssignUnits && item.product?.trackUnits ? (
+                <Button
+                  variant="link"
+                  className="h-11 px-0 text-left text-body-m whitespace-normal"
+                  onClick={() => onAssignUnits(item.id)}
+                >
+                  {t("unitAssignment.assignUnits")}
+                </Button>
               ) : null}
               {single ? note : null}
             </div>
@@ -424,16 +446,20 @@ const LinkRow = ({
  */
 export const ReservationPhoneView = ({
   onChangeReturn,
+  onAssignUnits,
   detailsOpen,
   onDetailsOpenChange,
 }: {
   /** The booking can still be edited: its return date is one tap away. */
   onChangeReturn?: () => void;
+  /** Opens the line whose units are still to pick. */
+  onAssignUnits?: (itemId: string) => void;
   detailsOpen: boolean;
   onDetailsOpenChange: (open: boolean) => void;
 }) => {
   const t = useTranslations("dashboard.reservations");
-  const { reservation, model, figures, format, settled, openLedger } = useReservationPage();
+  const { reservation, model, figures, format, settled, openLedger, collectBoth } =
+    useReservationPage();
   const status: string = reservation.status;
   const unanswered = status === "pending" || status === "quote";
   const points = phonePoints({ status, model, figures, format, settled });
@@ -470,6 +496,7 @@ export const ReservationPhoneView = ({
         ) : null}
         <TestBadge reservationId={reservation.id} />
         <Items
+          onAssignUnits={status === "confirmed" ? onAssignUnits : undefined}
           note={
             unanswered && model.quietNote ? (
               <p className="mt-xs flex items-center gap-s text-body-m font-semibold">
@@ -519,6 +546,15 @@ export const ReservationPhoneView = ({
               <h2 data-phone-title className={cn("mb-m text-body-xl", unanswered && "mt-l")}>
                 {heading}
               </h2>
+            ) : null}
+            {collectBoth ? (
+              <Button
+                className={cn("mb-l w-full tabular-nums", PHONE_BUTTON_SHAPE, PHONE_MAIN_BUTTON)}
+                data-attr="reservation-detail.phone-collect"
+                onClick={collectBoth.open}
+              >
+                {t("payment.collect.title", { amount: format.money(collectBoth.amount) })}
+              </Button>
             ) : null}
             <ul>
               {points.map((point) => (

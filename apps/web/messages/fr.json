@@ -2892,7 +2892,8 @@
           "signedWith": "Signé {date} · {method}",
           "invoices": "Factures et avoirs ({count})",
           "paidNothingInvoiced": "{amount} payés, rien de facturé",
-          "open": "Ouvrir",
+          "show": "Afficher",
+          "hide": "Masquer",
           "inspection": "État des lieux",
           "inspectionDetail": "Départ : {departure} · retour : {return}",
           "inspectionStarted": "commencé",
@@ -4018,7 +4019,16 @@
             "confirm": "Rembourser à nouveau {amount}"
           }
         },
-        "unpaidWarning": "Il reste {formattedAmount} à encaisser sur cette réservation"
+        "unpaidWarning": "Il reste {formattedAmount} à encaisser sur cette réservation",
+        "collect": {
+          "title": "Encaisser {amount}",
+          "description": "Deux paiements distincts sont enregistrés : la location et la caution.",
+          "total": "Ensemble",
+          "method": "Comment le client paie-t-il ?",
+          "received": "Reçu",
+          "separately": "Séparément ou en partie",
+          "done": "Location et caution reçues"
+        }
       },
       "requestPaymentModal": {
         "title": "Demander un paiement",
@@ -4283,6 +4293,119 @@
         "nothingToday": "Rien aujourd’hui.",
         "nothingAhead": "Rien à partir d’aujourd’hui."
       },
+      "incident": {
+        "report": "Signaler un problème",
+        "back": "Retour à la réservation",
+        "what": "Que s'est-il passé ?",
+        "titles": {
+          "theft": "Signaler un vol",
+          "loss": "Signaler une perte",
+          "defect": "Signaler un défaut",
+          "accident": "Signaler un accident"
+        },
+        "kinds": {
+          "theft": "Vol",
+          "loss": "Perte",
+          "defect": "Défaut",
+          "accident": "Accident ou dommage"
+        },
+        "kindHints": {
+          "theft": "L'article a été volé",
+          "loss": "L'article ou une partie a disparu",
+          "defect": "Quelque chose ne marche pas ou est cassé",
+          "accident": "Accident ou dommage pendant la location"
+        },
+        "item": "Quel article ?",
+        "pickItem": "Veuillez choisir un article",
+        "details": "Détails",
+        "noticedDay": "Constaté le",
+        "day": "Survenu le",
+        "time": "Heure",
+        "pickTime": "Veuillez indiquer le jour et l'heure",
+        "place": "Lieu",
+        "extent": "Que manque-t-il ?",
+        "extents": {
+          "whole": "L'article entier",
+          "part": "Une partie ou un accessoire"
+        },
+        "usability": "Est-il encore utilisable ?",
+        "usabilities": {
+          "usable": "Oui",
+          "limited": "En partie seulement",
+          "unusable": "Non"
+        },
+        "descriptions": {
+          "theft": "Que sait-on ?",
+          "loss": "Que sait-on ?",
+          "defect": "Qu'est-ce qui ne marche pas ?",
+          "accident": "Que s'est-il passé ?"
+        },
+        "describe": "Veuillez décrire brièvement",
+        "missing": "Il manque des informations",
+        "othersInvolved": "Autres personnes impliquées",
+        "othersHint": "Nom, téléphone, plaque d'immatriculation, témoins",
+        "police": "Police",
+        "policeReference": "Numéro de dossier",
+        "policeStation": "Commissariat",
+        "addLater": "Vous pouvez l'ajouter plus tard.",
+        "photos": "Photos",
+        "offer": "Article",
+        "block": "Bloquer l'article",
+        "blockUnit": "Il n'est plus réservable dès maintenant",
+        "blockStock": "Le stock baisse de 1 jusqu'à ce que vous le débloquiez",
+        "laterBookings": "{count, plural, one {# réservation ultérieure concernée} other {# réservations ultérieures concernées}}",
+        "rent": "Loyer",
+        "rentDecisions": {
+          "ended": "Plus de loyer à partir de là",
+          "reduced": "Loyer réduit",
+          "unchanged": "Loyer inchangé",
+          "open": "À décider"
+        },
+        "rentReduction": "Montant à rendre au client",
+        "rentNote": "Proposition selon le contrat. Aucun versement n'est fait ici.",
+        "rentBack": "{amount} à rendre",
+        "deposit": "Caution {amount}",
+        "depositTitle": "Caution",
+        "depositDecisions": {
+          "held": "conservée jusqu'à clarification",
+          "unchanged": "comme convenu"
+        },
+        "depositHints": {
+          "held": "Le décompte se fait dans l'état des lieux de retour",
+          "unchanged": "Rendue au retour"
+        },
+        "save": "Enregistrer le problème",
+        "saved": "Problème enregistré",
+        "reported": {
+          "theft": "Vol signalé",
+          "loss": "Perte signalée",
+          "defect": "Défaut signalé",
+          "accident": "Accident ou dommage signalé"
+        },
+        "stillMissing": "manque encore",
+        "complete": "Compléter",
+        "change": "Modifier",
+        "blockedSince": "bloqué depuis le {date}",
+        "released": "de nouveau disponible",
+        "release": "Débloquer",
+        "close": "Clôturer",
+        "closedOn": "clôturé le {date}",
+        "stillBlocked": "article encore bloqué",
+        "reopen": "Rouvrir",
+        "reportTitle": "Rapport : {kind}",
+        "bookingNumber": "Réservation n° {number}",
+        "createdOn": "Créé le {date}",
+        "customer": "Client",
+        "landlord": "Loueur",
+        "itemTitle": "Article loué",
+        "handedOver": "Remis le {date}",
+        "stateAtPickup": "État au départ",
+        "state": "État",
+        "rentAndDeposit": "Loyer et caution",
+        "toAdd": "à compléter",
+        "reportNote": "Ces informations reflètent la situation à ce jour. Elles ne valent pas reconnaissance de responsabilité.",
+        "signHere": "Lieu, date, signature"
+      },
       "extraKm": {
         "title": "Kilomètres supplémentaires",
         "terms": "Forfait : {km} km inclus, puis {price} par km.",
@@ -4323,6 +4446,7 @@
           "invoice": "Facture",
           "credit_note": "Avoir",
           "deposit_statement": "Décompte de caution",
+          "incident_report": "Rapport de dommage",
           "supplement": "Facturation complémentaire",
           "correction": "Correction de facture",
           "cancellation": "Facture d'annulation"
@@ -7060,8 +7184,12 @@
           "tally": {
             "ok": "{count, plural, one {# article OK} other {# articles OK}}",
             "wear": "{count} avec usure",
-            "damage": "{count} avec dommage"
-          }
+            "damage": "{count} avec dommage",
+            "open": "{count, plural, one {# point ouvert} other {# points ouverts}}",
+            "defects": "{count, plural, one {# défaut} other {# défauts}}",
+            "unsafe": "{count} non sûr / inutilisable"
+          },
+          "tickHint": "Cochez ce qui est en ordre."
         },
         "conditions": {
           "excellent": "Excellent",
@@ -7092,7 +7220,11 @@
           "name": "Nom du signataire",
           "skip": "Passer",
           "skipDescription": "L'état des lieux sera enregistré sans signature",
-          "signedAt": "Signé le {date}"
+          "signedAt": "Signé le {date}",
+          "staffTitle": "Votre signature",
+          "staffHint": "Le client signe après vous.",
+          "staffPlaceholder": "Signez ici",
+          "staffMissing": "Votre signature manque"
         },
         "summary": {
           "totalItems": "Équipements",
@@ -7161,7 +7293,153 @@
           "startInspection": "Commencer l'état des lieux"
         },
         "modeSectionDescription": "Ce qui se passe quand vous confirmez qu'un client a retiré ou rendu le matériel.",
-        "contentSection": "Photos, signature et rapport"
+        "contentSection": "Photos, signature et rapport",
+        "points": {
+          "clean": "Propre",
+          "required": "Veuillez remplir",
+          "atPickup": "Au départ : {value}",
+          "missing": "{count, plural, one {# point reste à vérifier} other {# points restent à vérifier}}",
+          "yes": "oui",
+          "lastReading": "Dernier relevé : {value}",
+          "belowLast": "Inférieur au dernier relevé. Merci de vérifier.",
+          "asDefect": "Noter « {name} » comme défaut",
+          "allInOrder": "Tout est en ordre",
+          "open": {
+            "title": "Tout n'est pas coché",
+            "description": "L'état des lieux indiquera :",
+            "no": "non",
+            "empty": "non renseigné",
+            "back": "Retour",
+            "finish": "Terminer ainsi"
+          }
+        },
+        "deposit": {
+          "title": "Faire le décompte de la caution",
+          "description": "Le client voit les motifs et les montants dans l'état des lieux.",
+          "collected": "Caution reçue",
+          "agreed": "Caution convenue, pas encore enregistrée comme payée",
+          "cleaning": "Nettoyage",
+          "fromContract": "Selon le contrat",
+          "estimate": "Coût estimé",
+          "reason": "Motif",
+          "amountOf": "Montant pour {reason}",
+          "add": "Autre déduction",
+          "refund": "À rendre à {name}",
+          "owed": "{name} doit encore payer",
+          "noPayment": "Aucun versement n'est fait ici. Enregistrez le remboursement dans la réservation.",
+          "late": "Retour tardif",
+          "lateDays": "{count, plural, one {# jour commencé} other {# jours commencés}} selon le contrat. Cochez si vous le facturez.",
+          "isDamage": "C'est un dommage (sans TVA)"
+        },
+        "checklist": {
+          "title": "Une check-list par type de matériel",
+          "description": "Ce que vous vérifiez au départ et au retour. Une remorque demande d'autres points qu'une pelle.",
+          "scope": "Concerne",
+          "allItems": "Tous les articles",
+          "empty": "Aucune check-list. Créez-en une à partir d’un modèle.",
+          "add": "Ajouter un point",
+          "newPoint": "Nouveau point",
+          "editPoint": "Modifier le point",
+          "name": "Que faut-il vérifier ?",
+          "type": "Type",
+          "unit": "Unité",
+          "unitPlaceholder": "p. ex. pièces, h, km",
+          "when": "Quand",
+          "isRequired": "Doit être rempli",
+          "required": "Obligatoire",
+          "types": {
+            "checkbox": "Case à cocher",
+            "number": "Nombre",
+            "text": "Texte"
+          },
+          "sides": {
+            "both": "Départ et retour",
+            "departure": "départ seulement",
+            "return": "retour seulement"
+          },
+          "sidesShort": {
+            "both": "Les deux",
+            "departure": "Départ",
+            "return": "Retour"
+          },
+          "templates": {
+            "trailer": "Remorque",
+            "excavator": "Pelle / engin de chantier",
+            "plate": "Plaque vibrante",
+            "cutter": "Découpeuse à béton",
+            "vehicle": "Véhicule",
+            "blank": "Vierge"
+          },
+          "points": {
+            "pieces": "pièces",
+            "spareWheel": "Roue de secours",
+            "registration": "Carte grise",
+            "licence": "Permis de conduire vu",
+            "hours": "Heures de fonctionnement",
+            "keys": "Clés",
+            "fuel": "Réservoir plein",
+            "lights": "Éclairage fonctionnel",
+            "tires": "Pneus en bon état",
+            "coupling": "Attelage et câble de sécurité en bon état",
+            "jockeyWheel": "Roue jockey en bon état",
+            "tarp": "Bâche et caisse intactes",
+            "lock": "Antivol et clés fournis",
+            "fuelLevel": "Niveau de carburant",
+            "leaks": "Aucune fuite d’huile ni hydraulique",
+            "tracks": "Chenilles ou pneus en bon état",
+            "attachments": "Godets et accessoires",
+            "manual": "Notice fournie",
+            "instruction": "Prise en main faite",
+            "oil": "Niveau d’huile correct",
+            "starts": "Démarre et tourne",
+            "plateIntact": "Plaque et poignée intactes",
+            "mat": "Tapis caoutchouc fourni",
+            "blade": "Disque sans fissure",
+            "guard": "Carter de protection bien fixé",
+            "water": "Raccord d’eau étanche",
+            "tools": "Outil de changement de disque fourni",
+            "odometer": "Kilométrage",
+            "bodywork": "Carrosserie et vitres intactes",
+            "safetyKit": "Triangle, gilet et trousse de secours présents"
+          },
+          "create": "Créer une check-list",
+          "edit": "Modifier la check-list",
+          "pickTemplate": "Choisissez un modèle. Tous les points restent modifiables.",
+          "listName": "Nom de la check-list",
+          "someItems": "Certains articles",
+          "allHint": "Ces points s’ajoutent à chaque article.",
+          "scopeHint": "Catégories ou produits. La liste d’un produit passe avant.",
+          "replaces": "Une check-list existe déjà. Celle-ci la remplace.",
+          "pointCount": "{count, plural, one {# point} other {# points}}",
+          "moveUp": "Monter « {name} »",
+          "moveDown": "Descendre « {name} »",
+          "confirmDelete": "Supprimer vraiment",
+          "addPoint": "Ajouter",
+          "applyPoint": "Appliquer"
+        },
+        "defects": {
+          "existing": "Défauts existants",
+          "atPickup": "Déjà présents au départ",
+          "newDamage": "Nouveau dommage",
+          "add": "Ajouter un défaut",
+          "addDamage": "Ajouter un nouveau dommage",
+          "none": "Aucun défaut noté.",
+          "hint": "Figure sur chaque état des lieux de départ jusqu’à ce que vous touchiez « Réparé ».",
+          "onProduct": "Les unités de cet article ne sont pas suivies une par une : le défaut vaut pour tout l’article.",
+          "what": "De quoi s’agit-il ?",
+          "placeholder": "Par exemple : rayure sur le côté gauche",
+          "photo": "Photo (facultative)",
+          "openPhoto": "Voir la photo : {name}",
+          "unsafe": "Impropre à la circulation / inutilisable",
+          "unsafeHint": "Réparez le défaut ou bloquez l’article avant qu’il ne parte.",
+          "fixed": "Réparé",
+          "newHint": "Enregistré comme défaut de l’article une fois le retour terminé.",
+          "block": "Bloquer l’article",
+          "blocked": "Article bloqué",
+          "blockedHint": "Attribuez une autre unité à la réservation.",
+          "handOver": "Remettre quand même",
+          "pointNotOk": "{name} : non"
+        }
       },
       "payments": {
         "title": "Paiements",
@@ -8458,6 +8736,150 @@
         "daysHelp": "Jours calendaires après le retour de la location, de 1 à {max}. Une empreinte bancaire jamais encaissée n'est pas comptée : elle est libérée, pas rendue.",
         "offHelp": "Désactivé par défaut. Le désactiver masque le suivi et ses alertes ; aucun paiement ni historique n'est supprimé."
       },
+      "companyIdentity": {
+        "title": "Entreprise",
+        "description": "Saisissez ces informations uniquement ici. Le contrat, l'état des lieux, les mentions légales et la boutique les reprennent.",
+        "edit": "Ouvrir l'entreprise",
+        "missing": "{count, plural, one {# information manque} other {# informations manquent}}",
+        "missingNames": {
+          "legalName": "Nom de l'entreprise",
+          "legalForm": "Forme juridique",
+          "ownerName": "Propriétaire ou gérant",
+          "address": "Adresse",
+          "phone": "Téléphone",
+          "email": "E-mail",
+          "taxNumber": "Numéro fiscal"
+        },
+        "missingHints": {
+          "legalName": "Manquant. Figure dans le contrat et les mentions légales.",
+          "legalForm": "Manquant. Figure dans le contrat et les mentions légales.",
+          "ownerName": "Manquant. Pour une GmbH ou une UG : le gérant.",
+          "address": "Manquant. La rue, le code postal et la ville figurent dans le contrat et les mentions légales.",
+          "phone": "Manquant. Figure dans le contrat et les mentions légales.",
+          "email": "Manquant. Figure dans le contrat et les mentions légales.",
+          "taxNumber": "Manquant. Les factures exigent ce numéro ou le numéro de TVA (USt-IdNr.)."
+        },
+        "name": {
+          "title": "Nom",
+          "legalName": "Nom de l'entreprise",
+          "legalForm": "Forme juridique",
+          "choose": "Veuillez choisir",
+          "owner": "Propriétaire",
+          "ownerHint": "Pour une GmbH ou une UG : le gérant"
+        },
+        "address": {
+          "title": "Adresse",
+          "street": "Rue et numéro",
+          "postalCode": "Code postal",
+          "city": "Ville",
+          "pickupHere": "Les clients viennent chercher ici",
+          "pickupHereHint": "Désactivé : une autre adresse de retrait",
+          "pickup": "Adresse de retrait"
+        },
+        "contact": {
+          "title": "Contact",
+          "phone": "Téléphone",
+          "email": "E-mail"
+        },
+        "tax": {
+          "title": "Fiscalité",
+          "smallBusiness": "Petite entreprise (Kleinunternehmer, § 19 UStG)",
+          "smallBusinessHint": "Activé : prix sans TVA, avec une mention dans le contrat. Le taux se modifie sous « Taxes ».",
+          "taxNumber": "Numéro fiscal",
+          "vatNumber": "Numéro de TVA (USt-IdNr., si vous en avez un)"
+        },
+        "register": {
+          "title": "Registre du commerce (Handelsregister)",
+          "description": "Seulement si l'entreprise est immatriculée",
+          "court": "Tribunal du registre",
+          "number": "Numéro d'immatriculation"
+        },
+        "usedIn": {
+          "title": "Où ces informations apparaissent",
+          "contract": "Contrat de location",
+          "inspection": "État des lieux de départ et de retour",
+          "legalNotice": "Mentions légales (Impressum)",
+          "missing": "Manquant : {fields}",
+          "done": "Complet"
+        },
+        "region": {
+          "title": "Pays, fuseau horaire et devise"
+        }
+      },
+      "rentalContract": {
+        "title": "Contrat de location",
+        "description": "Les conditions de votre contrat de location et de la boutique",
+        "edit": "Ouvrir le contrat de location",
+        "shopNote": "Ces conditions viennent de votre contrat de location. Elles se modifient uniquement là-bas.",
+        "companyMissing": "Il manque des informations sur l'entreprise pour le contrat",
+        "activeNote": "Les modifications valent pour les nouvelles réservations. Les contrats existants ne changent pas.",
+        "inactiveNote": "Vos contrats n'utilisent pas encore ces textes. Vérifiez-les, puis activez-les.",
+        "legalReview": "Ces textes sont un projet. Faites-les vérifier par un avocat avant de les utiliser.",
+        "activate": "Activer les textes",
+        "preview": "Aperçu",
+        "notSet": "À définir",
+        "missingValue": "Manquant : {name}. Ce paragraphe n'est pas imprimé.",
+        "unknownName": "Valeur inconnue {name}",
+        "printSection": "Imprimer « {title} »",
+        "resetAll": "Rétablir tous les textes par défaut",
+        "units": {
+          "years": "ans",
+          "hoursBefore": "h avant",
+          "dailyPrices": "prix par jour"
+        },
+        "values": {
+          "title": "Valeurs",
+          "description": "Insérées automatiquement dans les textes.",
+          "cleaningFee": "Nettoyage",
+          "minimumAge": "Âge minimum",
+          "lateReturnDays": "Retour en retard, par jour entamé",
+          "freeCancellationHours": "Annulation gratuite jusqu'à",
+          "lateCancellationDays": "Facturé ensuite",
+          "ownExpenses": "Dépenses du client en cas de panne jusqu'à",
+          "excess": "Franchise par dommage",
+          "abroad": "Trajets à l'étranger",
+          "shared": "Le délai d'annulation s'applique aussi dans les règles de réservation.",
+          "insuranceScope": "Qu'est-ce qui est assuré ?"
+        },
+        "abroad": {
+          "forbidden": "Non autorisé",
+          "on_request": "Sur demande",
+          "allowed": "Autorisé"
+        },
+        "sections": {
+          "title": "Sections",
+          "description": "Touchez pour modifier. L'interrupteur retire une section du contrat."
+        },
+        "additions": {
+          "title": "Ajouts par catégorie",
+          "description": "Figurent dans le contrat seulement si un tel article est loué.",
+          "onlyFor": "Seulement pour la catégorie {category}",
+          "noCategory": "Choisissez une catégorie, sinon l'ajout n'est pas imprimé"
+        },
+        "editor": {
+          "title": "Modifier la section",
+          "heading": "Titre",
+          "text": "Texte",
+          "textHint": "Laissez une ligne vide pour un nouveau paragraphe. Commencez une ligne par « - » suivi d'une espace pour une liste.",
+          "category": "Catégorie",
+          "chooseCategory": "Choisir une catégorie",
+          "categoryHint": "L'ajout figure dans le contrat seulement si un article de cette catégorie est loué.",
+          "unknown": "Le contrat ne connaît pas ces valeurs : {names}. Elles sont imprimées telles quelles.",
+          "insert": "Insérer une valeur",
+          "reset": "Réinitialiser",
+          "apply": "Appliquer"
+        },
+        "insured": "Les articles sont assurés",
+        "insuranceScopePlaceholder": "p. ex. vol et incendie",
+        "insurance": {
+          "open": "Pas encore indiqué",
+          "openHint": "Le contrat ne dit rien sur l'assurance. Vous pouvez l'ajouter ici à tout moment.",
+          "no": "Non",
+          "noHint": "Le contrat dit que les dommages au matériel ne sont pas assurés par vous.",
+          "yes": "Oui",
+          "yesHint": "Le contrat indique que le loueur a une assurance. Il ne promet rien de plus."
+        }
+      },
       "extras": {
         "title": "Options",
         "description": "Ce que vos clients peuvent ajouter à une location : forfaits kilométriques, assurance, second conducteur, sangles.",
@@ -8507,7 +8929,9 @@
           "driver": "Conducteur supplémentaire",
           "straps": "Sangles d'arrimage",
           "blank": "Autre option"
-        }
+        },
+        "insuranceOpen": "Le modèle d'assurance apparaît dès que le contrat indique si votre matériel est assuré.",
+        "insuranceOpenLink": "L'indiquer dans le contrat"
       },
       "emailDelivery": {
         "title": "Envoi des e-mails",
@@ -9712,7 +10136,8 @@
       "title": {
         "contract": "Faire signer le contrat",
         "departure_inspection": "Faire signer l'état des lieux de départ",
-        "return_inspection": "Faire signer l'état des lieux de retour"
+        "return_inspection": "Faire signer l'état des lieux de retour",
+        "contract_and_report": "Faire signer le contrat et l'état des lieux de départ"
       },
       "helpLabel": "Comment ça marche",
       "help": "Idéalement, le client scanne le QR code avec son téléphone, ou vous ouvrez le lien sur une tablette non connectée. Vous pouvez aussi l'ouvrir sur cet appareil et le lui tendre : la page n'affiche que ce document, jamais votre session. Le lien sert une fois et expire après 15 minutes.",
@@ -9879,12 +10304,17 @@
         "useDeposit": "Déduire de la caution (encore détenue : {amount})",
         "incomplete": "Renseignez la désignation, la quantité et le prix de chaque ligne.",
         "success": "Facturation complémentaire {number} émise",
-        "error": "La facturation complémentaire n'a pas pu être créée."
+        "error": "La facturation complémentaire n'a pas pu être créée.",
+        "fromReport": "Repris de l'état des lieux de retour. Ce que vous retirez n'est pas facturé."
       },
       "deposit": {
         "title": "Décompte de caution",
         "open": "Reste à restituer : {amount}",
         "settled": "Entièrement réglée"
+      },
+      "unbilled": {
+        "title": "Pas encore facturé depuis l'état des lieux de retour : {amount}",
+        "invoiceFirst": "Créer d'abord la facture"
       }
     }
   },
@@ -11413,7 +11843,11 @@
         "email": "Email",
         "phone": "Téléphone",
         "address": "Adresse",
-        "metaDescription": "Mentions légales de {name} : éditeur du site, hébergeur et coordonnées."
+        "metaDescription": "Mentions légales de {name} : éditeur du site, hébergeur et coordonnées.",
+        "owner": "Propriétaire",
+        "representedBy": "Représenté par",
+        "register": "Registre",
+        "vatNumber": "Numéro d'identification à la TVA (USt-IdNr.)"
       },
       "hosting": {
         "title": "Hébergement",
@@ -12051,7 +12485,11 @@
     "parties": {
       "landlord": "Loueur",
       "customer": "Client",
-      "contact": "Contact"
+      "contact": "Contact",
+      "owner": "Propriétaire : {name}",
+      "representedBy": "Représenté par {name}",
+      "vatNumber": "Numéro de TVA (USt-IdNr.) : {number}",
+      "taxNumber": "Numéro fiscal : {number}"
     },
     "period": {
       "start": "Début",
@@ -12067,7 +12505,11 @@
       "unitPrice": "Prix unit.",
       "total": "Total",
       "unitIdentifiers": "Identifiants : {identifiers}",
-      "insured": "Couvert par la garantie casse/vol"
+      "insured": "Couvert par la garantie casse/vol",
+      "assetNumber": "Numéro d'article",
+      "mileageIncluded": "{km} km inclus",
+      "mileageExtra": "chaque km supplémentaire {price}",
+      "mileageUnlimited": "Kilométrage illimité"
     },
     "totals": {
       "subtotalHT": "Sous-total HT",
@@ -12084,7 +12526,8 @@
       "includedHT": "dont HT",
       "includedTax": "dont TVA ({rate}%)",
       "includedTaxNoRate": "dont TVA",
-      "deposit": "Caution"
+      "deposit": "Caution",
+      "smallBusiness": "Aucune TVA n'est facturée, selon le § 19 de la loi allemande sur la TVA (UStG)."
     },
     "paymentTypes": {
       "rental": "Location",
@@ -12123,7 +12566,8 @@
       "onLink": "Signé électroniquement",
       "signerLabel": "Signataire :",
       "signedOnLabel": "Signé le :",
-      "validatedOnLabel": "Validé le :"
+      "validatedOnLabel": "Validé le :",
+      "termsIntro": "Le loueur et le client concluent ce contrat aux conditions de location suivantes."
     },
     "conditions": {
       "condition1": "Le matériel est loué en bon état de fonctionnement",
@@ -12133,15 +12577,14 @@
     },
     "legal": {
       "text1": "Ce document fait office de contrat de location et de facture. Il atteste de l'accord entre les parties pour la location du matériel décrit ci-dessus aux conditions mentionnées.",
-      "text2": "En cas de retard de paiement, des pénalités de retard au taux légal en vigueur seront appliquées. Indemnité forfaitaire pour frais de recouvrement : 40€.",
-      "companyInfo": "{name} - SIRET {siret}",
-      "tvaApplicable": "TVA {tva}",
-      "tvaNotApplicable": "TVA non applicable, art. 293 B du CGI"
+      "text2": "En cas de retard de paiement, des pénalités de retard au taux légal en vigueur seront appliquées. Indemnité forfaitaire pour frais de recouvrement : 40€."
     },
     "footer": {
       "poweredBy": "Propulsé par Louez.io",
-      "generatedOn": "Document généré le {date}"
-    }
+      "generatedOn": "Document généré le {date}",
+      "page": "Page {page} sur {total}"
+    },
+    "previewWatermark": "SPÉCIMEN"
   },
   "validation": {
     "required": "Ce champ est requis",
@@ -12348,6 +12791,7 @@
     "invalidAmount": "Montant invalide",
     "amountExceedsDeposit": "Le montant dépasse la caution encaissée",
     "amountExceedsDue": "Le montant dépasse ce qui reste dû",
+    "amountsChanged": "Le montant dû a changé. Vérifiez-le à nouveau.",
     "paymentNotFound": "Ce paiement n’existe plus. Rechargez la page.",
     "amountTooPrecise": "Ce montant a plus de décimales que sa devise n’en permet.",
     "currencyNotSupportedForPayments": "Les paiements dans cette devise ne peuvent pas être enregistrés : Louez ne gère pas les devises à trois décimales.",
@@ -13168,7 +13612,8 @@
     "documents": {
       "contract": "Contrat de location",
       "departure_inspection": "État des lieux de départ",
-      "return_inspection": "État des lieux de retour"
+      "return_inspection": "État des lieux de retour",
+      "contract_and_report": "Contrat de location et état des lieux de départ"
     },
     "reservation": "Réservation n° {number}",
     "helpLabel": "Aide",
@@ -13197,7 +13642,8 @@
     "clear": "Effacer",
     "accept": {
       "contract": "J'ai lu le contrat et les conditions générales de location, et je les accepte.",
-      "inspection": "Je confirme l'état décrit dans ce rapport."
+      "inspection": "Je confirme l'état décrit dans ce rapport.",
+      "contract_and_report": "J'ai lu le contrat de location et ses conditions, et je les accepte. Je confirme l'état décrit dans l'état des lieux de départ."
     },
     "submit": "Signer",
     "failed": "La signature n'a pas pu être enregistrée. Réessayez.",
@@ -13220,7 +13666,18 @@
     "unavailable": {
       "title": "Document indisponible",
       "description": "Il ne peut pas être affiché pour le moment. Demandez un nouveau lien au magasin."
-    }
+    },
+    "notClean": "pas propre",
+    "refund": "À vous rendre",
+    "owed": "Reste à payer",
+    "objection": {
+      "label": "Je ne suis pas d'accord avec une indication.",
+      "reason": "Qu'est-ce qui ne va pas ?"
+    },
+    "presentAtHandover": "Déjà présents au départ",
+    "newDamage": "Nouveau dommage",
+    "unsafe": "impropre à la circulation / inutilisable",
+    "bothHint": "Votre signature vaut pour les deux documents."
   },
   "partnerSpace": {
     "metaTitle": "Espace partenaire",

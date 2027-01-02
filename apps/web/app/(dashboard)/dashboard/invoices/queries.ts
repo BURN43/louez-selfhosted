@@ -1,10 +1,10 @@
 import { count, desc, eq, inArray } from "drizzle-orm";
 
-import { db, invoices, reservations, storeLegalProfiles } from "@louez/db";
+import { db, invoices, reservations } from "@louez/db";
 
 import { cancelledInvoiceIds, germanDocumentType } from "@/lib/invoicing/german-document";
 import { findGermanSellerProblems } from "@/lib/invoicing/german-invoice";
-import { germanSellerTaxFacts } from "@/lib/invoicing/german-seller";
+import { readGermanSeller } from "@/lib/invoicing/german-seller";
 
 export const INVOICES_PAGE_SIZE = 25;
 
@@ -72,13 +72,6 @@ export const getInvoicesPage = async (storeId: string, page: number) => {
 
 /** What the company page must still say before an invoice can be issued. */
 export const getSellerProblems = async (storeId: string) => {
-  const [profile] = await db
-    .select()
-    .from(storeLegalProfiles)
-    .where(eq(storeLegalProfiles.storeId, storeId))
-    .limit(1);
-  return findGermanSellerProblems(
-    profile ?? null,
-    germanSellerTaxFacts(profile ?? { vatRegime: null }),
-  );
+  const { legalProfile, seller } = await readGermanSeller(storeId);
+  return findGermanSellerProblems(legalProfile, seller);
 };

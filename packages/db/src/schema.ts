@@ -53,6 +53,7 @@ import type {
   ProductSpecs,
   ProductTaxSettings,
   PromoCodeSnapshot,
+  RentalContractTemplate,
   ReservationBillingSnapshot,
   ReservationLocationSnapshot,
   ReviewBoosterSettings,
@@ -927,6 +928,8 @@ export const stores = mysqlTable(
     cgv: text("cgv"),
     legalNotice: text("legal_notice"),
     includeCgvInContract: boolean("include_cgv_in_contract").default(false).notNull(),
+    /** The rental terms new reservations take (contract_templates); null until the store saves some. */
+    contractTemplateId: varchar("contract_template_id", { length: 21 }),
 
     // Stripe Connect
     stripeAccountId: varchar("stripe_account_id", { length: 255 }),
@@ -1159,6 +1162,13 @@ export const storeLegalProfiles = mysqlTable(
     storeId: varchar("store_id", { length: 21 }).notNull(),
     legalName: varchar("legal_name", { length: 255 }).notNull(),
     legalForm: varchar("legal_form", { length: 100 }).notNull(),
+    /** The owner, or a company's managing directors. */
+    ownerName: varchar("owner_name", { length: 255 }),
+    /** The number the local tax office gave, where it differs from the VAT number (Germany). */
+    taxNumber: varchar("tax_number", { length: 64 }),
+    /** Charges no VAT as a small business; null while the store has not said. */
+    smallBusiness: boolean("small_business"),
+    /** Empty for a business in no register. */
     companyNumber: varchar("company_number", { length: 64 }).notNull(),
     companyNumberScheme: mysqlEnum("company_number_scheme", ["fr_siren", "be_bce"]),
     siret: varchar("siret", { length: 14 }),
@@ -1182,6 +1192,21 @@ export const storeLegalProfiles = mysqlTable(
     storeUnique: unique("store_legal_profiles_store_unique").on(table.storeId),
     storeIdx: index("store_legal_profiles_store_idx").on(table.storeId),
   }),
+);
+
+/**
+ * The store's rental terms, one row per save, never changed afterwards: a
+ * reservation keeps the row in force when it was made.
+ */
+export const contractTemplates = mysqlTable(
+  "contract_templates",
+  {
+    id: id(),
+    storeId: varchar("store_id", { length: 21 }).notNull(),
+    content: json("content").$type<RentalContractTemplate>().notNull(),
+    createdAt: timestamp("created_at", { mode: "date" }).defaultNow().notNull(),
+  },
+  (table) => ({ storeIdx: index("contract_templates_store_idx").on(table.storeId) }),
 );
 
 // ============================================================================
@@ -2285,6 +2310,8 @@ export const reservations = mysqlTable(
     contractNumber: varchar("contract_number", { length: 50 }),
     // When the contract became final, on confirmation or payment. Not a customer signature.
     contractValidatedAt: timestamp("contract_validated_at", { mode: "date" }),
+    /** The rental terms in force when it was made: a later change of the store's terms is not for it. */
+    contractTemplateId: varchar("contract_template_id", { length: 21 }),
 
     // Deposit (caution) management
     depositStatus: depositStatus.default("pending"),
@@ -5003,6 +5030,8 @@ export const inspectionTemplateFields = mysqlTable(
     ratingMin: int("rating_min").default(1), // For 'rating' type
     ratingMax: int("rating_max").default(5), // For 'rating' type
     numberUnit: varchar("number_unit", { length: 50 }), // For 'number' type (e.g., "hours", "km")
+    /** Which inspections ask for it. */
+    appliesTo: mysqlEnum("applies_to", ["both", "departure", "return"]).default("both").notNull(),
     isRequired: boolean("is_required").default(false).notNull(),
     sectionName: varchar("section_name", { length: 100 }), // Optional grouping
     displayOrder: int("display_order").default(0).notNull(),
@@ -5016,6 +5045,31 @@ export const inspectionTemplateFields = mysqlTable(
     ),
   }),
 );
+
+/** A defect as a report lists it. */
+export interface InspectionDefect {
+  id: string;
+  description: string;
+  /** The item should not be used or driven with it. */
+  isUnsafe: boolean;
+  photo: { key: string; url: string } | null;
+  /** Found at this return: not there when the item left. */
+  isNew: boolean;
+}
+
+/** What a return keeps from the deposit, as its report lists it: amounts of two decimals. */
+export interface InspectionDepositSettlement {
+  /** The deposit held when the report was made. */
+  deposit: string;
+  /** False when no deposit payment was recorded: `deposit` is then the one agreed. */
+  isCollected: boolean;
+  deductions: Array<{
+    label: string;
+    amount: string;
+    /** Damage is compensation, without VAT; the rest is a service. */
+    kind?: "service" | "damage";
+  }>;
+}
 
 /**
  * Inspection records for reservations
@@ -5068,6 +5122,14 @@ export const inspections = mysqlTable(
       scale: 2,
     }),
     damagePaymentId: varchar("damage_payment_id", { length: 21 }), // Link to payment if charged
+    /** What a return keeps from the deposit, and why. It states it: no payment is made from it. */
+    depositDeductions: json("deposit_deductions").$type<InspectionDepositSettlement>(),
+    // The store's own signature, drawn when its member completes the report.
+    staffSignature: longtext("staff_signature"),
+    staffSignerName: varchar("staff_signer_name", { length: 255 }),
+    staffSignedAt: timestamp("staff_signed_at", { mode: "date" }),
+    /** What the customer does not agree with, written as they sign. */
+    customerObjection: text("customer_objection"),
     // Timestamps
     createdAt: timestamp("created_at", { mode: "date" }).defaultNow().notNull(),
     updatedAt: timestamp("updated_at", { mode: "date" }).defaultNow().notNull(),
@@ -5095,10 +5157,19 @@ export const inspectionItems = mysqlTable(
       .$type<{
         name: string;
         unitIdentifier?: string;
+        /** The unit's own numbers when it was inspected. */
+        assetNumber?: string;
+        licensePlate?: string;
+        vin?: string;
+        serialNumber?: string;
       }>()
       .notNull(),
     // Overall quick assessment
     overallCondition: conditionRating,
+    /** Null on inspections made before it was asked. */
+    isClean: boolean("is_clean"),
+    /** Its defects as the report lists them, a copy; null on inspections made before. */
+    defects: json("defects").$type<InspectionDefect[]>(),
     notes: text("notes"),
     createdAt: timestamp("created_at", { mode: "date" }).defaultNow().notNull(),
   },
@@ -5124,6 +5195,9 @@ export const inspectionFieldValues = mysqlTable(
         name: string;
         fieldType: string;
         sectionName?: string;
+        numberUnit?: string;
+        /** Its place on the list it was filled from. */
+        position?: number;
       }>()
       .notNull(),
     // Values (only one used based on type)
@@ -5165,6 +5239,86 @@ export const inspectionPhotos = mysqlTable(
   (table) => ({
     itemIdx: index("inspection_photos_item_idx").on(table.inspectionItemId),
     fieldValueIdx: index("inspection_photos_field_value_idx").on(table.fieldValueId),
+  }),
+);
+
+// ============================================================================
+// Item defects
+// ============================================================================
+
+/**
+ * What is wrong with an item, until it is fixed: each handover lists it, so
+ * that no customer answers for it. On the unit, or on the product where the
+ * units are not told apart.
+ */
+export const itemDefects = mysqlTable(
+  "item_defects",
+  {
+    id: id(),
+    storeId: varchar("store_id", { length: 21 }).notNull(),
+    productId: varchar("product_id", { length: 21 }).notNull(),
+    productUnitId: varchar("product_unit_id", { length: 21 }),
+    description: varchar("description", { length: 500 }).notNull(),
+    isUnsafe: boolean("is_unsafe").default(false).notNull(),
+    photo: json("photo").$type<InspectionDefect["photo"]>(),
+    /** The return that found it; null when the team noted it. */
+    inspectionId: varchar("inspection_id", { length: 21 }),
+    createdByUserId: varchar("created_by_user_id", { length: 21 }),
+    createdAt: timestamp("created_at", { mode: "date" }).defaultNow().notNull(),
+    fixedAt: timestamp("fixed_at", { mode: "date" }),
+  },
+  (table) => ({
+    productIdx: index("item_defects_product_idx").on(table.storeId, table.productId),
+  }),
+);
+
+// ============================================================================
+// Reservation incidents
+// ============================================================================
+
+/**
+ * A theft, a loss, a defect or an accident during a rental: what happened,
+ * and what the store decided. The decisions are a record; no payment follows
+ * from them.
+ */
+export const reservationIncidents = mysqlTable(
+  "reservation_incidents",
+  {
+    id: id(),
+    storeId: varchar("store_id", { length: 21 }).notNull(),
+    reservationId: varchar("reservation_id", { length: 21 }).notNull(),
+    reservationItemId: varchar("reservation_item_id", { length: 21 }).notNull(),
+    productId: varchar("product_id", { length: 21 }),
+    productUnitId: varchar("product_unit_id", { length: 21 }),
+    /** The item as it was named, with its unit's identifier. */
+    itemName: varchar("item_name", { length: 255 }).notNull(),
+    kind: mysqlEnum("kind", ["theft", "loss", "defect", "accident"]).notNull(),
+    occurredAt: timestamp("occurred_at", { mode: "date" }).notNull(),
+    place: varchar("place", { length: 255 }),
+    description: text("description").notNull(),
+    /** A loss: the whole item, or a part of it. */
+    isWholeItem: boolean("is_whole_item"),
+    /** A defect: what can still be done with the item. */
+    usability: mysqlEnum("usability", ["usable", "limited", "unusable"]),
+    othersInvolved: text("others_involved"),
+    policeStation: varchar("police_station", { length: 255 }),
+    policeReference: varchar("police_reference", { length: 100 }),
+    photos: json("photos").$type<Array<{ key: string; url: string }>>().notNull(),
+    rentDecision: mysqlEnum("rent_decision", ["open", "unchanged", "reduced", "ended"]).notNull(),
+    rentReduction: decimal("rent_reduction", { precision: 10, scale: 2 }),
+    depositDecision: mysqlEnum("deposit_decision", ["unchanged", "held"]).notNull(),
+    /** How the item was taken out of the offer: its unit's downtime, or one less in stock. */
+    blockKind: mysqlEnum("block_kind", ["unit", "stock"]),
+    downtimeId: varchar("downtime_id", { length: 21 }),
+    releasedAt: timestamp("released_at", { mode: "date" }),
+    closedAt: timestamp("closed_at", { mode: "date" }),
+    createdByUserId: varchar("created_by_user_id", { length: 21 }),
+    createdAt: timestamp("created_at", { mode: "date" }).defaultNow().notNull(),
+    updatedAt: timestamp("updated_at", { mode: "date" }).defaultNow().notNull(),
+  },
+  (table) => ({
+    reservationIdx: index("reservation_incidents_reservation_idx").on(table.reservationId),
+    storeIdx: index("reservation_incidents_store_idx").on(table.storeId),
   }),
 );
 

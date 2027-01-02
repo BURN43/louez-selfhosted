@@ -43,6 +43,7 @@ const store: OnlineStoreEditorStore = {
   cgv: "<p>CGV</p>",
   legalNotice: null,
   includeCgvInContract: true,
+  hasRentalContract: false,
   allowSearchIndexing: true,
   settings: {
     reservationMode: "payment",

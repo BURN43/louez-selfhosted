@@ -33,6 +33,7 @@ export const signedDocumentsPort: SignedDocumentsPort = {
               signatureIp: signature.ip,
               image: signature.drawn.image,
               signerName: signature.drawn.signerName,
+              objection: signature.drawn.objection || null,
             },
           }));
     if (!rendered) return null;

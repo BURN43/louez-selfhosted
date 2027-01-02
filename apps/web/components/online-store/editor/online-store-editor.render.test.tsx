@@ -97,6 +97,7 @@ const store: OnlineStoreEditorStore = {
   cgv: null,
   legalNotice: null,
   includeCgvInContract: false,
+  hasRentalContract: false,
   allowSearchIndexing: true,
   settings: null,
   theme: { mode: "light", primaryColor: "#2563eb" },

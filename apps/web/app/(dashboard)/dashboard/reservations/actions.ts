@@ -75,7 +75,7 @@ import {
 } from "@louez/api/services/reservation-preparation";
 import { revalidatePath } from "next/cache";
 
-import { and, eq, gte, inArray, not, sql } from "drizzle-orm";
+import { and, eq, gte, inArray, isNull, not, sql } from "drizzle-orm";
 import { nanoid } from "nanoid";
 
 import { getRouteDistance } from "@louez/api/services";
@@ -240,7 +240,7 @@ import {
   fingerprintReservationEdit,
   reservationEditToken,
 } from "@louez/api/services/util.reservation-edit";
-import { getRentalPaid } from "@/lib/reservations/util.payment-status";
+import { getRentalPaid, hasLiveDepositAuthorization } from "@/lib/reservations/util.payment-status";
 import {
   isSmsConfigured,
   sendAccessLinkSms,
@@ -4646,6 +4646,21 @@ function formAmountErrorKey(
   }
 }
 
+/** What the customer still owes of each, as the payments stand. */
+function stillDue(
+  reservation: Pick<typeof reservations.$inferSelect, "totalAmount" | "depositAmount">,
+  rows: Array<typeof payments.$inferSelect>,
+  currency: string,
+) {
+  const depositCollected = rows
+    .filter((p) => p.type === "deposit" && p.status === "completed")
+    .reduce((sum, p) => sum + parseFloat(p.amount), 0);
+  return {
+    rental: getRentalRemaining(reservation, getRentalPaid(rows, currency), currency),
+    deposit: roundMoney(parseFloat(reservation.depositAmount || "0") - depositCollected),
+  };
+}
+
 export async function recordPayment(reservationId: string, data: RecordPaymentData) {
   const store = await getStoreForUser();
   if (!store) {
@@ -4696,18 +4711,9 @@ export async function recordPayment(reservationId: string, data: RecordPaymentDa
         .select()
         .from(payments)
         .where(eq(payments.reservationId, reservationId));
-      if (amount > 0 && data.type === "rental") {
-        const rentalRemaining = getRentalRemaining(locked, getRentalPaid(rows, currency), currency);
-        if (amount > rentalRemaining) return { error: "errors.amountExceedsDue" };
-      }
-      if (amount > 0 && data.type === "deposit") {
-        const depositCollected = rows
-          .filter((p) => p.type === "deposit" && p.status === "completed")
-          .reduce((sum, p) => sum + parseFloat(p.amount), 0);
-        const depositRemaining = roundMoney(
-          parseFloat(locked.depositAmount || "0") - depositCollected,
-        );
-        if (amount > depositRemaining) return { error: "errors.amountExceedsDue" };
+      if (amount > 0 && (data.type === "rental" || data.type === "deposit")) {
+        const due = stillDue(locked, rows, currency);
+        if (amount > due[data.type]) return { error: "errors.amountExceedsDue" };
       }
 
       await insertRecordedPayment(tx, {
@@ -4730,8 +4736,132 @@ export async function recordPayment(reservationId: string, data: RecordPaymentDa
   if ("error" in written) return { error: written.error };
   dispatchApiEffects(written.effectIds);
 
+  const invoiceNumber = await followRecordedPayment(store, reservation, {
+    paymentId,
+    type: data.type,
+    method: data.method,
+    amount,
+  });
+  revalidatePath("/dashboard/reservations");
+  revalidatePath(`/dashboard/reservations/${reservationId}`);
+  return { success: true, paymentId, invoiceNumber };
+}
+
+interface RentalAndDeposit {
+  method: PaymentMethod;
+  /** What the page showed of each: taken only if it is still what is due. */
+  rental: TypedAmount;
+  deposit: TypedAmount;
+}
+
+/**
+ * The rental and the deposit still due, received in one go: two payments, never
+ * one, as the deposit is no revenue. Both are written, or neither. The amounts
+ * are counted again under the reservation's lock: tapped twice, the second call
+ * finds nothing due and is refused.
+ */
+export async function collectRentalAndDeposit(reservationId: string, data: RentalAndDeposit) {
+  const store = await getStoreForUser();
+  if (!store) return { error: "errors.unauthorized" };
+  if (!isRecordId(reservationId)) return { error: "errors.reservationNotFound" };
+  const shown = { rental: typedAmount(data.rental), deposit: typedAmount(data.deposit) };
+  if (shown.rental === null || shown.deposit === null) return { error: "errors.invalidAmount" };
+
+  const reservation = await db.query.reservations.findFirst({
+    where: and(eq(reservations.id, reservationId), eq(reservations.storeId, store.id)),
+  });
+  if (!reservation) return { error: "errors.reservationNotFound" };
+
+  const currency = reservationCurrency(reservation.currency, store.settings);
+  const collected: Array<{
+    paymentId: string;
+    type: "rental" | "deposit";
+    text: string;
+    method: PaymentMethod;
+  }> = [];
+  for (const type of ["rental", "deposit"] as const) {
+    const verdict = formAmount(shown[type] ?? "", type, reservation, store.settings);
+    if (!verdict.ok) return { error: formAmountErrorKey(verdict.refusal) };
+    collected.push({ paymentId: nanoid(), type, text: verdict.amount, method: data.method });
+  }
+
+  const written = await runReservationOnlyChange(
+    { reservationId, storeId: store.id },
+    async (tx): Promise<{ error: string } | { effectIds: string[] }> => {
+      const [locked] = await tx
+        .select({
+          status: reservations.status,
+          totalAmount: reservations.totalAmount,
+          depositAmount: reservations.depositAmount,
+          depositStatus: reservations.depositStatus,
+          depositAuthorizationExpiresAt: reservations.depositAuthorizationExpiresAt,
+          archivedAt: reservations.archivedAt,
+        })
+        .from(reservations)
+        .where(and(eq(reservations.id, reservationId), eq(reservations.storeId, store.id)));
+      if (!locked) return { error: "errors.reservationNotFound" };
+      if (locked.archivedAt) return { error: "errors.reservationArchived" };
+      if (locked.status !== "confirmed" && locked.status !== "ongoing") {
+        return { error: "errors.reservationStatusChanged" };
+      }
+      const rows = await tx
+        .select()
+        .from(payments)
+        .where(eq(payments.reservationId, reservationId));
+      const due = stillDue(locked, rows, currency);
+      // A live hold on the customer's card stands for the deposit.
+      if (hasLiveDepositAuthorization(locked)) due.deposit = 0;
+      if (collected.some(({ type, text }) => roundMoney(Number(text)) !== roundMoney(due[type]))) {
+        return { error: "errors.amountsChanged" };
+      }
+
+      const paidAt = new Date();
+      for (const { paymentId, type, text, method } of collected) {
+        await insertRecordedPayment(tx, {
+          id: paymentId,
+          reservationId,
+          storeId: store.id,
+          storeSettings: store.settings,
+          amount: text,
+          type,
+          method,
+          origin: "manual",
+          paidAt,
+          notes: null,
+        });
+      }
+      await validateReservationContract(tx, reservationId, store.id, "payment");
+      return { effectIds: await enqueueRentalSessionsExpiry(tx, store.id, reservationId) };
+    },
+  );
+  if ("error" in written) return { error: written.error };
+  dispatchApiEffects(written.effectIds);
+
   let invoiceNumber: string | undefined;
-  if (["rental", "damage", "adjustment"].includes(data.type) && amount > 0) {
+  for (const { text, ...payment } of collected) {
+    invoiceNumber =
+      (await followRecordedPayment(store, reservation, { ...payment, amount: Number(text) })) ??
+      invoiceNumber;
+  }
+  revalidatePath("/dashboard/reservations");
+  revalidatePath(`/dashboard/reservations/${reservationId}`);
+  return { success: true, invoiceNumber };
+}
+
+/** What follows a payment once written: its invoice and history line. Returns the invoice's number. */
+async function followRecordedPayment(
+  store: NonNullable<Awaited<ReturnType<typeof getStoreForUser>>>,
+  reservation: Pick<typeof reservations.$inferSelect, "id" | "number" | "currency" | "isTest">,
+  {
+    paymentId,
+    type,
+    method,
+    amount,
+  }: { paymentId: string; type: PaymentType; method: PaymentMethod; amount: number },
+) {
+  const reservationId = reservation.id;
+  let invoiceNumber: string | undefined;
+  if (["rental", "damage", "adjustment"].includes(type) && amount > 0) {
     const invoiceGeneration = await tryGenerateInvoiceForPayment(
       paymentId,
       "dashboard_record_payment",
@@ -4747,9 +4877,9 @@ export async function recordPayment(reservationId: string, data: RecordPaymentDa
   // Log activity
   await logReservationActivity(reservationId, "payment_added", {
     paymentId,
-    type: data.type,
+    type,
     amount,
-    method: data.method,
+    method,
   });
 
   // Platform admin notification, tagged for a test reservation (lib/test-reservations).
@@ -4762,8 +4892,6 @@ export async function recordPayment(reservationId: string, data: RecordPaymentDa
     { isTest: reservation.isTest },
   ).catch(() => {});
 
-  revalidatePath("/dashboard/reservations");
-  revalidatePath(`/dashboard/reservations/${reservationId}`);
   // No analytics event for a test reservation (lib/test-reservations).
   if (!reservation.isTest) {
     await captureReservationActionSucceeded({
@@ -4772,13 +4900,13 @@ export async function recordPayment(reservationId: string, data: RecordPaymentDa
       reservationId,
       action: reservationAnalyticsActions.recordPayment,
       properties: {
-        payment_type: data.type,
-        payment_method: data.method,
+        payment_type: type,
+        payment_method: method,
         amount_cents: toAnalyticsAmountCents(amount),
       },
     });
   }
-  return { success: true, paymentId, invoiceNumber };
+  return invoiceNumber;
 }
 
 export async function refundManualPayment(reservationId: string, data: RefundManualPaymentData) {
@@ -6474,6 +6602,37 @@ export async function assignUnitsToReservationItem(
   } catch (error) {
     console.error("Failed to assign units:", error);
     return { error: "errors.assignUnitsFailed" };
+  }
+}
+
+/**
+ * Gives an accepted booking its units where there is nothing to choose: as many are free as the
+ * line books. Where there are more, the team picks one; a line that cannot take them stays open.
+ */
+export async function assignOnlyUnits(reservationId: string): Promise<void> {
+  const store = await getStoreForUser();
+  if (!store) return;
+  const lines = await db
+    .select({ id: reservationItems.id, quantity: reservationItems.quantity })
+    .from(reservationItems)
+    .innerJoin(reservations, eq(reservationItems.reservationId, reservations.id))
+    .innerJoin(products, eq(reservationItems.productId, products.id))
+    .leftJoin(reservationItemUnits, eq(reservationItemUnits.reservationItemId, reservationItems.id))
+    .where(
+      and(
+        eq(reservations.id, reservationId),
+        eq(reservations.storeId, store.id),
+        eq(products.trackUnits, true),
+        isNull(reservationItemUnits.id),
+      ),
+    );
+  for (const line of lines) {
+    const { units = [] } = await getAvailableUnitsForReservationItem(line.id);
+    if (units.length !== line.quantity) continue;
+    await assignUnitsToReservationItem(
+      line.id,
+      units.map(({ id }) => id),
+    );
   }
 }
 

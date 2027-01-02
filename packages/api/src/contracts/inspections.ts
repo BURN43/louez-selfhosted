@@ -1,6 +1,7 @@
 import {
   completeInspectionSchema,
   createInspectionSchema,
+  inspectionChecklistSchema,
   inspectionSettingsSchema,
 } from "@louez/validations";
 import { z } from "zod";
@@ -49,6 +50,10 @@ export const reopenInspectionOutput = z.object({ ok: z.literal(true) });
 
 export const updateInspectionSettingsInput = inspectionSettingsSchema;
 export const updateInspectionSettingsOutput = z.object({ ok: z.literal(true) });
+
+/** The points the store checks, for every item or for one category's. */
+export const saveInspectionChecklistInput = inspectionChecklistSchema;
+export const saveInspectionChecklistOutput = z.object({ ok: z.literal(true) });
 
 export const inspectionErrors = {
   notFound: (id: string) =>

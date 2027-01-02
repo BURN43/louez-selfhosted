@@ -2892,7 +2892,8 @@
           "signedWith": "{date} 서명됨 · {method}",
           "invoices": "인보이스 및 크레딧 노트({count})",
           "paidNothingInvoiced": "{amount} 결제됨, 아직 청구 안 됨",
-          "open": "열기",
+          "show": "보기",
+          "hide": "숨기기",
           "inspection": "점검",
           "inspectionDetail": "출고: {departure} · 반납: {return}",
           "inspectionStarted": "시작됨",
@@ -4000,7 +4001,16 @@
             "confirm": "{amount} 다시 환불"
           }
         },
-        "unpaidWarning": "이 예약에는 아직 징수할 {formattedAmount}가 있습니다."
+        "unpaidWarning": "이 예약에는 아직 징수할 {formattedAmount}가 있습니다.",
+        "collect": {
+          "title": "{amount} 받기",
+          "description": "렌탈과 보증금은 각각 별도의 결제로 기록됩니다.",
+          "total": "합계",
+          "method": "고객의 결제 방법은?",
+          "received": "받음",
+          "separately": "따로 또는 일부만",
+          "done": "렌탈과 보증금을 받았습니다"
+        }
       },
       "requestPaymentModal": {
         "title": "결제 요청",
@@ -4283,6 +4293,119 @@
         "nothingToday": "오늘은 일정이 없습니다.",
         "nothingAhead": "오늘 이후 일정이 없습니다."
       },
+      "incident": {
+        "report": "문제 신고",
+        "back": "예약으로 돌아가기",
+        "what": "무슨 일이 있었나요?",
+        "titles": {
+          "theft": "도난 신고",
+          "loss": "분실 신고",
+          "defect": "결함 신고",
+          "accident": "사고 신고"
+        },
+        "kinds": {
+          "theft": "도난",
+          "loss": "분실",
+          "defect": "결함",
+          "accident": "사고 또는 손상"
+        },
+        "kindHints": {
+          "theft": "품목을 도난당했습니다",
+          "loss": "품목이나 일부가 없어졌습니다",
+          "defect": "작동하지 않거나 고장 났습니다",
+          "accident": "대여 중 사고 또는 손상"
+        },
+        "item": "어떤 품목인가요?",
+        "pickItem": "품목을 선택해 주세요",
+        "details": "세부 정보",
+        "noticedDay": "발견한 날",
+        "day": "발생한 날",
+        "time": "시간",
+        "pickTime": "날짜와 시간을 입력해 주세요",
+        "place": "장소",
+        "extent": "무엇이 없어졌나요?",
+        "extents": {
+          "whole": "품목 전체",
+          "part": "일부 또는 액세서리"
+        },
+        "usability": "아직 사용할 수 있나요?",
+        "usabilities": {
+          "usable": "예",
+          "limited": "일부만 가능",
+          "unusable": "아니요"
+        },
+        "descriptions": {
+          "theft": "알려진 내용이 있나요?",
+          "loss": "알려진 내용이 있나요?",
+          "defect": "무엇이 작동하지 않나요?",
+          "accident": "무슨 일이 있었나요?"
+        },
+        "describe": "간단히 설명해 주세요",
+        "missing": "아직 입력하지 않은 정보가 있습니다",
+        "othersInvolved": "다른 관련자",
+        "othersHint": "이름, 전화번호, 차량 번호, 목격자",
+        "police": "경찰",
+        "policeReference": "접수 번호",
+        "policeStation": "경찰서",
+        "addLater": "나중에 추가할 수 있습니다.",
+        "photos": "사진",
+        "offer": "품목",
+        "block": "품목 차단",
+        "blockUnit": "지금부터 예약할 수 없습니다",
+        "blockStock": "차단을 해제할 때까지 재고가 1개 줄어듭니다",
+        "laterBookings": "{count, plural, other {이후 예약 #건에 영향}}",
+        "rent": "대여료",
+        "rentDecisions": {
+          "ended": "그 이후 대여료 없음",
+          "reduced": "대여료 감액",
+          "unchanged": "대여료 유지",
+          "open": "미정"
+        },
+        "rentReduction": "고객에게 돌려줄 금액",
+        "rentNote": "계약에 따른 제안입니다. 여기서는 지급이 이루어지지 않습니다.",
+        "rentBack": "{amount} 환급",
+        "deposit": "보증금 {amount}",
+        "depositTitle": "보증금",
+        "depositDecisions": {
+          "held": "해결될 때까지 보관",
+          "unchanged": "합의한 대로"
+        },
+        "depositHints": {
+          "held": "반납 점검표에서 정산합니다",
+          "unchanged": "반납할 때 돌려줍니다"
+        },
+        "save": "문제 저장",
+        "saved": "문제가 저장되었습니다",
+        "reported": {
+          "theft": "도난 신고됨",
+          "loss": "분실 신고됨",
+          "defect": "결함 신고됨",
+          "accident": "사고 또는 손상 신고됨"
+        },
+        "stillMissing": "아직 없음",
+        "complete": "추가",
+        "change": "변경",
+        "blockedSince": "{date}부터 차단됨",
+        "released": "차단 해제됨",
+        "release": "차단 해제",
+        "close": "종료",
+        "closedOn": "{date}에 종료됨",
+        "stillBlocked": "품목이 아직 차단되어 있음",
+        "reopen": "다시 열기",
+        "reportTitle": "보고서: {kind}",
+        "bookingNumber": "예약 번호 {number}",
+        "createdOn": "작성일: {date}",
+        "customer": "고객",
+        "landlord": "대여업체",
+        "itemTitle": "대여 품목",
+        "handedOver": "인도일: {date}",
+        "stateAtPickup": "출고 시 상태",
+        "state": "상태",
+        "rentAndDeposit": "대여료 및 보증금",
+        "toAdd": "추가 필요",
+        "reportNote": "이 내용은 오늘 기준입니다. 책임을 인정하는 것이 아닙니다.",
+        "signHere": "장소, 날짜, 서명"
+      },
       "extraKm": {
         "title": "초과 주행거리",
         "terms": "패키지: {km} km 포함, 이후 1km당 {price}.",
@@ -4323,6 +4446,7 @@
           "invoice": "청구서",
           "credit_note": "대변표",
           "deposit_statement": "보증금 정산",
+          "incident_report": "손상 보고서",
           "supplement": "추가 청구",
           "correction": "청구서 정정",
           "cancellation": "취소 청구서"
@@ -7059,8 +7183,12 @@
           "tally": {
             "ok": "{count, plural, other {#개 정상}}",
             "wear": "마모 {count}개",
-            "damage": "손상 {count}개"
-          }
+            "damage": "손상 {count}개",
+            "open": "{count, plural, other {미확인 #개}}",
+            "defects": "{count, plural, other {결함 #개}}",
+            "unsafe": "안전하지 않음 / 사용 불가 {count}개"
+          },
+          "tickHint": "이상 없는 항목을 체크하세요."
         },
         "conditions": {
           "excellent": "우수",
@@ -7091,7 +7219,11 @@
           "name": "서명자 이름",
           "skip": "건너뛰기",
           "skipDescription": "점검은 서명 없이 저장됩니다.",
-          "signedAt": "서명 일시: {date}"
+          "signedAt": "서명 일시: {date}",
+          "staffTitle": "담당자 서명",
+          "staffHint": "이어서 고객이 서명합니다.",
+          "staffPlaceholder": "여기에 서명해 주세요",
+          "staffMissing": "담당자 서명이 없습니다"
         },
         "summary": {
           "totalItems": "장비",
@@ -7160,7 +7292,153 @@
           "startInspection": "점검 시작"
         },
         "modeSectionDescription": "고객이 장비를 수령했거나 반납했음을 확인할 때의 동작입니다.",
-        "contentSection": "사진, 서명 및 보고서"
+        "contentSection": "사진, 서명 및 보고서",
+        "points": {
+          "clean": "깨끗함",
+          "required": "입력해 주세요",
+          "atPickup": "출고 시: {value}",
+          "missing": "{count, plural, other {점검 항목 #개가 남았습니다}}",
+          "yes": "예",
+          "lastReading": "마지막 수치: {value}",
+          "belowLast": "마지막 수치보다 낮습니다. 확인하세요.",
+          "asDefect": "‘{name}’을(를) 결함으로 기록",
+          "allInOrder": "모두 이상 없음",
+          "open": {
+            "title": "체크하지 않은 항목이 있습니다",
+            "description": "보고서에 다음과 같이 기재됩니다.",
+            "no": "아니요",
+            "empty": "미기재",
+            "back": "뒤로",
+            "finish": "이대로 완료"
+          }
+        },
+        "deposit": {
+          "title": "보증금 정산",
+          "description": "고객은 점검표에서 사유와 금액을 볼 수 있습니다.",
+          "collected": "받은 보증금",
+          "agreed": "합의한 보증금, 아직 결제로 기록되지 않음",
+          "cleaning": "청소",
+          "fromContract": "계약 기준",
+          "estimate": "예상 비용",
+          "reason": "사유",
+          "amountOf": "{reason} 금액",
+          "add": "다른 공제",
+          "refund": "{name} 님에게 환급",
+          "owed": "{name} 님이 더 낼 금액",
+          "noPayment": "여기서는 지급이 이루어지지 않습니다. 환불은 예약에 기록해 주세요.",
+          "late": "반납 지연",
+          "lateDays": "계약에 따라 {count, plural, other {#일}}. 청구하려면 선택하세요.",
+          "isDamage": "손해입니다 (부가세 없음)"
+        },
+        "checklist": {
+          "title": "장비 종류별 체크리스트",
+          "description": "인도와 반납 때 확인하는 항목입니다. 트레일러와 굴착기는 항목이 다릅니다.",
+          "scope": "적용 대상",
+          "allItems": "모든 품목",
+          "empty": "아직 체크리스트가 없습니다. 템플릿으로 만드세요.",
+          "add": "점검 항목 추가",
+          "newPoint": "새 점검 항목",
+          "editPoint": "점검 항목 수정",
+          "name": "무엇을 점검해야 하나요?",
+          "type": "유형",
+          "unit": "단위",
+          "unitPlaceholder": "예: 개, 시간, km",
+          "when": "시점",
+          "isRequired": "반드시 입력",
+          "required": "필수",
+          "types": {
+            "checkbox": "체크",
+            "number": "숫자",
+            "text": "텍스트"
+          },
+          "sides": {
+            "both": "출고 및 반납",
+            "departure": "출고만",
+            "return": "반납만"
+          },
+          "sidesShort": {
+            "both": "둘 다",
+            "departure": "출고",
+            "return": "반납"
+          },
+          "templates": {
+            "trailer": "트레일러",
+            "excavator": "굴착기 / 건설 장비",
+            "plate": "콤팩터",
+            "cutter": "콘크리트 절단기",
+            "vehicle": "차량",
+            "blank": "빈 목록"
+          },
+          "points": {
+            "pieces": "개",
+            "spareWheel": "예비 바퀴",
+            "registration": "자동차 등록증",
+            "licence": "운전면허증 확인함",
+            "hours": "가동 시간",
+            "keys": "열쇠",
+            "fuel": "연료 가득",
+            "lights": "등화 작동",
+            "tires": "타이어 상태 양호",
+            "coupling": "연결 장치와 안전 케이블 양호",
+            "jockeyWheel": "지지 바퀴 양호",
+            "tarp": "덮개와 적재함 손상 없음",
+            "lock": "자물쇠와 열쇠 있음",
+            "fuelLevel": "연료량",
+            "leaks": "오일·유압 누출 없음",
+            "tracks": "무한궤도 또는 타이어 양호",
+            "attachments": "버킷과 부착 장비",
+            "manual": "사용 설명서 있음",
+            "instruction": "사용 교육 받음",
+            "oil": "오일량 양호",
+            "starts": "시동 및 작동",
+            "plateIntact": "플레이트와 손잡이 손상 없음",
+            "mat": "고무 매트 있음",
+            "blade": "날에 균열 없음",
+            "guard": "보호 덮개 고정",
+            "water": "급수 연결부 누수 없음",
+            "tools": "날 교체 공구 있음",
+            "odometer": "주행 거리",
+            "bodywork": "차체와 유리 손상 없음",
+            "safetyKit": "삼각대, 조끼, 구급함 있음"
+          },
+          "create": "체크리스트 만들기",
+          "edit": "체크리스트 수정",
+          "pickTemplate": "템플릿을 선택하세요. 항목은 나중에 모두 바꿀 수 있습니다.",
+          "listName": "체크리스트 이름",
+          "someItems": "특정 상품",
+          "allHint": "이 항목은 모든 상품에 추가됩니다.",
+          "scopeHint": "카테고리 또는 개별 상품. 상품 전용 목록이 우선합니다.",
+          "replaces": "이미 체크리스트가 있습니다. 이 목록으로 바뀝니다.",
+          "pointCount": "{count, plural, other {#개 항목}}",
+          "moveUp": "“{name}” 위로",
+          "moveDown": "“{name}” 아래로",
+          "confirmDelete": "정말 삭제",
+          "addPoint": "추가",
+          "applyPoint": "적용"
+        },
+        "defects": {
+          "existing": "기존 결함",
+          "atPickup": "인도 시 이미 있던 결함",
+          "newDamage": "새 손상",
+          "add": "결함 추가",
+          "addDamage": "새 손상 추가",
+          "none": "기록된 결함이 없습니다.",
+          "hint": "‘수리 완료’를 누를 때까지 모든 인도 보고서에 표시됩니다.",
+          "onProduct": "이 품목은 개별 장비로 관리되지 않으므로 결함이 품목 전체에 적용됩니다.",
+          "what": "어떤 결함인가요?",
+          "placeholder": "예: 왼쪽 긁힘",
+          "photo": "사진(선택)",
+          "openPhoto": "사진 보기: {name}",
+          "unsafe": "운행 부적합 / 사용 불가",
+          "unsafeHint": "내보내기 전에 결함을 수리하거나 장비를 차단하세요.",
+          "fixed": "수리 완료",
+          "newHint": "반납을 완료하면 장비의 결함으로 저장됩니다.",
+          "block": "장비 차단",
+          "blocked": "장비가 차단됨",
+          "blockedHint": "예약에 다른 장비를 배정하세요.",
+          "handOver": "그래도 인도",
+          "pointNotOk": "{name}: 아니요"
+        }
       },
       "payments": {
         "title": "결제",
@@ -8458,6 +8736,150 @@
         "daysHelp": "임대가 반납 처리된 후의 달력 기준 일수로, 1일부터 {max}일까지입니다. 청구되지 않은 카드 보류는 포함되지 않습니다. 반환이 아니라 해제됩니다.",
         "offHelp": "기본적으로 꺼져 있습니다. 끄면 추적과 알림이 숨겨지며, 결제나 기록은 삭제되지 않습니다."
       },
+      "companyIdentity": {
+        "title": "회사",
+        "description": "이 정보는 여기에서만 입력합니다. 계약서, 점검표, 법적 고지, 매장에서 사용됩니다.",
+        "edit": "회사 정보 열기",
+        "missing": "{count, plural, other {정보 #개가 없습니다}}",
+        "missingNames": {
+          "legalName": "회사명",
+          "legalForm": "법적 형태",
+          "ownerName": "소유주 또는 대표이사",
+          "address": "주소",
+          "phone": "전화번호",
+          "email": "이메일",
+          "taxNumber": "세금 번호(Steuernummer)"
+        },
+        "missingHints": {
+          "legalName": "없음. 계약서와 법적 고지에 표시됩니다.",
+          "legalForm": "없음. 계약서와 법적 고지에 표시됩니다.",
+          "ownerName": "없음. GmbH 또는 UG의 경우 대표이사를 입력합니다.",
+          "address": "없음. 도로명, 우편번호, 도시가 계약서와 법적 고지에 표시됩니다.",
+          "phone": "없음. 계약서와 법적 고지에 표시됩니다.",
+          "email": "없음. 계약서와 법적 고지에 표시됩니다.",
+          "taxNumber": "없음. 청구서에는 이 번호나 VAT 번호(USt-IdNr.)가 필요합니다."
+        },
+        "name": {
+          "title": "이름",
+          "legalName": "회사명",
+          "legalForm": "법적 형태",
+          "choose": "선택해 주세요",
+          "owner": "소유주",
+          "ownerHint": "GmbH 또는 UG의 경우 대표이사"
+        },
+        "address": {
+          "title": "주소",
+          "street": "도로명과 번지",
+          "postalCode": "우편번호",
+          "city": "도시",
+          "pickupHere": "고객이 여기에서 수령합니다",
+          "pickupHereHint": "끔: 별도의 수령 주소",
+          "pickup": "수령 주소"
+        },
+        "contact": {
+          "title": "연락처",
+          "phone": "전화번호",
+          "email": "이메일"
+        },
+        "tax": {
+          "title": "세금",
+          "smallBusiness": "소규모 사업자(Kleinunternehmer, § 19 UStG)",
+          "smallBusinessHint": "켬: VAT 없는 가격이 적용되고 계약서에 안내가 들어갑니다. 세율은 ‘세금’에서 변경합니다.",
+          "taxNumber": "세금 번호(Steuernummer)",
+          "vatNumber": "VAT 번호(USt-IdNr., 있는 경우)"
+        },
+        "register": {
+          "title": "상업 등기부(Handelsregister)",
+          "description": "회사가 등기된 경우에만",
+          "court": "등기 법원",
+          "number": "등기 번호"
+        },
+        "usedIn": {
+          "title": "정보가 표시되는 곳",
+          "contract": "대여 계약서",
+          "inspection": "출고 및 반납 점검표",
+          "legalNotice": "법적 고지(Impressum)",
+          "missing": "없음: {fields}",
+          "done": "모두 입력됨"
+        },
+        "region": {
+          "title": "국가, 시간대 및 통화"
+        }
+      },
+      "rentalContract": {
+        "title": "대여 계약서",
+        "description": "대여 계약서와 매장에 적용되는 조건",
+        "edit": "대여 계약서 열기",
+        "shopNote": "이 조건은 대여 계약서에서 가져옵니다. 변경은 그곳에서만 할 수 있습니다.",
+        "companyMissing": "계약서에 필요한 회사 정보가 부족합니다",
+        "activeNote": "변경 사항은 새 예약에 적용됩니다. 기존 계약은 그대로 유지됩니다.",
+        "inactiveNote": "계약서에서 아직 이 문구를 사용하지 않습니다. 확인한 후 켜 주세요.",
+        "legalReview": "이 문구는 초안입니다. 사용하기 전에 변호사에게 검토를 받으세요.",
+        "activate": "문구 켜기",
+        "preview": "미리보기",
+        "notSet": "아직 설정되지 않음",
+        "missingValue": "없음: {name}. 이 단락은 인쇄되지 않습니다.",
+        "unknownName": "알 수 없는 값 {name}",
+        "printSection": "‘{title}’ 인쇄",
+        "resetAll": "모든 문구를 기본값으로 재설정",
+        "units": {
+          "years": "세",
+          "hoursBefore": "시간 전",
+          "dailyPrices": "일일 요금"
+        },
+        "values": {
+          "title": "값",
+          "description": "문구에 자동으로 들어갑니다.",
+          "cleaningFee": "청소",
+          "minimumAge": "최소 연령",
+          "lateReturnDays": "늦은 반납, 시작된 하루마다",
+          "freeCancellationHours": "무료 취소 기한",
+          "lateCancellationDays": "기한 이후 요금",
+          "ownExpenses": "고장 시 고객 지출 한도",
+          "excess": "손상 건당 자기부담금",
+          "abroad": "해외 운행",
+          "shared": "취소 기한은 예약 규칙에도 적용됩니다.",
+          "insuranceScope": "무엇이 보험에 포함되나요?"
+        },
+        "abroad": {
+          "forbidden": "허용 안 됨",
+          "on_request": "문의 시 가능",
+          "allowed": "허용됨"
+        },
+        "sections": {
+          "title": "섹션",
+          "description": "눌러서 수정하세요. 스위치를 끄면 계약서에서 섹션이 빠집니다."
+        },
+        "additions": {
+          "title": "카테고리별 추가 조항",
+          "description": "해당 품목을 대여할 때만 계약서에 들어갑니다.",
+          "onlyFor": "{category} 카테고리에만 적용",
+          "noCategory": "카테고리를 선택하지 않으면 추가 조항이 인쇄되지 않습니다"
+        },
+        "editor": {
+          "title": "섹션 수정",
+          "heading": "제목",
+          "text": "본문",
+          "textHint": "새 단락을 만들려면 한 줄을 비워 두세요. 목록을 만들려면 줄을 ‘- ’로 시작하세요.",
+          "category": "카테고리",
+          "chooseCategory": "카테고리 선택",
+          "categoryHint": "이 카테고리의 품목을 대여할 때만 추가 조항이 계약서에 들어갑니다.",
+          "unknown": "계약서에서 알 수 없는 값입니다: {names}. 적힌 그대로 인쇄됩니다.",
+          "insert": "값 삽입",
+          "reset": "재설정",
+          "apply": "적용"
+        },
+        "insured": "품목이 보험에 가입되어 있음",
+        "insuranceScopePlaceholder": "예: 도난 및 화재",
+        "insurance": {
+          "open": "아직 지정 안 함",
+          "openHint": "계약서에 보험 내용이 없습니다. 언제든지 여기에서 추가할 수 있습니다.",
+          "no": "아니요",
+          "noHint": "장비 손상은 귀사를 통해 보험 처리되지 않는다고 계약서에 표시됩니다.",
+          "yes": "예",
+          "yesHint": "계약서에 대여업체가 보험에 가입되어 있다고 표시됩니다. 그 이상은 약속하지 않습니다."
+        }
+      },
       "extras": {
         "title": "추가 옵션",
         "description": "고객이 대여에 추가할 수 있는 항목: 주행거리 패키지, 보험, 추가 운전자, 고정 벨트.",
@@ -8507,7 +8929,9 @@
           "driver": "추가 운전자",
           "straps": "고정 벨트",
           "blank": "직접 만들기"
-        }
+        },
+        "insuranceOpen": "장비의 보험 여부를 계약서에 지정하면 보험 템플릿이 표시됩니다.",
+        "insuranceOpenLink": "계약서에서 지정"
       },
       "emailDelivery": {
         "title": "이메일 발송",
@@ -9712,7 +10136,8 @@
       "title": {
         "contract": "계약서 서명 받기",
         "departure_inspection": "출고 보고서 서명 받기",
-        "return_inspection": "반납 보고서 서명 받기"
+        "return_inspection": "반납 보고서 서명 받기",
+        "contract_and_report": "계약서와 출고 보고서 서명 받기"
       },
       "helpLabel": "이용 방법",
       "help": "고객이 자신의 휴대폰으로 QR 코드를 스캔하거나, 로그인하지 않은 태블릿에서 링크를 여는 것이 가장 좋습니다. 이 기기에서 열어 고객에게 건넬 수도 있습니다. 페이지에는 이 문서만 표시되며 귀하의 세션은 절대 표시되지 않습니다. 링크는 한 번만 사용할 수 있으며 15분 후 만료됩니다.",
@@ -9879,12 +10304,17 @@
         "useDeposit": "보증금에서 공제(보관 중: {amount})",
         "incomplete": "모든 항목의 설명, 수량, 가격을 입력하세요.",
         "success": "추가 청구 {number} 발행됨",
-        "error": "추가 청구를 만들 수 없습니다."
+        "error": "추가 청구를 만들 수 없습니다.",
+        "fromReport": "반납 보고서에서 가져왔습니다. 삭제한 항목은 청구되지 않습니다."
       },
       "deposit": {
         "title": "보증금 정산",
         "open": "반환할 금액: {amount}",
         "settled": "정산 완료"
+      },
+      "unbilled": {
+        "title": "반납 보고서 중 미청구: {amount}",
+        "invoiceFirst": "먼저 청구서 만들기"
       }
     }
   },
@@ -11413,7 +11843,11 @@
         "email": "이메일",
         "phone": "전화",
         "address": "주소",
-        "metaDescription": "{name}에 대한 법적 고지: 사이트 게시자, 호스트 및 연락처 세부 정보."
+        "metaDescription": "{name}에 대한 법적 고지: 사이트 게시자, 호스트 및 연락처 세부 정보.",
+        "owner": "소유주",
+        "representedBy": "대표자",
+        "register": "등기부",
+        "vatNumber": "VAT 식별 번호(USt-IdNr.)"
       },
       "hosting": {
         "title": "호스팅",
@@ -12051,7 +12485,11 @@
     "parties": {
       "landlord": "대여업체",
       "customer": "고객",
-      "contact": "연락처"
+      "contact": "연락처",
+      "owner": "소유주: {name}",
+      "representedBy": "대표자: {name}",
+      "vatNumber": "VAT 번호(USt-IdNr.): {number}",
+      "taxNumber": "세금 번호(Steuernummer): {number}"
     },
     "period": {
       "start": "시작",
@@ -12067,7 +12505,11 @@
       "unitPrice": "단가",
       "total": "합계",
       "unitIdentifiers": "식별자: {identifiers}",
-      "insured": "파손/도난 보장이 적용됩니다."
+      "insured": "파손/도난 보장이 적용됩니다.",
+      "assetNumber": "물품 번호",
+      "mileageIncluded": "{km} km 포함",
+      "mileageExtra": "추가 1 km당 {price}",
+      "mileageUnlimited": "주행 거리 무제한"
     },
     "totals": {
       "subtotalHT": "소계(VAT 별도)",
@@ -12084,7 +12526,8 @@
       "includedHT": "그중 공급가액",
       "includedTax": "그중 부가가치세({rate}%)",
       "includedTaxNoRate": "그중 부가가치세",
-      "deposit": "보증금"
+      "deposit": "보증금",
+      "smallBusiness": "독일 부가가치세법(UStG) § 19에 따라 VAT가 부과되지 않습니다."
     },
     "paymentTypes": {
       "rental": "렌탈",
@@ -12123,7 +12566,8 @@
       "onLink": "전자 서명됨",
       "signerLabel": "서명자:",
       "signedOnLabel": "서명 일시:",
-      "validatedOnLabel": "승인 일시:"
+      "validatedOnLabel": "승인 일시:",
+      "termsIntro": "대여업체와 고객은 다음 대여 조건으로 이 계약을 체결합니다."
     },
     "conditions": {
       "condition1": "장비가 제대로 작동하는 상태로 임대되었습니다.",
@@ -12133,15 +12577,14 @@
     },
     "legal": {
       "text1": "이 문서는 임대 계약서 및 청구서 역할을 합니다. 이는 언급된 조건에 따라 위에 설명된 장비 임대에 대한 당사자 간의 합의를 증명합니다.",
-      "text2": "납부를 연체한 경우에는 법정 요율에 따라 연체 벌금이 적용됩니다. 복구 비용에 대한 고정 보상: 40유로.",
-      "companyInfo": "{name} - SIRET {siret}",
-      "tvaApplicable": "부가가치세 {tva}",
-      "tvaNotApplicable": "VAT 미적용, 예술. CGI 293B"
+      "text2": "납부를 연체한 경우에는 법정 요율에 따라 연체 벌금이 적용됩니다. 복구 비용에 대한 고정 보상: 40유로."
     },
     "footer": {
       "poweredBy": "Louez.io로 구동",
-      "generatedOn": "{date}에서 생성된 문서"
-    }
+      "generatedOn": "{date}에서 생성된 문서",
+      "page": "{page}/{total}페이지"
+    },
+    "previewWatermark": "견본"
   },
   "validation": {
     "required": "이 필드는 필수입니다",
@@ -12348,6 +12791,7 @@
     "invalidAmount": "잘못된 금액",
     "amountExceedsDeposit": "금액이 수령한 보증금을 초과합니다.",
     "amountExceedsDue": "금액이 남은 미지급액을 초과합니다",
+    "amountsChanged": "미지급액이 변경되었습니다. 다시 확인해 주세요.",
     "paymentNotFound": "이 결제는 더 이상 존재하지 않습니다. 페이지를 새로고침하세요.",
     "amountTooPrecise": "이 금액은 통화에서 허용하는 소수 자릿수를 초과합니다.",
     "currencyNotSupportedForPayments": "이 통화의 결제는 기록할 수 없습니다. Louez는 소수점 세 자리 통화를 지원하지 않습니다.",
@@ -13168,7 +13612,8 @@
     "documents": {
       "contract": "렌탈 계약서",
       "departure_inspection": "출고 점검 보고서",
-      "return_inspection": "반납 점검 보고서"
+      "return_inspection": "반납 점검 보고서",
+      "contract_and_report": "렌탈 계약서와 출고 보고서"
     },
     "reservation": "예약 #{number}",
     "helpLabel": "도움말",
@@ -13197,7 +13642,8 @@
     "clear": "지우기",
     "accept": {
       "contract": "계약서와 렌탈 약관을 읽었으며 이에 동의합니다.",
-      "inspection": "이 보고서에 기재된 상태를 확인합니다."
+      "inspection": "이 보고서에 기재된 상태를 확인합니다.",
+      "contract_and_report": "렌탈 계약서와 약관을 읽었으며 이에 동의합니다. 출고 보고서에 기재된 상태를 확인합니다."
     },
     "submit": "서명",
     "failed": "서명을 저장하지 못했습니다. 다시 시도해 주세요.",
@@ -13220,7 +13666,18 @@
     "unavailable": {
       "title": "문서를 표시할 수 없음",
       "description": "지금은 표시할 수 없습니다. 매장에 새 링크를 요청하세요."
-    }
+    },
+    "notClean": "깨끗하지 않음",
+    "refund": "고객님께 환급",
+    "owed": "더 낼 금액",
+    "objection": {
+      "label": "기재된 내용 중 동의하지 않는 것이 있습니다.",
+      "reason": "무엇이 잘못되었나요?"
+    },
+    "presentAtHandover": "인도 시 이미 있던 결함",
+    "newDamage": "새 손상",
+    "unsafe": "운행 부적합 / 사용 불가",
+    "bothHint": "서명 하나가 두 문서에 모두 적용됩니다."
   },
   "partnerSpace": {
     "metaTitle": "파트너 페이지",

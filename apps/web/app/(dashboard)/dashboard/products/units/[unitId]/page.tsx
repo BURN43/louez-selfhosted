@@ -2,6 +2,7 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 
+import { listOpenDefects } from "@louez/api/services/item-defects";
 import { Badge, Button, Card, CardContent, CardHeader, CardTitle } from "@louez/ui";
 import {
   PageHeader,
@@ -13,6 +14,7 @@ import {
 import { hasPermission, meterUnitOf, toStoreDate, unitFieldsOf } from "@louez/utils";
 
 import { DashboardBreadcrumbLabel } from "@/components/dashboard/dashboard-breadcrumbs-context";
+import { ItemDefectsCard } from "@/components/dashboard/defects/item-defects-card";
 import { UnitCheckBadges } from "@/components/dashboard/unit-check-badges";
 import { getRequestFormatLocale } from "@/lib/i18n/format-locale.server";
 import { getCurrentStore } from "@/lib/store-context";
@@ -44,14 +46,17 @@ const UnitPage = async ({ params }: UnitPageProps) => {
   const unit = await getUnit(store.id, unitId);
   if (!unit) notFound();
 
-  const [t, tInventory, tNotes, format, { intl: formatLocale }, bookings] = await Promise.all([
-    getTranslations("assets"),
-    getTranslations("dashboard.products.detail.inventory"),
-    getTranslations("dashboard.inventory.editDialog"),
-    getFormatter(),
-    getRequestFormatLocale(),
-    getUnitBookings(store.id, unit.id),
-  ]);
+  const [t, tInventory, tNotes, format, { intl: formatLocale }, bookings, openDefects] =
+    await Promise.all([
+      getTranslations("assets"),
+      getTranslations("dashboard.products.detail.inventory"),
+      getTranslations("dashboard.inventory.editDialog"),
+      getFormatter(),
+      getRequestFormatLocale(),
+      getUnitBookings(store.id, unit.id),
+      listOpenDefects(store.id, [unit.productId]),
+    ]);
+  const defects = openDefects.filter(({ productUnitId }) => productUnitId === unit.id);
   const timezone = store.settings?.timezone;
   const today = toStoreDate(new Date(), timezone);
   const label = unit.assetNumber ?? unit.identifier;
@@ -148,6 +153,18 @@ const UnitPage = async ({ params }: UnitPageProps) => {
           )}
         </CardContent>
       </Card>
+
+      <ItemDefectsCard
+        productId={unit.productId}
+        productUnitId={unit.id}
+        canWrite={hasPermission(store.role, "write")}
+        defects={defects.map(({ id, description, isUnsafe, photo }) => ({
+          id,
+          description,
+          isUnsafe,
+          photoUrl: photo?.url ?? null,
+        }))}
+      />
 
       <Card>
         <CardHeader>

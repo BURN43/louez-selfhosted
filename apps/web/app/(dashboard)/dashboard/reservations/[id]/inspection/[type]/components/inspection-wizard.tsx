@@ -9,13 +9,15 @@ import { ArrowLeft, Camera, FileCheck } from "lucide-react";
 import { useNow, useTranslations } from "next-intl";
 
 import type { RepairDowntimeSuggestion } from "@louez/api/contracts/inspections";
+import type { InspectionPoint } from "@louez/api/services/inspection-checklists";
 import type { ConditionRating, InspectionType } from "@louez/types";
 import { Badge, Button, Textarea, toastManager } from "@louez/ui";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@louez/ui";
 import { Kbd } from "@louez/ui/components/kbd";
 import { useCopyToClipboard } from "@louez/ui/hooks/use-copy-to-clipboard";
-import { cn } from "@louez/utils";
+import { cn, formatCurrency, meterUnitNamed } from "@louez/utils";
 
+import type { ShownDefect } from "@/components/dashboard/defects/defect-list";
 import { PhoneActionBar } from "@/components/dashboard/phone/phone-action-bar";
 import { PhonePageHeader } from "@/components/dashboard/phone/phone-page-header";
 import {
@@ -24,21 +26,37 @@ import {
   STORE_ACCENT_TONE,
 } from "@/components/dashboard/phone/util.phone-tones";
 import { SigningLinkDialog } from "@/components/dashboard/signing-link-dialog";
+import { SignaturePad } from "@/components/signature/signature-pad";
 import { invalidateReservationDetail } from "@/lib/orpc/invalidation";
 import { inspectionsMutations } from "@/lib/queries/inspections.queries";
 import { ProductImage } from "@/components/product/product-image";
 import { useBackTo } from "@/hooks/use-back-to";
+import { useFormatLocale } from "@/hooks/use-format-locale";
 import { useStore } from "@/contexts/store-context";
 import { useHideMobileTabBar } from "@/hooks/use-mobile-tab-bar-hidden";
+import { formatReading } from "@/lib/utils/util.reading";
 import { useLeaveGuard } from "@/hooks/use-leave-guard";
 
 import { ReadingSection } from "../../../reservation-reading-sections";
+import type { BookedMileage } from "../../../edit/utils/extra-km";
 import { useCounterFormat } from "../../../use-counter-format";
+import { formatAmountInput } from "../../../util.payment-amount-input";
+import { damageRowsOf, extraKmOf, startedDaysLate } from "../util.return-deductions";
 import { type DepartureState, DepartureStateStrip } from "./departure-state";
 import { QuickConditionSelector, quickToFullCondition } from "./condition-selector";
+import { type DepositDeduction, InspectionDeposit, keptDeductions } from "./inspection-deposit";
+import {
+  InspectionPoints,
+  type PointValue,
+  isPointFilled,
+  toFieldValue,
+} from "./inspection-points";
 import { type CapturedPhoto, PhotoCapture } from "./photo-capture";
 import { RepairDowntimeSuggestionDialog } from "./repair-downtime-suggestion-dialog";
 import { reservationLinesByUnit } from "./util.repair-downtime";
+import { ItemDefects, type NewDamage } from "./item-defects";
+import { OpenPointsDialog } from "./open-points-dialog";
+import { UnsafeHandoverDialog } from "./unsafe-handover-dialog";
 import { InspectionView } from "./inspection-view";
 
 interface ReservationItem {
@@ -54,6 +72,12 @@ interface ReservationItem {
   };
   /** On a return, what the departure inspection recorded. */
   departure?: DepartureState;
+  /** What the store checks on it beside its state. */
+  points?: InspectionPoint[];
+  /** What is wrong with it already: at a return, as it left. Absent where it cannot be noted. */
+  defects?: ShownDefect[];
+  /** What its meter last showed, on a pickup. */
+  lastReading?: string | null;
 }
 
 interface InspectionWizardProps {
@@ -64,6 +88,16 @@ interface InspectionWizardProps {
   items: ReservationItem[];
   requireSignature: boolean;
   maxPhotosPerItem: number;
+  /** On a return, the deposit to settle; null without one. */
+  deposit?: { deposit: string; isCollected: boolean } | null;
+  /** What the rental contract charges for the cleaning; null when it names none. */
+  cleaningFee?: string | null;
+  /** What it charges for each day begun of a late return; null when it does not say. */
+  lateFee?: string | null;
+  /** The booked mileage package, when it has an end. */
+  mileage?: BookedMileage | null;
+  /** A German store charges damage apart from services: each amount says which it is. */
+  asksKind?: boolean;
   /** When the pickup or the return is planned. */
   dueAt?: Date;
   onComplete?: () => void;
@@ -82,9 +116,29 @@ interface ItemInspection {
   reservationItemId: string;
   productUnitId: string | null;
   condition: QuickCondition;
+  isClean: boolean;
+  points: Record<string, PointValue>;
   notes: string;
   photos: CapturedPhoto[];
+  defects: ShownDefect[];
+  /** The checklist's points noted as one of them. */
+  defectPoints: string[];
+  /** What this return found. */
+  damages: NewDamage[];
 }
+
+const untouched = (item: ReservationItem): ItemInspection => ({
+  reservationItemId: item.reservationItemId,
+  productUnitId: item.productUnitId,
+  condition: "ok",
+  isClean: true,
+  points: {},
+  notes: "",
+  photos: [],
+  defects: item.defects ?? [],
+  defectPoints: [],
+  damages: [],
+});
 
 // ============================================================================
 // One item's row
@@ -92,10 +146,13 @@ interface ItemInspection {
 
 interface ItemRowProps {
   index: number;
+  isReturn: boolean;
   item: ReservationItem;
   inspection: ItemInspection;
   maxPhotos: number;
   readOnly: boolean;
+  /** Shows the required points still open. */
+  showMissing: boolean;
   onChange: (data: Partial<ItemInspection>) => void;
 }
 
@@ -104,8 +161,20 @@ interface ItemRowProps {
  * beside it. Photos and the note open under the item: by themselves when it is
  * worn or damaged, on the camera otherwise.
  */
-function ItemRow({ index, item, inspection, maxPhotos, readOnly, onChange }: ItemRowProps) {
+function ItemRow({
+  index,
+  isReturn,
+  item,
+  inspection,
+  maxPhotos,
+  readOnly,
+  showMissing,
+  onChange,
+}: ItemRowProps) {
   const t = useTranslations("dashboard.settings.inspection");
+  const [defectDraft, setDefectDraft] = useState<string | null>(null);
+  // The point the defect being written was noted from.
+  const [defectPoint, setDefectPoint] = useState<string | null>(null);
   const [opened, setOpened] = useState(false);
   // The camera's click while the row is closed: the picker opens once it shows.
   const [pickOnOpen, setPickOnOpen] = useState(false);
@@ -200,7 +269,13 @@ function ItemRow({ index, item, inspection, maxPhotos, readOnly, onChange }: Ite
           </Tooltip>
           <QuickConditionSelector
             value={inspection.condition}
-            onChange={(condition) => onChange({ condition })}
+            onChange={(condition) => {
+              // A damage at the return is a new one, said in words: the state follows from it.
+              if (!isReturn || !item.defects) onChange({ condition });
+              else if (condition === "damage")
+                setDefectDraft(inspection.damages.length ? null : "");
+              else if (inspection.damages.length === 0) onChange({ condition });
+            }}
             wideOnPhone={!readOnly}
           />
         </div>
@@ -230,6 +305,62 @@ function ItemRow({ index, item, inspection, maxPhotos, readOnly, onChange }: Ite
           />
         </div>
       ) : null}
+      {readOnly ? null : (
+        <InspectionPoints
+          points={item.points ?? []}
+          values={inspection.points}
+          departure={item.departure?.points}
+          lastReading={item.lastReading}
+          isClean={inspection.isClean}
+          showMissing={showMissing}
+          onChange={(pointId, value) =>
+            onChange({ points: { ...inspection.points, [pointId]: value } })
+          }
+          onCleanChange={(isClean) => onChange({ isClean })}
+          onDefect={
+            item.defects && !isReturn
+              ? ({ id, name }) => {
+                  setDefectPoint(id);
+                  setDefectDraft(t("defects.pointNotOk", { name }));
+                }
+              : undefined
+          }
+          defectPoints={inspection.defectPoints}
+          itemName={[item.product.name, item.unitIdentifier].filter(Boolean).join(" · ")}
+          onAllInOrder={(pointIds) =>
+            onChange({
+              points: {
+                ...inspection.points,
+                ...Object.fromEntries(pointIds.map((pointId) => [pointId, true])),
+              },
+            })
+          }
+        />
+      )}
+      {item.defects && !readOnly ? (
+        <ItemDefects
+          item={{ productId: item.product.id, productUnitId: item.productUnitId }}
+          isReturn={isReturn}
+          defects={inspection.defects}
+          damages={inspection.damages}
+          draft={defectDraft}
+          onDraft={(draft) => {
+            setDefectDraft(draft);
+            setDefectPoint(null);
+          }}
+          onDefects={(defects) =>
+            onChange({
+              defects,
+              ...(defectPoint && defects.length > inspection.defects.length
+                ? { defectPoints: [...inspection.defectPoints, defectPoint] }
+                : {}),
+            })
+          }
+          onDamages={(damages) =>
+            onChange({ damages, condition: damages.length > 0 ? "damage" : "ok" })
+          }
+        />
+      ) : null}
     </li>
   );
 }
@@ -253,6 +384,11 @@ export function InspectionWizard({
   items,
   requireSignature,
   maxPhotosPerItem,
+  deposit = null,
+  cleaningFee = null,
+  lateFee = null,
+  mileage = null,
+  asksKind = false,
   dueAt,
   onComplete,
   readOnly = false,
@@ -264,22 +400,30 @@ export function InspectionWizard({
   const { mutateAsync: completeInspection } = useMutation(inspectionsMutations.complete());
   const t = useTranslations("dashboard.settings.inspection");
   const tReservations = useTranslations("dashboard.reservations");
+  const tExtraKm = useTranslations("dashboard.reservations.extraKm");
+  const { intl } = useFormatLocale();
+  const now = useNow();
+  const { timezone, currency } = useStore();
 
   const [inspections, setInspections] = useState<Map<string, ItemInspection>>(() => {
     const map = new Map<string, ItemInspection>();
     items.forEach((item) => {
-      map.set(item.id, {
-        reservationItemId: item.reservationItemId,
-        productUnitId: item.productUnitId,
-        condition: "ok",
-        notes: "",
-        photos: [],
-        ...initialInspections?.[item.id],
-      });
+      map.set(item.id, { ...untouched(item), ...initialInspections?.[item.id] });
     });
     return map;
   });
   const [globalNotes, setGlobalNotes] = useState("");
+  // What the team changed on the suggested deductions, and the ones it added.
+  const [deductionEdits, setDeductionEdits] = useState<Record<string, Partial<DepositDeduction>>>(
+    {},
+  );
+  const [ownDeductions, setOwnDeductions] = useState<string[]>([]);
+  const [staffSignature, setStaffSignature] = useState<string | null>(null);
+  // Asked before it is finished: something marked as not to be used goes out, or points are open.
+  const [asks, setAsks] = useState<"unsafe" | "open" | null>(null);
+  // Set by a first try with something missing: what is missing then shows.
+  const [showMissing, setShowMissing] = useState(false);
+  const endRef = useRef<HTMLDivElement>(null);
   // The finished report handed to the customer to sign, then what follows it.
   const [signing, setSigning] = useState<{
     open: boolean;
@@ -308,6 +452,9 @@ export function InspectionWizard({
         (inspection) =>
           inspection.photos.length > 0 ||
           inspection.condition !== "ok" ||
+          !inspection.isClean ||
+          inspection.damages.length > 0 ||
+          Object.values(inspection.points).some(Boolean) ||
           inspection.notes.trim() !== "",
       ));
   const { guard, dialog: leaveGuardDialog } = useLeaveGuard(hasEnteredSomething);
@@ -339,19 +486,120 @@ export function InspectionWizard({
       setInspections((prev) => {
         const updated = new Map(prev);
         const item = items.find((candidate) => candidate.id === itemId);
-        const current = updated.get(itemId) || {
-          reservationItemId: item?.reservationItemId ?? itemId,
-          productUnitId: item?.productUnitId ?? null,
-          condition: "ok" as const,
-          notes: "",
-          photos: [],
-        };
-        updated.set(itemId, { ...current, ...data });
+        const current = updated.get(itemId) ?? (item && untouched(item));
+        if (current) updated.set(itemId, { ...current, ...data });
         return updated;
       });
     },
     [items],
   );
+
+  const suggestedAmount = (amount: number) => formatAmountInput(amount, intl, 2);
+  const extraKm = extraKmOf(
+    mileage,
+    items.map((item) => {
+      const point = item.points?.find(({ numberUnit }) => meterUnitNamed(numberUnit) === "km");
+      const end =
+        point && toFieldValue(point, inspections.get(item.id)?.points[point.id]).numberValue;
+      const start = item.departure?.kilometres;
+      return { start: start ? Number(start) : null, end: end ?? null };
+    }),
+  );
+  const daysLate = type === "return" && dueAt ? startedDaysLate(dueAt, now) : 0;
+  /** What the findings suggest keeping, as the team changed it, then what it added. */
+  const deductions: DepositDeduction[] = deposit
+    ? [
+        ...(Array.from(inspections.values()).some(({ isClean }) => !isClean)
+          ? [
+              {
+                key: "cleaning",
+                label: t("deposit.cleaning"),
+                hint: cleaningFee ? t("deposit.fromContract") : undefined,
+                amount: cleaningFee ? suggestedAmount(Number(cleaningFee)) : "",
+                isKept: cleaningFee !== null,
+                isOwn: false,
+                kind: "service" as const,
+              },
+            ]
+          : []),
+        // Never kept by itself: the two may have agreed on a later return.
+        ...(daysLate > 0
+          ? [
+              {
+                key: "late",
+                label: t("deposit.late"),
+                hint: t("deposit.lateDays", { count: daysLate }),
+                amount: lateFee ? suggestedAmount(Number(lateFee) * daysLate) : "",
+                isKept: false,
+                isOwn: false,
+                kind: "service" as const,
+              },
+            ]
+          : []),
+        ...(extraKm && mileage
+          ? [
+              {
+                key: "km",
+                label: tExtraKm("lineName", {
+                  extra: formatReading(extraKm.extraKm, null, intl),
+                  price: formatCurrency(mileage.extraKmPrice, currency, intl),
+                }),
+                hint: tExtraKm("lineDescription", {
+                  start: formatReading(extraKm.start, null, intl),
+                  end: formatReading(extraKm.end, null, intl),
+                  km: mileage.includedKm,
+                }),
+                amount: suggestedAmount(extraKm.amount),
+                isKept: true,
+                isOwn: false,
+                kind: "service" as const,
+              },
+            ]
+          : []),
+        ...damageRowsOf(
+          items.map((item) => ({
+            id: item.id,
+            name: item.product.name,
+            damages: inspections.get(item.id)?.damages ?? [],
+          })),
+        ).map((row) => ({
+          ...row,
+          hint: t("deposit.estimate"),
+          amount: "",
+          isKept: false,
+          isOwn: false,
+          kind: "damage" as const,
+        })),
+        ...ownDeductions.map((key) => ({
+          key,
+          label: "",
+          amount: "",
+          isKept: true,
+          isOwn: true,
+          kind: "service" as const,
+        })),
+      ].map((deduction) => ({ ...deduction, ...deductionEdits[deduction.key] }))
+    : [];
+
+  const openPoints = items.flatMap((item) => {
+    const open = (item.points ?? []).filter(
+      (point) => !isPointFilled(point, inspections.get(item.id)?.points[point.id]),
+    );
+    const isTickable = ({ fieldType }: InspectionPoint) => fieldType === "checkbox";
+    return open.length > 0
+      ? [
+          {
+            id: item.id,
+            name: [item.product.name, item.unitIdentifier].filter(Boolean).join(" · "),
+            unticked: open.filter(isTickable).map(({ name }) => name),
+            empty: open.filter((point) => !isTickable(point)).map(({ name }) => name),
+            required: open.filter(({ isRequired }) => isRequired).length,
+          },
+        ]
+      : [];
+  });
+  const missingPoints = openPoints.reduce((sum, { required }) => sum + required, 0);
+  const needsSignature = requireSignature && !readOnly && staffSignature === null;
 
   // The back arrow returns through the history when the reservation is where
   // the user came from: restored from the client cache, not rendered again.
@@ -375,25 +623,90 @@ export function InspectionWizard({
     [finishInspectionFlow],
   );
 
-  const handleSubmit = useCallback(async () => {
+  const unsafeItems = items.flatMap((item) => {
+    const unsafe = (inspections.get(item.id)?.defects ?? []).filter(({ isUnsafe }) => isUnsafe);
+    return type === "departure" && unsafe.length > 0
+      ? [
+          {
+            reservationItemId: item.reservationItemId,
+            productUnitId: item.productUnitId,
+            name: [item.product.name, item.unitIdentifier].filter(Boolean).join(" · "),
+            defects: unsafe.map(({ description }) => description).join("; "),
+          },
+        ]
+      : [];
+  });
+
+  // At the handover, the defects it goes out with; a return counts what is new as damage.
+  const defects =
+    type === "departure" ? Array.from(inspections.values()).flatMap((item) => item.defects) : [];
+  const open = readOnly
+    ? 0
+    : openPoints.reduce((sum, { unticked, empty }) => sum + unticked.length + empty.length, 0);
+  const counts = {
+    ok: open + defects.length === 0 ? tally.ok : 0,
+    open,
+    defects: defects.length,
+    unsafe: defects.filter(({ isUnsafe }) => isUnsafe).length,
+    wear: tally.wear,
+    damage: tally.damage,
+  };
+  /** Where the report stands: an item is only "OK" while no point and no defect is open. */
+  const status = (["ok", "open", "defects", "unsafe", "wear", "damage"] as const)
+    .filter((kind) => counts[kind] > 0)
+    .map((kind) => t(`wizard.tally.${kind}`, { count: counts[kind] }))
+    .join(", ");
+
+  const submit = async (accepted: "unsafe" | "open" | null) => {
     if (readOnly) {
       setCompletedAt(new Date());
       onComplete?.();
+      return;
+    }
+    setAsks(null);
+    if (missingPoints > 0 || needsSignature) {
+      setShowMissing(true);
+      toastManager.add({
+        title:
+          missingPoints > 0
+            ? t("points.missing", { count: missingPoints })
+            : t("signature.staffMissing"),
+        type: "error",
+      });
+      if (missingPoints === 0) {
+        endRef.current?.scrollIntoView({ block: "center", behavior: "smooth" });
+      }
+      return;
+    }
+    if (unsafeItems.length > 0 && accepted === null) {
+      setAsks("unsafe");
+      return;
+    }
+    if (openPoints.length > 0 && accepted !== "open") {
+      setAsks("open");
       return;
     }
     setIsSubmitting(true);
     let drafted = false;
 
     try {
-      const itemsData = Array.from(inspections.values()).map((inspection) => ({
+      const itemsData = Array.from(inspections, ([id, inspection]) => ({
         reservationItemId: inspection.reservationItemId,
         productUnitId: inspection.productUnitId,
         overallCondition: quickToFullCondition(inspection.condition) as ConditionRating,
+        isClean: inspection.isClean,
         notes: inspection.notes || null,
-        fieldValues: [],
+        fieldValues: (items.find((item) => item.id === id)?.points ?? []).map((point) =>
+          toFieldValue(point, inspection.points[point.id]),
+        ),
         photos: inspection.photos.map((photo) => ({
           key: photo.key,
           caption: photo.caption || null,
+        })),
+        newDamages: inspection.damages.map(({ description, isUnsafe, photo }) => ({
+          description,
+          isUnsafe,
+          photoKey: photo?.key ?? null,
         })),
       }));
 
@@ -404,6 +717,7 @@ export function InspectionWizard({
         type,
         notes: globalNotes || null,
         items: itemsData,
+        depositDeductions: keptDeductions(deductions),
       });
       drafted = true;
 
@@ -414,11 +728,12 @@ export function InspectionWizard({
         damageDescription: hasDamage
           ? Array.from(inspections.values())
               .filter((i) => i.condition === "damage")
-              .map((i) => i.notes)
+              .flatMap((i) => [...i.damages.map(({ description }) => description), i.notes])
               .filter(Boolean)
               .join("; ") || null
           : null,
         estimatedDamageCost: null,
+        staffSignature,
       });
 
       setSaved(true);
@@ -441,26 +756,12 @@ export function InspectionWizard({
     } finally {
       setIsSubmitting(false);
     }
-  }, [
-    inspections,
-    reservationId,
-    type,
-    globalNotes,
-    requireSignature,
-    t,
-    queryClient,
-    continueAfterReport,
-    readOnly,
-    onComplete,
-    router,
-    createInspection,
-    completeInspection,
-  ]);
+  };
+  const handleSubmit = () => void submit(null);
 
   // On a phone the page's own bar takes the tab bar's place.
   useHideMobileTabBar(!readOnly);
-  const { timezone, currency } = useStore();
-  const counterFormat = useCounterFormat({ now: useNow(), timezone, currency });
+  const counterFormat = useCounterFormat({ now, timezone, currency });
 
   const reservationLinesOfUnit = useMemo(() => reservationLinesByUnit(items), [items]);
 
@@ -593,25 +894,21 @@ export function InspectionWizard({
           className={cn(!readOnly && "max-md:[&>:has(h2)]:hidden max-md:[&>h2]:hidden")}
         >
           <p className="text-muted-foreground -mt-s mb-m text-body-s">
-            {t("wizard.defaultOkHint")}
+            {items.some(({ points }) => points?.some(({ fieldType }) => fieldType === "checkbox"))
+              ? t("wizard.tickHint")
+              : t("wizard.defaultOkHint")}
           </p>
           <ul>
             {items.map((item, index) => (
               <ItemRow
+                isReturn={type === "return"}
                 key={item.id}
                 index={index}
                 item={item}
-                inspection={
-                  inspections.get(item.id) ?? {
-                    reservationItemId: item.reservationItemId,
-                    productUnitId: item.productUnitId,
-                    condition: "ok",
-                    notes: "",
-                    photos: [],
-                  }
-                }
+                inspection={inspections.get(item.id) ?? untouched(item)}
                 maxPhotos={maxPhotosPerItem}
                 readOnly={readOnly}
+                showMissing={showMissing}
                 onChange={(data) => handleInspectionChange(item.id, data)}
               />
             ))}
@@ -628,6 +925,41 @@ export function InspectionWizard({
             className="max-md:corner-s!"
           />
         </ReadingSection>
+
+        {deposit && !readOnly ? (
+          <InspectionDeposit
+            deposit={deposit}
+            customerName={customerName}
+            currency={currency}
+            deductions={deductions}
+            asksKind={asksKind}
+            onChange={(key, patch) =>
+              setDeductionEdits((edits) => ({ ...edits, [key]: { ...edits[key], ...patch } }))
+            }
+            onAdd={() => setOwnDeductions((keys) => [...keys, `own-${keys.length}`])}
+          />
+        ) : null}
+
+        {requireSignature && !readOnly ? (
+          <div ref={endRef}>
+            <ReadingSection title={t("signature.staffTitle")}>
+              <p className="-mt-s mb-m text-body-s text-muted-foreground">
+                {t("signature.staffHint")}
+              </p>
+              <SignaturePad
+                onChange={setStaffSignature}
+                placeholder={t("signature.staffPlaceholder")}
+                clearLabel={t("signature.clear")}
+                disabled={isSubmitting}
+              />
+              {showMissing && needsSignature ? (
+                <p role="alert" className="mt-s text-body-s text-destructive">
+                  {t("signature.staffMissing")}
+                </p>
+              ) : null}
+            </ReadingSection>
+          </div>
+        ) : null}
 
         {/* Before signing: what was found, item by item (prod's summary step). */}
         <div className={cn(!readOnly && "max-md:hidden")}>
@@ -695,30 +1027,13 @@ export function InspectionWizard({
             !readOnly && "max-md:hidden",
           )}
         >
-          <p className="text-muted-foreground flex flex-wrap items-center gap-x-m text-body-s">
-            <span className="text-success-ink">
-              {tally.ok} {t("conditions.ok")}
-            </span>
-            <span aria-hidden>·</span>
-            <span className={cn(tally.wear > 0 && "text-warning-ink")}>
-              {tally.wear} {t("conditions.wear")}
-            </span>
-            <span aria-hidden>·</span>
-            <span className={cn(tally.damage > 0 && "text-destructive")}>
-              {tally.damage} {t("conditions.damage")}
-            </span>
-          </p>
+          <p className="text-body-s text-muted-foreground">{status}</p>
           {completeButton("inspection-complete")}
         </div>
       </div>
 
       {readOnly ? null : (
-        <PhoneActionBar
-          note={(["ok", "wear", "damage"] as const)
-            .filter((condition) => tally[condition] > 0)
-            .map((condition) => t(`wizard.tally.${condition}`, { count: tally[condition] }))
-            .join(", ")}
-        >
+        <PhoneActionBar note={status}>
           <Button
             className={cn(PHONE_BUTTON_SHAPE, PHONE_MAIN_BUTTON, STORE_ACCENT_TONE, "flex-1")}
             onClick={handleSubmit}
@@ -754,6 +1069,17 @@ export function InspectionWizard({
       )}
 
       {leaveGuardDialog}
+      <UnsafeHandoverDialog
+        reservationId={reservationId}
+        items={asks === "unsafe" ? unsafeItems : []}
+        onHandOver={() => void submit("unsafe")}
+        onClose={() => setAsks(null)}
+      />
+      <OpenPointsDialog
+        items={asks === "open" ? openPoints : []}
+        onFinish={() => void submit("open")}
+        onClose={() => setAsks(null)}
+      />
     </div>
   );
 }

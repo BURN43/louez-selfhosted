@@ -3,7 +3,12 @@ import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 
-import { openSigningLink, signingPath, signingTarget } from "@louez/api/services/signing-links";
+import {
+  contractBesideReport,
+  openSigningLink,
+  signingPath,
+  signingTarget,
+} from "@louez/api/services/signing-links";
 import { db } from "@louez/db";
 
 import { isLocale } from "@/i18n/config";
@@ -63,8 +68,14 @@ async function signingView(token: string, lang: string | undefined) {
   if (!snapshot) return <SigningClosed reason="closed" />;
   if (snapshotFingerprint(snapshot) !== link.contentHash) return <SigningClosed reason="stale" />;
 
+  const beside = await contractBesideReport(link);
+  const contract = beside && (await readDocumentSnapshot(db, beside.target));
+
   return (
     <SigningScreen
+      contract={
+        contract && { summary: signingSummaryOf(contract), hash: snapshotFingerprint(contract) }
+      }
       path={signingPath(token)}
       locale={lang}
       documentType={link.documentType}

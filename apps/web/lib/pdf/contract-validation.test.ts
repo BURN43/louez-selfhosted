@@ -66,7 +66,6 @@ const renderText = async ({
         phone: null,
         email: null,
         logoUrl: null,
-        siret: null,
         tvaNumber: null,
       },
       reservation: {

@@ -2892,7 +2892,8 @@
           "signedWith": "{date}に署名 · {method}",
           "invoices": "請求書とクレジットノート（{count}）",
           "paidNothingInvoiced": "{amount}支払い済み、未請求",
-          "open": "開く",
+          "show": "表示",
+          "hide": "非表示",
           "inspection": "点検",
           "inspectionDetail": "貸出：{departure} · 返却：{return}",
           "inspectionStarted": "開始済み",
@@ -4000,7 +4001,16 @@
             "confirm": "{amount} をもう一度返金"
           }
         },
-        "unpaidWarning": "この予約ではまだ {formattedAmount} を集める必要があります"
+        "unpaidWarning": "この予約ではまだ {formattedAmount} を集める必要があります",
+        "collect": {
+          "title": "{amount}を受け取る",
+          "description": "レンタルと保証金は別々の支払いとして記録されます。",
+          "total": "合計",
+          "method": "お客様のお支払い方法",
+          "received": "受領済み",
+          "separately": "別々または一部を記録",
+          "done": "レンタルと保証金を受領しました"
+        }
       },
       "requestPaymentModal": {
         "title": "支払いを要求する",
@@ -4283,6 +4293,119 @@
         "nothingToday": "今日の予定はありません。",
         "nothingAhead": "今日以降の予定はありません。"
       },
+      "incident": {
+        "report": "問題を報告",
+        "back": "予約に戻る",
+        "what": "何がありましたか？",
+        "titles": {
+          "theft": "盗難を報告",
+          "loss": "紛失を報告",
+          "defect": "不具合を報告",
+          "accident": "事故を報告"
+        },
+        "kinds": {
+          "theft": "盗難",
+          "loss": "紛失",
+          "defect": "不具合",
+          "accident": "事故または損傷"
+        },
+        "kindHints": {
+          "theft": "アイテムが盗まれた",
+          "loss": "アイテムまたはその一部がない",
+          "defect": "動かない、または壊れている",
+          "accident": "レンタル中の事故または損傷"
+        },
+        "item": "どのアイテムですか？",
+        "pickItem": "アイテムを選んでください",
+        "details": "詳細",
+        "noticedDay": "気づいた日",
+        "day": "発生日",
+        "time": "時刻",
+        "pickTime": "日付と時刻を入力してください",
+        "place": "場所",
+        "extent": "何がありませんか？",
+        "extents": {
+          "whole": "アイテム全体",
+          "part": "一部または付属品"
+        },
+        "usability": "まだ使えますか？",
+        "usabilities": {
+          "usable": "はい",
+          "limited": "一部だけ",
+          "unusable": "いいえ"
+        },
+        "descriptions": {
+          "theft": "わかっていることは？",
+          "loss": "わかっていることは？",
+          "defect": "何が動きませんか？",
+          "accident": "何がありましたか？"
+        },
+        "describe": "簡単に説明してください",
+        "missing": "未入力の項目があります",
+        "othersInvolved": "その他の関係者",
+        "othersHint": "名前、電話番号、車のナンバー、目撃者",
+        "police": "警察",
+        "policeReference": "受理番号",
+        "policeStation": "警察署",
+        "addLater": "後から追加できます。",
+        "photos": "写真",
+        "offer": "アイテム",
+        "block": "アイテムを利用停止にする",
+        "blockUnit": "今後は予約できなくなります",
+        "blockStock": "停止を解除するまで在庫が1つ減ります",
+        "laterBookings": "{count, plural, other {後の予約#件に影響}}",
+        "rent": "レンタル料",
+        "rentDecisions": {
+          "ended": "それ以降のレンタル料なし",
+          "reduced": "レンタル料を減額",
+          "unchanged": "レンタル料は変更なし",
+          "open": "未定"
+        },
+        "rentReduction": "お客様への返金額",
+        "rentNote": "契約に基づく提案です。ここでは支払いは行われません。",
+        "rentBack": "{amount}を返金",
+        "deposit": "保証金 {amount}",
+        "depositTitle": "保証金",
+        "depositDecisions": {
+          "held": "解決するまで預かる",
+          "unchanged": "取り決めどおり"
+        },
+        "depositHints": {
+          "held": "返却記録で精算します",
+          "unchanged": "返却時に返金します"
+        },
+        "save": "問題を保存",
+        "saved": "問題を保存しました",
+        "reported": {
+          "theft": "盗難を報告済み",
+          "loss": "紛失を報告済み",
+          "defect": "不具合を報告済み",
+          "accident": "事故または損傷を報告済み"
+        },
+        "stillMissing": "未入力",
+        "complete": "追加",
+        "change": "変更",
+        "blockedSince": "{date}から利用停止中",
+        "released": "停止を解除済み",
+        "release": "停止を解除",
+        "close": "完了にする",
+        "closedOn": "{date}に完了",
+        "stillBlocked": "アイテムはまだ利用停止中",
+        "reopen": "再開する",
+        "reportTitle": "報告書：{kind}",
+        "bookingNumber": "予約番号 {number}",
+        "createdOn": "作成日：{date}",
+        "customer": "お客様",
+        "landlord": "貸主",
+        "itemTitle": "レンタル品",
+        "handedOver": "引き渡し日：{date}",
+        "stateAtPickup": "受け渡し時の状態",
+        "state": "状態",
+        "rentAndDeposit": "レンタル料と保証金",
+        "toAdd": "後で記入",
+        "reportNote": "この内容は本日時点のものです。責任を認めるものではありません。",
+        "signHere": "場所、日付、署名"
+      },
       "extraKm": {
         "title": "超過距離",
         "terms": "パック：{km} km込み、以降1 kmあたり{price}。",
@@ -4323,6 +4446,7 @@
           "invoice": "請求書",
           "credit_note": "返金伝票",
           "deposit_statement": "保証金の精算",
+          "incident_report": "損傷報告書",
           "supplement": "追加請求",
           "correction": "請求書の訂正",
           "cancellation": "取消請求書"
@@ -7059,8 +7183,12 @@
           "tally": {
             "ok": "{count, plural, other {#点OK}}",
             "wear": "使用感あり{count}点",
-            "damage": "損傷あり{count}点"
-          }
+            "damage": "損傷あり{count}点",
+            "open": "{count, plural, other {未チェック#件}}",
+            "defects": "{count, plural, other {不具合#件}}",
+            "unsafe": "安全でない・使用不可{count}件"
+          },
+          "tickHint": "問題のない項目にチェックを入れてください。"
         },
         "conditions": {
           "excellent": "素晴らしい",
@@ -7091,7 +7219,11 @@
           "name": "署名者名",
           "skip": "スキップ",
           "skipDescription": "点検は署名なしで保存されます",
-          "signedAt": "署名日時：{date}"
+          "signedAt": "署名日時：{date}",
+          "staffTitle": "あなたの署名",
+          "staffHint": "この後、お客様が署名します。",
+          "staffPlaceholder": "ここに署名してください",
+          "staffMissing": "あなたの署名がありません"
         },
         "summary": {
           "totalItems": "機材",
@@ -7160,7 +7292,153 @@
           "startInspection": "点検を開始"
         },
         "modeSectionDescription": "顧客が機器を受け取った、または返却したことを確認するときの動作です。",
-        "contentSection": "写真・署名・レポート"
+        "contentSection": "写真・署名・レポート",
+        "points": {
+          "clean": "清潔",
+          "required": "入力してください",
+          "atPickup": "受け渡し時：{value}",
+          "missing": "{count, plural, other {未確認の項目が#件あります}}",
+          "yes": "はい",
+          "lastReading": "前回の値：{value}",
+          "belowLast": "前回の値より小さいです。確認してください。",
+          "asDefect": "「{name}」を不具合として記録",
+          "allInOrder": "すべて問題なし",
+          "open": {
+            "title": "未チェックの項目があります",
+            "description": "報告書には次のように記載されます。",
+            "no": "いいえ",
+            "empty": "未記入",
+            "back": "戻る",
+            "finish": "このまま完了"
+          }
+        },
+        "deposit": {
+          "title": "保証金を精算",
+          "description": "お客様は理由と金額を記録で確認できます。",
+          "collected": "受領済みの保証金",
+          "agreed": "取り決めた保証金（支払いは未記録）",
+          "cleaning": "清掃",
+          "fromContract": "契約より",
+          "estimate": "見積費用",
+          "reason": "理由",
+          "amountOf": "{reason}の金額",
+          "add": "別の差し引き",
+          "refund": "{name}への返金",
+          "owed": "{name}の未払い額",
+          "noPayment": "ここでは支払いは行われません。返金は予約に記録してください。",
+          "late": "返却遅延",
+          "lateDays": "契約により{count, plural, other {#日分}}。請求する場合はチェックしてください。",
+          "isDamage": "損害です（付加価値税なし）"
+        },
+        "checklist": {
+          "title": "機器の種類ごとのチェックリスト",
+          "description": "受け渡し時と返却時に確認する項目です。トレーラーとショベルカーでは項目が異なります。",
+          "scope": "対象",
+          "allItems": "すべてのアイテム",
+          "empty": "チェックリストはまだありません。テンプレートから作成してください。",
+          "add": "項目を追加",
+          "newPoint": "新しい項目",
+          "editPoint": "項目を編集",
+          "name": "何を確認しますか？",
+          "type": "種類",
+          "unit": "単位",
+          "unitPlaceholder": "例：個、時間、km",
+          "when": "タイミング",
+          "isRequired": "入力が必要",
+          "required": "必須",
+          "types": {
+            "checkbox": "チェック",
+            "number": "数値",
+            "text": "テキスト"
+          },
+          "sides": {
+            "both": "受け渡しと返却",
+            "departure": "受け渡しのみ",
+            "return": "返却のみ"
+          },
+          "sidesShort": {
+            "both": "両方",
+            "departure": "受け渡し",
+            "return": "返却"
+          },
+          "templates": {
+            "trailer": "トレーラー",
+            "excavator": "ショベルカー・建設機械",
+            "plate": "プレートコンパクター",
+            "cutter": "コンクリートカッター",
+            "vehicle": "車両",
+            "blank": "空のリスト"
+          },
+          "points": {
+            "pieces": "個",
+            "spareWheel": "スペアタイヤ",
+            "registration": "車検証",
+            "licence": "運転免許証を確認済み",
+            "hours": "稼働時間",
+            "keys": "鍵",
+            "fuel": "燃料満タン",
+            "lights": "灯火が点灯する",
+            "tires": "タイヤに問題なし",
+            "coupling": "連結器と安全ケーブルに問題なし",
+            "jockeyWheel": "補助輪に問題なし",
+            "tarp": "シートと荷台に損傷なし",
+            "lock": "ロックと鍵あり",
+            "fuelLevel": "燃料残量",
+            "leaks": "オイル・油圧の漏れなし",
+            "tracks": "履帯またはタイヤに問題なし",
+            "attachments": "バケットとアタッチメント",
+            "manual": "取扱説明書あり",
+            "instruction": "使用説明を受けた",
+            "oil": "オイル量に問題なし",
+            "starts": "始動し動作する",
+            "plateIntact": "プレートとハンドルに損傷なし",
+            "mat": "ゴムマットあり",
+            "blade": "ブレードにひびなし",
+            "guard": "保護カバーが固定されている",
+            "water": "給水接続に漏れなし",
+            "tools": "ブレード交換工具あり",
+            "odometer": "走行距離",
+            "bodywork": "車体と窓に損傷なし",
+            "safetyKit": "三角表示板・ベスト・救急箱あり"
+          },
+          "create": "チェックリストを作成",
+          "edit": "チェックリストを編集",
+          "pickTemplate": "テンプレートを選んでください。項目は後から変更できます。",
+          "listName": "チェックリスト名",
+          "someItems": "特定の商品",
+          "allHint": "これらの項目はすべての商品に追加されます。",
+          "scopeHint": "カテゴリまたは個別の商品。商品専用のリストが優先されます。",
+          "replaces": "すでにチェックリストがあります。このリストに置き換わります。",
+          "pointCount": "{count, plural, other {#項目}}",
+          "moveUp": "「{name}」を上へ",
+          "moveDown": "「{name}」を下へ",
+          "confirmDelete": "本当に削除",
+          "addPoint": "追加",
+          "applyPoint": "適用"
+        },
+        "defects": {
+          "existing": "既存の不具合",
+          "atPickup": "引き渡し時からあるもの",
+          "newDamage": "新しい損傷",
+          "add": "不具合を追加",
+          "addDamage": "新しい損傷を追加",
+          "none": "記録はありません。",
+          "hint": "「修理済み」をタップするまで、毎回の引き渡し記録に表示されます。",
+          "onProduct": "この商品は個体ごとに管理されていないため、不具合は商品全体に適用されます。",
+          "what": "内容",
+          "placeholder": "例：左側に傷",
+          "photo": "写真（任意）",
+          "openPhoto": "写真を見る：{name}",
+          "unsafe": "走行不可・使用不可",
+          "unsafeHint": "貸し出す前に修理するか、この機材を貸出停止にしてください。",
+          "fixed": "修理済み",
+          "newHint": "返却の完了後、機材の不具合として保存されます。",
+          "block": "貸出停止にする",
+          "blocked": "貸出停止にしました",
+          "blockedHint": "予約に別の個体を割り当ててください。",
+          "handOver": "それでも引き渡す",
+          "pointNotOk": "{name}：いいえ"
+        }
       },
       "payments": {
         "title": "支払い",
@@ -8458,6 +8736,150 @@
         "daysHelp": "レンタルが返却済みになってからの暦日数（1〜{max}日）。請求されなかったカードの仮押さえは含まれません。返却ではなく解除されます。",
         "offHelp": "初期設定はオフです。オフにすると追跡とその通知が非表示になりますが、支払いや履歴は削除されません。"
       },
+      "companyIdentity": {
+        "title": "会社",
+        "description": "この情報はここだけに入力します。契約書、受け渡し記録、法的通知、ショップで使われます。",
+        "edit": "会社情報を開く",
+        "missing": "{count, plural, other {未入力の項目が#件あります}}",
+        "missingNames": {
+          "legalName": "会社名",
+          "legalForm": "法的形態",
+          "ownerName": "事業主または代表者",
+          "address": "住所",
+          "phone": "電話番号",
+          "email": "メールアドレス",
+          "taxNumber": "納税者番号（Steuernummer）"
+        },
+        "missingHints": {
+          "legalName": "未入力です。契約書と法的通知に表示されます。",
+          "legalForm": "未入力です。契約書と法的通知に表示されます。",
+          "ownerName": "未入力です。GmbHまたはUGの場合は代表者を入力します。",
+          "address": "未入力です。番地、郵便番号、市区町村が契約書と法的通知に表示されます。",
+          "phone": "未入力です。契約書と法的通知に表示されます。",
+          "email": "未入力です。契約書と法的通知に表示されます。",
+          "taxNumber": "未入力です。請求書にはこの番号またはVAT番号（USt-IdNr.）が必要です。"
+        },
+        "name": {
+          "title": "名称",
+          "legalName": "会社名",
+          "legalForm": "法的形態",
+          "choose": "選択してください",
+          "owner": "事業主",
+          "ownerHint": "GmbHまたはUGの場合は代表者"
+        },
+        "address": {
+          "title": "住所",
+          "street": "通りと番地",
+          "postalCode": "郵便番号",
+          "city": "市区町村",
+          "pickupHere": "お客様はここで受け取ります",
+          "pickupHereHint": "オフ：別の受け取り住所を使用",
+          "pickup": "受け取り住所"
+        },
+        "contact": {
+          "title": "連絡先",
+          "phone": "電話番号",
+          "email": "メールアドレス"
+        },
+        "tax": {
+          "title": "税金",
+          "smallBusiness": "小規模事業者（Kleinunternehmer、§ 19 UStG）",
+          "smallBusinessHint": "オン：VATなしの価格になり、契約書に注記が入ります。税率は「税金」で変更します。",
+          "taxNumber": "納税者番号（Steuernummer）",
+          "vatNumber": "VAT番号（USt-IdNr.、ある場合）"
+        },
+        "register": {
+          "title": "商業登記簿（Handelsregister）",
+          "description": "会社が登記されている場合のみ",
+          "court": "登記裁判所",
+          "number": "登記番号"
+        },
+        "usedIn": {
+          "title": "情報が表示される場所",
+          "contract": "レンタル契約書",
+          "inspection": "受け渡し・返却記録",
+          "legalNotice": "法的通知（Impressum）",
+          "missing": "未入力：{fields}",
+          "done": "入力済み"
+        },
+        "region": {
+          "title": "国、タイムゾーン、通貨"
+        }
+      },
+      "rentalContract": {
+        "title": "レンタル契約書",
+        "description": "レンタル契約書とショップの条件",
+        "edit": "レンタル契約書を開く",
+        "shopNote": "これらの条件はレンタル契約書から取り込まれています。変更はそちらでのみ行えます。",
+        "companyMissing": "契約書に必要な会社情報が足りません",
+        "activeNote": "変更は新しい予約に適用されます。既存の契約は変わりません。",
+        "inactiveNote": "契約書ではまだこの文章を使っていません。確認してからオンにしてください。",
+        "legalReview": "この文章は下書きです。使う前に弁護士に確認してもらってください。",
+        "activate": "文章をオンにする",
+        "preview": "プレビュー",
+        "notSet": "未設定",
+        "missingValue": "未入力：{name}。この段落は印刷されません。",
+        "unknownName": "不明な値 {name}",
+        "printSection": "「{title}」を印刷",
+        "resetAll": "すべての文章を初期設定に戻す",
+        "units": {
+          "years": "歳",
+          "hoursBefore": "時間前",
+          "dailyPrices": "日額料金"
+        },
+        "values": {
+          "title": "値",
+          "description": "文章に自動で入ります。",
+          "cleaningFee": "清掃",
+          "minimumAge": "最低年齢",
+          "lateReturnDays": "返却の遅れ（1日未満も1日として計算）",
+          "freeCancellationHours": "無料キャンセルの期限",
+          "lateCancellationDays": "期限後の料金",
+          "ownExpenses": "故障時にお客様が支出できる上限",
+          "excess": "損傷1件あたりの自己負担額",
+          "abroad": "国外での利用",
+          "shared": "キャンセル期限は予約ルールにも適用されます。",
+          "insuranceScope": "何が保険の対象ですか？"
+        },
+        "abroad": {
+          "forbidden": "不可",
+          "on_request": "要問い合わせ",
+          "allowed": "可"
+        },
+        "sections": {
+          "title": "セクション",
+          "description": "タップして編集します。スイッチでセクションを契約書から外せます。"
+        },
+        "additions": {
+          "title": "カテゴリー別の追加条項",
+          "description": "該当するアイテムをレンタルする場合のみ契約書に入ります。",
+          "onlyFor": "カテゴリー「{category}」のみ",
+          "noCategory": "カテゴリーを選ばないと、追加条項は印刷されません"
+        },
+        "editor": {
+          "title": "セクションを編集",
+          "heading": "見出し",
+          "text": "本文",
+          "textHint": "空の行を入れると新しい段落になります。行の先頭に「- 」を付けるとリストになります。",
+          "category": "カテゴリー",
+          "chooseCategory": "カテゴリーを選択",
+          "categoryHint": "このカテゴリーのアイテムをレンタルする場合のみ、追加条項が契約書に入ります。",
+          "unknown": "契約書で使えない値があります：{names}。書かれたとおりに印刷されます。",
+          "insert": "値を挿入",
+          "reset": "リセット",
+          "apply": "適用"
+        },
+        "insured": "アイテムは保険に入っています",
+        "insuranceScopePlaceholder": "例：盗難と火災",
+        "insurance": {
+          "open": "未設定",
+          "openHint": "契約書には保険の記載がありません。いつでもここで追加できます。",
+          "no": "いいえ",
+          "noHint": "契約書に、機器の損害は貸主の保険の対象外であると記載されます。",
+          "yes": "はい",
+          "yesHint": "契約書には、貸主が保険に入っていることが記載されます。それ以上の約束はしません。"
+        }
+      },
       "extras": {
         "title": "オプション",
         "description": "レンタルに追加できるもの：走行距離パック、保険、追加ドライバー、固定ベルトなど。",
@@ -8507,7 +8929,9 @@
           "driver": "追加ドライバー",
           "straps": "固定ベルト",
           "blank": "独自のオプション"
-        }
+        },
+        "insuranceOpen": "保険のテンプレートは、機器が保険対象かどうかを契約書で設定すると表示されます。",
+        "insuranceOpenLink": "契約書で設定"
       },
       "emailDelivery": {
         "title": "メール送信",
@@ -9712,7 +10136,8 @@
       "title": {
         "contract": "契約書に署名してもらう",
         "departure_inspection": "貸出時報告書に署名してもらう",
-        "return_inspection": "返却時報告書に署名してもらう"
+        "return_inspection": "返却時報告書に署名してもらう",
+        "contract_and_report": "契約書と貸出時報告書に署名してもらう"
       },
       "helpLabel": "使い方",
       "help": "おすすめは、お客様がご自身のスマートフォンでQRコードを読み取るか、ログインしていないタブレットでリンクを開く方法です。この端末で開いてお客様にお渡しすることもできます。ページにはこの書類だけが表示され、あなたのセッションは表示されません。リンクは1回限り有効で、15分後に失効します。",
@@ -9879,12 +10304,17 @@
         "useDeposit": "保証金から差し引く（預かり中：{amount}）",
         "incomplete": "すべての明細の内容、数量、価格を入力してください。",
         "success": "追加請求 {number} を発行しました",
-        "error": "追加請求を作成できませんでした。"
+        "error": "追加請求を作成できませんでした。",
+        "fromReport": "返却報告書から取り込みました。削除した項目は請求されません。"
       },
       "deposit": {
         "title": "保証金の精算",
         "open": "返金予定：{amount}",
         "settled": "精算済み"
+      },
+      "unbilled": {
+        "title": "返却報告書のうち未請求：{amount}",
+        "invoiceFirst": "先に請求書を作成"
       }
     }
   },
@@ -11413,7 +11843,11 @@
         "email": "電子メール",
         "phone": "電話",
         "address": "住所",
-        "metaDescription": "{name} の法的通知: サイト発行者、ホスト、連絡先の詳細。"
+        "metaDescription": "{name} の法的通知: サイト発行者、ホスト、連絡先の詳細。",
+        "owner": "事業主",
+        "representedBy": "代表者",
+        "register": "登記",
+        "vatNumber": "VAT識別番号（USt-IdNr.）"
       },
       "hosting": {
         "title": "ホスティング",
@@ -12051,7 +12485,11 @@
     "parties": {
       "landlord": "貸主",
       "customer": "お客様",
-      "contact": "お問い合わせ"
+      "contact": "お問い合わせ",
+      "owner": "事業主：{name}",
+      "representedBy": "代表者：{name}",
+      "vatNumber": "VAT番号（USt-IdNr.）：{number}",
+      "taxNumber": "納税者番号（Steuernummer）：{number}"
     },
     "period": {
       "start": "スタート",
@@ -12067,7 +12505,11 @@
       "unitPrice": "単価",
       "total": "合計",
       "unitIdentifiers": "識別子: {identifiers}",
-      "insured": "破損・盗難補償の対象となります"
+      "insured": "破損・盗難補償の対象となります",
+      "assetNumber": "管理番号",
+      "mileageIncluded": "{km} km込み",
+      "mileageExtra": "超過1 kmごとに{price}",
+      "mileageUnlimited": "走行距離無制限"
     },
     "totals": {
       "subtotalHT": "小計（VATを除く）",
@@ -12084,7 +12526,8 @@
       "includedHT": "うちVAT抜き金額",
       "includedTax": "うちVAT ({rate}%)",
       "includedTaxNoRate": "うちVAT",
-      "deposit": "保証金"
+      "deposit": "保証金",
+      "smallBusiness": "ドイツ付加価値税法（UStG）第19条（§ 19）により、VATは請求されません。"
     },
     "paymentTypes": {
       "rental": "レンタル",
@@ -12123,7 +12566,8 @@
       "onLink": "電子署名済み",
       "signerLabel": "署名者：",
       "signedOnLabel": "署名日時：",
-      "validatedOnLabel": "承認日時："
+      "validatedOnLabel": "承認日時：",
+      "termsIntro": "貸主とお客様は、以下のレンタル条件でこの契約を結びます。"
     },
     "conditions": {
       "condition1": "機器は正常に動作する状態でレンタルされています",
@@ -12133,15 +12577,14 @@
     },
     "legal": {
       "text1": "この書類はレンタル契約書兼請求書となります。これは、上記の条件の下で上記の機器をレンタルすることについての当事者間の合意を証明します。",
-      "text2": "支払いが遅れた場合には、現行の法定レートによる遅延ペナルティが適用されます。復旧費用の固定補償: 40 ユーロ。",
-      "companyInfo": "{name} - シレット {siret}",
-      "tvaApplicable": "付加価値税 {tva}",
-      "tvaNotApplicable": "VAT は適用されません。 CGIの293B"
+      "text2": "支払いが遅れた場合には、現行の法定レートによる遅延ペナルティが適用されます。復旧費用の固定補償: 40 ユーロ。"
     },
     "footer": {
       "poweredBy": "Powered by Louez.io",
-      "generatedOn": "{date} で生成されたドキュメント"
-    }
+      "generatedOn": "{date} で生成されたドキュメント",
+      "page": "{page}/{total}ページ"
+    },
+    "previewWatermark": "見本"
   },
   "validation": {
     "required": "このフィールドは必須です",
@@ -12348,6 +12791,7 @@
     "invalidAmount": "無効な金額です",
     "amountExceedsDeposit": "徴収されたデポジットを超える金額",
     "amountExceedsDue": "金額が未払い残高を超えています",
+    "amountsChanged": "未払い金額が変わりました。もう一度ご確認ください。",
     "paymentNotFound": "この支払いはもう存在しません。ページを再読み込みしてください。",
     "amountTooPrecise": "この金額は通貨で許可される小数桁数を超えています。",
     "currencyNotSupportedForPayments": "この通貨の支払いは記録できません。Louez は小数点以下 3 桁の通貨に対応していません。",
@@ -13168,7 +13612,8 @@
     "documents": {
       "contract": "レンタル契約書",
       "departure_inspection": "貸出時点検報告書",
-      "return_inspection": "返却時点検報告書"
+      "return_inspection": "返却時点検報告書",
+      "contract_and_report": "レンタル契約書と貸出時報告書"
     },
     "reservation": "予約 #{number}",
     "helpLabel": "ヘルプ",
@@ -13197,7 +13642,8 @@
     "clear": "消去",
     "accept": {
       "contract": "契約書とレンタル規約を読み、これに同意します。",
-      "inspection": "この報告書に記載された状態を確認します。"
+      "inspection": "この報告書に記載された状態を確認します。",
+      "contract_and_report": "レンタル契約書とその規約を読み、これに同意します。貸出時報告書に記載された状態を確認します。"
     },
     "submit": "署名する",
     "failed": "署名を保存できませんでした。もう一度お試しください。",
@@ -13220,7 +13666,18 @@
     "unavailable": {
       "title": "書類を表示できません",
       "description": "現在表示できません。店舗に新しいリンクをご依頼ください。"
-    }
+    },
+    "notClean": "清潔でない",
+    "refund": "お客様への返金",
+    "owed": "未払い額",
+    "objection": {
+      "label": "記載内容の一部に同意しません。",
+      "reason": "何が違いますか？"
+    },
+    "presentAtHandover": "引き渡し時からあるもの",
+    "newDamage": "新しい損傷",
+    "unsafe": "走行不可・使用不可",
+    "bothHint": "1回の署名が両方の書類に適用されます。"
   },
   "partnerSpace": {
     "metaTitle": "パートナーページ",

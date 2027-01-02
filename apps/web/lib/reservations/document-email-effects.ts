@@ -1,4 +1,4 @@
-import { and, desc, eq, isNotNull, ne } from "drizzle-orm";
+import { and, desc, eq, isNotNull } from "drizzle-orm";
 import { z } from "zod";
 
 import type { ApiEffectSenders, EffectSendOutcome } from "@louez/api/platform/effects";
@@ -27,7 +27,8 @@ const payloadSchema = z.object({
 
 /**
  * A hand-over report is under way, and its signature sends the contract along.
- * Until the pickup only: the customer then leaves with the contract they signed.
+ * A request signed online waits for it too: its contract is not out before the
+ * store has accepted. Until the pickup only: the customer then leaves with the contract they signed.
  */
 async function isReportAwaited(
   { storeId, reservationId }: { storeId: string; reservationId: string },
@@ -36,19 +37,18 @@ async function isReportAwaited(
 ) {
   if (status !== "pending" && status !== "confirmed") return false;
   if (!wanted.includes("contract") || !wanted.includes("departure_inspection")) return false;
-  const [open] = await db
-    .select({ id: inspections.id })
+  const reports = await db
+    .select({ status: inspections.status })
     .from(inspections)
     .where(
       and(
         eq(inspections.storeId, storeId),
         eq(inspections.reservationId, reservationId),
         eq(inspections.type, "departure"),
-        ne(inspections.status, "signed"),
       ),
-    )
-    .limit(1);
-  return open !== undefined;
+    );
+  if (reports.length === 0) return status === "pending";
+  return reports.some((report) => report.status !== "signed");
 }
 
 /**

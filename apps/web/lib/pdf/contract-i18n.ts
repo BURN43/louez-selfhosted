@@ -3,6 +3,7 @@ import { createTranslator } from "next-intl";
 import type { Locale } from "@/i18n/config";
 import { formatStoreDate } from "@/lib/utils/store-date";
 import type { ContractTranslations } from "./contract";
+import type { PrintedUnitLabels } from "./util.contract-line-facts";
 import fr from "@/messages/fr.json";
 import en from "@/messages/en.json";
 import it from "@/messages/it.json";
@@ -18,6 +19,13 @@ import id from "@/messages/id.json";
 import ko from "@/messages/ko.json";
 
 const messages = { fr, en, it, nl, pt, de, es, pl, zh, ja, ru, id, ko };
+
+/** What a unit's own numbers are called. */
+export const getUnitLabels = (locale: Locale): PrintedUnitLabels => {
+  const { contract, assets } = messages[locale];
+  const { licensePlate, vin, serialNumber } = assets.record;
+  return { assetNumber: contract.table.assetNumber, licensePlate, vin, serialNumber };
+};
 
 export const getContractTranslations = (locale: Locale): ContractTranslations =>
   messages[locale].contract;

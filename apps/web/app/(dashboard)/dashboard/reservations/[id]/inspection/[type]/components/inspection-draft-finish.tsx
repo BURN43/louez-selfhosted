@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+
 import { useRouter } from "next/navigation";
 
 import { Button, Card, CardContent, toastManager } from "@louez/ui";
@@ -9,6 +11,7 @@ import { Clock } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { invalidateReservationDetail } from "@/lib/orpc/invalidation";
+import { SignaturePad } from "@/components/signature/signature-pad";
 import { inspectionsMutations } from "@/lib/queries/inspections.queries";
 
 interface InspectionDraftFinishProps {
@@ -18,6 +21,8 @@ interface InspectionDraftFinishProps {
   /** Damage the draft records, on itself or on one of its items. */
   hasDamage: boolean;
   damageDescription: string | null;
+  /** The store signs its reports: the member does before it is completed. */
+  requireSignature?: boolean;
   /** Once the inspection is completed. */
   onCompleted?: () => void;
 }
@@ -32,11 +37,13 @@ export const InspectionDraftFinish = ({
   notes,
   hasDamage,
   damageDescription,
+  requireSignature = false,
   onCompleted,
 }: InspectionDraftFinishProps) => {
   const t = useTranslations("dashboard.settings.inspection");
   const router = useRouter();
   const queryClient = useQueryClient();
+  const [staffSignature, setStaffSignature] = useState<string | null>(null);
   const complete = useMutation(inspectionsMutations.complete());
 
   const finish = async () => {
@@ -47,6 +54,7 @@ export const InspectionDraftFinish = ({
         hasDamage,
         damageDescription,
         estimatedDamageCost: null,
+        staffSignature,
       });
       toastManager.add({ title: t("wizard.inspectionComplete"), type: "success" });
       await invalidateReservationDetail(queryClient, reservationId);
@@ -71,7 +79,23 @@ export const InspectionDraftFinish = ({
             <p className="text-body-m text-muted-foreground">{t("draft.description")}</p>
           </div>
         </div>
-        <Button className="w-full" isPending={complete.isPending} onClick={() => void finish()}>
+        {requireSignature ? (
+          <div className="space-y-m">
+            <p className="text-body-m font-medium">{t("signature.staffTitle")}</p>
+            <SignaturePad
+              onChange={setStaffSignature}
+              placeholder={t("signature.staffPlaceholder")}
+              clearLabel={t("signature.clear")}
+              disabled={complete.isPending}
+            />
+          </div>
+        ) : null}
+        <Button
+          className="w-full"
+          isPending={complete.isPending}
+          disabled={requireSignature && staffSignature === null}
+          onClick={() => void finish()}
+        >
           {t("draft.finish")}
         </Button>
       </CardContent>

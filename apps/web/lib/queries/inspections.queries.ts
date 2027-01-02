@@ -5,5 +5,6 @@ export const inspectionsMutations = {
   create: () => orpc.dashboard.inspections.create.mutationOptions(),
   complete: () => orpc.dashboard.inspections.complete.mutationOptions(),
   reopen: () => orpc.dashboard.inspections.reopen.mutationOptions(),
+  saveChecklist: () => orpc.dashboard.inspections.saveChecklist.mutationOptions(),
   updateSettings: () => orpc.dashboard.inspections.updateSettings.mutationOptions(),
 };

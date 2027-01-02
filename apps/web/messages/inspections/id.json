@@ -32,7 +32,26 @@
     "condition": "Kondisi",
     "photos": "Foto",
     "notes": "Catatan",
-    "photoUnavailable": "Foto tidak tersedia"
+    "photoUnavailable": "Foto tidak tersedia",
+    "point": "Pemeriksaan",
+    "departure": "Pengambilan",
+    "return": "Pengembalian",
+    "cleanliness": "Kebersihan",
+    "clean": "bersih",
+    "notClean": "tidak bersih",
+    "yes": "ya",
+    "no": "tidak",
+    "presentAtHandover": "Sudah ada saat serah terima",
+    "newDamage": "Kerusakan baru",
+    "unsafe": "tidak laik jalan / tidak dapat dipakai"
+  },
+  "settlement": {
+    "title": "Uang jaminan",
+    "collected": "Uang jaminan diterima",
+    "agreed": "Uang jaminan disepakati",
+    "refund": "Kembali ke pelanggan",
+    "owed": "Masih harus dibayar oleh pelanggan",
+    "proof": "Pelanggan boleh membuktikan bahwa tidak ada kerugian atau kerugiannya lebih kecil."
   },
   "signature": {
     "customerSignature": "Tanda Tangan Pelanggan",
@@ -40,7 +59,9 @@
     "ipAddress": "Alamat IP",
     "notSigned": "Tidak ditandatangani",
     "signer": "Penanda tangan",
-    "signedVersionMissing": "Versi bertanda tangan tidak disimpan: laporan dibuat ulang dari inspeksi saat ini."
+    "signedVersionMissing": "Versi bertanda tangan tidak disimpan: laporan dibuat ulang dari inspeksi saat ini.",
+    "staffSignature": "Tanda tangan penyedia sewa",
+    "objection": "Keberatan pelanggan"
   },
   "footer": {
     "poweredBy": "Didukung oleh Louez.io",

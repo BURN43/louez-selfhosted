@@ -2892,7 +2892,8 @@
           "signedWith": "Unterschrieben {date} · {method}",
           "invoices": "Rechnungen und Gutschriften ({count})",
           "paidNothingInvoiced": "{amount} bezahlt, noch nichts abgerechnet",
-          "open": "Öffnen",
+          "show": "Anzeigen",
+          "hide": "Ausblenden",
           "inspection": "Zustandsprotokoll",
           "inspectionDetail": "Übergabe {departure} · Rückgabe {return}",
           "inspectionStarted": "begonnen",
@@ -3000,7 +3001,7 @@
         "dueOn": "Zurückzugeben bis {date}, {days, plural, one {# Tag} other {# Tage}} nach der Rückgabe am {returnedAt}.",
         "rows": {
           "heldOnCard": "Kartenreservierung (nicht eingezogen)",
-          "collected": "Eingezogen",
+          "collected": "Erhalten",
           "retained": "Für Schäden einbehalten",
           "returned": "Bereits zurückgegeben",
           "remaining": "Noch zurückzugeben"
@@ -3740,13 +3741,13 @@
       "openChoice": "offen",
       "smartActions": {
         "paymentIncomplete": "Miete nicht bezahlt ({remaining} verbleibend)",
-        "depositNotCollected": "Kaution nicht eingezogen ({amount})",
+        "depositNotCollected": "Kaution noch nicht erhalten ({amount})",
         "pickupConfirmTitle": "Abholung bestätigen",
         "pickupConfirmDescription": "Bestätigen Sie, dass der Kunde das gemietete Equipment abgeholt hat.",
-        "warningPaymentTitle": "Zahlung unvollständig",
+        "warningPaymentTitle": "Miete noch offen",
         "warningPaymentDescription": "Es sind noch {remaining} für die Miete zu zahlen. Der Kunde sollte normalerweise vor der Abholung zahlen.",
-        "warningDepositTitle": "Kaution nicht eingezogen",
-        "warningDepositDescription": "Die Kaution von {amount} wurde noch nicht eingezogen. Stellen Sie sicher, dass sie vor der Übergabe eingezogen wird.",
+        "warningDepositTitle": "Kaution noch offen",
+        "warningDepositDescription": "Die Kaution von {amount} ist noch nicht da. Nehmen Sie sie vor der Übergabe entgegen.",
         "warningPreparationTitle": "Nicht als vorbereitet markiert",
         "warningPreparationDescription": "Niemand hat diese Buchung bisher als vorbereitet markiert. Sie können sie trotzdem übergeben, zum Beispiel wenn sie am Schalter vorbereitet wird.",
         "acknowledgePickupWarnings": "Ich verstehe und möchte trotz dieser Warnungen fortfahren",
@@ -3759,9 +3760,9 @@
         "returnConfirmDescription": "Prüfen Sie den Zustand des Equipments und die Finanzübersicht vor der Bestätigung.",
         "fullyPaid": "Vollständig bezahlt",
         "partiallyPaid": "{paid} von {total} bezahlt",
-        "collected": "eingezogen",
+        "collected": "erhalten",
         "authorized": "Autorisierung aktiv",
-        "notCollected": "Nicht eingezogen",
+        "notCollected": "Nicht erhalten",
         "toReturnToCustomer": "An Kunden zurückzugeben",
         "returnQuestion": "Bestätigen, dass das Equipment in gutem Zustand zurückgegeben wurde?",
         "confirmReturn": "Rückgabe bestätigen",
@@ -3782,20 +3783,20 @@
         "description": "Zahlungen für diese Buchung verwalten",
         "rental": "Miete",
         "deposit": "Kaution",
-        "damages": "Schäden",
+        "damages": "Schäden und Abzüge",
         "paid": "Bezahlt",
         "unpaid": "Unbezahlt",
         "partial": "Teilweise",
-        "collected": "eingezogen",
+        "collected": "erhalten",
         "returned": "zurückgegeben",
         "toReturn": "zurückzugeben",
         "record": "Erfassen",
         "return": "Zurückgeben",
         "recordPayment": "Zahlung erfassen",
         "recordRental": "Mietzahlung erfassen",
-        "recordDeposit": "Kautionseinzug erfassen",
+        "recordDeposit": "Kaution erfassen",
         "recordRentalDescription": "Zahlung für die Miete erfassen",
-        "recordDepositDescription": "Kautionseinzug erfassen",
+        "recordDepositDescription": "Erhaltene Kaution erfassen",
         "returnDeposit": "Kaution zurückgeben",
         "returnDepositDescription": "Kaution ganz oder teilweise an den Kunden zurückgeben",
         "recordDamage": "Schäden erfassen",
@@ -3811,12 +3812,12 @@
         "damageNotesPlaceholder": "Beschreiben Sie die festgestellten Schäden...",
         "damageNotesHint": "Diese Beschreibung wird im Verlauf gespeichert",
         "damageNotesRequired": "Bitte beschreiben Sie die Schäden",
-        "damagesCollected": "Schadenskosten eingezogen",
+        "damagesCollected": "Schadenskosten erhalten",
         "rentalRemaining": "Verbleibend: {formattedAmount}",
-        "depositRemaining": "Noch einzuziehen: {formattedAmount}",
-        "depositCollected": "Kaution eingezogen",
+        "depositRemaining": "Noch offen: {formattedAmount}",
+        "depositCollected": "Kaution erhalten",
         "alreadyReturned": "Bereits zurückgegeben",
-        "damagesDeducted": "Schäden abgezogen",
+        "damagesDeducted": "Abgezogen",
         "suggestedReturn": "Vorgeschlagene Rückgabe",
         "maxReturnable": "Maximal zurückgebbar",
         "history": "Zahlungsverlauf",
@@ -3835,7 +3836,7 @@
         "depositReturned": "Kaution zurückgegeben",
         "damageRecorded": "Schäden erfasst",
         "invalidAmount": "Ungültiger Betrag",
-        "amountExceedsDeposit": "Betrag übersteigt eingezogene Kaution",
+        "amountExceedsDeposit": "Der Betrag ist höher als die erhaltene Kaution",
         "amountTooPrecise": "{decimals, plural, =0 {Ein Betrag in {currency} hat keine Nachkommastellen: Geben Sie eine ganze Zahl ein.} other {Ein Betrag in {currency} hat höchstens # Nachkommastellen.}}",
         "currencyNotSupported": "Zahlungen in {currency} können nicht erfasst werden: Louez unterstützt keine Währungen mit drei Nachkommastellen.",
         "cancelAction": "Stornieren",
@@ -3850,7 +3851,7 @@
         "allPaidBadge": "Bezahlt",
         "pendingBadge": "Ausstehend",
         "depositToReturnBadge": "Kaution zurückzugeben",
-        "toCollect": "Einzuziehen",
+        "toCollect": "Noch offen",
         "fullyReturned": "Vollständig zurückgegeben",
         "showAll": "Alle {count} Zahlungen anzeigen",
         "types": {
@@ -3867,7 +3868,7 @@
         "adjustmentHint": "Negativer Betrag für Erstattung, positiv für Nachzahlung",
         "negativeAmountOnlyForAdjustment": "Negative Beträge sind nur für Anpassungen erlaubt",
         "methods": {
-          "cash": "Bargeld",
+          "cash": "Bar",
           "card": "Karte",
           "transfer": "Überweisung",
           "check": "Scheck",
@@ -4000,7 +4001,16 @@
             "confirm": "{amount} erneut erstatten"
           }
         },
-        "unpaidWarning": "Es sind noch {formattedAmount} für diese Buchung einzuziehen"
+        "unpaidWarning": "Es sind noch {formattedAmount} für diese Buchung einzuziehen",
+        "collect": {
+          "title": "{amount} kassieren",
+          "description": "Gebucht werden zwei getrennte Zahlungen: Miete und Kaution.",
+          "total": "Zusammen",
+          "method": "Wie zahlt der Kunde?",
+          "received": "Erhalten",
+          "separately": "Getrennt oder Teilbetrag",
+          "done": "Miete und Kaution erhalten"
+        }
       },
       "requestPaymentModal": {
         "title": "Zahlung anfordern",
@@ -4283,6 +4293,119 @@
         "nothingToday": "Heute steht nichts an.",
         "nothingAhead": "Ab heute steht nichts an."
       },
+      "incident": {
+        "report": "Problem melden",
+        "back": "Zurück zur Buchung",
+        "what": "Was ist passiert?",
+        "titles": {
+          "theft": "Diebstahl melden",
+          "loss": "Verlust melden",
+          "defect": "Mangel melden",
+          "accident": "Unfall melden"
+        },
+        "kinds": {
+          "theft": "Diebstahl",
+          "loss": "Verlust",
+          "defect": "Mangel",
+          "accident": "Unfall oder Schaden"
+        },
+        "kindHints": {
+          "theft": "Der Artikel wurde gestohlen",
+          "loss": "Der Artikel oder ein Teil ist weg",
+          "defect": "Etwas geht nicht oder ist kaputt",
+          "accident": "Unfall oder Schaden beim Kunden"
+        },
+        "item": "Welcher Artikel?",
+        "pickItem": "Bitte einen Artikel wählen",
+        "details": "Angaben",
+        "noticedDay": "Bemerkt am",
+        "day": "Passiert am",
+        "time": "Uhrzeit",
+        "pickTime": "Bitte Tag und Uhrzeit eintragen",
+        "place": "Ort",
+        "extent": "Was fehlt?",
+        "extents": {
+          "whole": "Der ganze Artikel",
+          "part": "Ein Teil oder Zubehör"
+        },
+        "usability": "Kann man ihn noch benutzen?",
+        "usabilities": {
+          "usable": "Ja",
+          "limited": "Nur eingeschränkt",
+          "unusable": "Nein"
+        },
+        "descriptions": {
+          "theft": "Was ist bekannt?",
+          "loss": "Was ist bekannt?",
+          "defect": "Was geht nicht?",
+          "accident": "Was ist passiert?"
+        },
+        "describe": "Bitte kurz beschreiben",
+        "missing": "Es fehlen noch Angaben",
+        "othersInvolved": "Beteiligte",
+        "othersHint": "Name, Telefon, Kennzeichen, Zeugen",
+        "police": "Polizei",
+        "policeReference": "Aktenzeichen",
+        "policeStation": "Dienststelle",
+        "addLater": "Kann auch später ergänzt werden.",
+        "photos": "Fotos",
+        "offer": "Artikel",
+        "block": "Artikel sperren",
+        "blockUnit": "Ab sofort nicht mehr buchbar",
+        "blockStock": "Der Bestand wird um 1 verringert, bis Sie ihn freigeben",
+        "laterBookings": "{count, plural, one {# spätere Buchung betroffen} other {# spätere Buchungen betroffen}}",
+        "rent": "Miete",
+        "rentDecisions": {
+          "ended": "Ab dann keine Miete",
+          "reduced": "Weniger Miete",
+          "unchanged": "Miete bleibt",
+          "open": "Noch offen"
+        },
+        "rentReduction": "Betrag zurück an den Kunden",
+        "rentNote": "Vorschlag nach dem Vertragstext. Hier wird nichts ausgezahlt.",
+        "rentBack": "{amount} zurück",
+        "deposit": "Kaution {amount}",
+        "depositTitle": "Kaution",
+        "depositDecisions": {
+          "held": "bis zur Klärung behalten",
+          "unchanged": "wie vereinbart"
+        },
+        "depositHints": {
+          "held": "Abgerechnet wird im Rückgabeprotokoll",
+          "unchanged": "Rückzahlung bei der Rückgabe"
+        },
+        "save": "Problem speichern",
+        "saved": "Problem gespeichert",
+        "reported": {
+          "theft": "Diebstahl gemeldet",
+          "loss": "Verlust gemeldet",
+          "defect": "Mangel gemeldet",
+          "accident": "Unfall oder Schaden gemeldet"
+        },
+        "stillMissing": "fehlt noch",
+        "complete": "Ergänzen",
+        "change": "Ändern",
+        "blockedSince": "gesperrt seit {date}",
+        "released": "wieder freigegeben",
+        "release": "Freigeben",
+        "close": "Abschließen",
+        "closedOn": "abgeschlossen am {date}",
+        "stillBlocked": "Artikel noch gesperrt",
+        "reopen": "Wieder öffnen",
+        "reportTitle": "Bericht: {kind}",
+        "bookingNumber": "Buchung Nr. {number}",
+        "createdOn": "Erstellt am {date}",
+        "customer": "Mieter",
+        "landlord": "Vermieter",
+        "itemTitle": "Mietgegenstand",
+        "handedOver": "Übergeben am {date}",
+        "stateAtPickup": "Zustand bei der Übergabe",
+        "state": "Zustand",
+        "rentAndDeposit": "Miete und Kaution",
+        "toAdd": "noch ergänzen",
+        "reportNote": "Die Angaben geben den heutigen Stand wieder. Sie sind kein Schuldanerkenntnis.",
+        "signHere": "Ort, Datum, Unterschrift"
+      },
       "extraKm": {
         "title": "Mehrkilometer",
         "terms": "Paket: {km} km enthalten, danach {price} je km.",
@@ -4323,6 +4446,7 @@
           "invoice": "Rechnung",
           "credit_note": "Gutschrift",
           "deposit_statement": "Kautionsabrechnung",
+          "incident_report": "Schadensbericht",
           "supplement": "Nachberechnung",
           "correction": "Rechnungskorrektur",
           "cancellation": "Stornorechnung"
@@ -6863,8 +6987,8 @@
           "items": "Artikel",
           "summary": "Zusammenfassung",
           "signature": "Unterschrift",
-          "departureInspection": "Übergabeprotokoll - Abholung",
-          "returnInspection": "Übergabeprotokoll - Rückgabe",
+          "departureInspection": "Übergabeprotokoll",
+          "returnInspection": "Rückgabeprotokoll",
           "reservation": "Buchung",
           "defaultOkHint": "Alles steht auf OK. Ändern Sie nur, was nicht stimmt.",
           "allOk": "Alles OK",
@@ -6921,8 +7045,12 @@
           "tally": {
             "ok": "{count, plural, one {# Artikel OK} other {# Artikel OK}}",
             "wear": "{count} mit Verschleiß",
-            "damage": "{count} mit Schaden"
-          }
+            "damage": "{count} mit Schaden",
+            "open": "{count, plural, one {# Punkt offen} other {# Punkte offen}}",
+            "defects": "{count, plural, one {# Mangel} other {# Mängel}}",
+            "unsafe": "{count} nicht verkehrssicher / nicht benutzbar"
+          },
+          "tickHint": "Haken Sie ab, was in Ordnung ist."
         },
         "conditions": {
           "excellent": "Ausgezeichnet",
@@ -6953,7 +7081,11 @@
           "name": "Name des Unterzeichners",
           "skip": "Überspringen",
           "skipDescription": "Das Protokoll wird ohne Unterschrift gespeichert",
-          "signedAt": "Unterschrieben am {date}"
+          "signedAt": "Unterschrieben am {date}",
+          "staffTitle": "Ihre Unterschrift",
+          "staffHint": "Danach unterschreibt der Kunde.",
+          "staffPlaceholder": "Hier unterschreiben",
+          "staffMissing": "Ihre Unterschrift fehlt noch"
         },
         "summary": {
           "totalItems": "Ausrüstung",
@@ -7022,7 +7154,153 @@
           "startInspection": "Protokoll starten"
         },
         "modeSectionDescription": "Was passiert, wenn Sie bestätigen, dass ein Kunde die Ausrüstung abgeholt oder zurückgegeben hat.",
-        "contentSection": "Fotos, Unterschrift und Bericht"
+        "contentSection": "Fotos, Unterschrift und Bericht",
+        "points": {
+          "clean": "Sauber",
+          "required": "Bitte ausfüllen",
+          "atPickup": "Übergabe: {value}",
+          "missing": "{count, plural, one {# Prüfpunkt fehlt noch} other {# Prüfpunkte fehlen noch}}",
+          "yes": "ja",
+          "lastReading": "Letzter Stand: {value}",
+          "belowLast": "Niedriger als der letzte Stand. Bitte prüfen.",
+          "asDefect": "„{name}“ als Mangel eintragen",
+          "allInOrder": "Alle in Ordnung",
+          "open": {
+            "title": "Noch nicht alles abgehakt",
+            "description": "So steht es dann im Protokoll:",
+            "no": "nein",
+            "empty": "ohne Angabe",
+            "back": "Zurück",
+            "finish": "So abschließen"
+          }
+        },
+        "deposit": {
+          "title": "Kaution abrechnen",
+          "description": "Der Kunde sieht Gründe und Beträge im Protokoll.",
+          "collected": "Erhaltene Kaution",
+          "agreed": "Vereinbarte Kaution, noch nicht als bezahlt eingetragen",
+          "cleaning": "Reinigung",
+          "fromContract": "Aus dem Vertrag",
+          "estimate": "Geschätzte Kosten",
+          "reason": "Grund",
+          "amountOf": "Betrag für {reason}",
+          "add": "Weiterer Abzug",
+          "refund": "Zurück an {name}",
+          "owed": "{name} zahlt noch",
+          "noPayment": "Hier wird nichts ausgezahlt. Die Rückzahlung tragen Sie in der Buchung ein.",
+          "late": "Verspätete Rückgabe",
+          "lateDays": "{count, plural, one {# angefangener Tag} other {# angefangene Tage}} laut Vertrag. Haken setzen, wenn Sie es berechnen.",
+          "isDamage": "Das ist ein Schaden (ohne Umsatzsteuer)"
+        },
+        "checklist": {
+          "title": "Für jede Geräteart eine eigene Checkliste",
+          "description": "Was Sie bei Übergabe und Rückgabe prüfen. Ein Anhänger braucht andere Punkte als ein Bagger.",
+          "scope": "Gilt für",
+          "allItems": "Alle Artikel",
+          "empty": "Noch keine Checkliste. Legen Sie eine aus einer Vorlage an.",
+          "add": "Punkt hinzufügen",
+          "newPoint": "Neuer Punkt",
+          "editPoint": "Punkt ändern",
+          "name": "Was soll geprüft werden?",
+          "type": "Art",
+          "unit": "Einheit",
+          "unitPlaceholder": "z. B. Stück, Std., km",
+          "when": "Wann",
+          "isRequired": "Muss ausgefüllt sein",
+          "required": "Pflicht",
+          "types": {
+            "checkbox": "Abhaken",
+            "number": "Zahl",
+            "text": "Text"
+          },
+          "sides": {
+            "both": "Übergabe und Rückgabe",
+            "departure": "nur Übergabe",
+            "return": "nur Rückgabe"
+          },
+          "sidesShort": {
+            "both": "Beides",
+            "departure": "Übergabe",
+            "return": "Rückgabe"
+          },
+          "templates": {
+            "trailer": "Anhänger",
+            "excavator": "Bagger / Baumaschine",
+            "plate": "Rüttelplatte",
+            "cutter": "Betonschneider / Trennschleifer",
+            "vehicle": "Fahrzeug",
+            "blank": "Leer"
+          },
+          "points": {
+            "pieces": "Stück",
+            "spareWheel": "Ersatzrad",
+            "registration": "Fahrzeugschein",
+            "licence": "Führerschein angesehen",
+            "hours": "Betriebsstunden",
+            "keys": "Schlüssel",
+            "fuel": "Tank voll",
+            "lights": "Beleuchtung funktioniert",
+            "tires": "Reifen in Ordnung",
+            "coupling": "Kupplung und Sicherungsseil in Ordnung",
+            "jockeyWheel": "Stützrad in Ordnung",
+            "tarp": "Plane und Aufbau unbeschädigt",
+            "lock": "Schloss und Schlüssel dabei",
+            "fuelLevel": "Tankfüllung",
+            "leaks": "Öl und Hydraulik dicht",
+            "tracks": "Ketten oder Reifen in Ordnung",
+            "attachments": "Löffel und Anbauteile",
+            "manual": "Bedienungsanleitung dabei",
+            "instruction": "Einweisung erhalten",
+            "oil": "Ölstand in Ordnung",
+            "starts": "Startet und läuft",
+            "plateIntact": "Platte und Griff unbeschädigt",
+            "mat": "Gummimatte dabei",
+            "blade": "Scheibe ohne Risse",
+            "guard": "Schutzhaube fest",
+            "water": "Wasseranschluss dicht",
+            "tools": "Werkzeug zum Scheibenwechsel dabei",
+            "odometer": "Kilometerstand",
+            "bodywork": "Karosserie und Scheiben unbeschädigt",
+            "safetyKit": "Warndreieck, Weste, Verbandkasten dabei"
+          },
+          "create": "Checkliste anlegen",
+          "edit": "Checkliste ändern",
+          "pickTemplate": "Wählen Sie eine Vorlage. Alle Punkte können Sie danach ändern.",
+          "listName": "Name der Checkliste",
+          "someItems": "Bestimmte Artikel",
+          "allHint": "Diese Punkte kommen bei jedem Artikel dazu.",
+          "scopeHint": "Kategorien oder einzelne Produkte. Die Liste eines Produkts geht vor.",
+          "replaces": "Dafür gibt es schon eine Checkliste. Sie wird durch diese ersetzt.",
+          "pointCount": "{count, plural, one {# Punkt} other {# Punkte}}",
+          "moveUp": "„{name}“ nach oben",
+          "moveDown": "„{name}“ nach unten",
+          "confirmDelete": "Wirklich löschen",
+          "addPoint": "Hinzufügen",
+          "applyPoint": "Übernehmen"
+        },
+        "defects": {
+          "existing": "Vorhandene Mängel",
+          "atPickup": "Bei Übergabe bereits vorhanden",
+          "newDamage": "Neuer Schaden",
+          "add": "Mangel hinzufügen",
+          "addDamage": "Neuen Schaden hinzufügen",
+          "none": "Keine eingetragen.",
+          "hint": "Steht bei jeder Übergabe im Protokoll, bis Sie „Behoben“ antippen.",
+          "onProduct": "Die Geräte dieses Artikels werden nicht einzeln geführt: Der Mangel gilt für den ganzen Artikel.",
+          "what": "Was ist es?",
+          "placeholder": "Zum Beispiel: Kratzer links an der Ladefläche",
+          "photo": "Foto (freiwillig)",
+          "openPhoto": "Foto ansehen: {name}",
+          "unsafe": "Nicht verkehrssicher / nicht benutzbar",
+          "unsafeHint": "Beheben Sie den Mangel oder sperren Sie das Gerät, bevor es rausgeht.",
+          "fixed": "Behoben",
+          "newHint": "Wird nach dem Abschließen als Mangel am Gerät gespeichert.",
+          "block": "Gerät sperren",
+          "blocked": "Gerät gesperrt",
+          "blockedHint": "Weisen Sie der Buchung ein anderes Gerät zu.",
+          "handOver": "Trotzdem übergeben",
+          "pointNotOk": "{name}: nein"
+        }
       },
       "payments": {
         "title": "Zahlungen",
@@ -8458,6 +8736,150 @@
         "daysHelp": "Kalendertage, nachdem die Miete als zurückgegeben markiert wurde, von 1 bis {max}. Eine nie eingezogene Kartenreservierung zählt nicht: Sie wird freigegeben, nicht zurückgegeben.",
         "offHelp": "Standardmäßig aus. Ausschalten blendet die Nachverfolgung und ihre Hinweise aus; keine Zahlung und kein Verlauf wird gelöscht."
       },
+      "companyIdentity": {
+        "title": "Firma",
+        "description": "Sie tragen die Daten nur hier ein. Vertrag, Protokoll, Impressum und Shop übernehmen sie.",
+        "edit": "Firma öffnen",
+        "missing": "{count, plural, one {# Angabe fehlt noch} other {# Angaben fehlen noch}}",
+        "missingNames": {
+          "legalName": "Name der Firma",
+          "legalForm": "Rechtsform",
+          "ownerName": "Inhaber/in oder Geschäftsführung",
+          "address": "Adresse",
+          "phone": "Telefon",
+          "email": "E-Mail",
+          "taxNumber": "Steuernummer"
+        },
+        "missingHints": {
+          "legalName": "Fehlt noch. Steht im Vertrag und im Impressum.",
+          "legalForm": "Fehlt noch. Steht im Vertrag und im Impressum.",
+          "ownerName": "Fehlt noch. Bei GmbH oder UG: Geschäftsführung.",
+          "address": "Fehlt noch. Straße, PLZ und Ort stehen im Vertrag und im Impressum.",
+          "phone": "Fehlt noch. Steht im Vertrag und im Impressum.",
+          "email": "Fehlt noch. Steht im Vertrag und im Impressum.",
+          "taxNumber": "Fehlt noch. Für Rechnungen reicht sie oder die USt-IdNr."
+        },
+        "name": {
+          "title": "Name",
+          "legalName": "Name der Firma",
+          "legalForm": "Rechtsform",
+          "choose": "Bitte wählen",
+          "owner": "Inhaber/in",
+          "ownerHint": "Bei GmbH oder UG: Geschäftsführung"
+        },
+        "address": {
+          "title": "Adresse",
+          "street": "Straße und Hausnummer",
+          "postalCode": "PLZ",
+          "city": "Ort",
+          "pickupHere": "Kunden holen hier ab",
+          "pickupHereHint": "Aus: eigene Adresse für die Abholung",
+          "pickup": "Adresse für die Abholung"
+        },
+        "contact": {
+          "title": "Kontakt",
+          "phone": "Telefon",
+          "email": "E-Mail"
+        },
+        "tax": {
+          "title": "Steuer",
+          "smallBusiness": "Kleinunternehmer (§ 19 UStG)",
+          "smallBusinessHint": "An: Preise ohne Mehrwertsteuer, mit Hinweis im Vertrag. Den Steuersatz ändern Sie unter „Steuern“.",
+          "taxNumber": "Steuernummer",
+          "vatNumber": "USt-IdNr. (falls vorhanden)"
+        },
+        "register": {
+          "title": "Handelsregister",
+          "description": "Nur wenn die Firma eingetragen ist",
+          "court": "Registergericht",
+          "number": "Registernummer"
+        },
+        "usedIn": {
+          "title": "Hier erscheinen die Daten",
+          "contract": "Mietvertrag",
+          "inspection": "Übergabe- und Rückgabeprotokoll",
+          "legalNotice": "Impressum",
+          "missing": "Fehlt: {fields}",
+          "done": "Alles da"
+        },
+        "region": {
+          "title": "Land, Zeitzone und Währung"
+        }
+      },
+      "rentalContract": {
+        "title": "Mietvertrag",
+        "description": "Die Bedingungen in Ihrem Mietvertrag und im Shop",
+        "edit": "Mietvertrag öffnen",
+        "shopNote": "Diese Bedingungen kommen aus Ihrem Mietvertrag. Sie ändern sie nur dort.",
+        "companyMissing": "Für den Vertrag fehlen Firmendaten",
+        "activeNote": "Änderungen gelten für neue Buchungen. Bestehende Verträge bleiben, wie sie sind.",
+        "inactiveNote": "Ihre Verträge nutzen diese Texte noch nicht. Prüfen Sie sie, dann schalten Sie sie ein.",
+        "legalReview": "Die Texte sind ein Entwurf. Lassen Sie sie vor dem Einsatz anwaltlich prüfen.",
+        "activate": "Texte einschalten",
+        "preview": "Vorschau",
+        "notSet": "Noch festlegen",
+        "missingValue": "„{name}“ fehlt noch. Der Absatz wird nicht gedruckt.",
+        "unknownName": "Unbekannter Wert {name}",
+        "printSection": "„{title}“ drucken",
+        "resetAll": "Alle Texte auf Standard zurücksetzen",
+        "units": {
+          "years": "Jahre",
+          "hoursBefore": "Std. vorher",
+          "dailyPrices": "Tagespreis"
+        },
+        "values": {
+          "title": "Werte",
+          "description": "Stehen automatisch in den Texten.",
+          "cleaningFee": "Reinigung",
+          "minimumAge": "Mindestalter",
+          "lateReturnDays": "Zu spät zurück, je angefangenem Tag",
+          "freeCancellationHours": "Kostenlos absagen bis",
+          "lateCancellationDays": "Danach berechnen",
+          "ownExpenses": "Eigene Ausgaben bei Panne bis",
+          "excess": "Selbstbeteiligung je Schaden",
+          "abroad": "Fahrten ins Ausland",
+          "shared": "Die Absagefrist gilt auch in den Buchungsregeln.",
+          "insuranceScope": "Was ist versichert?"
+        },
+        "abroad": {
+          "forbidden": "Nicht erlaubt",
+          "on_request": "Auf Anfrage",
+          "allowed": "Erlaubt"
+        },
+        "sections": {
+          "title": "Abschnitte",
+          "description": "Antippen zum Ändern. Der Schalter nimmt einen Abschnitt aus dem Vertrag."
+        },
+        "additions": {
+          "title": "Zusätze je Kategorie",
+          "description": "Stehen nur im Vertrag, wenn so ein Artikel gemietet wird.",
+          "onlyFor": "Nur bei Kategorie {category}",
+          "noCategory": "Kategorie wählen, sonst wird der Zusatz nicht gedruckt"
+        },
+        "editor": {
+          "title": "Abschnitt ändern",
+          "heading": "Überschrift",
+          "text": "Text",
+          "textHint": "Leere Zeile für einen neuen Absatz. „- “ am Zeilenanfang für eine Liste.",
+          "category": "Kategorie",
+          "chooseCategory": "Kategorie wählen",
+          "categoryHint": "Der Zusatz steht nur im Vertrag, wenn ein Artikel aus dieser Kategorie gemietet wird.",
+          "unknown": "Diese Werte kennt der Vertrag nicht: {names}. Sie werden so gedruckt, wie sie dastehen.",
+          "insert": "Wert einsetzen",
+          "reset": "Zurücksetzen",
+          "apply": "Übernehmen"
+        },
+        "insured": "Sind die Geräte versichert?",
+        "insuranceScopePlaceholder": "z. B. Diebstahl und Brand",
+        "insurance": {
+          "open": "Noch nicht angegeben",
+          "openHint": "Im Vertrag steht nichts zur Versicherung. Sie können es hier jederzeit nachtragen.",
+          "no": "Nein",
+          "noHint": "Im Vertrag steht, dass Schäden am Gerät nicht über Sie versichert sind.",
+          "yes": "Ja",
+          "yesHint": "Im Vertrag steht, dass Sie eine Versicherung haben. Mehr wird nicht zugesagt."
+        }
+      },
       "extras": {
         "title": "Extras",
         "description": "Was Kunden zur Miete dazubuchen können: Kilometerpakete, Versicherung, zweiter Fahrer, Spanngurte.",
@@ -8507,7 +8929,9 @@
           "driver": "Zusätzlicher Fahrer",
           "straps": "Spanngurte",
           "blank": "Eigenes Extra"
-        }
+        },
+        "insuranceOpen": "Die Vorlage „Versicherung / Haftungsreduzierung“ erscheint, sobald im Mietvertrag steht, ob Ihre Geräte versichert sind.",
+        "insuranceOpenLink": "Im Mietvertrag angeben"
       },
       "emailDelivery": {
         "title": "E-Mail-Versand",
@@ -9199,7 +9623,7 @@
         "reference": "Referenz",
         "dueDate": "Fälligkeit",
         "heldOnCard": "Kartenreservierung (nicht eingezogen)",
-        "collected": "Eingezogen",
+        "collected": "Erhalten",
         "retained": "Für Schäden einbehalten",
         "returned": "Bereits zurückgegeben"
       },
@@ -9712,7 +10136,8 @@
       "title": {
         "contract": "Vertrag unterschreiben lassen",
         "departure_inspection": "Übergabeprotokoll unterschreiben lassen",
-        "return_inspection": "Rückgabeprotokoll unterschreiben lassen"
+        "return_inspection": "Rückgabeprotokoll unterschreiben lassen",
+        "contract_and_report": "Mietvertrag und Übergabeprotokoll unterschreiben lassen"
       },
       "helpLabel": "So funktioniert es",
       "help": "Am besten scannt der Kunde den QR-Code mit seinem Handy, oder Sie öffnen den Link auf einem nicht angemeldeten Tablet. Sie können ihn auch auf diesem Gerät öffnen und es ihm reichen: Die Seite zeigt nur dieses Dokument, nie Ihre Sitzung. Der Link funktioniert einmal und läuft nach 15 Minuten ab.",
@@ -9879,12 +10304,17 @@
         "useDeposit": "Mit der Kaution verrechnen (noch bei Ihnen: {amount})",
         "incomplete": "Füllen Sie bei jeder Position Bezeichnung, Menge und Preis aus.",
         "success": "Nachberechnung {number} ausgestellt",
-        "error": "Die Nachberechnung konnte nicht erstellt werden."
+        "error": "Die Nachberechnung konnte nicht erstellt werden.",
+        "fromReport": "Aus dem Rückgabeprotokoll übernommen. Was Sie entfernen, wird nicht berechnet."
       },
       "deposit": {
         "title": "Kautionsabrechnung",
         "open": "Noch zurückzuzahlen: {amount}",
         "settled": "Vollständig abgerechnet"
+      },
+      "unbilled": {
+        "title": "Aus dem Rückgabeprotokoll noch nicht berechnet: {amount}",
+        "invoiceFirst": "Zuerst Rechnung erstellen"
       }
     }
   },
@@ -11407,13 +11837,17 @@
       },
       "legalNotice": {
         "title": "Impressum",
-        "editorInfo": "Herausgeberinformationen",
+        "editorInfo": "Anbieter",
         "companyName": "Firmenname",
-        "headquarters": "Hauptsitz",
+        "headquarters": "Anschrift",
         "email": "E-Mail",
         "phone": "Telefon",
         "address": "Adresse",
-        "metaDescription": "Impressum von {name}: Betreiber der Website, Hoster und Kontaktdaten."
+        "metaDescription": "Impressum von {name}: Betreiber der Website, Hoster und Kontaktdaten.",
+        "owner": "Inhaber/in",
+        "representedBy": "Vertreten durch",
+        "register": "Register",
+        "vatNumber": "Umsatzsteuer-Identifikationsnummer"
       },
       "hosting": {
         "title": "Hosting",
@@ -11430,9 +11864,9 @@
       },
       "personalData": {
         "title": "Personenbezogene Daten",
-        "content1": "Die auf dieser Website gesammelten Informationen werden in einer Computerdatei von {name} für die Reservierungsverwaltung und Kundenbeziehungen gespeichert.",
-        "content2": "Gemäß der Datenschutz-Grundverordnung (DSGVO) können Sie Ihr Recht auf Zugang zu Ihren Daten ausüben und diese korrigieren lassen, indem Sie sich an",
-        "siteManager": "den Website-Betreiber"
+        "content1": "{name} speichert die Angaben, die Sie auf dieser Website machen, um Buchungen zu bearbeiten und Ihnen zu antworten.",
+        "content2": "Nach der Datenschutz-Grundverordnung (DSGVO) können Sie Auskunft über Ihre Daten verlangen und sie berichtigen oder löschen lassen. Ansprechpartner:",
+        "siteManager": "der Betreiber dieser Website"
       },
       "contact": "Kontakt"
     },
@@ -12038,20 +12472,24 @@
   "contract": {
     "documentType": "Mietvertrag",
     "documentNumber": "Nr. {number}",
-    "reservationNumber": "Reservierung #{number}",
+    "reservationNumber": "Buchung Nr. {number}",
     "sections": {
-      "rentalPeriod": "Mietzeitraum",
-      "rentedEquipment": "Gemietete Ausrüstung",
+      "rentalPeriod": "Mietzeit",
+      "rentedEquipment": "Mietgegenstand",
       "payments": "Zahlungen",
       "conditions": "Mietbedingungen",
-      "signatures": "Annahme und Unterschriften",
+      "signatures": "Unterschriften",
       "legalMentions": "Rechtliche Hinweise",
       "fullCgvAnnex": "Anhang - Vollständige Allgemeine Mietbedingungen"
     },
     "parties": {
       "landlord": "Vermieter",
-      "customer": "Kunde",
-      "contact": "Kontakt"
+      "customer": "Mieter",
+      "contact": "Kontakt",
+      "owner": "Inhaber/in: {name}",
+      "representedBy": "Vertreten durch {name}",
+      "vatNumber": "USt-IdNr.: {number}",
+      "taxNumber": "Steuernummer: {number}"
     },
     "period": {
       "start": "Beginn",
@@ -12067,7 +12505,11 @@
       "unitPrice": "Stückpreis",
       "total": "Gesamt",
       "unitIdentifiers": "Kennzeichen: {identifiers}",
-      "insured": "Durch Bruch-/Diebstahlschutz abgedeckt"
+      "insured": "Durch Bruch-/Diebstahlschutz abgedeckt",
+      "assetNumber": "Artikelnummer",
+      "mileageIncluded": "{km} km enthalten",
+      "mileageExtra": "jeder weitere km {price}",
+      "mileageUnlimited": "Kilometer unbegrenzt"
     },
     "totals": {
       "subtotalHT": "Zwischensumme (netto)",
@@ -12084,7 +12526,8 @@
       "includedHT": "davon netto",
       "includedTax": "davon MwSt ({rate}%)",
       "includedTaxNoRate": "davon MwSt",
-      "deposit": "Kaution"
+      "deposit": "Kaution",
+      "smallBusiness": "Gemäß § 19 UStG wird keine Umsatzsteuer berechnet."
     },
     "paymentTypes": {
       "rental": "Miete",
@@ -12109,39 +12552,39 @@
       "authorized": "Autorisiert"
     },
     "signature": {
-      "validated": "Validiert",
+      "validated": "Bestätigt",
       "signed": "Unterschrieben",
       "pending": "Unterschrift ausstehend",
-      "landlordText": "Der Vermieter bestätigt die Richtigkeit der obigen Informationen und die Verfügbarkeit der Ausrüstung für den angegebenen Zeitraum.",
-      "customerText": "Ich bestätige, dass ich die allgemeinen Mietbedingungen gelesen habe und ohne Vorbehalt akzeptiere.",
+      "landlordText": "Der Vermieter schließt den Vertrag zu den Mietbedingungen.",
+      "customerText": "Der Mieter schließt den Vertrag zu den Mietbedingungen.",
       "dateLabel": "Datum:",
       "ipLabel": "IP:",
-      "signedVersionMissing": "Unterschriebene Version nicht aufbewahrt: Dokument nach der aktuellen Buchung wiedergegeben.",
+      "signedVersionMissing": "Unterschriebene Fassung nicht aufbewahrt: Dokument nach der aktuellen Buchung wiedergegeben.",
       "atBooking": "Bei der Buchung unterschrieben",
       "atBookingText": "Allgemeine Mietbedingungen bei der Online-Buchung akzeptiert, was als Unterzeichnung dieses Vertrags gilt.",
       "inStore": "Vor Ort unterschrieben",
       "onLink": "Elektronisch unterschrieben",
       "signerLabel": "Unterzeichner:",
       "signedOnLabel": "Unterschrieben:",
-      "validatedOnLabel": "Bestätigt:"
+      "validatedOnLabel": "Bestätigt:",
+      "termsIntro": "Mieter und Vermieter schließen den Vertrag zu den folgenden Mietbedingungen."
     },
     "conditions": {
-      "condition1": "Die Ausrüstung wird in einwandfreiem Zustand vermietet",
-      "condition2": "Der Mieter verpflichtet sich, die Ausrüstung in dem Zustand zurückzugeben, in dem sie erhalten wurde",
-      "condition3": "Im Falle von Beschädigung oder Verlust kann die Kaution ganz oder teilweise einbehalten werden",
+      "condition1": "Der Vermieter übergibt den Mietgegenstand in einem Zustand, der für die vereinbarte Nutzung geeignet ist",
+      "condition2": "Der Mieter gibt ihn im gleichen Zustand zurück, normale Abnutzung ausgenommen",
+      "condition3": "Für berechtigte Forderungen darf die Kaution ganz oder teilweise einbehalten werden",
       "termsLink": "Geschäftsbedingungen: {slug}.{domain}/terms"
     },
     "legal": {
-      "text1": "Dieses Dokument dient als Mietvertrag und Rechnung. Es bestätigt die Vereinbarung zwischen den Parteien für die Vermietung der oben beschriebenen Ausrüstung unter den genannten Bedingungen.",
-      "text2": "Bei Zahlungsverzug werden Verzugszinsen zum gesetzlichen Satz berechnet. Pauschalentschädigung für Mahnkosten: 40 Euro.",
-      "companyInfo": "{name} - SIRET {siret}",
-      "tvaApplicable": "MwSt {tva}",
-      "tvaNotApplicable": "MwSt nicht anwendbar, Art. 293 B CGI"
+      "text1": "Dieses Dokument ist der Mietvertrag zwischen den genannten Parteien über die oben aufgeführten Artikel.",
+      "text2": "Bei Zahlungsverzug gelten die gesetzlichen Verzugszinsen."
     },
     "footer": {
-      "poweredBy": "Powered by Louez.io",
-      "generatedOn": "Dokument erstellt am {date}"
-    }
+      "poweredBy": "",
+      "generatedOn": "Dokument erstellt am {date}",
+      "page": "Seite {page} von {total}"
+    },
+    "previewWatermark": "MUSTER"
   },
   "validation": {
     "required": "Dieses Feld ist erforderlich",
@@ -12346,8 +12789,9 @@
     },
     "reasonRequired": "Bitte geben Sie einen Grund an",
     "invalidAmount": "Ungültiger Betrag",
-    "amountExceedsDeposit": "Betrag übersteigt eingezogene Kaution",
+    "amountExceedsDeposit": "Der Betrag ist höher als die erhaltene Kaution",
     "amountExceedsDue": "Der Betrag übersteigt den noch offenen Betrag",
+    "amountsChanged": "Der offene Betrag hat sich geändert. Bitte neu prüfen.",
     "paymentNotFound": "Diese Zahlung existiert nicht mehr. Laden Sie die Seite neu.",
     "amountTooPrecise": "Dieser Betrag hat mehr Nachkommastellen, als seine Währung zulässt.",
     "currencyNotSupportedForPayments": "Zahlungen in dieser Währung können nicht erfasst werden: Louez unterstützt keine Währungen mit drei Nachkommastellen.",
@@ -13168,7 +13612,8 @@
     "documents": {
       "contract": "Mietvertrag",
       "departure_inspection": "Übergabeprotokoll",
-      "return_inspection": "Rückgabeprotokoll"
+      "return_inspection": "Rückgabeprotokoll",
+      "contract_and_report": "Mietvertrag und Übergabeprotokoll"
     },
     "reservation": "Buchung Nr. {number}",
     "helpLabel": "Hilfe",
@@ -13197,13 +13642,14 @@
     "clear": "Löschen",
     "accept": {
       "contract": "Ich habe den Vertrag und die Mietbedingungen gelesen und akzeptiere sie.",
-      "inspection": "Ich bestätige den in diesem Protokoll beschriebenen Zustand."
+      "inspection": "Ich bestätige den in diesem Protokoll beschriebenen Zustand.",
+      "contract_and_report": "Ich habe den Mietvertrag mit den Mietbedingungen gelesen und akzeptiere ihn. Ich bestätige den im Übergabeprotokoll beschriebenen Zustand."
     },
     "submit": "Unterschreiben",
     "failed": "Die Unterschrift konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.",
     "signed": {
       "title": "Vielen Dank!",
-      "description": "Ihr Dokument ist unterschrieben. Sie können das Gerät zurückgeben."
+      "description": "Ihre Unterschrift ist gespeichert. Ist das nicht Ihr eigenes Handy, geben Sie es bitte zurück."
     },
     "used": {
       "title": "Bereits unterschrieben",
@@ -13220,7 +13666,18 @@
     "unavailable": {
       "title": "Dokument nicht verfügbar",
       "description": "Es kann gerade nicht angezeigt werden. Bitten Sie das Geschäft um einen neuen Link."
-    }
+    },
+    "notClean": "nicht sauber",
+    "refund": "Zurück an Sie",
+    "owed": "Noch zu zahlen",
+    "objection": {
+      "label": "Ich bin mit einem Eintrag nicht einverstanden.",
+      "reason": "Was stimmt nicht?"
+    },
+    "presentAtHandover": "Bei Übergabe bereits vorhanden",
+    "newDamage": "Neuer Schaden",
+    "unsafe": "nicht verkehrssicher / nicht benutzbar",
+    "bothHint": "Ihre Unterschrift gilt für beide Dokumente."
   },
   "partnerSpace": {
     "metaTitle": "Partnerbereich",

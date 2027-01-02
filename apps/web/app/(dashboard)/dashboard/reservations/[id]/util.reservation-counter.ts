@@ -663,11 +663,13 @@ export const buildCounterModel = (input: CounterInput, format: CounterFormat): C
         warning: true,
       });
     }
-    if (deposit.held > 0) {
+    if (deposit.stillToReturn > 0) {
       points.push({
         id: "deposit-back",
         icon: "deposit",
-        label: t("counter.point.depositToGiveBackOngoing", { amount: money(deposit.held) }),
+        label: t("counter.point.depositToGiveBackOngoing", {
+          amount: money(deposit.stillToReturn),
+        }),
         detail: t("counter.point.afterReturn"),
         action: "view-deposit",
         actionLabel: t("counter.action.view"),

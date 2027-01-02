@@ -365,6 +365,7 @@ const MoneyBlock = ({ phone = false }: { phone?: boolean }) => {
     shortcuts,
     stripeConfigured,
     recordPayment,
+    collectBoth,
     requestPaymentLink,
     openLedger,
     scrollToSection,
@@ -372,6 +373,11 @@ const MoneyBlock = ({ phone = false }: { phone?: boolean }) => {
   const money = format.money;
   const deposit = useDepositWords();
   const status: string = reservation.status;
+  // Beside the button for both, each method says it takes the rental alone.
+  const rentalBy = (method: "cash" | "card" | "transfer" | "check") =>
+    collectBoth
+      ? `${t("payment.rental")}: ${t(`payment.methods.${method}`)}`
+      : t(`payment.methods.${method}`);
   const cancelled = status === "cancelled" || status === "rejected" || status === "declined";
   const writes = canWrite && !readOnly;
 
@@ -441,21 +447,34 @@ const MoneyBlock = ({ phone = false }: { phone?: boolean }) => {
           <SplitAction
             dataAttr="counter-cash"
             variant="outline"
-            onMain={() => recordPayment({ method: "cash", amount: model.cashAmount })}
+            onMain={() =>
+              collectBoth
+                ? collectBoth.open()
+                : recordPayment({ method: "cash", amount: model.cashAmount })
+            }
             more={[
+              ...(collectBoth
+                ? [
+                    {
+                      id: "cash-cash",
+                      label: rentalBy("cash"),
+                      onSelect: () => recordPayment({ method: "cash", amount: model.cashAmount }),
+                    },
+                  ]
+                : []),
               {
                 id: "cash-card",
-                label: t("payment.methods.card"),
+                label: rentalBy("card"),
                 onSelect: () => recordPayment({ method: "card", amount: model.cashAmount }),
               },
               {
                 id: "cash-transfer",
-                label: t("payment.methods.transfer"),
+                label: rentalBy("transfer"),
                 onSelect: () => recordPayment({ method: "transfer", amount: model.cashAmount }),
               },
               {
                 id: "cash-check",
-                label: t("payment.methods.check"),
+                label: rentalBy("check"),
                 onSelect: () => recordPayment({ method: "check", amount: model.cashAmount }),
               },
               {
@@ -476,7 +495,9 @@ const MoneyBlock = ({ phone = false }: { phone?: boolean }) => {
           >
             <Wallet data-slot="icon" />
             <span className="tabular-nums">
-              {t("counter.primary.cash", { amount: money(model.cashAmount) })}
+              {collectBoth
+                ? t("payment.collect.title", { amount: money(collectBoth.amount) })
+                : t("counter.primary.cash", { amount: money(model.cashAmount) })}
             </span>
             <Kbd className="ms-auto pointer-coarse:hidden">{shortcuts.recordPayment}</Kbd>
           </SplitAction>

@@ -20,7 +20,7 @@ import { countExtraItems, NO_CART_EXTRAS, type CartExtraFacts } from "./extra-qu
 import { lockStoreProducts } from "./products";
 
 /** The checkout field every driver extra of a store shares: the driver's name, nothing else. */
-const DRIVER_FIELD_KEY = "extra_driver_name";
+export const EXTRA_DRIVER_FIELD_KEY = "extra_driver_name";
 
 const MINUTES_PER_DAY = 1440;
 
@@ -78,7 +78,7 @@ async function syncDriverField(
       .where(
         and(
           eq(customerFieldDefinitions.storeId, storeId),
-          eq(customerFieldDefinitions.key, DRIVER_FIELD_KEY),
+          eq(customerFieldDefinitions.key, EXTRA_DRIVER_FIELD_KEY),
         ),
       );
     if (!field) return;
@@ -99,7 +99,7 @@ async function syncDriverField(
     .insert(customerFieldDefinitions)
     .values({
       storeId,
-      key: DRIVER_FIELD_KEY,
+      key: EXTRA_DRIVER_FIELD_KEY,
       label,
       type: "text",
       section: "",
@@ -120,7 +120,7 @@ async function syncDriverField(
     .where(
       and(
         eq(customerFieldDefinitions.storeId, storeId),
-        eq(customerFieldDefinitions.key, DRIVER_FIELD_KEY),
+        eq(customerFieldDefinitions.key, EXTRA_DRIVER_FIELD_KEY),
       ),
     );
   if (!field) return;

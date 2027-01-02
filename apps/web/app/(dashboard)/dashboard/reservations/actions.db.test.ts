@@ -472,6 +472,93 @@ describe("dashboard reservation actions (database)", { skip: skipWithoutTestData
     });
   });
 
+  describe("collectRentalAndDeposit", () => {
+    const rows = (reservationId: string) =>
+      louezDb.db
+        .select({
+          type: louezDb.payments.type,
+          amount: louezDb.payments.amount,
+          method: louezDb.payments.method,
+        })
+        .from(louezDb.payments)
+        .where(eq(louezDb.payments.reservationId, reservationId))
+        .then((found) => found.sort((a, b) => a.type.localeCompare(b.type)));
+    const confirmed = async () => {
+      const id = await createReservation();
+      await louezDb.db
+        .update(louezDb.reservations)
+        .set({ status: "confirmed" })
+        .where(eq(louezDb.reservations.id, id));
+      return id;
+    };
+    const both = { method: "card", rental: "110.00", deposit: "50.00" } as const;
+
+    test("the rental and the deposit are two payments of their own", async () => {
+      const id = await confirmed();
+      assert.equal((await actions.collectRentalAndDeposit(id, both)).error, undefined);
+      assert.deepEqual(await rows(id), [
+        { type: "deposit", amount: "50.00", method: "card" },
+        { type: "rental", amount: "110.00", method: "card" },
+      ]);
+    });
+
+    test("tapped twice at once, they are written once", async () => {
+      const id = await confirmed();
+      const answers = await raceOnLockedRow(database, { table: "reservations", id }, [
+        () => actions.collectRentalAndDeposit(id, both),
+        () => actions.collectRentalAndDeposit(id, both),
+      ]);
+      assert.deepEqual(
+        answers.filter((answer) => "error" in answer),
+        [{ error: "errors.amountsChanged" }],
+      );
+      assert.equal(await countPayments(id), 2);
+    });
+
+    test("after part payments only the rest goes; an amount no longer due writes neither", async () => {
+      const id = await confirmed();
+      paymentIdOf(
+        await actions.recordPayment(id, { type: "rental", amount: "30", method: "cash" }),
+      );
+      paymentIdOf(
+        await actions.recordPayment(id, { type: "deposit", amount: "20", method: "cash" }),
+      );
+      for (const stale of [
+        both,
+        { ...both, rental: "80.00" },
+        { ...both, rental: "80.00", deposit: "0.01" },
+      ]) {
+        assert.deepEqual(await actions.collectRentalAndDeposit(id, stale), {
+          error: "errors.amountsChanged",
+        });
+      }
+      assert.equal(await countPayments(id), 2);
+      const rest = { method: "transfer", rental: "80.00", deposit: "30.00" } as const;
+      assert.equal((await actions.collectRentalAndDeposit(id, rest)).error, undefined);
+      assert.equal(await countPayments(id), 4);
+    });
+
+    test("a card hold stands for the deposit, and a booking not confirmed takes no money", async () => {
+      const held = await confirmed();
+      await louezDb.db
+        .update(louezDb.reservations)
+        .set({ depositStatus: "authorized" })
+        .where(eq(louezDb.reservations.id, held));
+      assert.deepEqual(await actions.collectRentalAndDeposit(held, both), {
+        error: "errors.amountsChanged",
+      });
+      const pending = await confirmed();
+      await louezDb.db
+        .update(louezDb.reservations)
+        .set({ status: "pending" })
+        .where(eq(louezDb.reservations.id, pending));
+      assert.deepEqual(await actions.collectRentalAndDeposit(pending, both), {
+        error: "errors.reservationStatusChanged",
+      });
+      assert.equal((await countPayments(held)) + (await countPayments(pending)), 0);
+    });
+  });
+
   test("returnDeposit and recordDamage record their facts and mark the reservation", async () => {
     const reservationId = await createReservation();
     paymentIdOf(

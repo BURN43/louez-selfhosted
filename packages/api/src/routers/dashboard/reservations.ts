@@ -20,6 +20,7 @@ import {
   dashboardReservationPreviewTulipQuoteInputSchema,
   dashboardReservationRecordDamageInputSchema,
   dashboardReservationRefundManualPaymentInputSchema,
+  dashboardReservationCollectRentalAndDepositInputSchema,
   dashboardReservationRecordPaymentInputSchema,
   dashboardReservationReleaseDepositHoldInputSchema,
   dashboardReservationRequestPaymentInputSchema,
@@ -384,6 +385,27 @@ const recordPayment = requirePermission("write")
         ...input.payload,
         paidAt: toDate(input.payload.paidAt),
       });
+      if (result.error) {
+        throw new ORPCError("BAD_REQUEST", { message: result.error });
+      }
+      return result;
+    } catch (error) {
+      throw toORPCError(error);
+    }
+  });
+
+/** The rental and the deposit still due, in one go: two payments (the dashboard's pickup). */
+const collectRentalAndDeposit = requirePermission("write")
+  .input(dashboardReservationCollectRentalAndDepositInputSchema)
+  .handler(async ({ context, input }) => {
+    try {
+      const fn = context.dashboardReservationActions?.collectRentalAndDeposit;
+      if (!fn) {
+        throw new ORPCError("INTERNAL_SERVER_ERROR", {
+          message: "dashboardReservationActions.collectRentalAndDeposit not provided",
+        });
+      }
+      const result = await fn(input.reservationId, input.payload);
       if (result.error) {
         throw new ORPCError("BAD_REQUEST", { message: result.error });
       }
@@ -835,6 +857,7 @@ export const dashboardReservationsRouter = {
   previewManualTulipQuote,
   updateBilling,
   recordPayment,
+  collectRentalAndDeposit,
   refundManualPayment,
   cancelPayment,
   returnDeposit,

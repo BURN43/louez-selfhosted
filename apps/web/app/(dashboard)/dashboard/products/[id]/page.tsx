@@ -3,9 +3,12 @@ import { notFound, redirect } from "next/navigation";
 import { and, eq } from "drizzle-orm";
 import { getLocale } from "next-intl/server";
 
+import { defectsOf, listOpenDefects } from "@louez/api/services/item-defects";
 import { db } from "@louez/db";
 import { products } from "@louez/db";
+import { hasPermission } from "@louez/utils";
 
+import { ItemDefectsCard } from "@/components/dashboard/defects/item-defects-card";
 import { DashboardBreadcrumbLabel } from "@/components/dashboard/dashboard-breadcrumbs-context";
 
 import { serverApi } from "@/lib/api/server-api";
@@ -112,6 +115,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
     reservationsPage,
     unitActivity,
     formProps,
+    openDefects,
   ] = await Promise.all([
     getProductRevenueStats({
       storeId: store.id,
@@ -141,7 +145,10 @@ export default async function ProductPage({ params }: ProductPageProps) {
       : Promise.resolve({ items: [], nextCursor: null }),
     // The tabs edit the product in place with the product form.
     loadProductFormProps(store, id),
+    listOpenDefects(store.id, [id]),
   ]);
+  // A unit told apart has its own, on its page.
+  const defects = defectsOf(openDefects, { productId: id, productUnitId: null });
 
   if (!formProps) {
     notFound();
@@ -216,6 +223,22 @@ export default async function ProductPage({ params }: ProductPageProps) {
               embedded
             />
           ) : null
+        }
+        defects={
+          // Units told apart have their own, on the unit's page.
+          (product.trackUnits || product.extra) && defects.length === 0 ? null : (
+            <ItemDefectsCard
+              productId={product.id}
+              productUnitId={null}
+              canWrite={hasPermission(store.role, "write")}
+              defects={defects.map(({ id: defectId, description, isUnsafe, photo }) => ({
+                id: defectId,
+                description,
+                isUnsafe,
+                photoUrl: photo?.url ?? null,
+              }))}
+            />
+          )
         }
         reservations={
           // The planning takes the page's width. `min-w-0`: the timeline is

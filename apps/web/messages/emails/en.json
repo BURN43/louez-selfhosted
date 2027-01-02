@@ -493,6 +493,7 @@
       "invoice": "Invoice",
       "credit_note": "Credit note",
       "deposit_statement": "Deposit statement",
+      "incident_report": "Damage report",
       "supplement": "Later charge",
       "correction": "Invoice correction",
       "cancellation": "Cancellation invoice"

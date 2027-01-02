@@ -162,9 +162,6 @@ export function createInspectionStyles(_primaryColor: string = "#0066FF", locale
     },
 
     // Equipment Section
-    equipmentSection: {
-      marginBottom: 20,
-    },
     itemCard: {
       marginBottom: 10,
       padding: 12,
@@ -213,6 +210,52 @@ export function createInspectionStyles(_primaryColor: string = "#0066FF", locale
     notesText: {
       fontSize: 9,
       color: c.ink,
+    },
+
+    // The state and the checklist's points, a line each
+    points: {
+      marginBottom: 8,
+    },
+    pointRow: {
+      flexDirection: "row",
+      gap: 8,
+      paddingTop: 4,
+      paddingBottom: 4,
+      borderBottomWidth: 1,
+      borderBottomColor: c.border,
+    },
+    pointCell: {
+      flex: 1,
+      fontSize: 9,
+      color: c.ink,
+    },
+    pointHead: {
+      fontSize: 7,
+      color: c.muted,
+    },
+    pointName: {
+      color: c.muted,
+    },
+    pointChanged: {
+      fontFamily: fonts.bold,
+      fontWeight: 700,
+    },
+
+    // The deposit's settlement
+    amountRow: {
+      flexDirection: "row",
+      justifyContent: "space-between",
+      gap: 12,
+      marginBottom: 4,
+    },
+    amountLabel: {
+      flex: 1,
+    },
+    amountTotal: {
+      borderTopWidth: 1,
+      borderTopColor: c.border,
+      marginTop: 4,
+      paddingTop: 6,
     },
 
     // Photos

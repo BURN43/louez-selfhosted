@@ -46,6 +46,9 @@ const FAKES: Record<string, object> = {
       fileUrl: `data:application/pdf;base64,${pdf("contract").toString("base64")}`,
     }),
   },
+  "@/lib/pdf/generate-incident": {
+    renderIncidentReportPdf: async () => ({ fileName: "incident.pdf", buffer: pdf("incident") }),
+  },
   "@/lib/pdf/generate-inspection": {
     getInspectionReportPdf: async (id: string) => ({
       fileName: `${id}.pdf`,
@@ -309,12 +312,49 @@ describe("the e-mail of a reservation's documents", { skip: skipWithoutTestDatab
     assert.equal(mails.length, 0);
   });
 
+  test("a request signed online keeps its contract until the store hands over", async () => {
+    await sign(new Date("2026-01-01T09:00:00Z"), null);
+    const [report] = await louez.db.select().from(louez.inspections);
+    await louez.db.delete(louez.inspections);
+    await louez.db.update(louez.reservations).set({ status: "pending" });
+    assert.match(JSON.stringify(await byItself()), /waits_for_report/);
+    await louez.db.update(louez.reservations).set({ status: "confirmed" });
+    assert.equal(await byItself(), undefined);
+    assert.deepEqual(attached(), [["contract.pdf"]]);
+    await louez.db.insert(louez.inspections).values(report!);
+  });
+
   test("picked up with that report unsigned, the contract goes alone", async () => {
     await sign(new Date("2026-01-01T09:00:00Z"), null);
     await louez.db.update(louez.reservations).set({ status: "ongoing" });
     assert.equal(await byItself(), undefined);
     await louez.db.update(louez.reservations).set({ status: "confirmed" });
     assert.deepEqual(attached(), [["contract.pdf"]]);
+  });
+
+  test("a problem's report is listed, goes out when a member sends it, and never by itself", async () => {
+    const id = "incident_____________";
+    await louez.db.insert(louez.reservationIncidents).values({
+      id,
+      storeId: STORE,
+      reservationId: RESERVATION,
+      reservationItemId: "item_________________",
+      kind: "accident",
+      itemName: "Anhänger 1",
+      occurredAt: SIGNED,
+      description: "Delle",
+      photos: [],
+      rentDecision: "unchanged",
+      depositDecision: "unchanged",
+    });
+    const key = `incident_report:${id}`;
+    const listed = (await read())?.documents.find((document) => document.key === key);
+    assert.equal(listed?.number, "Anhänger 1");
+    await sign(new Date("2026-01-01T09:00:00Z"), new Date("2026-01-01T09:05:00Z"));
+    await byItself();
+    assert.equal(await email.sendDocumentEmail(request({ documents: [key] })), null);
+    await louez.db.delete(louez.reservationIncidents);
+    assert.deepEqual(attached(), [["contract.pdf", `${REPORT}.pdf`], ["incident.pdf"]]);
   });
 
   test("signed again after it was sent, the new version goes out", async () => {

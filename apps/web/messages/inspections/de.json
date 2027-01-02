@@ -1,19 +1,19 @@
 {
   "documentType": {
-    "departure": "Übergabeprotokoll – Abholung",
-    "return": "Übergabeprotokoll – Rückgabe"
+    "departure": "Übergabeprotokoll",
+    "return": "Rückgabeprotokoll"
   },
   "documentNumber": "Nr. {number}",
   "reservationNumber": "Buchung Nr. {number}",
   "sections": {
     "inspectionDetails": "Protokolldetails",
     "equipment": "Geprüfte Ausrüstung",
-    "signature": "Unterschrift",
+    "signature": "Unterschriften",
     "notes": "Allgemeine Anmerkungen"
   },
   "parties": {
     "store": "Vermieter",
-    "customer": "Kunde"
+    "customer": "Mieter"
   },
   "period": {
     "date": "Datum",
@@ -32,15 +32,36 @@
     "condition": "Zustand",
     "photos": "Fotos",
     "notes": "Anmerkungen",
-    "photoUnavailable": "Foto nicht verfügbar"
+    "photoUnavailable": "Foto nicht verfügbar",
+    "point": "Punkt",
+    "departure": "Übergabe",
+    "return": "Rückgabe",
+    "cleanliness": "Sauberkeit",
+    "clean": "sauber",
+    "notClean": "nicht sauber",
+    "yes": "ja",
+    "no": "nein",
+    "presentAtHandover": "Bei Übergabe bereits vorhanden",
+    "newDamage": "Neuer Schaden",
+    "unsafe": "nicht verkehrssicher / nicht benutzbar"
+  },
+  "settlement": {
+    "title": "Kaution",
+    "collected": "Erhaltene Kaution",
+    "agreed": "Vereinbarte Kaution",
+    "refund": "Zurück an den Mieter",
+    "owed": "Vom Mieter noch zu zahlen",
+    "proof": "Der Mieter darf nachweisen, dass kein oder ein geringerer Schaden entstanden ist."
   },
   "signature": {
-    "customerSignature": "Unterschrift des Kunden",
+    "customerSignature": "Unterschrift des Mieters",
     "signedAt": "Unterschrieben am",
     "ipAddress": "IP-Adresse",
     "notSigned": "Nicht unterschrieben",
     "signer": "Unterzeichner",
-    "signedVersionMissing": "Unterschriebene Version nicht aufbewahrt: Protokoll nach dem aktuellen Stand wiedergegeben."
+    "signedVersionMissing": "Unterschriebene Version nicht aufbewahrt: Protokoll nach dem aktuellen Stand wiedergegeben.",
+    "staffSignature": "Unterschrift des Vermieters",
+    "objection": "Einwände des Mieters"
   },
   "footer": {
     "poweredBy": "Erstellt mit Louez.io",

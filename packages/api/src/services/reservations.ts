@@ -85,6 +85,7 @@ import { platformErrors } from "../platform/errors";
 import type { ApiEventStore, ApiPorts } from "../platform/ports";
 import { reservationBilledPeriod } from "./billed-period";
 import { customerNameSearchCondition, customerSearchCondition } from "./customer-search";
+import { readDepositKeeping } from "./deposit-deductions";
 import { depositReturnFollowUp, type DepositReturnDeadline } from "./deposit-returns";
 import { readArchiveBlockers } from "./reservation-archive";
 import { readMissingInspection } from "./reservation-inspection";
@@ -648,6 +649,7 @@ export async function listReservations(reader: ReservationReader, input: ListRes
           },
         });
   const byId = new Map(rows.map((row) => [row.id, row]));
+  const keeping = await readDepositKeeping(rows.map((row) => row.id));
   const items: ReservationListItem[] = page.flatMap(({ id }) => {
     const found = byId.get(id);
     if (!found) return [];
@@ -660,6 +662,7 @@ export async function listReservations(reader: ReservationReader, input: ListRes
         customer: reader.customers ? row.customer : null,
         billedPeriod: reservationBilledPeriod(found, reader.timezone),
         rentalPaid,
+        depositKept: reader.payments ? (keeping.get(row.id)?.kept ?? 0) : 0,
         paymentStatus: getRentalPaymentStatus(row, Number(rentalPaid), currency),
         currency,
         payments: reader.payments
@@ -957,6 +960,9 @@ export async function getReservation(
     ...stored
   } = row;
 
+  const depositKept = reader.payments
+    ? ((await readDepositKeeping([row.id], executor)).get(row.id)?.kept ?? 0)
+    : 0;
   // A returned rental's deposit, against the store's deadline.
   const depositReturn =
     reader.depositReturnDeadline && row.status === "completed" && row.returnedAt
@@ -965,6 +971,7 @@ export async function getReservation(
           returnedAt: row.returnedAt,
           deadline: reader.depositReturnDeadline,
           currency,
+          kept: depositKept,
           now: new Date(),
         })
       : null;
@@ -980,6 +987,7 @@ export async function getReservation(
     signedDocuments: signedDocuments.map(signedDocumentView),
     refunds,
     disputes,
+    depositKept,
     depositReturn,
     billedPeriod: reservationBilledPeriod(row, reader.timezone),
     rentalPaid: rentalPaidOf(row.payments, currency),

@@ -38,6 +38,10 @@ export interface PickupChecklist {
   needsAcknowledgement: boolean;
 }
 
+/** The rental and the deposit are both open: one button takes the two. */
+export const isBothDue = ({ rental, deposit }: Pick<PickupChecklist, "rental" | "deposit">) =>
+  rental.shown && !rental.done && deposit.shown && !deposit.done;
+
 const toHundredths = (amount: number) => Math.round(amount * 100);
 
 /**

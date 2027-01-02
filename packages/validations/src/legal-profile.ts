@@ -85,10 +85,11 @@ const buildStoreLegalProfileSchema = (t: TranslateFn) =>
         .trim()
         .min(1, t("required"))
         .max(100, t("maxLength", { max: 100 })),
+      // Required where the number identifies the company (below); elsewhere a
+      // business may be in no register.
       companyNumber: z
         .string()
         .trim()
-        .min(1, t("required"))
         .max(64, t("maxLength", { max: 64 })),
       siret: z
         .string()
@@ -137,7 +138,7 @@ const buildStoreLegalProfileSchema = (t: TranslateFn) =>
       if (data.country === "FR" && digitsOnly(data.companyNumber).length !== SIREN_LENGTH) {
         ctx.addIssue({
           code: "custom",
-          message: t("invalidFormat"),
+          message: t(data.companyNumber ? "invalidFormat" : "required"),
           path: ["companyNumber"],
         });
       }
@@ -145,7 +146,7 @@ const buildStoreLegalProfileSchema = (t: TranslateFn) =>
       if (data.country === "BE" && digitsOnly(data.companyNumber).length !== BCE_LENGTH) {
         ctx.addIssue({
           code: "custom",
-          message: t("invalidFormat"),
+          message: t(data.companyNumber ? "invalidFormat" : "required"),
           path: ["companyNumber"],
         });
       }

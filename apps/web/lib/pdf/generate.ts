@@ -12,25 +12,31 @@ import {
   reservations,
   type ContractSignatureMethod,
 } from "@louez/db";
+import type { StoreSettings } from "@louez/types";
 import { renderToBuffer } from "@react-pdf/renderer";
 import { and, asc, eq, isNull } from "drizzle-orm";
 import { nanoid } from "nanoid";
 
 import { isLocale } from "@/lib/i18n/format-locale";
+import { resolveStoreLocale } from "@/lib/i18n/store-locale";
 import { snapshotFingerprint } from "@/lib/signing/document-snapshot";
 import { formatStoreDate } from "@/lib/utils/store-date";
 
-import { ContractDocument, SupportedLocale } from "./contract";
+import { ContractDocument, formatCurrencyValue, SupportedLocale } from "./contract";
 import { readContractContent, type ContractContent } from "./contract-content";
 import {
   formatContractPickupDayUnbilled,
   getContractTestWatermark,
   getContractTranslations,
+  getUnitLabels,
 } from "./contract-i18n";
+import { GermanContractDocument } from "./german-contract";
 import { readStoreLogoForPdf } from "./image-utils";
+import { readLetterhead } from "./letterhead";
 import { readArchivedContract } from "./stored-contract";
 import { getContractCustomerFieldLines } from "./util.contract-customer-fields";
 import { getContractItemDetailLines } from "./util.contract-item-details";
+import { mileageLine, unitFactsLine } from "./util.contract-line-facts";
 
 interface GenerateContractOptions {
   reservationId: string;
@@ -56,8 +62,14 @@ interface ContractSignatureFacts {
   signedVersionMissing: boolean;
 }
 
-const contractLocaleOf = (reservation: { locale: string | null }): SupportedLocale =>
-  reservation.locale && isLocale(reservation.locale) ? reservation.locale : "fr";
+/** The language the customer booked in, or else the store's own. */
+const contractLocaleOf = (reservation: {
+  locale: string | null;
+  store: { settings: StoreSettings | null };
+}): SupportedLocale =>
+  reservation.locale && isLocale(reservation.locale)
+    ? reservation.locale
+    : resolveStoreLocale(reservation.store.settings);
 
 const contractFileName = (locale: SupportedLocale, reservationNumber: string) =>
   locale === "fr" ? `contrat-${reservationNumber}.pdf` : `contract-${reservationNumber}.pdf`;
@@ -119,7 +131,6 @@ async function renderContractPdf(
   { locale, signature }: { locale: SupportedLocale; signature: ContractSignatureFacts | null },
 ): Promise<Buffer> {
   const translations = getContractTranslations(locale);
-  const pdfLogoUrl = await readStoreLogoForPdf(content.store);
 
   // A calendar day has no timezone: noon UTC never slips to the day before.
   const formatFieldDate = (isoDate: string) =>
@@ -137,56 +148,82 @@ async function renderContractPdf(
     },
   );
   const itemDetailLines = getContractItemDetailLines(content.itemDetails, {
+    colon: locale === "de" ? ": " : undefined,
     formatDate: formatFieldDate,
     formatNumber: formatFieldNumber,
   });
 
+  const unitLabels = getUnitLabels(locale);
+  const mileageFormat = {
+    number: formatFieldNumber,
+    money: (amount: string) => formatCurrencyValue(Number(amount), locale, content.currency),
+  };
+
+  const contract = {
+    reservation: {
+      ...content.reservation,
+      signedAt: signature?.signedAt ?? null,
+      contractValidatedAt: signature?.validatedAt ?? null,
+      signatureMethod: signature?.signatureMethod ?? null,
+      signatureIp: signature?.signatureIp ?? null,
+      drawnSignature: signature?.drawnSignature ?? null,
+      signedVersionMissing: signature?.signedVersionMissing ?? false,
+      customer: { ...content.customer, customFieldLines },
+      pickupDayUnbilledNote: content.billedPeriod
+        ? formatContractPickupDayUnbilled(locale, content.billedPeriod)
+        : null,
+      items: content.items.map((item) => ({
+        productSnapshot: item.productSnapshot,
+        quantity: item.quantity,
+        unitPrice: item.unitPrice,
+        totalPrice: item.totalPrice,
+        assignedUnitIdentifiers: item.assignedUnitIdentifiers,
+        insured: item.insured,
+        unitLines: item.units.flatMap((unit) => unitFactsLine(unit, unitLabels) || []),
+        detailLines: [
+          ...(item.extraDescription ? [{ id: "description", text: item.extraDescription }] : []),
+          ...(item.mileage
+            ? [
+                {
+                  id: "mileage",
+                  text: mileageLine(item.mileage, translations.table, mileageFormat),
+                },
+              ]
+            : []),
+          ...(itemDetailLines.get(item.id) ?? []),
+        ],
+      })),
+      payments: content.payments,
+    },
+    store: {
+      name: content.store.name,
+      slug: content.store.slug,
+      logoUrl: await readStoreLogoForPdf(content.store),
+      address: content.store.address,
+      phone: content.store.phone,
+      email: content.store.email,
+      tvaNumber: content.store.tvaNumber,
+      primaryColor: content.store.primaryColor,
+      billingAddress: content.store.billingAddress,
+    },
+    // Dated from the reservation's creation, whatever the render.
+    document: { number: content.number, generatedAt: content.reservation.createdAt },
+    locale,
+    translations,
+    currency: content.currency,
+    timezone: content.timezone ?? undefined,
+    fullCgvHtml: content.cgvHtml,
+    watermark: content.isTest ? getContractTestWatermark(locale) : null,
+  };
   return renderToBuffer(
-    ContractDocument({
-      reservation: {
-        ...content.reservation,
-        signedAt: signature?.signedAt ?? null,
-        contractValidatedAt: signature?.validatedAt ?? null,
-        signatureMethod: signature?.signatureMethod ?? null,
-        signatureIp: signature?.signatureIp ?? null,
-        drawnSignature: signature?.drawnSignature ?? null,
-        signedVersionMissing: signature?.signedVersionMissing ?? false,
-        customer: { ...content.customer, customFieldLines },
-        pickupDayUnbilledNote: content.billedPeriod
-          ? formatContractPickupDayUnbilled(locale, content.billedPeriod)
-          : null,
-        items: content.items.map((item) => ({
-          productSnapshot: item.productSnapshot,
-          quantity: item.quantity,
-          unitPrice: item.unitPrice,
-          totalPrice: item.totalPrice,
-          assignedUnitIdentifiers: item.assignedUnitIdentifiers,
-          insured: item.insured,
-          detailLines: itemDetailLines.get(item.id) ?? [],
-        })),
-        payments: content.payments,
-      },
-      store: {
-        name: content.store.name,
-        slug: content.store.slug,
-        logoUrl: pdfLogoUrl,
-        address: content.store.address,
-        phone: content.store.phone,
-        email: content.store.email,
-        siret: null, // SIRET can be added to store settings in future
-        tvaNumber: content.store.tvaNumber,
-        primaryColor: content.store.primaryColor,
-        billingAddress: content.store.billingAddress,
-      },
-      // Dated from the reservation's creation, whatever the render.
-      document: { number: content.number, generatedAt: content.reservation.createdAt },
-      locale,
-      translations,
-      currency: content.currency,
-      timezone: content.timezone ?? undefined,
-      fullCgvHtml: content.cgvHtml,
-      watermark: content.isTest ? getContractTestWatermark(locale) : null,
-    }),
+    content.store.legalName
+      ? GermanContractDocument({
+          ...contract,
+          letterhead: await readLetterhead(content.store.id, locale),
+          isSmallBusiness: content.store.smallBusiness,
+          hasRentalTerms: content.hasRentalTerms,
+        })
+      : ContractDocument(contract),
   );
 }
 
@@ -251,7 +288,10 @@ export async function generateContract({
       signatureIp: true,
       contractValidatedAt: true,
     },
-    with: { payments: { columns: { type: true, status: true, amount: true } } },
+    with: {
+      payments: { columns: { type: true, status: true, amount: true } },
+      store: { columns: { settings: true } },
+    },
   });
   if (!reservation) {
     throw new Error("Reservation not found");

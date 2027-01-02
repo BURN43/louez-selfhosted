@@ -86,6 +86,8 @@ export interface GermanInvoiceDetails {
     /** Lines added to the booking after its invoice and billed here, and what they come to. */
     itemIds: string[];
     itemsTotal: string;
+    /** The amounts of the return report it charges (`readDepositKeeping`). */
+    deductionIds?: string[];
     /** The payment that took this charge out of the deposit; cancelled with the invoice. */
     depositPaymentId?: string;
   };

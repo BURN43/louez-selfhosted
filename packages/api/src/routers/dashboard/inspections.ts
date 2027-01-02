@@ -5,6 +5,8 @@ import {
   createInspectionOutput,
   reopenInspectionInput,
   reopenInspectionOutput,
+  saveInspectionChecklistInput,
+  saveInspectionChecklistOutput,
   updateInspectionSettingsInput,
   updateInspectionSettingsOutput,
 } from "../../contracts/inspections";
@@ -12,6 +14,7 @@ import { reservationErrors } from "../../contracts/reservations";
 import type { ProcedureScope } from "../../platform/permissions";
 import { storeProcedure } from "../../platform/procedures";
 import { hidesTestReservation } from "../../platform/test-reservation-visibility";
+import { saveInspectionChecklist } from "../../services/inspection-checklists";
 import {
   completeInspection,
   createInspection,
@@ -97,4 +100,23 @@ const updateSettings = sessionStoreProcedure("settings.updateInspections", {
     return { ok: true as const };
   });
 
-export const dashboardInspectionsRouter = { create, complete, reopen, updateSettings };
+const saveChecklist = sessionStoreProcedure("inspections.saveChecklist", {
+  domain: "settings",
+  level: "write",
+  role: "manage_settings",
+})
+  .input(saveInspectionChecklistInput)
+  .output(saveInspectionChecklistOutput)
+  .handler(async ({ context, input }) => {
+    await saveInspectionChecklist(context.actor.storeId, input);
+    settingsUpdated(context, "inspections");
+    return { ok: true as const };
+  });
+
+export const dashboardInspectionsRouter = {
+  create,
+  complete,
+  reopen,
+  updateSettings,
+  saveChecklist,
+};

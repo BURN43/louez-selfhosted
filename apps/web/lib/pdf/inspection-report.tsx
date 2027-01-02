@@ -9,9 +9,14 @@ import {
   View as BaseView,
   Image as BaseImage,
 } from "@react-pdf/renderer";
+import type { InspectionDefect, InspectionDepositSettlement } from "@louez/db/schema";
+import { formatCurrencyValue } from "./contract";
+import type { InspectionPointValue } from "./inspection-content";
 import { CONDITION_COLORS, createInspectionStyles } from "./inspection-styles";
 import { PageNumber } from "./page-number";
+import { getConfiguredFormatLocale } from "@/lib/i18n/configured-format-locale";
 import { formatStoreDate } from "@/lib/utils/store-date";
+import { formatReading } from "@/lib/utils/util.reading";
 
 // Cast react-pdf components to React types for TS/React 19 compatibility.
 type PdfComponent = ComponentType<PropsWithChildren<Record<string, unknown>>>;
@@ -58,6 +63,26 @@ export interface InspectionTranslations {
     photos: string;
     notes: string;
     photoUnavailable: string;
+    point: string;
+    departure: string;
+    return: string;
+    cleanliness: string;
+    clean: string;
+    notClean: string;
+    yes: string;
+    no: string;
+    /** Heads what was wrong with the item before the customer took it. */
+    presentAtHandover: string;
+    newDamage: string;
+    unsafe: string;
+  };
+  settlement: {
+    title: string;
+    collected: string;
+    agreed: string;
+    refund: string;
+    owed: string;
+    proof: string;
   };
   signature: {
     customerSignature: string;
@@ -65,6 +90,8 @@ export interface InspectionTranslations {
     signer: string;
     ipAddress: string;
     notSigned: string;
+    staffSignature: string;
+    objection: string;
     signedVersionMissing: string;
   };
   footer: {
@@ -103,8 +130,23 @@ interface InspectionPhoto {
 interface InspectionItem {
   productName: string;
   condition: "excellent" | "good" | "fair" | "damaged";
+  isClean?: boolean | null;
   notes?: string | null;
-  /** The photos shown, at most INSPECTION_REPORT_PHOTOS_PER_ITEM. */
+  /** How it left, on a return. */
+  departure?: {
+    condition: "excellent" | "good" | "fair" | "damaged";
+    isClean: boolean | null;
+    notes: string | null;
+  } | null;
+  points?: Array<{
+    name: string;
+    value: InspectionPointValue | null;
+    departure: InspectionPointValue | null;
+  }>;
+  /** The unit's own numbers, on a German store's report. */
+  unitLine?: string;
+  defects?: InspectionDefect[];
+  /** The photos shown: at most INSPECTION_REPORT_PHOTOS_PER_ITEM, and each defect's. */
   photos: InspectionPhoto[];
   /** Every photo of the item, shown or not. */
   photoCount: number;
@@ -127,10 +169,15 @@ interface Inspection {
   signerName?: string | null;
   /** A signature recorded before Louez kept signed PDFs: this is not the copy signed. */
   signedVersionMissing?: boolean;
+  /** What the customer does not agree with. */
+  objection?: string | null;
+  departureAt?: Date | null;
+  settlement?: InspectionDepositSettlement | null;
+  staff?: { signature: string; name: string | null; signedAt: Date | null } | null;
   items: InspectionItem[];
 }
 
-interface InspectionReportProps {
+export interface InspectionReportProps {
   inspection: Inspection;
   store: Store;
   document: {
@@ -139,6 +186,7 @@ interface InspectionReportProps {
   };
   locale: SupportedLocale;
   translations: InspectionTranslations;
+  currency?: string;
   timezone?: string;
 }
 
@@ -146,12 +194,87 @@ function capitalize(str: string): string {
   return str.charAt(0).toUpperCase() + str.slice(1);
 }
 
+/** An item's state and points, a line each: as it left, on a return, and as it is now. */
+export const inspectionLines = (
+  item: InspectionItem,
+  t: InspectionTranslations,
+  locale: SupportedLocale,
+): Array<{ name: string; departure: string | null; value: string; isChanged: boolean }> => {
+  const showPoint = (value: InspectionPointValue | null): string => {
+    if (!value) return "–";
+    if (value.type === "checkbox") return value.checked ? t.table.yes : t.table.no;
+    if (value.type === "number") {
+      return value.number === null
+        ? "–"
+        : formatReading(value.number, value.unit, getConfiguredFormatLocale(locale).intl);
+    }
+    return value.text || "–";
+  };
+  const showClean = (isClean: boolean | null) =>
+    isClean === null ? "–" : isClean ? t.table.clean : t.table.notClean;
+  const { departure } = item;
+  const lines = [
+    {
+      name: t.condition.label,
+      departure: departure && t.condition[departure.condition],
+      value: t.condition[item.condition],
+    },
+    ...(typeof item.isClean === "boolean" || typeof departure?.isClean === "boolean"
+      ? [
+          {
+            name: t.table.cleanliness,
+            departure: departure && showClean(departure.isClean),
+            value: showClean(item.isClean ?? null),
+          },
+        ]
+      : []),
+    ...(item.points ?? []).map((point) => ({
+      name: point.name,
+      departure: departure && showPoint(point.departure),
+      value: showPoint(point.value),
+    })),
+    ...(item.notes || departure?.notes
+      ? [
+          {
+            name: t.table.notes,
+            departure: departure && (departure.notes ?? "–"),
+            value: item.notes || "–",
+          },
+        ]
+      : []),
+  ];
+  return lines.map((line) => ({
+    ...line,
+    departure: line.departure ?? null,
+    // A point only the departure asks for did not change.
+    isChanged: Boolean(line.departure) && line.value !== line.departure && line.value !== "–",
+  }));
+};
+
+/** What is wrong with an item: what it left with, then apart from it what its return found. */
+export const defectGroups = (
+  { defects = [] }: Pick<InspectionItem, "defects">,
+  t: InspectionTranslations,
+): Array<{ title: string; lines: string[] }> =>
+  [
+    { title: t.table.presentAtHandover, listed: defects.filter(({ isNew }) => !isNew) },
+    { title: t.table.newDamage, listed: defects.filter(({ isNew }) => isNew) },
+  ]
+    .filter(({ listed }) => listed.length > 0)
+    .map(({ title, listed }) => ({
+      title,
+      lines: listed.map(
+        ({ description, isUnsafe }) => `${description}${isUnsafe ? ` (${t.table.unsafe})` : ""}`,
+      ),
+    }));
+
 export function InspectionReportDocument({
   inspection,
   store,
   document: doc,
   locale,
   translations: t,
+  currency = "EUR",
   timezone,
 }: InspectionReportProps) {
   const primaryColor = store.primaryColor || "#0066FF";
@@ -162,6 +285,13 @@ export function InspectionReportDocument({
   const formatTime = (date: Date) => formatStoreDate(date, timezone, "TIME_ONLY", locale);
   const formatDateTimePrecise = (date: Date) =>
     formatStoreDate(date, timezone, "PRECISE_DATETIME", locale);
+
+  const formatShortDate = (date: Date) => formatStoreDate(date, timezone, "SHORT_DATE", locale);
+  const money = (amount: number) => formatCurrencyValue(amount, locale, currency);
+
+  const { settlement } = inspection;
+  const kept = (settlement?.deductions ?? []).reduce((sum, { amount }) => sum + Number(amount), 0);
+  const refund = settlement ? Number(settlement.deposit) - kept : 0;
 
   // Calculate summary stats
   const totalItems = inspection.items.length;
@@ -262,8 +392,11 @@ export function InspectionReportDocument({
         </View>
 
         {/* Equipment List */}
-        <View style={styles.equipmentSection}>
-          <Text style={styles.sectionTitle}>{t.sections.equipment}</Text>
+        {/* On the page itself, not in a block: a block that does not fit would leave the page half empty. */}
+        <>
+          <Text style={styles.sectionTitle} minPresenceAhead={80}>
+            {t.sections.equipment}
+          </Text>
 
           {inspection.items.map((item, index) => (
             <View key={index} style={styles.itemCard} wrap={false}>
@@ -276,12 +409,39 @@ export function InspectionReportDocument({
                 </View>
               </View>
 
-              {item.notes && (
-                <View style={styles.itemNotes}>
-                  <Text style={styles.notesLabel}>{t.table.notes}:</Text>
-                  <Text style={styles.notesText}>{item.notes}</Text>
-                </View>
-              )}
+              <View style={styles.points}>
+                {item.departure ? (
+                  <View style={styles.pointRow}>
+                    <Text style={[styles.pointCell, styles.pointHead]}>{t.table.point}</Text>
+                    <Text style={[styles.pointCell, styles.pointHead]}>
+                      {t.table.departure}
+                      {inspection.departureAt ? ` ${formatShortDate(inspection.departureAt)}` : ""}
+                    </Text>
+                    <Text style={[styles.pointCell, styles.pointHead]}>
+                      {t.table.return} {formatShortDate(inspection.createdAt)}
+                    </Text>
+                  </View>
+                ) : null}
+                {inspectionLines(item, t, locale).map((line, lineIndex) => (
+                  <View key={lineIndex} style={styles.pointRow}>
+                    <Text style={[styles.pointCell, styles.pointName]}>{line.name}</Text>
+                    {item.departure ? <Text style={styles.pointCell}>{line.departure}</Text> : null}
+                    <Text
+                      style={
+                        line.isChanged ? [styles.pointCell, styles.pointChanged] : styles.pointCell
+                      }
+                    >
+                      {line.value}
+                    </Text>
+                  </View>
+                ))}
+                {defectGroups(item, t).map(({ title, lines }) => (
+                  <View key={title} style={styles.pointRow}>
+                    <Text style={[styles.pointCell, styles.pointName]}>{title}</Text>
+                    <Text style={styles.pointCell}>{lines.join("\n")}</Text>
+                  </View>
+                ))}
+              </View>
 
               {item.photoCount > 0 && (
                 <View style={styles.photosGrid}>
@@ -310,7 +470,7 @@ export function InspectionReportDocument({
               )}
             </View>
           ))}
-        </View>
+        </>
 
         {/* Global Notes */}
         {inspection.notes && (
@@ -320,9 +480,63 @@ export function InspectionReportDocument({
           </View>
         )}
 
+        {/* What is kept from the deposit, and what goes back. */}
+        {settlement ? (
+          <View style={styles.globalNotes} wrap={false}>
+            <Text style={styles.sectionTitle}>{t.settlement.title}</Text>
+            <View style={styles.amountRow}>
+              <Text style={styles.globalNotesText}>
+                {settlement.isCollected ? t.settlement.collected : t.settlement.agreed}
+              </Text>
+              <Text style={styles.globalNotesText}>{money(Number(settlement.deposit))}</Text>
+            </View>
+            {settlement.deductions.map((deduction, index) => (
+              <View key={index} style={styles.amountRow}>
+                <Text style={[styles.globalNotesText, styles.amountLabel]}>{deduction.label}</Text>
+                <Text style={styles.globalNotesText}>- {money(Number(deduction.amount))}</Text>
+              </View>
+            ))}
+            <View style={[styles.amountRow, styles.amountTotal]}>
+              <Text style={styles.itemName}>
+                {refund >= 0 ? t.settlement.refund : t.settlement.owed}
+              </Text>
+              <Text style={styles.detailValue}>{money(Math.abs(refund))}</Text>
+            </View>
+            {settlement.deductions.length > 0 ? (
+              <Text style={styles.signatureDetailText}>{t.settlement.proof}</Text>
+            ) : null}
+          </View>
+        ) : null}
+
         {/* Signature */}
         <View style={styles.signatureSection} wrap={false}>
           <Text style={styles.sectionTitle}>{t.sections.signature}</Text>
+          {inspection.objection ? (
+            <View style={styles.itemNotes}>
+              <Text style={styles.notesLabel}>{t.signature.objection}</Text>
+              <Text style={styles.notesText}>{inspection.objection}</Text>
+            </View>
+          ) : null}
+          {inspection.staff ? (
+            <View style={[styles.signatureContent, styles.itemNotes]}>
+              <View style={styles.signatureBox}>
+                <Text style={styles.signatureLabel}>{t.signature.staffSignature}</Text>
+                <Image src={inspection.staff.signature} style={styles.signatureImage} />
+              </View>
+              <View style={styles.signatureDetails}>
+                {inspection.staff.name ? (
+                  <Text style={styles.signatureDetailText}>
+                    {t.signature.signer}: {inspection.staff.name}
+                  </Text>
+                ) : null}
+                {inspection.staff.signedAt ? (
+                  <Text style={styles.signatureDetailText}>
+                    {t.signature.signedAt}: {formatDateTimePrecise(inspection.staff.signedAt)}
+                  </Text>
+                ) : null}
+              </View>
+            </View>
+          ) : null}
 
           {inspection.customerSignature ? (
             <View style={styles.signatureContent}>

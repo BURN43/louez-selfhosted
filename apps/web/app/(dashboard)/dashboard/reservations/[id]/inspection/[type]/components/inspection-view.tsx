@@ -1,30 +1,27 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import {
-  ArrowLeft,
-  Download,
-  Camera,
-  CheckCircle2,
-  AlertCircle,
-  PenLine,
-  Clock,
-} from "lucide-react";
+import { ArrowLeft, Camera, CheckCircle2, AlertCircle, PenLine, Clock } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useRef, useState } from "react";
-import { cn } from "@louez/utils";
+import { cn, formatCurrency } from "@louez/utils";
 import { Button, MediaLightbox } from "@louez/ui";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@louez/ui";
 import { Kbd } from "@louez/ui/components/kbd";
 import { Badge } from "@louez/ui";
 import { Card, CardContent, CardHeader, CardTitle } from "@louez/ui";
 import { formatStoreDate } from "@/lib/utils/store-date";
+import { formatReading } from "@/lib/utils/util.reading";
 import { useFormatLocale } from "@/hooks/use-format-locale";
 import { useStoreTimezone } from "@/contexts/store-context";
 import type { ConditionRating, InspectionStatus, InspectionType } from "@louez/types";
 import { useBackTo } from "@/hooks/use-back-to";
-import { PrintButton } from "@/components/dashboard/printing/print-button";
+import { DefectList } from "@/components/dashboard/defects/defect-list";
 import { SigningLinkDialog } from "@/components/dashboard/signing-link-dialog";
+import type { InspectionContent, InspectionPointValue } from "@/lib/pdf/inspection-content";
+import { DocumentActions } from "../../../document-actions";
+import { SendDocumentsDialog } from "../../../send-documents-dialog";
+import { useDocumentEmails } from "../../../use-document-emails";
 import { InspectionDraftFinish } from "./inspection-draft-finish";
 import { InspectionReopen } from "./inspection-reopen";
 
@@ -40,6 +37,9 @@ interface InspectionItem {
   productName: string;
   condition: ConditionRating;
   notes: string | null;
+  isClean?: boolean | null;
+  points?: InspectionContent["items"][number]["points"];
+  defects?: InspectionContent["items"][number]["defects"];
   photos: InspectionPhoto[];
 }
 
@@ -54,6 +54,9 @@ interface InspectionViewProps {
     createdAt: Date;
     signedAt: Date | null;
     customerSignature: string | null;
+    staff?: InspectionContent["staff"];
+    settlement?: InspectionContent["settlement"];
+    currency?: string;
     items: InspectionItem[];
   };
   reservationId: string;
@@ -98,6 +101,7 @@ export function InspectionView({
   const router = useRouter();
   const t = useTranslations("dashboard.settings.inspection");
   const tCommon = useTranslations("common");
+  const tEmail = useTranslations("dashboard.reservations.documentEmail");
   const { intl: formatLocale } = useFormatLocale();
   const timezone = useStoreTimezone();
   // `viewer` outlives `isViewerOpen`: the closing animation flies back to the
@@ -126,9 +130,33 @@ export function InspectionView({
     );
   };
 
+  const {
+    data: emails,
+    sending,
+    openSend,
+    setOpen,
+  } = useDocumentEmails(reservationId, !readOnly, !readOnly);
+  const documentKey = `${inspection.type}_inspection:${inspection.id}`;
+  const reportHref = `/api/inspections/${inspection.id}/report`;
+  const canSend = openSend && emails?.documents.some(({ key }) => key === documentKey);
+  const download = () => window.location.assign(reportHref);
+
   const StatusIcon = STATUS_ICONS[inspection.status];
   const totalPhotos = inspection.items.reduce((sum, item) => sum + item.photos.length, 0);
   const damagedItems = inspection.items.filter((item) => item.condition === "damaged");
+
+  const showPoint = (value: InspectionPointValue | null) => {
+    if (value?.type === "checkbox") return value.checked ? tCommon("yes") : tCommon("no");
+    return value?.number
+      ? formatReading(value.number, value.unit, formatLocale)
+      : value?.text || "–";
+  };
+  const { settlement } = inspection;
+  const money = (amount: number) =>
+    formatCurrency(amount, inspection.currency ?? "EUR", formatLocale);
+  const refund =
+    Number(settlement?.deposit ?? 0) -
+    (settlement?.deductions ?? []).reduce((sum, { amount }) => sum + Number(amount), 0);
 
   return (
     <div className="@container/detail mx-auto w-full max-w-3xl">
@@ -151,7 +179,7 @@ export function InspectionView({
           </TooltipTrigger>
           <TooltipContent>{t("wizard.back")}</TooltipContent>
         </Tooltip>
-        <div className="flex min-w-0 flex-1 basis-4/5 flex-wrap items-center gap-x-l gap-y-xs">
+        <div className="flex min-w-0 flex-1 basis-3/4 flex-wrap items-center gap-x-l gap-y-xs @min-[48rem]/detail:basis-0">
           <h1 className="min-w-0 font-display text-body-xl font-medium wrap-anywhere @min-[40rem]/detail:text-display-xs">
             {t(`wizard.${inspection.type}Inspection`)}
           </h1>
@@ -172,26 +200,42 @@ export function InspectionView({
           </Button>
         )}
         {inspection.status !== "draft" && (
-          <PrintButton
-            documentType={inspection.type === "departure" ? "handover_protocol" : "return_protocol"}
-            ids={[inspection.id]}
-            browser={`/api/inspections/${inspection.id}/report?inline`}
-            disabled={readOnly}
-          />
+          <span className="ms-auto">
+            <DocumentActions
+              dataAttr={canSend ? "inspection-send" : "inspection-download"}
+              name={t(`wizard.${inspection.type}Inspection`)}
+              onMain={canSend ? () => openSend([documentKey]) : download}
+              print={{ key: documentKey, href: reportHref }}
+              more={
+                canSend
+                  ? [
+                      {
+                        id: "inspection-download",
+                        label: t("card.downloadPdf"),
+                        onSelect: download,
+                      },
+                    ]
+                  : []
+              }
+              disabled={readOnly}
+            >
+              {canSend ? tEmail(emails?.canSend ? "sendByEmail" : "share") : t("card.downloadPdf")}
+            </DocumentActions>
+          </span>
         )}
-        <Button
-          variant="outline"
-          className="shrink-0"
-          disabled={readOnly}
-          render={
-            readOnly ? undefined : <a href={`/api/inspections/${inspection.id}/report`} download />
-          }
-        >
-          <Download data-slot="icon" />
-          {t("card.downloadPdf")}
-        </Button>
       </header>
 
+      {emails && sending.count > 0 ? (
+        <SendDocumentsDialog
+          key={sending.count}
+          reservationId={reservationId}
+          data={emails}
+          preselected={sending.keys}
+          formatDate={(date) => formatStoreDate(date, timezone, "DATE_AT_TIME", formatLocale)}
+          open={sending.open}
+          onOpenChange={setOpen}
+        />
+      ) : null}
       {!readOnly && (
         <SigningLinkDialog
           open={signingOpen}
@@ -257,6 +301,7 @@ export function InspectionView({
                 .filter(Boolean)
                 .join("; ") || null
             }
+            requireSignature={requireSignature && !readOnly}
             onCompleted={() => requireSignature && setSigningOpen(true)}
           />
         )}
@@ -330,6 +375,48 @@ export function InspectionView({
                   </Badge>
                 </div>
 
+                {(item.points?.length || typeof item.isClean === "boolean") && (
+                  <dl className="mb-l divide-y divide-border text-body-m">
+                    {item.points?.map((point, index) => (
+                      <div key={index} className="flex justify-between gap-l py-s">
+                        <dt className="min-w-0 break-words text-muted-foreground">{point.name}</dt>
+                        <dd className="min-w-0 text-end break-words">
+                          {showPoint(point.value)}
+                          {point.departure && inspection.type === "return" ? (
+                            <span className="block text-body-s text-muted-foreground">
+                              {t("points.atPickup", { value: showPoint(point.departure) })}
+                            </span>
+                          ) : null}
+                        </dd>
+                      </div>
+                    ))}
+                    {typeof item.isClean === "boolean" && (
+                      <div className="flex justify-between gap-l py-s">
+                        <dt className="text-muted-foreground">{t("points.clean")}</dt>
+                        <dd>{item.isClean ? tCommon("yes") : tCommon("no")}</dd>
+                      </div>
+                    )}
+                  </dl>
+                )}
+
+                {[
+                  { title: t("defects.atPickup"), isNew: false },
+                  { title: t("defects.newDamage"), isNew: true },
+                ].map(({ title, isNew }) => {
+                  const listed = (item.defects ?? []).filter((defect) => defect.isNew === isNew);
+                  return listed.length > 0 ? (
+                    <section key={title} className="mb-l">
+                      <h4 className="text-body-m font-semibold">{title}</h4>
+                      <DefectList
+                        defects={listed.map(({ photo, ...defect }) => ({
+                          ...defect,
+                          photoUrl: photo?.url ?? null,
+                        }))}
+                      />
+                    </section>
+                  ) : null;
+                })}
+
                 {item.notes && (
                   <p className="text-body-m text-muted-foreground mb-l">{item.notes}</p>
                 )}
@@ -389,11 +476,59 @@ export function InspectionView({
           </Card>
         )}
 
+        {settlement && (
+          <Card>
+            <CardHeader className="pb-l">
+              <CardTitle className="text-body-l">{t("deposit.title")}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <dl className="divide-y divide-border text-body-m tabular-nums">
+                <div className="flex justify-between gap-l py-s">
+                  <dt>{settlement.isCollected ? t("deposit.collected") : t("deposit.agreed")}</dt>
+                  <dd>{money(Number(settlement.deposit))}</dd>
+                </div>
+                {settlement.deductions.map((deduction, index) => (
+                  <div key={index} className="flex justify-between gap-l py-s">
+                    <dt className="min-w-0 break-words text-muted-foreground">{deduction.label}</dt>
+                    <dd>{money(-Number(deduction.amount))}</dd>
+                  </div>
+                ))}
+                <div className="flex justify-between gap-l pt-m font-semibold">
+                  <dt className="min-w-0">
+                    {refund >= 0
+                      ? t("deposit.refund", { name: customerName })
+                      : t("deposit.owed", { name: customerName })}
+                  </dt>
+                  <dd>{money(Math.abs(refund))}</dd>
+                </div>
+              </dl>
+            </CardContent>
+          </Card>
+        )}
+
+        {inspection.staff && (
+          <Card>
+            <CardHeader className="pb-l">
+              <CardTitle className="text-body-l">{t("signature.staffTitle")}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="corner-m edge-s bg-white p-xl">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={inspection.staff.signature}
+                  alt={inspection.staff.name ?? t("signature.staffTitle")}
+                  className="mx-auto max-h-24"
+                />
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
         {/* Signature */}
         {inspection.customerSignature && (
           <Card>
             <CardHeader className="pb-l">
-              <CardTitle className="text-body-l">{t("sections.signature")}</CardTitle>
+              <CardTitle className="text-body-l">{t("signature.title")}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-l">
               <div className="corner-m edge-s bg-white p-xl">

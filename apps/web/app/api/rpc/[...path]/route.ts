@@ -18,6 +18,7 @@ import { getCurrentStore } from "@/lib/store-context";
 import { SALES_CHANNEL_COOKIE, salesChannelFromCookie } from "@/lib/util.sales-channel";
 
 import {
+  assignOnlyUnits,
   assignUnitsToReservationItem,
   captureDepositHold,
   createDepositHold,
@@ -28,6 +29,7 @@ import {
   getManualEmailRenderContext,
   previewManualReservationTulipQuote,
   previewReservationTulipQuote,
+  collectRentalAndDeposit,
   recordDamage,
   recordPayment,
   refundManualPayment,
@@ -103,9 +105,11 @@ async function handleRequest(request: Request) {
         previewManualTulipQuote: previewManualReservationTulipQuote,
         createManualReservation,
         getAvailableUnitsForReservationItem,
+        assignOnlyUnits,
         assignUnitsToReservationItem,
         requestPayment,
         recordPayment,
+        collectRentalAndDeposit,
         refundManualPayment,
         cancelPayment,
         returnDeposit,

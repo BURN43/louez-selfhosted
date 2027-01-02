@@ -118,6 +118,7 @@ test("a draft says it does not count yet, and finishing it completes it as it st
       hasDamage: true,
       damageDescription: "Scratch on the hull",
       estimatedDamageCost: null,
+      staffSignature: null,
     },
   ]);
   assert.ok(toasts.some((toast) => toast.title === words.wizard.inspectionComplete));

@@ -1,4 +1,5 @@
 import type { GermanInvoiceProblem } from "@louez/api/contracts/invoices";
+import type { DepositDeduction } from "@louez/api/services/deposit-deductions";
 import type { GermanInvoicePayment, InvoiceLineSnapshot } from "@louez/types";
 
 import { fromCents, sumLineCents, toCents } from "./core";
@@ -29,6 +30,8 @@ export interface GermanSupplementInput {
   compensation: boolean;
   /** Lines added to the booking since its invoice, billed as the booking holds them. */
   itemIds: readonly string[];
+  /** The amounts of the return report the free lines stand for. */
+  deductionIds: readonly string[];
   /** Free lines; the price is for one, with VAT. */
   charges: readonly { description: string; quantity: number; unitPrice: string }[];
 }
@@ -40,6 +43,8 @@ interface SupplementSource {
   invoice: { number: string; issueDate: string } | null;
   /** The booking's lines on no standing invoice. */
   newItemIds: ReadonlySet<string>;
+  /** The return report's amounts on no standing invoice. */
+  deductions: readonly DepositDeduction[];
 }
 
 const buildItemLines = (source: ProfiledSource, itemIds: readonly string[]) => {
@@ -97,13 +102,16 @@ export const listNewItems = (source: GermanInvoiceSource, newItemIds: ReadonlySe
     : [];
 
 export const findGermanSupplementProblems = (
-  { source, invoice, newItemIds }: SupplementSource,
+  { source, invoice, newItemIds, deductions }: SupplementSource,
   input: GermanSupplementInput,
 ): GermanInvoiceProblem[] => {
   if (source.isTest) return ["testReservation"];
   if (!INVOICEABLE_STATUSES.has(source.status)) return ["reservationNotBooked"];
   if (!invoice) return ["invoiceMissing"];
   if (input.itemIds.some((id) => !newItemIds.has(id))) return ["alreadyInvoiced"];
+  const kind = input.compensation ? "damage" : "service";
+  const offered = new Set(deductions.flatMap((entry) => (entry.kind === kind ? entry.id : [])));
+  if (input.deductionIds.some((id) => !offered.has(id))) return ["alreadyInvoiced"];
   if (!hasProfile(source)) return ["sellerMissing"];
   const { lines } = buildSupplementLines(source, input);
   const totalCents = sumLineCents(lines, "totalInclTax");
@@ -164,6 +172,7 @@ export const buildGermanSupplement = (
         issueDate: invoice.issueDate,
         itemIds: input.compensation ? [] : [...input.itemIds],
         itemsTotal: fromCents(sumLineCents(itemLines, "totalInclTax")),
+        ...(input.deductionIds.length > 0 ? { deductionIds: [...input.deductionIds] } : {}),
       },
       ...(input.compensation ? { compensation: true as const } : {}),
     },

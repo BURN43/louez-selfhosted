@@ -1,8 +1,11 @@
 import { redirect } from "next/navigation";
 
 import { listExtras } from "@louez/api/services/extras";
+import { getRentalContractDraft } from "@louez/api/services/rental-contract";
+import { rentalContractInsurance } from "@louez/utils";
 
 import { getCurrentStore } from "@/lib/store-context";
+import { isGermanStore } from "@/lib/utils/util.german-store";
 
 import { ExtrasManager } from "./extras-manager";
 
@@ -20,6 +23,10 @@ export default async function ExtrasSettingsPage() {
   return (
     <ExtrasManager
       extras={await listExtras(store.id)}
+      isInsuranceOpen={
+        isGermanStore(store.settings) &&
+        rentalContractInsurance((await getRentalContractDraft(store)).template) === "open"
+      }
       currency={store.settings?.currency || "EUR"}
     />
   );

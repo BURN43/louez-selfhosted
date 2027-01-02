@@ -493,6 +493,7 @@
       "invoice": "請求書",
       "credit_note": "返金伝票",
       "deposit_statement": "保証金の精算",
+      "incident_report": "損傷報告書",
       "supplement": "追加請求",
       "correction": "請求書の訂正",
       "cancellation": "取消請求書"

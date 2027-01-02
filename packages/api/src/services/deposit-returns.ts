@@ -28,6 +28,7 @@ import {
   type DepositReturnStatus,
   type ListOverdueDepositReturnsInput,
 } from "../contracts/deposit-returns";
+import { readDepositKeeping } from "./deposit-deductions";
 import {
   depositBalance,
   type DepositBalanceHundredths,
@@ -145,15 +146,23 @@ export interface DepositLedger {
  * - `heldOnCard`: its card authorization still held (`depositHoldRowKind`
  *   `held`), which is no money;
  * - `collected`, `returned`: as `depositBalance` counts them;
- * - `retained`: the damages recorded (`getSettledPaymentAmount`), which the
- *   store takes from the deposit still held, up to it;
+ * - `retained`: the damages recorded (`getSettledPaymentAmount`), or what the
+ *   return report keeps when that is more (`kept`, `readDepositKeeping`), which
+ *   the store takes from the deposit still held, up to it;
  * - `remaining`: the deposit still held, less those damages.
  * What was collected is kept, given back or left to give back.
  */
-export function depositLedger(rows: readonly DepositLedgerRow[], currency: string): DepositLedger {
+export function depositLedger(
+  rows: readonly DepositLedgerRow[],
+  currency: string,
+  kept = 0,
+): DepositLedger {
   const balance = depositBalance(rows, currency);
   const damages = Math.min(
-    Math.max(0, Math.round(getSettledPaymentAmount(rows, "damage", currency) * 100)),
+    Math.max(
+      0,
+      Math.round(Math.max(getSettledPaymentAmount(rows, "damage", currency), kept) * 100),
+    ),
     balance.returnable,
   );
   return {
@@ -250,9 +259,11 @@ export function depositReturnFollowUp(input: {
   returnedAt: Date;
   deadline: DepositReturnDeadline;
   currency: string;
+  /** What the return report keeps of it (`readDepositKeeping`). */
+  kept?: number;
   now: Date;
 }): DepositReturnFollowUp | null {
-  const ledger = depositLedger(input.rows, input.currency);
+  const ledger = depositLedger(input.rows, input.currency, input.kept);
   if (ledger.collected === 0 && ledger.heldOnCard === 0 && ledger.returned === 0) return null;
   const dueAt = depositReturnDueAt(input.returnedAt, input.deadline.days, input.deadline.timezone);
   const lateMs = input.now.getTime() - dueAt.getTime();
@@ -394,6 +405,7 @@ export async function listOverdueDepositReturns(
     rowsByReservation.set(reservationId, list);
   }
 
+  const keeping = await readDepositKeeping(rows.map(({ id }) => id));
   const overdue: OverdueDepositReturn[] = [];
   for (const row of rows) {
     if (!row.returnedAt) continue;
@@ -404,6 +416,7 @@ export async function listOverdueDepositReturns(
       returnedAt: row.returnedAt,
       deadline: store.deadline,
       currency,
+      kept: keeping.get(row.id)?.kept,
       now: options.now,
     });
     if (followUp?.status !== "overdue") continue;

@@ -493,6 +493,7 @@
       "invoice": "Fattura",
       "credit_note": "Nota di credito",
       "deposit_statement": "Rendiconto della cauzione",
+      "incident_report": "Rapporto danni",
       "supplement": "Addebito successivo",
       "correction": "Correzione di fattura",
       "cancellation": "Fattura di annullamento"

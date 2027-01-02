@@ -7,6 +7,7 @@ export const PAYMENT_REFUSAL_KEYS: ReadonlySet<string> = new Set([
   "errors.amountExceedsDeposit",
   "errors.amountExceedsDue",
   "errors.amountTooPrecise",
+  "errors.amountsChanged",
   "errors.cancellationReasonRequired",
   "errors.currencyNotSupportedForPayments",
   "errors.invalidAmount",

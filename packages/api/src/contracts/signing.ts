@@ -72,6 +72,11 @@ export const createSigningLinkOutput = signingLinkSchema.extend({
     .describe(
       "The page the customer signs on, and the QR code's content: give it to the customer as it is.",
     ),
+  includesContract: z
+    .boolean()
+    .describe(
+      "Whether the page also has the customer sign the rental contract, with the same signature: a German store's departure report does while the contract was only accepted online, or not signed. It then needs payments read, as the contract does.",
+    ),
 });
 export type CreateSigningLinkOutput = z.infer<typeof createSigningLinkOutput>;
 

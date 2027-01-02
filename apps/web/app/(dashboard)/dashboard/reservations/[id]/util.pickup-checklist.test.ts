@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { getPickupChecklist } from "./util.pickup-checklist";
+import { getPickupChecklist, isBothDue } from "./util.pickup-checklist";
 import {
   readReservationLinkAction,
   reservationLinkActionHref,
@@ -44,6 +44,13 @@ test("ticks what was settled and needs no acknowledgement once all is done", () 
   assert.equal(checklist.contract.done, true);
   assert.equal(checklist.hasWarnings, false);
   assert.equal(checklist.needsAcknowledgement, false);
+});
+
+test("both are due until one is settled or a card hold covers the deposit", () => {
+  assert.equal(isBothDue(getPickupChecklist(base)), true);
+  assert.equal(isBothDue(getPickupChecklist({ ...base, rentalPaid: 142.05 })), false);
+  assert.equal(isBothDue(getPickupChecklist({ ...base, depositCollected: 950 })), false);
+  assert.equal(isBothDue(getPickupChecklist({ ...base, hasActiveAuthorization: true })), false);
 });
 
 test("counts a live card hold as the deposit", () => {

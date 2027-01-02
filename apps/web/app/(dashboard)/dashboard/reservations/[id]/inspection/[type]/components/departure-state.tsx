@@ -11,6 +11,10 @@ export interface DepartureState {
   condition: ConditionRating;
   notes: string | null;
   photos: { id: string; url: string; thumbnailUrl: string | null }[];
+  /** The kilometres read, whatever point asked for them. */
+  kilometres?: string | null;
+  /** What was noted for each point of the checklist. */
+  points?: Record<string, boolean | string>;
 }
 
 /** How the item left, above how it comes back: its state, note and photos, to compare. */

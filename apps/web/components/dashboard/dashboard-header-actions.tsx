@@ -42,6 +42,7 @@ export const DashboardHeaderActions = ({
   legacyBillingEnabled = false,
   billingPagesEnabled = false,
   electronicInvoicingEnabled = true,
+  rentalContractEnabled = false,
 }: {
   showAIChat: boolean;
   reservationLimits: LimitStatus;
@@ -49,6 +50,7 @@ export const DashboardHeaderActions = ({
   legacyBillingEnabled?: boolean;
   billingPagesEnabled?: boolean;
   electronicInvoicingEnabled?: boolean;
+  rentalContractEnabled?: boolean;
 }) => {
   const t = useTranslations("dashboard");
   const router = useDashboardRouter();
@@ -152,6 +154,7 @@ export const DashboardHeaderActions = ({
           legacyBillingEnabled={legacyBillingEnabled}
           billingPagesEnabled={billingPagesEnabled}
           electronicInvoicingEnabled={electronicInvoicingEnabled}
+          rentalContractEnabled={rentalContractEnabled}
           showAIChat={showAIChat}
           onCreateReservation={handleCreateReservation}
           onOpenAIChat={aiChat.openChat}

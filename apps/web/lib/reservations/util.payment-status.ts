@@ -233,11 +233,12 @@ export const getDamageFees = (payments: readonly PaymentLike[]): number =>
 
 /**
  * The deposit still owed back to the customer: what is held, less the damages
- * declared, as "Restituer la caution" already suggests it. Once that suggested
- * amount is returned, nothing is left to return.
+ * declared, or what the return report keeps when that is more (`readDepositKeeping`),
+ * as "Restituer la caution" already suggests it. Once that suggested amount is
+ * returned, nothing is left to return.
  */
-export const getDepositStillToReturn = (payments: readonly PaymentLike[]): number =>
-  Math.max(0, getDepositTotals(payments).held - getDamageFees(payments));
+export const getDepositStillToReturn = (payments: readonly PaymentLike[], kept = 0): number =>
+  Math.max(0, getDepositTotals(payments).held - Math.max(getDamageFees(payments), kept));
 
 /**
  * Whether the customer's card carries a live deposit hold: authorized and not yet

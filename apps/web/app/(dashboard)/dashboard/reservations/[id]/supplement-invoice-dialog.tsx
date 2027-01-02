@@ -71,7 +71,12 @@ export const SupplementInvoiceDialog = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogPopup className="sm:max-w-xl">
         {draft.data && !draft.isFetching ? (
-          <SupplementForm {...booking} draft={draft.data} onClose={() => onOpenChange(false)} />
+          <SupplementForm
+            {...booking}
+            draft={draft.data}
+            onClose={() => onOpenChange(false)}
+            onOtherKind={() => void draft.refetch()}
+          />
         ) : (
           <>
             <DialogHeader>
@@ -96,6 +101,8 @@ export const SupplementInvoiceDialog = ({
 
 interface ChargeRow {
   key: number;
+  /** The amount of the return report it stands for. */
+  deductionId?: string;
   description: string;
   quantity: string;
   unitPrice: string;
@@ -109,11 +116,14 @@ const SupplementForm = ({
   customerId,
   draft,
   onClose,
+  onOtherKind,
 }: {
   reservationId: string;
   customerId: string;
   draft: InvoiceSupplementDraft;
   onClose: () => void;
+  /** The return report also keeps amounts of the other kind: they go on an invoice of their own. */
+  onOtherKind: () => void;
 }) => {
   const t = useTranslations("dashboard.invoices.supplement");
   const tInvoices = useTranslations("dashboard.invoices");
@@ -122,7 +132,25 @@ const SupplementForm = ({
   const queryClient = useQueryClient();
   const { intl } = useFormatLocale();
   const money = (amount: string) => formatCurrency(Number(amount), draft.currency, intl);
-  const [compensation, setCompensation] = useState(false);
+  const fromReport = (kind: "service" | "damage") =>
+    draft.deductions.flatMap((deduction, index) =>
+      deduction.kind === kind
+        ? [
+            {
+              key: -1 - index,
+              deductionId: deduction.id,
+              description: deduction.label,
+              quantity: "1",
+              unitPrice: formatAmountInput(Number(deduction.amount), intl, 2),
+            },
+          ]
+        : [],
+    );
+  const [compensation, setCompensation] = useState(
+    draft.newItems.length === 0 &&
+      draft.deductions.length > 0 &&
+      draft.deductions.every(({ kind }) => kind === "damage"),
+  );
   const [itemIds, setItemIds] = useState(draft.newItems.map((item) => item.id));
   const [nextKey, setNextKey] = useState(1);
   const emptyRow = (key: number): ChargeRow => ({
@@ -131,8 +159,11 @@ const SupplementForm = ({
     quantity: "1",
     unitPrice: "",
   });
-  const [rows, setRows] = useState<ChargeRow[]>(draft.newItems.length > 0 ? [] : [emptyRow(0)]);
-  const [useDeposit, setUseDeposit] = useState(false);
+  const [rows, setRows] = useState<ChargeRow[]>(() => {
+    const reported = fromReport(compensation ? "damage" : "service");
+    return reported.length > 0 || draft.newItems.length > 0 ? reported : [emptyRow(0)];
+  });
+  const [useDeposit, setUseDeposit] = useState(draft.deductions.length > 0);
   const [error, setError] = useState<string | null>(null);
   const [checked, setChecked] = useState<InvoiceSupplementInput | null>(null);
   const hasDeposit = Number(draft.depositHeld) > 0;
@@ -144,11 +175,12 @@ const SupplementForm = ({
   });
   const issue = useMutation({
     ...orpc.dashboard.reservations.issueInvoiceSupplement.mutationOptions(),
-    onSuccess: async ({ number }) => {
+    onSuccess: async ({ number }, { compensation: issued }) => {
       await invalidateReservationAll(queryClient, reservationId);
       toastManager.add({ title: t("success", { number }), type: "success" });
-      onClose();
       router.refresh();
+      if (draft.deductions.some(({ kind }) => (kind === "damage") !== issued)) onOtherKind();
+      else onClose();
     },
     onError: () => {
       setChecked(null);
@@ -175,17 +207,17 @@ const SupplementForm = ({
       issue.mutate(checked);
       return;
     }
+    const charged = rows.filter((row) => row.description.trim() || row.unitPrice.trim());
     const input = invoiceSupplementInput.safeParse({
       reservationId,
       compensation,
       itemIds: compensation ? [] : itemIds,
-      charges: rows
-        .filter((row) => row.description.trim() || row.unitPrice.trim())
-        .map((row) => ({
-          description: row.description,
-          quantity: Number(parseAmountInput(row.quantity)),
-          unitPrice: parseAmountInput(row.unitPrice),
-        })),
+      deductionIds: charged.flatMap(({ deductionId }) => deductionId ?? []),
+      charges: charged.map((row) => ({
+        description: row.description,
+        quantity: Number(parseAmountInput(row.quantity)),
+        unitPrice: parseAmountInput(row.unitPrice),
+      })),
       useDeposit: hasDeposit && useDeposit,
     });
     if (!input.success) {
@@ -221,7 +253,14 @@ const SupplementForm = ({
               density="row"
               value={compensation ? "damage" : "service"}
               onValueChange={(next) => {
-                setCompensation(next === "damage");
+                const kind = next === "damage" ? "damage" : "service";
+                if ((kind === "damage") === compensation) return;
+                const typed = rows.filter(
+                  (row) => !row.deductionId && (row.description.trim() || row.unitPrice.trim()),
+                );
+                const nextRows = [...fromReport(kind), ...typed];
+                setRows(nextRows.length > 0 ? nextRows : [emptyRow(0)]);
+                setCompensation(kind === "damage");
                 setError(null);
               }}
             >
@@ -262,6 +301,9 @@ const SupplementForm = ({
               </fieldset>
             ) : null}
 
+            {rows.some((row) => row.deductionId) ? (
+              <p className="text-body-m text-muted-foreground">{t("fromReport")}</p>
+            ) : null}
             {rows.length > 0 ? (
               <ul className="flex flex-col gap-l">
                 {rows.map((row) => (

@@ -8,9 +8,11 @@ import {
   inspectionItems,
   inspectionPhotos,
   inspections,
+  itemDefects,
   lockStoreRow,
   products,
   productUnits,
+  reservationIncidents,
   reservationItems,
   reservations,
   stores,
@@ -104,9 +106,28 @@ async function inspectionFileNames(tx: Transaction, storeId: string) {
     .innerJoin(inspectionItems, eq(inspectionItems.id, inspectionPhotos.inspectionItemId))
     .innerJoin(inspections, eq(inspections.id, inspectionItems.inspectionId))
     .where(eq(inspections.storeId, storeId));
-  return rows
-    .flatMap((row) => (row.thumbnailKey ? [row.photoKey, row.thumbnailKey] : [row.photoKey]))
-    .map(fileNameOfKey);
+  const incidents = await tx
+    .select({ photos: reservationIncidents.photos })
+    .from(reservationIncidents)
+    .where(eq(reservationIncidents.storeId, storeId));
+  const defects = await tx
+    .select({ photo: itemDefects.photo })
+    .from(itemDefects)
+    .where(eq(itemDefects.storeId, storeId));
+  const reported = await tx
+    .select({ defects: inspectionItems.defects })
+    .from(inspectionItems)
+    .innerJoin(inspections, eq(inspections.id, inspectionItems.inspectionId))
+    .where(eq(inspections.storeId, storeId));
+  return [
+    ...[...defects, ...reported.flatMap((item) => item.defects ?? [])].flatMap(
+      ({ photo }) => photo?.key ?? [],
+    ),
+    ...rows.flatMap((row) =>
+      row.thumbnailKey ? [row.photoKey, row.thumbnailKey] : [row.photoKey],
+    ),
+    ...incidents.flatMap(({ photos }) => photos.map(({ key }) => key)),
+  ].map(fileNameOfKey);
 }
 
 async function avatarFileNames(tx: Transaction, userId: string) {

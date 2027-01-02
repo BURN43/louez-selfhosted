@@ -385,20 +385,16 @@ const otherStoreBillingMarks = async (
     );
 
   return [
-    ...[...unlinked, ...ownedElsewhere].map(
-      ({ id }): BillingMark => ({
-        type: "store",
-        aggregateId: id,
-        storeId: id,
-      }),
-    ),
-    ...referrers.map(
-      ({ id }): BillingMark => ({
-        type: "legacy_store",
-        aggregateId: id,
-        storeId: id,
-      }),
-    ),
+    ...[...unlinked, ...ownedElsewhere].map(({ id }): BillingMark => ({
+      type: "store",
+      aggregateId: id,
+      storeId: id,
+    })),
+    ...referrers.map(({ id }): BillingMark => ({
+      type: "legacy_store",
+      aggregateId: id,
+      storeId: id,
+    })),
   ];
 };
 
@@ -861,6 +857,14 @@ const purgeOwnedData = async (
       .set({ performedById: null })
       .where(eq(schema.inspections.performedById, context.user.id));
     await transaction
+      .update(schema.itemDefects)
+      .set({ createdByUserId: null })
+      .where(eq(schema.itemDefects.createdByUserId, context.user.id));
+    await transaction
+      .update(schema.reservationIncidents)
+      .set({ createdByUserId: null })
+      .where(eq(schema.reservationIncidents.createdByUserId, context.user.id));
+    await transaction
       .update(schema.signingLinks)
       .set({ createdByUserId: null })
       .where(eq(schema.signingLinks.createdByUserId, context.user.id));
@@ -1064,6 +1068,15 @@ const purgeOwnedData = async (
       await transaction
         .delete(schema.reminderLogs)
         .where(inArray(schema.reminderLogs.storeId, storeIds));
+      await transaction
+        .delete(schema.itemDefects)
+        .where(inArray(schema.itemDefects.storeId, storeIds));
+      await transaction
+        .delete(schema.reservationIncidents)
+        .where(inArray(schema.reservationIncidents.storeId, storeIds));
+      await transaction
+        .delete(schema.contractTemplates)
+        .where(inArray(schema.contractTemplates.storeId, storeIds));
       await transaction
         .delete(schema.inspections)
         .where(inArray(schema.inspections.storeId, storeIds));

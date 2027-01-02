@@ -1,7 +1,12 @@
 import { signingErrors } from "@louez/api/contracts/signing";
 import { getClientIp } from "@louez/api/services";
 import { signatureDate } from "@louez/api/services/signed-documents";
-import { openSigningLink, signingTarget, signWithLink } from "@louez/api/services/signing-links";
+import {
+  contractBesideReport,
+  openSigningLink,
+  signingTarget,
+  signWithLink,
+} from "@louez/api/services/signing-links";
 import type { SigningLinkSubmitInput } from "@louez/validations";
 
 import { dispatchApiEffects } from "@/lib/api/effects";
@@ -28,7 +33,11 @@ export async function submitLinkSignature(
   const signedAt = signatureDate();
   const ip = getClientIp(headers);
   const signatureIp = ip === "unknown" ? null : ip;
-  const drawn = { signerName: input.signerName, image: input.signature };
+  const drawn = {
+    signerName: input.signerName,
+    image: input.signature,
+    objection: input.objection,
+  };
   const rendered = await signedDocumentsPort.render(target, {
     locale: input.locale,
     signature: { signedAt, method: "signing_link", ip: signatureIp, drawn },
@@ -39,11 +48,30 @@ export async function submitLinkSignature(
     throw signingErrors.documentStale(link.reservationId);
   }
 
+  const { contractHash } = input;
+  const beside = contractHash ? await contractBesideReport(link) : null;
+  const contract =
+    beside &&
+    (await signedDocumentsPort.render(beside.target, {
+      locale: input.locale,
+      signature: {
+        signedAt,
+        method: "signing_link",
+        ip: signatureIp,
+        // What they object to is in the report.
+        drawn: { ...drawn, objection: null },
+      },
+    }));
+  // The customer signs the contract their page showed, or nothing.
+  if (contractHash && contract?.contentHash !== contractHash) {
+    throw signingErrors.documentStale(link.reservationId);
+  }
   const { documentId, effectIds } = await signWithLink(
     token,
     { ...drawn, ip: signatureIp, signedAt },
     rendered,
     signedDocumentsPort,
+    contract,
   );
   dispatchApiEffects(effectIds);
   return { documentId, reservationId: link.reservationId, inspectionId: link.inspectionId };

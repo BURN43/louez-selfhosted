@@ -93,6 +93,7 @@ import { EditReservationItemsSection } from "./components/edit-reservation-items
 import { EditReservationSummarySection } from "./components/edit-reservation-summary-section";
 import { EditReservationDeliveryPolicyAlert } from "./components/edit-reservation-delivery-policy-alert";
 import { EditReservationDeliverySection } from "./components/edit-reservation-delivery-section";
+import { DEFAULT_INSPECTION_SETTINGS } from "@louez/types";
 import { useEditReservationAvailability } from "./hooks/use-edit-reservation-availability";
 import {
   editSummaryFigures,
@@ -745,7 +746,11 @@ export function EditReservationForm({
     toastManager.add({ title: tForm("customItem.added"), type: "success" });
   };
 
-  const bookedMileage = findBookedMileage(items);
+  // The return report reads the meter and charges the kilometres: asked here too, they would be
+  // charged twice.
+  const bookedMileage = (storeSettings?.inspection ?? DEFAULT_INSPECTION_SETTINGS).enabled
+    ? null
+    : findBookedMileage(items);
 
   const getRuleWarnings = useCallback((): ReservationValidationWarning[] => {
     if (!startDate || !endDate) return [];

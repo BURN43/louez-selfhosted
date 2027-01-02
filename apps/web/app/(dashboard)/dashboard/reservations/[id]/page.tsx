@@ -1,5 +1,6 @@
 import { getDateChangeRequests } from "@louez/validations";
 import { formatStoreDate } from "@/lib/utils/store-date";
+import { isGermanStore } from "@/lib/utils/util.german-store";
 import { getRequestFormatLocale } from "@/lib/i18n/format-locale.server";
 import { hasPermission } from "@/lib/store-context";
 import {
@@ -20,7 +21,9 @@ import { and, desc, eq, gt, inArray, isNull, ne, notExists, sql } from "drizzle-
 import { redirect, notFound } from "next/navigation";
 
 import { getReservationInput, reservationOutput } from "@louez/api/contracts/reservations";
+import { listReservationIncidents } from "@louez/api/services/reservation-incidents";
 import { customerLinks, reservationLinks } from "@louez/api/platform/links";
+import { readDepositKeeping } from "@louez/api/services/deposit-deductions";
 import { depositReturnDeadlineOf } from "@louez/api/services/deposit-returns";
 import { getReservation, type ReservationReader } from "@louez/api/services/reservations";
 import { getTestReservationState } from "@louez/api/services/test-reservations";
@@ -88,6 +91,8 @@ export default async function ReservationDetailPage({ params }: ReservationDetai
     uninvoicedPayment,
     reservationMeta,
     { intl: formatLocale },
+    incidents,
+    depositKeeping,
   ] = await Promise.all([
     getReservation(reader, id).catch((error: unknown) => {
       // Another store's id, or one that is not an id at all.
@@ -198,6 +203,8 @@ export default async function ReservationDetailPage({ params }: ReservationDetai
       .limit(1)
       .then(([row]) => row ?? null),
     getRequestFormatLocale(),
+    listReservationIncidents(store.id, id),
+    readDepositKeeping([id]).then((keeping) => keeping.get(id)),
   ]);
 
   if (!rawReservation) notFound();
@@ -217,7 +224,7 @@ export default async function ReservationDetailPage({ params }: ReservationDetai
   const testReservation = reservationMeta?.isTest ? await getTestReservationState(store) : null;
 
   // Germany: one invoice for the whole booking, until a cancellation frees it.
-  const germanInvoicing = (legalProfile?.country ?? store.settings?.country) === "DE";
+  const germanInvoicing = isGermanStore(store.settings);
   const cancelledIds = cancelledInvoiceIds(reservationInvoices);
   const isGermanInvoiceable =
     INVOICEABLE_STATUSES.has(reservation.status) && !reservationMeta?.isTest;
@@ -364,6 +371,7 @@ export default async function ReservationDetailPage({ params }: ReservationDetai
         smsConfigured={smsConfigured}
         stripeConfigured={stripeConfigured}
         defaultPaymentMethod={defaultPaymentMethod}
+        incidents={incidents}
         inspectionSettings={inspectionSettings}
         contractSignatureMode={store.settings?.contractSignatureMode}
         preparationEnabled={store.settings?.reservationPreparationEnabled === true}
@@ -371,6 +379,8 @@ export default async function ReservationDetailPage({ params }: ReservationDetai
         showStoreLocations={Boolean(store.settings?.delivery?.multiLocationEnabled)}
         departureInspection={formattedDepartureInspection}
         returnInspection={formattedReturnInspection}
+        depositKept={depositKeeping?.kept}
+        unbilledDeductions={depositKeeping?.open}
         invoices={reservationInvoices}
         germanInvoicing={germanInvoicing}
         canSupplementInvoice={germanInvoicing && isGermanInvoiceable && hasGermanInvoice}

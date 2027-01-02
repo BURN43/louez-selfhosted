@@ -493,6 +493,7 @@
       "invoice": "发票",
       "credit_note": "贷项通知单",
       "deposit_statement": "押金结算单",
+      "incident_report": "损坏报告",
       "supplement": "补收费用",
       "correction": "发票更正",
       "cancellation": "冲销发票"

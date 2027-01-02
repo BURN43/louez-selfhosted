@@ -1,3 +1,5 @@
+import { eq } from "drizzle-orm";
+
 import { markReservation } from "./billing-queue";
 import { isDemoStore } from "./demo-stores";
 import type { Transaction } from "./index";
@@ -9,7 +11,7 @@ import {
   type ReservationBillingEffect,
   type ReservationStatus,
 } from "./reservation-status";
-import { reservations } from "./schema";
+import { reservations, stores } from "./schema";
 
 /**
  * A new reservation. The status is explicit, because the column defaults to
@@ -56,7 +58,8 @@ export function planReservationInsert(
 /**
  * The one way to insert a reservation at runtime. It writes no activity row and
  * consumes no stock: callers insert the items afterwards and log `created`
- * themselves. It returns the fee effects; the caller runs them after commit.
+ * themselves. The reservation keeps the store's rental terms of this moment
+ * (`contractTemplateId`). It returns the fee effects; the caller runs them after commit.
  * It also returns the new row's lock, which `consumeReservationStock` takes:
  * the caller locked the products before the insert.
  *
@@ -76,7 +79,13 @@ export async function insertReservation(
     await assertStoreCanTakeReservations(tx, values.storeId, now);
   }
   const plan = planReservationInsert(values, now, { demoStore });
-  await tx.insert(reservations).values(plan.row);
+  const [store] = await tx
+    .select({ contractTemplateId: stores.contractTemplateId })
+    .from(stores)
+    .where(eq(stores.id, values.storeId));
+  await tx
+    .insert(reservations)
+    .values({ contractTemplateId: store?.contractTemplateId ?? null, ...plan.row });
   if (!values.isTest) {
     await markReservation(tx, { id: values.id, storeId: values.storeId });
   }

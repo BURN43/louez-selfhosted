@@ -63,7 +63,7 @@ import { parseKeyboardShortcutOverrides } from "@/lib/keyboard-shortcuts";
 import { getStoreLimits, getStorePlan } from "@/lib/plan-limits";
 import { areAiCreditsEnabled } from "@/lib/plans";
 import { isElectronicInvoicingShown } from "@/lib/invoicing/feature";
-import { isGermanStore } from "@/lib/invoicing/german-store";
+import { isGermanStore } from "@/lib/utils/util.german-store";
 import { isCurrentUserPlatformAdmin } from "@/lib/platform-admin";
 import { getDemoDashboardContext } from "@/lib/demo/demo-dashboard";
 import { getCurrentStore, getUserStores } from "@/lib/store-context";
@@ -159,7 +159,6 @@ export default async function DashboardMainLayout({ children }: { children: Reac
     legacyBillingEnabled,
     setupCounts,
     hasAgentConnection,
-    germanStore,
   ] = await Promise.all([
     getCurrentPlanSlug(store.id),
     getStoreLimits(store.id),
@@ -180,7 +179,6 @@ export default async function DashboardMainLayout({ children }: { children: Reac
     legacyBillingApplies(store.id, new Date()),
     getSetupProgressCounts(store.id),
     storeHasAgentConnection(store.id),
-    isGermanStore(store.id, store.settings),
   ]);
 
   // Stores that want online payments get a setup step tracking the Stripe KYC
@@ -231,7 +229,7 @@ export default async function DashboardMainLayout({ children }: { children: Reac
       onlinePaymentsContext: isFromReeent ? "reeent" : "default",
       assistant,
     },
-    showInvoices: germanStore,
+    showInvoices: isGermanStore(store.settings),
     reservationsPaused: billingAccess !== null && !billingAccess.policy.acceptsReservations,
   };
 
@@ -331,6 +329,7 @@ export default async function DashboardMainLayout({ children }: { children: Reac
                                   legacyBillingEnabled={legacyBillingEnabled}
                                   billingPagesEnabled={billingAccess !== null}
                                   electronicInvoicingEnabled={electronicInvoicingEnabled}
+                                  rentalContractEnabled={isGermanStore(store.settings)}
                                 />
                               }
                               bottomBar={

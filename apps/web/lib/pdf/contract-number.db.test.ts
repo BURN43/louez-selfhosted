@@ -17,6 +17,7 @@ const STUBS: Record<string, string> = {
     globalThis[${JSON.stringify(PRINTED_KEY)}] = props.document.number;
     return null;
   }\n`,
+  "./german-contract": "export function GermanContractDocument() { return null; }\n",
   "./image-utils": "export async function readStoreLogoForPdf() { return null; }\n",
 };
 const STUB_SCHEME = "louez-contract-number-test:";

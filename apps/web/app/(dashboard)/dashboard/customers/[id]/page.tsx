@@ -6,6 +6,7 @@ import {
   getCustomerFieldValues,
   listCustomerFieldDefinitions,
 } from "@louez/api/services/customer-fields";
+import { readDepositKeeping } from "@louez/api/services/deposit-deductions";
 import { customers, db, reservations } from "@louez/db";
 import { resolveStoreCustomerFormLayout } from "@louez/validations";
 
@@ -112,6 +113,7 @@ const CustomerPage = async ({ params }: CustomerPageProps) => {
     getCustomerFieldValues(store.id, customer.id),
   ]);
 
+  const keeping = await readDepositKeeping(customerReservations.map(({ id }) => id));
   const currency = store.settings?.currency || "EUR";
   const history = customerReservations.map(
     ({
@@ -133,7 +135,7 @@ const CustomerPage = async ({ params }: CustomerPageProps) => {
           depositStatus,
           depositAuthorizationExpiresAt,
         }),
-        depositStillToReturn: getDepositStillToReturn(payments),
+        depositStillToReturn: getDepositStillToReturn(payments, keeping.get(reservation.id)?.kept),
       },
     }),
   );

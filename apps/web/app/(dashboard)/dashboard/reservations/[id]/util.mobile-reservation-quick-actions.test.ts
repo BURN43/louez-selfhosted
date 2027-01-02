@@ -147,3 +147,14 @@ test("leaves the partial return to the page while money is still owed", () => {
     },
   );
 });
+
+test("the rental and the deposit still open before the pickup go in one", () => {
+  const { paymentAction } = getMobileReservationQuickActions({
+    status: "confirmed",
+    rentalRemaining: 80.1,
+    depositRemaining: 100.2,
+    hasOnlinePaymentPending: false,
+    canReturnInPart: false,
+  });
+  assert.deepEqual(paymentAction, { kind: "both", amount: 180.3 });
+});

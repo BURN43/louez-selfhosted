@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 import { renderGermanDepositStatement } from "@/lib/invoicing/german-service";
-import { isGermanStore } from "@/lib/invoicing/german-store";
+import { isGermanStore } from "@/lib/utils/util.german-store";
 import { getCurrentStore } from "@/lib/store-context";
 
 const paramsSchema = z.object({ id: z.string().length(21) });
@@ -13,7 +13,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
 
   const store = await getCurrentStore();
   if (!store) return new Response("Unauthorized", { status: 401 });
-  const statement = (await isGermanStore(store.id, store.settings))
+  const statement = isGermanStore(store.settings)
     ? await renderGermanDepositStatement(store.id, parsed.data.id)
     : null;
   if (!statement) return new Response("No deposit to account for", { status: 404 });

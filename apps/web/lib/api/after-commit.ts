@@ -91,7 +91,19 @@ function settingsPaths(
 ): Array<string | { path: string; type: "layout" }> {
   switch (section) {
     case "company":
-      return ["/dashboard/settings", "/dashboard/settings/company", "/dashboard"];
+      // The storefront's footer, contact, terms and legal notice name the company.
+      return [
+        "/dashboard/settings",
+        "/dashboard/settings/company",
+        "/dashboard",
+        { path: `/${storeSlug}`, type: "layout" },
+      ];
+    case "rentalContract":
+      return [
+        "/dashboard/settings/contract",
+        "/dashboard/settings/reservations",
+        { path: `/${storeSlug}`, type: "layout" },
+      ];
     case "reservationRules":
       return ["/dashboard/settings/reservations", "/dashboard/settings", "/dashboard"];
     case "reservationList":

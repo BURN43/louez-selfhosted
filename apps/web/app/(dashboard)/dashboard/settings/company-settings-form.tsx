@@ -56,12 +56,15 @@ interface CompanySettingsFormProps {
   storeAddress: string | null;
   /** The reservations not over yet, which a new time zone shows at another time of day. */
   upcomingReservationCount: number;
+  /** Off where the company page asks for the company's own address. */
+  showBillingAddress?: boolean;
 }
 
 export const CompanySettingsForm = ({
   settings,
   storeAddress,
   upcomingReservationCount,
+  showBillingAddress = true,
 }: CompanySettingsFormProps) => {
   const router = useRouter();
   const t = useTranslations("dashboard.settings");
@@ -190,15 +193,17 @@ export const CompanySettingsForm = ({
           </form.AppField>
         </SettingsSection>
 
-        <StoreSettingsBillingSection
-          form={form}
-          billingAddressSameAsStore={billingAddressSameAsStore}
-          billingAddress={billingAddressValue}
-          billingCity={billingCity}
-          billingPostalCode={billingPostalCode}
-          billingCountry={billingCountry}
-          storeAddress={storeAddress}
-        />
+        {showBillingAddress ? (
+          <StoreSettingsBillingSection
+            form={form}
+            billingAddressSameAsStore={billingAddressSameAsStore}
+            billingAddress={billingAddressValue}
+            billingCity={billingCity}
+            billingPostalCode={billingPostalCode}
+            billingCountry={billingCountry}
+            storeAddress={storeAddress}
+          />
+        ) : null}
 
         <FloatingSaveBar
           isDirty={isDirty}

@@ -1,4 +1,5 @@
 import { DISTANCE_TERMS_LIMITS } from "@louez/utils";
+import { companyIdentitySchema, rentalContractTemplateSchema } from "@louez/validations";
 import { z } from "zod";
 
 import {
@@ -61,6 +62,7 @@ import {
   updateStoreInfo,
   updateTaxes,
   type SettingsPreview,
+  updateCompanyIdentity,
 } from "../../services/settings";
 import {
   getLegalProfile,
@@ -69,6 +71,7 @@ import {
   upsertLegalProfile,
   type LegalProfilePreview,
 } from "../../services/legal-profile";
+import { saveRentalContract } from "../../services/rental-contract";
 import { confirmUnderLock, mayWrite, type ProductContext } from "./product-context";
 import { requirePort, sessionStoreProcedure } from "./session-procedures";
 import { settingsActor, settingsUpdated } from "./settings-context";
@@ -588,10 +591,34 @@ const resetInvoicingSetupProcedure = sessionStoreProcedure("settings.resetInvoic
     return { ok: true as const };
   });
 
+// --- Company and rental terms, from their own pages ------------------------------
+
+const updateCompanyIdentityProcedure = sessionStoreProcedure(
+  "settings.updateCompanyIdentity",
+  WRITE,
+)
+  .input(companyIdentitySchema)
+  .output(z.object({ ok: z.literal(true) }))
+  .handler(async ({ context, input }) => {
+    await updateCompanyIdentity(settingsActor(context), input);
+    return { ok: true as const };
+  });
+
+const updateRentalContractProcedure = sessionStoreProcedure("settings.updateRentalContract", WRITE)
+  .input(rentalContractTemplateSchema)
+  .output(z.object({ ok: z.literal(true) }))
+  .handler(async ({ context, input }) => {
+    await saveRentalContract(context.actor.storeId, input);
+    settingsUpdated(context, "rentalContract");
+    return { ok: true as const };
+  });
+
 export const dashboardSettingsRouter = {
   get,
   updateStoreInfo: updateStoreInfoProcedure,
   updateCompany: updateCompanyProcedure,
+  updateCompanyIdentity: updateCompanyIdentityProcedure,
+  updateRentalContract: updateRentalContractProcedure,
   updateLegal: updateLegalProcedure,
   updateReservationRules: updateReservationRulesProcedure,
   updateReservationList: updateReservationListProcedure,

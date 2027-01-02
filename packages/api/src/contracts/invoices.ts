@@ -70,6 +70,15 @@ export const getInvoiceSupplementDraftOutput = z.object({
   currency: z.string().length(3),
   /** Lines added to the booking since its invoice. */
   newItems: z.array(z.object({ id: z.string(), description: z.string(), total: moneyText })),
+  /** What the return report keeps from the deposit and no invoice charges yet. */
+  deductions: z.array(
+    z.object({
+      id: z.string(),
+      label: z.string(),
+      amount: moneyText,
+      kind: z.enum(["service", "damage"]),
+    }),
+  ),
   /** Of the booked mileage package; null without one. */
   extraKmPrice: moneyText.nullable(),
   /** Received, neither given back nor kept yet. */
@@ -83,6 +92,8 @@ export const invoiceSupplementInput = z
     reservationId: z.string().length(21),
     compensation: z.boolean(),
     itemIds: z.array(z.string().length(21)).max(100),
+    /** The amounts of the return report the charges stand for, all of the charge's own kind. */
+    deductionIds: z.array(z.string().max(32)).max(20),
     charges: z
       .array(
         z.object({

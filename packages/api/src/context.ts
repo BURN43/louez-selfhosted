@@ -355,6 +355,8 @@ export interface BaseContext {
       assigned?: string[];
       error?: string;
     }>;
+    /** Gives an accepted booking the units there is no choice about. */
+    assignOnlyUnits?: (reservationId: string) => Promise<void>;
     assignUnitsToReservationItem?: (
       reservationItemId: string,
       unitIds: string[],
@@ -402,6 +404,10 @@ export interface BaseContext {
       invoiceNumber?: string;
       error?: string;
     }>;
+    collectRentalAndDeposit?: (
+      reservationId: string,
+      data: { method: "cash" | "card" | "transfer"; rental: string; deposit: string },
+    ) => Promise<{ success?: boolean; invoiceNumber?: string; error?: string }>;
     refundManualPayment?: (
       reservationId: string,
       data: {

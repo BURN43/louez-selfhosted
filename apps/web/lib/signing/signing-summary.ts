@@ -1,3 +1,4 @@
+import type { InspectionDefect, InspectionDepositSettlement } from "@louez/db/schema";
 import {
   getReservationTotalsRows,
   toReservationTotalsAmounts,
@@ -40,8 +41,19 @@ export type SigningSummary = {
     }
   | {
       kind: "inspection";
-      items: Array<{ id: string; name: string; condition: string | null; notes: string | null }>;
+      items: Array<{
+        id: string;
+        name: string;
+        condition: string | null;
+        isClean: boolean | null;
+        /** What is wrong with it: before the customer took it, or found at its return. */
+        defects: Array<Pick<InspectionDefect, "id" | "description" | "isUnsafe" | "isNew">>;
+        notes: string | null;
+      }>;
       hasDamage: boolean;
+      currency: string;
+      /** What a return keeps from the deposit; null when it settles none. */
+      settlement: InspectionDepositSettlement | null;
     }
 );
 
@@ -114,8 +126,17 @@ export function signingSummaryOf(snapshot: DocumentSnapshot): SigningSummary {
       id: item.id,
       name: item.productName,
       condition: item.condition,
+      isClean: item.isClean,
+      defects: item.defects.map(({ id, description, isUnsafe, isNew }) => ({
+        id,
+        description,
+        isUnsafe,
+        isNew,
+      })),
       notes: item.notes,
     })),
     hasDamage: content.inspection.hasDamage,
+    currency: content.currency,
+    settlement: content.settlement,
   };
 }

@@ -76,6 +76,7 @@ export default async function OnlineStoreLayout({ children }: { children: React.
     cgv: store.cgv,
     legalNotice: store.legalNotice,
     includeCgvInContract: store.includeCgvInContract,
+    hasRentalContract: store.contractTemplateId !== null,
     allowSearchIndexing: store.allowSearchIndexing,
     settings,
     theme: store.theme,

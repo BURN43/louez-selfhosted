@@ -24,7 +24,11 @@ test("the one list keeps the names stores already saved", () => {
     "return_inspection",
     "invoice",
   ]);
-  assert.deepEqual(RESERVATION_DOCUMENT_TYPES, [...AUTO_SENT_DOCUMENT_TYPES, "deposit_statement"]);
+  assert.deepEqual(RESERVATION_DOCUMENT_TYPES, [
+    ...AUTO_SENT_DOCUMENT_TYPES,
+    "deposit_statement",
+    "incident_report",
+  ]);
 });
 
 test("the deposit statement comes out of the invoices' printer", () => {

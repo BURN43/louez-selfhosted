@@ -1,5 +1,6 @@
 import { and, asc, eq, inArray, ne } from "drizzle-orm";
 
+import { listReservationIncidents } from "@louez/api/services/reservation-incidents";
 import { db, documents, inspections, invoices, reservations, stores } from "@louez/db";
 import {
   RESERVATION_DOCUMENT_TYPES,
@@ -12,9 +13,10 @@ import {
   hasGermanDepositStatement,
   renderGermanDepositStatement,
 } from "@/lib/invoicing/german-service";
-import { isGermanStore } from "@/lib/invoicing/german-store";
+import { isGermanStore } from "@/lib/utils/util.german-store";
 import type { SupportedLocale } from "@/lib/pdf/contract";
 import { generateContract } from "@/lib/pdf/generate";
+import { renderIncidentReportPdf } from "@/lib/pdf/generate-incident";
 import { getInspectionReportPdf } from "@/lib/pdf/generate-inspection";
 import { storedPdfBuffer } from "@/lib/pdf/util.stored-pdf";
 
@@ -84,7 +86,7 @@ const invoicesTheGermanWay = async (storeId: string) => {
     .select({ settings: stores.settings })
     .from(stores)
     .where(eq(stores.id, storeId));
-  return isGermanStore(storeId, store?.settings ?? null);
+  return isGermanStore(store?.settings);
 };
 
 /** A contract holds from the confirmation on; before, there is nothing to send. */
@@ -171,6 +173,21 @@ const SOURCES: Record<ReservationDocumentType, DocumentSource> = {
           ]
         : [],
     read: ({ storeId, reservationId }) => renderGermanDepositStatement(storeId, reservationId),
+  },
+  // As it stands, for the police or the insurer: a member decides who gets it.
+  incident_report: {
+    list: async ({ storeId, reservationId }) =>
+      (await listReservationIncidents(storeId, reservationId)).map(({ id, itemName }) => ({
+        id,
+        number: itemName,
+        name: "incident_report",
+        finishedAt: null,
+        href: `/api/incidents/${id}/report`,
+      })),
+    read: async ({ storeId }, id, locale) => {
+      const report = await renderIncidentReportPdf(storeId, id, locale);
+      return report && { fileName: report.fileName, pdf: report.buffer };
+    },
   },
 };
 

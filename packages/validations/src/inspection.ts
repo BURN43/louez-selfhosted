@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { uploadedImageFileNameSchema } from "./image";
+import { drawnSignatureSchema } from "./signature";
 
 // ============================================================================
 // Enums
@@ -89,6 +90,35 @@ export const inspectionTemplateSchema = z
 
 export type InspectionTemplateInput = z.infer<typeof inspectionTemplateSchema>;
 
+/** One point of a store's checklist, as the settings page edits it. */
+export const inspectionChecklistPointSchema = z.object({
+  /** Kept by a point that exists: a return then finds what the departure recorded for it. */
+  id: z.string().length(21).nullable(),
+  name: z.string().trim().min(1).max(255),
+  fieldType: z.enum(["checkbox", "number", "text"]),
+  numberUnit: z.string().trim().max(50).nullable(),
+  appliesTo: z.enum(["both", "departure", "return"]),
+  isRequired: z.boolean(),
+});
+export type InspectionChecklistPoint = z.infer<typeof inspectionChecklistPointSchema>;
+
+/** What a checklist is for: an empty one is for every item. */
+export const inspectionChecklistTargetsSchema = z.object({
+  categoryIds: z.array(z.string().min(1).max(21)).max(100),
+  productIds: z.array(z.string().min(1).max(21)).max(100),
+});
+export type InspectionChecklistTargets = z.infer<typeof inspectionChecklistTargetsSchema>;
+
+/** A checklist as its dialog saves it; without points, it is deleted. */
+export const inspectionChecklistSchema = z.object({
+  name: z.string().trim().min(1).max(255),
+  targets: inspectionChecklistTargetsSchema,
+  /** What it was for when the dialog opened; null for a new one. */
+  previous: inspectionChecklistTargetsSchema.nullable(),
+  points: z.array(inspectionChecklistPointSchema).max(50),
+});
+export type InspectionChecklistInput = z.infer<typeof inspectionChecklistSchema>;
+
 // ============================================================================
 // Field Values
 // ============================================================================
@@ -98,6 +128,8 @@ export type InspectionTemplateInput = z.infer<typeof inspectionTemplateSchema>;
  */
 export const inspectionFieldValueSchema = z.object({
   templateFieldId: z.string().length(21),
+  /** The meter's own point (`METER_POINT_ID`) is on no checklist: its name, as the team read it. */
+  label: z.string().trim().min(1).max(100).optional(),
   checkboxValue: z.boolean().optional().nullable(),
   ratingValue: z.number().int().min(0).max(10).optional().nullable(),
   textValue: z.string().max(5000).optional().nullable(),
@@ -120,6 +152,26 @@ export const inspectionPhotoSchema = z.object({
 export type InspectionPhotoInput = z.infer<typeof inspectionPhotoSchema>;
 
 // ============================================================================
+// Defects
+// ============================================================================
+
+/** What is wrong with an item, as the team writes it down. */
+export const defectFactsSchema = z.object({
+  description: z.string().trim().min(1).max(500),
+  /** The item should not be used or driven with it. */
+  isUnsafe: z.boolean(),
+  photoKey: uploadedImageFileNameSchema.nullable(),
+});
+export type DefectFacts = z.infer<typeof defectFactsSchema>;
+
+export const createDefectSchema = defectFactsSchema.extend({
+  productId: z.string().min(1).max(21),
+  /** Null where the product's units are not told apart. */
+  productUnitId: z.string().min(1).max(21).nullable(),
+});
+export type CreateDefectInput = z.infer<typeof createDefectSchema>;
+
+// ============================================================================
 // Inspection Items
 // ============================================================================
 
@@ -130,9 +182,12 @@ export const inspectionItemSchema = z.object({
   reservationItemId: z.string().length(21),
   productUnitId: z.string().length(21).optional().nullable(),
   overallCondition: conditionRatingSchema,
+  isClean: z.boolean().optional().nullable(),
   notes: z.string().max(5000).optional().nullable(),
   fieldValues: z.array(inspectionFieldValueSchema).default([]),
   photos: z.array(inspectionPhotoSchema).max(50).default([]),
+  /** What a return found that was not there when the item left. Ignored on a departure. */
+  newDamages: z.array(defectFactsSchema).max(20).optional(),
 });
 
 export type InspectionItemInput = z.infer<typeof inspectionItemSchema>;
@@ -150,6 +205,18 @@ export const createInspectionSchema = z.object({
   templateId: z.string().length(21).optional().nullable(),
   notes: z.string().max(10000).optional().nullable(),
   items: z.array(inspectionItemSchema).min(1),
+  /** What a return keeps from the deposit. Ignored on a departure. */
+  depositDeductions: z
+    .array(
+      z.object({
+        label: z.string().trim().min(1).max(200),
+        amount: z.string().regex(/^\d{1,8}(\.\d{1,2})?$/),
+        /** Damage is charged without VAT, as compensation; the rest as a service. */
+        kind: z.enum(["service", "damage"]).default("service"),
+      }),
+    )
+    .max(20)
+    .optional(),
 });
 
 export type CreateInspectionInput = z.infer<typeof createInspectionSchema>;
@@ -192,6 +259,8 @@ export const completeInspectionSchema = z.object({
     .optional()
     .nullable()
     .transform((val) => (val === undefined ? null : val)),
+  /** The signature of the member who completes it, as a PNG data URL. */
+  staffSignature: drawnSignatureSchema.optional().nullable(),
 });
 
 export type CompleteInspectionInput = z.infer<typeof completeInspectionSchema>;

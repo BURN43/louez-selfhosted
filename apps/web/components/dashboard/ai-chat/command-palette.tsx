@@ -115,6 +115,7 @@ type DashboardCommandPaletteProps = {
   /** The viewer may see the billing pages of this store ("Facturation"). */
   billingPagesEnabled?: boolean;
   electronicInvoicingEnabled?: boolean;
+  rentalContractEnabled?: boolean;
   onCreateReservation: () => void;
   /** Opens the copilot beside the page (`ChatDock`). */
   onOpenAIChat: () => void;
@@ -128,6 +129,7 @@ export const DashboardCommandPalette = ({
   legacyBillingEnabled = false,
   billingPagesEnabled = false,
   electronicInvoicingEnabled = true,
+  rentalContractEnabled = false,
   onCreateReservation,
   onOpenAIChat,
   onToggleAIChat,
@@ -243,6 +245,7 @@ export const DashboardCommandPalette = ({
         legacyBillingEnabled,
         billingPagesEnabled,
         electronicInvoicingEnabled,
+        rentalContractEnabled,
         isPlatformAdmin,
         standalone,
         hiddenModules,
@@ -259,6 +262,7 @@ export const DashboardCommandPalette = ({
       billingPagesEnabled,
       isPlatformAdmin,
       electronicInvoicingEnabled,
+      rentalContractEnabled,
       hiddenModules,
       messages,
     ],
@@ -284,18 +288,16 @@ export const DashboardCommandPalette = ({
       value: `${t("navigation.settings")} · ${tSettingsNavigation(`groups.${group}`)}`,
       items: matches
         .filter((item) => item.group === group)
-        .map(
-          (item): CommandAction => ({
-            value: `settings-${item.id}`,
-            label: item.label,
-            description: item.description,
-            keywords: "",
-            icon: item.icon,
-            kind: "settingsSearch",
-            href: item.href,
-            itemId: item.id,
-          }),
-        ),
+        .map((item): CommandAction => ({
+          value: `settings-${item.id}`,
+          label: item.label,
+          description: item.description,
+          keywords: "",
+          icon: item.icon,
+          kind: "settingsSearch",
+          href: item.href,
+          itemId: item.id,
+        })),
     })).filter((group) => group.items.length > 0);
   }, [settingsSearchDocuments, t, tSettingsNavigation, trimmedQuery]);
 
@@ -315,17 +317,15 @@ export const DashboardCommandPalette = ({
     if (entityResults.products.length > 0) {
       entityGroups.push({
         value: t("navigation.products"),
-        items: entityResults.products.map(
-          (product): CommandAction => ({
-            value: `product-${product.id}`,
-            label: product.name,
-            description: formatCurrency(Number(product.price), currency, formatLocale),
-            keywords: "",
-            icon: PackageIcon,
-            kind: "navigate",
-            href: `/dashboard/products/${product.id}`,
-          }),
-        ),
+        items: entityResults.products.map((product): CommandAction => ({
+          value: `product-${product.id}`,
+          label: product.name,
+          description: formatCurrency(Number(product.price), currency, formatLocale),
+          keywords: "",
+          icon: PackageIcon,
+          kind: "navigate",
+          href: `/dashboard/products/${product.id}`,
+        })),
       });
     }
 
@@ -334,40 +334,36 @@ export const DashboardCommandPalette = ({
     if (entityResults.reservations.length > 0) {
       entityGroups.push({
         value: t("navigation.reservations"),
-        items: entityResults.reservations.map(
-          (reservation): CommandAction => ({
-            value: `reservation-${reservation.id}`,
-            label: reservation.customerName
-              ? `#${reservation.number} · ${reservation.customerName}`
-              : `#${reservation.number}`,
-            description: formatter.dateTimeRange(
-              new Date(reservation.startDate),
-              new Date(reservation.endDate),
-              { day: "numeric", month: "short", year: "numeric" },
-            ),
-            keywords: "",
-            icon: CalendarIcon,
-            kind: "navigate",
-            href: `/dashboard/reservations/${reservation.id}`,
-          }),
-        ),
+        items: entityResults.reservations.map((reservation): CommandAction => ({
+          value: `reservation-${reservation.id}`,
+          label: reservation.customerName
+            ? `#${reservation.number} · ${reservation.customerName}`
+            : `#${reservation.number}`,
+          description: formatter.dateTimeRange(
+            new Date(reservation.startDate),
+            new Date(reservation.endDate),
+            { day: "numeric", month: "short", year: "numeric" },
+          ),
+          keywords: "",
+          icon: CalendarIcon,
+          kind: "navigate",
+          href: `/dashboard/reservations/${reservation.id}`,
+        })),
       });
     }
 
     if (entityResults.customers.length > 0) {
       entityGroups.push({
         value: t("navigation.customers"),
-        items: entityResults.customers.map(
-          (customer): CommandAction => ({
-            value: `customer-${customer.id}`,
-            label: customer.name,
-            description: customer.email,
-            keywords: "",
-            icon: UsersIcon,
-            kind: "navigate",
-            href: `/dashboard/customers/${customer.id}`,
-          }),
-        ),
+        items: entityResults.customers.map((customer): CommandAction => ({
+          value: `customer-${customer.id}`,
+          label: customer.name,
+          description: customer.email,
+          keywords: "",
+          icon: UsersIcon,
+          kind: "navigate",
+          href: `/dashboard/customers/${customer.id}`,
+        })),
       });
     }
   }

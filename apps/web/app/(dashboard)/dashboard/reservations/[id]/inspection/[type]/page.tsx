@@ -17,15 +17,26 @@ import {
   users,
 } from "@louez/db";
 import { DEFAULT_INSPECTION_SETTINGS } from "@louez/types";
-import type { ConditionRating, InspectionType } from "@louez/types";
+import type { AssetType, ConditionRating, InspectionType } from "@louez/types";
+
+import { defectsOf, listOpenDefects } from "@louez/api/services/item-defects";
+import { inspectionPointsOf } from "@louez/api/services/inspection-checklists";
+import { readInspectionDeposit } from "@louez/api/services/inspections";
+import { listReservationIncidents } from "@louez/api/services/reservation-incidents";
+import { readRentalContract } from "@louez/api/services/rental-contract";
 
 import { DashboardBreadcrumbLabel } from "@/components/dashboard/dashboard-breadcrumbs-context";
 
+import { dailyPriceOf } from "@/lib/pdf/contract-content";
+import { readInspectionContent } from "@/lib/pdf/inspection-content";
 import { getCurrentStore } from "@/lib/store-context";
+import { isGermanStore } from "@/lib/utils/util.german-store";
 
+import { findBookedMileage } from "../../edit/utils/extra-km";
 import { getDepartureStates, inspectedLineKey } from "./get-departure-states";
 import { InspectionView } from "./components/inspection-view";
 import { InspectionWizard } from "./components/inspection-wizard";
+import { withMeterPoint } from "./util.meter-point";
 
 // TODO: Cache Components adoption. Refactor this route so this opt-out can be removed.
 // See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
@@ -47,8 +58,10 @@ type InspectionWizardItem = {
   product: {
     id: string;
     name: string;
+    assetType: AssetType | null;
     images: string[];
   };
+  lastReading?: string | null;
 };
 
 export default async function InspectionPage({ params }: PageProps) {
@@ -86,6 +99,8 @@ export default async function InspectionPage({ params }: PageProps) {
         status: reservations.status,
         startDate: reservations.startDate,
         endDate: reservations.endDate,
+        contractTemplateId: reservations.contractTemplateId,
+        isTest: reservations.isTest,
         customerFirstName: customers.firstName,
         customerLastName: customers.lastName,
       })
@@ -122,6 +137,13 @@ export default async function InspectionPage({ params }: PageProps) {
         productId: reservationItems.productId,
         productName: products.name,
         productImages: products.images,
+        assetType: products.assetType,
+        extra: products.extra,
+        productSnapshot: reservationItems.productSnapshot,
+        pricingBreakdown: reservationItems.pricingBreakdown,
+        pricingKind: products.pricingKind,
+        pricingMode: products.pricingMode,
+        basePeriodMinutes: products.basePeriodMinutes,
       })
       .from(reservationItems)
       .innerJoin(products, eq(products.id, reservationItems.productId))
@@ -156,7 +178,7 @@ export default async function InspectionPage({ params }: PageProps) {
 
   // If inspection exists, show the view
   if (existingInspection) {
-    const [performer, items] = await Promise.all([
+    const [performer, items, content] = await Promise.all([
       existingInspection.performedById
         ? db
             .select({ name: users.name })
@@ -174,6 +196,8 @@ export default async function InspectionPage({ params }: PageProps) {
         })
         .from(inspectionItems)
         .where(eq(inspectionItems.inspectionId, existingInspection.id)),
+      // The points and amounts, as the report prints them.
+      readInspectionContent(db, existingInspection.id),
     ]);
     const performedByName = performer?.name || null;
 
@@ -206,9 +230,14 @@ export default async function InspectionPage({ params }: PageProps) {
         ? `${productSnapshot.name || "Équipement"} — ${productSnapshot.unitIdentifier}`
         : productSnapshot?.name || "Équipement";
 
+      const recorded = content?.items.find(({ id }) => id === item.id);
+
       return {
         id: item.id,
         productName,
+        isClean: recorded?.isClean ?? null,
+        points: recorded?.points ?? [],
+        defects: recorded?.defects ?? [],
         condition: item.overallCondition as ConditionRating,
         notes: item.notes,
         photos: photos
@@ -236,6 +265,9 @@ export default async function InspectionPage({ params }: PageProps) {
             createdAt: existingInspection.createdAt,
             signedAt: existingInspection.signedAt,
             customerSignature: existingInspection.customerSignature,
+            staff: content?.staff ?? null,
+            settlement: content?.settlement ?? null,
+            currency: content?.currency ?? "EUR",
             items: itemsWithPhotos,
           }}
           reservationId={reservationId}
@@ -264,6 +296,9 @@ export default async function InspectionPage({ params }: PageProps) {
             reservationItemId: reservationItemUnits.reservationItemId,
             productUnitId: productUnits.id,
             identifier: productUnits.identifier,
+            assetNumber: productUnits.assetNumber,
+            licensePlate: productUnits.licensePlate,
+            meterReading: productUnits.meterReading,
           })
           .from(reservationItemUnits)
           .innerJoin(productUnits, eq(productUnits.id, reservationItemUnits.productUnitId))
@@ -272,71 +307,123 @@ export default async function InspectionPage({ params }: PageProps) {
 
   const assignedUnitsByItemId = new Map<
     string,
-    Array<{ productUnitId: string; identifier: string }>
+    Array<{ productUnitId: string; identifier: string; lastReading: string | null }>
   >();
 
   for (const unit of assignedUnits) {
     const units = assignedUnitsByItemId.get(unit.reservationItemId) ?? [];
     units.push({
       productUnitId: unit.productUnitId,
-      identifier: unit.identifier,
+      // Its name, then its numbers: each once.
+      identifier: [...new Set([unit.identifier, unit.assetNumber, unit.licensePlate])]
+        .filter(Boolean)
+        .join(" · "),
+      lastReading: unit.meterReading,
     });
     assignedUnitsByItemId.set(unit.reservationItemId, units);
   }
 
-  const formattedItems = reservationItemsData
-    .filter((item) => item.productId !== null)
-    .flatMap<InspectionWizardItem>((item) => {
-      const product = {
-        id: item.productId as string,
-        name: item.productName,
-        images: (item.productImages as string[]) || [],
-      };
-      const itemAssignedUnits = assignedUnitsByItemId.get(item.id) ?? [];
+  // An insurance or a mileage package is nothing to look at.
+  const inspected = reservationItemsData.filter((item) => item.productId !== null && !item.extra);
+  const allItems = inspected.flatMap<InspectionWizardItem>((item) => {
+    const product = {
+      id: item.productId as string,
+      name: item.productName,
+      assetType: item.assetType,
+      images: (item.productImages as string[]) || [],
+    };
+    const itemAssignedUnits = assignedUnitsByItemId.get(item.id) ?? [];
 
-      if (itemAssignedUnits.length === 0) {
-        return [
-          {
-            id: item.id,
-            reservationItemId: item.id,
-            quantity: item.quantity,
-            productUnitId: null,
-            unitIdentifier: null,
-            product,
-          },
-        ];
-      }
-
-      const unitRows = itemAssignedUnits.map((unit) => ({
-        id: `${item.id}-${unit.productUnitId}`,
-        reservationItemId: item.id,
-        quantity: 1,
-        productUnitId: unit.productUnitId,
-        unitIdentifier: unit.identifier,
-        product,
-      }));
-
-      const unassignedQuantity = item.quantity - itemAssignedUnits.length;
-      if (unassignedQuantity <= 0) {
-        return unitRows;
-      }
-
+    if (itemAssignedUnits.length === 0) {
       return [
-        ...unitRows,
         {
           id: item.id,
           reservationItemId: item.id,
-          quantity: unassignedQuantity,
+          quantity: item.quantity,
           productUnitId: null,
           unitIdentifier: null,
           product,
         },
       ];
-    });
+    }
 
-  // Coming back, each item shows how it left.
-  const departureStates =
-    inspectionType === "return" ? await getDepartureStates(reservationId) : null;
+    const unitRows = itemAssignedUnits.map((unit) => ({
+      id: `${item.id}-${unit.productUnitId}`,
+      reservationItemId: item.id,
+      quantity: 1,
+      productUnitId: unit.productUnitId,
+      unitIdentifier: unit.identifier,
+      product,
+      lastReading: unit.lastReading,
+    }));
+
+    const unassignedQuantity = item.quantity - itemAssignedUnits.length;
+    if (unassignedQuantity <= 0) {
+      return unitRows;
+    }
+
+    return [
+      ...unitRows,
+      {
+        id: item.id,
+        reservationItemId: item.id,
+        quantity: unassignedQuantity,
+        productUnitId: null,
+        unitIdentifier: null,
+        product,
+      },
+    ];
+  });
+
+  // Coming back, each item shows how it left. One that was stolen or lost does not come back.
+  const isReturn = inspectionType === "return";
+  const gone = new Set(
+    isReturn
+      ? (await listReservationIncidents(store.id, reservationId))
+          .filter(
+            ({ kind, isWholeItem, closedAt }) =>
+              !closedAt && (kind === "theft" || (kind === "loss" && isWholeItem)),
+          )
+          .flatMap(({ reservationItemId, productUnitId }) => [
+            inspectedLineKey(reservationItemId, productUnitId),
+            // The unit was named with the problem only, never on the reservation.
+            ...(assignedUnitsByItemId.has(reservationItemId)
+              ? []
+              : [inspectedLineKey(reservationItemId, null)]),
+          ])
+      : [],
+  );
+  const isGone = (item: InspectionWizardItem) =>
+    item.quantity === 1 && gone.has(inspectedLineKey(item.reservationItemId, item.productUnitId));
+  const formattedItems = allItems.some((item) => !isGone(item))
+    ? allItems.filter((item) => !isGone(item))
+    : allItems;
+  const productIds = [...new Set(formattedItems.map((item) => item.product.id))];
+  const [departureStates, points, deposit, terms, openDefects] = await Promise.all([
+    isReturn ? getDepartureStates(reservationId) : null,
+    inspectionPointsOf(store.id, productIds, inspectionType),
+    isReturn ? readInspectionDeposit(store.id, reservationId) : null,
+    isReturn
+      ? readRentalContract(store.id, reservation.contractTemplateId ?? store.contractTemplateId)
+      : null,
+    listOpenDefects(store.id, productIds),
+  ]);
+  /** What is wrong with a line: at a return, as its departure listed it. */
+  const defectsOfLine = (item: InspectionWizardItem) =>
+    (
+      departureStates?.get(inspectedLineKey(item.reservationItemId, item.productUnitId))?.defects ??
+      defectsOf(openDefects, { productId: item.product.id, productUnitId: item.productUnitId })
+    ).map(({ id, description, isUnsafe, photo }) => ({
+      id,
+      description,
+      isUnsafe,
+      photoUrl: photo?.url ?? null,
+    }));
+  const hasMileage = reservationItemsData.some((item) => item.productSnapshot.mileage);
+  const mileage = isReturn ? findBookedMileage(reservationItemsData) : null;
+  const dailyPrice = dailyPriceOf(reservationItemsData.map((item) => ({ ...item, product: item })));
+  const tRecord = await getTranslations("assets.record");
+  const meterLabels = { km: tRecord("meter_km"), h: tRecord("meter_h") };
 
   return (
     <>
@@ -349,12 +436,29 @@ export default async function InspectionPage({ params }: PageProps) {
         type={inspectionType}
         items={formattedItems.map((item) => ({
           ...item,
+          // A test reservation notes nothing on a real item.
+          defects: reservation.isTest ? undefined : defectsOfLine(item),
+          points: isGone(item)
+            ? []
+            : withMeterPoint(points.get(item.product.id) ?? [], item, {
+                items: formattedItems,
+                hasMileage,
+                labels: meterLabels,
+              }),
           departure: departureStates?.get(
             inspectedLineKey(item.reservationItemId, item.productUnitId),
           ),
         }))}
         requireSignature={inspectionSettings.requireCustomerSignature}
         maxPhotosPerItem={inspectionSettings.maxPhotosPerItem}
+        // Kilometres past the package are owed without a deposit too.
+        deposit={deposit ?? (mileage ? { deposit: "0.00", isCollected: false } : null)}
+        cleaningFee={terms?.values.cleaningFee ?? null}
+        lateFee={
+          terms && dailyPrice ? (Number(dailyPrice) * terms.values.lateReturnDays).toFixed(2) : null
+        }
+        mileage={mileage}
+        asksKind={isGermanStore(store.settings)}
       />
     </>
   );

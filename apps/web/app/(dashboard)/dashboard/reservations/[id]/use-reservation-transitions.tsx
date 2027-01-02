@@ -64,7 +64,7 @@ import { RejectRequestDialog } from "./reject-request-dialog";
 import { ReturnConfirmDialog } from "./return-confirm-dialog";
 import { useReservationMoney } from "./use-reservation-money";
 import type { PaymentActionKind, PaymentActionOutcome } from "./util.payment-action";
-import { getPickupChecklist } from "./util.pickup-checklist";
+import { getPickupChecklist, isBothDue, type PickupChecklist } from "./util.pickup-checklist";
 import {
   readReservationLinkAction,
   withoutReservationLinkAction,
@@ -96,7 +96,7 @@ export interface ReservationTransitionsInput {
   rentalPaid: number;
   depositAmount: number;
   depositCollected: number;
-  depositReturned: number;
+  depositStillToReturn: number;
   /** The deposit held: collected, less what was given back. */
   depositHeld: number;
   hasActiveAuthorization: boolean;
@@ -120,6 +120,8 @@ export interface ReservationTransitionsInput {
     amount?: number,
     onClosed?: (outcome: PaymentActionOutcome) => void,
   ) => void;
+  /** Opens the dialog that takes the rental and the deposit in one go. */
+  onCollectBoth: (due: PickupChecklist, onClosed?: () => void) => void;
 }
 
 /**
@@ -142,7 +144,7 @@ export const useReservationTransitions = (input: ReservationTransitionsInput) =>
     rentalPaid,
     depositAmount,
     depositCollected,
-    depositReturned,
+    depositStillToReturn,
     depositHeld,
     hasActiveAuthorization,
     currency,
@@ -156,6 +158,7 @@ export const useReservationTransitions = (input: ReservationTransitionsInput) =>
     preparation,
     identityUnchecked,
     onPaymentAction,
+    onCollectBoth,
   } = input;
   const t = useTranslations("dashboard.reservations");
   const tCommon = useTranslations("common");
@@ -458,8 +461,12 @@ export const useReservationTransitions = (input: ReservationTransitionsInput) =>
   };
 
   // A payment recorded from the pickup dialog comes back to it, its block ticked.
-  const recordFromPickup = (kind: "rental" | "deposit", amount: number) => {
+  const recordFromPickup = (kind: "rental" | "deposit" | "both", amount: number) => {
     setPickupConfirmOpen(false);
+    if (kind === "both") {
+      onCollectBoth(pickup, () => setPickupConfirmOpen(true));
+      return;
+    }
     onPaymentAction(kind, amount, () => setPickupConfirmOpen(true));
   };
 
@@ -582,6 +589,8 @@ export const useReservationTransitions = (input: ReservationTransitionsInput) =>
     if (action === "damage") {
       if (status === "ongoing") returnWithDamage();
       else onPaymentAction("damage");
+    } else if (action === "both") {
+      if (isBothDue(pickup)) onCollectBoth(pickup);
     } else {
       onPaymentAction(
         action,
@@ -685,7 +694,7 @@ export const useReservationTransitions = (input: ReservationTransitionsInput) =>
         rentalPaid={rentalPaid}
         depositAmount={depositAmount}
         depositCollected={depositCollected}
-        depositReturned={depositReturned}
+        depositStillToReturn={depositStillToReturn}
         hasActiveAuthorization={hasActiveAuthorization}
         currency={currency}
         onConfirm={handleReturn}

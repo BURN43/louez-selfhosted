@@ -144,6 +144,8 @@ export interface OnlineStoreEditorStore {
   cgv: string | null;
   legalNotice: string | null;
   includeCgvInContract: boolean;
+  /** The terms come from the rental contract page. */
+  hasRentalContract: boolean;
   allowSearchIndexing: boolean;
   settings: StoreSettings | null;
   theme: StoreTheme | null;
@@ -649,6 +651,7 @@ export const ONLINE_STORE_EMPTY_VALUES: OnlineStoreFormValues = buildOnlineStore
   cgv: null,
   legalNotice: null,
   includeCgvInContract: false,
+  hasRentalContract: false,
   allowSearchIndexing: true,
   settings: null,
   theme: null,

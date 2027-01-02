@@ -46,6 +46,7 @@ const lockedColumns = {
   logoUrl: stores.logoUrl,
   darkLogoUrl: stores.darkLogoUrl,
   faviconUrl: stores.faviconUrl,
+  contractTemplateId: stores.contractTemplateId,
 };
 
 /** Locks the store row, the first read of the transaction, and returns what the writes patch. */
@@ -141,7 +142,8 @@ export async function updateOnlineStore(actor: SettingsActor, input: UpdateOnlin
     }
 
     if (legal) {
-      values.cgv = texts.cgv;
+      // The rental contract's page writes the terms once the store uses it.
+      if (!row.contractTemplateId) values.cgv = texts.cgv;
       values.legalNotice = texts.legalNotice;
       values.includeCgvInContract = legal.includeFullCgvInContract;
       settings.footerNote = legal.footerNote;

@@ -2892,7 +2892,8 @@
           "signedWith": "Ditandatangani {date} · {method}",
           "invoices": "Faktur dan nota kredit ({count})",
           "paidNothingInvoiced": "{amount} dibayar, belum ada yang ditagih",
-          "open": "Buka",
+          "show": "Tampilkan",
+          "hide": "Sembunyikan",
           "inspection": "Inspeksi",
           "inspectionDetail": "Keberangkatan {departure} · pengembalian {return}",
           "inspectionStarted": "dimulai",
@@ -4000,7 +4001,16 @@
             "confirm": "Kembalikan {amount} lagi"
           }
         },
-        "unpaidWarning": "Masih ada {formattedAmount} yang harus dikumpulkan pada reservasi ini"
+        "unpaidWarning": "Masih ada {formattedAmount} yang harus dikumpulkan pada reservasi ini",
+        "collect": {
+          "title": "Terima {amount}",
+          "description": "Dua pembayaran terpisah dicatat: sewa dan uang jaminan.",
+          "total": "Total",
+          "method": "Bagaimana pelanggan membayar?",
+          "received": "Diterima",
+          "separately": "Terpisah atau sebagian",
+          "done": "Sewa dan uang jaminan diterima"
+        }
       },
       "requestPaymentModal": {
         "title": "Minta pembayaran",
@@ -4283,6 +4293,119 @@
         "nothingToday": "Tidak ada untuk hari ini.",
         "nothingAhead": "Tidak ada mulai hari ini."
       },
+      "incident": {
+        "report": "Laporkan masalah",
+        "back": "Kembali ke reservasi",
+        "what": "Apa yang terjadi?",
+        "titles": {
+          "theft": "Laporkan pencurian",
+          "loss": "Laporkan kehilangan",
+          "defect": "Laporkan kerusakan fungsi",
+          "accident": "Laporkan kecelakaan"
+        },
+        "kinds": {
+          "theft": "Pencurian",
+          "loss": "Kehilangan",
+          "defect": "Kerusakan fungsi",
+          "accident": "Kecelakaan atau kerusakan"
+        },
+        "kindHints": {
+          "theft": "Barang dicuri",
+          "loss": "Barang atau salah satu bagiannya hilang",
+          "defect": "Ada yang tidak berfungsi atau rusak",
+          "accident": "Kecelakaan atau kerusakan selama disewa"
+        },
+        "item": "Barang yang mana?",
+        "pickItem": "Silakan pilih barang",
+        "details": "Rincian",
+        "noticedDay": "Diketahui pada",
+        "day": "Terjadi pada",
+        "time": "Waktu",
+        "pickTime": "Silakan isi hari dan waktu",
+        "place": "Tempat",
+        "extent": "Apa yang hilang?",
+        "extents": {
+          "whole": "Seluruh barang",
+          "part": "Bagian atau aksesori"
+        },
+        "usability": "Apakah masih bisa digunakan?",
+        "usabilities": {
+          "usable": "Ya",
+          "limited": "Hanya sebagian",
+          "unusable": "Tidak"
+        },
+        "descriptions": {
+          "theft": "Apa yang diketahui?",
+          "loss": "Apa yang diketahui?",
+          "defect": "Apa yang tidak berfungsi?",
+          "accident": "Apa yang terjadi?"
+        },
+        "describe": "Silakan jelaskan secara singkat",
+        "missing": "Beberapa data belum diisi",
+        "othersInvolved": "Pihak lain yang terlibat",
+        "othersHint": "Nama, telepon, nomor polisi kendaraan, saksi",
+        "police": "Polisi",
+        "policeReference": "Nomor laporan",
+        "policeStation": "Kantor polisi",
+        "addLater": "Anda dapat menambahkannya nanti.",
+        "photos": "Foto",
+        "offer": "Barang",
+        "block": "Blokir barang",
+        "blockUnit": "Mulai sekarang tidak dapat dipesan lagi",
+        "blockStock": "Stok berkurang 1 sampai Anda membuka blokirnya",
+        "laterBookings": "{count, plural, other {# reservasi berikutnya terdampak}}",
+        "rent": "Biaya sewa",
+        "rentDecisions": {
+          "ended": "Tidak ada biaya sewa sejak saat itu",
+          "reduced": "Biaya sewa dikurangi",
+          "unchanged": "Biaya sewa tetap",
+          "open": "Belum diputuskan"
+        },
+        "rentReduction": "Jumlah yang dikembalikan ke pelanggan",
+        "rentNote": "Saran berdasarkan kontrak. Tidak ada pembayaran yang dilakukan di sini.",
+        "rentBack": "{amount} dikembalikan",
+        "deposit": "Uang jaminan {amount}",
+        "depositTitle": "Uang jaminan",
+        "depositDecisions": {
+          "held": "ditahan sampai jelas",
+          "unchanged": "sesuai kesepakatan"
+        },
+        "depositHints": {
+          "held": "Diselesaikan dalam laporan pengembalian",
+          "unchanged": "Dibayar kembali saat barang dikembalikan"
+        },
+        "save": "Simpan masalah",
+        "saved": "Masalah disimpan",
+        "reported": {
+          "theft": "Pencurian dilaporkan",
+          "loss": "Kehilangan dilaporkan",
+          "defect": "Kerusakan fungsi dilaporkan",
+          "accident": "Kecelakaan atau kerusakan dilaporkan"
+        },
+        "stillMissing": "belum diisi",
+        "complete": "Lengkapi",
+        "change": "Ubah",
+        "blockedSince": "diblokir sejak {date}",
+        "released": "blokir sudah dibuka",
+        "release": "Buka blokir",
+        "close": "Tutup",
+        "closedOn": "ditutup pada {date}",
+        "stillBlocked": "barang masih diblokir",
+        "reopen": "Buka kembali",
+        "reportTitle": "Laporan: {kind}",
+        "bookingNumber": "Reservasi no. {number}",
+        "createdOn": "Dibuat pada {date}",
+        "customer": "Pelanggan",
+        "landlord": "Penyedia sewa",
+        "itemTitle": "Barang sewaan",
+        "handedOver": "Diserahkan pada {date}",
+        "stateAtPickup": "Kondisi saat pengambilan",
+        "state": "Kondisi",
+        "rentAndDeposit": "Biaya sewa dan uang jaminan",
+        "toAdd": "perlu dilengkapi",
+        "reportNote": "Data ini sesuai keadaan hari ini. Ini bukan pengakuan bersalah.",
+        "signHere": "Tempat, tanggal, tanda tangan"
+      },
       "extraKm": {
         "title": "Kilometer tambahan",
         "terms": "Paket: termasuk {km} km, lalu {price} per km.",
@@ -4323,6 +4446,7 @@
           "invoice": "Faktur",
           "credit_note": "Nota kredit",
           "deposit_statement": "Perhitungan deposit",
+          "incident_report": "Laporan kerusakan",
           "supplement": "Tagihan susulan",
           "correction": "Koreksi faktur",
           "cancellation": "Faktur pembatalan"
@@ -7059,8 +7183,12 @@
           "tally": {
             "ok": "{count, plural, other {# barang OK}}",
             "wear": "{count} aus",
-            "damage": "{count} rusak"
-          }
+            "damage": "{count} rusak",
+            "open": "{count, plural, other {# poin belum dicentang}}",
+            "defects": "{count, plural, other {# kerusakan}}",
+            "unsafe": "{count} tidak aman / tidak dapat digunakan"
+          },
+          "tickHint": "Centang yang sudah baik."
         },
         "conditions": {
           "excellent": "Luar biasa",
@@ -7091,7 +7219,11 @@
           "name": "Nama penandatangan",
           "skip": "Lewati",
           "skipDescription": "Inspeksi akan disimpan tanpa tanda tangan",
-          "signedAt": "Ditandatangani {date}"
+          "signedAt": "Ditandatangani {date}",
+          "staffTitle": "Tanda tangan Anda",
+          "staffHint": "Pelanggan menandatangani setelah Anda.",
+          "staffPlaceholder": "Tanda tangan di sini",
+          "staffMissing": "Tanda tangan Anda belum ada"
         },
         "summary": {
           "totalItems": "Peralatan",
@@ -7160,7 +7292,153 @@
           "startInspection": "Mulai Inspeksi"
         },
         "modeSectionDescription": "Yang terjadi saat Anda mengonfirmasi bahwa pelanggan telah mengambil atau mengembalikan peralatan.",
-        "contentSection": "Foto, tanda tangan, dan laporan"
+        "contentSection": "Foto, tanda tangan, dan laporan",
+        "points": {
+          "clean": "Bersih",
+          "required": "Silakan isi",
+          "atPickup": "Saat pengambilan: {value}",
+          "missing": "{count, plural, other {# pemeriksaan belum diisi}}",
+          "yes": "ya",
+          "lastReading": "Angka terakhir: {value}",
+          "belowLast": "Lebih rendah dari angka terakhir. Mohon periksa.",
+          "asDefect": "Catat “{name}” sebagai kerusakan",
+          "allInOrder": "Semua baik",
+          "open": {
+            "title": "Belum semuanya dicentang",
+            "description": "Laporan akan mencatat:",
+            "no": "tidak",
+            "empty": "tidak diisi",
+            "back": "Kembali",
+            "finish": "Selesaikan begini"
+          }
+        },
+        "deposit": {
+          "title": "Selesaikan uang jaminan",
+          "description": "Pelanggan melihat alasan dan jumlahnya di laporan.",
+          "collected": "Uang jaminan diterima",
+          "agreed": "Uang jaminan disepakati, belum dicatat sebagai dibayar",
+          "cleaning": "Pembersihan",
+          "fromContract": "Dari kontrak",
+          "estimate": "Perkiraan biaya",
+          "reason": "Alasan",
+          "amountOf": "Jumlah untuk {reason}",
+          "add": "Potongan lain",
+          "refund": "Kembali ke {name}",
+          "owed": "{name} masih harus membayar",
+          "noPayment": "Tidak ada pembayaran yang dilakukan di sini. Catat pengembalian dana di reservasi.",
+          "late": "Pengembalian terlambat",
+          "lateDays": "{count, plural, other {# hari berjalan}} sesuai kontrak. Centang jika Anda menagihnya.",
+          "isDamage": "Ini kerusakan (tanpa PPN)"
+        },
+        "checklist": {
+          "title": "Daftar periksa tersendiri untuk tiap jenis alat",
+          "description": "Yang Anda periksa saat serah terima dan pengembalian. Trailer butuh poin yang berbeda dari ekskavator.",
+          "scope": "Berlaku untuk",
+          "allItems": "Semua barang",
+          "empty": "Belum ada daftar periksa. Buat dari templat.",
+          "add": "Tambah pemeriksaan",
+          "newPoint": "Pemeriksaan baru",
+          "editPoint": "Ubah pemeriksaan",
+          "name": "Apa yang harus diperiksa?",
+          "type": "Jenis",
+          "unit": "Satuan",
+          "unitPlaceholder": "mis. buah, jam, km",
+          "when": "Kapan",
+          "isRequired": "Harus diisi",
+          "required": "Wajib",
+          "types": {
+            "checkbox": "Centang",
+            "number": "Angka",
+            "text": "Teks"
+          },
+          "sides": {
+            "both": "Pengambilan dan pengembalian",
+            "departure": "hanya pengambilan",
+            "return": "hanya pengembalian"
+          },
+          "sidesShort": {
+            "both": "Keduanya",
+            "departure": "Pengambilan",
+            "return": "Pengembalian"
+          },
+          "templates": {
+            "trailer": "Trailer",
+            "excavator": "Ekskavator / alat berat",
+            "plate": "Stamper kodok",
+            "cutter": "Pemotong beton",
+            "vehicle": "Kendaraan",
+            "blank": "Kosong"
+          },
+          "points": {
+            "pieces": "buah",
+            "spareWheel": "Ban cadangan",
+            "registration": "Surat kendaraan (STNK)",
+            "licence": "SIM sudah dilihat",
+            "hours": "Jam operasi",
+            "keys": "Kunci",
+            "fuel": "Tangki penuh",
+            "lights": "Lampu berfungsi",
+            "tires": "Ban dalam kondisi baik",
+            "coupling": "Kopling dan kabel pengaman baik",
+            "jockeyWheel": "Roda penopang baik",
+            "tarp": "Terpal dan bak tidak rusak",
+            "lock": "Gembok dan kunci tersedia",
+            "fuelLevel": "Isi tangki",
+            "leaks": "Oli dan hidraulik tidak bocor",
+            "tracks": "Rantai atau ban baik",
+            "attachments": "Bucket dan aksesori",
+            "manual": "Buku petunjuk tersedia",
+            "instruction": "Pengarahan diterima",
+            "oil": "Level oli baik",
+            "starts": "Menyala dan berjalan",
+            "plateIntact": "Pelat dan gagang tidak rusak",
+            "mat": "Alas karet tersedia",
+            "blade": "Mata potong tanpa retak",
+            "guard": "Pelindung terpasang kuat",
+            "water": "Sambungan air tidak bocor",
+            "tools": "Alat ganti mata potong tersedia",
+            "odometer": "Kilometer",
+            "bodywork": "Bodi dan kaca tidak rusak",
+            "safetyKit": "Segitiga, rompi, dan P3K tersedia"
+          },
+          "create": "Buat daftar periksa",
+          "edit": "Ubah daftar periksa",
+          "pickTemplate": "Pilih templat. Semua poin dapat diubah sesudahnya.",
+          "listName": "Nama daftar periksa",
+          "someItems": "Barang tertentu",
+          "allHint": "Poin ini ditambahkan pada setiap barang.",
+          "scopeHint": "Kategori atau produk tertentu. Daftar milik produk diutamakan.",
+          "replaces": "Sudah ada daftar untuk ini. Daftar ini menggantikannya.",
+          "pointCount": "{count, plural, other {# poin}}",
+          "moveUp": "Naikkan “{name}”",
+          "moveDown": "Turunkan “{name}”",
+          "confirmDelete": "Ya, hapus",
+          "addPoint": "Tambahkan",
+          "applyPoint": "Terapkan"
+        },
+        "defects": {
+          "existing": "Kerusakan yang sudah ada",
+          "atPickup": "Sudah ada saat serah terima",
+          "newDamage": "Kerusakan baru",
+          "add": "Tambah kerusakan",
+          "addDamage": "Tambah kerusakan baru",
+          "none": "Tidak ada yang dicatat.",
+          "hint": "Tercantum di setiap laporan serah terima sampai Anda mengetuk “Sudah diperbaiki”.",
+          "onProduct": "Unit barang ini tidak dilacak satu per satu: kerusakan berlaku untuk seluruh barang.",
+          "what": "Apa kerusakannya?",
+          "placeholder": "Misalnya: goresan di sisi kiri",
+          "photo": "Foto (opsional)",
+          "openPhoto": "Lihat foto: {name}",
+          "unsafe": "Tidak laik jalan / tidak dapat dipakai",
+          "unsafeHint": "Perbaiki kerusakan atau blokir barang sebelum diserahkan.",
+          "fixed": "Sudah diperbaiki",
+          "newHint": "Disimpan sebagai kerusakan barang setelah pengembalian selesai.",
+          "block": "Blokir barang",
+          "blocked": "Barang diblokir",
+          "blockedHint": "Tetapkan unit lain untuk reservasi ini.",
+          "handOver": "Tetap serahkan",
+          "pointNotOk": "{name}: tidak"
+        }
       },
       "payments": {
         "title": "Pembayaran",
@@ -8458,6 +8736,150 @@
         "daysHelp": "Hari kalender setelah sewa ditandai dikembalikan, dari 1 hingga {max}. Penahanan di kartu yang tidak pernah ditagih tidak dihitung: penahanan itu dilepas, bukan dikembalikan.",
         "offHelp": "Nonaktif secara default. Menonaktifkannya menyembunyikan pemantauan dan pengingatnya; tidak ada pembayaran atau riwayat yang dihapus."
       },
+      "companyIdentity": {
+        "title": "Perusahaan",
+        "description": "Isi data ini hanya di sini. Kontrak, laporan serah terima, pemberitahuan hukum, dan toko menggunakannya.",
+        "edit": "Buka perusahaan",
+        "missing": "{count, plural, other {# data belum diisi}}",
+        "missingNames": {
+          "legalName": "Nama perusahaan",
+          "legalForm": "Bentuk hukum",
+          "ownerName": "Pemilik atau direktur",
+          "address": "Alamat",
+          "phone": "Telepon",
+          "email": "Alamat email",
+          "taxNumber": "Nomor pajak"
+        },
+        "missingHints": {
+          "legalName": "Belum diisi. Tampil di kontrak dan pemberitahuan hukum.",
+          "legalForm": "Belum diisi. Tampil di kontrak dan pemberitahuan hukum.",
+          "ownerName": "Belum diisi. Untuk GmbH atau UG: direktur.",
+          "address": "Belum diisi. Jalan, kode pos, dan kota tampil di kontrak dan pemberitahuan hukum.",
+          "phone": "Belum diisi. Tampil di kontrak dan pemberitahuan hukum.",
+          "email": "Belum diisi. Tampil di kontrak dan pemberitahuan hukum.",
+          "taxNumber": "Belum diisi. Faktur memerlukan nomor ini atau nomor PPN (USt-IdNr.)."
+        },
+        "name": {
+          "title": "Nama",
+          "legalName": "Nama perusahaan",
+          "legalForm": "Bentuk hukum",
+          "choose": "Silakan pilih",
+          "owner": "Pemilik",
+          "ownerHint": "Untuk GmbH atau UG: direktur"
+        },
+        "address": {
+          "title": "Alamat",
+          "street": "Jalan dan nomor",
+          "postalCode": "Kode pos",
+          "city": "Kota",
+          "pickupHere": "Pelanggan mengambil barang di sini",
+          "pickupHereHint": "Nonaktif: alamat pengambilan terpisah",
+          "pickup": "Alamat pengambilan"
+        },
+        "contact": {
+          "title": "Kontak",
+          "phone": "Telepon",
+          "email": "Alamat email"
+        },
+        "tax": {
+          "title": "Pajak",
+          "smallBusiness": "Usaha kecil (Kleinunternehmer, § 19 UStG)",
+          "smallBusinessHint": "Aktif: harga tanpa PPN, dengan catatan di kontrak. Tarifnya diubah di “Pajak”.",
+          "taxNumber": "Nomor pajak",
+          "vatNumber": "Nomor PPN (USt-IdNr., jika ada)"
+        },
+        "register": {
+          "title": "Daftar perusahaan (Handelsregister)",
+          "description": "Hanya jika perusahaan terdaftar",
+          "court": "Pengadilan pendaftaran",
+          "number": "Nomor pendaftaran"
+        },
+        "usedIn": {
+          "title": "Tempat data ini tampil",
+          "contract": "Kontrak sewa",
+          "inspection": "Laporan pengambilan dan pengembalian",
+          "legalNotice": "Pemberitahuan hukum (Impressum)",
+          "missing": "Belum ada: {fields}",
+          "done": "Lengkap"
+        },
+        "region": {
+          "title": "Negara, zona waktu, dan mata uang"
+        }
+      },
+      "rentalContract": {
+        "title": "Kontrak sewa",
+        "description": "Ketentuan dalam kontrak sewa Anda dan di toko",
+        "edit": "Buka kontrak sewa",
+        "shopNote": "Ketentuan ini berasal dari kontrak sewa Anda. Anda hanya dapat mengubahnya di sana.",
+        "companyMissing": "Data perusahaan untuk kontrak belum lengkap",
+        "activeNote": "Perubahan berlaku untuk reservasi baru. Kontrak yang sudah ada tetap sama.",
+        "inactiveNote": "Kontrak Anda belum menggunakan teks ini. Periksa dulu, lalu aktifkan.",
+        "legalReview": "Teks ini masih draf. Mintalah pengacara memeriksanya sebelum Anda menggunakannya.",
+        "activate": "Aktifkan teks",
+        "preview": "Pratinjau",
+        "notSet": "Belum ditentukan",
+        "missingValue": "Belum ada: {name}. Paragraf ini tidak dicetak.",
+        "unknownName": "Nilai tidak dikenal {name}",
+        "printSection": "Cetak “{title}”",
+        "resetAll": "Kembalikan semua teks ke bawaan",
+        "units": {
+          "years": "tahun",
+          "hoursBefore": "jam sebelumnya",
+          "dailyPrices": "harga harian"
+        },
+        "values": {
+          "title": "Nilai",
+          "description": "Diisikan ke dalam teks secara otomatis.",
+          "cleaningFee": "Pembersihan",
+          "minimumAge": "Usia minimum",
+          "lateReturnDays": "Terlambat kembali, per hari yang dimulai",
+          "freeCancellationHours": "Pembatalan gratis sampai",
+          "lateCancellationDays": "Biaya setelah itu",
+          "ownExpenses": "Pengeluaran pelanggan saat mogok hingga",
+          "excess": "Risiko sendiri per kerusakan",
+          "abroad": "Perjalanan ke luar negeri",
+          "shared": "Batas waktu pembatalan juga berlaku dalam aturan reservasi.",
+          "insuranceScope": "Apa yang diasuransikan?"
+        },
+        "abroad": {
+          "forbidden": "Tidak diizinkan",
+          "on_request": "Atas permintaan",
+          "allowed": "Diizinkan"
+        },
+        "sections": {
+          "title": "Bagian",
+          "description": "Ketuk untuk mengubah. Tombol geser mengeluarkan bagian dari kontrak."
+        },
+        "additions": {
+          "title": "Tambahan per kategori",
+          "description": "Hanya ada di kontrak jika barang seperti itu disewa.",
+          "onlyFor": "Hanya untuk kategori {category}",
+          "noCategory": "Pilih kategori, jika tidak tambahan ini tidak dicetak"
+        },
+        "editor": {
+          "title": "Ubah bagian",
+          "heading": "Judul",
+          "text": "Teks",
+          "textHint": "Kosongkan satu baris untuk paragraf baru. Awali baris dengan “- ” untuk daftar.",
+          "category": "Kategori",
+          "chooseCategory": "Pilih kategori",
+          "categoryHint": "Tambahan ini hanya ada di kontrak jika barang dari kategori ini disewa.",
+          "unknown": "Kontrak tidak mengenal nilai ini: {names}. Nilai dicetak seperti yang tertulis.",
+          "insert": "Sisipkan nilai",
+          "reset": "Atur ulang",
+          "apply": "Terapkan"
+        },
+        "insured": "Barang diasuransikan",
+        "insuranceScopePlaceholder": "mis. pencurian dan kebakaran",
+        "insurance": {
+          "open": "Belum ditentukan",
+          "openHint": "Kontrak tidak menyebut asuransi. Anda dapat menambahkannya di sini kapan saja.",
+          "no": "Tidak",
+          "noHint": "Kontrak menyatakan bahwa kerusakan alat tidak diasuransikan oleh Anda.",
+          "yes": "Ya",
+          "yesHint": "Kontrak menyebutkan bahwa penyedia sewa memiliki asuransi. Tidak ada janji lain."
+        }
+      },
       "extras": {
         "title": "Tambahan",
         "description": "Yang dapat ditambahkan pelanggan ke sewa: paket kilometer, asuransi, pengemudi kedua, tali pengikat.",
@@ -8507,7 +8929,9 @@
           "driver": "Pengemudi tambahan",
           "straps": "Tali pengikat",
           "blank": "Tambahan sendiri"
-        }
+        },
+        "insuranceOpen": "Templat asuransi muncul setelah kontrak menyebutkan apakah alat Anda diasuransikan.",
+        "insuranceOpenLink": "Tentukan di kontrak"
       },
       "emailDelivery": {
         "title": "Pengiriman email",
@@ -9712,7 +10136,8 @@
       "title": {
         "contract": "Minta tanda tangan kontrak",
         "departure_inspection": "Minta tanda tangan laporan keberangkatan",
-        "return_inspection": "Minta tanda tangan laporan pengembalian"
+        "return_inspection": "Minta tanda tangan laporan pengembalian",
+        "contract_and_report": "Minta tanda tangan kontrak dan laporan keberangkatan"
       },
       "helpLabel": "Cara kerjanya",
       "help": "Sebaiknya pelanggan memindai kode QR dengan ponselnya, atau Anda membuka tautan di tablet yang tidak masuk ke akun. Anda juga bisa membukanya di perangkat ini lalu memberikannya: halaman hanya menampilkan dokumen ini, tidak pernah sesi Anda. Tautan hanya berlaku sekali dan kedaluwarsa setelah 15 menit.",
@@ -9879,12 +10304,17 @@
         "useDeposit": "Potong dari deposit (masih ditahan: {amount})",
         "incomplete": "Isi deskripsi, jumlah, dan harga setiap baris.",
         "success": "Tagihan susulan {number} diterbitkan",
-        "error": "Tagihan susulan tidak dapat dibuat."
+        "error": "Tagihan susulan tidak dapat dibuat.",
+        "fromReport": "Diambil dari laporan pengembalian. Yang Anda hapus tidak ditagih."
       },
       "deposit": {
         "title": "Perhitungan deposit",
         "open": "Masih harus dikembalikan: {amount}",
         "settled": "Sudah diselesaikan"
+      },
+      "unbilled": {
+        "title": "Belum ditagih dari laporan pengembalian: {amount}",
+        "invoiceFirst": "Buat faktur dulu"
       }
     }
   },
@@ -11413,7 +11843,11 @@
         "email": "Surel",
         "phone": "Telepon",
         "address": "Alamat",
-        "metaDescription": "Pemberitahuan hukum untuk {name}: penerbit situs, host, dan detail kontak."
+        "metaDescription": "Pemberitahuan hukum untuk {name}: penerbit situs, host, dan detail kontak.",
+        "owner": "Pemilik",
+        "representedBy": "Diwakili oleh",
+        "register": "Daftar perusahaan",
+        "vatNumber": "Nomor identifikasi PPN (USt-IdNr.)"
       },
       "hosting": {
         "title": "Tuan rumah",
@@ -12051,7 +12485,11 @@
     "parties": {
       "landlord": "Penyedia sewa",
       "customer": "Pelanggan",
-      "contact": "Kontak"
+      "contact": "Kontak",
+      "owner": "Pemilik: {name}",
+      "representedBy": "Diwakili oleh {name}",
+      "vatNumber": "Nomor PPN (USt-IdNr.): {number}",
+      "taxNumber": "Nomor pajak: {number}"
     },
     "period": {
       "start": "Mulai",
@@ -12067,7 +12505,11 @@
       "unitPrice": "Harga Satuan",
       "total": "Jumlah",
       "unitIdentifiers": "Pengidentifikasi: {identifiers}",
-      "insured": "Dilindungi oleh jaminan kerusakan/pencurian"
+      "insured": "Dilindungi oleh jaminan kerusakan/pencurian",
+      "assetNumber": "Nomor barang",
+      "mileageIncluded": "Termasuk {km} km",
+      "mileageExtra": "setiap km tambahan {price}",
+      "mileageUnlimited": "Kilometer tanpa batas"
     },
     "totals": {
       "subtotalHT": "Subtotal (belum termasuk PPN)",
@@ -12084,7 +12526,8 @@
       "includedHT": "termasuk nilai sebelum PPN",
       "includedTax": "termasuk PPN ({rate}%)",
       "includedTaxNoRate": "termasuk PPN",
-      "deposit": "Uang jaminan"
+      "deposit": "Uang jaminan",
+      "smallBusiness": "PPN tidak dikenakan sesuai § 19 Undang-Undang PPN Jerman (UStG)."
     },
     "paymentTypes": {
       "rental": "Sewa",
@@ -12123,7 +12566,8 @@
       "onLink": "Ditandatangani secara elektronik",
       "signerLabel": "Penanda tangan:",
       "signedOnLabel": "Ditandatangani pada:",
-      "validatedOnLabel": "Divalidasi pada:"
+      "validatedOnLabel": "Divalidasi pada:",
+      "termsIntro": "Penyedia sewa dan pelanggan membuat kontrak ini dengan ketentuan sewa berikut."
     },
     "conditions": {
       "condition1": "Peralatan yang disewa dalam keadaan baik",
@@ -12133,15 +12577,14 @@
     },
     "legal": {
       "text1": "Dokumen ini berfungsi sebagai kontrak sewa dan faktur. Ini membuktikan kesepakatan antara para pihak untuk penyewaan peralatan yang dijelaskan di atas dengan syarat-syarat yang disebutkan.",
-      "text2": "Jika terjadi keterlambatan pembayaran, denda keterlambatan pembayaran sesuai tarif hukum yang berlaku akan diterapkan. Kompensasi tetap untuk biaya pemulihan: 40 euro.",
-      "companyInfo": "{name} - SIRET {siret}",
-      "tvaApplicable": "PPN {tva}",
-      "tvaNotApplicable": "PPN tidak berlaku, pasal. 293 B dari CGI"
+      "text2": "Jika terjadi keterlambatan pembayaran, denda keterlambatan pembayaran sesuai tarif hukum yang berlaku akan diterapkan. Kompensasi tetap untuk biaya pemulihan: 40 euro."
     },
     "footer": {
       "poweredBy": "Didukung oleh Louez.io",
-      "generatedOn": "Dokumen dihasilkan pada {date}"
-    }
+      "generatedOn": "Dokumen dihasilkan pada {date}",
+      "page": "Halaman {page} dari {total}"
+    },
+    "previewWatermark": "CONTOH"
   },
   "validation": {
     "required": "Bidang ini wajib diisi",
@@ -12348,6 +12791,7 @@
     "invalidAmount": "Jumlah tidak valid",
     "amountExceedsDeposit": "Jumlah melebihi deposit yang dikumpulkan",
     "amountExceedsDue": "Jumlah melebihi sisa yang harus dibayar",
+    "amountsChanged": "Jumlah terutang telah berubah. Silakan periksa lagi.",
     "paymentNotFound": "Pembayaran ini sudah tidak ada. Muat ulang halaman.",
     "amountTooPrecise": "Jumlah ini memiliki lebih banyak desimal daripada yang diizinkan mata uangnya.",
     "currencyNotSupportedForPayments": "Pembayaran dalam mata uang ini tidak dapat dicatat: Louez tidak mendukung mata uang dengan tiga desimal.",
@@ -13168,7 +13612,8 @@
     "documents": {
       "contract": "Kontrak sewa",
       "departure_inspection": "Laporan inspeksi keberangkatan",
-      "return_inspection": "Laporan inspeksi pengembalian"
+      "return_inspection": "Laporan inspeksi pengembalian",
+      "contract_and_report": "Kontrak sewa dan laporan keberangkatan"
     },
     "reservation": "Pemesanan #{number}",
     "helpLabel": "Bantuan",
@@ -13197,7 +13642,8 @@
     "clear": "Hapus",
     "accept": {
       "contract": "Saya telah membaca kontrak dan ketentuan sewa, dan saya menyetujuinya.",
-      "inspection": "Saya mengonfirmasi kondisi yang dijelaskan dalam laporan ini."
+      "inspection": "Saya mengonfirmasi kondisi yang dijelaskan dalam laporan ini.",
+      "contract_and_report": "Saya telah membaca kontrak sewa beserta ketentuannya dan menyetujuinya. Saya mengonfirmasi kondisi yang dijelaskan dalam laporan keberangkatan."
     },
     "submit": "Tanda tangani",
     "failed": "Tanda tangan tidak dapat disimpan. Silakan coba lagi.",
@@ -13220,7 +13666,18 @@
     "unavailable": {
       "title": "Dokumen tidak tersedia",
       "description": "Dokumen tidak dapat ditampilkan saat ini. Minta tautan baru ke toko."
-    }
+    },
+    "notClean": "tidak bersih",
+    "refund": "Kembali ke Anda",
+    "owed": "Masih harus dibayar",
+    "objection": {
+      "label": "Saya tidak setuju dengan salah satu isian.",
+      "reason": "Apa yang salah?"
+    },
+    "presentAtHandover": "Sudah ada saat serah terima",
+    "newDamage": "Kerusakan baru",
+    "unsafe": "tidak laik jalan / tidak dapat dipakai",
+    "bothHint": "Tanda tangan Anda berlaku untuk kedua dokumen."
   },
   "partnerSpace": {
     "metaTitle": "Halaman mitra",

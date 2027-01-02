@@ -34,6 +34,8 @@ export function getContractItemDetailLines(
     /** Formats a stored `yyyy-MM-dd` for the contract's locale. */
     formatDate: (isoDate: string) => string;
     formatNumber?: (value: number) => string;
+    /** Between a label and its value, as the language writes it. */
+    colon?: string;
   },
 ): Map<string, ContractItemDetailLine[]> {
   const linesByItem = new Map<string, ContractItemDetailLine[]>();
@@ -58,7 +60,9 @@ export function getContractItemDetailLines(
         customerType: "individual",
         formatDate: options.formatDate,
         formatNumber: options.formatNumber,
-      }).map((line) => (line.value === null ? line.label : `${line.label} : ${line.value}`));
+      }).map((line) =>
+        line.value === null ? line.label : `${line.label}${options.colon ?? " : "}${line.value}`,
+      );
       const name = unit.participantName?.trim() ?? "";
       if (values.length === 0 && name === "") continue;
 

@@ -1,15 +1,16 @@
 /**
  * An action the reservation's page runs on arrival, asked for by a link from
  * a page that has not the payments card at hand (the list's pickup and return
- * dialogs): record the rental or the deposit, amount prefilled, or declare a
+ * dialogs): record the rental, the deposit or both, amount prefilled, or declare a
  * damage on the return.
  */
-export type ReservationLinkAction = "rental" | "deposit" | "damage";
+export type ReservationLinkAction = "rental" | "deposit" | "both" | "damage";
 
 const PARAM = "action";
 const ACTIONS: ReadonlySet<string> = new Set<ReservationLinkAction>([
   "rental",
   "deposit",
+  "both",
   "damage",
 ]);
 

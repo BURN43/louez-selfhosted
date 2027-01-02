@@ -45,6 +45,8 @@ interface ProductDetailTabsProps {
   reservations: ReactNode;
   /** The units' activity, for a product that numbers them, folded under its stock. */
   history: ReactNode | null;
+  /** What is wrong with it, in Stock, for a product whose units are not told apart. */
+  defects?: ReactNode;
   /** The product's figures and its dates: a tab on a phone, where the header has no room. */
   figures: ReactNode;
   /** The product form, edited in place one card per tab. */
@@ -64,6 +66,7 @@ export const ProductDetailTabs = ({
   productId,
   reservations,
   history,
+  defects,
   figures,
   formProps,
 }: ProductDetailTabsProps) => {
@@ -191,6 +194,12 @@ export const ProductDetailTabs = ({
             </div>
           ) : null}
         </div>
+        {/* A card of its own: outside the sections, which lose their frames. */}
+        {defects ? (
+          <div className={cn("mt-xxl", shownOn(tab === "stock", phoneTab === "stock"))}>
+            {defects}
+          </div>
+        ) : null}
       </div>
     </div>
   );

@@ -3,6 +3,7 @@ import {
   lockStoreRow,
   markStore,
   markStoreReservations,
+  storeLegalProfiles,
   storeLocations,
   stores,
   type Transaction,
@@ -37,6 +38,7 @@ import {
   completeReservationListColumns,
   defaultBusinessHours,
   normalizeReservationListSettings,
+  type CompanyIdentityInput,
 } from "@louez/validations";
 import { and, asc, count, desc, eq, sql } from "drizzle-orm";
 import { nanoid } from "nanoid";
@@ -58,9 +60,11 @@ import {
 import { timezoneErrors } from "../contracts/timezones";
 import { platformErrors } from "../platform/errors";
 import type { ApiEvent, ApiEventStore, SettingsSection } from "../platform/ports";
+import { companyAddressLine } from "./company-identity";
 import { depositReturnDeadlineDays } from "./deposit-returns";
 import { toAppearanceView } from "./online-store";
 import type { ConfirmStep } from "./products";
+import { refreshTermsPage, syncRentalContractRules } from "./rental-contract";
 import { agentTextToStoredHtml } from "./rich-text";
 import {
   chooseStoreTimezone,
@@ -141,6 +145,7 @@ const storeColumns = {
   cgv: stores.cgv,
   legalNotice: stores.legalNotice,
   includeCgvInContract: stores.includeCgvInContract,
+  contractTemplateId: stores.contractTemplateId,
   stripeChargesEnabled: stores.stripeChargesEnabled,
   tagline: stores.tagline,
   theme: stores.theme,
@@ -626,6 +631,80 @@ export async function updateCompany(
   return toCompanyView(settings);
 }
 
+/**
+ * Who runs the store, from the one page that asks for it: the legal profile,
+ * the store's contact details and pickup address, and the copies other
+ * settings keep of them (the billing address, the VAT number). A small
+ * business charges no tax.
+ */
+export async function updateCompanyIdentity(actor: SettingsActor, input: CompanyIdentityInput) {
+  await writeUnderLock(actor, "company", undefined, async (row, tx) => ({
+    write: async () => {
+      const current = settingsOf(row);
+      const country = current.country ?? "DE";
+      const ownAddress = companyAddressLine(input);
+      const address = input.pickupAddress || ownAddress;
+      const profile = {
+        legalName: input.legalName,
+        legalForm: input.legalForm,
+        ownerName: input.ownerName || null,
+        taxNumber: input.taxNumber || null,
+        smallBusiness: input.smallBusiness,
+        companyNumber: input.registerNumber,
+        vatNumber: input.vatNumber || null,
+        rcsCity: input.registerCourt || null,
+        registeredAddress: input.street,
+        registeredPostalCode: input.postalCode,
+        registeredCity: input.city,
+        country,
+        updatedAt: new Date(),
+      };
+      const [before] = await tx
+        .select({ smallBusiness: storeLegalProfiles.smallBusiness })
+        .from(storeLegalProfiles)
+        .where(eq(storeLegalProfiles.storeId, actor.storeId));
+      await tx
+        .insert(storeLegalProfiles)
+        .values({ storeId: actor.storeId, ...profile })
+        .onDuplicateKeyUpdate({ set: profile });
+      await tx
+        .update(stores)
+        .set({
+          phone: input.phone || null,
+          email: input.email || null,
+          // The coordinates belong to the address they were found for.
+          ...(address !== row.address ? { address, latitude: null, longitude: null } : {}),
+          settings: {
+            ...current,
+            billingAddress: input.pickupAddress
+              ? {
+                  useSameAsStore: false,
+                  address: input.street || undefined,
+                  city: input.city || undefined,
+                  postalCode: input.postalCode || undefined,
+                  country,
+                }
+              : { useSameAsStore: true },
+            tax: {
+              ...storedTax(current),
+              // Leaving § 19 UStG turns the VAT back on that it had turned off.
+              ...(input.smallBusiness
+                ? { enabled: false }
+                : before?.smallBusiness
+                  ? { enabled: true }
+                  : {}),
+              taxNumber: input.vatNumber || undefined,
+            },
+          },
+          updatedAt: new Date(),
+        })
+        .where(eq(stores.id, actor.storeId));
+      await refreshTermsPage(tx, actor.storeId);
+      await markStore(tx, actor.storeId);
+    },
+  }));
+}
+
 // --- Legal texts ------------------------------------------------------------
 
 /** Terms, legal notice and footer note. Text only: no mark, no confirmation. */
@@ -640,7 +719,8 @@ export async function updateLegal(actor: SettingsActor, input: UpdateLegalInput)
   const row = await writeUnderLock(actor, "legal", undefined, async (current, tx) => ({
     write: async () => {
       const values: Partial<typeof stores.$inferInsert> = { updatedAt: new Date() };
-      if (cgv !== undefined) values.cgv = cgv;
+      // The rental contract's page writes the terms once the store uses it.
+      if (cgv !== undefined && !current.contractTemplateId) values.cgv = cgv;
       if (legalNotice !== undefined) values.legalNotice = legalNotice;
       if (input.includeCgvInContract !== undefined) {
         values.includeCgvInContract = input.includeCgvInContract;
@@ -711,6 +791,7 @@ export async function updateReservationRules(
         },
         write: async () => {
           await updateSettingsColumn(tx, actor.storeId, { ...settings, ...next });
+          await syncRentalContractRules(tx, actor.storeId);
           // What a unit holds changes with these: the inbox dates the unit
           // conflicts they make from now.
           const rulesChanged =

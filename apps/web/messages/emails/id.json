@@ -493,6 +493,7 @@
       "invoice": "Faktur",
       "credit_note": "Nota kredit",
       "deposit_statement": "Perhitungan deposit",
+      "incident_report": "Laporan kerusakan",
       "supplement": "Tagihan susulan",
       "correction": "Koreksi faktur",
       "cancellation": "Faktur pembatalan"

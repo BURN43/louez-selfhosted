@@ -10,6 +10,7 @@ import {
   type InvoiceDraft,
   type InvoiceSupplementDraft,
 } from "@louez/api/contracts/invoices";
+import { readDepositKeeping } from "@louez/api/services/deposit-deductions";
 import { enqueueDocumentEmail } from "@louez/api/services/document-auto-send";
 import { depositBalance } from "@louez/api/services/payment-amount";
 import {
@@ -20,7 +21,6 @@ import {
   markReservation,
   payments,
   reservations,
-  storeLegalProfiles,
 } from "@louez/db";
 import type { GermanInvoiceSnapshot, StoreSettings } from "@louez/types";
 import {
@@ -61,7 +61,7 @@ import {
   type IssuedGermanInvoice,
 } from "./german-invoice";
 import { claimGermanInvoiceNumber } from "./german-numbering";
-import { germanSellerTaxFacts } from "./german-seller";
+import { readGermanSeller } from "./german-seller";
 import {
   buildGermanSupplement,
   findGermanSupplementProblems,
@@ -153,12 +153,7 @@ const readSource = async (executor: Executor, storeId: string, reservationId: st
     with: { store: true, customer: true, items: true, payments: true },
   });
   if (!reservation?.store || !reservation.customer) return null;
-  // The whole row: `germanSellerTaxFacts` reads the company page's columns when it has them.
-  const [profile] = await executor
-    .select()
-    .from(storeLegalProfiles)
-    .where(eq(storeLegalProfiles.storeId, storeId))
-    .limit(1);
+  const { legalProfile, seller } = await readGermanSeller(storeId, executor);
   const { store, customer } = reservation;
   const timezone = store.settings?.timezone;
   const currency = reservationCurrency(reservation.currency, store.settings);
@@ -212,11 +207,11 @@ const readSource = async (executor: Executor, storeId: string, reservationId: st
       end: storeDay(reservation.endDate, timezone),
     },
     payments: receipts.map(({ date, method, amount }) => ({ date, method, amount })),
-    seller: germanSellerTaxFacts(profile ?? { vatRegime: null }),
+    seller,
     reservation,
     items: reservation.items.filter((item) => !supplementedIds.has(item.id)),
     store,
-    legalProfile: profile ?? null,
+    legalProfile,
     customer: { ...customer, ...resolveReservationBilling(reservation, customer) },
   };
   return {
@@ -453,7 +448,13 @@ const readSupplement = async (
     servicePeriod: { start, end: read.returnDay && read.returnDay > end ? read.returnDay : end },
     payments: received.map(({ date, method, amount }) => ({ date, method, amount })),
   };
-  const supplement = { source, invoice: read.main, newItemIds: read.newItemIds };
+  const keeping = (await readDepositKeeping([reservationId], executor)).get(reservationId);
+  const supplement = {
+    source,
+    invoice: read.main,
+    newItemIds: read.newItemIds,
+    deductions: keeping?.open ?? [],
+  };
   const problems = findGermanSupplementProblems(supplement, input);
   const today = storeDay(new Date(), read.store.settings?.timezone);
   return {
@@ -478,6 +479,7 @@ export const getGermanSupplementDraft = async (
   const read = await readSource(db, storeId, reservationId);
   if (!read) throw invoiceErrors.invoicingDisabled();
   const newItems = listNewItems(read.source, read.newItemIds);
+  const keeping = (await readDepositKeeping([reservationId])).get(reservationId);
   // Offered only while they explain what the booking now costs more: a booking rebuilt otherwise
   // (a line swapped, a price changed) is for the store to settle.
   const addedCents = read.main
@@ -491,6 +493,7 @@ export const getGermanSupplementDraft = async (
   return {
     currency: read.currency,
     newItems: Math.abs(addedCents - listedCents) <= 2 ? newItems : [],
+    deductions: keeping?.open ?? [],
     // Two packages with two prices: the store says which.
     extraKmPrice: new Set(mileage).size === 1 ? Number(mileage[0]).toFixed(2) : null,
     depositHeld: fromCents(read.depositHeldCents),
@@ -724,6 +727,8 @@ const readDepositStatement = async (storeId: string, reservationId: string) => {
     }),
   );
   const timezone = read.store.settings?.timezone;
+  const today = storeDay(new Date(), timezone);
+  const keeping = (await readDepositKeeping([reservationId])).get(reservationId);
   const statement = buildDepositStatement(
     read.payments
       .map((payment) => ({ ...payment, at: payment.paidAt ?? payment.createdAt }))
@@ -731,8 +736,9 @@ const readDepositStatement = async (storeId: string, reservationId: string) => {
       .map((payment) => ({ ...payment, day: storeDay(payment.at, timezone) })),
     read.currency,
     invoiceOf,
+    { day: read.returnDay ?? today, deductions: keeping?.open ?? [] },
   );
-  return statement.received.length > 0 ? { read, source, statement, timezone } : null;
+  return statement.received.length > 0 ? { read, source, statement, today } : null;
 };
 
 export const hasGermanDepositStatement = async (storeId: string, reservationId: string) =>
@@ -745,7 +751,7 @@ export const renderGermanDepositStatement = async (
 ): Promise<{ pdf: Buffer; fileName: string } | null> => {
   const found = await readDepositStatement(storeId, reservationId);
   if (!found) return null;
-  const { read, source, statement, timezone } = found;
+  const { read, source, statement, today } = found;
   const { seller, buyer } = buildParties(source);
   const { reservationNumber } = source;
   const pdf = await renderToBuffer(
@@ -755,7 +761,7 @@ export const renderGermanDepositStatement = async (
       buyer,
       reservationNumber,
       currency: read.currency,
-      today: storeDay(new Date(), timezone),
+      today,
       logoUrl: await readStoreLogoForPdf(read.store),
       primaryColor: (read.store as InvoicingStore).theme?.primaryColor,
     }),

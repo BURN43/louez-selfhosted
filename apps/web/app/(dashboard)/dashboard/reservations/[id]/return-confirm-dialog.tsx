@@ -24,7 +24,8 @@ interface ReturnConfirmDialogProps {
   rentalPaid: number;
   depositAmount: number;
   depositCollected: number;
-  depositReturned: number;
+  /** The deposit held, less what is kept of it (`getDepositStillToReturn`). */
+  depositStillToReturn: number;
   hasActiveAuthorization: boolean;
   currency: string;
   onConfirm: () => void;
@@ -47,7 +48,7 @@ export const ReturnConfirmDialog = ({
   rentalPaid,
   depositAmount,
   depositCollected,
-  depositReturned,
+  depositStillToReturn,
   hasActiveAuthorization,
   currency,
   onConfirm,
@@ -62,7 +63,6 @@ export const ReturnConfirmDialog = ({
   const isRentalFullyPaid = rentalPaid >= rentalAmount;
   const isDepositFullyCollected = depositCollected >= depositAmount;
   const isDepositCovered = depositAmount === 0 || isDepositFullyCollected || hasActiveAuthorization;
-  const depositToReturn = depositCollected - depositReturned;
 
   const damageLabel = (
     <>
@@ -131,14 +131,14 @@ export const ReturnConfirmDialog = ({
                   settled={isDepositCovered}
                 />
               )}
-              {depositToReturn > 0 && (
+              {depositStillToReturn > 0 && (
                 <div className="-mx-xs flex items-center justify-between gap-l corner-m bg-background px-l py-m text-body-m shadow-card">
                   <span className="flex items-center gap-m font-medium">
                     <ArrowDownLeft className="size-4 text-primary" aria-hidden />
                     {t("smartActions.toReturnToCustomer")}
                   </span>
                   <span className="font-heavy tabular-nums text-primary">
-                    {money(depositToReturn)}
+                    {money(depositStillToReturn)}
                   </span>
                 </div>
               )}

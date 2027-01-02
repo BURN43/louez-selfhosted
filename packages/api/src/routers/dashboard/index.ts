@@ -14,6 +14,8 @@ import { dashboardCustomersRouter } from "./customers";
 import { dashboardExtrasRouter } from "./extras";
 import { dashboardHandoffsRouter } from "./handoffs";
 import { dashboardInboxRouter } from "./inbox";
+import { dashboardDefectsRouter } from "./defects";
+import { dashboardIncidentsRouter } from "./incidents";
 import { dashboardInspectionsRouter } from "./inspections";
 import { dashboardIntegrationsRouter } from "./integrations";
 import { dashboardJobsRouter } from "./jobs";
@@ -80,6 +82,8 @@ export const dashboardRouter = {
   extras: dashboardExtrasRouter,
   handoffs: dashboardHandoffsRouter,
   inbox: dashboardInboxRouter,
+  defects: dashboardDefectsRouter,
+  incidents: dashboardIncidentsRouter,
   inspections: dashboardInspectionsRouter,
   integrations: dashboardIntegrationsRouter,
   jobs: dashboardJobsRouter,

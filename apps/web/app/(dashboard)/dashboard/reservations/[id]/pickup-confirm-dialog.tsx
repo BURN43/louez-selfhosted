@@ -29,9 +29,9 @@ import { CustomerNotePreview } from "@/components/dashboard/customer-note-previe
 
 import { ActionChecklist, ActionChecklistItem } from "./action-checklist";
 import { useReservationMoney } from "./use-reservation-money";
-import type { PickupChecklist } from "./util.pickup-checklist";
+import { isBothDue, type PickupChecklist } from "./util.pickup-checklist";
 
-type RecordKind = "rental" | "deposit";
+type RecordKind = "rental" | "deposit" | "both";
 
 interface PickupConfirmDialogProps {
   open: boolean;
@@ -44,7 +44,7 @@ interface PickupConfirmDialogProps {
   acknowledged: boolean;
   onAcknowledgedChange: (acknowledged: boolean) => void;
   onSignInStore: () => void;
-  /** Opens the payments card's own dialog, its amount prefilled. */
+  /** Opens the payments card's own dialog, its amount prefilled; `both` the one for the two. */
   onRecord?: (kind: RecordKind, amount: number) => void;
   /**
    * Where the payment dialogs are not at hand (the list), the reservation's
@@ -85,20 +85,20 @@ export const PickupConfirmDialog = ({
   const { contract, rental, deposit, preparation, identity, needsAcknowledgement } = checklist;
 
   const recordButton = (kind: RecordKind, amount: number) => {
-    const label = `${t("payment.record")} ${money(amount)}`;
+    const isBoth = kind === "both";
+    const label = isBoth
+      ? t("payment.collect.title", { amount: money(amount) })
+      : `${t("payment.record")} ${money(amount)}`;
+    const look = isBoth
+      ? ({ size: "lg", touch: "lg", className: "w-full" } as const)
+      : ({ size: "sm", variant: "outline", touch: true } as const);
     const href = recordHref?.(kind);
     return href ? (
-      <Button size="sm" variant="outline" touch disabled={readOnly} render={<Link href={href} />}>
+      <Button {...look} disabled={readOnly} render={<Link href={href} />}>
         {label}
       </Button>
     ) : (
-      <Button
-        size="sm"
-        variant="outline"
-        touch
-        disabled={readOnly || !onRecord}
-        onClick={() => onRecord?.(kind, amount)}
-      >
+      <Button {...look} disabled={readOnly || !onRecord} onClick={() => onRecord?.(kind, amount)}>
         {label}
       </Button>
     );
@@ -115,6 +115,19 @@ export const PickupConfirmDialog = ({
         <DialogPanel>
           <div className="space-y-xl">
             <CustomerNotePreview note={customerNote} />
+
+            {isBothDue(checklist) ? (
+              <div className="space-y-m">
+                {recordButton(
+                  "both",
+                  Math.round((rental.remaining + deposit.remaining) * 100) / 100,
+                )}
+                <p className="text-center text-body-m text-muted-foreground tabular-nums">
+                  {t("payment.rental")} {money(rental.remaining)} + {t("payment.deposit")}{" "}
+                  {money(deposit.remaining)}
+                </p>
+              </div>
+            ) : null}
 
             <ActionChecklist variant="blocks">
               {identity.warned && (

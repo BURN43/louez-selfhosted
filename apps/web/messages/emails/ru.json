@@ -493,6 +493,7 @@
       "invoice": "Счёт",
       "credit_note": "Кредит-нота",
       "deposit_statement": "Расчёт по залогу",
+      "incident_report": "Отчёт о повреждении",
       "supplement": "Доначисление",
       "correction": "Корректировка счёта",
       "cancellation": "Счет-сторно"

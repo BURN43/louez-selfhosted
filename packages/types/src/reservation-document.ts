@@ -24,7 +24,7 @@ const STORE_DOCUMENTS = {
   invoice: { printedAs: "invoice", paper: "a4", sent: "by_itself" },
   /** Comes out of the invoices' printer. */
   deposit_statement: { printedAs: "invoice", paper: "a4", sent: "by_hand" },
-  incident_report: { printedAs: "incident_report", paper: "a4", sent: null },
+  incident_report: { printedAs: "incident_report", paper: "a4", sent: "by_hand" },
 } as const satisfies Record<string, StoreDocument>;
 
 type StoreDocuments = typeof STORE_DOCUMENTS;

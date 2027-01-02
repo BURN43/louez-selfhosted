@@ -6,6 +6,7 @@ import { useStore } from "@tanstack/react-form";
 import { useTranslations } from "next-intl";
 
 import {
+  Button,
   Label,
   Select,
   SelectContent,
@@ -20,6 +21,7 @@ import { ExternalLinkIcon, ClockIcon } from "@louez/ui/icons";
 import { AddressInput } from "@/components/ui/address-input";
 import { getFieldError } from "@/hooks/form/form-context";
 import { withForm } from "@/hooks/form/form";
+import { isGermanStore } from "@/lib/utils/util.german-store";
 
 import { ContactPresetFields } from "../fields/contact-preset-fields";
 import { SocialLinksFields } from "../fields/social-links-fields";
@@ -45,7 +47,8 @@ const PHONE_FIELD_OPTIONS = ["hidden", "optional", "required"] as const;
 export const ContactSection = withForm({
   ...onlineStoreFormOptions,
   props: onlineStoreSectionProps<OnlineStoreSectionProps>(),
-  render: ({ form }) => {
+  render: ({ form, store }) => {
+    const tCompany = useTranslations("dashboard.settings.companyIdentity");
     const t = useTranslations("dashboard.onlineStore.contact");
     const tStore = useTranslations("dashboard.settings.storeSettings");
     const tContact = useTranslations("dashboard.settings.contactSettings");
@@ -70,52 +73,72 @@ export const ContactSection = withForm({
     return (
       <>
         <PanelGroup title={t("details.title")}>
-          <form.AppField name="contact.email">
-            {(field) => (
-              <field.Input
-                label={tStore("email")}
-                type="email"
-                inputMode="email"
-                placeholder="contact@example.com"
-              />
-            )}
-          </form.AppField>
-          <form.AppField name="contact.phone">
-            {(field) => (
-              <field.Input
-                label={tStore("phone")}
-                type="tel"
-                inputMode="tel"
-                placeholder="01 23 45 67 89"
-              />
-            )}
-          </form.AppField>
+          {isGermanStore(store.settings) ? (
+            <div className="grid gap-m text-body-m">
+              {[store.email, store.phone, store.address].filter(Boolean).map((line) => (
+                <p key={line} className="min-w-0 break-words">
+                  {line}
+                </p>
+              ))}
+              <Button
+                variant="outline"
+                touch
+                className="w-fit"
+                render={<Link href="/dashboard/settings/company" />}
+              >
+                {tCompany("edit")}
+              </Button>
+            </div>
+          ) : (
+            <>
+              <form.AppField name="contact.email">
+                {(field) => (
+                  <field.Input
+                    label={tStore("email")}
+                    type="email"
+                    inputMode="email"
+                    placeholder="contact@example.com"
+                  />
+                )}
+              </form.AppField>
+              <form.AppField name="contact.phone">
+                {(field) => (
+                  <field.Input
+                    label={tStore("phone")}
+                    type="tel"
+                    inputMode="tel"
+                    placeholder="01 23 45 67 89"
+                  />
+                )}
+              </form.AppField>
 
-          <form.Field name="contact.address">
-            {(field) => (
-              <div className="grid min-w-0 gap-m">
-                <Label htmlFor={field.name} helper={tStore("addressDescription")}>
-                  {tStore("address")}
-                </Label>
-                <AddressInput
-                  id={field.name}
-                  value={field.state.value}
-                  latitude={latitude}
-                  longitude={longitude}
-                  onChange={(address, lat, lng, displayAddress) => {
-                    field.handleChange(displayAddress || address);
-                    form.setFieldValue("contact.latitude", lat);
-                    form.setFieldValue("contact.longitude", lng);
-                  }}
-                  placeholder={tStore("addressPlaceholder")}
-                  ariaInvalid={field.state.meta.errors.length > 0}
-                />
-                {field.state.meta.errors.length > 0 ? (
-                  <FieldError>{getFieldError(field.state.meta.errors[0])}</FieldError>
-                ) : null}
-              </div>
-            )}
-          </form.Field>
+              <form.Field name="contact.address">
+                {(field) => (
+                  <div className="grid min-w-0 gap-m">
+                    <Label htmlFor={field.name} helper={tStore("addressDescription")}>
+                      {tStore("address")}
+                    </Label>
+                    <AddressInput
+                      id={field.name}
+                      value={field.state.value}
+                      latitude={latitude}
+                      longitude={longitude}
+                      onChange={(address, lat, lng, displayAddress) => {
+                        field.handleChange(displayAddress || address);
+                        form.setFieldValue("contact.latitude", lat);
+                        form.setFieldValue("contact.longitude", lng);
+                      }}
+                      placeholder={tStore("addressPlaceholder")}
+                      ariaInvalid={field.state.meta.errors.length > 0}
+                    />
+                    {field.state.meta.errors.length > 0 ? (
+                      <FieldError>{getFieldError(field.state.meta.errors[0])}</FieldError>
+                    ) : null}
+                  </div>
+                )}
+              </form.Field>
+            </>
+          )}
 
           <form.Field name="contact.headerPhone">
             {(field) => (

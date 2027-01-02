@@ -12,3 +12,4 @@ export * from "./extra";
 
 export * from "./product-promotion";
 export * from "./asset";
+export * from "./rental-contract";

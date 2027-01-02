@@ -75,7 +75,7 @@ import { toReservationTotalsAmounts } from "@/lib/reservations/util.reservation-
 import { generateStoreMetadata } from "@/lib/seo";
 import { getStoreBySlug } from "@/lib/storefront/get-store-by-slug";
 import { germanDocumentType } from "@/lib/invoicing/german-document";
-import { isGermanStore } from "@/lib/invoicing/german-store";
+import { isGermanStore } from "@/lib/utils/util.german-store";
 import { getStorefrontUrl } from "@/lib/storefront-url";
 import { formatStoreDate, formatStoreDateRange } from "@/lib/utils/store-date";
 
@@ -152,7 +152,8 @@ export default async function ReservationDetailPage({
     getRequestFormatLocale(),
   ]);
 
-  const [reservation, germanStore, invoiceRows] = await Promise.all([
+  const germanStore = isGermanStore(store.settings);
+  const [reservation, invoiceRows] = await Promise.all([
     db.query.reservations.findFirst({
       where: and(
         eq(reservations.id, reservationId),
@@ -174,7 +175,6 @@ export default async function ReservationDetailPage({
         },
       },
     }),
-    isGermanStore(store.id, store.settings),
     db
       .select({
         id: invoices.id,

@@ -493,6 +493,7 @@
       "invoice": "Factuur",
       "credit_note": "Creditnota",
       "deposit_statement": "Borgafrekening",
+      "incident_report": "Schaderapport",
       "supplement": "Naberekening",
       "correction": "Factuurcorrectie",
       "cancellation": "Annuleringsfactuur"

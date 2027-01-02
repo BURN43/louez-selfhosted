@@ -12,4 +12,4 @@ Louez reminds you 30 and 7 days before a date runs out, on the home page, in the
 
 In Products > Units and labels, find a unit by its number, plate or shelf, and print labels with a QR code on an A4 sheet (24 labels of 70 × 37 mm) or on a 62 × 29 mm roll. Scanned by your team, the code opens the unit with its current and next reservation, its handover and its return. Anyone else sees a neutral page that says nothing about the unit or your store.
 
-Self-hosting: migration `0145` adds the product type and details, the unit fields, the number sequences and the sent reminders, and numbers the existing units. The image applies it at start-up.
+Self-hosting: migration `0146` adds the product type and details, the unit fields, the number sequences and the sent reminders, and numbers the existing units. The image applies it at start-up.

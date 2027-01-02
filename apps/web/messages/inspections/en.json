@@ -32,7 +32,26 @@
     "condition": "Condition",
     "photos": "Photos",
     "notes": "Notes",
-    "photoUnavailable": "Photo unavailable"
+    "photoUnavailable": "Photo unavailable",
+    "point": "Check",
+    "departure": "Pickup",
+    "return": "Return",
+    "cleanliness": "Cleanliness",
+    "clean": "clean",
+    "notClean": "not clean",
+    "yes": "yes",
+    "no": "no",
+    "presentAtHandover": "Already there at pickup",
+    "newDamage": "New damage",
+    "unsafe": "not roadworthy / not usable"
+  },
+  "settlement": {
+    "title": "Deposit",
+    "collected": "Deposit received",
+    "agreed": "Deposit agreed",
+    "refund": "Back to the customer",
+    "owed": "Still to be paid by the customer",
+    "proof": "The customer may show that there was no damage or less damage."
   },
   "signature": {
     "customerSignature": "Customer Signature",
@@ -40,7 +59,9 @@
     "ipAddress": "IP Address",
     "notSigned": "Not signed",
     "signer": "Signer",
-    "signedVersionMissing": "Signed version not kept: report reproduced from the current inspection."
+    "signedVersionMissing": "Signed version not kept: report reproduced from the current inspection.",
+    "staffSignature": "Landlord's signature",
+    "objection": "Customer's objections"
   },
   "footer": {
     "poweredBy": "Powered by Louez.io",

@@ -2892,7 +2892,8 @@
           "signedWith": "Signed {date} · {method}",
           "invoices": "Invoices and credit notes ({count})",
           "paidNothingInvoiced": "{amount} paid, nothing invoiced yet",
-          "open": "Open",
+          "show": "Show",
+          "hide": "Hide",
           "inspection": "Inspection",
           "inspectionDetail": "Departure {departure} · return {return}",
           "inspectionStarted": "started",
@@ -4007,7 +4008,16 @@
             "confirm": "Refund {amount} again"
           }
         },
-        "unpaidWarning": "There is still {formattedAmount} to collect on this reservation"
+        "unpaidWarning": "There is still {formattedAmount} to collect on this reservation",
+        "collect": {
+          "title": "Collect {amount}",
+          "description": "Two separate payments are recorded: the rental and the deposit.",
+          "total": "Together",
+          "method": "How does the customer pay?",
+          "received": "Received",
+          "separately": "Separately or in part",
+          "done": "Rental and deposit received"
+        }
       },
       "requestPaymentModal": {
         "title": "Request payment",
@@ -4283,6 +4293,119 @@
         "nothingToday": "Nothing today.",
         "nothingAhead": "Nothing from today on."
       },
+      "incident": {
+        "report": "Report a problem",
+        "back": "Back to the booking",
+        "what": "What happened?",
+        "titles": {
+          "theft": "Report a theft",
+          "loss": "Report a loss",
+          "defect": "Report a defect",
+          "accident": "Report an accident"
+        },
+        "kinds": {
+          "theft": "Theft",
+          "loss": "Loss",
+          "defect": "Defect",
+          "accident": "Accident or damage"
+        },
+        "kindHints": {
+          "theft": "The item was stolen",
+          "loss": "The item or a part of it is missing",
+          "defect": "Something does not work or is broken",
+          "accident": "Accident or damage while rented"
+        },
+        "item": "Which item?",
+        "pickItem": "Please choose an item",
+        "details": "Details",
+        "noticedDay": "Noticed on",
+        "day": "Happened on",
+        "time": "Time",
+        "pickTime": "Please enter the day and time",
+        "place": "Place",
+        "extent": "What is missing?",
+        "extents": {
+          "whole": "The whole item",
+          "part": "A part or an accessory"
+        },
+        "usability": "Can it still be used?",
+        "usabilities": {
+          "usable": "Yes",
+          "limited": "Only partly",
+          "unusable": "No"
+        },
+        "descriptions": {
+          "theft": "What is known?",
+          "loss": "What is known?",
+          "defect": "What does not work?",
+          "accident": "What happened?"
+        },
+        "describe": "Please describe it briefly",
+        "missing": "Some details are missing",
+        "othersInvolved": "Others involved",
+        "othersHint": "Name, phone, number plate, witnesses",
+        "police": "Police",
+        "policeReference": "Reference number",
+        "policeStation": "Police station",
+        "addLater": "You can add it later.",
+        "photos": "Photos",
+        "offer": "Item",
+        "block": "Block the item",
+        "blockUnit": "It can no longer be booked from now on",
+        "blockStock": "The stock goes down by 1 until you release it",
+        "laterBookings": "{count, plural, one {# later booking affected} other {# later bookings affected}}",
+        "rent": "Rent",
+        "rentDecisions": {
+          "ended": "No rent from then on",
+          "reduced": "Less rent",
+          "unchanged": "Rent stays",
+          "open": "Still open"
+        },
+        "rentReduction": "Amount back to the customer",
+        "rentNote": "Suggested from the contract. Nothing is paid out here.",
+        "rentBack": "{amount} back",
+        "deposit": "Deposit {amount}",
+        "depositTitle": "Deposit",
+        "depositDecisions": {
+          "held": "kept until settled",
+          "unchanged": "as agreed"
+        },
+        "depositHints": {
+          "held": "It is settled in the return report",
+          "unchanged": "Paid back at the return"
+        },
+        "save": "Save the problem",
+        "saved": "Problem saved",
+        "reported": {
+          "theft": "Theft reported",
+          "loss": "Loss reported",
+          "defect": "Defect reported",
+          "accident": "Accident or damage reported"
+        },
+        "stillMissing": "still missing",
+        "complete": "Add",
+        "change": "Change",
+        "blockedSince": "blocked since {date}",
+        "released": "released again",
+        "release": "Release",
+        "close": "Close",
+        "closedOn": "closed on {date}",
+        "stillBlocked": "item still blocked",
+        "reopen": "Reopen",
+        "reportTitle": "Report: {kind}",
+        "bookingNumber": "Booking no. {number}",
+        "createdOn": "Created on {date}",
+        "customer": "Customer",
+        "landlord": "Landlord",
+        "itemTitle": "Rented item",
+        "handedOver": "Handed over on {date}",
+        "stateAtPickup": "Condition at pickup",
+        "state": "Condition",
+        "rentAndDeposit": "Rent and deposit",
+        "toAdd": "to be added",
+        "reportNote": "These details are as of today. They are no admission of liability.",
+        "signHere": "Place, date, signature"
+      },
       "extraKm": {
         "title": "Extra kilometres",
         "terms": "Package: {km} km included, then {price} per km.",
@@ -4323,6 +4446,7 @@
           "invoice": "Invoice",
           "credit_note": "Credit note",
           "deposit_statement": "Deposit statement",
+          "incident_report": "Damage report",
           "supplement": "Later charge",
           "correction": "Invoice correction",
           "cancellation": "Cancellation invoice"
@@ -7060,8 +7184,12 @@
           "tally": {
             "ok": "{count, plural, one {# item OK} other {# items OK}}",
             "wear": "{count} with wear",
-            "damage": "{count} with damage"
-          }
+            "damage": "{count} with damage",
+            "open": "{count, plural, one {# point open} other {# points open}}",
+            "defects": "{count, plural, one {# defect} other {# defects}}",
+            "unsafe": "{count} not safe / not to be used"
+          },
+          "tickHint": "Tick what is in order."
         },
         "conditions": {
           "excellent": "Excellent",
@@ -7092,7 +7220,11 @@
           "name": "Signatory name",
           "skip": "Skip",
           "skipDescription": "The inspection will be saved without signature",
-          "signedAt": "Signed on {date}"
+          "signedAt": "Signed on {date}",
+          "staffTitle": "Your signature",
+          "staffHint": "The customer signs after you.",
+          "staffPlaceholder": "Sign here",
+          "staffMissing": "Your signature is missing"
         },
         "summary": {
           "totalItems": "Equipment",
@@ -7161,7 +7293,153 @@
           "startInspection": "Start inspection"
         },
         "modeSectionDescription": "What happens when you confirm a customer has picked up or returned the equipment.",
-        "contentSection": "Photos, signature and report"
+        "contentSection": "Photos, signature and report",
+        "points": {
+          "clean": "Clean",
+          "required": "Please fill in",
+          "atPickup": "At pickup: {value}",
+          "missing": "{count, plural, one {# check is still open} other {# checks are still open}}",
+          "yes": "yes",
+          "lastReading": "Last reading: {value}",
+          "belowLast": "Lower than the last reading. Please check.",
+          "asDefect": "Note “{name}” as a defect",
+          "allInOrder": "All in order",
+          "open": {
+            "title": "Not everything is ticked",
+            "description": "The report will then say:",
+            "no": "no",
+            "empty": "not filled in",
+            "back": "Back",
+            "finish": "Finish as it is"
+          }
+        },
+        "deposit": {
+          "title": "Settle the deposit",
+          "description": "The customer sees reasons and amounts in the report.",
+          "collected": "Deposit received",
+          "agreed": "Deposit agreed, not recorded as paid yet",
+          "cleaning": "Cleaning",
+          "fromContract": "From the contract",
+          "estimate": "Estimated cost",
+          "reason": "Reason",
+          "amountOf": "Amount for {reason}",
+          "add": "Another deduction",
+          "refund": "Back to {name}",
+          "owed": "{name} still pays",
+          "noPayment": "Nothing is paid out here. Record the refund in the booking.",
+          "late": "Late return",
+          "lateDays": "{count, plural, one {# day begun} other {# days begun}} under the contract. Tick it if you charge it.",
+          "isDamage": "This is damage (no VAT)"
+        },
+        "checklist": {
+          "title": "A checklist of its own for each kind of item",
+          "description": "What you check at pickup and return. A trailer needs other points than an excavator.",
+          "scope": "Applies to",
+          "allItems": "All items",
+          "empty": "No checklist yet. Create one from a template.",
+          "add": "Add a check",
+          "newPoint": "New check",
+          "editPoint": "Edit check",
+          "name": "What should be checked?",
+          "type": "Type",
+          "unit": "Unit",
+          "unitPlaceholder": "e.g. pcs, hrs, km",
+          "when": "When",
+          "isRequired": "Must be filled in",
+          "required": "Required",
+          "types": {
+            "checkbox": "Tick",
+            "number": "Number",
+            "text": "Text"
+          },
+          "sides": {
+            "both": "Pickup and return",
+            "departure": "pickup only",
+            "return": "return only"
+          },
+          "sidesShort": {
+            "both": "Both",
+            "departure": "Pickup",
+            "return": "Return"
+          },
+          "templates": {
+            "trailer": "Trailer",
+            "excavator": "Excavator / construction machine",
+            "plate": "Plate compactor",
+            "cutter": "Concrete cutter / cut-off saw",
+            "vehicle": "Vehicle",
+            "blank": "Blank"
+          },
+          "points": {
+            "pieces": "pcs",
+            "spareWheel": "Spare wheel",
+            "registration": "Vehicle registration",
+            "licence": "Driving licence seen",
+            "hours": "Operating hours",
+            "keys": "Keys",
+            "fuel": "Tank full",
+            "lights": "Lights work",
+            "tires": "Tyres in order",
+            "coupling": "Coupling and safety cable in order",
+            "jockeyWheel": "Jockey wheel in order",
+            "tarp": "Tarpaulin and body undamaged",
+            "lock": "Lock and keys included",
+            "fuelLevel": "Fuel level",
+            "leaks": "No oil or hydraulic leaks",
+            "tracks": "Tracks or tyres in order",
+            "attachments": "Buckets and attachments",
+            "manual": "Manual included",
+            "instruction": "Instruction given",
+            "oil": "Oil level in order",
+            "starts": "Starts and runs",
+            "plateIntact": "Plate and handle undamaged",
+            "mat": "Rubber mat included",
+            "blade": "Blade without cracks",
+            "guard": "Guard secure",
+            "water": "Water connection tight",
+            "tools": "Blade-changing tool included",
+            "odometer": "Odometer",
+            "bodywork": "Body and windows undamaged",
+            "safetyKit": "Warning triangle, vest, first-aid kit included"
+          },
+          "create": "Create checklist",
+          "edit": "Edit checklist",
+          "pickTemplate": "Choose a template. You can change every point afterwards.",
+          "listName": "Checklist name",
+          "someItems": "Certain items",
+          "allHint": "These points are added for every item.",
+          "scopeHint": "Categories or single products. A product’s own list comes first.",
+          "replaces": "There is a checklist for this already. This one replaces it.",
+          "pointCount": "{count, plural, one {# point} other {# points}}",
+          "moveUp": "Move “{name}” up",
+          "moveDown": "Move “{name}” down",
+          "confirmDelete": "Delete for good",
+          "addPoint": "Add",
+          "applyPoint": "Apply"
+        },
+        "defects": {
+          "existing": "Existing defects",
+          "atPickup": "Already there at pickup",
+          "newDamage": "New damage",
+          "add": "Add a defect",
+          "addDamage": "Add new damage",
+          "none": "None noted.",
+          "hint": "Listed on every pickup report until you tap “Fixed”.",
+          "onProduct": "The units of this item are not tracked one by one: the defect counts for the whole item.",
+          "what": "What is it?",
+          "placeholder": "For example: scratch on the left side",
+          "photo": "Photo (optional)",
+          "openPhoto": "Open the photo: {name}",
+          "unsafe": "Not roadworthy / not usable",
+          "unsafeHint": "Fix the defect or block the item before it goes out.",
+          "fixed": "Fixed",
+          "newHint": "Saved as a defect of the item once the return is completed.",
+          "block": "Block the item",
+          "blocked": "Item blocked",
+          "blockedHint": "Assign another unit to the reservation.",
+          "handOver": "Hand over anyway",
+          "pointNotOk": "{name}: no"
+        }
       },
       "payments": {
         "title": "Payments",
@@ -8458,6 +8736,150 @@
         "daysHelp": "Calendar days after the rental is marked returned, from 1 to {max}. A card hold that was never captured isn't counted: it's released, not returned.",
         "offHelp": "Off by default. Turning it off hides the follow-up and its alerts; no payment or history is deleted."
       },
+      "companyIdentity": {
+        "title": "Company",
+        "description": "Enter these details only here. The contract, handover report, legal notice and shop use them.",
+        "edit": "Open company",
+        "missing": "{count, plural, one {# detail is missing} other {# details are missing}}",
+        "missingNames": {
+          "legalName": "Company name",
+          "legalForm": "Legal form",
+          "ownerName": "Owner or managing director",
+          "address": "Address",
+          "phone": "Phone",
+          "email": "Email",
+          "taxNumber": "Tax number"
+        },
+        "missingHints": {
+          "legalName": "Missing. Shown in the contract and the legal notice.",
+          "legalForm": "Missing. Shown in the contract and the legal notice.",
+          "ownerName": "Missing. For a GmbH or UG: the managing director.",
+          "address": "Missing. Street, postal code and city are shown in the contract and the legal notice.",
+          "phone": "Missing. Shown in the contract and the legal notice.",
+          "email": "Missing. Shown in the contract and the legal notice.",
+          "taxNumber": "Missing. Invoices need this or the VAT number."
+        },
+        "name": {
+          "title": "Name",
+          "legalName": "Company name",
+          "legalForm": "Legal form",
+          "choose": "Please choose",
+          "owner": "Owner",
+          "ownerHint": "For a GmbH or UG: the managing director"
+        },
+        "address": {
+          "title": "Address",
+          "street": "Street and number",
+          "postalCode": "Postal code",
+          "city": "City",
+          "pickupHere": "Customers pick up here",
+          "pickupHereHint": "Off: a separate pickup address",
+          "pickup": "Pickup address"
+        },
+        "contact": {
+          "title": "Contact",
+          "phone": "Phone",
+          "email": "Email"
+        },
+        "tax": {
+          "title": "Tax",
+          "smallBusiness": "Small business (§ 19 UStG)",
+          "smallBusinessHint": "On: prices without VAT, with a note in the contract. You change the rate under “Taxes”.",
+          "taxNumber": "Tax number",
+          "vatNumber": "VAT number (if you have one)"
+        },
+        "register": {
+          "title": "Commercial register",
+          "description": "Only if the company is registered",
+          "court": "Register court",
+          "number": "Register number"
+        },
+        "usedIn": {
+          "title": "Where the details appear",
+          "contract": "Rental contract",
+          "inspection": "Handover and return report",
+          "legalNotice": "Legal notice",
+          "missing": "Missing: {fields}",
+          "done": "Complete"
+        },
+        "region": {
+          "title": "Country, time zone and currency"
+        }
+      },
+      "rentalContract": {
+        "title": "Rental contract",
+        "description": "The terms in your rental contract and in the shop",
+        "edit": "Open rental contract",
+        "shopNote": "These terms come from your rental contract. You change them only there.",
+        "companyMissing": "The contract needs more company details",
+        "activeNote": "Changes apply to new bookings. Existing contracts stay as they are.",
+        "inactiveNote": "Your contracts do not use these texts yet. Check them, then turn them on.",
+        "legalReview": "The texts are a draft. Have a lawyer check them before you use them.",
+        "activate": "Turn texts on",
+        "preview": "Preview",
+        "notSet": "Not set yet",
+        "missingValue": "Missing: {name}. This paragraph is not printed.",
+        "unknownName": "Unknown value {name}",
+        "printSection": "Print “{title}”",
+        "resetAll": "Reset all texts to the default",
+        "units": {
+          "years": "years",
+          "hoursBefore": "hrs before",
+          "dailyPrices": "daily price"
+        },
+        "values": {
+          "title": "Values",
+          "description": "Filled into the texts automatically.",
+          "cleaningFee": "Cleaning",
+          "minimumAge": "Minimum age",
+          "lateReturnDays": "Late return, per started day",
+          "freeCancellationHours": "Free cancellation until",
+          "lateCancellationDays": "Charge after that",
+          "ownExpenses": "Customer may spend on a breakdown up to",
+          "excess": "Excess per damage",
+          "abroad": "Trips abroad",
+          "shared": "The cancellation deadline also applies in the booking rules.",
+          "insuranceScope": "What is insured?"
+        },
+        "abroad": {
+          "forbidden": "Not allowed",
+          "on_request": "On request",
+          "allowed": "Allowed"
+        },
+        "sections": {
+          "title": "Sections",
+          "description": "Tap to edit. The switch takes a section out of the contract."
+        },
+        "additions": {
+          "title": "Additions by category",
+          "description": "Only in the contract when such an item is rented.",
+          "onlyFor": "Only for category {category}",
+          "noCategory": "Choose a category, or the addition is not printed"
+        },
+        "editor": {
+          "title": "Edit section",
+          "heading": "Heading",
+          "text": "Text",
+          "textHint": "Leave an empty line for a new paragraph. Start a line with “- ” for a list.",
+          "category": "Category",
+          "chooseCategory": "Choose a category",
+          "categoryHint": "The addition is only in the contract when an item of this category is rented.",
+          "unknown": "The contract does not know these values: {names}. They are printed as written.",
+          "insert": "Insert a value",
+          "reset": "Reset",
+          "apply": "Apply"
+        },
+        "insured": "Items are insured",
+        "insuranceScopePlaceholder": "e.g. theft and fire",
+        "insurance": {
+          "open": "Not stated yet",
+          "openHint": "The contract says nothing about insurance. You can add it here at any time.",
+          "no": "No",
+          "noHint": "The contract says that damage to the item is not insured through you.",
+          "yes": "Yes",
+          "yesHint": "The contract says that the landlord has an insurance. It promises nothing more."
+        }
+      },
       "extras": {
         "title": "Extras",
         "description": "What customers can add to a rental: kilometre packages, insurance, a second driver, straps.",
@@ -8507,7 +8929,9 @@
           "driver": "Additional driver",
           "straps": "Lashing straps",
           "blank": "Own extra"
-        }
+        },
+        "insuranceOpen": "The insurance template appears once the rental contract says whether your items are insured.",
+        "insuranceOpenLink": "State it in the rental contract"
       },
       "emailDelivery": {
         "title": "Email delivery",
@@ -9712,7 +10136,8 @@
       "title": {
         "contract": "Have the contract signed",
         "departure_inspection": "Have the departure report signed",
-        "return_inspection": "Have the return report signed"
+        "return_inspection": "Have the return report signed",
+        "contract_and_report": "Have the contract and the departure report signed"
       },
       "helpLabel": "How it works",
       "help": "Best: the customer scans the QR code with their phone, or you open the link on a tablet that isn't signed in. You can also open it on this device and hand it over: the page shows only this document, never your session. The link works once and expires after 15 minutes.",
@@ -9879,12 +10304,17 @@
         "useDeposit": "Take it from the deposit (still held: {amount})",
         "incomplete": "Fill in the description, quantity and price of every line.",
         "success": "Later charge {number} issued",
-        "error": "The later charge could not be created."
+        "error": "The later charge could not be created.",
+        "fromReport": "Taken from the return report. What you remove is not charged."
       },
       "deposit": {
         "title": "Deposit statement",
         "open": "Still to return: {amount}",
         "settled": "Fully settled"
+      },
+      "unbilled": {
+        "title": "Not yet invoiced from the return report: {amount}",
+        "invoiceFirst": "Create the invoice first"
       }
     }
   },
@@ -11413,7 +11843,11 @@
         "email": "Email",
         "phone": "Phone",
         "address": "Address",
-        "metaDescription": "Legal notice for {name}: site publisher, host and contact details."
+        "metaDescription": "Legal notice for {name}: site publisher, host and contact details.",
+        "owner": "Owner",
+        "representedBy": "Represented by",
+        "register": "Register",
+        "vatNumber": "VAT identification number"
       },
       "hosting": {
         "title": "Hosting",
@@ -12051,7 +12485,11 @@
     "parties": {
       "landlord": "Landlord",
       "customer": "Customer",
-      "contact": "Contact"
+      "contact": "Contact",
+      "owner": "Owner: {name}",
+      "representedBy": "Represented by {name}",
+      "vatNumber": "VAT number: {number}",
+      "taxNumber": "Tax number: {number}"
     },
     "period": {
       "start": "Start",
@@ -12067,7 +12505,11 @@
       "unitPrice": "Unit Price",
       "total": "Total",
       "unitIdentifiers": "Identifiers: {identifiers}",
-      "insured": "Covered by breakage/theft coverage"
+      "insured": "Covered by breakage/theft coverage",
+      "assetNumber": "Item number",
+      "mileageIncluded": "{km} km included",
+      "mileageExtra": "each further km {price}",
+      "mileageUnlimited": "Unlimited kilometres"
     },
     "totals": {
       "subtotalHT": "Subtotal (excl. VAT)",
@@ -12084,7 +12526,8 @@
       "includedHT": "of which excl. VAT",
       "includedTax": "of which VAT ({rate}%)",
       "includedTaxNoRate": "of which VAT",
-      "deposit": "Deposit"
+      "deposit": "Deposit",
+      "smallBusiness": "No VAT is charged under § 19 of the German VAT Act (UStG)."
     },
     "paymentTypes": {
       "rental": "Rental",
@@ -12123,7 +12566,8 @@
       "onLink": "Signed electronically",
       "signerLabel": "Signer:",
       "signedOnLabel": "Signed on:",
-      "validatedOnLabel": "Validated on:"
+      "validatedOnLabel": "Validated on:",
+      "termsIntro": "Landlord and customer conclude this contract on the following rental terms."
     },
     "conditions": {
       "condition1": "The equipment is rented in good working order",
@@ -12133,15 +12577,14 @@
     },
     "legal": {
       "text1": "This document serves as a rental contract and invoice. It attests to the agreement between the parties for the rental of the equipment described above under the conditions mentioned.",
-      "text2": "In case of late payment, late payment penalties at the legal rate in force will be applied. Fixed compensation for recovery costs: 40 euros.",
-      "companyInfo": "{name} - SIRET {siret}",
-      "tvaApplicable": "VAT {tva}",
-      "tvaNotApplicable": "VAT not applicable, art. 293 B of the CGI"
+      "text2": "In case of late payment, late payment penalties at the legal rate in force will be applied. Fixed compensation for recovery costs: 40 euros."
     },
     "footer": {
       "poweredBy": "Powered by Louez.io",
-      "generatedOn": "Document generated on {date}"
-    }
+      "generatedOn": "Document generated on {date}",
+      "page": "Page {page} of {total}"
+    },
+    "previewWatermark": "SAMPLE"
   },
   "validation": {
     "required": "This field is required",
@@ -12348,6 +12791,7 @@
     "invalidAmount": "Invalid amount",
     "amountExceedsDeposit": "Amount exceeds collected deposit",
     "amountExceedsDue": "The amount is more than what is still due",
+    "amountsChanged": "The amount due has changed. Please check it again.",
     "paymentNotFound": "This payment no longer exists. Reload the page.",
     "amountTooPrecise": "This amount has more decimals than its currency allows.",
     "currencyNotSupportedForPayments": "Payments in this currency cannot be recorded: Louez does not count three-decimal currencies.",
@@ -13168,7 +13612,8 @@
     "documents": {
       "contract": "Rental contract",
       "departure_inspection": "Departure inspection report",
-      "return_inspection": "Return inspection report"
+      "return_inspection": "Return inspection report",
+      "contract_and_report": "Rental contract and departure report"
     },
     "reservation": "Booking #{number}",
     "helpLabel": "Help",
@@ -13197,7 +13642,8 @@
     "clear": "Clear",
     "accept": {
       "contract": "I have read the contract and the rental terms, and I accept them.",
-      "inspection": "I confirm the condition described in this report."
+      "inspection": "I confirm the condition described in this report.",
+      "contract_and_report": "I have read the rental contract with its terms, and I accept it. I confirm the condition described in the departure report."
     },
     "submit": "Sign",
     "failed": "The signature could not be saved. Please try again.",
@@ -13220,7 +13666,18 @@
     "unavailable": {
       "title": "Document unavailable",
       "description": "It cannot be shown right now. Ask the store for a new link."
-    }
+    },
+    "notClean": "not clean",
+    "refund": "Back to you",
+    "owed": "Still to pay",
+    "objection": {
+      "label": "I do not agree with an entry.",
+      "reason": "What is wrong?"
+    },
+    "presentAtHandover": "Already there at pickup",
+    "newDamage": "New damage",
+    "unsafe": "not roadworthy / not usable",
+    "bothHint": "Your signature covers both documents."
   },
   "partnerSpace": {
     "metaTitle": "Partner space",

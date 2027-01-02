@@ -10,14 +10,19 @@ import { eq } from "drizzle-orm";
 
 import { snapshotFingerprint } from "@/lib/signing/document-snapshot";
 
+import { getUnitLabels } from "./contract-i18n";
 import { readStoreLogoForPdf, readStoredImageForPdf } from "./image-utils";
+import { GermanInspectionDocument } from "./german-inspection";
 import { readInspectionContent, type InspectionContent } from "./inspection-content";
+import { readLetterhead, readLetterRecipient } from "./letterhead";
 import { getInspectionTranslations } from "./inspection-i18n";
 import {
   INSPECTION_REPORT_PHOTOS_PER_ITEM,
   InspectionReportDocument,
   SupportedLocale,
+  type InspectionReportProps,
 } from "./inspection-report";
+import { unitFactsLine } from "./util.contract-line-facts";
 import { storedPdfBuffer } from "./util.stored-pdf";
 
 /**
@@ -39,6 +44,8 @@ interface InspectionSignatureFacts {
   image: string;
   /** The name the customer signed under; none for a report signed before signing links. */
   signerName: string | null;
+  /** What the customer wrote they do not agree with. */
+  objection?: string | null;
   /**
    * Recorded before Louez kept signed PDFs: the report printed from the
    * inspection as it stands is marked as not the copy the customer signed.
@@ -84,6 +91,7 @@ async function renderInspectionPdf(
   // Each item's photos in their order, of which only the shown ones are read
   // from storage, by key: one item after the other, so at most one item's
   // photos load at once.
+  const unitLabels = getUnitLabels(locale);
   const items = [];
   for (const item of content.items) {
     const shownPhotos = await Promise.all(
@@ -93,40 +101,58 @@ async function renderInspectionPdf(
         return { src, caption: photo.caption };
       }),
     );
+    // A defect's photo is always shown: it is what the customer does not answer for.
+    for (const { id, photo, description } of item.defects) {
+      if (!photo) continue;
+      const src = await readStoredImageForPdf(photo.key, `${store.id}/inspections`, "photo");
+      if (!src && toSign) throw new ReportPhotoUnreadable(id);
+      shownPhotos.push({ src, caption: description });
+    }
     items.push({
-      productName: item.productName,
-      condition: item.condition,
-      notes: item.notes,
+      ...item,
+      unitLine: unitFactsLine(item.unit, unitLabels),
       photos: shownPhotos,
-      photoCount: item.photos.length,
+      photoCount: item.photos.length + item.defects.filter(({ photo }) => photo).length,
     });
   }
 
+  const report: InspectionReportProps = {
+    inspection: {
+      ...content.inspection,
+      status: signature ? "signed" : content.inspection.status,
+      signedAt: signature?.signedAt ?? null,
+      signatureIp: signature?.signatureIp ?? null,
+      customerSignature: signature?.image ?? null,
+      signerName: signature?.signerName ?? null,
+      objection: signature?.objection ?? null,
+      departureAt: content.departureAt,
+      settlement: content.settlement,
+      staff: content.staff,
+      signedVersionMissing: signature?.signedVersionMissing ?? false,
+      items,
+    },
+    store: {
+      name: store.name,
+      logoUrl: await readStoreLogoForPdf(store),
+      address: store.address,
+      phone: store.phone,
+      email: store.email,
+      primaryColor: store.primaryColor,
+    },
+    document: { number: content.number, generatedAt: signature?.signedAt ?? new Date() },
+    locale,
+    translations: getInspectionTranslations(locale),
+    currency: content.currency,
+    timezone: content.timezone ?? undefined,
+  };
   return renderToBuffer(
-    InspectionReportDocument({
-      inspection: {
-        ...content.inspection,
-        status: signature ? "signed" : content.inspection.status,
-        signedAt: signature?.signedAt ?? null,
-        signatureIp: signature?.signatureIp ?? null,
-        customerSignature: signature?.image ?? null,
-        signerName: signature?.signerName ?? null,
-        signedVersionMissing: signature?.signedVersionMissing ?? false,
-        items,
-      },
-      store: {
-        name: store.name,
-        logoUrl: await readStoreLogoForPdf(store),
-        address: store.address,
-        phone: store.phone,
-        email: store.email,
-        primaryColor: store.primaryColor,
-      },
-      document: { number: content.number, generatedAt: signature?.signedAt ?? new Date() },
-      locale,
-      translations: getInspectionTranslations(locale),
-      timezone: content.timezone ?? undefined,
-    }),
+    store.legalName
+      ? GermanInspectionDocument({
+          ...report,
+          letterhead: await readLetterhead(store.id, locale),
+          recipient: await readLetterRecipient(content.reservationId),
+        })
+      : InspectionReportDocument(report),
   );
 }
 
@@ -151,6 +177,7 @@ export async function getInspectionReportPdf(
       signedAt: true,
       signatureIp: true,
       customerSignature: true,
+      customerObjection: true,
     },
   });
   if (!inspection) return null;
@@ -173,6 +200,7 @@ export async function getInspectionReportPdf(
           signatureIp: inspection.signatureIp,
           image: inspection.customerSignature,
           signerName: null,
+          objection: inspection.customerObjection,
           signedVersionMissing: true,
         }
       : null;

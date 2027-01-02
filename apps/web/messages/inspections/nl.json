@@ -32,7 +32,26 @@
     "condition": "Staat",
     "photos": "Foto's",
     "notes": "Opmerkingen",
-    "photoUnavailable": "Foto niet beschikbaar"
+    "photoUnavailable": "Foto niet beschikbaar",
+    "point": "Controlepunt",
+    "departure": "Ophalen",
+    "return": "Terugbrengen",
+    "cleanliness": "Netheid",
+    "clean": "schoon",
+    "notClean": "niet schoon",
+    "yes": "ja",
+    "no": "nee",
+    "presentAtHandover": "Al aanwezig bij overdracht",
+    "newDamage": "Nieuwe schade",
+    "unsafe": "niet verkeersveilig / niet bruikbaar"
+  },
+  "settlement": {
+    "title": "Borg",
+    "collected": "Borg ontvangen",
+    "agreed": "Borg afgesproken",
+    "refund": "Terug naar de klant",
+    "owed": "Nog te betalen door de klant",
+    "proof": "De klant mag aantonen dat er geen of minder schade is ontstaan."
   },
   "signature": {
     "customerSignature": "Handtekening van de klant",
@@ -40,7 +59,9 @@
     "ipAddress": "IP-adres",
     "notSigned": "Niet ondertekend",
     "signer": "Ondertekenaar",
-    "signedVersionMissing": "Ondertekende versie niet bewaard: rapport weergegeven op basis van de huidige inspectie."
+    "signedVersionMissing": "Ondertekende versie niet bewaard: rapport weergegeven op basis van de huidige inspectie.",
+    "staffSignature": "Handtekening van de verhuurder",
+    "objection": "Bezwaren van de klant"
   },
   "footer": {
     "poweredBy": "Gemaakt met Louez.io",

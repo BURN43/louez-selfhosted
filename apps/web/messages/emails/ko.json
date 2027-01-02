@@ -493,6 +493,7 @@
       "invoice": "청구서",
       "credit_note": "대변표",
       "deposit_statement": "보증금 정산",
+      "incident_report": "손상 보고서",
       "supplement": "추가 청구",
       "correction": "청구서 정정",
       "cancellation": "취소 청구서"

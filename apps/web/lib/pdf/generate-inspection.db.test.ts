@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { after, before, beforeEach, describe, test } from "node:test";
 
+import { eq } from "drizzle-orm";
 import sharp from "sharp";
 
 import { createTestDatabase, skipWithoutTestDatabase, type TestDatabase } from "@louez/db/testing";
@@ -159,6 +160,33 @@ describe("inspection report (database)", { skip: skipWithoutTestDatabase() }, ()
     );
     // The WebP photo as a JPEG, the JPEG, the PNG and the WebP logo as a PNG.
     assert.equal(embeddedImages(pdf), 4);
+  });
+
+  test("a report shows the photo of every defect, past the item's own four", async () => {
+    const photos = await Promise.all(
+      ["h", "i", "j", "k", "l"].map(async (name, displayOrder) => {
+        stored.set(`${PHOTOS}/${name}.png`, await image("png"));
+        return { key: `${PHOTOS}/${name}.png`, displayOrder };
+      }),
+    );
+    const key = `${PHOTOS}/scratch.png`;
+    stored.set(key, await image("png"));
+    const inspectionId = await inspection([photos]);
+    const scratch = {
+      id: "defect",
+      description: "Scratch",
+      isUnsafe: false,
+      photo: { key, url: `/files/${key}` },
+      isNew: false,
+    };
+    await louezDb.db
+      .update(louezDb.inspectionItems)
+      .set({ defects: [scratch] })
+      .where(eq(louezDb.inspectionItems.inspectionId, inspectionId));
+
+    const rendered = await report.getInspectionReportPdf(inspectionId, "en");
+    assert.ok(rendered);
+    assert.equal(embeddedImages(Buffer.from(rendered.buffer)), 5);
   });
 
   test("a report whose photos and logo cannot be read still renders", async () => {

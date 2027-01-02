@@ -27,6 +27,7 @@ import {
   reservationActivity,
   reservationCalendarEvents,
   reservationContractSignatures,
+  reservationIncidents,
   reservationItemDetails,
   reservationItemUnits,
   reservationItems,
@@ -241,6 +242,9 @@ async function deleteReservationRows(
 ) {
   const { itemIds, inspectionIds, inspectionItemIds, paymentIds } = ids;
 
+  await tx
+    .delete(reservationIncidents)
+    .where(eq(reservationIncidents.reservationId, reservationId));
   if (inspectionItemIds.length > 0) {
     await tx
       .delete(inspectionPhotos)

@@ -493,6 +493,7 @@
       "invoice": "Factura",
       "credit_note": "Factura rectificativa",
       "deposit_statement": "Liquidación de la fianza",
+      "incident_report": "Informe de daños",
       "supplement": "Cargo posterior",
       "correction": "Corrección de factura",
       "cancellation": "Factura de anulación"

@@ -44,6 +44,8 @@ const TOKEN = "Lk7hJ2mQ9xR4tV1nB8cZ0Abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGH
 const PATH = `/sign/${TOKEN}`;
 const LINK_HASH = "a".repeat(64);
 let documentHash = LINK_HASH;
+/** The contract signed with a handover report; none beside the contract itself. */
+let beside: { target: { type: "contract"; reservationId: string } } | null = null;
 
 mock.module("@louez/api/services/signing-links", {
   namedExports: {
@@ -56,6 +58,7 @@ mock.module("@louez/api/services/signing-links", {
       inspectionId: null,
       contentHash: LINK_HASH,
     }),
+    contractBesideReport: async () => beside,
     signingPath: (token: string) => `/sign/${token}`,
     signingTarget: () => ({ type: "contract", reservationId: "res_1" }),
   },
@@ -94,6 +97,7 @@ afterEach(() => {
   unmount?.();
   unmount = null;
   documentHash = LINK_HASH;
+  beside = null;
 });
 
 const pageAt = async (lang: string) => {
@@ -150,6 +154,18 @@ test("an active link's page speaks the customer's language, with the signing wor
   assert.ok(text().includes(de.signing.reservation.replace("{number}", "R-1042")));
   assert.equal(submitButton()?.textContent?.trim(), de.signing.submit);
   assert.ok(!text().includes(en.signing.submit), "nothing falls back to another language");
+});
+
+test("signed together, both documents are named, each with its PDF", async () => {
+  beside = { target: { type: "contract", reservationId: "res_1" } };
+  await renderPage("de");
+  assert.equal(document.querySelector("h1")?.textContent, de.signing.documents.contract_and_report);
+  assert.ok(text().includes(de.signing.bothHint));
+  assert.ok(text().includes(de.signing.accept.contract_and_report));
+  assert.deepEqual(
+    [...document.querySelectorAll('a[href*="/document"]')].map((link) => link.getAttribute("href")),
+    [`${PATH}/document?lang=de&document=contract`, `${PATH}/document?lang=de`],
+  );
 });
 
 test("the document and its signature read as one column, not as two cards", async () => {

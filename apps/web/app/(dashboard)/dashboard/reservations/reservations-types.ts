@@ -71,6 +71,8 @@ export interface Reservation {
   payments: Payment[];
   /** What settles the rental, read by the server in the reservation's currency (`getRentalPaid`). */
   rentalPaid: string;
+  /** What the return report keeps of the deposit; absent on demo rows. */
+  depositKept?: number;
   /** The reservation's currency, its amounts'. */
   currency: string;
   signedAt?: Date | string | null;

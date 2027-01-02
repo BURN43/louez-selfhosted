@@ -12,7 +12,7 @@ interface MobileReservationQuickActionsInput {
 
 /** The money the bar offers to record next, its amount prefilled. */
 export interface MobileReservationPaymentAction {
-  kind: "rental" | "deposit";
+  kind: "rental" | "deposit" | "both";
   amount: number;
 }
 
@@ -43,17 +43,19 @@ export const getMobileReservationQuickActions = ({
           : null;
 
   // Recording money belongs to the rental lifecycle, not to a request that
-  // has not been accepted yet. The counter's next box first: the rental, then
-  // (before the pickup) the deposit, then the status change alone.
+  // has not been accepted yet. Before the pickup, the rental and the deposit in
+  // one go, or the one of them still open; then the status change alone.
   const canRecord =
     (statusAction === "pickup" || statusAction === "return") && !hasOnlinePaymentPending;
   const paymentAction: MobileReservationPaymentAction | null = !canRecord
     ? null
-    : rentalRemaining > 0
-      ? { kind: "rental", amount: rentalRemaining }
-      : statusAction === "pickup" && depositRemaining > 0
-        ? { kind: "deposit", amount: depositRemaining }
-        : null;
+    : statusAction === "pickup" && rentalRemaining > 0 && depositRemaining > 0
+      ? { kind: "both", amount: Math.round((rentalRemaining + depositRemaining) * 100) / 100 }
+      : rentalRemaining > 0
+        ? { kind: "rental", amount: rentalRemaining }
+        : statusAction === "pickup" && depositRemaining > 0
+          ? { kind: "deposit", amount: depositRemaining }
+          : null;
 
   const showPaymentAction = paymentAction !== null;
 

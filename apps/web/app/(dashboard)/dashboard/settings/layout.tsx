@@ -8,6 +8,7 @@ import { legacyBillingApplies } from "@/lib/billing/policy";
 import { isElectronicInvoicingShown } from "@/lib/invoicing/feature";
 import { isCurrentUserPlatformAdmin } from "@/lib/platform-admin";
 import { getCurrentStore } from "@/lib/store-context";
+import { isGermanStore } from "@/lib/utils/util.german-store";
 
 import { getUnfinishedSettingsSetups } from "./unfinished-setups";
 
@@ -39,6 +40,7 @@ export default async function SettingsLayout({ children }: { children: React.Rea
           legacyBillingEnabled={legacyBillingEnabled}
           billingPagesEnabled={billingAccess !== null}
           electronicInvoicingEnabled={electronicInvoicingEnabled}
+          rentalContractEnabled={isGermanStore(store?.settings)}
           unfinishedSetups={unfinishedSetups}
         />
       }

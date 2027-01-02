@@ -216,6 +216,8 @@ interface UnifiedPaymentSectionProps {
   currency?: string;
   // Deposit authorization props
   depositStatus: DepositStatus | null;
+  /** What the return report keeps from the deposit, recorded as a damage or not yet. */
+  depositKept?: number;
   depositAuthorizationExpiresAt: Date | null;
   stripePaymentMethodId: string | null;
   // Request payment props
@@ -322,6 +324,7 @@ export function UnifiedPaymentSection({
   status,
   currency = "EUR",
   depositStatus: depositStatusProp,
+  depositKept = 0,
   depositAuthorizationExpiresAt,
   stripePaymentMethodId,
   customer,
@@ -941,8 +944,10 @@ export function UnifiedPaymentSection({
     setRequestPaymentModalOpen(true);
   };
 
-  // The deposit held less the damages; once damages reach it, the field starts empty.
-  const suggestedReturnAmount = depositToReturn;
+  // The deposit held less the damages, or what the return report keeps when that is more;
+  // once they reach it, the field starts empty.
+  const deducted = Math.max(damagesPaid, depositKept);
+  const suggestedReturnAmount = Math.max(0, depositReturnable - deducted);
 
   const openDepositReturnModal = (amount = suggestedReturnAmount) => {
     setPaymentAmount(amount > 0 ? amountInput(amount) : "");
@@ -2059,10 +2064,10 @@ export function UnifiedPaymentSection({
                     <span>-{money(depositHeld.returned / 100)}</span>
                   </div>
                 )}
-                {damagesPaid > 0 && (
+                {deducted > 0 && (
                   <div className="flex justify-between text-destructive">
                     <span>{t("payment.damagesDeducted")}</span>
-                    <span>-{money(damagesPaid)}</span>
+                    <span>-{money(deducted)}</span>
                   </div>
                 )}
                 <div className="edge-t-s pt-m flex justify-between font-medium">

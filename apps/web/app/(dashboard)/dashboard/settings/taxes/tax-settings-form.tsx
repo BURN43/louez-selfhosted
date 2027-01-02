@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useStore } from "@tanstack/react-form";
 import { useMutation } from "@tanstack/react-query";
@@ -7,6 +8,7 @@ import { useState } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import { z } from "zod";
 import {
+  Button,
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
@@ -25,6 +27,7 @@ import { useAppForm } from "@/hooks/form/form";
 import { useUnsavedChanges } from "@/hooks/form/use-unsaved-changes";
 import { RootError } from "@/components/form/root-error";
 import { getFieldError } from "@/hooks/form/form-context";
+import { isGermanStore } from "@/lib/utils/util.german-store";
 
 const createTaxSettingsSchema = (
   t: (key: string, params?: Record<string, string | number | Date>) => string,
@@ -54,6 +57,7 @@ export function TaxSettingsForm({ store }: TaxSettingsFormProps) {
   const updateTaxes = useMutation(orpc.dashboard.settings.updateTaxes.mutationOptions());
   const tErrors = useTranslations("errors");
   const t = useTranslations("dashboard.settings.taxes");
+  const tCompany = useTranslations("dashboard.settings.companyIdentity");
   const tValidation = useTranslations("validation");
   const format = useFormatter();
   // The VAT rate as typed ("5,"), until the field is left.
@@ -244,16 +248,32 @@ export function TaxSettingsForm({ store }: TaxSettingsFormProps) {
 
         {isEnabled && (
           <SettingsSection title={t("documentsSection")}>
-            <form.AppField name="taxNumber">
-              {(field) => (
-                <SettingsRow
-                  label={t("taxNumber")}
-                  description={t("taxNumberDescription")}
-                  htmlFor={field.name}
-                  control={<field.Input placeholder={t("taxNumberPlaceholder")} />}
-                />
-              )}
-            </form.AppField>
+            {isGermanStore(store.settings) ? (
+              <SettingsRow
+                label={t("taxNumber")}
+                description={store.settings?.tax?.taxNumber || t("taxNumberDescription")}
+                control={
+                  <Button
+                    variant="outline"
+                    touch
+                    render={<Link href="/dashboard/settings/company" />}
+                  >
+                    {tCompany("edit")}
+                  </Button>
+                }
+              />
+            ) : (
+              <form.AppField name="taxNumber">
+                {(field) => (
+                  <SettingsRow
+                    label={t("taxNumber")}
+                    description={t("taxNumberDescription")}
+                    htmlFor={field.name}
+                    control={<field.Input placeholder={t("taxNumberPlaceholder")} />}
+                  />
+                )}
+              </form.AppField>
+            )}
 
             <form.AppField name="taxLabel">
               {(field) => (

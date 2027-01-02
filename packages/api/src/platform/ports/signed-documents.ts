@@ -17,7 +17,7 @@ export interface SignatureToPrint {
   method: ContractSignatureMethod;
   ip: string | null;
   /** The signature drawn on a device, with the name signed under; none for terms accepted online. */
-  drawn: { signerName: string; image: string } | null;
+  drawn: { signerName: string; image: string; objection?: string | null } | null;
 }
 
 /** A document's PDF, rendered with the signature it prints. */

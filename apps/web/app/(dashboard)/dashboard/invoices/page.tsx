@@ -14,7 +14,7 @@ import {
 import { HomeEmptyState } from "@/components/dashboard/home/home-empty-state";
 import { Pagination } from "@/components/ui/pagination";
 import { getGermanNumbering } from "@/lib/invoicing/german-numbering";
-import { isGermanStore } from "@/lib/invoicing/german-store";
+import { isGermanStore } from "@/lib/utils/util.german-store";
 import { getCurrentStore, hasPermission } from "@/lib/store-context";
 
 import { InvoiceNumberingDialog } from "./invoice-numbering-dialog";
@@ -30,7 +30,7 @@ const InvoicesPage = async ({ searchParams }: { searchParams: Promise<{ page?: s
   const store = await getCurrentStore();
   if (!store) redirect("/onboarding");
   // Elsewhere an invoice comes with its payment, and is read in its booking.
-  if (!(await isGermanStore(store.id, store.settings))) redirect("/dashboard/reservations");
+  if (!isGermanStore(store.settings)) redirect("/dashboard/reservations");
 
   const page = Math.max(1, Number.parseInt((await searchParams).page ?? "1", 10) || 1);
   const [t, list, problems, numbering] = await Promise.all([

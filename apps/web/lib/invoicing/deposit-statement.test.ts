@@ -23,6 +23,8 @@ const payment = (
     ...more,
   }) as DepositStatementPayment;
 
+const nothingReported = { day: "2027-01-14", deductions: [] };
+
 test("a deposit is accounted for: received, kept and why, given back", () => {
   const statement = buildDepositStatement(
     [
@@ -35,6 +37,7 @@ test("a deposit is accounted for: received, kept and why, given back", () => {
     ],
     "EUR",
     new Map([["k", { number: "RE-2", reason: "Kratzer" }]]),
+    nothingReported,
   );
   assert.deepEqual(
     statement.received.map((entry) => entry.cents),
@@ -63,6 +66,29 @@ test("damage paid beside a deposit given back was not kept from it", () => {
     ],
     "EUR",
     new Map(),
+    nothingReported,
   );
   assert.deepEqual([statement.kept, statement.openCents], [[], 0]);
+});
+
+test("what the return report keeps counts as kept before an invoice charges it, and only once", () => {
+  const deduction = { id: "r:0", label: "Reinigung", amount: "40.00", kind: "service" as const };
+  const read = (...more: DepositStatementPayment[]) => {
+    const { kept, openCents } = buildDepositStatement(
+      [payment("d", "deposit", "100.00"), ...more],
+      "EUR",
+      new Map(),
+      { day: "2027-01-14", deductions: [deduction] },
+    );
+    return [kept.map(({ cents, reason }) => [cents, reason]), openCents];
+  };
+  assert.deepEqual(read(), [[[4000, "Reinigung"]], 6000]);
+  // Part of it recorded by hand already.
+  assert.deepEqual(read(payment("k", "damage", "15.00", { notes: "Reinigung" })), [
+    [
+      [1500, "Reinigung"],
+      [2500, "Reinigung"],
+    ],
+    6000,
+  ]);
 });

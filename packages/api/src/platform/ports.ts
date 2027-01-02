@@ -854,6 +854,7 @@ export interface ApiEventStore {
 export type SettingsSection =
   | "storeInfo"
   | "company"
+  | "rentalContract"
   | "legal"
   | "reservationRules"
   | "reservationList"

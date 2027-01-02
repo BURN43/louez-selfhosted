@@ -51,6 +51,8 @@ export interface ReservationPageContextValue {
     method?: ManualPaymentMethod;
     amount?: number | null;
   }) => void;
+  /** Takes the rental and the deposit in one go; null unless both are due. */
+  collectBoth: { amount: number; open: () => void } | null;
   /** The payment link, open on its own choice. */
   requestPaymentLink: () => void;
   openLedger: (focus: PaymentLedgerFocus) => void;

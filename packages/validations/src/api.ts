@@ -1,3 +1,4 @@
+import { drawnSignatureSchema } from "./signature";
 import { productPromotionSchema } from "./product-promotion";
 import { supportedLocales } from "@louez/types";
 import { stripHtml } from "@louez/utils";
@@ -282,6 +283,16 @@ export const dashboardReservationRecordPaymentInputSchema = z.object({
     method: z.enum(["cash", "card", "transfer", "check", "other"]),
     paidAt: z.union([dateTimeOrDateSchema, z.date()]).optional(),
     notes: z.string().max(10000).optional(),
+  }),
+});
+
+export const dashboardReservationCollectRentalAndDepositInputSchema = z.object({
+  reservationId: z.string().length(21),
+  payload: z.object({
+    method: z.enum(["cash", "card", "transfer"]),
+    /** What the page showed as due: refused once it is no longer. */
+    rental: typedAmountSchema,
+    deposit: typedAmountSchema,
   }),
 });
 
@@ -870,51 +881,22 @@ export const reservationSignInputSchema = z.object({
   reservationId: z.string().length(21),
 });
 
-// About 1 MB: a drawn PNG weighs a few dozen kilobytes.
-const MAX_SIGNATURE_DATA_URL_LENGTH = 1_000_000;
-const SIGNATURE_DATA_URL_PREFIX = "data:image/png;base64,";
-// A signature pad is a few hundred pixels wide, times the screen's pixel ratio.
-const MAX_SIGNATURE_SIDE = 4096;
-const PNG_MAGIC = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
-
-/**
- * A real PNG, read from its header: the magic bytes, then the IHDR chunk with its width and
- * height. Only the first 24 bytes are decoded.
- */
-export const isSignaturePng = (dataUrl: string): boolean => {
-  if (!dataUrl.startsWith(SIGNATURE_DATA_URL_PREFIX)) return false;
-  const base64 = dataUrl.slice(SIGNATURE_DATA_URL_PREFIX.length);
-  if (base64.length < 100 || !/^[A-Za-z0-9+/]+={0,2}$/.test(base64)) return false;
-
-  let header: string;
-  try {
-    header = atob(base64.slice(0, 32));
-  } catch {
-    return false;
-  }
-  const byte = (index: number) => header.charCodeAt(index);
-  if (!PNG_MAGIC.every((value, index) => byte(index) === value)) return false;
-  if (header.slice(12, 16) !== "IHDR") return false;
-
-  const readUint32 = (offset: number) =>
-    ((byte(offset) << 24) |
-      (byte(offset + 1) << 16) |
-      (byte(offset + 2) << 8) |
-      byte(offset + 3)) >>>
-    0;
-  const width = readUint32(16);
-  const height = readUint32(20);
-  return width > 0 && height > 0 && width <= MAX_SIGNATURE_SIDE && height <= MAX_SIGNATURE_SIDE;
-};
-
 /**
  * The customer's signature on a signing link's page: their name, the signature they drew,
  * and the language they read the document in.
  */
 export const signingLinkSubmitSchema = z.object({
   signerName: z.string().trim().min(1).max(255),
-  signature: z.string().max(MAX_SIGNATURE_DATA_URL_LENGTH).refine(isSignaturePng),
+  signature: drawnSignatureSchema,
   locale: z.enum(supportedLocales),
+  /** What the customer does not agree with in an inspection report, printed on it. */
+  objection: z.string().trim().max(2000).nullable().optional(),
+  /** The fingerprint of the contract the page showed beside the report: signed with it. */
+  contractHash: z
+    .string()
+    .regex(/^[a-f0-9]{64}$/)
+    .nullable()
+    .optional(),
 });
 
 export type StorefrontAvailabilityInput = z.infer<typeof storefrontAvailabilityInputSchema>;

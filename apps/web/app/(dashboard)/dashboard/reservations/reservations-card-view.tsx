@@ -143,7 +143,10 @@ export function ReservationsCardView({
                   depositAmount={Number(reservation.depositAmount)}
                   depositCollected={depositTotals.collected}
                   depositReturned={depositTotals.returned}
-                  depositStillToReturn={getDepositStillToReturn(reservation.payments)}
+                  depositStillToReturn={getDepositStillToReturn(
+                    reservation.payments,
+                    reservation.depositKept,
+                  )}
                   depositAuthorized={hasLiveDepositAuthorization(reservation)}
                   status={paymentBadgeStatus}
                   currency={reservation.currency}

@@ -17,6 +17,7 @@ import { orpc } from "@/lib/orpc/react";
 
 import { usePrint } from "./printing/print-button";
 import { ShareDocuments, useDocumentLabel } from "./share-documents";
+import { emailOfFinished } from "./util.document-delivery";
 
 interface DocumentDeliveryProps {
   reservationId: string;
@@ -46,9 +47,7 @@ export const DocumentDelivery = ({ reservationId, types }: DocumentDeliveryProps
       finishedAt !== null && (!types || types.some((type) => key.startsWith(`${type}:`))),
   );
   if (documents.length === 0) return null;
-  const last = data.sent.find((email) =>
-    email.documents.some(({ key }) => documents.some((document) => document.key === key)),
-  );
+  const last = emailOfFinished(documents, data.sent);
 
   return (
     <div className="flex flex-col gap-l">

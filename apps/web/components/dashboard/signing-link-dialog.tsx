@@ -23,6 +23,7 @@ import {
 } from "@louez/ui";
 import { CopyField } from "@louez/ui/components/copy-field";
 import { cn } from "@louez/utils";
+import { documentsSignedWith } from "@louez/types";
 import { HelpCircleIcon, OpenInNewIcon } from "@louez/ui/icons";
 
 import {
@@ -34,6 +35,7 @@ import { apiErrorText } from "@/lib/orpc/errors";
 import { invalidateReservationAll } from "@/lib/orpc/invalidation";
 import { reservationsMutations, reservationsQueries } from "@/lib/queries/reservations.queries";
 
+import { DocumentDelivery } from "./document-delivery";
 import { useSigningLinkQrCode } from "./use-signing-link-qr-code";
 import { remainingOf } from "./util.signing-link-countdown";
 
@@ -53,7 +55,7 @@ interface SigningLinkDialogProps {
  * few minutes, as a QR code to scan, an address to copy, or the page opened on
  * this very device, signed in or not, to hand over. The link's page holds no
  * session of the store's; this dialog follows it until it is signed, revoked or
- * expired.
+ * expired. Once signed, it shows where the finished document went.
  */
 export const SigningLinkDialog = ({
   open,
@@ -63,6 +65,7 @@ export const SigningLinkDialog = ({
   onSigned,
 }: SigningLinkDialogProps) => {
   const t = useTranslations("dashboard.signingLink");
+  const tCommon = useTranslations("common");
   const tErrors = useTranslations("errors");
   const queryClient = useQueryClient();
   const [created, setCreated] = useState<CreateSigningLinkOutput | null>(null);
@@ -104,18 +107,18 @@ export const SigningLinkDialog = ({
   const now = useTickingNow(open && link?.status === "active");
   const status =
     link && link.status === "active" && link.expiresAt.getTime() <= now ? "expired" : link?.status;
+  const isSigned = status === "used";
   const qrCode = useSigningLinkQrCode(status === "active" ? (created?.url ?? null) : null);
 
-  // Signed: the reservation reads its new state, the dialog closes.
+  // Signed: the reservation reads its new state, and the dialog says where the
+  // document goes until the member closes it.
   const signedRef = useRef<string | null>(null);
   useEffect(() => {
     if (status !== "used" || !link || signedRef.current === link.id) return;
     signedRef.current = link.id;
-    toastManager.add({ title: t("signed"), type: "success" });
     void invalidateReservationAll(queryClient, reservationId);
     onSigned?.();
-    onOpenChange(false);
-  }, [status, link, onOpenChange, onSigned, queryClient, reservationId, t]);
+  }, [status, link, onSigned, queryClient, reservationId]);
 
   const revoke = () => {
     if (!link) return;
@@ -137,7 +140,11 @@ export const SigningLinkDialog = ({
       <DialogPopup className="max-w-sm">
         <DialogHeader>
           <div className="flex items-center gap-s">
-            <DialogTitle>{t(`title.${documentType}`)}</DialogTitle>
+            <DialogTitle>
+              {isSigned
+                ? t("signed")
+                : t(`title.${created?.includesContract ? "contract_and_report" : documentType}`)}
+            </DialogTitle>
             <Popover>
               <PopoverTrigger
                 render={<Button variant="ghost" size="icon-sm" aria-label={t("helpLabel")} />}
@@ -152,7 +159,12 @@ export const SigningLinkDialog = ({
         </DialogHeader>
 
         <DialogPanel>
-          {createMutation.isError ? (
+          {isSigned ? (
+            <DocumentDelivery
+              reservationId={reservationId}
+              types={documentsSignedWith(documentType)}
+            />
+          ) : createMutation.isError ? (
             <div className="space-y-l text-center">
               <p className="text-body-m text-muted-foreground">
                 {apiErrorText(createMutation.error, tErrors)}
@@ -208,6 +220,13 @@ export const SigningLinkDialog = ({
           )}
         </DialogPanel>
 
+        {isSigned ? (
+          <DialogFooter>
+            <Button touch onClick={() => onOpenChange(false)}>
+              {tCommon("done")}
+            </Button>
+          </DialogFooter>
+        ) : null}
         {status === "active" && created && (
           <DialogFooter>
             <Button variant="ghost" onClick={revoke} isPending={revokeMutation.isPending}>

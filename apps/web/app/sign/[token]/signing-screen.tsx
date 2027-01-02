@@ -2,7 +2,7 @@
 
 import { useMutation } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import type { SignedDocumentType } from "@louez/db/schema";
 import {
@@ -15,6 +15,7 @@ import {
   PopoverPopup,
   PopoverTrigger,
   Separator,
+  Textarea,
 } from "@louez/ui";
 import { FileTextIcon, HelpCircleIcon } from "@louez/ui/icons";
 
@@ -34,6 +35,8 @@ interface SigningScreenProps {
   locale: Locale;
   documentType: SignedDocumentType;
   summary: SigningSummary;
+  /** The contract signed in the same step, before the report it comes with. */
+  contract?: { summary: SigningSummary; hash: string } | null;
 }
 
 /**
@@ -41,29 +44,62 @@ interface SigningScreenProps {
  * writes their name, signs on the pad and confirms. Full screen on a phone or a
  * tablet, in portrait or landscape; the language is theirs to choose.
  */
-export const SigningScreen = ({ path, locale, documentType, summary }: SigningScreenProps) => {
+export const SigningScreen = ({
+  path,
+  locale,
+  documentType,
+  summary,
+  contract = null,
+}: SigningScreenProps) => {
   const t = useTranslations("signing");
   const [signerName, setSignerName] = useState(summary.customerName);
   const [signature, setSignature] = useState<string | null>(null);
   const [accepted, setAccepted] = useState(false);
+  // What the customer does not agree with in a report: null while they agree.
+  const [objection, setObjection] = useState<string | null>(null);
   const [outcome, setOutcome] = useState<SigningOutcome | null>(null);
+  // Tapped twice, the second would find the link used and say so over "signed".
+  const isSending = useRef(false);
   const submission = useMutation({
     ...signingMutations.submit(path),
     onSuccess: () => setOutcome("signed"),
     onError: (error) => setOutcome(outcomeOf(error)),
+    onSettled: () => {
+      isSending.current = false;
+    },
   });
   const pending = submission.isPending;
 
-  const canSubmit = signerName.trim().length > 0 && signature !== null && accepted && !pending;
+  const canSubmit =
+    signerName.trim().length > 0 && signature !== null && accepted && objection !== "" && !pending;
 
   const submit = () => {
-    if (!canSubmit || !signature) return;
+    if (!canSubmit || !signature || isSending.current) return;
+    isSending.current = true;
     setOutcome(null);
-    submission.mutate({ signerName: signerName.trim(), signature, locale });
+    submission.mutate({
+      signerName: signerName.trim(),
+      signature,
+      locale,
+      objection,
+      contractHash: contract?.hash ?? null,
+    });
   };
 
   // Changed or not rendered, the document signs nothing more on this link.
   if (outcome && outcome !== "failed") return <SigningClosed reason={outcome} />;
+
+  const readButton = (href: string, type: SignedDocumentType) => (
+    <Button
+      variant="outline"
+      className="w-full"
+      render={<a href={href} target="_blank" rel="noreferrer" />}
+    >
+      <FileTextIcon data-slot="icon" />
+      {t("readDocument")}
+      {contract ? <span className="sr-only">: {t(`documents.${type}`)}</span> : null}
+    </Button>
+  );
 
   return (
     <div className="space-y-xxl">
@@ -86,7 +122,9 @@ export const SigningScreen = ({ path, locale, documentType, summary }: SigningSc
       <section className="space-y-xl">
         <div className="space-y-xs">
           <div className="flex items-center gap-s">
-            <h1 className="min-w-0 text-body-xl font-heavy">{t(`documents.${documentType}`)}</h1>
+            <h1 className="min-w-0 text-body-xl font-heavy">
+              {t(`documents.${contract ? "contract_and_report" : documentType}`)}
+            </h1>
             <Popover>
               <PopoverTrigger
                 render={<Button variant="ghost" size="icon-sm" aria-label={t("helpLabel")} />}
@@ -102,15 +140,19 @@ export const SigningScreen = ({ path, locale, documentType, summary }: SigningSc
             {t("reservation", { number: summary.reservationNumber })}
           </p>
         </div>
+        {contract ? (
+          <>
+            <p className="text-body-m">{t("bothHint")}</p>
+            <div className="space-y-xl">
+              <h2 className="text-body-l font-heavy">{t("documents.contract")}</h2>
+              <SigningSummaryList summary={contract.summary} />
+              {readButton(`${path}/document?lang=${locale}&document=contract`, "contract")}
+            </div>
+            <h2 className="text-body-l font-heavy">{t(`documents.${documentType}`)}</h2>
+          </>
+        ) : null}
         <SigningSummaryList summary={summary} />
-        <Button
-          variant="outline"
-          className="w-full"
-          render={<a href={`${path}/document?lang=${locale}`} target="_blank" rel="noreferrer" />}
-        >
-          <FileTextIcon data-slot="icon" />
-          {t("readDocument")}
-        </Button>
+        {readButton(`${path}/document?lang=${locale}`, documentType)}
       </section>
 
       <Separator />
@@ -141,9 +183,41 @@ export const SigningScreen = ({ path, locale, documentType, summary }: SigningSc
             disabled={pending}
           />
           <Label htmlFor="signing-acceptance" className="text-body-m">
-            {t(documentType === "contract" ? "accept.contract" : "accept.inspection")}
+            {t(
+              contract
+                ? "accept.contract_and_report"
+                : documentType === "contract"
+                  ? "accept.contract"
+                  : "accept.inspection",
+            )}
           </Label>
         </div>
+        {documentType !== "contract" && (
+          <div className="space-y-m">
+            <div className="flex items-start gap-l">
+              <Checkbox
+                id="signing-objection"
+                checked={objection !== null}
+                onCheckedChange={(checked) => setObjection(checked === true ? "" : null)}
+                disabled={pending}
+              />
+              <Label htmlFor="signing-objection" className="text-body-m">
+                {t("objection.label")}
+              </Label>
+            </div>
+            {objection !== null && (
+              <Textarea
+                aria-label={t("objection.reason")}
+                placeholder={t("objection.reason")}
+                value={objection}
+                maxLength={2000}
+                rows={3}
+                onChange={(event) => setObjection(event.target.value)}
+                disabled={pending}
+              />
+            )}
+          </div>
+        )}
         {outcome === "failed" && (
           <p role="alert" className="text-body-m text-destructive">
             {t("failed")}

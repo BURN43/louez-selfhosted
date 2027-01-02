@@ -360,6 +360,8 @@ const reservationListItemSchema = z.object({
   customer: customerSummarySchema.nullable(),
   /** What was paid toward the rental, refunds taken off. */
   rentalPaid: moneySchema,
+  /** What the return report keeps of the deposit, charged to the customer yet or not. */
+  depositKept: z.number(),
   paymentStatus: z
     .enum(RENTAL_PAYMENT_STATUSES)
     .nullable()
@@ -565,6 +567,8 @@ export const reservationSchema = z.object({
   stripePaymentMethodId: z.string().nullable(),
   /** What was paid toward the rental, refunds taken off. */
   rentalPaid: moneySchema,
+  /** What the return report keeps of the deposit, charged to the customer yet or not. */
+  depositKept: z.number(),
   depositReturn: depositReturnFollowUpSchema
     .nullable()
     .describe(

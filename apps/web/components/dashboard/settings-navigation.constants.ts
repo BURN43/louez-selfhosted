@@ -68,6 +68,8 @@ export type SettingsNavigationItem = {
   hiddenWithLegacyBilling?: boolean;
   /** Hidden unless the store's electronic-invoicing rollout flag is on. */
   requiresElectronicInvoicing?: boolean;
+  /** Hidden unless the store is in Germany, whose law the rental terms follow. */
+  requiresRentalContract?: boolean;
   /** Left out while this module has no service on the instance (lib/hidden-modules.ts). */
   module?: OptionalModule;
   searchPaths: string[];
@@ -205,6 +207,17 @@ export const SETTINGS_NAVIGATION_ITEMS: SettingsNavigationItem[] = [
     labelPath: "dashboard.settings.taxes.title",
     descriptionPath: "dashboard.settings.taxes.description",
     searchPaths: ["dashboard.settings.taxes"],
+    group: "rental",
+    navigation: true,
+  },
+  {
+    id: "contract",
+    href: "/dashboard/settings/contract",
+    icon: FileTextIcon,
+    labelPath: "dashboard.settings.rentalContract.title",
+    descriptionPath: "dashboard.settings.rentalContract.description",
+    searchPaths: ["dashboard.settings.rentalContract"],
+    requiresRentalContract: true,
     group: "rental",
     navigation: true,
   },
@@ -498,6 +511,7 @@ export const filterSettingsNavigationItems = ({
   legacyBillingEnabled,
   billingPagesEnabled,
   electronicInvoicingEnabled,
+  rentalContractEnabled = false,
   isPlatformAdmin,
   standalone = false,
   hiddenModules = [],
@@ -506,6 +520,7 @@ export const filterSettingsNavigationItems = ({
   legacyBillingEnabled: boolean;
   billingPagesEnabled: boolean;
   electronicInvoicingEnabled: boolean;
+  rentalContractEnabled?: boolean;
   isPlatformAdmin: boolean;
   /** One store runs the whole instance. */
   standalone?: boolean;
@@ -520,5 +535,6 @@ export const filterSettingsNavigationItems = ({
       (!item.requiresLegacyBilling || legacyBillingEnabled) &&
       (!item.requiresBillingPages || billingPagesEnabled) &&
       (!item.hiddenWithLegacyBilling || !legacyBillingEnabled) &&
-      (!item.requiresElectronicInvoicing || electronicInvoicingEnabled),
+      (!item.requiresElectronicInvoicing || electronicInvoicingEnabled) &&
+      (!item.requiresRentalContract || rentalContractEnabled),
   );

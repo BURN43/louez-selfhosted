@@ -59,6 +59,7 @@ const archived = (values: Partial<ArchivedReservation>): ArchivedReservation => 
     email: "ada@example.test",
     links: { dashboard: "https://app.louez.test/dashboard/customers/cus_archived" },
   },
+  depositKept: 0,
   rentalPaid: "70.00",
   paymentStatus: "paid",
   currency: "EUR",
@@ -124,6 +125,7 @@ test("each archived reservation shows its status, customer, dates, amounts and a
       status: "cancelled",
       customer: null,
       totalAmount: "120.00",
+      depositKept: 0,
       rentalPaid: "0.00",
       // A cancelled reservation shows no payment status.
       paymentStatus: null,

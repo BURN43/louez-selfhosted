@@ -493,6 +493,7 @@
       "invoice": "Facture",
       "credit_note": "Avoir",
       "deposit_statement": "Décompte de caution",
+      "incident_report": "Rapport de dommage",
       "supplement": "Facturation complémentaire",
       "correction": "Correction de facture",
       "cancellation": "Facture d'annulation"

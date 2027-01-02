@@ -16,6 +16,7 @@ const STUBS: Record<string, string> = {
   "@react-pdf/renderer":
     'export async function renderToBuffer() { throw new Error("rendered again"); }\n',
   "./contract": "export function ContractDocument() { return null; }\n",
+  "./german-contract": "export function GermanContractDocument() { return null; }\n",
   "./image-utils": "export async function readStoreLogoForPdf() { return null; }\n",
 };
 const STUB_SCHEME = "louez-stored-contract-test:";

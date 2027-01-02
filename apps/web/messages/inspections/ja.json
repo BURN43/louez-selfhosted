@@ -32,7 +32,26 @@
     "condition": "状態",
     "photos": "写真",
     "notes": "注意事項",
-    "photoUnavailable": "写真を表示できません"
+    "photoUnavailable": "写真を表示できません",
+    "point": "確認項目",
+    "departure": "受け渡し",
+    "return": "返却",
+    "cleanliness": "清潔さ",
+    "clean": "清潔",
+    "notClean": "清潔でない",
+    "yes": "はい",
+    "no": "いいえ",
+    "presentAtHandover": "引き渡し時からあるもの",
+    "newDamage": "新しい損傷",
+    "unsafe": "走行不可・使用不可"
+  },
+  "settlement": {
+    "title": "保証金",
+    "collected": "受領済みの保証金",
+    "agreed": "取り決めた保証金",
+    "refund": "お客様への返金",
+    "owed": "お客様の未払い額",
+    "proof": "お客様は、損害がなかったこと、または損害がより少なかったことを証明できます。"
   },
   "signature": {
     "customerSignature": "顧客の署名",
@@ -40,7 +59,9 @@
     "ipAddress": "IPアドレス",
     "notSigned": "署名されていません",
     "signer": "署名者",
-    "signedVersionMissing": "署名済みバージョンは保存されていません：現在の点検内容から再現した報告書です。"
+    "signedVersionMissing": "署名済みバージョンは保存されていません：現在の点検内容から再現した報告書です。",
+    "staffSignature": "貸主の署名",
+    "objection": "お客様の異議"
   },
   "footer": {
     "poweredBy": "Powered by Louez.io",

@@ -32,7 +32,26 @@
     "condition": "Stan",
     "photos": "Zdjęcia",
     "notes": "Uwagi",
-    "photoUnavailable": "Zdjęcie niedostępne"
+    "photoUnavailable": "Zdjęcie niedostępne",
+    "point": "Punkt kontroli",
+    "departure": "Wydanie",
+    "return": "Zwrot",
+    "cleanliness": "Czystość",
+    "clean": "czysty",
+    "notClean": "nieczysty",
+    "yes": "tak",
+    "no": "nie",
+    "presentAtHandover": "Obecne już przy wydaniu",
+    "newDamage": "Nowe uszkodzenie",
+    "unsafe": "niezdatne do ruchu / do użytku"
+  },
+  "settlement": {
+    "title": "Kaucja",
+    "collected": "Otrzymana kaucja",
+    "agreed": "Uzgodniona kaucja",
+    "refund": "Do zwrotu klientowi",
+    "owed": "Do zapłaty przez klienta",
+    "proof": "Klient może wykazać, że szkoda nie powstała lub była mniejsza."
   },
   "signature": {
     "customerSignature": "Podpis klienta",
@@ -40,7 +59,9 @@
     "ipAddress": "Adres IP",
     "notSigned": "Niepodpisany",
     "signer": "Podpisujący",
-    "signedVersionMissing": "Podpisana wersja nie została zachowana: protokół odtworzony na podstawie bieżącego stanu."
+    "signedVersionMissing": "Podpisana wersja nie została zachowana: protokół odtworzony na podstawie bieżącego stanu.",
+    "staffSignature": "Podpis wynajmującego",
+    "objection": "Zastrzeżenia klienta"
   },
   "footer": {
     "poweredBy": "Wygenerowano przez Louez.io",

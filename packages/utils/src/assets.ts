@@ -122,6 +122,39 @@ export const unitFieldsOf = (type: AssetType | null | undefined): readonly UnitR
 export const meterUnitOf = (type: AssetType | null | undefined): "km" | "h" =>
   type === "vehicle" ? "km" : "h";
 
+/** The point of a handover that asks for the meter when no checklist does; 21 characters, as an id. */
+export const METER_POINT_ID = "inspection-meter-read";
+
+const METER_UNIT_NAMES: Record<"km" | "h", readonly string[]> = {
+  km: ["km", "kilometer", "км", "公里"],
+  h: [
+    "h",
+    "std",
+    "stunden",
+    "hrs",
+    "hours",
+    "ore",
+    "uur",
+    "godz",
+    "jam",
+    "ч",
+    "時間",
+    "시간",
+    "小时",
+  ],
+};
+
+/** What a checklist's own unit counts, when that is a meter: "Std." is hours. */
+export const meterUnitNamed = (unit: string | null | undefined): "km" | "h" | null => {
+  const name = unit?.trim().toLowerCase().replace(/\.$/, "") ?? "";
+  if (METER_UNIT_NAMES.km.includes(name)) return "km";
+  return METER_UNIT_NAMES.h.includes(name) ? "h" : null;
+};
+
+/** What a handover reads off a product: a machine's hours, or the kilometres of what is driven. */
+export const handoverMeterUnit = (type: AssetType | null | undefined): "km" | "h" =>
+  type === "machine" ? "h" : "km";
+
 const ASSET_NUMBER_PREFIXES: Record<AssetType, string> = {
   trailer: "ANH",
   vehicle: "FZG",

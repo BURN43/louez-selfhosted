@@ -6,6 +6,7 @@ import { act } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { NextIntlClientProvider } from "next-intl";
 
+import type { InspectionPoint } from "@louez/api/services/inspection-checklists";
 import { toastManager } from "@louez/ui";
 
 import { PublicEnvProvider } from "@/components/shared/public-env-provider";
@@ -86,7 +87,7 @@ const item = (id: string, name: string) => ({
   product: { id: `p_${id}`, name, images: [] },
 });
 
-const show = async () => {
+const show = async (points: InspectionPoint[] = []) => {
   const { InspectionWizard } = await import("./inspection-wizard");
   const mounted = mount(
     <PublicEnvProvider
@@ -120,7 +121,7 @@ const show = async () => {
                     photos: [{ id: "ph", url: "/files/out.webp", thumbnailUrl: null }],
                   },
                 },
-                item("b", "Plate"),
+                { ...item("b", "Plate"), points },
               ]}
               requireSignature={false}
               maxPhotosPerItem={10}
@@ -176,4 +177,48 @@ test("a save that fails says so and keeps what was entered", async () => {
       ?.getAttribute("aria-checked"),
     "true",
   );
+});
+
+const point = (id: string, name: string, more: Partial<InspectionPoint> = {}): InspectionPoint => ({
+  id,
+  name,
+  fieldType: "checkbox",
+  numberUnit: null,
+  isRequired: false,
+  appliesTo: "both",
+  ...more,
+});
+const buttonNamed = (name: string, root: ParentNode = document) =>
+  [...root.querySelectorAll<HTMLElement>("button")].find((button) =>
+    button.textContent?.trim().startsWith(name),
+  );
+
+test("open points are counted and named before it is finished; nothing is ticked by itself", async () => {
+  const container = await show([
+    point("light", "Lights work"),
+    point("tyre", "Tyres fine"),
+    point("fuel", "Fuel", { fieldType: "number", numberUnit: "%" }),
+  ]);
+  const bar = () => container.querySelector("[data-phone-bar]")?.textContent ?? "";
+  assert.match(bar(), /3 points open/);
+  assert.doesNotMatch(bar(), /OK/);
+
+  await press(complete(container));
+  const dialog = document.querySelector('[role="alertdialog"]');
+  assert.match(dialog?.textContent ?? "", /Lights workno.*Tyres fineno.*Fuelnot filled in/);
+  assert.equal(created.length, 0);
+  await press(buttonNamed(words.points.open.back, dialog ?? undefined));
+
+  await press(buttonNamed(words.points.allInOrder, container));
+  assert.match(bar(), /1 point open/);
+  await press(complete(container));
+  await press(buttonNamed(words.points.open.finish));
+  assert.equal(created.length, 1);
+});
+
+test("a required point left open blocks, without asking", async () => {
+  const container = await show([point("light", "Lights work", { isRequired: true })]);
+  await press(complete(container));
+  assert.equal(document.querySelector('[role="alertdialog"]'), null);
+  assert.equal(created.length, 0);
 });

@@ -2846,7 +2846,8 @@
           "signedWith": "Getekend {date} · {method}",
           "invoices": "Facturen en creditnota's ({count})",
           "paidNothingInvoiced": "{amount} betaald, nog niets gefactureerd",
-          "open": "Openen",
+          "show": "Tonen",
+          "hide": "Verbergen",
           "inspection": "Inspectie",
           "inspectionDetail": "Vertrek {departure} · retour {return}",
           "inspectionStarted": "begonnen",
@@ -3954,7 +3955,16 @@
             "confirm": "{amount} opnieuw terugbetalen"
           }
         },
-        "unpaidWarning": "Er moet nog {formattedAmount} worden geïnd voor deze reservering"
+        "unpaidWarning": "Er moet nog {formattedAmount} worden geïnd voor deze reservering",
+        "collect": {
+          "title": "{amount} ontvangen",
+          "description": "Er worden twee aparte betalingen geboekt: huur en borg.",
+          "total": "Samen",
+          "method": "Hoe betaalt de klant?",
+          "received": "Ontvangen",
+          "separately": "Apart of gedeeltelijk",
+          "done": "Huur en borg ontvangen"
+        }
       },
       "requestPaymentModal": {
         "title": "Betaling aanvragen",
@@ -4237,6 +4247,119 @@
         "nothingToday": "Vandaag niets.",
         "nothingAhead": "Vanaf vandaag niets."
       },
+      "incident": {
+        "report": "Probleem melden",
+        "back": "Terug naar de reservering",
+        "what": "Wat is er gebeurd?",
+        "titles": {
+          "theft": "Diefstal melden",
+          "loss": "Verlies melden",
+          "defect": "Defect melden",
+          "accident": "Ongeval melden"
+        },
+        "kinds": {
+          "theft": "Diefstal",
+          "loss": "Verlies",
+          "defect": "Defect",
+          "accident": "Ongeval of schade"
+        },
+        "kindHints": {
+          "theft": "Het artikel is gestolen",
+          "loss": "Het artikel of een deel ervan is weg",
+          "defect": "Iets werkt niet of is kapot",
+          "accident": "Ongeval of schade tijdens de huur"
+        },
+        "item": "Welk artikel?",
+        "pickItem": "Kies een artikel",
+        "details": "Gegevens",
+        "noticedDay": "Opgemerkt op",
+        "day": "Gebeurd op",
+        "time": "Tijd",
+        "pickTime": "Vul de dag en tijd in",
+        "place": "Plaats",
+        "extent": "Wat ontbreekt er?",
+        "extents": {
+          "whole": "Het hele artikel",
+          "part": "Een onderdeel of accessoire"
+        },
+        "usability": "Is het nog te gebruiken?",
+        "usabilities": {
+          "usable": "Ja",
+          "limited": "Alleen gedeeltelijk",
+          "unusable": "Nee"
+        },
+        "descriptions": {
+          "theft": "Wat is er bekend?",
+          "loss": "Wat is er bekend?",
+          "defect": "Wat werkt er niet?",
+          "accident": "Wat is er gebeurd?"
+        },
+        "describe": "Beschrijf het kort",
+        "missing": "Er ontbreken nog gegevens",
+        "othersInvolved": "Andere betrokkenen",
+        "othersHint": "Naam, telefoon, kenteken, getuigen",
+        "police": "Politie",
+        "policeReference": "Referentienummer",
+        "policeStation": "Politiebureau",
+        "addLater": "U kunt dit later toevoegen.",
+        "photos": "Foto's",
+        "offer": "Artikel",
+        "block": "Artikel blokkeren",
+        "blockUnit": "Vanaf nu niet meer te reserveren",
+        "blockStock": "De voorraad daalt met 1 totdat u het artikel vrijgeeft",
+        "laterBookings": "{count, plural, one {# latere reservering getroffen} other {# latere reserveringen getroffen}}",
+        "rent": "Huur",
+        "rentDecisions": {
+          "ended": "Vanaf dan geen huur",
+          "reduced": "Minder huur",
+          "unchanged": "Huur blijft gelijk",
+          "open": "Nog open"
+        },
+        "rentReduction": "Bedrag terug naar de klant",
+        "rentNote": "Voorstel op basis van het contract. Hier wordt niets uitbetaald.",
+        "rentBack": "{amount} terug",
+        "deposit": "Borg {amount}",
+        "depositTitle": "Borg",
+        "depositDecisions": {
+          "held": "ingehouden tot alles duidelijk is",
+          "unchanged": "zoals afgesproken"
+        },
+        "depositHints": {
+          "held": "Wordt verrekend in het retourrapport",
+          "unchanged": "Terugbetaald bij het terugbrengen"
+        },
+        "save": "Probleem opslaan",
+        "saved": "Probleem opgeslagen",
+        "reported": {
+          "theft": "Diefstal gemeld",
+          "loss": "Verlies gemeld",
+          "defect": "Defect gemeld",
+          "accident": "Ongeval of schade gemeld"
+        },
+        "stillMissing": "ontbreekt nog",
+        "complete": "Aanvullen",
+        "change": "Wijzigen",
+        "blockedSince": "geblokkeerd sinds {date}",
+        "released": "weer vrijgegeven",
+        "release": "Vrijgeven",
+        "close": "Afsluiten",
+        "closedOn": "afgesloten op {date}",
+        "stillBlocked": "artikel nog geblokkeerd",
+        "reopen": "Heropenen",
+        "reportTitle": "Rapport: {kind}",
+        "bookingNumber": "Reservering nr. {number}",
+        "createdOn": "Gemaakt op {date}",
+        "customer": "Klant",
+        "landlord": "Verhuurder",
+        "itemTitle": "Gehuurd artikel",
+        "handedOver": "Meegegeven op {date}",
+        "stateAtPickup": "Staat bij het ophalen",
+        "state": "Staat",
+        "rentAndDeposit": "Huur en borg",
+        "toAdd": "nog aan te vullen",
+        "reportNote": "Deze gegevens geven de stand van vandaag weer. Ze zijn geen erkenning van schuld.",
+        "signHere": "Plaats, datum, handtekening"
+      },
       "extraKm": {
         "title": "Extra kilometers",
         "terms": "Pakket: {km} km inbegrepen, daarna {price} per km.",
@@ -4277,6 +4400,7 @@
           "invoice": "Factuur",
           "credit_note": "Creditnota",
           "deposit_statement": "Borgafrekening",
+          "incident_report": "Schaderapport",
           "supplement": "Naberekening",
           "correction": "Factuurcorrectie",
           "cancellation": "Annuleringsfactuur"
@@ -6921,8 +7045,12 @@
           "tally": {
             "ok": "{count, plural, one {# artikel OK} other {# artikelen OK}}",
             "wear": "{count} met slijtage",
-            "damage": "{count} met schade"
-          }
+            "damage": "{count} met schade",
+            "open": "{count, plural, one {# punt open} other {# punten open}}",
+            "defects": "{count, plural, one {# gebrek} other {# gebreken}}",
+            "unsafe": "{count} niet veilig / niet bruikbaar"
+          },
+          "tickHint": "Vink aan wat in orde is."
         },
         "conditions": {
           "excellent": "Uitstekend",
@@ -6953,7 +7081,11 @@
           "name": "Naam van ondertekenaar",
           "skip": "Overslaan",
           "skipDescription": "Het verslag wordt opgeslagen zonder handtekening",
-          "signedAt": "Ondertekend op {date}"
+          "signedAt": "Ondertekend op {date}",
+          "staffTitle": "Uw handtekening",
+          "staffHint": "De klant ondertekent na u.",
+          "staffPlaceholder": "Hier ondertekenen",
+          "staffMissing": "Uw handtekening ontbreekt nog"
         },
         "summary": {
           "totalItems": "Apparatuur",
@@ -7022,7 +7154,153 @@
           "startInspection": "Opnameverslag starten"
         },
         "modeSectionDescription": "Wat er gebeurt wanneer u bevestigt dat een klant het materiaal heeft opgehaald of teruggebracht.",
-        "contentSection": "Foto's, handtekening en rapport"
+        "contentSection": "Foto's, handtekening en rapport",
+        "points": {
+          "clean": "Schoon",
+          "required": "Vul dit in",
+          "atPickup": "Bij het ophalen: {value}",
+          "missing": "{count, plural, one {# controlepunt staat nog open} other {# controlepunten staan nog open}}",
+          "yes": "ja",
+          "lastReading": "Laatste stand: {value}",
+          "belowLast": "Lager dan de laatste stand. Controleer dit.",
+          "asDefect": "‘{name}’ als gebrek noteren",
+          "allInOrder": "Alles in orde",
+          "open": {
+            "title": "Nog niet alles is aangevinkt",
+            "description": "Zo komt het in het rapport:",
+            "no": "nee",
+            "empty": "niet ingevuld",
+            "back": "Terug",
+            "finish": "Zo afronden"
+          }
+        },
+        "deposit": {
+          "title": "Borg verrekenen",
+          "description": "De klant ziet de redenen en bedragen in het rapport.",
+          "collected": "Borg ontvangen",
+          "agreed": "Borg afgesproken, nog niet als betaald genoteerd",
+          "cleaning": "Schoonmaak",
+          "fromContract": "Uit het contract",
+          "estimate": "Geschatte kosten",
+          "reason": "Reden",
+          "amountOf": "Bedrag voor {reason}",
+          "add": "Nog een inhouding",
+          "refund": "Terug naar {name}",
+          "owed": "{name} betaalt nog",
+          "noPayment": "Hier wordt niets uitbetaald. Noteer de terugbetaling in de reservering.",
+          "late": "Te late teruggave",
+          "lateDays": "{count, plural, one {# begonnen dag} other {# begonnen dagen}} volgens het contract. Vink aan als je het in rekening brengt.",
+          "isDamage": "Dit is schade (zonder btw)"
+        },
+        "checklist": {
+          "title": "Voor elk soort apparaat een eigen checklist",
+          "description": "Wat je controleert bij afgifte en teruggave. Een aanhanger vraagt andere punten dan een graafmachine.",
+          "scope": "Geldt voor",
+          "allItems": "Alle artikelen",
+          "empty": "Nog geen checklist. Maak er een met een sjabloon.",
+          "add": "Controlepunt toevoegen",
+          "newPoint": "Nieuw controlepunt",
+          "editPoint": "Controlepunt bewerken",
+          "name": "Wat moet er gecontroleerd worden?",
+          "type": "Soort",
+          "unit": "Eenheid",
+          "unitPlaceholder": "bijv. stuks, uur, km",
+          "when": "Wanneer",
+          "isRequired": "Moet ingevuld zijn",
+          "required": "Verplicht",
+          "types": {
+            "checkbox": "Aanvinken",
+            "number": "Getal",
+            "text": "Tekst"
+          },
+          "sides": {
+            "both": "Ophalen en terugbrengen",
+            "departure": "alleen ophalen",
+            "return": "alleen terugbrengen"
+          },
+          "sidesShort": {
+            "both": "Beide",
+            "departure": "Ophalen",
+            "return": "Terugbrengen"
+          },
+          "templates": {
+            "trailer": "Aanhanger",
+            "excavator": "Graafmachine / bouwmachine",
+            "plate": "Trilplaat",
+            "cutter": "Betonzaag / doorslijper",
+            "vehicle": "Voertuig",
+            "blank": "Leeg"
+          },
+          "points": {
+            "pieces": "stuks",
+            "spareWheel": "Reservewiel",
+            "registration": "Kentekenbewijs",
+            "licence": "Rijbewijs gezien",
+            "hours": "Bedrijfsuren",
+            "keys": "Sleutels",
+            "fuel": "Tank vol",
+            "lights": "Verlichting werkt",
+            "tires": "Banden in orde",
+            "coupling": "Koppeling en breekkabel in orde",
+            "jockeyWheel": "Neuswiel in orde",
+            "tarp": "Zeil en opbouw onbeschadigd",
+            "lock": "Slot en sleutels aanwezig",
+            "fuelLevel": "Tankinhoud",
+            "leaks": "Olie en hydrauliek lekvrij",
+            "tracks": "Rupsen of banden in orde",
+            "attachments": "Bakken en aanbouwdelen",
+            "manual": "Handleiding aanwezig",
+            "instruction": "Uitleg gekregen",
+            "oil": "Oliepeil in orde",
+            "starts": "Start en loopt",
+            "plateIntact": "Plaat en greep onbeschadigd",
+            "mat": "Rubbermat aanwezig",
+            "blade": "Schijf zonder scheuren",
+            "guard": "Beschermkap zit vast",
+            "water": "Wateraansluiting dicht",
+            "tools": "Gereedschap voor schijfwissel aanwezig",
+            "odometer": "Kilometerstand",
+            "bodywork": "Carrosserie en ruiten onbeschadigd",
+            "safetyKit": "Gevarendriehoek, hesje, verbanddoos aanwezig"
+          },
+          "create": "Checklist maken",
+          "edit": "Checklist wijzigen",
+          "pickTemplate": "Kies een sjabloon. Alle punten kun je daarna wijzigen.",
+          "listName": "Naam van de checklist",
+          "someItems": "Bepaalde artikelen",
+          "allHint": "Deze punten komen bij elk artikel erbij.",
+          "scopeHint": "Categorieën of losse producten. De lijst van een product gaat voor.",
+          "replaces": "Hiervoor bestaat al een checklist. Deze vervangt die.",
+          "pointCount": "{count, plural, one {# punt} other {# punten}}",
+          "moveUp": "‘{name}’ omhoog",
+          "moveDown": "‘{name}’ omlaag",
+          "confirmDelete": "Echt verwijderen",
+          "addPoint": "Toevoegen",
+          "applyPoint": "Overnemen"
+        },
+        "defects": {
+          "existing": "Bestaande gebreken",
+          "atPickup": "Al aanwezig bij overdracht",
+          "newDamage": "Nieuwe schade",
+          "add": "Gebrek toevoegen",
+          "addDamage": "Nieuwe schade toevoegen",
+          "none": "Geen genoteerd.",
+          "hint": "Staat op elk overdrachtsrapport tot u op ‘Hersteld’ tikt.",
+          "onProduct": "De exemplaren van dit artikel worden niet apart bijgehouden: het gebrek geldt voor het hele artikel.",
+          "what": "Wat is het?",
+          "placeholder": "Bijvoorbeeld: kras aan de linkerkant",
+          "photo": "Foto (optioneel)",
+          "openPhoto": "Foto bekijken: {name}",
+          "unsafe": "Niet verkeersveilig / niet bruikbaar",
+          "unsafeHint": "Herstel het gebrek of blokkeer het artikel voordat het meegaat.",
+          "fixed": "Hersteld",
+          "newHint": "Wordt na het afronden van de retour als gebrek van het artikel bewaard.",
+          "block": "Artikel blokkeren",
+          "blocked": "Artikel geblokkeerd",
+          "blockedHint": "Wijs een ander exemplaar toe aan de reservering.",
+          "handOver": "Toch overdragen",
+          "pointNotOk": "{name}: nee"
+        }
       },
       "payments": {
         "title": "Betalingen",
@@ -8458,6 +8736,150 @@
         "daysHelp": "Kalenderdagen nadat de huur als ingeleverd is gemarkeerd, van 1 tot {max}. Een reservering op de kaart die nooit is geïnd telt niet mee: die wordt vrijgegeven, niet teruggegeven.",
         "offHelp": "Standaard uit. Uitzetten verbergt de opvolging en de meldingen; er wordt geen betaling of geschiedenis verwijderd."
       },
+      "companyIdentity": {
+        "title": "Bedrijf",
+        "description": "U vult deze gegevens alleen hier in. Het contract, het rapport, de juridische vermelding en de winkel nemen ze over.",
+        "edit": "Bedrijf openen",
+        "missing": "{count, plural, one {# gegeven ontbreekt} other {# gegevens ontbreken}}",
+        "missingNames": {
+          "legalName": "Bedrijfsnaam",
+          "legalForm": "Rechtsvorm",
+          "ownerName": "Eigenaar of bestuurder",
+          "address": "Adres",
+          "phone": "Telefoon",
+          "email": "E-mailadres",
+          "taxNumber": "Belastingnummer"
+        },
+        "missingHints": {
+          "legalName": "Ontbreekt. Staat in het contract en de juridische vermelding.",
+          "legalForm": "Ontbreekt. Staat in het contract en de juridische vermelding.",
+          "ownerName": "Ontbreekt. Bij een GmbH of UG: de bestuurder.",
+          "address": "Ontbreekt. Straat, postcode en plaats staan in het contract en de juridische vermelding.",
+          "phone": "Ontbreekt. Staat in het contract en de juridische vermelding.",
+          "email": "Ontbreekt. Staat in het contract en de juridische vermelding.",
+          "taxNumber": "Ontbreekt. Voor facturen is dit nummer of het btw-nummer (USt-IdNr.) nodig."
+        },
+        "name": {
+          "title": "Naam",
+          "legalName": "Bedrijfsnaam",
+          "legalForm": "Rechtsvorm",
+          "choose": "Maak een keuze",
+          "owner": "Eigenaar",
+          "ownerHint": "Bij een GmbH of UG: de bestuurder"
+        },
+        "address": {
+          "title": "Adres",
+          "street": "Straat en huisnummer",
+          "postalCode": "Postcode",
+          "city": "Plaats",
+          "pickupHere": "Klanten halen hier op",
+          "pickupHereHint": "Uit: een apart ophaaladres",
+          "pickup": "Ophaaladres"
+        },
+        "contact": {
+          "title": "Contactgegevens",
+          "phone": "Telefoon",
+          "email": "E-mailadres"
+        },
+        "tax": {
+          "title": "Belasting",
+          "smallBusiness": "Kleine ondernemer (Kleinunternehmer, § 19 UStG)",
+          "smallBusinessHint": "Aan: prijzen zonder btw, met een vermelding in het contract. U wijzigt het tarief onder ‘Belastingen’.",
+          "taxNumber": "Belastingnummer",
+          "vatNumber": "Btw-nummer (USt-IdNr., als u dat hebt)"
+        },
+        "register": {
+          "title": "Handelsregister",
+          "description": "Alleen als het bedrijf is ingeschreven",
+          "court": "Registerrechtbank",
+          "number": "Registernummer"
+        },
+        "usedIn": {
+          "title": "Waar de gegevens staan",
+          "contract": "Huurcontract",
+          "inspection": "Rapport bij ophalen en terugbrengen",
+          "legalNotice": "Juridische vermelding (Impressum)",
+          "missing": "Ontbreekt: {fields}",
+          "done": "Compleet"
+        },
+        "region": {
+          "title": "Land, tijdzone en valuta"
+        }
+      },
+      "rentalContract": {
+        "title": "Huurcontract",
+        "description": "De voorwaarden in uw huurcontract en in de winkel",
+        "edit": "Huurcontract openen",
+        "shopNote": "Deze voorwaarden komen uit uw huurcontract. U wijzigt ze alleen daar.",
+        "companyMissing": "Voor het contract ontbreken bedrijfsgegevens",
+        "activeNote": "Wijzigingen gelden voor nieuwe reserveringen. Bestaande contracten blijven zoals ze zijn.",
+        "inactiveNote": "Uw contracten gebruiken deze teksten nog niet. Controleer ze en zet ze daarna aan.",
+        "legalReview": "De teksten zijn een concept. Laat ze door een advocaat controleren voordat u ze gebruikt.",
+        "activate": "Teksten aanzetten",
+        "preview": "Voorbeeld",
+        "notSet": "Nog niet ingesteld",
+        "missingValue": "Ontbreekt: {name}. Deze alinea wordt niet afgedrukt.",
+        "unknownName": "Onbekende waarde {name}",
+        "printSection": "‘{title}’ afdrukken",
+        "resetAll": "Alle teksten terugzetten naar de standaard",
+        "units": {
+          "years": "jaar",
+          "hoursBefore": "uur vooraf",
+          "dailyPrices": "dagprijs"
+        },
+        "values": {
+          "title": "Waarden",
+          "description": "Worden automatisch in de teksten ingevuld.",
+          "cleaningFee": "Schoonmaak",
+          "minimumAge": "Minimumleeftijd",
+          "lateReturnDays": "Te laat terug, per begonnen dag",
+          "freeCancellationHours": "Gratis annuleren tot",
+          "lateCancellationDays": "Daarna berekenen",
+          "ownExpenses": "Eigen uitgaven van de klant bij pech tot",
+          "excess": "Eigen risico per schade",
+          "abroad": "Ritten naar het buitenland",
+          "shared": "De annuleringstermijn geldt ook in de reserveringsregels.",
+          "insuranceScope": "Wat is verzekerd?"
+        },
+        "abroad": {
+          "forbidden": "Niet toegestaan",
+          "on_request": "Op aanvraag",
+          "allowed": "Toegestaan"
+        },
+        "sections": {
+          "title": "Onderdelen",
+          "description": "Tik om te bewerken. Met de schakelaar haalt u een onderdeel uit het contract."
+        },
+        "additions": {
+          "title": "Toevoegingen per categorie",
+          "description": "Staan alleen in het contract als zo'n artikel wordt gehuurd.",
+          "onlyFor": "Alleen voor categorie {category}",
+          "noCategory": "Kies een categorie, anders wordt de toevoeging niet afgedrukt"
+        },
+        "editor": {
+          "title": "Onderdeel bewerken",
+          "heading": "Kop",
+          "text": "Tekst",
+          "textHint": "Laat een regel leeg voor een nieuwe alinea. Begin een regel met ‘- ’ voor een lijst.",
+          "category": "Categorie",
+          "chooseCategory": "Kies een categorie",
+          "categoryHint": "De toevoeging staat alleen in het contract als een artikel uit deze categorie wordt gehuurd.",
+          "unknown": "Het contract kent deze waarden niet: {names}. Ze worden afgedrukt zoals ze er staan.",
+          "insert": "Waarde invoegen",
+          "reset": "Terugzetten",
+          "apply": "Toepassen"
+        },
+        "insured": "Artikelen zijn verzekerd",
+        "insuranceScopePlaceholder": "bijv. diefstal en brand",
+        "insurance": {
+          "open": "Nog niet aangegeven",
+          "openHint": "In het contract staat niets over verzekering. Je kunt dit hier altijd aanvullen.",
+          "no": "Nee",
+          "noHint": "In het contract staat dat schade aan het apparaat niet via jou verzekerd is.",
+          "yes": "Ja",
+          "yesHint": "In het contract staat dat de verhuurder een verzekering heeft. Meer wordt niet beloofd."
+        }
+      },
       "extras": {
         "title": "Extra's",
         "description": "Wat klanten bij een huur kunnen bijboeken: kilometerpakketten, verzekering, tweede bestuurder, spanbanden.",
@@ -8507,7 +8929,9 @@
           "driver": "Extra bestuurder",
           "straps": "Spanbanden",
           "blank": "Eigen extra"
-        }
+        },
+        "insuranceOpen": "Het sjabloon voor verzekering verschijnt zodra in het contract staat of je apparaten verzekerd zijn.",
+        "insuranceOpenLink": "Aangeven in het contract"
       },
       "emailDelivery": {
         "title": "E-mailverzending",
@@ -9712,7 +10136,8 @@
       "title": {
         "contract": "Overeenkomst laten ondertekenen",
         "departure_inspection": "Vertrekrapport laten ondertekenen",
-        "return_inspection": "Retourrapport laten ondertekenen"
+        "return_inspection": "Retourrapport laten ondertekenen",
+        "contract_and_report": "Overeenkomst en vertrekrapport laten ondertekenen"
       },
       "helpLabel": "Zo werkt het",
       "help": "Het beste: de klant scant de QR-code met zijn telefoon, of u opent de link op een tablet waarop niemand is ingelogd. U kunt hem ook op dit apparaat openen en het aan de klant geven: de pagina toont alleen dit document, nooit uw sessie. De link werkt één keer en verloopt na 15 minuten.",
@@ -9879,12 +10304,17 @@
         "useDeposit": "Verrekenen met de borg (nog in bezit: {amount})",
         "incomplete": "Vul bij elke regel omschrijving, aantal en prijs in.",
         "success": "Naberekening {number} uitgegeven",
-        "error": "De naberekening kon niet worden gemaakt."
+        "error": "De naberekening kon niet worden gemaakt.",
+        "fromReport": "Overgenomen uit het teruggaverapport. Wat je verwijdert, wordt niet in rekening gebracht."
       },
       "deposit": {
         "title": "Borgafrekening",
         "open": "Nog terug te betalen: {amount}",
         "settled": "Volledig afgerekend"
+      },
+      "unbilled": {
+        "title": "Nog niet gefactureerd uit het teruggaverapport: {amount}",
+        "invoiceFirst": "Eerst de factuur maken"
       }
     }
   },
@@ -11413,7 +11843,11 @@
         "email": "E-mail",
         "phone": "Telefoon",
         "address": "Adres",
-        "metaDescription": "Juridische informatie van {name}: uitgever van de site, host en contactgegevens."
+        "metaDescription": "Juridische informatie van {name}: uitgever van de site, host en contactgegevens.",
+        "owner": "Eigenaar",
+        "representedBy": "Vertegenwoordigd door",
+        "register": "Handelsregister",
+        "vatNumber": "Btw-identificatienummer (USt-IdNr.)"
       },
       "hosting": {
         "title": "Hosting",
@@ -12051,7 +12485,11 @@
     "parties": {
       "landlord": "Organisation",
       "customer": "Klant",
-      "contact": "Contact"
+      "contact": "Contact",
+      "owner": "Eigenaar: {name}",
+      "representedBy": "Vertegenwoordigd door {name}",
+      "vatNumber": "Btw-nummer (USt-IdNr.): {number}",
+      "taxNumber": "Belastingnummer: {number}"
     },
     "period": {
       "start": "Begin",
@@ -12067,7 +12505,11 @@
       "unitPrice": "Eenheidsprijs",
       "total": "Totaal",
       "unitIdentifiers": "Identificatoren: {identifiers}",
-      "insured": "Gedekt door breuk-/diefstaldekking"
+      "insured": "Gedekt door breuk-/diefstaldekking",
+      "assetNumber": "Artikelnummer",
+      "mileageIncluded": "{km} km inbegrepen",
+      "mileageExtra": "elke extra km {price}",
+      "mileageUnlimited": "Onbeperkt kilometers"
     },
     "totals": {
       "subtotalHT": "Subtotaal (excl. BTW)",
@@ -12084,7 +12526,8 @@
       "includedHT": "waarvan excl. BTW",
       "includedTax": "waarvan BTW ({rate}%)",
       "includedTaxNoRate": "waarvan BTW",
-      "deposit": "Borg"
+      "deposit": "Borg",
+      "smallBusiness": "Volgens § 19 van de Duitse btw-wet (UStG) wordt geen btw berekend."
     },
     "paymentTypes": {
       "rental": "Verhuur",
@@ -12123,7 +12566,8 @@
       "onLink": "Elektronisch ondertekend",
       "signerLabel": "Ondertekenaar:",
       "signedOnLabel": "Ondertekend op:",
-      "validatedOnLabel": "Bevestigd op:"
+      "validatedOnLabel": "Bevestigd op:",
+      "termsIntro": "De verhuurder en de klant sluiten dit contract onder de volgende huurvoorwaarden."
     },
     "conditions": {
       "condition1": "Het materiaal wordt in goede staat verhuurd",
@@ -12133,15 +12577,14 @@
     },
     "legal": {
       "text1": "Dit document dient als huurcontract en factuur. Het bevestigt de overeenkomst tussen de partijen voor de verhuur van het hierboven beschreven materiaal onder de genoemde voorwaarden.",
-      "text2": "Bij te late betaling worden vertragingsrente tegen het wettelijke tarief toegepast. Vaste vergoeding voor incassokosten: 40 euro.",
-      "companyInfo": "{name} - KvK {siret}",
-      "tvaApplicable": "BTW {tva}",
-      "tvaNotApplicable": "BTW niet van toepassing, art. 293 B van de CGI"
+      "text2": "Bij te late betaling worden vertragingsrente tegen het wettelijke tarief toegepast. Vaste vergoeding voor incassokosten: 40 euro."
     },
     "footer": {
       "poweredBy": "Mogelijk gemaakt door Louez.io",
-      "generatedOn": "Document gegenereerd op {date}"
-    }
+      "generatedOn": "Document gegenereerd op {date}",
+      "page": "Pagina {page} van {total}"
+    },
+    "previewWatermark": "VOORBEELD"
   },
   "validation": {
     "required": "Dit veld is vereist",
@@ -12348,6 +12791,7 @@
     "invalidAmount": "Ongeldig bedrag",
     "amountExceedsDeposit": "Bedrag overschrijdt geïnde borg",
     "amountExceedsDue": "Het bedrag is hoger dan wat nog openstaat",
+    "amountsChanged": "Het openstaande bedrag is gewijzigd. Controleer het opnieuw.",
     "paymentNotFound": "Deze betaling bestaat niet meer. Laad de pagina opnieuw.",
     "amountTooPrecise": "Dit bedrag heeft meer decimalen dan de valuta toestaat.",
     "currencyNotSupportedForPayments": "Betalingen in deze valuta kunnen niet worden geregistreerd: Louez ondersteunt geen valuta met drie decimalen.",
@@ -13168,7 +13612,8 @@
     "documents": {
       "contract": "Huurovereenkomst",
       "departure_inspection": "Inspectierapport bij vertrek",
-      "return_inspection": "Inspectierapport bij retour"
+      "return_inspection": "Inspectierapport bij retour",
+      "contract_and_report": "Huurovereenkomst en vertrekrapport"
     },
     "reservation": "Boeking nr. {number}",
     "helpLabel": "Hulp",
@@ -13197,7 +13642,8 @@
     "clear": "Wissen",
     "accept": {
       "contract": "Ik heb de overeenkomst en de huurvoorwaarden gelezen en ga ermee akkoord.",
-      "inspection": "Ik bevestig de staat die in dit rapport is beschreven."
+      "inspection": "Ik bevestig de staat die in dit rapport is beschreven.",
+      "contract_and_report": "Ik heb de huurovereenkomst met de voorwaarden gelezen en ga ermee akkoord. Ik bevestig de staat die in het vertrekrapport is beschreven."
     },
     "submit": "Ondertekenen",
     "failed": "De handtekening kon niet worden opgeslagen. Probeer het opnieuw.",
@@ -13220,7 +13666,18 @@
     "unavailable": {
       "title": "Document niet beschikbaar",
       "description": "Het kan nu niet worden getoond. Vraag de winkel om een nieuwe link."
-    }
+    },
+    "notClean": "niet schoon",
+    "refund": "Terug naar u",
+    "owed": "Nog te betalen",
+    "objection": {
+      "label": "Ik ben het niet eens met een vermelding.",
+      "reason": "Wat klopt er niet?"
+    },
+    "presentAtHandover": "Al aanwezig bij overdracht",
+    "newDamage": "Nieuwe schade",
+    "unsafe": "niet verkeersveilig / niet bruikbaar",
+    "bothHint": "Uw handtekening geldt voor beide documenten."
   },
   "partnerSpace": {
     "metaTitle": "Partnerpagina",

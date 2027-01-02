@@ -493,6 +493,7 @@
       "invoice": "Rechnung",
       "credit_note": "Gutschrift",
       "deposit_statement": "Kautionsabrechnung",
+      "incident_report": "Schadensbericht",
       "supplement": "Nachberechnung",
       "correction": "Rechnungskorrektur",
       "cancellation": "Stornorechnung"

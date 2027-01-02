@@ -27,7 +27,11 @@ import { isPlaceholderCustomerEmail } from "@/components/dashboard/util.advisor-
 import { AcceptRequestDialog } from "@/components/dashboard/accept-request-dialog";
 import { useStore } from "@/contexts/store-context";
 import { reservationsQueries } from "@/lib/queries/reservations.queries";
-import { getDepositTotals, getRentalPaid } from "@/lib/reservations/util.payment-status";
+import {
+  getDepositStillToReturn,
+  getDepositTotals,
+  getRentalPaid,
+} from "@/lib/reservations/util.payment-status";
 import { getReservationRentalAmount, isReservationCatchUp } from "@louez/utils";
 import { ReservationOverbookingDialog } from "@/components/dashboard/reservation-overbooking-dialog";
 import { SigningLinkDialog } from "@/components/dashboard/signing-link-dialog";
@@ -79,7 +83,7 @@ interface ReservationMoneyState {
   rentalPaid: number;
   depositAmount: number;
   depositCollected: number;
-  depositReturned: number;
+  depositStillToReturn: number;
   depositHeld: number;
   hasActiveAuthorization: boolean;
   checklist: PickupChecklist;
@@ -130,7 +134,7 @@ const readReservationMoneyState = async (
   const rentalAmount = getReservationRentalAmount(detail);
   const rentalPaid = getRentalPaid(payments, currency);
   const depositAmount = Number.parseFloat(detail.depositAmount || "0");
-  const { collected, returned, held } = getDepositTotals(payments);
+  const { collected, held } = getDepositTotals(payments);
   const authorizationExpiresAt = detail.depositAuthorizationExpiresAt
     ? new Date(detail.depositAuthorizationExpiresAt)
     : null;
@@ -148,7 +152,7 @@ const readReservationMoneyState = async (
     rentalPaid,
     depositAmount,
     depositCollected: collected,
-    depositReturned: returned,
+    depositStillToReturn: getDepositStillToReturn(payments, detail.depositKept),
     depositHeld: held,
     hasActiveAuthorization,
     checklist: getPickupChecklist({
@@ -841,7 +845,7 @@ export function ReservationConfirmDialogs({
         rentalPaid={returning?.rentalPaid ?? 0}
         depositAmount={returning?.depositAmount ?? 0}
         depositCollected={returning?.depositCollected ?? 0}
-        depositReturned={returning?.depositReturned ?? 0}
+        depositStillToReturn={returning?.depositStillToReturn ?? 0}
         hasActiveAuthorization={returning?.hasActiveAuthorization ?? false}
         currency={currency}
         onConfirm={() => void confirmReturn()}

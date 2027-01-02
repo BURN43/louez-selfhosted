@@ -32,7 +32,26 @@
     "condition": "상태",
     "photos": "사진",
     "notes": "메모",
-    "photoUnavailable": "사진을 표시할 수 없음"
+    "photoUnavailable": "사진을 표시할 수 없음",
+    "point": "점검 항목",
+    "departure": "출고",
+    "return": "반납",
+    "cleanliness": "청결도",
+    "clean": "깨끗함",
+    "notClean": "깨끗하지 않음",
+    "yes": "예",
+    "no": "아니요",
+    "presentAtHandover": "인도 시 이미 있던 결함",
+    "newDamage": "새 손상",
+    "unsafe": "운행 부적합 / 사용 불가"
+  },
+  "settlement": {
+    "title": "보증금",
+    "collected": "받은 보증금",
+    "agreed": "합의한 보증금",
+    "refund": "고객에게 환급",
+    "owed": "고객이 더 낼 금액",
+    "proof": "고객은 손해가 없었거나 더 적었다는 것을 증명할 수 있습니다."
   },
   "signature": {
     "customerSignature": "고객 서명",
@@ -40,7 +59,9 @@
     "ipAddress": "IP 주소",
     "notSigned": "서명되지 않음",
     "signer": "서명자",
-    "signedVersionMissing": "서명된 버전이 보관되지 않음: 현재 점검 내용으로 재현한 보고서입니다."
+    "signedVersionMissing": "서명된 버전이 보관되지 않음: 현재 점검 내용으로 재현한 보고서입니다.",
+    "staffSignature": "대여업체 서명",
+    "objection": "고객의 이의"
   },
   "footer": {
     "poweredBy": "Louez.io로 구동",

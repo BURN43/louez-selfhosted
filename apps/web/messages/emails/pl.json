@@ -493,6 +493,7 @@
       "invoice": "Faktura",
       "credit_note": "Korekta faktury",
       "deposit_statement": "Rozliczenie kaucji",
+      "incident_report": "Raport o szkodzie",
       "supplement": "Dopłata",
       "correction": "Korekta faktury",
       "cancellation": "Faktura anulująca"

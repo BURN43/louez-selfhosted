@@ -25,7 +25,7 @@ import {
   previewGermanCorrection,
   previewGermanSupplement,
 } from "@/lib/invoicing/german-service";
-import { isGermanStore } from "@/lib/invoicing/german-store";
+import { isGermanStore } from "@/lib/utils/util.german-store";
 import { tryGenerateInvoiceForPayment } from "@/lib/invoicing/service";
 import { pollSuperPdpInvoiceEvents } from "@/lib/invoicing/superpdp-events";
 import { tryTransmitInvoiceNow } from "@/lib/invoicing/superpdp-transmission";
@@ -38,7 +38,7 @@ export const invoicesPort: InvoicesPort = {
       .from(stores)
       .where(eq(stores.id, storeId))
       .limit(1);
-    if (await isGermanStore(storeId, store?.settings ?? null)) {
+    if (isGermanStore(store?.settings)) {
       await issueGermanInvoice(storeId, reservationId, sendToCustomer);
       return { generatedCount: 1 };
     }

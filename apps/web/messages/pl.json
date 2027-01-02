@@ -2846,7 +2846,8 @@
           "signedWith": "Podpisano {date} · {method}",
           "invoices": "Faktury i korekty ({count})",
           "paidNothingInvoiced": "Zapłacono {amount}, nic nie zafakturowano",
-          "open": "Otwórz",
+          "show": "Pokaż",
+          "hide": "Ukryj",
           "inspection": "Protokół",
           "inspectionDetail": "Wydanie {departure} · zwrot {return}",
           "inspectionStarted": "rozpoczęty",
@@ -3954,7 +3955,16 @@
             "confirm": "Zwróć ponownie {amount}"
           }
         },
-        "unpaidWarning": "Pozostało {formattedAmount} do pobrania dla tej rezerwacji"
+        "unpaidWarning": "Pozostało {formattedAmount} do pobrania dla tej rezerwacji",
+        "collect": {
+          "title": "Przyjmij {amount}",
+          "description": "Zapisywane są dwie osobne płatności: wynajem i kaucja.",
+          "total": "Razem",
+          "method": "Jak płaci klient?",
+          "received": "Otrzymano",
+          "separately": "Osobno lub częściowo",
+          "done": "Otrzymano wynajem i kaucję"
+        }
       },
       "requestPaymentModal": {
         "title": "Poproś o płatność",
@@ -4237,6 +4247,119 @@
         "nothingToday": "Dziś nic.",
         "nothingAhead": "Od dziś nic."
       },
+      "incident": {
+        "report": "Zgłoś problem",
+        "back": "Wróć do rezerwacji",
+        "what": "Co się stało?",
+        "titles": {
+          "theft": "Zgłoś kradzież",
+          "loss": "Zgłoś utratę",
+          "defect": "Zgłoś usterkę",
+          "accident": "Zgłoś wypadek"
+        },
+        "kinds": {
+          "theft": "Kradzież",
+          "loss": "Utrata",
+          "defect": "Usterka",
+          "accident": "Wypadek lub uszkodzenie"
+        },
+        "kindHints": {
+          "theft": "Przedmiot został skradziony",
+          "loss": "Brakuje przedmiotu lub jego części",
+          "defect": "Coś nie działa lub jest zepsute",
+          "accident": "Wypadek lub uszkodzenie w czasie najmu"
+        },
+        "item": "Który przedmiot?",
+        "pickItem": "Proszę wybrać przedmiot",
+        "details": "Szczegóły",
+        "noticedDay": "Zauważono dnia",
+        "day": "Zdarzyło się dnia",
+        "time": "Godzina",
+        "pickTime": "Proszę podać dzień i godzinę",
+        "place": "Miejsce",
+        "extent": "Czego brakuje?",
+        "extents": {
+          "whole": "Całego przedmiotu",
+          "part": "Części lub akcesorium"
+        },
+        "usability": "Czy można go jeszcze używać?",
+        "usabilities": {
+          "usable": "Tak",
+          "limited": "Tylko częściowo",
+          "unusable": "Nie"
+        },
+        "descriptions": {
+          "theft": "Co wiadomo?",
+          "loss": "Co wiadomo?",
+          "defect": "Co nie działa?",
+          "accident": "Co się stało?"
+        },
+        "describe": "Proszę krótko opisać",
+        "missing": "Brakuje jeszcze danych",
+        "othersInvolved": "Inni uczestnicy",
+        "othersHint": "Imię i nazwisko, telefon, numer rejestracyjny, świadkowie",
+        "police": "Policja",
+        "policeReference": "Numer sprawy",
+        "policeStation": "Komisariat",
+        "addLater": "Można to uzupełnić później.",
+        "photos": "Zdjęcia",
+        "offer": "Przedmiot",
+        "block": "Zablokuj przedmiot",
+        "blockUnit": "Od teraz nie można go rezerwować",
+        "blockStock": "Stan magazynowy spada o 1 do czasu odblokowania",
+        "laterBookings": "{count, plural, one {Dotyczy # późniejszej rezerwacji} few {Dotyczy # późniejszych rezerwacji} many {Dotyczy # późniejszych rezerwacji} other {Dotyczy # późniejszej rezerwacji}}",
+        "rent": "Czynsz najmu",
+        "rentDecisions": {
+          "ended": "Od tego momentu bez czynszu",
+          "reduced": "Niższy czynsz",
+          "unchanged": "Czynsz bez zmian",
+          "open": "Do ustalenia"
+        },
+        "rentReduction": "Kwota do zwrotu klientowi",
+        "rentNote": "Propozycja na podstawie umowy. Tutaj nic nie jest wypłacane.",
+        "rentBack": "{amount} do zwrotu",
+        "deposit": "Kaucja {amount}",
+        "depositTitle": "Kaucja",
+        "depositDecisions": {
+          "held": "zatrzymana do wyjaśnienia",
+          "unchanged": "zgodnie z ustaleniami"
+        },
+        "depositHints": {
+          "held": "Rozliczenie następuje w protokole zwrotu",
+          "unchanged": "Wypłata przy zwrocie przedmiotu"
+        },
+        "save": "Zapisz problem",
+        "saved": "Problem zapisany",
+        "reported": {
+          "theft": "Zgłoszono kradzież",
+          "loss": "Zgłoszono utratę",
+          "defect": "Zgłoszono usterkę",
+          "accident": "Zgłoszono wypadek lub uszkodzenie"
+        },
+        "stillMissing": "jeszcze brakuje",
+        "complete": "Uzupełnij",
+        "change": "Zmień",
+        "blockedSince": "zablokowany od {date}",
+        "released": "ponownie odblokowany",
+        "release": "Odblokuj",
+        "close": "Zakończ",
+        "closedOn": "zakończono {date}",
+        "stillBlocked": "przedmiot nadal zablokowany",
+        "reopen": "Otwórz ponownie",
+        "reportTitle": "Raport: {kind}",
+        "bookingNumber": "Rezerwacja nr {number}",
+        "createdOn": "Utworzono {date}",
+        "customer": "Klient",
+        "landlord": "Wynajmujący",
+        "itemTitle": "Przedmiot najmu",
+        "handedOver": "Wydano {date}",
+        "stateAtPickup": "Stan przy wydaniu",
+        "state": "Stan",
+        "rentAndDeposit": "Czynsz i kaucja",
+        "toAdd": "do uzupełnienia",
+        "reportNote": "Dane przedstawiają stan na dziś. Nie stanowią uznania winy.",
+        "signHere": "Miejscowość, data, podpis"
+      },
       "extraKm": {
         "title": "Dodatkowe kilometry",
         "terms": "Pakiet: {km} km w cenie, potem {price} za km.",
@@ -4277,6 +4400,7 @@
           "invoice": "Faktura",
           "credit_note": "Korekta faktury",
           "deposit_statement": "Rozliczenie kaucji",
+          "incident_report": "Raport o szkodzie",
           "supplement": "Dopłata",
           "correction": "Korekta faktury",
           "cancellation": "Faktura anulująca"
@@ -6921,8 +7045,12 @@
           "tally": {
             "ok": "{count, plural, one {# pozycja OK} few {# pozycje OK} many {# pozycji OK} other {# pozycji OK}}",
             "wear": "{count} ze zużyciem",
-            "damage": "{count} z uszkodzeniem"
-          }
+            "damage": "{count} z uszkodzeniem",
+            "open": "{count, plural, one {# punkt otwarty} few {# punkty otwarte} many {# punktów otwartych} other {# punktu otwartego}}",
+            "defects": "{count, plural, one {# usterka} few {# usterki} many {# usterek} other {# usterki}}",
+            "unsafe": "{count} niebezpieczne / nienadające się do użytku"
+          },
+          "tickHint": "Zaznacz, co jest w porządku."
         },
         "conditions": {
           "excellent": "Doskonały",
@@ -6953,7 +7081,11 @@
           "name": "Imię i nazwisko podpisującego",
           "skip": "Pomiń",
           "skipDescription": "Protokół zostanie zapisany bez podpisu",
-          "signedAt": "Podpisano {date}"
+          "signedAt": "Podpisano {date}",
+          "staffTitle": "Podpis wynajmującego",
+          "staffHint": "Klient podpisuje jako drugi.",
+          "staffPlaceholder": "Podpisz tutaj",
+          "staffMissing": "Brakuje podpisu wynajmującego"
         },
         "summary": {
           "totalItems": "Sprzęt",
@@ -7022,7 +7154,153 @@
           "startInspection": "Rozpocznij protokół"
         },
         "modeSectionDescription": "Co się dzieje, gdy potwierdzasz, że klient odebrał lub zwrócił sprzęt.",
-        "contentSection": "Zdjęcia, podpis i raport"
+        "contentSection": "Zdjęcia, podpis i raport",
+        "points": {
+          "clean": "Czysty",
+          "required": "Proszę wypełnić",
+          "atPickup": "Przy wydaniu: {value}",
+          "missing": "{count, plural, one {Brakuje # punktu kontroli} few {Brakuje # punktów kontroli} many {Brakuje # punktów kontroli} other {Brakuje # punktu kontroli}}",
+          "yes": "tak",
+          "lastReading": "Ostatni stan: {value}",
+          "belowLast": "Niższy niż ostatni stan. Sprawdź.",
+          "asDefect": "Zapisz „{name}” jako usterkę",
+          "allInOrder": "Wszystko w porządku",
+          "open": {
+            "title": "Nie wszystko jest zaznaczone",
+            "description": "W protokole będzie zapisane:",
+            "no": "nie",
+            "empty": "nie podano",
+            "back": "Wstecz",
+            "finish": "Zakończ mimo to"
+          }
+        },
+        "deposit": {
+          "title": "Rozlicz kaucję",
+          "description": "Klient widzi powody i kwoty w protokole.",
+          "collected": "Otrzymana kaucja",
+          "agreed": "Uzgodniona kaucja, jeszcze nieoznaczona jako zapłacona",
+          "cleaning": "Czyszczenie",
+          "fromContract": "Z umowy",
+          "estimate": "Szacowany koszt",
+          "reason": "Powód",
+          "amountOf": "Kwota za: {reason}",
+          "add": "Kolejne potrącenie",
+          "refund": "Do zwrotu dla: {name}",
+          "owed": "{name} ma jeszcze do zapłaty",
+          "noPayment": "Tutaj nic nie jest wypłacane. Zwrot należy wpisać w rezerwacji.",
+          "late": "Spóźniony zwrot",
+          "lateDays": "{count, plural, one {# rozpoczęty dzień} few {# rozpoczęte dni} many {# rozpoczętych dni} other {# rozpoczętego dnia}} zgodnie z umową. Zaznacz, jeśli to naliczasz.",
+          "isDamage": "To szkoda (bez VAT)"
+        },
+        "checklist": {
+          "title": "Osobna lista kontrolna dla każdego rodzaju sprzętu",
+          "description": "Co sprawdzasz przy wydaniu i zwrocie. Przyczepa wymaga innych punktów niż koparka.",
+          "scope": "Dotyczy",
+          "allItems": "Wszystkie przedmioty",
+          "empty": "Brak list. Utwórz pierwszą z szablonu.",
+          "add": "Dodaj punkt",
+          "newPoint": "Nowy punkt",
+          "editPoint": "Edytuj punkt",
+          "name": "Co należy sprawdzić?",
+          "type": "Typ",
+          "unit": "Jednostka",
+          "unitPlaceholder": "np. szt., godz., km",
+          "when": "Kiedy",
+          "isRequired": "Musi być wypełnione",
+          "required": "Wymagane",
+          "types": {
+            "checkbox": "Pole wyboru",
+            "number": "Liczba",
+            "text": "Tekst"
+          },
+          "sides": {
+            "both": "Wydanie i zwrot",
+            "departure": "tylko wydanie",
+            "return": "tylko zwrot"
+          },
+          "sidesShort": {
+            "both": "Oba",
+            "departure": "Wydanie",
+            "return": "Zwrot"
+          },
+          "templates": {
+            "trailer": "Przyczepa",
+            "excavator": "Koparka / maszyna budowlana",
+            "plate": "Zagęszczarka",
+            "cutter": "Przecinarka do betonu",
+            "vehicle": "Pojazd",
+            "blank": "Pusta"
+          },
+          "points": {
+            "pieces": "szt.",
+            "spareWheel": "Koło zapasowe",
+            "registration": "Dowód rejestracyjny",
+            "licence": "Prawo jazdy okazane",
+            "hours": "Liczba roboczogodzin",
+            "keys": "Klucze",
+            "fuel": "Pełny bak",
+            "lights": "Oświetlenie działa",
+            "tires": "Opony w porządku",
+            "coupling": "Zaczep i linka bezpieczeństwa w porządku",
+            "jockeyWheel": "Koło podporowe w porządku",
+            "tarp": "Plandeka i zabudowa bez uszkodzeń",
+            "lock": "Zamek i klucze w komplecie",
+            "fuelLevel": "Poziom paliwa",
+            "leaks": "Brak wycieków oleju i hydrauliki",
+            "tracks": "Gąsienice lub opony w porządku",
+            "attachments": "Łyżki i osprzęt",
+            "manual": "Instrukcja w komplecie",
+            "instruction": "Przeszkolenie otrzymane",
+            "oil": "Poziom oleju w porządku",
+            "starts": "Uruchamia się i pracuje",
+            "plateIntact": "Płyta i uchwyt bez uszkodzeń",
+            "mat": "Mata gumowa w komplecie",
+            "blade": "Tarcza bez pęknięć",
+            "guard": "Osłona zamocowana",
+            "water": "Przyłącze wody szczelne",
+            "tools": "Narzędzie do wymiany tarczy w komplecie",
+            "odometer": "Stan licznika",
+            "bodywork": "Karoseria i szyby bez uszkodzeń",
+            "safetyKit": "Trójkąt, kamizelka, apteczka w komplecie"
+          },
+          "create": "Utwórz listę",
+          "edit": "Edytuj listę",
+          "pickTemplate": "Wybierz szablon. Wszystkie punkty możesz potem zmienić.",
+          "listName": "Nazwa listy",
+          "someItems": "Wybrane artykuły",
+          "allHint": "Te punkty dochodzą do każdego artykułu.",
+          "scopeHint": "Kategorie lub pojedyncze produkty. Lista produktu ma pierwszeństwo.",
+          "replaces": "Jest już lista dla tego wyboru. Ta ją zastąpi.",
+          "pointCount": "{count, plural, one {# punkt} few {# punkty} many {# punktów} other {# punktu}}",
+          "moveUp": "Przesuń „{name}” w górę",
+          "moveDown": "Przesuń „{name}” w dół",
+          "confirmDelete": "Na pewno usuń",
+          "addPoint": "Dodaj",
+          "applyPoint": "Zastosuj"
+        },
+        "defects": {
+          "existing": "Istniejące usterki",
+          "atPickup": "Obecne już przy wydaniu",
+          "newDamage": "Nowe uszkodzenie",
+          "add": "Dodaj usterkę",
+          "addDamage": "Dodaj nowe uszkodzenie",
+          "none": "Brak wpisów.",
+          "hint": "Widnieje w każdym protokole wydania, dopóki nie dotkniesz „Naprawione”.",
+          "onProduct": "Egzemplarze tego artykułu nie są prowadzone osobno: usterka dotyczy całego artykułu.",
+          "what": "Co to jest?",
+          "placeholder": "Na przykład: rysa po lewej stronie",
+          "photo": "Zdjęcie (opcjonalnie)",
+          "openPhoto": "Zobacz zdjęcie: {name}",
+          "unsafe": "Niezdatne do ruchu / do użytku",
+          "unsafeHint": "Napraw usterkę lub zablokuj sprzęt, zanim zostanie wydany.",
+          "fixed": "Naprawione",
+          "newHint": "Po zakończeniu zwrotu zostanie zapisane jako usterka sprzętu.",
+          "block": "Zablokuj sprzęt",
+          "blocked": "Sprzęt zablokowany",
+          "blockedHint": "Przypisz do rezerwacji inny egzemplarz.",
+          "handOver": "Wydaj mimo to",
+          "pointNotOk": "{name}: nie"
+        }
       },
       "payments": {
         "title": "Płatności",
@@ -8458,6 +8736,150 @@
         "daysHelp": "Dni kalendarzowe od oznaczenia wynajmu jako zwróconego, od 1 do {max}. Blokada na karcie, która nigdy nie została pobrana, nie jest liczona: jest zwalniana, a nie zwracana.",
         "offHelp": "Domyślnie wyłączone. Wyłączenie ukrywa śledzenie i jego alerty; żadna płatność ani historia nie zostaje usunięta."
       },
+      "companyIdentity": {
+        "title": "Firma",
+        "description": "Te dane wpisuje się tylko tutaj. Korzystają z nich umowa, protokół, informacje prawne i sklep.",
+        "edit": "Otwórz dane firmy",
+        "missing": "{count, plural, one {Brakuje # informacji} few {Brakuje # informacji} many {Brakuje # informacji} other {Brakuje # informacji}}",
+        "missingNames": {
+          "legalName": "Nazwa firmy",
+          "legalForm": "Forma prawna",
+          "ownerName": "Właściciel lub prezes zarządu",
+          "address": "Adres",
+          "phone": "Telefon",
+          "email": "E-mail",
+          "taxNumber": "Numer podatkowy (Steuernummer)"
+        },
+        "missingHints": {
+          "legalName": "Brakuje. Widoczne w umowie i informacjach prawnych.",
+          "legalForm": "Brakuje. Widoczne w umowie i informacjach prawnych.",
+          "ownerName": "Brakuje. W przypadku GmbH lub UG: prezes zarządu.",
+          "address": "Brakuje. Ulica, kod pocztowy i miejscowość są widoczne w umowie i informacjach prawnych.",
+          "phone": "Brakuje. Widoczne w umowie i informacjach prawnych.",
+          "email": "Brakuje. Widoczne w umowie i informacjach prawnych.",
+          "taxNumber": "Brakuje. Na fakturach potrzebny jest ten numer lub numer VAT (USt-IdNr.)."
+        },
+        "name": {
+          "title": "Nazwa",
+          "legalName": "Nazwa firmy",
+          "legalForm": "Forma prawna",
+          "choose": "Proszę wybrać",
+          "owner": "Właściciel",
+          "ownerHint": "W przypadku GmbH lub UG: prezes zarządu"
+        },
+        "address": {
+          "title": "Adres",
+          "street": "Ulica i numer",
+          "postalCode": "Kod pocztowy",
+          "city": "Miejscowość",
+          "pickupHere": "Klienci odbierają tutaj",
+          "pickupHereHint": "Wyłączone: osobny adres odbioru",
+          "pickup": "Adres odbioru"
+        },
+        "contact": {
+          "title": "Kontakt",
+          "phone": "Telefon",
+          "email": "E-mail"
+        },
+        "tax": {
+          "title": "Podatki",
+          "smallBusiness": "Mała firma zwolniona z VAT (Kleinunternehmer, § 19 UStG)",
+          "smallBusinessHint": "Włączone: ceny bez VAT, z adnotacją w umowie. Stawkę zmienia się w sekcji „Podatki”.",
+          "taxNumber": "Numer podatkowy (Steuernummer)",
+          "vatNumber": "Numer VAT (USt-IdNr., jeśli jest)"
+        },
+        "register": {
+          "title": "Rejestr handlowy (Handelsregister)",
+          "description": "Tylko jeśli firma jest wpisana do rejestru",
+          "court": "Sąd rejestrowy",
+          "number": "Numer w rejestrze"
+        },
+        "usedIn": {
+          "title": "Gdzie widoczne są dane",
+          "contract": "Umowa najmu",
+          "inspection": "Protokół wydania i zwrotu",
+          "legalNotice": "Informacje prawne (Impressum)",
+          "missing": "Brakuje: {fields}",
+          "done": "Komplet"
+        },
+        "region": {
+          "title": "Kraj, strefa czasowa i waluta"
+        }
+      },
+      "rentalContract": {
+        "title": "Umowa najmu",
+        "description": "Warunki w umowie najmu i w sklepie",
+        "edit": "Otwórz umowę najmu",
+        "shopNote": "Te warunki pochodzą z umowy najmu. Można je zmienić tylko tam.",
+        "companyMissing": "Do umowy brakuje danych firmy",
+        "activeNote": "Zmiany dotyczą nowych rezerwacji. Istniejące umowy pozostają bez zmian.",
+        "inactiveNote": "Umowy jeszcze nie korzystają z tych tekstów. Najpierw należy je sprawdzić, a potem włączyć.",
+        "legalReview": "Teksty są projektem. Przed użyciem powinien je sprawdzić prawnik.",
+        "activate": "Włącz teksty",
+        "preview": "Podgląd",
+        "notSet": "Jeszcze nie ustawiono",
+        "missingValue": "Brakuje: {name}. Ten akapit nie jest drukowany.",
+        "unknownName": "Nieznana wartość {name}",
+        "printSection": "Drukuj „{title}”",
+        "resetAll": "Przywróć domyślne wersje wszystkich tekstów",
+        "units": {
+          "years": "lat",
+          "hoursBefore": "godz. wcześniej",
+          "dailyPrices": "cena za dzień"
+        },
+        "values": {
+          "title": "Wartości",
+          "description": "Są wstawiane do tekstów automatycznie.",
+          "cleaningFee": "Czyszczenie",
+          "minimumAge": "Minimalny wiek",
+          "lateReturnDays": "Spóźniony zwrot, za każdy rozpoczęty dzień",
+          "freeCancellationHours": "Bezpłatne anulowanie do",
+          "lateCancellationDays": "Opłata po tym terminie",
+          "ownExpenses": "Wydatki klienta w razie awarii do",
+          "excess": "Udział własny w szkodzie",
+          "abroad": "Wyjazdy za granicę",
+          "shared": "Termin anulowania obowiązuje także w zasadach rezerwacji.",
+          "insuranceScope": "Co jest ubezpieczone?"
+        },
+        "abroad": {
+          "forbidden": "Niedozwolone",
+          "on_request": "Na zapytanie",
+          "allowed": "Dozwolone"
+        },
+        "sections": {
+          "title": "Sekcje",
+          "description": "Dotknij, aby edytować. Przełącznik usuwa sekcję z umowy."
+        },
+        "additions": {
+          "title": "Dodatki według kategorii",
+          "description": "Widoczne w umowie tylko wtedy, gdy wynajmowany jest taki przedmiot.",
+          "onlyFor": "Tylko dla kategorii {category}",
+          "noCategory": "Proszę wybrać kategorię, inaczej dodatek nie zostanie wydrukowany"
+        },
+        "editor": {
+          "title": "Edytuj sekcję",
+          "heading": "Nagłówek",
+          "text": "Tekst",
+          "textHint": "Pusty wiersz rozpoczyna nowy akapit. „- ” na początku wiersza tworzy listę.",
+          "category": "Kategoria",
+          "chooseCategory": "Wybierz kategorię",
+          "categoryHint": "Dodatek jest w umowie tylko wtedy, gdy wynajmowany jest przedmiot z tej kategorii.",
+          "unknown": "Umowa nie zna tych wartości: {names}. Zostaną wydrukowane tak, jak są zapisane.",
+          "insert": "Wstaw wartość",
+          "reset": "Przywróć",
+          "apply": "Zastosuj"
+        },
+        "insured": "Przedmioty są ubezpieczone",
+        "insuranceScopePlaceholder": "np. kradzież i pożar",
+        "insurance": {
+          "open": "Jeszcze nie podano",
+          "openHint": "Umowa nie wspomina o ubezpieczeniu. Możesz to uzupełnić tutaj w każdej chwili.",
+          "no": "Nie",
+          "noHint": "Umowa mówi, że szkody w sprzęcie nie są ubezpieczone przez Ciebie.",
+          "yes": "Tak",
+          "yesHint": "W umowie jest napisane, że wynajmujący ma ubezpieczenie. Nic więcej nie jest obiecywane."
+        }
+      },
       "extras": {
         "title": "Dodatki",
         "description": "Co klienci mogą dodać do wynajmu: pakiety kilometrów, ubezpieczenie, drugi kierowca, pasy.",
@@ -8507,7 +8929,9 @@
           "driver": "Dodatkowy kierowca",
           "straps": "Pasy mocujące",
           "blank": "Własny dodatek"
-        }
+        },
+        "insuranceOpen": "Szablon ubezpieczenia pojawi się, gdy w umowie podasz, czy sprzęt jest ubezpieczony.",
+        "insuranceOpenLink": "Podaj w umowie"
       },
       "emailDelivery": {
         "title": "Wysyłka e-maili",
@@ -9712,7 +10136,8 @@
       "title": {
         "contract": "Daj umowę do podpisu",
         "departure_inspection": "Daj protokół wydania do podpisu",
-        "return_inspection": "Daj protokół zwrotu do podpisu"
+        "return_inspection": "Daj protokół zwrotu do podpisu",
+        "contract_and_report": "Daj umowę i protokół wydania do podpisu"
       },
       "helpLabel": "Jak to działa",
       "help": "Najlepiej: klient skanuje kod QR telefonem albo otwierasz link na niezalogowanym tablecie. Możesz też otworzyć go na tym urządzeniu i podać je klientowi: strona pokazuje tylko ten dokument, nigdy Twojej sesji. Link działa raz i wygasa po 15 minutach.",
@@ -9879,12 +10304,17 @@
         "useDeposit": "Rozlicz z kaucją (nadal zatrzymane: {amount})",
         "incomplete": "Uzupełnij opis, ilość i cenę każdej pozycji.",
         "success": "Wystawiono dopłatę {number}",
-        "error": "Nie udało się utworzyć dopłaty."
+        "error": "Nie udało się utworzyć dopłaty.",
+        "fromReport": "Przejęte z protokołu zwrotu. Usunięte pozycje nie zostaną naliczone."
       },
       "deposit": {
         "title": "Rozliczenie kaucji",
         "open": "Do zwrotu pozostało: {amount}",
         "settled": "W pełni rozliczona"
+      },
+      "unbilled": {
+        "title": "Z protokołu zwrotu jeszcze niezafakturowane: {amount}",
+        "invoiceFirst": "Najpierw utwórz fakturę"
       }
     }
   },
@@ -11413,7 +11843,11 @@
         "email": "Email",
         "phone": "Telefon",
         "address": "Adres",
-        "metaDescription": "Nota prawna {name}: wydawca strony, hosting i dane kontaktowe."
+        "metaDescription": "Nota prawna {name}: wydawca strony, hosting i dane kontaktowe.",
+        "owner": "Właściciel",
+        "representedBy": "Reprezentowana przez",
+        "register": "Rejestr",
+        "vatNumber": "Numer identyfikacyjny VAT (USt-IdNr.)"
       },
       "hosting": {
         "title": "Hosting",
@@ -12051,7 +12485,11 @@
     "parties": {
       "landlord": "Wynajmujący",
       "customer": "Klient",
-      "contact": "Kontakt"
+      "contact": "Kontakt",
+      "owner": "Właściciel: {name}",
+      "representedBy": "Reprezentacja: {name}",
+      "vatNumber": "Numer VAT (USt-IdNr.): {number}",
+      "taxNumber": "Numer podatkowy (Steuernummer): {number}"
     },
     "period": {
       "start": "Początek",
@@ -12067,7 +12505,11 @@
       "unitPrice": "Cena jedn.",
       "total": "Suma",
       "unitIdentifiers": "Identyfikatory: {identifiers}",
-      "insured": "Objęte ochroną przed uszkodzeniem/kradzieżą"
+      "insured": "Objęte ochroną przed uszkodzeniem/kradzieżą",
+      "assetNumber": "Numer przedmiotu",
+      "mileageIncluded": "{km} km w cenie",
+      "mileageExtra": "każdy kolejny km {price}",
+      "mileageUnlimited": "Kilometry bez limitu"
     },
     "totals": {
       "subtotalHT": "Suma netto",
@@ -12084,7 +12526,8 @@
       "includedHT": "w tym netto",
       "includedTax": "w tym VAT ({rate}%)",
       "includedTaxNoRate": "w tym VAT",
-      "deposit": "Kaucja"
+      "deposit": "Kaucja",
+      "smallBusiness": "Zgodnie z § 19 niemieckiej ustawy o VAT (UStG) podatek VAT nie jest naliczany."
     },
     "paymentTypes": {
       "rental": "Wynajem",
@@ -12123,7 +12566,8 @@
       "onLink": "Podpisano elektronicznie",
       "signerLabel": "Podpisujący:",
       "signedOnLabel": "Podpisano:",
-      "validatedOnLabel": "Zatwierdzono:"
+      "validatedOnLabel": "Zatwierdzono:",
+      "termsIntro": "Wynajmujący i klient zawierają tę umowę na poniższych warunkach najmu."
     },
     "conditions": {
       "condition1": "Sprzęt jest wynajmowany w dobrym stanie technicznym",
@@ -12133,15 +12577,14 @@
     },
     "legal": {
       "text1": "Ten dokument stanowi umowę najmu i fakturę. Potwierdza umowę między stronami dotyczącą najmu sprzętu opisanego powyżej na wymienionych warunkach.",
-      "text2": "W przypadku opóźnienia płatności zostaną naliczone odsetki za zwłokę według obowiązującej stopy ustawowej. Zryczałtowane odszkodowanie za koszty windykacji: 40 EUR.",
-      "companyInfo": "{name} - NIP {siret}",
-      "tvaApplicable": "VAT {tva}",
-      "tvaNotApplicable": "VAT nie ma zastosowania, art. 293 B CGI"
+      "text2": "W przypadku opóźnienia płatności zostaną naliczone odsetki za zwłokę według obowiązującej stopy ustawowej. Zryczałtowane odszkodowanie za koszty windykacji: 40 EUR."
     },
     "footer": {
       "poweredBy": "Napędzane przez Louez.io",
-      "generatedOn": "Dokument wygenerowany {date}"
-    }
+      "generatedOn": "Dokument wygenerowany {date}",
+      "page": "Strona {page} z {total}"
+    },
+    "previewWatermark": "WZÓR"
   },
   "validation": {
     "required": "To pole jest wymagane",
@@ -12348,6 +12791,7 @@
     "invalidAmount": "Nieprawidłowa kwota",
     "amountExceedsDeposit": "Kwota przekracza pobraną kaucję",
     "amountExceedsDue": "Kwota przekracza pozostałą należność",
+    "amountsChanged": "Kwota do zapłaty się zmieniła. Sprawdź ją ponownie.",
     "paymentNotFound": "Ta płatność już nie istnieje. Odśwież stronę.",
     "amountTooPrecise": "Ta kwota ma więcej miejsc po przecinku, niż pozwala jej waluta.",
     "currencyNotSupportedForPayments": "Nie można rejestrować płatności w tej walucie: Louez nie obsługuje walut z trzema miejscami po przecinku.",
@@ -13168,7 +13612,8 @@
     "documents": {
       "contract": "Umowa najmu",
       "departure_inspection": "Protokół wydania",
-      "return_inspection": "Protokół zwrotu"
+      "return_inspection": "Protokół zwrotu",
+      "contract_and_report": "Umowa najmu i protokół wydania"
     },
     "reservation": "Rezerwacja nr {number}",
     "helpLabel": "Pomoc",
@@ -13197,7 +13642,8 @@
     "clear": "Wyczyść",
     "accept": {
       "contract": "Przeczytałem(-am) umowę i warunki najmu i je akceptuję.",
-      "inspection": "Potwierdzam stan opisany w tym protokole."
+      "inspection": "Potwierdzam stan opisany w tym protokole.",
+      "contract_and_report": "Przeczytałem(-am) umowę najmu wraz z warunkami i ją akceptuję. Potwierdzam stan opisany w protokole wydania."
     },
     "submit": "Podpisz",
     "failed": "Nie udało się zapisać podpisu. Spróbuj ponownie.",
@@ -13220,7 +13666,18 @@
     "unavailable": {
       "title": "Dokument niedostępny",
       "description": "Nie można go teraz wyświetlić. Poproś sklep o nowy link."
-    }
+    },
+    "notClean": "nieczysty",
+    "refund": "Do zwrotu dla Państwa",
+    "owed": "Pozostało do zapłaty",
+    "objection": {
+      "label": "Nie zgadzam się z jednym z wpisów.",
+      "reason": "Co się nie zgadza?"
+    },
+    "presentAtHandover": "Obecne już przy wydaniu",
+    "newDamage": "Nowe uszkodzenie",
+    "unsafe": "niezdatne do ruchu / do użytku",
+    "bothHint": "Podpis dotyczy obu dokumentów."
   },
   "partnerSpace": {
     "metaTitle": "Strefa partnera",

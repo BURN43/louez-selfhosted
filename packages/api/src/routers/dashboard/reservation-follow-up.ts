@@ -606,21 +606,24 @@ const updateStatus = storeProcedure
   .output(statusChangeOutput)
   .handler(async ({ context, input, path }) => {
     await refuseHiddenTestReservation(context, input.id);
-    return linker(context).reservation(
-      await changeStoreReservationStatus(
-        statusCaller(context),
-        {
-          id: input.id,
-          to: input.status,
-          rejectionReason: input.rejectionReason,
-          allowOverbooking: input.allowOverbooking,
-          overrideTurnoverBuffer: input.overrideTurnoverBuffer,
-          catchUp: input.catchUp,
-          expiredHuReason: input.expiredHuReason,
-        },
-        { confirm: statusConfirmation(context, path, input) },
-      ),
+    const change = await changeStoreReservationStatus(
+      statusCaller(context),
+      {
+        id: input.id,
+        to: input.status,
+        rejectionReason: input.rejectionReason,
+        allowOverbooking: input.allowOverbooking,
+        overrideTurnoverBuffer: input.overrideTurnoverBuffer,
+        catchUp: input.catchUp,
+        expiredHuReason: input.expiredHuReason,
+      },
+      { confirm: statusConfirmation(context, path, input) },
     );
+    // The booking is accepted either way: a unit not given here is picked by hand.
+    if (input.status === "confirmed") {
+      await context.dashboardReservationActions?.assignOnlyUnits?.(input.id).catch(console.error);
+    }
+    return linker(context).reservation(change);
   });
 
 const update = storeProcedure

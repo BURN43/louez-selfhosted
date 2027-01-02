@@ -353,7 +353,13 @@ describe("German invoices (database)", { skip: skipWithoutTestDatabase() }, () =
       method: "cash",
       status: "completed",
     });
-    const input = { compensation: false, itemIds: [], charges: [], useDeposit: true };
+    const input = {
+      compensation: false,
+      itemIds: [],
+      deductionIds: [],
+      charges: [],
+      useDeposit: true,
+    };
     const charges = [{ description: "Reinigung", quantity: 1, unitPrice: "35.70" }];
     assert.deepEqual(
       (await service.previewGermanSupplement(STORE, id, { ...input, charges })).problems,
@@ -413,6 +419,78 @@ describe("German invoices (database)", { skip: skipWithoutTestDatabase() }, () =
     await service.cancelGermanInvoice(STORE, charge.id);
     assert.equal(await readDeposit(), "50.00");
     assert.equal((await service.getGermanInvoiceDraft(STORE, id)).draft?.totalInclTax, "130.90");
+  });
+
+  test("what the return report keeps is charged once, by kind, and open again when cancelled", async () => {
+    const id = await addReservation("gi_report_res_0000001", "completed");
+    const { db, inspections, payments } = louezDb;
+    const { readDepositKeeping } = await import("@louez/api/services/deposit-deductions");
+    await db.insert(payments).values({
+      id: "gi_payment_0000000021",
+      reservationId: id,
+      amount: "50.00",
+      type: "deposit",
+      method: "cash",
+      status: "completed",
+    });
+    const keeping = async () => (await readDepositKeeping([id])).get(id);
+    await db.insert(inspections).values({
+      id: "gi_report_00000000001",
+      storeId: STORE,
+      reservationId: id,
+      type: "return",
+      status: "draft",
+      depositDeductions: {
+        deposit: "50.00",
+        isCollected: true,
+        deductions: [
+          { label: "Reinigung", amount: "23.80", kind: "service" },
+          { label: "Kratzer", amount: "60.00", kind: "damage" },
+        ],
+      },
+    });
+    assert.equal(await keeping(), undefined, "an unfinished report keeps nothing");
+    await db
+      .update(inspections)
+      .set({ status: "completed" })
+      .where(eq(inspections.reservationId, id));
+    assert.equal((await keeping())?.kept, 83.8);
+
+    await service.issueGermanInvoice(STORE, id);
+    const { deductions } = await service.getGermanSupplementDraft(STORE, id);
+    const [cleaning, scratch] = deductions;
+    assert.deepEqual([cleaning?.kind, scratch?.kind], ["service", "damage"]);
+    const chargeOf = (deduction: typeof cleaning) => ({
+      compensation: deduction!.kind === "damage",
+      itemIds: [],
+      deductionIds: [deduction!.id],
+      charges: [{ description: deduction!.label, quantity: 1, unitPrice: deduction!.amount }],
+      useDeposit: true,
+    });
+    const charged = await service.issueGermanSupplement(STORE, id, chargeOf(cleaning));
+    const first = await readInvoice(charged.invoiceId);
+    assert.deepEqual([first.totalTax, first.totalInclTax], ["3.80", "23.80"]);
+    await assert.rejects(
+      service.issueGermanSupplement(STORE, id, chargeOf(cleaning)),
+      (error) => apiErrorCode(error) === "INVOICE_NOT_READY",
+    );
+    // 23.80 taken from the deposit, 60.00 still to charge.
+    assert.equal((await keeping())?.kept, 83.8);
+
+    const damage = await service.issueGermanSupplement(STORE, id, chargeOf(scratch));
+    const second = await readInvoice(damage.invoiceId);
+    assert.deepEqual([second.totalTax, second.totalInclTax], ["0.00", "60.00"]);
+    // The deposit held 50.00: 26.20 of it were left for the damage.
+    assert.deepEqual(await keeping(), { open: [], kept: 50 });
+    const draft = await service.getGermanSupplementDraft(STORE, id);
+    assert.deepEqual([draft.deductions, draft.depositHeld], [[], "0.00"]);
+
+    await service.cancelGermanInvoice(STORE, damage.invoiceId);
+    assert.deepEqual(
+      (await keeping())?.open.map(({ label }) => label),
+      ["Kratzer"],
+    );
+    assert.equal((await keeping())?.kept, 83.8);
   });
 
   test("another store reaches neither the reservation nor the invoice", async () => {

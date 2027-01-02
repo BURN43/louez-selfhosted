@@ -1,23 +1,29 @@
-/** What a German invoice states of its seller beyond the legal profile every country has. */
-export interface GermanSellerTaxFacts {
-  /** § 19 UStG: the store charges no VAT. Off until it says so. */
-  smallBusiness: boolean;
-  taxNumber: string | null;
-  ownerName: string | null;
-}
+import { eq } from "drizzle-orm";
 
-/**
- * The one place German invoices read the small business switch, the tax number and the owner.
- * The company page's own columns (`small_business`, `tax_number`, `owner_name`) are read as soon
- * as the whole profile row carries them; until then the VAT regime is the switch.
- */
-export const germanSellerTaxFacts = (profile: {
-  vatRegime: string | null;
-  smallBusiness?: boolean | null;
-  taxNumber?: string | null;
-  ownerName?: string | null;
-}): GermanSellerTaxFacts => ({
-  smallBusiness: profile.smallBusiness ?? profile.vatRegime === "vat_exemption",
-  taxNumber: profile.taxNumber?.trim() || null,
-  ownerName: profile.ownerName?.trim() || null,
-});
+import { type CompanyIdentity, getCompanyIdentity } from "@louez/api/services/company-identity";
+import { db, storeLegalProfiles, type Transaction } from "@louez/db";
+
+/** What a German invoice states of its seller beyond the legal profile every country has. */
+export type GermanSellerTaxFacts = Pick<
+  CompanyIdentity,
+  "smallBusiness" | "taxNumber" | "ownerName"
+>;
+
+/** The seller of a store's German invoices, all of it from its company page. */
+export const readGermanSeller = async (storeId: string, executor: typeof db | Transaction = db) => {
+  const identity = await getCompanyIdentity(storeId, executor);
+  const [profile] = await executor
+    .select()
+    .from(storeLegalProfiles)
+    .where(eq(storeLegalProfiles.storeId, storeId))
+    .limit(1);
+  const seller: GermanSellerTaxFacts = {
+    smallBusiness: identity?.smallBusiness ?? false,
+    taxNumber: identity?.taxNumber ?? null,
+    ownerName: identity?.ownerName ?? null,
+  };
+  return {
+    legalProfile: profile ? { ...profile, vatNumber: identity?.vatNumber ?? null } : null,
+    seller,
+  };
+};

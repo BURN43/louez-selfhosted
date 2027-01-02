@@ -111,3 +111,7 @@ export * from "./reservation-legs";
 
 // When a reservation left open is closed as a catch-up, past what the store requires
 export * from "./util.reservation-catch-up";
+
+// The store's rental terms: their default texts, their values, their HTML
+export * from "./rental-contract";
+export { defaultRentalContract } from "./rental-contract-defaults";

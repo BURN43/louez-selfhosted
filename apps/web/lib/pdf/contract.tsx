@@ -34,6 +34,7 @@ const Path = BasePath as unknown as PdfComponent;
 
 // Types for contract translations
 export interface ContractTranslations {
+  previewWatermark: string;
   documentType: string;
   documentNumber: string;
   reservationNumber: string;
@@ -50,6 +51,10 @@ export interface ContractTranslations {
     landlord: string;
     customer: string;
     contact: string;
+    owner: string;
+    representedBy: string;
+    vatNumber: string;
+    taxNumber: string;
   };
   period: {
     start: string;
@@ -64,6 +69,9 @@ export interface ContractTranslations {
     unitPrice: string;
     total: string;
     unitIdentifiers?: string;
+    mileageUnlimited: string;
+    mileageIncluded: string;
+    mileageExtra: string;
     insured?: string;
   };
   totals: {
@@ -82,6 +90,7 @@ export interface ContractTranslations {
     /** The total, with no tax; tax included. */
     total: string;
     totalTTC: string;
+    smallBusiness: string;
     /** What a total given tax included includes: before tax, then the tax. */
     includedHT: string;
     includedTax: string;
@@ -126,6 +135,7 @@ export interface ContractTranslations {
     dateLabel: string;
     ipLabel: string;
     signedVersionMissing: string;
+    termsIntro: string;
   };
   conditions: {
     condition1: string;
@@ -136,13 +146,11 @@ export interface ContractTranslations {
   legal: {
     text1: string;
     text2: string;
-    companyInfo: string;
-    tvaApplicable: string;
-    tvaNotApplicable: string;
   };
   footer: {
     poweredBy: string;
     generatedOn: string;
+    page: string;
   };
 }
 
@@ -163,7 +171,6 @@ interface Store {
   address?: string | null;
   phone?: string | null;
   email?: string | null;
-  siret?: string | null;
   tvaNumber?: string | null;
   primaryColor?: string;
   billingAddress?: BillingAddress | null;
@@ -196,6 +203,8 @@ interface ReservationItem {
   unitPrice: string;
   totalPrice: string;
   assignedUnitIdentifiers?: string[];
+  /** Each unit's own numbers, on a German store's contract. */
+  unitLines?: string[];
   /** The breakage/theft coverage of the reservation applies to this line. */
   insured?: boolean;
   /** Per-unit details flagged "show on contract", one printed line per unit. */
@@ -264,7 +273,7 @@ interface Reservation {
   pickupDayUnbilledNote?: string | null;
 }
 
-interface ContractDocumentProps {
+export interface ContractDocumentProps {
   reservation: Reservation;
   store: Store;
   document: {
@@ -302,7 +311,7 @@ const WATERMARK_STYLE = {
 } as const;
 
 // Currency formatting based on locale and currency
-function formatCurrencyValue(
+export function formatCurrencyValue(
   amount: number | string,
   locale: SupportedLocale,
   currency: string = "EUR",
@@ -324,6 +333,9 @@ const COMPANY_NUMBER_LABELS = { fr_siren: "SIREN", be_bce: "BCE", unknown: "SIRE
 function capitalize(str: string): string {
   return str.charAt(0).toUpperCase() + str.slice(1);
 }
+
+export const placeLine = ({ name, address }: { name: string; address: string | null }) =>
+  [name, address].filter(Boolean).join(", ");
 
 export function ContractDocument({
   reservation,
@@ -451,8 +463,11 @@ export function ContractDocument({
             )}
             {store.phone && <Text style={styles.partyInfo}>{store.phone}</Text>}
             {store.email && <Text style={styles.partyInfo}>{store.email}</Text>}
-            {store.siret && <Text style={styles.partyLegal}>SIRET : {store.siret}</Text>}
-            {store.tvaNumber && <Text style={styles.partyLegal}>N° TVA : {store.tvaNumber}</Text>}
+            {store.tvaNumber && (
+              <Text style={styles.partyLegal}>
+                {t.parties.vatNumber.replace("{number}", store.tvaNumber)}
+              </Text>
+            )}
           </View>
 
           {/* Customer */}
@@ -516,14 +531,14 @@ export function ContractDocument({
                 </Text>
                 {reservation.outboundMethod === "address" && reservation.deliveryAddress ? (
                   <Text style={styles.periodDeliveryInfo}>
-                    {t.period.delivery} : {reservation.deliveryAddress}
+                    {t.period.delivery}: {reservation.deliveryAddress}
                     {reservation.deliveryCity && `, ${reservation.deliveryCity}`}
                     {reservation.deliveryPostalCode && ` ${reservation.deliveryPostalCode}`}
                   </Text>
                 ) : (
                   <Text style={styles.periodDeliveryInfo}>
                     {reservation.pickupLocationSnapshot
-                      ? `${reservation.pickupLocationSnapshot.name} : ${reservation.pickupLocationSnapshot.address ?? ""}`
+                      ? placeLine(reservation.pickupLocationSnapshot)
                       : t.period.pickup}
                   </Text>
                 )}
@@ -540,16 +555,16 @@ export function ContractDocument({
                 </Text>
                 {reservation.returnMethod === "address" && reservation.returnAddress ? (
                   <Text style={styles.periodDeliveryInfo}>
-                    {t.period.delivery} : {reservation.returnAddress}
+                    {t.period.delivery}: {reservation.returnAddress}
                     {reservation.returnCity && `, ${reservation.returnCity}`}
                     {reservation.returnPostalCode && ` ${reservation.returnPostalCode}`}
                   </Text>
                 ) : (
                   <Text style={styles.periodDeliveryInfo}>
                     {reservation.returnLocationSnapshot
-                      ? `${reservation.returnLocationSnapshot.name} : ${reservation.returnLocationSnapshot.address ?? ""}`
+                      ? placeLine(reservation.returnLocationSnapshot)
                       : reservation.pickupLocationSnapshot
-                        ? `${reservation.pickupLocationSnapshot.name} : ${reservation.pickupLocationSnapshot.address ?? ""}`
+                        ? placeLine(reservation.pickupLocationSnapshot)
                         : t.period.pickup}
                   </Text>
                 )}
@@ -849,14 +864,6 @@ export function ContractDocument({
           <Text style={styles.legalTitle}>{t.sections.legalMentions}</Text>
           <Text style={styles.legalText}>{t.legal.text1}</Text>
           <Text style={styles.legalText}>{t.legal.text2}</Text>
-          {store.siret && (
-            <Text style={styles.legalText}>
-              {t.legal.companyInfo.replace("{name}", store.name).replace("{siret}", store.siret)}
-              {store.tvaNumber
-                ? ` - ${t.legal.tvaApplicable.replace("{tva}", store.tvaNumber)}`
-                : ` - ${t.legal.tvaNotApplicable}`}
-            </Text>
-          )}
         </View>
 
         {cgvBlocks.length > 0 && (
@@ -872,7 +879,7 @@ export function ContractDocument({
                       : styles.cgvAnnexHeading3;
 
                 return (
-                  <Text key={`heading-${index}`} style={headingStyle}>
+                  <Text key={`heading-${index}`} style={headingStyle} minPresenceAhead={48}>
                     {block.text}
                   </Text>
                 );
@@ -920,7 +927,11 @@ export function ContractDocument({
           style={styles.pageNumber}
           textStyle={styles.pageNumberText}
           format={({ pageNumber, totalPages }) =>
-            totalPages > 1 ? `Page ${pageNumber}/${totalPages}` : null
+            totalPages > 1
+              ? t.footer.page
+                  .replace("{page}", String(pageNumber))
+                  .replace("{total}", String(totalPages))
+              : null
           }
           fixed
         />

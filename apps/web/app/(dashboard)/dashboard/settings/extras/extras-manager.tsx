@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMutation } from "@tanstack/react-query";
 import { Pencil, Plus, Trash2 } from "lucide-react";
@@ -46,10 +47,12 @@ import {
 interface ExtrasManagerProps {
   extras: DashboardExtra[];
   currency: string;
+  /** The rental contract does not say yet whether the items are insured. */
+  isInsuranceOpen: boolean;
 }
 
 /** The store's extras: what a customer may add to a rental, one row each. */
-export const ExtrasManager = ({ extras, currency }: ExtrasManagerProps) => {
+export const ExtrasManager = ({ extras, currency, isInsuranceOpen }: ExtrasManagerProps) => {
   const t = useTranslations("dashboard.settings.extras");
   const tCommon = useTranslations("common");
   const tErrors = useTranslations("errors");
@@ -110,15 +113,17 @@ export const ExtrasManager = ({ extras, currency }: ExtrasManagerProps) => {
         {t("add")}
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        {EXTRA_TEMPLATES.map((template) => (
-          <DropdownMenuItem
-            key={template}
-            className="min-h-11 sm:min-h-9"
-            onClick={() => openTemplate(template)}
-          >
-            {t(`templates.${template}`)}
-          </DropdownMenuItem>
-        ))}
+        {EXTRA_TEMPLATES.filter((template) => template !== "insurance" || !isInsuranceOpen).map(
+          (template) => (
+            <DropdownMenuItem
+              key={template}
+              className="min-h-11 sm:min-h-9"
+              onClick={() => openTemplate(template)}
+            >
+              {t(`templates.${template}`)}
+            </DropdownMenuItem>
+          ),
+        )}
       </DropdownMenuContent>
     </DropdownMenu>
   );
@@ -173,6 +178,18 @@ export const ExtrasManager = ({ extras, currency }: ExtrasManagerProps) => {
           </ul>
         </SettingsSection>
       )}
+
+      {isInsuranceOpen ? (
+        <p className="text-body-s text-muted-foreground">
+          {t("insuranceOpen")}{" "}
+          <Link
+            href="/dashboard/settings/contract"
+            className="inline-flex min-h-11 items-center font-medium text-foreground underline"
+          >
+            {t("insuranceOpenLink")}
+          </Link>
+        </p>
+      ) : null}
 
       <ExtraFormDialog
         initial={form}

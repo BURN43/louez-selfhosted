@@ -15,7 +15,7 @@ import type { SignedDocumentTarget } from "../platform/ports/signed-documents";
 
 /**
  * The numbers of a store's contracts (`2026-0042`) and inspection reports
- * (`EDL-2026-0007`), one series each per year (`document_sequences`), the year
+ * (`EDL-2026-0007`, `PR-2026-0007` in Germany), one series each per year (`document_sequences`), the year
  * on the store's clock. A document is given its number the first time it is
  * shown or signed, under its reservation's lock, then keeps it: every version
  * of a contract, every signature of a report prints the same one.
@@ -23,10 +23,8 @@ import type { SignedDocumentTarget } from "../platform/ports/signed-documents";
 
 const pad = (sequence: number) => sequence.toString().padStart(4, "0");
 
-const FORMATS: Record<DocumentNumberSeries, (year: number, sequence: number) => string> = {
-  contract: (year, sequence) => `${year}-${pad(sequence)}`,
-  inspection: (year, sequence) => `EDL-${year}-${pad(sequence)}`,
-};
+/** What a report's number starts with; a contract's starts with its year. */
+const reportPrefix = (country: string | undefined) => (country === "DE" ? "PR" : "EDL");
 
 /** The series' next number for the store's year, taken once: never given twice, even to concurrent writes. */
 async function claimDocumentNumber(
@@ -58,7 +56,8 @@ async function claimDocumentNumber(
     )
     .limit(1);
   if (!sequence) throw new Error("Document sequence could not be read after its claim");
-  return FORMATS[series](year, sequence.nextNumber - 1);
+  const number = `${year}-${pad(sequence.nextNumber - 1)}`;
+  return series === "contract" ? number : `${reportPrefix(store?.settings?.country)}-${number}`;
 }
 
 /**

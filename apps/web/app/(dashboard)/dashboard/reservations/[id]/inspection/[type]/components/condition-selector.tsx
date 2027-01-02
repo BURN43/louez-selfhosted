@@ -195,7 +195,8 @@ export function QuickConditionSelector({
               wideOnPhone && [
                 "max-md:h-16 max-md:min-w-0 max-md:flex-1 max-md:flex-col max-md:justify-center max-md:corner-none max-md:px-xxs max-md:text-body-m max-md:font-semibold max-[22.5rem]:[font-stretch:80%] max-md:focus-visible:ring-inset",
                 isSelected
-                  ? "max-md:bg-foreground max-md:text-background max-md:shadow-none"
+                  ? // Stated as important: the state's own colour does not read on this ground.
+                    "max-md:bg-foreground max-md:text-background! max-md:shadow-none"
                   : "max-md:text-foreground",
               ],
             )}

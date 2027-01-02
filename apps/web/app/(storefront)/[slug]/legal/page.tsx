@@ -3,6 +3,12 @@ import { notFound } from "next/navigation";
 
 import { getLocale, getTranslations } from "next-intl/server";
 
+import { isRunByOwner } from "@louez/api/contracts/company-fields";
+import {
+  companyAddressLine,
+  companyNameLine,
+  getCompanyIdentity,
+} from "@louez/api/services/company-identity";
 import {
   DescriptionDetails,
   DescriptionItem,
@@ -17,6 +23,7 @@ import { RichText } from "@/components/storefront/ui/rich-text";
 import { getHostedBy } from "@/lib/hosting";
 import { generateStoreMetadata } from "@/lib/seo";
 import { getStoreBySlug } from "@/lib/storefront/get-store-by-slug";
+import { isGermanStore } from "@/lib/utils/util.german-store";
 import { hasRichTextContent } from "@louez/utils";
 
 interface LegalNoticePageProps {
@@ -66,6 +73,9 @@ const LegalNoticePage = async ({ params }: LegalNoticePageProps) => {
     notFound();
   }
 
+  const identity = isGermanStore(store.settings) ? await getCompanyIdentity(store.id) : null;
+  const address = (identity && companyAddressLine(identity)) ?? store.address;
+
   // The hosting line names LumyCloud, so it only holds on Louez Cloud; any other
   // instance is hosted by whoever runs it.
   const showHosting = getHostedBy() === "lumycloud";
@@ -83,20 +93,31 @@ const LegalNoticePage = async ({ params }: LegalNoticePageProps) => {
   return (
     <LegalPageShell title={t("legalNotice.title")}>
       <LegalSection title={t("legalNotice.editorInfo")}>
-        {hasRichTextContent(store.legalNotice) ? (
+        {/* A store in Germany names its company whatever else it writes, as the law asks. */}
+        {hasRichTextContent(store.legalNotice) && !identity ? (
           <RichText html={store.legalNotice} />
         ) : (
           <DescriptionList layout="stacked">
             <DescriptionItem>
               <DescriptionTerm>{t("legalNotice.companyName")}</DescriptionTerm>
-              <DescriptionDetails>{store.name}</DescriptionDetails>
+              <DescriptionDetails>
+                {identity ? companyNameLine(identity) : store.name}
+              </DescriptionDetails>
             </DescriptionItem>
-            {store.address ? (
+            {identity?.ownerName ? (
+              <DescriptionItem>
+                <DescriptionTerm>
+                  {isRunByOwner(identity.legalForm)
+                    ? t("legalNotice.owner")
+                    : t("legalNotice.representedBy")}
+                </DescriptionTerm>
+                <DescriptionDetails>{identity.ownerName}</DescriptionDetails>
+              </DescriptionItem>
+            ) : null}
+            {address ? (
               <DescriptionItem>
                 <DescriptionTerm>{t("legalNotice.headquarters")}</DescriptionTerm>
-                <DescriptionDetails className="whitespace-pre-line">
-                  {store.address}
-                </DescriptionDetails>
+                <DescriptionDetails className="whitespace-pre-line">{address}</DescriptionDetails>
               </DescriptionItem>
             ) : null}
             {store.email ? (
@@ -125,8 +146,25 @@ const LegalNoticePage = async ({ params }: LegalNoticePageProps) => {
                 </DescriptionDetails>
               </DescriptionItem>
             ) : null}
+            {identity?.registerCourt && identity.registerNumber ? (
+              <DescriptionItem>
+                <DescriptionTerm>{t("legalNotice.register")}</DescriptionTerm>
+                <DescriptionDetails>
+                  {identity.registerCourt}, {identity.registerNumber}
+                </DescriptionDetails>
+              </DescriptionItem>
+            ) : null}
+            {identity?.vatNumber ? (
+              <DescriptionItem>
+                <DescriptionTerm>{t("legalNotice.vatNumber")}</DescriptionTerm>
+                <DescriptionDetails>{identity.vatNumber}</DescriptionDetails>
+              </DescriptionItem>
+            ) : null}
           </DescriptionList>
         )}
+        {identity && hasRichTextContent(store.legalNotice) ? (
+          <RichText html={store.legalNotice} />
+        ) : null}
       </LegalSection>
 
       {showHosting ? (

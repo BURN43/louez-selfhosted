@@ -32,7 +32,26 @@
     "condition": "条件",
     "photos": "照片",
     "notes": "注释",
-    "photoUnavailable": "照片无法显示"
+    "photoUnavailable": "照片无法显示",
+    "point": "检查项",
+    "departure": "取货",
+    "return": "归还",
+    "cleanliness": "清洁度",
+    "clean": "干净",
+    "notClean": "不干净",
+    "yes": "是",
+    "no": "否",
+    "presentAtHandover": "交付时已存在",
+    "newDamage": "新损坏",
+    "unsafe": "不宜上路／不可使用"
+  },
+  "settlement": {
+    "title": "押金",
+    "collected": "已收押金",
+    "agreed": "约定押金",
+    "refund": "退还给客户",
+    "owed": "客户尚需支付",
+    "proof": "客户可以证明没有造成损失或损失较小。"
   },
   "signature": {
     "customerSignature": "客户签名",
@@ -40,7 +59,9 @@
     "ipAddress": "IP地址",
     "notSigned": "未签名",
     "signer": "签署人",
-    "signedVersionMissing": "未保留签署版本：报告根据当前检查重新生成。"
+    "signedVersionMissing": "未保留签署版本：报告根据当前检查重新生成。",
+    "staffSignature": "出租方签名",
+    "objection": "客户的异议"
   },
   "footer": {
     "poweredBy": "技术支持 Louez.io",
