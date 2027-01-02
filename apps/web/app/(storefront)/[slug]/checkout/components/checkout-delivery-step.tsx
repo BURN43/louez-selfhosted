@@ -13,6 +13,7 @@ import { withForm } from "@/hooks/form/form";
 import { useFormatDistance } from "@/hooks/use-format-distance";
 import { useFormatMoney } from "@/hooks/use-format-money";
 import { useMyLocation } from "@/hooks/use-my-location";
+import { useConsentGate } from "@/components/storefront/consent/consent-gate";
 import { SectionHeader } from "@/components/storefront/ui/section-header";
 import type { AddressInputSource } from "@/components/ui/address-input";
 import { deliveryPriceLabel } from "@/lib/storefront/util.delivery-price-label";
@@ -78,7 +79,7 @@ export const CheckoutDeliveryStep = withForm({
     // mounted, so moving between legs hides one and reveals the other rather
     // than tearing the map down and rebuilding it.
     const [activeLeg, setActiveLeg] = useState<Leg>("outbound");
-    const [isMapLoaded, setIsMapLoaded] = useState(false);
+    const mapGate = useConsentGate("openfreemap");
     const [isMapExpanded, setIsMapExpanded] = useState(false);
 
     // Asking on arrival costs one tap and lets the list open nearest-first.
@@ -269,8 +270,7 @@ export const CheckoutDeliveryStep = withForm({
           summary={legSummary(leg)}
           isExpanded={isMapExpanded}
           onExpandedChange={setIsMapExpanded}
-          isMapLoaded={isMapLoaded}
-          onLoadMap={() => setIsMapLoaded(true)}
+          mapGate={mapGate}
           isHidden={isSplit ? activeLeg !== leg : leg !== "outbound"}
         />
       );

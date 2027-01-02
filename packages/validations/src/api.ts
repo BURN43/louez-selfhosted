@@ -1,6 +1,6 @@
 import { drawnSignatureSchema } from "./signature";
 import { productPromotionSchema } from "./product-promotion";
-import { supportedLocales } from "@louez/types";
+import { COOKIE_BANNER_MODES, supportedLocales } from "@louez/types";
 import { stripHtml } from "@louez/utils";
 import { z } from "zod";
 
@@ -761,6 +761,7 @@ const onlineStoreLegalInputSchema = z.object({
   legalNotice: z.string().max(100000, "errors.invalidData"),
   includeFullCgvInContract: z.boolean(),
   footerNote: z.string().trim().max(500, "errors.invalidData").transform(emptyToNull),
+  cookieBanner: z.enum(COOKIE_BANNER_MODES).optional(),
 });
 
 const onlineStoreSeoInputSchema = z.object({

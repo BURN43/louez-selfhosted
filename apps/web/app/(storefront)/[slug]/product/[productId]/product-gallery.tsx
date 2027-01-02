@@ -11,8 +11,10 @@ import { MediaLightbox } from "@louez/ui";
 import { cn } from "@louez/utils";
 
 import { ProductImage } from "@/components/product/product-image";
+import { ConsentGate } from "@/components/storefront/consent/consent-gate";
 import { useMissingImages } from "@/hooks/use-missing-images";
 import { canOptimizeImage } from "@/lib/storage/image-optimizer";
+import { extractYouTubeVideoId } from "@/lib/youtube";
 
 const IMAGE_ASPECT_RATIO = 3 / 2;
 
@@ -30,11 +32,22 @@ interface ProductGalleryProps {
 const prefersReducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/** The player itself, for a visitor who allowed external content. */
+const VideoFrame = ({ url, title }: { url: string; title: string }) => (
+  <iframe
+    src={`https://www.youtube-nocookie.com/embed/${extractYouTubeVideoId(url) ?? ""}`}
+    title={title}
+    loading="lazy"
+    allow="fullscreen; picture-in-picture; encrypted-media"
+    className="block aspect-3/2 w-full border-0 bg-foreground"
+  />
+);
+
 /**
  * One snap track for every screen, edge to edge on phones; the square
  * thumbnails under it drive the same track. A photo opens the lightbox; the
- * video, always a YouTube one, is a link: nothing is asked of YouTube before
- * the visitor goes there.
+ * video, always a YouTube one, is a link, and plays in place for a visitor who
+ * allowed external content: nothing is asked of YouTube before.
  */
 export const ProductGallery = ({
   images,
@@ -171,18 +184,25 @@ export const ProductGallery = ({
                 {counter(index)}
               </button>
             ) : (
-              <a
-                href={/^https?:/.test(item.src) ? item.src : `https://${item.src}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="relative flex aspect-3/2 w-full flex-col items-center justify-center gap-l bg-muted text-body-m font-medium focus-visible:-outline-offset-4"
+              <ConsentGate
+                service="youtube"
+                fallback={
+                  <a
+                    href={/^https?:/.test(item.src) ? item.src : `https://${item.src}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="relative flex aspect-3/2 w-full flex-col items-center justify-center gap-l bg-muted text-body-m font-medium focus-visible:-outline-offset-4"
+                  >
+                    <span className="flex size-14 items-center justify-center bg-foreground text-background">
+                      <PlayIcon aria-hidden className="ml-xxs size-6" />
+                    </span>
+                    {t("gallery.video")}
+                    {counter(index)}
+                  </a>
+                }
               >
-                <span className="flex size-14 items-center justify-center bg-foreground text-background">
-                  <PlayIcon aria-hidden className="ml-xxs size-6" />
-                </span>
-                {t("gallery.video")}
-                {counter(index)}
-              </a>
+                <VideoFrame url={item.src} title={`${productName} (YouTube)`} />
+              </ConsentGate>
             )}
           </li>
         ))}

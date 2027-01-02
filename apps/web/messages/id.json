@@ -1162,6 +1162,20 @@
           "label": "Catatan kaki",
           "description": "Teks bebas di bagian bawah setiap halaman: nomor registrasi, akreditasi, afiliasi.",
           "placeholder": "Perusahaan no. 123 456 789 · Anggota …"
+        },
+        "cookieBanner": {
+          "title": "Banner cookie",
+          "label": "Tampilkan banner",
+          "hints": {
+            "auto": "Saat ada layanan yang perlu persetujuan, seperti statistik atau peta.",
+            "always": "Selalu, meski tidak ada layanan yang perlu persetujuan.",
+            "off": "Tidak pernah. Yang perlu persetujuan tetap terkunci; peta hanya dimuat saat diketuk."
+          },
+          "options": {
+            "auto": "Otomatis",
+            "always": "Selalu",
+            "off": "Nonaktif"
+          }
         }
       },
       "seo": {
@@ -12331,12 +12345,7 @@
       "visit": {
         "title": "Kunjungan ke toko",
         "server": "Saat Anda membuka halaman, server memproses data teknis seperti alamat IP, waktu, halaman, dan browser. Ini diperlukan agar toko berjalan dan aman (Pasal 6(1)(f) GDPR).",
-        "statistics": "Kami menghitung secara anonim halaman mana yang dikunjungi, dengan jenis perangkat apa, dan dari situs mana. Untuk itu kami tidak memakai cookie, tidak menyimpan apa pun di perangkat Anda, dan tidak menyimpan alamat IP Anda."
-      },
-      "device": {
-        "title": "Di perangkat Anda",
-        "text": "Browser hanya mengingat yang dibutuhkan toko untuk Anda: keranjang, pemesanan yang sedang berjalan, filter yang dipilih, bahasa, dan status masuk. Ini tidak memerlukan persetujuan. Anda dapat menghapus data ini di browser kapan saja.",
-        "partner": "Jika Anda datang lewat tautan mitra, cookie mengingat hingga 90 hari mitra mana yang mengirim Anda."
+        "statistics": "Kami menghitung secara anonim halaman mana yang dikunjungi, dengan jenis perangkat apa, dan dari situs mana. Kami tidak menyimpan alamat IP Anda. Hanya dengan persetujuan Anda, browser mengingat nomor acak untuk ini sampai Anda menutup tab."
       },
       "booking": {
         "title": "Pemesanan dan akun pelanggan",
@@ -12346,7 +12355,7 @@
       },
       "maps": {
         "title": "Peta dan alamat",
-        "map": "Peta baru dimuat saat Anda mengetuk “Muat peta”. Saat itu alamat IP Anda dikirim ke OpenFreeMap.",
+        "map": "Peta baru dimuat saat Anda mengetuk “Muat peta” atau mengizinkan konten eksternal. Saat itu alamat IP Anda dikirim ke OpenFreeMap.",
         "addresses": "Saat Anda mencari alamat pengiriman, server kami mengirim teks yang Anda ketik ke Google. Google tidak menerima alamat IP Anda."
       },
       "contact": {
@@ -12374,7 +12383,83 @@
     },
     "map": {
       "load": "Muat peta",
-      "notice": "Alamat IP Anda akan dikirim ke OpenFreeMap."
+      "notice": "Alamat IP Anda akan dikirim ke OpenFreeMap.",
+      "always": "Selalu muat"
+    },
+    "consent": {
+      "title": "Cookie dan layanan",
+      "text": "Bolehkah kami menghitung kunjungan lebih tepat dan memuat konten eksternal seperti peta{marketing, select, yes { dan layanan iklan} other {}}? Toko tetap berfungsi tanpa itu, dan Anda dapat mengubahnya kapan saja di bawah.",
+      "acceptAll": "Terima semua",
+      "necessaryOnly": "Hanya yang perlu",
+      "choose": "Pilih",
+      "save": "Simpan pilihan",
+      "settings": "Pengaturan cookie",
+      "settingsText": "Pilihan Anda berlaku 12 bulan. Anda dapat mengubah atau mencabutnya kapan saja.",
+      "alwaysOn": "Selalu aktif",
+      "details": "Lihat layanan ({count})",
+      "categories": {
+        "necessary": {
+          "name": "Diperlukan",
+          "text": "Keranjang, masuk, pembayaran, dan pilihan ini."
+        },
+        "statistics": {
+          "name": "Statistik",
+          "text": "Menunjukkan kepada kami bagaimana toko digunakan."
+        },
+        "external": {
+          "name": "Konten eksternal",
+          "text": "Peta dan video penyedia lain langsung dimuat. Mereka menerima alamat IP Anda."
+        },
+        "marketing": {
+          "name": "Pemasaran",
+          "text": "Mengukur apakah iklan kami berhasil."
+        }
+      },
+      "kept": {
+        "nothing": "Tidak menyimpan apa pun di perangkat Anda",
+        "tab": "Sampai Anda menutup tab",
+        "untilDeleted": "Sampai Anda menghapusnya di browser",
+        "months": "{months, plural, other {Hingga # bulan}}"
+      },
+      "services": {
+        "shop": {
+          "name": "Toko",
+          "purpose": "Mengingat keranjang, pemesanan yang berjalan, filter, bahasa, dan status masuk."
+        },
+        "choice": {
+          "name": "Pilihan cookie",
+          "purpose": "Mengingat pilihan Anda dan tanggalnya."
+        },
+        "stripe": {
+          "purpose": "Memproses pembayaran online dan melindungi dari penipuan. Hanya dimuat saat Anda membayar online."
+        },
+        "partner": {
+          "name": "Tautan mitra",
+          "purpose": "Mengingat mitra mana yang mengirim Anda. Hanya jika Anda datang lewat tautannya."
+        },
+        "visits": {
+          "name": "Statistik kunjungan",
+          "purpose": "Nomor acak menunjukkan tampilan halaman mana yang termasuk satu kunjungan."
+        },
+        "posthog": {
+          "purpose": "Menghitung tampilan halaman dan melaporkan kesalahan teknis."
+        },
+        "openreplay": {
+          "purpose": "Merekam penggunaan halaman untuk menemukan kesalahan. Yang Anda ketik disamarkan."
+        },
+        "umami": {
+          "purpose": "Menghitung tampilan halaman."
+        },
+        "openfreemap": {
+          "purpose": "Menampilkan peta. Penyedia menerima alamat IP Anda."
+        },
+        "youtube": {
+          "purpose": "Memutar video produk. Penyedia menerima alamat IP Anda."
+        },
+        "fromhello": {
+          "purpose": "Menghubungkan kunjungan dengan iklan kami."
+        }
+      }
     }
   },
   "onboarding": {

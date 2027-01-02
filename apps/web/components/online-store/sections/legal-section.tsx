@@ -6,7 +6,20 @@ import Link from "next/link";
 
 import { useLocale, useTranslations } from "next-intl";
 
-import { Button, Tabs, TabsList, TabsPanel, TabsTab, toastManager } from "@louez/ui";
+import { COOKIE_BANNER_MODES } from "@louez/types";
+import {
+  Button,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  Tabs,
+  TabsList,
+  TabsPanel,
+  TabsTab,
+  toastManager,
+} from "@louez/ui";
 import { AccentSparklesIcon, ExternalLinkIcon } from "@louez/ui/icons";
 
 import { RichTextEditor } from "@/components/ui/rich-text-editor";
@@ -15,6 +28,7 @@ import { useStorefrontUrl } from "@/hooks/use-storefront-url";
 import { getCgvTemplate, getLegalNoticeTemplate } from "@/lib/legal-templates";
 
 import { PanelGroup } from "../panel/panel-group";
+import { PanelRow } from "../panel/panel-row";
 import { PanelSwitchRow } from "../panel/panel-switch-row";
 import {
   MAX_FOOTER_NOTE_LENGTH,
@@ -32,7 +46,7 @@ const PAGE_PATHS: Record<LegalTab, string> = {
 
 /**
  * Terms and legal notice in one editor with a tab per page, the contract
- * option, the footer note. The template fills the open tab; its disclaimer
+ * option, the consent banner, the footer note. The template fills the open tab; its disclaimer
  * comes with the confirmation, when it matters.
  */
 export const LegalSection = withForm({
@@ -158,6 +172,41 @@ export const LegalSection = withForm({
             </form.Field>
           </PanelGroup>
         )}
+
+        <PanelGroup title={tOnline("cookieBanner.title")}>
+          <form.Field name="legal.cookieBanner">
+            {(field) => (
+              <PanelRow
+                htmlFor="legal-cookie-banner"
+                label={tOnline("cookieBanner.label")}
+                hint={tOnline(`cookieBanner.hints.${field.state.value}`)}
+              >
+                <Select
+                  items={COOKIE_BANNER_MODES.map((mode) => ({
+                    value: mode,
+                    label: tOnline(`cookieBanner.options.${mode}`),
+                  }))}
+                  value={field.state.value}
+                  onValueChange={(mode) => {
+                    const next = COOKIE_BANNER_MODES.find((candidate) => candidate === mode);
+                    if (next) field.handleChange(next);
+                  }}
+                >
+                  <SelectTrigger id="legal-cookie-banner" className="w-36 shrink-0">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {COOKIE_BANNER_MODES.map((mode) => (
+                      <SelectItem key={mode} value={mode}>
+                        {tOnline(`cookieBanner.options.${mode}`)}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </PanelRow>
+            )}
+          </form.Field>
+        </PanelGroup>
 
         <PanelGroup title={tOnline("footerNote.label")}>
           <form.AppField name="legal.footerNote">

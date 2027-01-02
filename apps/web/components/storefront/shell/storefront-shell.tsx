@@ -4,6 +4,7 @@ import { cn } from "@louez/utils";
 
 import { AdvisorWidget } from "@/components/storefront/advisor/advisor-widget";
 import { CartDrawer } from "@/components/storefront/cart/cart-drawer";
+import { ConsentBanner } from "@/components/storefront/consent/consent-banner";
 import { AnnouncementBar } from "@/components/storefront/shell/announcement-bar";
 import type { StorefrontShellVariant } from "@/components/storefront/shell/storefront-providers";
 import { StoreFooter } from "@/components/storefront/store-footer";
@@ -135,6 +136,7 @@ export const StorefrontShell = ({
         louezCredit={louezCredit}
         hideLouezBranding={hideLouezBranding}
       />
+      <ConsentBanner storeName={store.name} />
       <CartDrawer />
       {advisorEnabled ? <AdvisorWidget /> : null}
     </div>

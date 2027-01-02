@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, useRef, useState } from "react";
+import { type ReactNode, useRef } from "react";
 
 import { useTranslations } from "next-intl";
 
@@ -8,8 +8,10 @@ import { Button } from "@louez/ui/components/button";
 import { ArrowUpRightIcon } from "@louez/ui/icons";
 import { cn } from "@louez/utils";
 
+import { ConsentGate, type ConsentGateState } from "@/components/storefront/consent/consent-gate";
+
 interface MapPlaceholderProps {
-  onLoad: () => void;
+  gate: ConsentGateState;
   directionsHref?: string | null;
   /** What the map would show, in words. */
   children?: ReactNode;
@@ -18,11 +20,11 @@ interface MapPlaceholderProps {
 
 /**
  * Where a storefront map will be. The map comes from OpenFreeMap, which then
- * sees the visitor's IP address: this calm surface says so and waits for a tap.
- * Until then nothing is asked of that server, so the store needs no banner.
+ * sees the visitor's IP address: until they agree to external content, this calm
+ * surface says so and waits for a tap, once or for good.
  */
 export const MapPlaceholder = ({
-  onLoad,
+  gate,
   directionsHref,
   children,
   className,
@@ -37,9 +39,14 @@ export const MapPlaceholder = ({
     >
       {children}
       <div className="flex flex-wrap justify-center gap-m">
-        <Button type="button" variant="outline" className="h-11" onClick={onLoad}>
+        <Button type="button" variant="outline" className="h-11" onClick={gate.openOnce}>
           {t("load")}
         </Button>
+        {gate.openAlways ? (
+          <Button type="button" variant="outline" className="h-11" onClick={gate.openAlways}>
+            {t("always")}
+          </Button>
+        ) : null}
         {directionsHref ? (
           <Button
             variant="ghost"
@@ -63,27 +70,34 @@ interface MapOnTapProps {
   children: ReactNode;
 }
 
-/** A map of the store that loads when the visitor asks for it. */
+/** A map of the store that loads when the visitor asks for it, or allowed it before. */
 export const MapOnTap = ({ address, directionsHref, children }: MapOnTapProps) => {
   const frameRef = useRef<HTMLDivElement>(null);
-  const [isWanted, setIsWanted] = useState(false);
+  // The button goes: the keyboard stays where the map appears.
+  const keepFocus = (open: () => void) => () => {
+    open();
+    frameRef.current?.focus({ preventScroll: true });
+  };
 
   return (
     <div ref={frameRef} tabIndex={-1} className="relative grid outline-none">
-      {isWanted ? (
+      <ConsentGate
+        service="openfreemap"
+        fallback={(gate) => (
+          <MapPlaceholder
+            directionsHref={directionsHref}
+            gate={{
+              ...gate,
+              openOnce: keepFocus(gate.openOnce),
+              openAlways: gate.openAlways && keepFocus(gate.openAlways),
+            }}
+          >
+            <p className="text-body-m font-medium whitespace-pre-line">{address}</p>
+          </MapPlaceholder>
+        )}
+      >
         <div className="absolute inset-0">{children}</div>
-      ) : (
-        <MapPlaceholder
-          directionsHref={directionsHref}
-          onLoad={() => {
-            setIsWanted(true);
-            // The button goes: the keyboard stays where the map appears.
-            frameRef.current?.focus({ preventScroll: true });
-          }}
-        >
-          <p className="text-body-m font-medium whitespace-pre-line">{address}</p>
-        </MapPlaceholder>
-      )}
+      </ConsentGate>
     </div>
   );
 };

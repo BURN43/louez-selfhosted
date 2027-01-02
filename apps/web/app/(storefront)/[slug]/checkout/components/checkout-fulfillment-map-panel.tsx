@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 
 import { cn } from "@louez/utils";
 
+import type { ConsentGateState } from "@/components/storefront/consent/consent-gate";
 import { MapPlaceholder } from "@/components/storefront/map-on-tap";
 
 import { CheckoutDeliveryLegSummary } from "./checkout-delivery-leg-summary";
@@ -32,9 +33,8 @@ interface CheckoutFulfillmentMapPanelProps {
    * the customer moves between legs.
    */
   isHidden: boolean;
-  /** Whether the customer asked for the map, which comes from another server. */
-  isMapLoaded: boolean;
-  onLoadMap: () => void;
+  /** The map comes from another server: one answer for every leg of the step. */
+  mapGate: ConsentGateState;
 }
 
 /** The map plus the controls that sit on top of it. */
@@ -49,17 +49,16 @@ export const CheckoutFulfillmentMapPanel = ({
   isExpanded,
   onExpandedChange,
   isHidden,
-  isMapLoaded,
-  onLoadMap,
+  mapGate,
 }: CheckoutFulfillmentMapPanelProps) => {
   const t = useTranslations("storefront.checkout");
 
-  if (!isMapLoaded) {
+  if (!mapGate.isOpen) {
     return (
       <div hidden={isHidden}>
         <MapPlaceholder
           directionsHref={directionsHref}
-          onLoad={onLoadMap}
+          gate={mapGate}
           className="min-h-64 corner-xl bg-muted sm:min-h-72 lg:min-h-80"
         >
           <CheckoutDeliveryLegSummary summary={summary} />

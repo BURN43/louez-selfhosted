@@ -1162,6 +1162,20 @@
           "label": "Notitie in de footer",
           "description": "Vrije tekst onderaan alle pagina's: registratienummer, erkenning, lidmaatschap.",
           "placeholder": "Registratienr. 123 456 789 · Lid van het netwerk …"
+        },
+        "cookieBanner": {
+          "title": "Cookiebanner",
+          "label": "Banner tonen",
+          "hints": {
+            "auto": "Zodra een dienst toestemming nodig heeft, zoals statistieken of een kaart.",
+            "always": "Altijd, ook als geen dienst toestemming nodig heeft.",
+            "off": "Nooit. Wat toestemming nodig heeft, blijft geblokkeerd; kaarten laden alleen na een tik."
+          },
+          "options": {
+            "auto": "Automatisch",
+            "always": "Altijd",
+            "off": "Uit"
+          }
         }
       },
       "seo": {
@@ -12331,12 +12345,7 @@
       "visit": {
         "title": "Bezoek aan de winkel",
         "server": "Als u een pagina opent, verwerkt de server technische gegevens zoals IP-adres, tijdstip, pagina en browser. Dat is nodig om de winkel te laten werken en veilig te houden (art. 6 lid 1 onder f AVG).",
-        "statistics": "Wij tellen anoniem welke pagina's worden bezocht, met welk soort apparaat en vanaf welke website. Daarvoor gebruiken wij geen cookies, slaan wij niets op uw apparaat op en bewaren wij uw IP-adres niet."
-      },
-      "device": {
-        "title": "Op uw apparaat",
-        "text": "Uw browser onthoudt alleen wat de winkel voor u nodig heeft: winkelwagen, lopende boeking, gekozen filters, taal en aanmelding. Daarvoor is geen toestemming nodig. U kunt deze gegevens altijd in uw browser wissen.",
-        "partner": "Komt u via de link van een partner, dan onthoudt een cookie maximaal 90 dagen welke partner u heeft gestuurd."
+        "statistics": "Wij tellen anoniem welke pagina's worden bezocht, met welk soort apparaat en vanaf welke website. Wij bewaren uw IP-adres niet. Alleen met uw toestemming onthoudt uw browser daarvoor een willekeurig nummer, tot u het tabblad sluit."
       },
       "booking": {
         "title": "Boeking en klantaccount",
@@ -12346,7 +12355,7 @@
       },
       "maps": {
         "title": "Kaarten en adressen",
-        "map": "Een kaart laadt pas als u op ‘Kaart laden’ tikt. Dan wordt uw IP-adres naar OpenFreeMap gestuurd.",
+        "map": "Een kaart laadt pas als u op ‘Kaart laden’ tikt of externe inhoud toestaat. Dan wordt uw IP-adres naar OpenFreeMap gestuurd.",
         "addresses": "Als u een bezorgadres zoekt, stuurt onze server wat u typt naar Google. Google krijgt uw IP-adres niet."
       },
       "contact": {
@@ -12374,7 +12383,83 @@
     },
     "map": {
       "load": "Kaart laden",
-      "notice": "Daarbij wordt uw IP-adres naar OpenFreeMap gestuurd."
+      "notice": "Daarbij wordt uw IP-adres naar OpenFreeMap gestuurd.",
+      "always": "Altijd laden"
+    },
+    "consent": {
+      "title": "Cookies en diensten",
+      "text": "Mogen wij bezoeken nauwkeuriger tellen en externe inhoud zoals kaarten{marketing, select, yes { en reclamediensten} other {}} laden? De winkel werkt ook zonder, en u kunt dit onderaan altijd wijzigen.",
+      "acceptAll": "Alles accepteren",
+      "necessaryOnly": "Alleen noodzakelijke",
+      "choose": "Kiezen",
+      "save": "Keuze opslaan",
+      "settings": "Cookie-instellingen",
+      "settingsText": "Uw keuze geldt 12 maanden. U kunt die altijd wijzigen of intrekken.",
+      "alwaysOn": "Altijd aan",
+      "details": "Diensten bekijken ({count})",
+      "categories": {
+        "necessary": {
+          "name": "Noodzakelijk",
+          "text": "Winkelwagen, aanmelding, betaling en deze keuze."
+        },
+        "statistics": {
+          "name": "Statistieken",
+          "text": "Laten ons zien hoe de winkel wordt gebruikt."
+        },
+        "external": {
+          "name": "Externe inhoud",
+          "text": "Kaarten en video's van andere aanbieders laden meteen. Zij krijgen uw IP-adres."
+        },
+        "marketing": {
+          "name": "Marketing",
+          "text": "Meet of onze reclame werkt."
+        }
+      },
+      "kept": {
+        "nothing": "Slaat niets op uw apparaat op",
+        "tab": "Tot u het tabblad sluit",
+        "untilDeleted": "Tot u het in uw browser wist",
+        "months": "{months, plural, one {Tot # maand} other {Tot # maanden}}"
+      },
+      "services": {
+        "shop": {
+          "name": "Winkel",
+          "purpose": "Onthoudt winkelwagen, lopende boeking, filters, taal en uw aanmelding."
+        },
+        "choice": {
+          "name": "Cookiekeuze",
+          "purpose": "Onthoudt uw keuze en de datum."
+        },
+        "stripe": {
+          "purpose": "Verwerkt online betalingen en beschermt tegen fraude. Laadt alleen als u online betaalt."
+        },
+        "partner": {
+          "name": "Partnerlink",
+          "purpose": "Onthoudt welke partner u heeft gestuurd. Alleen als u via diens link komt."
+        },
+        "visits": {
+          "name": "Bezoekstatistieken",
+          "purpose": "Herkent met een willekeurig nummer welke paginaweergaven bij één bezoek horen."
+        },
+        "posthog": {
+          "purpose": "Telt paginaweergaven en meldt technische fouten."
+        },
+        "openreplay": {
+          "purpose": "Neemt het gebruik van de pagina's op om fouten te vinden. Wat u typt, wordt verborgen."
+        },
+        "umami": {
+          "purpose": "Telt paginaweergaven."
+        },
+        "openfreemap": {
+          "purpose": "Toont kaarten. De aanbieder krijgt uw IP-adres."
+        },
+        "youtube": {
+          "purpose": "Speelt productvideo's af. De aanbieder krijgt uw IP-adres."
+        },
+        "fromhello": {
+          "purpose": "Koppelt bezoeken aan onze reclame."
+        }
+      }
     }
   },
   "onboarding": {

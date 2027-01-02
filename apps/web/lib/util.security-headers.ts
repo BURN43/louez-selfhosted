@@ -126,10 +126,12 @@ const buildContentSecurityPolicy = ({
       "https://hooks.stripe.com",
       "https://gleapjs.com",
       "https://messenger-app.gleap.io",
+      // A product's video, once the visitor allowed it.
+      "https://www.youtube-nocookie.com",
       ...(storefrontWildcard ? [storefrontWildcard] : []),
     ],
     "worker-src": ["'self'", "blob:"],
-    "media-src": ["'self'", "https://www.youtube.com", "https://youtube.com"],
+    "media-src": ["'self'"],
     "object-src": ["'none'"],
     "base-uri": ["'self'"],
     "form-action": ["'self'"],

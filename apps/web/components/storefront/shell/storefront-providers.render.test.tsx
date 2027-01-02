@@ -36,6 +36,7 @@ describe("storefront providers", async () => {
   const { PostHogProvider } = await import("@/components/posthog-provider");
   const { AnalyticsProvider } = await import("@/contexts/analytics-context");
 
+  const { ConsentGate } = await import("@/components/storefront/consent/consent-gate");
   const { StoreProvider } = await import("@/contexts/store-context");
 
   const treeOf = (variant: "store" | "bare" | "marketplace", store = STORE) =>
@@ -45,6 +46,7 @@ describe("storefront providers", async () => {
       basePath: "",
       messages: {},
       advisorEnabled: false,
+      consentServices: [],
       children: null,
     });
   const providersOf = (variant: "store" | "bare") => componentsIn(treeOf(variant));
@@ -53,6 +55,18 @@ describe("storefront providers", async () => {
     const providers = providersOf("store");
     for (const provider of [OpenReplayProvider, PostHogProvider, AnalyticsProvider]) {
       assert.ok(providers.includes(provider));
+    }
+  });
+
+  test("every tracker of the instance waits behind the consent for its service", () => {
+    const gates = elementsIn(treeOf("store")).filter(({ type }) => type === ConsentGate);
+    assert.deepEqual(
+      gates.map(({ props }) => props.service),
+      ["posthog", "openreplay", "umami", "fromhello"],
+    );
+    const gated = gates.flatMap(({ props }) => componentsIn(props.children as ReactNode));
+    for (const tracker of [OpenReplayProvider, PostHogProvider]) {
+      assert.ok(gated.includes(tracker));
     }
   });
 

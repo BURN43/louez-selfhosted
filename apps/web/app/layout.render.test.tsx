@@ -9,9 +9,9 @@ import { HANDOFF_ROUTE_HEADER } from "@/lib/handoffs/handoff-privacy";
 // tsx loads the shared UI package through CommonJS with the classic JSX runtime.
 Object.assign(globalThis, { React });
 
-// The root layout of a request, as the proxy marks it: the storefront widget
-// (`/[slug]/embed`, framed by the store's own website) loads no marketing
-// tracker, a storefront page keeps them, and both keep PostHog.
+// The root layout of a request, as the proxy marks it: on a storefront page and
+// in the storefront widget (`/[slug]/embed`, framed by the store's own website)
+// it loads no tracker but the client log; the storefront asks its visitor first.
 
 // The public configuration the layout hands to the browser requires these.
 process.env.NEXT_PUBLIC_APP_URL = "https://app.louez.test";
@@ -81,13 +81,16 @@ describe("root layout trackers", async () => {
   const { PostHogBootstrap } = await import("@/components/shared/posthog-bootstrap");
   const { PostHogClientProvider } = await import("@/components/shared/posthog-client-provider");
   const { EvlogProvider } = await import("@/components/evlog-provider");
+  const { FromHelloTracker } = await import("@/components/fromhello-tracker");
   const { UmamiAnalytics } = await import("@/components/umami-analytics");
   const { default: Script } = await import("next/script");
 
   test("the marketing trackers are Umami and fromHello's script, fetched with CORS", () => {
     const elements = elementsIn(MarketingTrackers());
     assert.ok(elements.some(({ type }) => type === UmamiAnalytics));
-    const fromHello = elements.find(({ type }) => type === Script);
+    assert.ok(elements.some(({ type }) => type === FromHelloTracker));
+    const fromHello = FromHelloTracker();
+    assert.equal(fromHello?.type, Script);
     assert.equal(fromHello?.props.src, "https://engagement.louez.test/api/t.js");
     assert.equal(fromHello?.props.crossOrigin, "anonymous");
   });
@@ -107,18 +110,13 @@ describe("root layout trackers", async () => {
     }
   });
 
-  test("a storefront page loads the marketing trackers and PostHog", async () => {
-    const tree = await layoutFor(STOREFRONT);
-    assert.ok(tree.includes(MarketingTrackers));
-    assert.ok(tree.includes(PostHogBootstrap));
-    assert.ok(tree.includes(EvlogProvider));
-  });
-
-  test("the storefront widget loads PostHog and no marketing tracker", async () => {
-    const tree = await layoutFor(EMBED);
-    assert.equal(tree.includes(MarketingTrackers), false);
-    assert.ok(tree.includes(PostHogBootstrap));
-    assert.ok(tree.includes(EvlogProvider));
+  test("a storefront page and its widget load neither: the store asks its visitor first", async () => {
+    for (const headers of [STOREFRONT, EMBED]) {
+      const tree = await layoutFor(headers);
+      assert.equal(tree.includes(MarketingTrackers), false);
+      assert.equal(tree.includes(PostHogBootstrap), false);
+      assert.ok(tree.includes(EvlogProvider));
+    }
   });
 
   test("public demos, demo stores and handoffs load no normal SDK, marketing tracker or client log", async () => {

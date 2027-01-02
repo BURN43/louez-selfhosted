@@ -27,6 +27,7 @@ export const AdvisorLauncher = ({ isOpen, onClick, launcherStyle }: AdvisorLaunc
       className={cn(
         "fixed right-4 bottom-[calc(env(safe-area-inset-bottom,0px)+--spacing(4))] z-40",
         "[body:has([data-slot=action-bar])_&]:bottom-[calc(env(safe-area-inset-bottom,0px)+--spacing(24))] lg:[body:has([data-slot=action-bar])_&]:bottom-4",
+        "[body:has([data-slot=consent-banner])_&]:hidden",
         isOpen && "pointer-events-none scale-90 opacity-0",
       )}
     />

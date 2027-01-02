@@ -147,6 +147,7 @@ export async function updateOnlineStore(actor: SettingsActor, input: UpdateOnlin
       values.legalNotice = texts.legalNotice;
       values.includeCgvInContract = legal.includeFullCgvInContract;
       settings.footerNote = legal.footerNote;
+      if (legal.cookieBanner) settings.cookieBanner = legal.cookieBanner;
     }
 
     if (seo) {

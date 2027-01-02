@@ -7,6 +7,7 @@ import { isSupportedLocale, type StoreSocialLinks } from "@louez/types";
 import { cn } from "@louez/utils";
 
 import { SOCIAL_NETWORK_LABELS, SocialNetworkIcon } from "@/components/shared/social-network-icon";
+import { ConsentSettingsButton } from "@/components/storefront/consent/consent-settings-button";
 import { useChromeVariant } from "@/components/storefront/shell/use-chrome-variant";
 import { STOREFRONT_CONTAINER_CLASS_NAME } from "@/components/storefront/ui/storefront-container.constants";
 import { StorefrontLink } from "@/components/storefront/ui/storefront-link";
@@ -239,6 +240,7 @@ export const StoreFooter = ({
           <StorefrontLink prefetch={linkPrefetch} href="/privacy" className={LINK_CLASS_NAME}>
             {t("privacy")}
           </StorefrontLink>
+          <ConsentSettingsButton className={cn(LINK_CLASS_NAME, "cursor-pointer")} />
         </nav>
         {showLanguageSwitcher ? (
           // Phones have it in the menu.

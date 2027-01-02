@@ -1162,6 +1162,20 @@
           "label": "Note de pied de page",
           "description": "Un texte libre en bas de toutes les pages : SIRET, agrément, affiliation.",
           "placeholder": "SIRET 123 456 789 00012 · Membre du réseau …"
+        },
+        "cookieBanner": {
+          "title": "Bandeau cookies",
+          "label": "Afficher le bandeau",
+          "hints": {
+            "auto": "Dès qu'un service demande un accord, par exemple les statistiques ou une carte.",
+            "always": "Toujours, même si aucun service ne demande d'accord.",
+            "off": "Jamais. Ce qui demande un accord reste bloqué ; les cartes se chargent seulement sur demande."
+          },
+          "options": {
+            "auto": "Automatique",
+            "always": "Toujours",
+            "off": "Désactivé"
+          }
         }
       },
       "seo": {
@@ -12331,12 +12345,7 @@
       "visit": {
         "title": "Visite de la boutique",
         "server": "Quand vous ouvrez une page, le serveur traite des informations techniques : adresse IP, heure, page et navigateur. C'est nécessaire pour faire fonctionner la boutique et la protéger (art. 6, par. 1, f) du RGPD).",
-        "statistics": "Nous comptons de façon anonyme les pages visitées, le type d'appareil et le site d'où vous venez. Pour cela, nous n'utilisons aucun cookie, n'enregistrons rien sur votre appareil et ne conservons pas votre adresse IP."
-      },
-      "device": {
-        "title": "Sur votre appareil",
-        "text": "Votre navigateur retient seulement ce dont la boutique a besoin pour vous servir : panier, réservation en cours, filtres choisis, langue et connexion. Cela ne demande pas de consentement. Vous pouvez effacer ces données à tout moment dans votre navigateur.",
-        "partner": "Si vous arrivez par le lien d'un partenaire, un cookie retient pendant 90 jours au plus quel partenaire vous a envoyé."
+        "statistics": "Nous comptons de façon anonyme les pages visitées, le type d'appareil et le site d'où vous venez. Nous ne conservons pas votre adresse IP. Seulement avec votre accord, votre navigateur retient pour cela un numéro aléatoire, jusqu'à la fermeture de l'onglet."
       },
       "booking": {
         "title": "Réservation et compte client",
@@ -12346,7 +12355,7 @@
       },
       "maps": {
         "title": "Cartes et adresses",
-        "map": "Une carte ne se charge que si vous appuyez sur « Charger la carte ». Votre adresse IP est alors transmise à OpenFreeMap.",
+        "map": "Une carte ne se charge que si vous appuyez sur « Charger la carte » ou autorisez les contenus externes. Votre adresse IP est alors transmise à OpenFreeMap.",
         "addresses": "Quand vous cherchez une adresse de livraison, notre serveur envoie votre saisie à Google. Google ne reçoit pas votre adresse IP."
       },
       "contact": {
@@ -12374,7 +12383,83 @@
     },
     "map": {
       "load": "Charger la carte",
-      "notice": "Votre adresse IP sera transmise à OpenFreeMap."
+      "notice": "Votre adresse IP sera transmise à OpenFreeMap.",
+      "always": "Toujours charger"
+    },
+    "consent": {
+      "title": "Cookies et services",
+      "text": "Pouvons-nous compter les visites plus précisément et charger des contenus externes comme des cartes{marketing, select, yes { et des services publicitaires} other {}} ? La boutique fonctionne aussi sans, et vous pouvez changer d'avis plus bas à tout moment.",
+      "acceptAll": "Tout accepter",
+      "necessaryOnly": "Nécessaires seulement",
+      "choose": "Choisir",
+      "save": "Enregistrer mon choix",
+      "settings": "Paramètres des cookies",
+      "settingsText": "Votre choix est valable 12 mois. Vous pouvez le modifier ou le retirer à tout moment.",
+      "alwaysOn": "Toujours actif",
+      "details": "Voir les services ({count})",
+      "categories": {
+        "necessary": {
+          "name": "Nécessaires",
+          "text": "Panier, connexion, paiement et ce choix."
+        },
+        "statistics": {
+          "name": "Statistiques",
+          "text": "Nous montrent comment la boutique est utilisée."
+        },
+        "external": {
+          "name": "Contenus externes",
+          "text": "Les cartes et vidéos d'autres fournisseurs se chargent aussitôt. Ils reçoivent votre adresse IP."
+        },
+        "marketing": {
+          "name": "Marketing",
+          "text": "Mesure si notre publicité fonctionne."
+        }
+      },
+      "kept": {
+        "nothing": "N'enregistre rien sur votre appareil",
+        "tab": "Jusqu'à la fermeture de l'onglet",
+        "untilDeleted": "Jusqu'à ce que vous l'effaciez dans le navigateur",
+        "months": "{months, plural, one {Jusqu'à # mois} other {Jusqu'à # mois}}"
+      },
+      "services": {
+        "shop": {
+          "name": "Boutique",
+          "purpose": "Retient le panier, la réservation en cours, les filtres, la langue et votre connexion."
+        },
+        "choice": {
+          "name": "Choix des cookies",
+          "purpose": "Retient votre choix et sa date."
+        },
+        "stripe": {
+          "purpose": "Traite les paiements en ligne et protège contre la fraude. Ne se charge que si vous payez en ligne."
+        },
+        "partner": {
+          "name": "Lien partenaire",
+          "purpose": "Retient quel partenaire vous a envoyé. Seulement si vous arrivez par son lien."
+        },
+        "visits": {
+          "name": "Statistiques de visite",
+          "purpose": "Un numéro aléatoire indique quelles pages vues font partie d'une même visite."
+        },
+        "posthog": {
+          "purpose": "Compte les pages vues et signale les erreurs techniques."
+        },
+        "openreplay": {
+          "purpose": "Enregistre l'utilisation des pages pour trouver les erreurs. Vos saisies sont masquées."
+        },
+        "umami": {
+          "purpose": "Compte les pages vues."
+        },
+        "openfreemap": {
+          "purpose": "Affiche les cartes. Le fournisseur reçoit votre adresse IP."
+        },
+        "youtube": {
+          "purpose": "Lit les vidéos des produits. Le fournisseur reçoit votre adresse IP."
+        },
+        "fromhello": {
+          "purpose": "Relie les visites à notre publicité."
+        }
+      }
     }
   },
   "onboarding": {

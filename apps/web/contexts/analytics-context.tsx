@@ -10,9 +10,15 @@ import {
   type ReactNode,
 } from "react";
 
-import { classifyAiReferral, type AiAssistant } from "@louez/api/contracts/ai-visibility";
-import type { VisitSource } from "@louez/api/contracts/visibility";
+import {
+  type AiAssistant,
+  aiAssistantSchema,
+  classifyAiReferral,
+} from "@louez/api/contracts/ai-visibility";
+import { parseVisitSource, type VisitSource } from "@louez/api/contracts/visibility";
 
+import { useConsent } from "@/contexts/consent-context";
+import { VISIT_STORAGE_PREFIX } from "@/lib/consent/services";
 import { readVisitSource } from "@/lib/visibility/util.visit-source";
 
 /** Storefront pages the funnel distinguishes. */
@@ -69,6 +75,8 @@ interface Visit {
   source: VisitSource | null;
   /** The AI assistant whose answer the visit came from, kept for the whole visit. */
   aiAssistant: AiAssistant | null;
+  /** The visitor agreed to keep it in the tab. */
+  isKept?: boolean;
 }
 
 const AnalyticsContext = createContext<AnalyticsContextValue | undefined>(undefined);
@@ -106,9 +114,9 @@ const createVisitId = (): string => {
 };
 
 /**
- * The visit, in the page's memory only: it lasts as long as the visitor moves
- * around the store and is gone with a reload or the tab. Nothing is written to
- * the device, so the statistics need no consent (docs/privacy/storefront.md).
+ * The visit, in the page's memory: it lasts as long as the visitor moves around
+ * the store and is gone with a reload. Only with their consent is it kept in
+ * the tab, over a reload and the payment page (docs/privacy/storefront.md).
  */
 let currentVisit: Visit | null = null;
 
@@ -127,6 +135,42 @@ const getCurrentVisit = (): Visit =>
       utmSource: new URLSearchParams(window.location.search).get("utm_source"),
     }),
   });
+
+const readKeptVisit = (key: string): Visit | null => {
+  try {
+    const kept: unknown = JSON.parse(window.sessionStorage.getItem(key) ?? "null");
+    if (typeof kept !== "object" || kept === null || !("id" in kept)) return null;
+    const { id, source, aiAssistant } = kept as Partial<Record<keyof Visit, unknown>>;
+    if (typeof id !== "string" || !/^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(id))
+      return null;
+    return {
+      id,
+      device: getDeviceType(),
+      source: parseVisitSource(source),
+      aiAssistant: aiAssistantSchema.safeParse(aiAssistant).data ?? null,
+    };
+  } catch {
+    return null;
+  }
+};
+
+/** Kept in the tab, or only in memory; a visit that may no longer be kept ends. */
+const resolveVisit = (key: string, mayKeep: boolean): Visit => {
+  if (!mayKeep) {
+    if (currentVisit?.isKept) currentVisit = null;
+    return getCurrentVisit();
+  }
+  currentVisit ??= readKeptVisit(key);
+  const visit = getCurrentVisit();
+  const { id, source, aiAssistant } = visit;
+  try {
+    window.sessionStorage.setItem(key, JSON.stringify({ id, source, aiAssistant }));
+  } catch {
+    // A full or blocked storage: the visit stays in memory.
+  }
+  currentVisit = { ...visit, isKept: true };
+  return currentVisit;
+};
 
 /** The site the visitor came from, without the page: its address can say who they are. */
 const getReferrerOrigin = (): string | undefined => {
@@ -175,7 +219,12 @@ export const AnalyticsProvider = ({
   // client render agree on "no visit yet".
   const [visit, setVisit] = useState<Visit | null>(null);
 
-  useEffect(() => setVisit(getCurrentVisit()), []);
+  const { isReady, isAllowed } = useConsent();
+  const mayKeep = isAllowed("visits");
+
+  useEffect(() => {
+    if (isReady) setVisit(resolveVisit(`${VISIT_STORAGE_PREFIX}${storeSlug}`, mayKeep));
+  }, [isReady, mayKeep, storeSlug]);
 
   const trackPageView = useCallback(
     (data: PageViewData) => {

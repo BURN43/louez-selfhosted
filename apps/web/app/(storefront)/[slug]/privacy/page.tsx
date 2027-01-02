@@ -6,14 +6,15 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { SERVICE_REQUEST_KEPT_MONTHS } from "@louez/api/contracts/service-requests";
 import { getCompanyIdentity } from "@louez/api/services/company-identity";
 
+import { ConsentServiceList } from "@/components/storefront/consent/consent-service-list";
+import { ConsentSettingsButton } from "@/components/storefront/consent/consent-settings-button";
 import { LegalPageShell } from "@/components/storefront/shell/legal-page-shell";
 import { LegalSection } from "@/components/storefront/shell/legal-section";
 import { StoreIdentity } from "@/components/storefront/shell/store-identity";
 import { RichText } from "@/components/storefront/ui/rich-text";
 import { isAdvisorActiveForStore } from "@/lib/ai/advisor/eligibility";
+import { loadActiveServices } from "@/lib/consent/active-services";
 import { isGooglePlacesConfigured } from "@/lib/google-places";
-import { hasActivePartners } from "@/lib/partners/has-active-partners";
-import { isStripeChargeable } from "@/lib/reservation-mode";
 import { generateStoreMetadata } from "@/lib/seo";
 import { hasOwnPrivacyText } from "@/lib/service-requests/own-privacy-text";
 import { getContactRecipient } from "@/lib/storefront/contact-recipient";
@@ -54,10 +55,10 @@ export const generateMetadata = async ({ params }: PrivacyPageProps): Promise<Me
  * (docs/privacy/storefront.md).
  */
 const StandardPrivacyText = async ({ store }: { store: StorefrontStore }) => {
-  const [t, tLegal, hasPartners, hasAdvisor, services] = await Promise.all([
+  const [t, tLegal, active, hasAdvisor, services] = await Promise.all([
     getTranslations("storefront.privacy"),
     getTranslations("storefront.legal"),
-    hasActivePartners(store.id),
+    loadActiveServices(store),
     isAdvisorActiveForStore(store),
     loadServices(store.id),
   ]);
@@ -65,7 +66,7 @@ const StandardPrivacyText = async ({ store }: { store: StorefrontStore }) => {
   const keepsMessages = form !== null && getContactRecipient(form) === null;
   const searchesAddresses =
     Boolean(store.settings?.delivery?.enabled) && isGooglePlacesConfigured();
-  const hasMap = store.latitude !== null && store.longitude !== null;
+  const hasMap = active.includes("openfreemap");
 
   return (
     <>
@@ -74,15 +75,10 @@ const StandardPrivacyText = async ({ store }: { store: StorefrontStore }) => {
         <p>{t("visit.statistics")}</p>
       </LegalSection>
 
-      <LegalSection title={t("device.title")}>
-        <p>{t("device.text")}</p>
-        {hasPartners ? <p>{t("device.partner")}</p> : null}
-      </LegalSection>
-
       <LegalSection title={t("booking.title")}>
         <p>{t("booking.data")}</p>
         <p>{t("booking.account")}</p>
-        {isStripeChargeable(store) ? <p>{t("booking.payment")}</p> : null}
+        {active.includes("stripe") ? <p>{t("booking.payment")}</p> : null}
       </LegalSection>
 
       <LegalSection title={tLegal("rental.title")}>
@@ -137,15 +133,17 @@ const StandardPrivacyText = async ({ store }: { store: StorefrontStore }) => {
 
 const PrivacyPage = async ({ params }: PrivacyPageProps) => {
   const { slug } = await params;
-  const [store, t] = await Promise.all([
+  const [store, t, tConsent] = await Promise.all([
     getStoreBySlug(slug),
     getTranslations("storefront.privacy"),
+    getTranslations("storefront.consent"),
   ]);
 
   if (!store) {
     notFound();
   }
 
+  const services = await loadActiveServices(store);
   const identity = isGermanStore(store.settings) ? await getCompanyIdentity(store.id) : null;
 
   return (
@@ -160,6 +158,12 @@ const PrivacyPage = async ({ params }: PrivacyPageProps) => {
       ) : (
         <StandardPrivacyText store={store} />
       )}
+
+      {/* Under either text: what the banner asks about, from the same list. */}
+      <LegalSection title={tConsent("title")}>
+        <ConsentServiceList services={services} storeName={store.name} />
+        <ConsentSettingsButton className="inline-flex min-h-11 cursor-pointer items-center font-medium underline underline-offset-4" />
+      </LegalSection>
     </LegalPageShell>
   );
 };

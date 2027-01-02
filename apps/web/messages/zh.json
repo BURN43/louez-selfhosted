@@ -1162,6 +1162,20 @@
           "label": "页脚注",
           "description": "每页底部有自由文本：注册号、认证、隶属关系。",
           "placeholder": "公司编号123 456 789 · 成员..."
+        },
+        "cookieBanner": {
+          "title": "Cookie 横幅",
+          "label": "显示横幅",
+          "hints": {
+            "auto": "当有服务需要同意时显示，例如统计或地图。",
+            "always": "始终显示，即使没有服务需要同意。",
+            "off": "从不显示。需要同意的服务保持锁定；地图仅在点按后加载。"
+          },
+          "options": {
+            "auto": "自动",
+            "always": "始终",
+            "off": "关闭"
+          }
         }
       },
       "seo": {
@@ -12331,12 +12345,7 @@
       "visit": {
         "title": "访问商店",
         "server": "您打开页面时，服务器会处理 IP 地址、时间、页面和浏览器等技术信息。这是商店正常、安全运行所必需的（GDPR 第 6 条第 1 款 f 项）。",
-        "statistics": "我们匿名统计哪些页面被访问、使用哪类设备以及来自哪个网站。为此我们不使用 Cookie，不在您的设备上存储任何内容，也不保留您的 IP 地址。"
-      },
-      "device": {
-        "title": "在您的设备上",
-        "text": "浏览器只记住商店所需的内容：购物车、进行中的预订、所选筛选条件、语言和登录状态。这无需您的同意。您可以随时在浏览器中删除这些数据。",
-        "partner": "如果您通过合作伙伴的链接到来，Cookie 会在最多 90 天内记住是哪位合作伙伴。"
+        "statistics": "我们匿名统计哪些页面被访问、使用哪类设备以及来自哪个网站。我们不保留您的 IP 地址。仅在您同意后，浏览器才会为此记住一个随机编号，直到您关闭标签页。"
       },
       "booking": {
         "title": "预订和客户账户",
@@ -12346,7 +12355,7 @@
       },
       "maps": {
         "title": "地图和地址",
-        "map": "只有在您点按“加载地图”后，地图才会加载。届时您的 IP 地址会发送给 OpenFreeMap。",
+        "map": "只有在您点按“加载地图”或允许外部内容后，地图才会加载。届时您的 IP 地址会发送给 OpenFreeMap。",
         "addresses": "您搜索送货地址时，我们的服务器会将输入内容发送给 Google。Google 不会收到您的 IP 地址。"
       },
       "contact": {
@@ -12374,7 +12383,83 @@
     },
     "map": {
       "load": "加载地图",
-      "notice": "您的 IP 地址将发送给 OpenFreeMap。"
+      "notice": "您的 IP 地址将发送给 OpenFreeMap。",
+      "always": "始终加载"
+    },
+    "consent": {
+      "title": "Cookie 和服务",
+      "text": "我们可以更准确地统计访问，并加载地图等外部内容{marketing, select, yes {和广告服务} other {}}吗？不同意也能正常使用商店，您可随时在页面底部更改。",
+      "acceptAll": "全部接受",
+      "necessaryOnly": "仅限必要",
+      "choose": "选择",
+      "save": "保存选择",
+      "settings": "Cookie 设置",
+      "settingsText": "您的选择 12 个月内有效。您可以随时更改或撤回。",
+      "alwaysOn": "始终开启",
+      "details": "查看服务（{count}）",
+      "categories": {
+        "necessary": {
+          "name": "必要",
+          "text": "购物车、登录、付款和本次选择。"
+        },
+        "statistics": {
+          "name": "统计",
+          "text": "让我们了解商店的使用情况。"
+        },
+        "external": {
+          "name": "外部内容",
+          "text": "立即加载其他服务商的地图和视频。这些服务商会收到您的 IP 地址。"
+        },
+        "marketing": {
+          "name": "营销",
+          "text": "衡量我们的广告是否有效。"
+        }
+      },
+      "kept": {
+        "nothing": "不在您的设备上存储任何内容",
+        "tab": "直到您关闭标签页",
+        "untilDeleted": "直到您在浏览器中删除",
+        "months": "{months, plural, other {最长 # 个月}}"
+      },
+      "services": {
+        "shop": {
+          "name": "商店",
+          "purpose": "记住购物车、进行中的预订、筛选条件、语言和登录状态。"
+        },
+        "choice": {
+          "name": "Cookie 选择",
+          "purpose": "记住您的选择及日期。"
+        },
+        "stripe": {
+          "purpose": "处理在线付款并防范欺诈。仅在您在线付款时加载。"
+        },
+        "partner": {
+          "name": "合作伙伴链接",
+          "purpose": "记住是哪位合作伙伴介绍您来的。仅在您通过其链接到来时使用。"
+        },
+        "visits": {
+          "name": "访问统计",
+          "purpose": "用随机编号识别哪些页面浏览属于同一次访问。"
+        },
+        "posthog": {
+          "purpose": "统计页面浏览并报告技术错误。"
+        },
+        "openreplay": {
+          "purpose": "记录页面的使用过程以查找错误。您输入的内容会被遮盖。"
+        },
+        "umami": {
+          "purpose": "统计页面浏览。"
+        },
+        "openfreemap": {
+          "purpose": "显示地图。服务商会收到您的 IP 地址。"
+        },
+        "youtube": {
+          "purpose": "播放产品视频。服务商会收到您的 IP 地址。"
+        },
+        "fromhello": {
+          "purpose": "将访问与我们的广告关联。"
+        }
+      }
     }
   },
   "onboarding": {

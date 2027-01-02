@@ -445,6 +445,9 @@ export interface StoreSeoSettings {
   homeDescription?: string | null;
 }
 
+export const COOKIE_BANNER_MODES = ["auto", "always", "off"] as const;
+export type CookieBannerMode = (typeof COOKIE_BANNER_MODES)[number];
+
 export interface StoreSettings {
   /** Germany: what the store's invoice and cancellation numbers start with. */
   invoiceNumberPrefixes?: { invoice: string; cancellation: string };
@@ -512,6 +515,11 @@ export interface StoreSettings {
   social?: StoreSocialLinks;
   /** Free text at the bottom of the storefront footer (SIRET, accreditation, affiliation). */
   footerNote?: string | null;
+  /**
+   * The storefront's consent banner. Absent: `auto`, shown while a service needs
+   * consent. `off` keeps those services locked; it does not free them.
+   */
+  cookieBanner?: CookieBannerMode;
   /** Where the store works for its services (`services` table), in its own words. */
   serviceArea?: string | null;
   /** Visibility of the optional native blocks of the customer record. */

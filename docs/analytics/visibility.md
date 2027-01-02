@@ -52,8 +52,8 @@ Sans `NEXT_PUBLIC_POSTHOG_KEY`, rien ne part ; la base suffit.
 
 Les outils du guide marquent leurs liens avec `?via=<canal>` (`VISIT_SOURCES`,
 `packages/api/src/contracts/visibility.ts`). La boutique lit le paramètre à la première page de
-la visite et le garde en mémoire (`apps/web/contexts/analytics-context.tsx`), jamais sur
-l'appareil : un rechargement commence une nouvelle visite (`docs/privacy/storefront.md`). Chaque page vue l'envoie à `/api/track`, qui ne garde qu'une valeur de la liste. Le paramètre
+la visite et le garde en mémoire (`apps/web/contexts/analytics-context.tsx`), sur
+l'appareil seulement avec l'accord du visiteur : sans lui, un rechargement commence une nouvelle visite (`docs/privacy/storefront.md`). Chaque page vue l'envoie à `/api/track`, qui ne garde qu'une valeur de la liste. Le paramètre
 `ref` reste celui du parrainage (`proxy.ts`). Les URL canoniques ne portent pas `via`.
 
 La page du guide affiche les visites (sessions distinctes) par source sur 28 jours

@@ -19,6 +19,7 @@ import { NewVersionNotice } from "@/components/shared/new-version-notice";
 import { env } from "@/env";
 import { isAdvisorActiveForStore } from "@/lib/ai/advisor/eligibility";
 import { isBillingEnabled } from "@/lib/billing/mode";
+import { loadActiveServices } from "@/lib/consent/active-services";
 import { getDemoStorefrontGuide } from "@/lib/demo/demo-storefront";
 import { isEmbedRequest } from "@/lib/embed/util.embed-request";
 import { getStorePlan } from "@/lib/plan-limits";
@@ -79,6 +80,7 @@ export const StorefrontLayoutContent = async ({ children, params }: StorefrontLa
     tCommon,
     catalog,
     services,
+    consentServices,
   ] = await Promise.all([
     getMessages(),
     getStorefrontPathPrefix(store.slug),
@@ -92,6 +94,7 @@ export const StorefrontLayoutContent = async ({ children, params }: StorefrontLa
     variant === "bare" ? Promise.resolve(null) : loadCatalogCategories(store.id),
     // The marketplace's channel and the widget book rentals only.
     variant === "store" ? loadServices(store.id) : Promise.resolve([]),
+    variant === "bare" ? Promise.resolve([]) : loadActiveServices(store),
   ]);
 
   // A self-hosted instance shows no credit; the source code offer is on `/legal` (AGPL-3.0 section 13).
@@ -110,6 +113,7 @@ export const StorefrontLayoutContent = async ({ children, params }: StorefrontLa
       basePath={basePath}
       messages={messages}
       advisorEnabled={advisorEnabled}
+      consentServices={consentServices}
     >
       {/* Words for the UI library's own icon buttons (the × of dialogs, chips). */}
       <UiLabelsProvider labels={{ close: tCommon("close"), remove: tCommon("remove") }}>

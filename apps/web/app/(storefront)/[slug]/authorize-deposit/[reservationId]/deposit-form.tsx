@@ -1,7 +1,9 @@
 "use client";
 
 import { Elements } from "@stripe/react-stripe-js";
-import { loadStripe, type Stripe, type StripeElementLocale } from "@stripe/stripe-js";
+import type { Stripe, StripeElementLocale } from "@stripe/stripe-js";
+// `pure`: the plain entry asks Stripe for its script as soon as it is imported.
+import { loadStripe } from "@stripe/stripe-js/pure";
 import { useQuery } from "@tanstack/react-query";
 import { InfoIcon } from "lucide-react";
 import { useTranslations } from "next-intl";

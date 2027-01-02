@@ -22,10 +22,13 @@ serveur, les événements PostHog et le suivi des erreurs
 | --------------------------------------- | -------------------- | -------------- | --------------------- | ------------------------- | ------------------ | ------------- |
 | Tableau de bord, onboarding             | oui                  | oui            | non                   | oui                       | oui                | oui           |
 | Connexion                               | oui                  | oui            | non                   | oui, identifiants masqués | oui                | Klibon        |
-| Boutique, y compris par la marketplace  | oui                  | oui            | oui                   | oui                       | oui                | non           |
-| Widget de la boutique (`/[slug]/embed`) | oui, sans pages vues | oui            | non                   | non                       | **non**            | non           |
+| Boutique, y compris par la marketplace  | avec accord          | oui            | oui                   | avec accord               | avec accord        | non           |
+| Widget de la boutique (`/[slug]/embed`) | **non**              | oui            | non                   | non                       | **non**            | non           |
 | Handoffs, espace partenaire             | non                  | non            | non                   | non                       | non                | non           |
 | Application Louez (WebView)             | oui                  | oui            | non                   | **non**                   | **non**            | Gleap         |
+
+Sur une boutique, chaque traceur attend l'accord du visiteur (`ConsentGate`, providers du
+storefront) : voir [Privacy and consent in the storefront](../privacy/storefront.md).
 
 Sur `/demo`, seul le client PostHog dédié au parcours envoie des événements
 `demo_*`. Le SDK produit, les traceurs marketing et les enregistrements restent
@@ -45,18 +48,18 @@ stores. La CSP, elle, reste celle du navigateur.
 
 Le widget vit dans une iframe sur le site du loueur. Les visiteurs de ce site n'ont pas consenti
 aux traceurs de l'instance, et ce que ceux-ci y collecteraient ne sert ni la boutique ni l'instance.
-Il garde PostHog, qui remonte ses erreurs, et le journal client.
+Il ne demande aucun accord, donc ne charge que le journal client.
 
 - **Une seule règle.** `clientTrackingFor` (`apps/web/lib/util.client-tracking.ts`) décide, pour le
-  layout racine, ce qui se charge : PostHog et le journal client hors handoffs et démos ; les
-  traceurs marketing en plus hors widget. Le widget est reconnu à l'en-tête `x-embed-mode`, que le
+  layout racine, ce qui se charge : le journal client hors handoffs et démos ; PostHog et les
+  traceurs marketing en plus hors boutique et widget. Le widget est reconnu à l'en-tête `x-embed-mode`, que le
   proxy recalcule pour chaque requête : `/embed` sur un hôte de boutique réécrit,
   `/<slug>/embed` sur une URL directe, jamais une route fixe de l'application. Toute valeur
   fournie par le visiteur est retirée. Le prédicat `isEmbedPath` de `apps/web/proxy.ts`
   décide à la fois de cet en-tête et de la CSP
   (`apps/web/lib/embed/util.embed-request.ts`).
 - **Un seul endroit.** Un traceur marketing ou un pixel publicitaire tiers s'ajoute dans
-  `MarketingTrackers`, jamais ailleurs : il est alors exclu du widget sans autre changement.
+  `MarketingTrackers`, et dans la boutique derrière son `ConsentGate`, jamais ailleurs.
 - **Un filet.** La CSP du widget (`buildEmbedSecurityHeaders`, `apps/web/lib/util.security-headers.ts`)
   n'est construite qu'à partir des réglages propres à l'instance (son domaine) : l'origine d'aucun
   traceur n'y entre, ni fromHello, ni Umami (même configuré), ni Klibon, ni un traceur ajouté plus tard. Le

@@ -73,7 +73,7 @@ function PostHogIdentify({ user }: { user: PostHogProviderProps["user"] }) {
 }
 
 interface PostHogProviderProps {
-  children: React.ReactNode;
+  children?: React.ReactNode;
   channel?: SalesChannel;
   user?: {
     id: string;

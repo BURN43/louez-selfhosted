@@ -4,9 +4,8 @@ import { join, relative } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
-// The shop shows no consent banner because nothing in it needs consent
-// (docs/privacy/storefront.md). Whoever adds a file here first has to say so in
-// the privacy text, `app/(storefront)/[slug]/privacy`.
+// What needs consent waits for it (docs/privacy/storefront.md). Whoever adds a
+// file here first gives its service an entry in `lib/consent/services.ts`.
 
 const WEB = fileURLToPath(new URL("../../", import.meta.url));
 const SHOP = ["app/(storefront)", "components/storefront", "contexts", "lib/storefront"];
@@ -26,21 +25,25 @@ const using = (pattern: RegExp) =>
     .map(({ path }) => path)
     .sort();
 
-test("only what the customer asked for is kept on the device", () => {
+test("only what the customer asked for, or allowed, is kept on the device", () => {
   assert.deepEqual(using(/\b(?:localStorage|sessionStorage|indexedDB|document\.cookie)\b/), [
     // The demo shops' own guide.
     "components/storefront/shell/demo-storefront-guide.tsx",
     // The conversation with the advisor, once the customer writes to it.
     "contexts/advisor-context.tsx",
+    // The visit, with consent.
+    "contexts/analytics-context.tsx",
     "contexts/cart-context.tsx",
     // The catalogue's filters, for the way back to it.
     "contexts/catalog-navigation-context.tsx",
+    // The choice itself.
+    "contexts/consent-context.tsx",
     // The booking being paid for, until its confirmation page.
     "lib/storefront/util.pending-checkout-storage.ts",
   ]);
 });
 
-test("a map is only reached through the tap that asks for it", () => {
+test("a map is only reached through consent or the tap that asks for it", () => {
   const library = /@vis\.gl\/react-maplibre|maplibre\/map-config/;
   assert.deepEqual(using(library), [
     "app/(storefront)/[slug]/checkout/components/checkout-fulfillment-map.tsx",
@@ -57,11 +60,24 @@ test("a map is only reached through the tap that asks for it", () => {
   }
 });
 
-test("no page embeds another site, or loads a picture or a script from one", () => {
-  assert.deepEqual(using(/<(?:iframe|video|audio|embed)\b|preconnect|dns-prefetch/), []);
-  assert.deepEqual(using(/\bsrc=(?:"|\{["`])(?:https?:)?\/\//), []);
-  // Stripe's form, on the page of a deposit the customer came to pay.
-  assert.deepEqual(using(/loadStripe\(/), [
-    "app/(storefront)/[slug]/authorize-deposit/[reservationId]/deposit-form.tsx",
+test("no page loads a picture or a script from another site, and a video waits for consent", () => {
+  const gallery = "app/(storefront)/[slug]/product/[productId]/product-gallery.tsx";
+  assert.deepEqual(using(/<(?:iframe|video|audio|embed)\b|preconnect|dns-prefetch/), [gallery]);
+  const code = sources.find(({ path }) => path === gallery)?.code ?? "";
+  assert.match(
+    code,
+    /<ConsentGate\s+service="youtube"[\s\S]*<VideoFrame[^>]*\/>\s*<\/ConsentGate>/,
+  );
+  assert.deepEqual(using(/\bsrc=(?:"|\{["`])(?:https?:)?\/\//), [gallery]);
+});
+
+test("Stripe's script loads where the customer pays, and nowhere else", () => {
+  const form = "app/(storefront)/[slug]/authorize-deposit/[reservationId]/deposit-form.tsx";
+  assert.deepEqual(using(/loadStripe\(/), [form]);
+  // The plain entry asks for the script on import; its types are erased.
+  assert.deepEqual(using(/import (?!type)[^;]*from "@stripe\/stripe-js"/), []);
+  assert.deepEqual(using(/js\.stripe\.com/), []);
+  assert.deepEqual(using(/["/]deposit-form"/), [
+    "app/(storefront)/[slug]/authorize-deposit/[reservationId]/page.tsx",
   ]);
 });

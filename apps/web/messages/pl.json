@@ -1162,6 +1162,20 @@
           "label": "Notka w stopce",
           "description": "Dowolny tekst na dole wszystkich stron: numer rejestrowy, zezwolenie, przynależność.",
           "placeholder": "Nr rejestrowy 123 456 789 · Członek sieci …"
+        },
+        "cookieBanner": {
+          "title": "Baner cookie",
+          "label": "Pokazuj baner",
+          "hints": {
+            "auto": "Gdy jakaś usługa wymaga zgody, na przykład statystyka lub mapa.",
+            "always": "Zawsze, nawet gdy żadna usługa nie wymaga zgody.",
+            "off": "Nigdy. To, co wymaga zgody, pozostaje zablokowane; mapy ładują się tylko po dotknięciu."
+          },
+          "options": {
+            "auto": "Automatycznie",
+            "always": "Zawsze",
+            "off": "Wyłączony"
+          }
         }
       },
       "seo": {
@@ -12331,12 +12345,7 @@
       "visit": {
         "title": "Wizyta w sklepie",
         "server": "Gdy otwierasz stronę, serwer przetwarza dane techniczne, takie jak adres IP, godzina, strona i przeglądarka. Jest to potrzebne, aby sklep działał i był bezpieczny (art. 6 ust. 1 lit. f RODO).",
-        "statistics": "Liczymy anonimowo, które strony są odwiedzane, na jakim typie urządzenia i z jakiej witryny. Nie używamy do tego plików cookie, niczego nie zapisujemy na Twoim urządzeniu i nie przechowujemy adresu IP."
-      },
-      "device": {
-        "title": "Na Twoim urządzeniu",
-        "text": "Przeglądarka pamięta tylko to, czego sklep potrzebuje: koszyk, trwającą rezerwację, wybrane filtry, język i logowanie. Nie wymaga to zgody. Możesz w każdej chwili usunąć te dane w przeglądarce.",
-        "partner": "Jeśli trafisz tu przez link partnera, plik cookie pamięta przez maksymalnie 90 dni, który partner Cię skierował."
+        "statistics": "Liczymy anonimowo, które strony są odwiedzane, na jakim typie urządzenia i z jakiej witryny. Nie przechowujemy Twojego adresu IP. Tylko za Twoją zgodą przeglądarka pamięta w tym celu losowy numer do zamknięcia karty."
       },
       "booking": {
         "title": "Rezerwacja i konto klienta",
@@ -12346,7 +12355,7 @@
       },
       "maps": {
         "title": "Mapy i adresy",
-        "map": "Mapa ładuje się dopiero po dotknięciu „Załaduj mapę”. Wtedy Twój adres IP trafia do OpenFreeMap.",
+        "map": "Mapa ładuje się dopiero po dotknięciu „Załaduj mapę” lub po zgodzie na treści zewnętrzne. Wtedy Twój adres IP trafia do OpenFreeMap.",
         "addresses": "Gdy szukasz adresu dostawy, nasz serwer wysyła wpisany tekst do Google. Google nie otrzymuje Twojego adresu IP."
       },
       "contact": {
@@ -12374,7 +12383,83 @@
     },
     "map": {
       "load": "Załaduj mapę",
-      "notice": "Twój adres IP zostanie przekazany do OpenFreeMap."
+      "notice": "Twój adres IP zostanie przekazany do OpenFreeMap.",
+      "always": "Zawsze ładuj"
+    },
+    "consent": {
+      "title": "Pliki cookie i usługi",
+      "text": "Czy możemy dokładniej liczyć wizyty i ładować treści zewnętrzne, np. mapy{marketing, select, yes { i usługi reklamowe} other {}}? Sklep działa też bez tego, a wybór zmienisz w każdej chwili na dole.",
+      "acceptAll": "Akceptuj wszystkie",
+      "necessaryOnly": "Tylko niezbędne",
+      "choose": "Wybierz",
+      "save": "Zapisz wybór",
+      "settings": "Ustawienia cookie",
+      "settingsText": "Twój wybór obowiązuje 12 miesięcy. Możesz go w każdej chwili zmienić lub wycofać.",
+      "alwaysOn": "Zawsze włączone",
+      "details": "Zobacz usługi ({count})",
+      "categories": {
+        "necessary": {
+          "name": "Niezbędne",
+          "text": "Koszyk, logowanie, płatność i ten wybór."
+        },
+        "statistics": {
+          "name": "Statystyka",
+          "text": "Pokazuje nam, jak używany jest sklep."
+        },
+        "external": {
+          "name": "Treści zewnętrzne",
+          "text": "Mapy i filmy innych dostawców ładują się od razu. Otrzymują oni Twój adres IP."
+        },
+        "marketing": {
+          "name": "Marketing",
+          "text": "Mierzy, czy nasza reklama działa."
+        }
+      },
+      "kept": {
+        "nothing": "Nie zapisuje niczego na Twoim urządzeniu",
+        "tab": "Do zamknięcia karty",
+        "untilDeleted": "Do usunięcia w przeglądarce",
+        "months": "{months, plural, one {Do # miesiąca} other {Do # miesięcy}}"
+      },
+      "services": {
+        "shop": {
+          "name": "Sklep",
+          "purpose": "Pamięta koszyk, trwającą rezerwację, filtry, język i logowanie."
+        },
+        "choice": {
+          "name": "Wybór cookie",
+          "purpose": "Pamięta Twój wybór i jego datę."
+        },
+        "stripe": {
+          "purpose": "Obsługuje płatności online i chroni przed oszustwami. Ładuje się tylko, gdy płacisz online."
+        },
+        "partner": {
+          "name": "Link partnera",
+          "purpose": "Pamięta, który partner Cię skierował. Tylko jeśli trafisz tu przez jego link."
+        },
+        "visits": {
+          "name": "Statystyka wizyt",
+          "purpose": "Losowy numer pokazuje, które wyświetlenia stron należą do jednej wizyty."
+        },
+        "posthog": {
+          "purpose": "Liczy wyświetlenia stron i zgłasza błędy techniczne."
+        },
+        "openreplay": {
+          "purpose": "Nagrywa korzystanie ze stron, aby znaleźć błędy. Wpisywany tekst jest ukryty."
+        },
+        "umami": {
+          "purpose": "Liczy wyświetlenia stron."
+        },
+        "openfreemap": {
+          "purpose": "Pokazuje mapy. Dostawca otrzymuje Twój adres IP."
+        },
+        "youtube": {
+          "purpose": "Odtwarza filmy o produktach. Dostawca otrzymuje Twój adres IP."
+        },
+        "fromhello": {
+          "purpose": "Łączy wizyty z naszą reklamą."
+        }
+      }
     }
   },
   "onboarding": {

@@ -174,9 +174,7 @@ export default async function RootLayout({
     <>
       {tracking.productAnalytics && <PostHogBootstrap />}
       <InstanceProvider config={instanceConfig}>
-        <NuqsAdapter>
-          {tracking.productAnalytics ? <EvlogProvider>{app}</EvlogProvider> : app}
-        </NuqsAdapter>
+        <NuqsAdapter>{tracking.clientLog ? <EvlogProvider>{app}</EvlogProvider> : app}</NuqsAdapter>
       </InstanceProvider>
     </>
   );

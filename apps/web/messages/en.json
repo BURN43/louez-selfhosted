@@ -1162,6 +1162,20 @@
           "label": "Footer note",
           "description": "Free text at the bottom of every page: registration number, accreditation, affiliation.",
           "placeholder": "Company no. 123 456 789 · Member of …"
+        },
+        "cookieBanner": {
+          "title": "Cookie banner",
+          "label": "Show the banner",
+          "hints": {
+            "auto": "When a service needs consent, such as statistics or a map.",
+            "always": "Always, even when no service needs consent.",
+            "off": "Never. What needs consent stays locked; maps load only on a tap."
+          },
+          "options": {
+            "auto": "Automatic",
+            "always": "Always",
+            "off": "Off"
+          }
         }
       },
       "seo": {
@@ -12331,12 +12345,7 @@
       "visit": {
         "title": "Visiting the shop",
         "server": "When you open a page, the server processes technical details such as your IP address, the time, the page and your browser. This is needed to run the shop and keep it secure (Art. 6(1)(f) GDPR).",
-        "statistics": "We count anonymously which pages are visited, on which type of device and from which website. We set no cookies for this, store nothing on your device and do not keep your IP address."
-      },
-      "device": {
-        "title": "On your device",
-        "text": "Your browser only remembers what the shop needs to work for you: your cart, a booking in progress, chosen filters, language and sign-in. This needs no consent. You can delete this data in your browser at any time.",
-        "partner": "If you arrive through a partner's link, a cookie remembers for up to 90 days which partner sent you."
+        "statistics": "We count anonymously which pages are visited, on which type of device and from which website. We do not keep your IP address. Only with your consent does your browser remember a random number for this, until you close the tab."
       },
       "booking": {
         "title": "Booking and customer account",
@@ -12346,7 +12355,7 @@
       },
       "maps": {
         "title": "Maps and addresses",
-        "map": "A map only loads when you tap “Load map”. Your IP address is then sent to OpenFreeMap.",
+        "map": "A map only loads when you tap “Load map” or allow external content. Your IP address is then sent to OpenFreeMap.",
         "addresses": "When you search for a delivery address, our server sends what you type to Google. Google does not receive your IP address."
       },
       "contact": {
@@ -12374,7 +12383,83 @@
     },
     "map": {
       "load": "Load map",
-      "notice": "This sends your IP address to OpenFreeMap."
+      "notice": "This sends your IP address to OpenFreeMap.",
+      "always": "Always load"
+    },
+    "consent": {
+      "title": "Cookies and services",
+      "text": "May we count visits more precisely and load external content such as maps{marketing, select, yes { and advertising services} other {}}? The shop works without it too, and you can change this at any time below.",
+      "acceptAll": "Accept all",
+      "necessaryOnly": "Necessary only",
+      "choose": "Choose",
+      "save": "Save choice",
+      "settings": "Cookie settings",
+      "settingsText": "Your choice lasts 12 months. You can change or withdraw it at any time.",
+      "alwaysOn": "Always on",
+      "details": "View services ({count})",
+      "categories": {
+        "necessary": {
+          "name": "Necessary",
+          "text": "Cart, sign-in, payment and this choice."
+        },
+        "statistics": {
+          "name": "Statistics",
+          "text": "Shows us how the shop is used."
+        },
+        "external": {
+          "name": "External content",
+          "text": "Maps and videos from other providers load right away. They receive your IP address."
+        },
+        "marketing": {
+          "name": "Marketing",
+          "text": "Measures whether our advertising works."
+        }
+      },
+      "kept": {
+        "nothing": "Stores nothing on your device",
+        "tab": "Until you close the tab",
+        "untilDeleted": "Until you delete it in your browser",
+        "months": "{months, plural, one {Up to # month} other {Up to # months}}"
+      },
+      "services": {
+        "shop": {
+          "name": "Shop",
+          "purpose": "Remembers your cart, a booking in progress, filters, language and sign-in."
+        },
+        "choice": {
+          "name": "Cookie choice",
+          "purpose": "Remembers your choice and its date."
+        },
+        "stripe": {
+          "purpose": "Handles online payments and protects against fraud. Loads only when you pay online."
+        },
+        "partner": {
+          "name": "Partner link",
+          "purpose": "Remembers which partner sent you. Only if you arrive through their link."
+        },
+        "visits": {
+          "name": "Visit statistics",
+          "purpose": "Uses a random number to tell which page views belong to one visit."
+        },
+        "posthog": {
+          "purpose": "Counts page views and reports technical errors."
+        },
+        "openreplay": {
+          "purpose": "Records how the pages are used, to find errors. What you type is masked."
+        },
+        "umami": {
+          "purpose": "Counts page views."
+        },
+        "openfreemap": {
+          "purpose": "Shows maps. The provider receives your IP address."
+        },
+        "youtube": {
+          "purpose": "Plays product videos. The provider receives your IP address."
+        },
+        "fromhello": {
+          "purpose": "Links visits to our advertising."
+        }
+      }
     }
   },
   "onboarding": {

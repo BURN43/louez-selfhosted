@@ -23,6 +23,7 @@ import { Button } from "@louez/ui";
 import { Input } from "@louez/ui";
 import { Label } from "@louez/ui";
 import { Textarea } from "@louez/ui";
+import { useConsentGate } from "@/components/storefront/consent/consent-gate";
 import { MapPlaceholder } from "@/components/storefront/map-on-tap";
 import { AddressPickerMap } from "@/components/ui/address-picker-map";
 import { orpc } from "@/lib/orpc/react";
@@ -62,7 +63,7 @@ export function AddressMapModal({
   const queryClient = useQueryClient();
 
   // Local state
-  const [isMapLoaded, setIsMapLoaded] = useState(!mapOnTap);
+  const mapGate = useConsentGate("openfreemap");
   const [searchQuery, setSearchQuery] = useState("");
   const [suggestions, setSuggestions] = useState<AddressSuggestion[]>([]);
   const [isSearching, setIsSearching] = useState(false);
@@ -310,17 +311,14 @@ export function AddressMapModal({
             <div className="space-y-s">
               <Label className="text-body-m font-medium">{t("mapLabel")}</Label>
               <p className="text-muted-foreground text-body-s">{t("mapHint")}</p>
-              {isMapLoaded ? (
+              {!mapOnTap || mapGate.isOpen ? (
                 <AddressPickerMap
                   latitude={latitude}
                   longitude={longitude}
                   onCoordinatesChange={handleCoordinatesChange}
                 />
               ) : (
-                <MapPlaceholder
-                  onLoad={() => setIsMapLoaded(true)}
-                  className="min-h-56 corner-m bg-muted"
-                />
+                <MapPlaceholder gate={mapGate} className="min-h-56 corner-m bg-muted" />
               )}
               {hasCoordinates && (
                 <p className="text-muted-foreground text-body-s">

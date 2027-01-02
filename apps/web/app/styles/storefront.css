@@ -396,3 +396,8 @@
     transform: translateY(45%);
   }
 }
+
+/* What the keyboard reaches scrolls clear of the consent banner, not behind it. */
+html:has([data-slot="consent-banner"]) {
+  scroll-padding-bottom: 40dvh;
+}

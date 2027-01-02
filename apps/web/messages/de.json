@@ -1162,6 +1162,20 @@
           "label": "Hinweis in der Fußzeile",
           "description": "Ein freier Text unten auf allen Seiten: Handelsregisternummer, Zulassung, Mitgliedschaft.",
           "placeholder": "Handelsregister-Nr. 123 456 789 · Mitglied im Netzwerk …"
+        },
+        "cookieBanner": {
+          "title": "Cookie-Banner",
+          "label": "Banner zeigen",
+          "hints": {
+            "auto": "Sobald ein Dienst eine Zustimmung braucht, etwa Statistik oder Karte.",
+            "always": "Immer, auch wenn kein Dienst eine Zustimmung braucht.",
+            "off": "Nie. Was eine Zustimmung braucht, bleibt gesperrt; Karten laden nur auf Antippen."
+          },
+          "options": {
+            "auto": "Automatisch",
+            "always": "Immer",
+            "off": "Aus"
+          }
         }
       },
       "seo": {
@@ -12331,12 +12345,7 @@
       "visit": {
         "title": "Besuch im Shop",
         "server": "Wenn Sie eine Seite öffnen, verarbeitet der Server technische Angaben wie IP-Adresse, Uhrzeit, aufgerufene Seite und Browser. Das ist nötig, damit der Shop läuft und sicher bleibt (Art. 6 Abs. 1 Buchst. f DSGVO).",
-        "statistics": "Wir zählen anonym, welche Seiten besucht werden, mit welcher Geräteart und über welche Website. Dafür setzen wir keine Cookies, speichern nichts auf Ihrem Gerät und halten Ihre IP-Adresse nicht fest."
-      },
-      "device": {
-        "title": "Auf Ihrem Gerät",
-        "text": "Ihr Browser merkt sich nur, was der Shop für Sie braucht: Warenkorb, laufende Buchung, gewählte Filter, Sprache und Ihre Anmeldung. Dafür ist keine Einwilligung nötig. Sie können diese Daten jederzeit im Browser löschen.",
-        "partner": "Kommen Sie über den Link eines Partners, merkt sich ein Cookie bis zu 90 Tage, welcher Partner Sie geschickt hat."
+        "statistics": "Wir zählen anonym, welche Seiten besucht werden, mit welcher Geräteart und über welche Website. Ihre IP-Adresse halten wir nicht fest. Nur mit Ihrer Zustimmung merkt sich Ihr Browser dafür eine zufällige Nummer, bis Sie den Tab schließen."
       },
       "booking": {
         "title": "Buchung und Kundenkonto",
@@ -12346,7 +12355,7 @@
       },
       "maps": {
         "title": "Karten und Adressen",
-        "map": "Eine Karte lädt erst, wenn Sie „Karte laden“ antippen. Dann wird Ihre IP-Adresse an OpenFreeMap übertragen.",
+        "map": "Eine Karte lädt erst, wenn Sie „Karte laden“ antippen oder externen Inhalten zustimmen. Dann wird Ihre IP-Adresse an OpenFreeMap übertragen.",
         "addresses": "Bei der Adresssuche für eine Lieferung sendet unser Server Ihre Eingabe an Google. Ihre IP-Adresse erhält Google dabei nicht."
       },
       "contact": {
@@ -12374,7 +12383,83 @@
     },
     "map": {
       "load": "Karte laden",
-      "notice": "Dabei wird Ihre IP-Adresse an OpenFreeMap übertragen."
+      "notice": "Dabei wird Ihre IP-Adresse an OpenFreeMap übertragen.",
+      "always": "Immer laden"
+    },
+    "consent": {
+      "title": "Cookies und Dienste",
+      "text": "Dürfen wir Besuche genauer zählen und externe Inhalte wie Karten{marketing, select, yes { und Werbedienste} other {}} laden? Der Shop funktioniert auch ohne, ändern können Sie das jederzeit unten.",
+      "acceptAll": "Alle akzeptieren",
+      "necessaryOnly": "Nur notwendige",
+      "choose": "Auswählen",
+      "save": "Auswahl speichern",
+      "settings": "Cookie-Einstellungen",
+      "settingsText": "Ihre Wahl gilt 12 Monate. Sie können sie jederzeit ändern oder widerrufen.",
+      "alwaysOn": "Immer an",
+      "details": "Dienste ansehen ({count})",
+      "categories": {
+        "necessary": {
+          "name": "Notwendig",
+          "text": "Warenkorb, Anmeldung, Bezahlen und diese Auswahl."
+        },
+        "statistics": {
+          "name": "Statistik",
+          "text": "Zeigt uns, wie der Shop genutzt wird."
+        },
+        "external": {
+          "name": "Externe Inhalte",
+          "text": "Karten und Videos anderer Anbieter laden sofort. Dabei erhalten diese Ihre IP-Adresse."
+        },
+        "marketing": {
+          "name": "Marketing",
+          "text": "Misst, ob unsere Werbung wirkt."
+        }
+      },
+      "kept": {
+        "nothing": "Speichert nichts auf Ihrem Gerät",
+        "tab": "Bis Sie den Tab schließen",
+        "untilDeleted": "Bis Sie es im Browser löschen",
+        "months": "{months, plural, one {Bis zu # Monat} other {Bis zu # Monate}}"
+      },
+      "services": {
+        "shop": {
+          "name": "Shop",
+          "purpose": "Merkt sich Warenkorb, laufende Buchung, Filter, Sprache und Ihre Anmeldung."
+        },
+        "choice": {
+          "name": "Cookie-Auswahl",
+          "purpose": "Merkt sich Ihre Auswahl und das Datum."
+        },
+        "stripe": {
+          "purpose": "Wickelt Online-Zahlungen ab und schützt vor Betrug. Lädt nur, wenn Sie online bezahlen."
+        },
+        "partner": {
+          "name": "Partner-Link",
+          "purpose": "Merkt sich, welcher Partner Sie geschickt hat. Nur, wenn Sie über dessen Link kommen."
+        },
+        "visits": {
+          "name": "Besuchsstatistik",
+          "purpose": "Erkennt mit einer zufälligen Nummer, welche Seitenaufrufe zu einem Besuch gehören."
+        },
+        "posthog": {
+          "purpose": "Zählt Seitenaufrufe und meldet technische Fehler."
+        },
+        "openreplay": {
+          "purpose": "Zeichnet die Bedienung der Seiten auf, um Fehler zu finden. Eingaben werden verdeckt."
+        },
+        "umami": {
+          "purpose": "Zählt Seitenaufrufe."
+        },
+        "openfreemap": {
+          "purpose": "Zeigt Karten. Der Anbieter erhält Ihre IP-Adresse."
+        },
+        "youtube": {
+          "purpose": "Spielt Produktvideos ab. Der Anbieter erhält Ihre IP-Adresse."
+        },
+        "fromhello": {
+          "purpose": "Ordnet Besuche unserer Werbung zu."
+        }
+      }
     }
   },
   "onboarding": {

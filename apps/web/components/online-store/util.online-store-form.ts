@@ -10,6 +10,8 @@ import {
   type StoreSettings,
   type StoreSocialNetwork,
   type StoreTheme,
+  COOKIE_BANNER_MODES,
+  type CookieBannerMode,
 } from "@louez/types";
 import {
   STORE_HERO_HEADING_MAX_LENGTH,
@@ -104,6 +106,7 @@ export interface OnlineStoreLegalValues {
   legalNotice: string;
   includeFullCgvInContract: boolean;
   footerNote: string;
+  cookieBanner: CookieBannerMode;
 }
 
 export interface OnlineStoreSeoValues {
@@ -276,6 +279,7 @@ export const createOnlineStoreFormSchema = (t: OnlineStoreValidationTranslator) 
       legalNotice: z.string(),
       includeFullCgvInContract: z.boolean(),
       footerNote: z.string().trim().max(MAX_FOOTER_NOTE_LENGTH, maxLength(MAX_FOOTER_NOTE_LENGTH)),
+      cookieBanner: z.enum(COOKIE_BANNER_MODES),
     }),
     seo: z.object({
       homeTitle: seoText(STORE_SEO_LIMITS.homeTitle),
@@ -377,6 +381,7 @@ export const buildOnlineStoreDefaults = (store: OnlineStoreEditorStore): OnlineS
       legalNotice: store.legalNotice ?? "",
       includeFullCgvInContract: store.includeCgvInContract,
       footerNote: settings?.footerNote ?? "",
+      cookieBanner: settings?.cookieBanner ?? "auto",
     },
     seo: {
       homeTitle: homeSeo.title,

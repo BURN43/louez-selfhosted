@@ -4,9 +4,9 @@ type: new
 
 ## Your store keeps your customers' visits private
 
-Your store counts its visits without storing anything on your customers' devices and without keeping their IP address. A page reload now counts as a new visit, so the number of visits can be slightly higher than before.
+Your store counts its visits without keeping your customers' IP address, and stores nothing on their devices unless they agree. Without their consent a page reload counts as a new visit, so the number of visits can be slightly higher than before.
 
-Maps load only after a tap on "Load map". Until then customers see the address and a link to the route. A product video opens on YouTube instead of loading in the page.
+Maps load after a tap on "Load map", or at once for customers who allowed external content. Until then they see the address and a link to the route. A product video is a link to YouTube, and plays in the page with their consent.
 
 Every page of your store links to a privacy policy that says what your store does with data, in all languages. If you have written your own privacy text in your legal notice, that one is shown.
 
