@@ -1159,6 +1159,13 @@
         }
       },
       "seo": {
+        "homeResult": {
+          "title": "Beranda di hasil pencarian",
+          "titleLabel": "Judul",
+          "descriptionLabel": "Deskripsi",
+          "count": "{count} karakter, Google menampilkan sekitar {visible}.",
+          "automatic": "Kosong: teks otomatis digunakan."
+        },
         "verificationHowTo": "Di mana saya dapat menemukan kode ini?",
         "shareImage": {
           "title": "Bagikan gambar",
@@ -5607,7 +5614,7 @@
         "currencyLegacy": "{code} (tidak lagi tersedia)",
         "locale": "Bahasa cadangan",
         "localeDescription": "Bahasa yang digunakan saat browser pengunjung tidak menanyakan apa pun yang ditawarkan toko, dan bahasa yang digunakan Google untuk mengindeks toko Anda. Pengunjung selalu melihat bahasa browsernya terlebih dahulu.",
-        "localeAuto": "Bahasa platform (Prancis)",
+        "localeAuto": "Bahasa negara ({language})",
         "descriptionLabel": "Deskripsi",
         "descriptionPlaceholder": "Jelaskan bisnis Anda...",
         "sector": "Sektor industri"
@@ -9693,7 +9700,7 @@
       },
       "meta": {
         "title": "{product} untuk disewa — {store}",
-        "description": "Sewa {product} dari {store} dari {price}. Pesan online dengan ketersediaan waktu nyata.",
+        "description": "Sewa {product} dari {store} mulai {price}. Pesan online dengan ketersediaan waktu nyata.",
         "storeNotFound": "Toko tidak ditemukan",
         "productNotFound": "Produk tidak ditemukan"
       },
@@ -10987,8 +10994,8 @@
     },
     "meta": {
       "storeNotFound": "Toko tidak ditemukan",
-      "homeTitle": "{store} · Penyewaan peralatan",
-      "description": "Sewa peralatan dari {store}. Pesan online."
+      "homeTitle": "{store}{hasCity, select, yes {, {city}} other {}} · Penyewaan peralatan",
+      "description": "Sewa peralatan dari {store}{hasCity, select, yes {, {city}} other {}}{hasItems, select, yes {: {items}} other {}}. Pesan online."
     },
     "contact": {
       "title": "Hubungi {name}",

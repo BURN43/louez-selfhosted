@@ -2,6 +2,7 @@ import { getRequestConfig } from "next-intl/server";
 import { cookies, headers } from "next/headers";
 
 import { DEMO_LOCALE_HEADER } from "@/lib/landing-demos/policy";
+import { resolveStoreLocale } from "@/lib/i18n/store-locale";
 import { SIGNING_LOCALE_HEADER } from "@/lib/signing/signing-privacy";
 import { getStoreBySlug } from "@/lib/storefront/get-store-by-slug";
 
@@ -14,8 +15,8 @@ import {
 } from "./config";
 
 /**
- * The fallback language the store owner chose for the storefront, when the
- * request is one. The proxy names the store in `x-store-slug` for every
+ * The storefront's own language (see `resolveStoreLocale`), when the request is
+ * one. The proxy names the store in `x-store-slug` for every
  * storefront rewrite; the read is React-cached and shared with the layout.
  */
 async function getStoreDefaultLocale(headerStore: Headers): Promise<Locale | null> {
@@ -23,8 +24,7 @@ async function getStoreDefaultLocale(headerStore: Headers): Promise<Locale | nul
   if (!slug) return null;
 
   const store = await getStoreBySlug(slug);
-  const locale = store?.settings?.locale;
-  return isLocale(locale) ? locale : null;
+  return store ? resolveStoreLocale(store.settings) : null;
 }
 
 /**

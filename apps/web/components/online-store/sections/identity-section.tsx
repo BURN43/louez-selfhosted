@@ -12,6 +12,7 @@ import { RichTextEditor } from "@/components/ui/rich-text-editor";
 import { getFieldError } from "@/hooks/form/form-context";
 import { withForm } from "@/hooks/form/form";
 import { localeFlags, localeNames, locales } from "@/i18n/config";
+import { resolveStoreLocale } from "@/lib/i18n/store-locale";
 
 import { LogoUploadField } from "../fields/logo-upload-field";
 import { PrimaryColorField } from "../fields/primary-color-field";
@@ -33,6 +34,9 @@ export const IdentitySection = withForm({
     const t = useTranslations("dashboard.onlineStore.identity");
     const tStore = useTranslations("dashboard.settings.storeSettings");
     const tAppearance = useTranslations("dashboard.settings.appearanceSettings");
+    const automaticLocale = tStore("localeAuto", {
+      language: localeNames[resolveStoreLocale({ country: store.settings?.country })],
+    });
     const themeMode = useStore(form.store, (state) => state.values.identity.themeMode);
 
     return (
@@ -194,9 +198,9 @@ export const IdentitySection = withForm({
                 label={tStore("locale")}
                 labelHelper={tStore("localeDescription")}
                 // An empty value is the automatic choice, which the select cannot show as an item.
-                placeholder={tStore("localeAuto")}
+                placeholder={automaticLocale}
                 items={{
-                  "": tStore("localeAuto"),
+                  "": automaticLocale,
                   ...Object.fromEntries(
                     locales.map((locale) => [
                       locale,
@@ -205,7 +209,7 @@ export const IdentitySection = withForm({
                   ),
                 }}
               >
-                <SelectItem value="">{tStore("localeAuto")}</SelectItem>
+                <SelectItem value="">{automaticLocale}</SelectItem>
                 {locales.map((locale) => (
                   <SelectItem key={locale} value={locale}>
                     {localeFlags[locale]} {localeNames[locale]}

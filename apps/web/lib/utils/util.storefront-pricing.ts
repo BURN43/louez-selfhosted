@@ -188,3 +188,9 @@ export const getStorefrontPricingSummary = (
       }
     : regular;
 };
+
+/** Last day of a displayed promotional price (`YYYY-MM-DD`); null for a standing price. */
+export const getPromotionalPriceEnd = (
+  product: Pick<StorefrontPricingProduct, "promotion">,
+  summary: Pick<StorefrontPricingSummary, "compareAt">,
+): string | null => (summary.compareAt === undefined ? null : (product.promotion?.endsOn ?? null));

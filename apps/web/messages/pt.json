@@ -1159,6 +1159,13 @@
         }
       },
       "seo": {
+        "homeResult": {
+          "title": "Página inicial nos resultados de busca",
+          "titleLabel": "Título",
+          "descriptionLabel": "Descrição",
+          "count": "{count} caracteres, o Google mostra cerca de {visible}.",
+          "automatic": "Vazio: o texto automático é usado."
+        },
         "verificationHowTo": "Onde encontro este código?",
         "shareImage": {
           "title": "Imagem de compartilhamento",
@@ -5252,7 +5259,7 @@
         "currencyLegacy": "{code} (não é mais oferecida)",
         "locale": "Idioma de recurso",
         "localeDescription": "Idioma usado quando o navegador do visitante não pede nenhum dos que a loja oferece, e no qual o Google indexa sua loja. O visitante vê sempre primeiro o idioma do seu navegador.",
-        "localeAuto": "Idioma da plataforma (francês)",
+        "localeAuto": "Idioma do país ({language})",
         "descriptionLabel": "Descrição",
         "descriptionPlaceholder": "Descreva seu negócio...",
         "sector": "Setor de atividade"
@@ -10987,8 +10994,8 @@
     },
     "meta": {
       "storeNotFound": "Loja não encontrada",
-      "homeTitle": "{store} · Aluguel de equipamento",
-      "description": "Alugue equipamento na {store}. Reserve online."
+      "homeTitle": "{store}{hasCity, select, yes {, {city}} other {}} · Aluguel de equipamento",
+      "description": "Alugue equipamento na {store}{hasCity, select, yes {, {city}} other {}}{hasItems, select, yes {: {items}} other {}}. Reserve online."
     },
     "contact": {
       "title": "Contatar {name}",

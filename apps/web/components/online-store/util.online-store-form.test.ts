@@ -79,6 +79,11 @@ const store: OnlineStoreEditorStore = {
     shareImageUrl: "https://s3/s1/logo/share.jpg",
     headerPhone: true,
   },
+  homeSeo: {
+    locale: "fr",
+    messages: { homeTitle: "{store}", description: "{store}" },
+    categoryNames: [],
+  },
 };
 
 const baseline = buildOnlineStoreDefaults(store);
@@ -125,6 +130,34 @@ test("a store without theme or settings gets the storefront defaults", () => {
   assert.equal(defaults.contact.channels.layout, "full");
   assert.equal(defaults.contact.headerPhone, false);
   assert.equal(defaults.legal.footerNote, "");
+});
+
+test("the home page's search text is read as plain text and sent only when it changed", () => {
+  const saved = buildOnlineStoreDefaults({
+    ...store,
+    settings: {
+      reservationMode: "payment",
+      advanceNoticeMinutes: 1440,
+      seo: { homeTitle: "<b>Vélos</b> à Carnac", homeDescription: null },
+    },
+  });
+  assert.equal(saved.seo.homeTitle, "Vélos à Carnac");
+  assert.equal(saved.seo.homeDescription, "");
+
+  const value = clone(saved);
+  value.seo.homeDescription = "Vélos et paddles à la journée.";
+  const payload = buildOnlineStorePayload({ value, baseline: saved });
+  assert.equal(payload?.seo?.homeDescription, "Vélos et paddles à la journée.");
+  assert.ok(payload?.seo && !("homeTitle" in payload.seo));
+});
+
+test("a search title is limited by its visible characters", () => {
+  const schema = createOnlineStoreFormSchema((key) => key);
+  const value = clone(baseline);
+  value.seo.homeTitle = `<strong>${"a".repeat(70)}</strong>`;
+  assert.equal(schema.safeParse(value).success, true);
+  value.seo.homeTitle = "a".repeat(71);
+  assert.equal(schema.safeParse(value).success, false);
 });
 
 test("only the sections that changed are sent", () => {

@@ -1159,6 +1159,13 @@
         }
       },
       "seo": {
+        "homeResult": {
+          "title": "搜索结果中的首页",
+          "titleLabel": "标题",
+          "descriptionLabel": "描述",
+          "count": "{count} 个字符，Google 约显示 {visible} 个。",
+          "automatic": "留空则使用自动文本。"
+        },
         "verificationHowTo": "我在哪里可以找到此代码？",
         "shareImage": {
           "title": "分享图片",
@@ -5607,7 +5614,7 @@
         "currencyLegacy": "{code}（已不再提供）",
         "locale": "后备语言",
         "localeDescription": "当访问者的浏览器要求商店不提供任何内容时使用的语言，以及 Google 为您的商店编制索引时使用的语言。访问者总是首先看到他们的浏览器语言。",
-        "localeAuto": "平台语言（法语）",
+        "localeAuto": "所在国家的语言（{language}）",
         "descriptionLabel": "描述",
         "descriptionPlaceholder": "描述一下您的业务...",
         "sector": "工业部门"
@@ -9580,9 +9587,9 @@
       "clearSearch": "清除搜索",
       "loadMore": "加载更多",
       "metaTitle": "目录 - {storeName}",
-      "metaDescription": "设备租赁从{storeName}。在线预订。",
+      "metaDescription": "{storeName}的租赁设备。在线预订。",
       "metaCategoryTitle": "{category} - {storeName}",
-      "metaCategoryDescription": "{category} 从 {storeName} 租用。在线预订。",
+      "metaCategoryDescription": "在{storeName}租用{category}。在线预订。",
       "sort": {
         "label": "排序",
         "recommended": "推荐",
@@ -9692,8 +9699,8 @@
         "goTo": "转到图像 {index}"
       },
       "meta": {
-        "title": "{product} 出租 — {store}",
-        "description": "从 {store} 从 {price} 租用 {product}。在线预订并实时查看可用性。",
+        "title": "{product} 租赁 — {store}",
+        "description": "在{store}租用{product}，{price}起。在线预订并实时查看可用性。",
         "storeNotFound": "未找到商店",
         "productNotFound": "未找到产品"
       },
@@ -10987,8 +10994,8 @@
     },
     "meta": {
       "storeNotFound": "未找到商店",
-      "homeTitle": "{store} · 设备租赁",
-      "description": "从{store}租用设备。在线预订。"
+      "homeTitle": "{store}{hasCity, select, yes {（{city}）} other {}} · 设备租赁",
+      "description": "在{store}{hasCity, select, yes {（{city}）} other {}}租用设备{hasItems, select, yes {：{items}} other {}}。在线预订。"
     },
     "contact": {
       "title": "联系方式 {name}",

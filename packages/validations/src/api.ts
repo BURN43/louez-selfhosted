@@ -1,5 +1,6 @@
 import { productPromotionSchema } from "./product-promotion";
 import { supportedLocales } from "@louez/types";
+import { stripHtml } from "@louez/utils";
 import { z } from "zod";
 
 import { isValidImageUrl } from "./image";
@@ -602,7 +603,19 @@ const extractGoogleSiteVerificationToken = (value: string): string => {
   return (tag ? tag[1] : value).trim();
 };
 
-/** Search engine settings, saved whole under `settings.seo`. */
+/** The longest search title and description an owner can give the home page, in characters. */
+export const STORE_SEO_LIMITS = { homeTitle: 70, homeDescription: 160 } as const;
+
+/** Plain text: pasted HTML loses its tags before the length is checked. Empty is null. */
+const seoTextSchema = (max: number) =>
+  z
+    .string()
+    .max(4000, "errors.invalidData")
+    .transform(stripHtml)
+    .pipe(z.string().max(max, "errors.invalidData"))
+    .transform((value) => (value === "" ? null : value));
+
+/** Search engine settings, saved under `settings.seo`. */
 export const updateStoreSeoInputSchema = z.object({
   googleSiteVerification: z
     .string()
@@ -616,6 +629,10 @@ export const updateStoreSeoInputSchema = z.object({
         .regex(/^[A-Za-z0-9_-]*$/, "errors.invalidData"),
     )
     .transform((value) => (value === "" ? null : value)),
+  /** The home page's title in search results; empty or null for the automatic one. */
+  homeTitle: seoTextSchema(STORE_SEO_LIMITS.homeTitle).nullable(),
+  /** The home page's description in search results; empty or null for the automatic one. */
+  homeDescription: seoTextSchema(STORE_SEO_LIMITS.homeDescription).nullable(),
 });
 
 const s3UrlSchema = z
@@ -730,6 +747,8 @@ const onlineStoreLegalInputSchema = z.object({
 
 const onlineStoreSeoInputSchema = z.object({
   googleSiteVerification: updateStoreSeoInputSchema.shape.googleSiteVerification.optional(),
+  homeTitle: updateStoreSeoInputSchema.shape.homeTitle.optional(),
+  homeDescription: updateStoreSeoInputSchema.shape.homeDescription.optional(),
   shareImageUrl: optionalOwnedImageSchema,
   /** False hides the store from search engines and AI assistants, and keeps it off the marketplace. */
   allowSearchIndexing: z.boolean().optional(),

@@ -285,7 +285,7 @@ export const getSettingsOutput = z.object({
     url: z.string(),
     /** Editor HTML, a short lead under the name on the home page. */
     tagline: z.string().nullable(),
-    /** The storefront's fallback language (ISO 639-1); null follows the visitor's browser. */
+    /** The storefront's fallback language (ISO 639-1); null is the main language of its country. */
     locale: z.string().nullable(),
     /**
      * False: the store is hidden from search engines and AI assistants, and kept off the

@@ -436,6 +436,10 @@ export interface StoreSeoSettings {
    * `<meta name="google-site-verification">` on every storefront page.
    */
   googleSiteVerification?: string | null;
+  /** The home page's title in search results, plain text. Null or absent: automatic. */
+  homeTitle?: string | null;
+  /** The home page's description in search results, plain text. Null or absent: automatic. */
+  homeDescription?: string | null;
 }
 
 export interface StoreSettings {
@@ -470,7 +474,7 @@ export interface StoreSettings {
    * Fallback language of the storefront (ISO 639-1, e.g. 'fr'): served
    * when the visitor's browser asks for no supported language. Crawlers
    * carry no preference, so this is the language search engines index the
-   * store in. Null or absent: the platform default.
+   * store in. Null or absent: the main language of the store's country.
    */
   locale?: string | null;
   /** Search engine settings, see `StoreSeoSettings`. */

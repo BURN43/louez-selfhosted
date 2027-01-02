@@ -100,6 +100,11 @@ const store: OnlineStoreEditorStore = {
   allowSearchIndexing: true,
   settings: null,
   theme: { mode: "light", primaryColor: "#2563eb" },
+  homeSeo: {
+    locale: "en",
+    messages: { homeTitle: "{store}", description: "{store}" },
+    categoryNames: [],
+  },
 };
 
 const words = messages.dashboard.onlineStore;

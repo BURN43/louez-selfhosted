@@ -13,6 +13,7 @@ process.env.LOUEZ_MODE = "platform";
 let request: NextRequest;
 let proxy: typeof import("../proxy").proxy;
 let configure: typeof import("./request").default;
+let storeSettings: { locale?: string | null; country?: string } = { locale: "pl" };
 
 mock.module("next/headers", {
   namedExports: { headers: async () => request.headers, cookies: async () => request.cookies },
@@ -21,7 +22,7 @@ mock.module("next-intl/server", {
   namedExports: { getRequestConfig: (factory: unknown) => factory },
 });
 mock.module("@/lib/storefront/get-store-by-slug", {
-  namedExports: { getStoreBySlug: async () => ({ settings: { locale: "pl" } }) },
+  namedExports: { getStoreBySlug: async () => ({ settings: storeSettings }) },
 });
 
 before(async () => {
@@ -107,5 +108,22 @@ test("other pages and storefront rewrites retain their own language selection", 
   for (const path of ["/signup", "/login", "/demo"]) {
     assert.equal((await visit(`${path}?locale=de`, "en", "it", "shop.example.com")).locale, "it");
     assert.equal((await visit(`${path}?locale=de`, "", "", "shop.example.com")).locale, "pl");
+  }
+});
+
+test("a storefront without a chosen language speaks its country's to a crawler", async () => {
+  storeSettings = { locale: null, country: "DE" };
+  try {
+    const shop = "shop.example.com";
+    assert.equal((await visit("/", "", "", shop)).locale, "de");
+    assert.equal((await visit("/", "es-ES", "", shop)).locale, "es", "the browser wins");
+    assert.equal((await visit("/", "es-ES", "it", shop)).locale, "it", "the visitor's choice wins");
+    storeSettings = { country: "ZZ" };
+    assert.equal((await visit("/", "", "", shop)).locale, "fr", "no language for the country");
+    // The dashboard is no storefront.
+    storeSettings = { country: "DE" };
+    assert.equal((await visit("/dashboard")).locale, "fr");
+  } finally {
+    storeSettings = { locale: "pl" };
   }
 });

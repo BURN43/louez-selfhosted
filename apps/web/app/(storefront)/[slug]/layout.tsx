@@ -6,8 +6,9 @@ import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { countAiCrawl } from "@/lib/ai-visibility/count-ai-crawl";
-import { generateStoreMetadata, stripHtml } from "@/lib/seo";
+import { generateStoreMetadata } from "@/lib/seo";
 import { getStoreBySlug } from "@/lib/storefront/get-store-by-slug";
+import { buildAutomaticHomeSeo } from "@/lib/storefront/util.store-seo-text";
 import { STORE_THEME_VIEWPORT_COLORS } from "@/lib/theme/util.store-theme";
 
 import { StorefrontLayoutContent } from "./storefront-layout-content";
@@ -51,14 +52,13 @@ export const generateMetadata = async ({ params }: StorefrontLayoutParams): Prom
         theme: store.theme,
       },
       {
-        description:
-          stripHtml(store.tagline || "") ||
-          (store.description
-            ? stripHtml(store.description)
-            : t("description", { store: store.name })),
+        description: buildAutomaticHomeSeo({ ...store, locale, t }).description,
         locale,
       },
     ),
+    // Each page names its own canonical URL: inherited, the home page's would
+    // stand for pages that set none, the not-found page included.
+    alternates: null,
     // Search Console ownership proof; pages never override this key, so it
     // reaches every storefront page from here.
     ...(googleSiteVerification && { verification: { google: googleSiteVerification } }),

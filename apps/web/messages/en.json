@@ -1159,6 +1159,13 @@
         }
       },
       "seo": {
+        "homeResult": {
+          "title": "Home page in search results",
+          "titleLabel": "Title",
+          "descriptionLabel": "Description",
+          "count": "{count} characters, Google shows about {visible}.",
+          "automatic": "Empty: the automatic text is used."
+        },
         "verificationHowTo": "Where do I find this code?",
         "shareImage": {
           "title": "Share image",
@@ -5608,7 +5615,7 @@
         "currencyLegacy": "{code} (no longer offered)",
         "locale": "Fallback language",
         "localeDescription": "Language used when the visitor's browser asks for none the store offers, and the language Google indexes your store in. A visitor always sees their browser language first.",
-        "localeAuto": "Platform language (French)",
+        "localeAuto": "Country language ({language})",
         "descriptionLabel": "Description",
         "descriptionPlaceholder": "Describe your business...",
         "sector": "Industry sector"
@@ -10987,8 +10994,8 @@
     },
     "meta": {
       "storeNotFound": "Store not found",
-      "homeTitle": "{store} · Equipment rental",
-      "description": "Rent equipment from {store}. Book online."
+      "homeTitle": "{store}{hasCity, select, yes {, {city}} other {}} · Equipment rental",
+      "description": "Rent equipment from {store}{hasCity, select, yes {, {city}} other {}}{hasItems, select, yes {: {items}} other {}}. Book online."
     },
     "contact": {
       "title": "Contact {name}",

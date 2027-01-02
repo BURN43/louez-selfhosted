@@ -19,6 +19,7 @@ import idEmails from "@/messages/emails/id.json";
 import koEmails from "@/messages/emails/ko.json";
 
 import type { EmailLocale } from "@louez/email";
+import { getCountryLocale } from "@/lib/i18n/store-locale";
 import { isLocale } from "@/lib/i18n/format-locale";
 import { resolveFormatLocale } from "@/lib/i18n/format-locale";
 export type { EmailLocale };
@@ -149,57 +150,11 @@ const dateFormatPatterns: Record<
 };
 
 /**
- * Map country code to email locale
- * Countries not in this map will default to English
- */
-const countryToLocaleMap: Record<string, EmailLocale> = {
-  // French
-  FR: "fr", // France
-  BE: "fr", // Belgium (French is more common for business)
-  CH: "fr", // Switzerland (French for Romandie)
-  LU: "fr", // Luxembourg
-  MC: "fr", // Monaco
-  // German
-  DE: "de", // Germany
-  AT: "de", // Austria
-  LI: "de", // Liechtenstein
-  // Spanish
-  ES: "es", // Spain
-  MX: "es", // Mexico
-  AR: "es", // Argentina
-  CO: "es", // Colombia
-  CL: "es", // Chile
-  // Italian
-  IT: "it", // Italy
-  SM: "it", // San Marino
-  // Dutch
-  NL: "nl", // Netherlands
-  // Polish
-  PL: "pl", // Poland
-  // Portuguese
-  PT: "pt", // Portugal
-  BR: "pt", // Brazil
-  CN: "zh",
-  JP: "ja",
-  RU: "ru",
-  ID: "id",
-  KR: "ko",
-  // English (explicit)
-  GB: "en", // United Kingdom
-  US: "en", // United States
-  CA: "en", // Canada
-  AU: "en", // Australia
-  NZ: "en", // New Zealand
-  IE: "en", // Ireland
-};
-
-/**
  * Get email locale from country code
  * Defaults to English if country is not mapped
  */
 export function getLocaleFromCountry(countryCode: string | null | undefined): EmailLocale {
-  if (!countryCode) return "en";
-  return countryToLocaleMap[countryCode.toUpperCase()] || "en";
+  return getCountryLocale(countryCode) ?? "en";
 }
 
 /**

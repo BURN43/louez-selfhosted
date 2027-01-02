@@ -4,7 +4,9 @@ import { connection } from "next/server";
 
 import { AI_ROBOTS_TOKENS } from "@louez/api/contracts/ai-visibility";
 
+import { isStandaloneMode } from "@/lib/deployment";
 import { isSearchIndexingEnabled } from "@/lib/search-indexing";
+import { getCanonicalUrl } from "@/lib/seo";
 import { isLoopbackHost } from "@/lib/util.host";
 import { getRequestHost, isStorefrontHost, resolveStoreFromHost } from "@/lib/util.storefront-host";
 
@@ -41,6 +43,20 @@ const PRIVATE_PATHS = [
 // once per storefront.
 const API_REFERENCE_PATHS = ["/api/v1/docs", "/api/v1/openapi.json"];
 
+/**
+ * A single-shop instance also answers on its host's technical address: its
+ * sitemap is named on the configured domain, the one its URLs are on. A
+ * platform names the store subdomain being read.
+ */
+async function getSitemapUrl(slug: string): Promise<string> {
+  if (isStandaloneMode()) return getCanonicalUrl(slug, "/sitemap.xml");
+
+  const host = await getRequestHost();
+  const forwardedProtocol = (await headers()).get("x-forwarded-proto")?.split(",")[0]?.trim();
+  const protocol = forwardedProtocol || (isLoopbackHost(host.split(":")[0]) ? "http" : "https");
+  return `${protocol}://${host}/sitemap.xml`;
+}
+
 export default async function robots(): Promise<MetadataRoute.Robots> {
   // Read at request time, so the prebuilt image honors LOUEZ_SEARCH_INDEXING.
   await connection();
@@ -69,10 +85,7 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
     return { rules: { userAgent: "*", disallow: "/" } };
   }
 
-  const headerStore = await headers();
-  const host = await getRequestHost();
-  const forwardedProtocol = headerStore.get("x-forwarded-proto")?.split(",")[0]?.trim();
-  const protocol = forwardedProtocol || (isLoopbackHost(host.split(":")[0]) ? "http" : "https");
+  const sitemap = await getSitemapUrl(store.slug);
 
   return {
     rules: [
@@ -82,6 +95,6 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
       { userAgent: [...AI_ROBOTS_TOKENS], allow: "/", disallow: PRIVATE_PATHS },
       { userAgent: "*", allow: "/", disallow: PRIVATE_PATHS },
     ],
-    sitemap: `${protocol}://${host}/sitemap.xml`,
+    sitemap,
   };
 }

@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import type { PricingKind, StoreSettings, StoreTheme } from "@louez/types";
 import type { ReactElement } from "react";
-import { isFixedPriceProduct, pricingModeToMinutes, stripHtml, toAbsoluteUrl } from "@louez/utils";
-import { type Locale, defaultLocale, locales } from "@/i18n/config";
+import { isFixedPriceProduct, pricingModeToMinutes, toAbsoluteUrl } from "@louez/utils";
+import { type Locale, isLocale } from "@/i18n/config";
+import { resolveStoreLocale } from "@/lib/i18n/store-locale";
 import { isStandaloneMode } from "@/lib/deployment";
 import { env } from "@/env";
 import { getStorePageRobots } from "@/lib/seo.robots";
 import { isDemoStoreRow } from "@louez/db/demo-stores";
 import { buildRentalOffers, type RentalRate } from "@/lib/util.rental-offer-schema";
-import { truncateText } from "@/lib/util.seo-text";
+import { parsePostalAddress } from "@/lib/util.postal-address";
+import { toPlainText, truncateText } from "@/lib/util.seo-text";
 import { buildStorefrontUrl } from "@/lib/util.storefront-url";
 import { resolveStoreSocialLinks } from "@/lib/utils/util.store-social-links";
 
@@ -114,6 +116,8 @@ export interface ProductSeoData {
    * `getStorefrontRateRows`): one Offer each. Absent: the base rate alone.
    */
   rates?: readonly RentalRate[];
+  /** Last day of the price shown (`YYYY-MM-DD`), when a promotion ends; absent for a standing price. */
+  priceEndsOn?: string | null;
   category?: {
     id: string;
     name: string;
@@ -140,12 +144,28 @@ const OPEN_GRAPH_LOCALES: Record<Locale, string> = {
   ko: "ko_KR",
 };
 
-const isLocale = (value: string): value is Locale => (locales as readonly string[]).includes(value);
+/** The page's language, or the store's own when the caller names none. */
+function toOpenGraphLocale(locale: string | undefined, store: StoreSeoData): string {
+  return OPEN_GRAPH_LOCALES[isLocale(locale) ? locale : resolveStoreLocale(store.settings)];
+}
 
-function toOpenGraphLocale(locale?: string): string {
-  return locale && isLocale(locale)
-    ? OPEN_GRAPH_LOCALES[locale]
-    : OPEN_GRAPH_LOCALES[defaultLocale];
+/** The size asked of an owner for the share image, the only one known here. */
+const SHARE_IMAGE_SIZE = { width: 1200, height: 630 } as const;
+
+/**
+ * The image of a page without its own: the share image, the first hero photo,
+ * the logo. All three show the store, so its name is their alternative text.
+ */
+function getStoreShareImages(store: StoreSeoData) {
+  const url = store.theme?.shareImageUrl || store.theme?.heroImages?.[0] || store.logoUrl;
+  if (!url) return [];
+  return [
+    {
+      url: absoluteAssetUrl(url),
+      ...(url === store.theme?.shareImageUrl && SHARE_IMAGE_SIZE),
+      alt: store.name,
+    },
+  ];
 }
 
 /**
@@ -172,42 +192,34 @@ export function generateStoreMetadata(
     description?: string;
     path?: string;
     noIndex?: boolean;
-    images?: string[];
-    /** Request locale for og:locale — falls back to the default locale. */
+    /** The page's own image; `alt` says what it shows. */
+    image?: { url: string; alt: string } | null;
+    /** Request locale for og:locale; the store's own language when absent. */
     locale?: string;
   } = {},
 ): Metadata {
-  const { title, description, path = "", noIndex = false, images = [], locale } = options;
+  const { title, description, path = "", noIndex = false, image, locale } = options;
 
   const pageTitle = title || store.name;
   // None at all: the key is left out, so the layout's localized default stands.
   const pageDescription =
-    description || stripHtml(store.tagline || "") || stripHtml(store.description || "");
+    description || toPlainText(store.tagline) || toPlainText(store.description);
   const metaDescription = pageDescription ? truncateText(pageDescription, 160) : undefined;
   const canonicalUrl = getCanonicalUrl(store.slug, path);
   const iconUrl = store.faviconUrl || store.logoUrl;
 
-  // OG image: the page's own, else the share image, the first hero photo, the logo.
-  const ogImages = (
-    images.length > 0
-      ? images
-      : store.theme?.shareImageUrl
-        ? [store.theme.shareImageUrl]
-        : store.theme?.heroImages?.length
-          ? [store.theme.heroImages[0]]
-          : store.logoUrl
-            ? [store.logoUrl]
-            : []
-  ).map(absoluteAssetUrl);
+  const ogImages = image
+    ? [{ url: absoluteAssetUrl(image.url), alt: image.alt }]
+    : getStoreShareImages(store);
 
   const metadata: Metadata = {
     // The root layout suffixes every title with the platform name; a store
     // page carries the store's own name, never the platform's.
     title: { absolute: pageTitle },
     ...(metaDescription && { description: metaDescription }),
-    alternates: {
-      canonical: canonicalUrl,
-    },
+    // A funnel page has no address of its own to offer: pointing at the home
+    // page would ask for what its noindex forbids.
+    ...(!(noIndex && !path) && { alternates: { canonical: canonicalUrl } }),
     robots: getStorePageRobots(
       noIndex || isDemoStoreRow(store),
       store.allowSearchIndexing !== false,
@@ -222,18 +234,13 @@ export function generateStoreMetadata(
     }),
     openGraph: {
       type: "website",
-      locale: toOpenGraphLocale(locale),
+      locale: toOpenGraphLocale(locale, store),
       url: canonicalUrl,
       siteName: store.name,
       title: pageTitle,
       ...(metaDescription && { description: metaDescription }),
       ...(ogImages.length > 0 && {
-        images: ogImages.map((url) => ({
-          url,
-          width: 1200,
-          height: 630,
-          alt: pageTitle,
-        })),
+        images: ogImages,
       }),
     },
     twitter: {
@@ -265,11 +272,12 @@ export function generateProductMetadata(
   const { path = "", locale } = options;
 
   const title = options.title;
-  const description = product.description
-    ? truncateText(stripHtml(product.description), 160)
-    : options.description;
+  // An emptied editor still holds "<p></p>": the text decides, not the HTML.
+  const description = truncateText(toPlainText(product.description) || options.description, 160);
 
-  const images = (product.images?.length ? product.images : []).map(absoluteAssetUrl);
+  const images = product.images?.length
+    ? product.images.map((url) => ({ url: absoluteAssetUrl(url), alt: product.name }))
+    : getStoreShareImages(store);
   const canonicalUrl = getCanonicalUrl(store.slug, path || getProductPath(product));
 
   return {
@@ -281,18 +289,13 @@ export function generateProductMetadata(
     robots: getStorePageRobots(isDemoStoreRow(store), store.allowSearchIndexing !== false),
     openGraph: {
       type: "website",
-      locale: toOpenGraphLocale(locale),
+      locale: toOpenGraphLocale(locale, store),
       url: canonicalUrl,
       siteName: store.name,
       title,
       description,
       ...(images.length > 0 && {
-        images: images.map((url) => ({
-          url,
-          width: 1200,
-          height: 630,
-          alt: product.name,
-        })),
+        images,
       }),
     },
     twitter: {
@@ -316,22 +319,25 @@ export interface LocalBusinessSchemaOptions {
 }
 
 /**
- * Generate LocalBusiness schema for store homepage
+ * The store as a LocalBusiness, which needs an address; a store that shows none
+ * is an Organization, without the properties only a place has.
  */
 export function generateLocalBusinessSchema(
   store: StoreSeoData,
   options: LocalBusinessSchemaOptions = {},
 ): object {
+  const address = parsePostalAddress(store.address, store.settings?.country);
   const schema: Record<string, unknown> = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": address ? "LocalBusiness" : "Organization",
     "@id": getCanonicalUrl(store.slug),
     name: store.name,
     url: getCanonicalUrl(store.slug),
   };
 
-  if (store.description) {
-    schema.description = stripHtml(store.description);
+  const description = toPlainText(store.description) || toPlainText(store.tagline);
+  if (description) {
+    schema.description = description;
   }
 
   if (store.logoUrl) {
@@ -349,28 +355,30 @@ export function generateLocalBusinessSchema(
     schema.telephone = store.phone;
   }
 
-  if (store.address) {
+  if (address) {
     schema.address = {
       "@type": "PostalAddress",
-      streetAddress: store.address,
-      addressCountry: store.settings?.country || "FR",
+      ...(address.street && { streetAddress: address.street }),
+      ...(address.postalCode && { postalCode: address.postalCode }),
+      ...(address.city && { addressLocality: address.city }),
+      ...(store.settings?.country && { addressCountry: store.settings.country }),
     };
-  }
 
-  if (store.latitude && store.longitude) {
-    schema.geo = {
-      "@type": "GeoCoordinates",
-      latitude: parseFloat(store.latitude),
-      longitude: parseFloat(store.longitude),
-    };
-  }
+    if (store.latitude && store.longitude) {
+      schema.geo = {
+        "@type": "GeoCoordinates",
+        latitude: parseFloat(store.latitude),
+        longitude: parseFloat(store.longitude),
+      };
+    }
 
-  if (options.openingHoursSpecification?.length) {
-    schema.openingHoursSpecification = options.openingHoursSpecification;
-  }
+    if (options.openingHoursSpecification?.length) {
+      schema.openingHoursSpecification = options.openingHoursSpecification;
+    }
 
-  if (options.mapUrl) {
-    schema.hasMap = options.mapUrl;
+    if (options.mapUrl) {
+      schema.hasMap = options.mapUrl;
+    }
   }
 
   const sameAs = resolveStoreSocialLinks(store.settings?.social).map((link) => link.url);
@@ -382,10 +390,8 @@ export function generateLocalBusinessSchema(
   return schema;
 }
 
-/**
- * Generate Product schema for product pages
- */
-export function generateProductSchema(store: StoreSeoData, product: ProductSeoData): object {
+/** The product's rates as rental offers, each with the period its price covers. */
+function getProductOffers(store: StoreSeoData, product: ProductSeoData) {
   const currency = store.settings?.currency || "EUR";
   const canonicalUrl = getCanonicalUrl(store.slug, getProductPath(product));
   const baseRate: RentalRate = {
@@ -395,9 +401,26 @@ export function generateProductSchema(store: StoreSeoData, product: ProductSeoDa
   const rates = !isFixedPriceProduct(product) && product.rates?.length ? product.rates : [baseRate];
 
   // Google drops offers whose price has silently expired. A rental rate is a
-  // standing price, so keep the window rolling a year ahead of each render.
+  // standing price, so keep the window rolling a year ahead of each render; a
+  // promotional one ends with its promotion.
   const priceValidUntil = new Date();
   priceValidUntil.setFullYear(priceValidUntil.getFullYear() + 1);
+
+  return buildRentalOffers({
+    url: canonicalUrl,
+    currency,
+    rates,
+    inStock: product.quantity > 0,
+    seller: { name: store.name, url: getCanonicalUrl(store.slug) },
+    priceValidUntil: product.priceEndsOn ?? priceValidUntil.toISOString().split("T")[0],
+  });
+}
+
+/**
+ * Generate Product schema for product pages
+ */
+export function generateProductSchema(store: StoreSeoData, product: ProductSeoData): object {
+  const canonicalUrl = getCanonicalUrl(store.slug, getProductPath(product));
 
   const schema: Record<string, unknown> = {
     "@context": "https://schema.org",
@@ -406,22 +429,12 @@ export function generateProductSchema(store: StoreSeoData, product: ProductSeoDa
     name: product.name,
     url: canonicalUrl,
     sku: product.id,
-    brand: {
-      "@type": "Brand",
-      name: store.name,
-    },
-    offers: buildRentalOffers({
-      url: canonicalUrl,
-      currency,
-      rates,
-      inStock: product.quantity > 0,
-      seller: { name: store.name, url: getCanonicalUrl(store.slug) },
-      priceValidUntil: priceValidUntil.toISOString().split("T")[0],
-    }),
+    offers: getProductOffers(store, product),
   };
 
-  if (product.description) {
-    schema.description = stripHtml(product.description);
+  const description = toPlainText(product.description);
+  if (description) {
+    schema.description = description;
   }
 
   // Crawlers resolve schema image URLs on their own — relative paths from a
@@ -443,7 +456,7 @@ export function generateProductSchema(store: StoreSeoData, product: ProductSeoDa
       propertyID: "securityDeposit",
       name: "Security deposit",
       value: deposit,
-      unitText: currency,
+      unitText: store.settings?.currency || "EUR",
     };
   }
 
@@ -474,13 +487,14 @@ export function generateBreadcrumbSchema(
 /**
  * Generate WebSite schema for homepage
  */
-export function generateWebSiteSchema(store: StoreSeoData): object {
+export function generateWebSiteSchema(store: StoreSeoData, locale?: string): object {
   const baseUrl = getCanonicalUrl(store.slug);
 
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": `${baseUrl}#website`,
+    inLanguage: locale ?? resolveStoreLocale(store.settings),
     name: store.name,
     url: baseUrl,
     potentialAction: {
@@ -517,23 +531,11 @@ export function generateItemListSchema(
         ...(product.images?.length && {
           image: absoluteAssetUrl(product.images[0]),
         }),
-        offers: {
-          "@type": "Offer",
-          price: parseFloat(product.price),
-          priceCurrency: store.settings?.currency || "EUR",
-          availability:
-            product.quantity > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
-        },
+        offers: getProductOffers(store, product),
       },
     })),
   };
 }
-
-// ============================================================================
-// Helper Functions
-// ============================================================================
-
-export { stripHtml, truncateText };
 
 /**
  * Component to render JSON-LD script tag

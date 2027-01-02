@@ -1159,6 +1159,13 @@
         }
       },
       "seo": {
+        "homeResult": {
+          "title": "Pagina iniziale nei risultati di ricerca",
+          "titleLabel": "Titolo",
+          "descriptionLabel": "Descrizione",
+          "count": "{count} caratteri, Google ne mostra circa {visible}.",
+          "automatic": "Vuoto: viene usato il testo automatico."
+        },
         "verificationHowTo": "Dove trovo questo codice?",
         "shareImage": {
           "title": "Immagine di condivisione",
@@ -5252,7 +5259,7 @@
         "currencyLegacy": "{code} (non più disponibile)",
         "locale": "Lingua di riserva",
         "localeDescription": "Lingua usata quando il browser del visitatore non ne chiede nessuna tra quelle offerte dal negozio, e in cui Google indicizza il tuo negozio. Il visitatore vede sempre prima la lingua del suo browser.",
-        "localeAuto": "Lingua della piattaforma (francese)",
+        "localeAuto": "Lingua del paese ({language})",
         "descriptionLabel": "Descrizione",
         "descriptionPlaceholder": "Descrivi la tua attività...",
         "sector": "Settore"
@@ -10987,8 +10994,8 @@
     },
     "meta": {
       "storeNotFound": "Negozio non trovato",
-      "homeTitle": "{store} · Noleggio attrezzatura",
-      "description": "Noleggia attrezzatura da {store}. Prenota online."
+      "homeTitle": "{store}{hasCity, select, yes {, {city}} other {}} · Noleggio attrezzatura",
+      "description": "Noleggia attrezzatura da {store}{hasCity, select, yes {, {city}} other {}}{hasItems, select, yes {: {items}} other {}}. Prenota online."
     },
     "contact": {
       "title": "Contatta {name}",
@@ -11046,9 +11053,9 @@
       }
     },
     "about": {
-      "title": "About {name}",
-      "metaTitle": "About - {name}",
-      "metaDescription": "{name}: opening hours, address, contact and how renting works.",
+      "title": "Informazioni su {name}",
+      "metaTitle": "Chi siamo - {name}",
+      "metaDescription": "{name}: orari di apertura, indirizzo, contatti e come funziona il noleggio.",
       "hoursTitle": "Opening hours",
       "noHours": "Hours on request",
       "closed": "Closed",

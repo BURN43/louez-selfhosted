@@ -1159,6 +1159,13 @@
         }
       },
       "seo": {
+        "homeResult": {
+          "title": "검색 결과의 홈페이지",
+          "titleLabel": "제목",
+          "descriptionLabel": "설명",
+          "count": "{count}자, Google은 약 {visible}자를 표시합니다.",
+          "automatic": "비워 두면 자동 텍스트가 사용됩니다."
+        },
         "verificationHowTo": "이 코드는 어디서 찾을 수 있나요?",
         "shareImage": {
           "title": "이미지 공유",
@@ -5607,7 +5614,7 @@
         "currencyLegacy": "{code} (더 이상 제공되지 않음)",
         "locale": "대체 언어",
         "localeDescription": "방문자의 브라우저가 매장에서 제공하는 것을 요청할 때 사용되는 언어 및 Google에서 매장을 색인화하는 언어입니다. 방문자는 항상 자신의 브라우저 언어를 먼저 확인합니다.",
-        "localeAuto": "플랫폼 언어(프랑스어)",
+        "localeAuto": "국가 언어({language})",
         "descriptionLabel": "설명",
         "descriptionPlaceholder": "귀하의 사업에 대해 설명해주세요...",
         "sector": "산업분야"
@@ -9580,9 +9587,9 @@
       "clearSearch": "검색 지우기",
       "loadMore": "더 로드하기",
       "metaTitle": "카탈로그 - {storeName}",
-      "metaDescription": "{storeName}에서 임대할 장비. 온라인으로 예약하세요.",
+      "metaDescription": "{storeName}의 대여 장비. 온라인으로 예약하세요.",
       "metaCategoryTitle": "{category} - {storeName}",
-      "metaCategoryDescription": "{category} {storeName}에서 임대합니다. 온라인으로 예약하세요.",
+      "metaCategoryDescription": "{storeName}에서 {category} 대여. 온라인으로 예약하세요.",
       "sort": {
         "label": "정렬",
         "recommended": "추천",
@@ -9692,8 +9699,8 @@
         "goTo": "이미지 {index}로 이동"
       },
       "meta": {
-        "title": "{product} 임대 — {store}",
-        "description": "{price}에서 {store}에서 {product}를 임대하세요. 실시간 예약이 가능한 온라인으로 예약하세요.",
+        "title": "{product} 대여 — {store}",
+        "description": "{store}에서 {product} 대여, {price}부터. 예약 가능 여부를 실시간으로 확인하고 온라인으로 예약하세요.",
         "storeNotFound": "매장을 찾을 수 없습니다",
         "productNotFound": "제품을 찾을 수 없습니다"
       },
@@ -10987,8 +10994,8 @@
     },
     "meta": {
       "storeNotFound": "매장을 찾을 수 없습니다",
-      "homeTitle": "{store} · 장비대여",
-      "description": "{store}에서 장비를 대여하세요. 온라인으로 예약하세요."
+      "homeTitle": "{store}{hasCity, select, yes {, {city}} other {}} · 장비대여",
+      "description": "{store}{hasCity, select, yes {({city})} other {}}에서 장비를 대여하세요{hasItems, select, yes {: {items}} other {}}. 온라인으로 예약하세요."
     },
     "contact": {
       "title": "{name}에 문의하세요",

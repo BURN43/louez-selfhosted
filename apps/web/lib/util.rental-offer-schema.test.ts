@@ -15,8 +15,9 @@ test("one rate is one Offer: a rental, with the period its price covers", () => 
   const offer = buildRentalOffers({ ...base, rates: [{ price: 25, periodMinutes: 1440 }] });
   assert.ok(!Array.isArray(offer));
   assert.equal(offer["@type"], "Offer");
-  assert.equal(offer.price, 25);
-  assert.equal(offer.priceCurrency, "EUR");
+  // The rate is no purchase price: it is only stated with its period.
+  assert.equal(offer.price, undefined);
+  assert.equal(offer.priceCurrency, undefined);
   assert.equal(offer.businessFunction, "http://purl.org/goodrelations/v1#LeaseOut");
   assert.equal(offer.availability, "https://schema.org/InStock");
   assert.deepEqual(offer.priceSpecification, {
@@ -42,7 +43,10 @@ test("a rate grid is one Offer per rate, each with its own period", () => {
   });
   assert.ok(Array.isArray(offers));
   assert.deepEqual(
-    offers.map((offer) => [offer.price, (offer.priceSpecification as { unitCode: string }).unitCode]),
+    offers.map((offer) => {
+      const specification = offer.priceSpecification as { price: number; unitCode: string };
+      return [specification.price, specification.unitCode];
+    }),
     [
       [8, "HUR"],
       [25, "DAY"],
@@ -57,15 +61,18 @@ test("a rate grid is one Offer per rate, each with its own period", () => {
 });
 
 test("a price from a percentage tier is rounded to the cent", () => {
-  const offer = buildRentalOffers({ ...base, rates: [{ price: 120.00000075, periodMinutes: 10080 }] });
+  const offer = buildRentalOffers({
+    ...base,
+    rates: [{ price: 120.00000075, periodMinutes: 10080 }],
+  });
   assert.ok(!Array.isArray(offer));
-  assert.equal(offer.price, 120);
   assert.equal((offer.priceSpecification as { price: number }).price, 120);
 });
 
 test("a forfait claims no period", () => {
   const offer = buildRentalOffers({ ...base, rates: [{ price: 90, periodMinutes: null }] });
   assert.ok(!Array.isArray(offer));
+  assert.equal(offer.price, 90);
   assert.equal(offer.priceSpecification, undefined);
   assert.equal(periodQuantity(0), null);
   assert.deepEqual(periodQuantity(45), { value: 45, unitCode: "MIN" });

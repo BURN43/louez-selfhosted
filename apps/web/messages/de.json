@@ -1159,6 +1159,13 @@
         }
       },
       "seo": {
+        "homeResult": {
+          "title": "Startseite in Suchergebnissen",
+          "titleLabel": "Titel",
+          "descriptionLabel": "Beschreibung",
+          "count": "{count} Zeichen, Google zeigt etwa {visible}.",
+          "automatic": "Leer: Der automatische Text wird verwendet."
+        },
         "verificationHowTo": "Wo finde ich diesen Code?",
         "shareImage": {
           "title": "Vorschaubild",
@@ -5252,7 +5259,7 @@
         "currencyLegacy": "{code} (nicht mehr angeboten)",
         "locale": "Ausweichsprache",
         "localeDescription": "Sprache, wenn der Browser des Besuchers keine vom Shop angebotene Sprache anfordert, und in der Google Ihren Shop indexiert. Besucher sehen immer zuerst ihre Browsersprache.",
-        "localeAuto": "Plattformsprache (Französisch)",
+        "localeAuto": "Landessprache ({language})",
         "descriptionLabel": "Beschreibung",
         "descriptionPlaceholder": "Beschreiben Sie Ihr Geschäft...",
         "sector": "Branche"
@@ -9579,10 +9586,10 @@
       "clearFilters": "Filter löschen",
       "clearSearch": "Suche löschen",
       "loadMore": "Mehr laden",
-      "metaTitle": "Katalog - {storeName}",
-      "metaDescription": "Ausrüstung zum Mieten bei {storeName}. Online buchen.",
-      "metaCategoryTitle": "{category} - {storeName}",
-      "metaCategoryDescription": "{category} zum Mieten bei {storeName}. Online buchen.",
+      "metaTitle": "Alle Mietartikel{hasCity, select, yes { in {city}} other {}} - {storeName}",
+      "metaDescription": "Alle Mietartikel von {storeName}{hasCity, select, yes { in {city}} other {}} mit Preisen und Verfügbarkeit. Direkt online reservieren.",
+      "metaCategoryTitle": "{category} mieten{hasCity, select, yes { in {city}} other {}} - {storeName}",
+      "metaCategoryDescription": "{category} mieten bei {storeName}{hasCity, select, yes { in {city}} other {}}: Preise vergleichen, freie Termine prüfen und online reservieren.",
       "sort": {
         "label": "Sortieren",
         "recommended": "Empfohlen",
@@ -9692,8 +9699,8 @@
         "goTo": "Zu Bild {index}"
       },
       "meta": {
-        "title": "{product} mieten — {store}",
-        "description": "Mieten Sie {product} bei {store} ab {price}. Online buchen mit Verfügbarkeit in Echtzeit.",
+        "title": "{product} mieten{hasCity, select, yes { in {city}} other {}} — {store}",
+        "description": "{product} mieten bei {store}{hasCity, select, yes { in {city}} other {}}, ab {price}. Verfügbarkeit prüfen und direkt online reservieren.",
         "storeNotFound": "Shop nicht gefunden",
         "productNotFound": "Produkt nicht gefunden"
       },
@@ -10987,8 +10994,8 @@
     },
     "meta": {
       "storeNotFound": "Shop nicht gefunden",
-      "homeTitle": "{store} · Ausrüstung mieten",
-      "description": "Ausrüstung bei {store} mieten. Online buchen."
+      "homeTitle": "{store} · {hasItems, select, yes {{items}} other {Online}} mieten{hasCity, select, yes { in {city}} other {}}",
+      "description": "{hasItems, select, yes {{items}} other {Online}} mieten bei {store}{hasCity, select, yes { in {city}} other {}}: Preise ansehen, Verfügbarkeit prüfen und direkt online reservieren."
     },
     "contact": {
       "title": "{name} kontaktieren",
@@ -11046,9 +11053,9 @@
       }
     },
     "about": {
-      "title": "About {name}",
-      "metaTitle": "About - {name}",
-      "metaDescription": "{name}: opening hours, address, contact and how renting works.",
+      "title": "Über {name}",
+      "metaTitle": "Über uns - {name}",
+      "metaDescription": "{name}: Öffnungszeiten, Adresse, Kontakt und Ablauf der Miete.",
       "hoursTitle": "Opening hours",
       "noHours": "Hours on request",
       "closed": "Closed",

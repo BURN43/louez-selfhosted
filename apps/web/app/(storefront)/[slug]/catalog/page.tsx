@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 
 import {
   UNCATEGORIZED_CATEGORY_VALUE,
@@ -23,14 +23,19 @@ import {
   generateStoreMetadata,
   getCanonicalUrl,
 } from "@/lib/seo";
+import { cityValues, getStoreCity } from "@/lib/storefront/util.store-seo-text";
 import { getStorefrontUrl } from "@/lib/storefront-url";
+import { toPlainText } from "@/lib/util.seo-text";
 import { getMaxRentalMinutes, getMinRentalMinutes } from "@louez/utils";
 import {
   buildCategoryBrowseHref,
   getCategoryToken,
 } from "@/lib/utils/util.category-browse-entries";
 import type { RentalPeriodRules } from "@/lib/utils/util.rental-period";
-import { getStorefrontPricingSummary } from "@/lib/utils/util.storefront-pricing";
+import {
+  getPromotionalPriceEnd,
+  getStorefrontPricingSummary,
+} from "@/lib/utils/util.storefront-pricing";
 
 import { CatalogBrowser } from "./catalog-browser";
 
@@ -60,11 +65,12 @@ export async function generateMetadata({
 }: CatalogPageProps): Promise<Metadata> {
   const { slug } = await params;
   const filters = parseCatalogSearchParams(await searchParams);
-  const [store, t, tMeta, tBrowse] = await Promise.all([
+  const [store, t, tMeta, tBrowse, locale] = await Promise.all([
     getStoreBySlug(slug),
     getTranslations("storefront.catalog"),
     getTranslations("storefront.meta"),
     getTranslations("storefront.availability.categoryBrowse"),
+    getLocale(),
   ]);
 
   if (!store) {
@@ -82,6 +88,8 @@ export async function generateMetadata({
       ? `/catalog?category=${UNCATEGORIZED_CATEGORY_VALUE}`
       : "/catalog";
 
+  const city = cityValues(getStoreCity(store));
+
   return generateStoreMetadata(
     {
       id: store.id,
@@ -98,14 +106,22 @@ export async function generateMetadata({
     },
     {
       title: categoryName
-        ? t("metaCategoryTitle", { category: categoryName, storeName: store.name })
-        : t("metaTitle", { storeName: store.name }),
+        ? t("metaCategoryTitle", { category: categoryName, storeName: store.name, ...city })
+        : t("metaTitle", { storeName: store.name, ...city }),
+      // The owner's own words about the category come first.
       description: categoryName
-        ? t("metaCategoryDescription", { category: categoryName, storeName: store.name })
-        : t("metaDescription", { storeName: store.name }),
+        ? toPlainText(category?.description) ||
+          t("metaCategoryDescription", { category: categoryName, storeName: store.name, ...city })
+        : t("metaDescription", { storeName: store.name, ...city }),
+      image: category?.imageUrl ? { url: category.imageUrl, alt: category.name } : null,
       path: categoryPath,
-      // Dated, searched and filtered views are result pages, not landing pages.
+      locale,
+      // Dated, searched and filtered views are result pages, not landing pages;
+      // a category with nothing to rent has nothing to show yet, and the products
+      // without a category are a leftover, not a subject.
       noIndex:
+        filters.category === UNCATEGORIZED_CATEGORY_VALUE ||
+        category?.productCount === 0 ||
         filters.startDate !== null ||
         filters.search !== "" ||
         filters.minPrice !== null ||
@@ -192,19 +208,21 @@ export default async function CatalogPage({ params, searchParams }: CatalogPageP
 
   // Only the server-rendered first page is described; appended pages are not
   // crawled. The rate is the one the card prints, promotion included.
-  const productsForSchema = page.products.map((product) => ({
-    id: product.id,
-    name: product.name,
-    slug: product.slug,
-    price: String(
-      getStorefrontPricingSummary(product, { timezone: settings?.timezone }).displayPrice,
-    ),
-    images: product.images,
-    quantity: product.quantity ?? 1,
-    pricingKind: product.pricingKind,
-    pricingMode: product.pricingMode,
-    basePeriodMinutes: product.basePeriodMinutes,
-  }));
+  const productsForSchema = page.products.map((product) => {
+    const pricing = getStorefrontPricingSummary(product, { timezone: settings?.timezone });
+    return {
+      id: product.id,
+      name: product.name,
+      slug: product.slug,
+      price: String(pricing.displayPrice),
+      priceEndsOn: getPromotionalPriceEnd(product, pricing),
+      images: product.images,
+      quantity: product.quantity ?? 1,
+      pricingKind: product.pricingKind,
+      pricingMode: product.pricingMode,
+      basePeriodMinutes: product.basePeriodMinutes,
+    };
+  });
 
   return (
     <>

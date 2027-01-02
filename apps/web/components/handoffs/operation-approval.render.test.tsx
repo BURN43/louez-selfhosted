@@ -625,12 +625,12 @@ describe("an approval without a display", () => {
     [
       "the page",
       () => renderPage(),
-      "efb35bc2a01e71b2acfa2457092b19951fc449d6fc7a2345eb578f513f724493",
+      "7cf4031bc1330e35c19a14ea1ffd356133b85143cef5ea5fa3d48390b650fdfe",
     ],
     [
       "the page with a note",
       () => renderPage({}, "This request changed while you were reading"),
-      "2f9cb136137df8d2794ae03af80e1c283a6d07d6242cd6c6e901e4b4d4437296",
+      "e1f5eb819e2df923201fa1e7d2f24955ad773266dedbe656d72717574b5386eb",
     ],
     [
       "the result",

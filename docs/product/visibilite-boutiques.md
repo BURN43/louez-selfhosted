@@ -183,7 +183,7 @@ mesure ce qui en vient, et dit au loueur ce qui manque.
 ### Ce que lisent les machines
 
 - **`/llms.txt` et `/llms-full.txt`** à la racine de chaque boutique (format llmstxt.org), dans la
-  langue de la boutique (`settings.locale`) : résumé, adresse, plan, contact, horaires, règles de
+  langue de la boutique (`settings.locale`, sinon celle de son pays, `resolveStoreLocale`) : résumé, adresse, plan, contact, horaires, règles de
   réservation (paiement ou demande, acompte, durées minimale et maximale, délai de
   prévenance), retrait et livraison, devise, puis le catalogue par catégorie avec chaque tarif
   de la grille (« 25 € / 1 jour ; 120 € / 1 semaine », promotion comprise, comme la page) et la

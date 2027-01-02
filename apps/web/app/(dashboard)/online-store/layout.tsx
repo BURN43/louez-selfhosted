@@ -13,7 +13,10 @@ import { StoreProvider } from "@/contexts/store-context";
 import { auth } from "@/lib/auth";
 import { getActiveStoreTitleMetadata } from "@/lib/instance-branding";
 import { parseKeyboardShortcutOverrides } from "@/lib/keyboard-shortcuts";
+import { resolveStoreLocale } from "@/lib/i18n/store-locale";
 import { getCurrentStore } from "@/lib/store-context";
+import { loadCatalogCategories } from "@/lib/storefront/catalog.queries";
+import { listRentableCategoryNames } from "@/lib/storefront/util.store-seo-text";
 
 // The session and the active store are read on every request.
 export const instant = false;
@@ -49,6 +52,11 @@ export default async function OnlineStoreLayout({ children }: { children: React.
   });
 
   const settings = store.settings;
+  const storefrontLocale = resolveStoreLocale(settings);
+  const [{ default: storefrontMessages }, { categories }] = await Promise.all([
+    import(`@/messages/${storefrontLocale}.json`),
+    loadCatalogCategories(store.id),
+  ]);
   const editorStore: OnlineStoreEditorStore = {
     id: store.id,
     canManageSettings: hasPermission(store.role, "manage_settings"),
@@ -70,6 +78,14 @@ export default async function OnlineStoreLayout({ children }: { children: React.
     allowSearchIndexing: store.allowSearchIndexing,
     settings,
     theme: store.theme,
+    homeSeo: {
+      locale: storefrontLocale,
+      messages: {
+        homeTitle: storefrontMessages.storefront.meta.homeTitle,
+        description: storefrontMessages.storefront.meta.description,
+      },
+      categoryNames: listRentableCategoryNames(categories),
+    },
   };
 
   return (

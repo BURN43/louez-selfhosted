@@ -1159,6 +1159,13 @@
         }
       },
       "seo": {
+        "homeResult": {
+          "title": "Главная страница в результатах поиска",
+          "titleLabel": "Заголовок",
+          "descriptionLabel": "Описание",
+          "count": "Символов: {count}. Google показывает около {visible}.",
+          "automatic": "Пусто: используется автоматический текст."
+        },
         "verificationHowTo": "Где мне найти этот код?",
         "shareImage": {
           "title": "Поделиться изображением",
@@ -5607,7 +5614,7 @@
         "currencyLegacy": "{code} (больше не предлагается)",
         "locale": "Резервный язык",
         "localeDescription": "Язык, используемый, когда браузер посетителя не запрашивает ничего, что предлагает магазин, и язык, на котором Google индексирует ваш магазин. Посетитель всегда сначала видит язык своего браузера.",
-        "localeAuto": "Язык платформы (французский)",
+        "localeAuto": "Язык страны ({language})",
         "descriptionLabel": "Описание",
         "descriptionPlaceholder": "Опишите свой бизнес...",
         "sector": "Промышленный сектор"
@@ -9693,7 +9700,7 @@
       },
       "meta": {
         "title": "{product} в аренду — {store}",
-        "description": "Арендуйте {product} у {store} у {price}. Бронируйте онлайн с доступностью в режиме реального времени.",
+        "description": "Арендуйте {product} у {store} от {price}. Бронируйте онлайн с доступностью в режиме реального времени.",
         "storeNotFound": "Магазин не найден",
         "productNotFound": "Товар не найден"
       },
@@ -10987,8 +10994,8 @@
     },
     "meta": {
       "storeNotFound": "Магазин не найден",
-      "homeTitle": "{store} · Аренда оборудования",
-      "description": "Арендуйте оборудование у {store}. Забронируйте онлайн."
+      "homeTitle": "{store}{hasCity, select, yes {, {city}} other {}} · Аренда оборудования",
+      "description": "Арендуйте оборудование у {store}{hasCity, select, yes {, {city}} other {}}{hasItems, select, yes {: {items}} other {}}. Забронируйте онлайн."
     },
     "contact": {
       "title": "Свяжитесь с {name}",

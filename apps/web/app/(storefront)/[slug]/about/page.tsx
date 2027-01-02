@@ -11,7 +11,8 @@ import { RichText } from "@/components/storefront/ui/rich-text";
 import { SectionHeader } from "@/components/storefront/ui/section-header";
 import { StorefrontLink } from "@/components/storefront/ui/storefront-link";
 import { StorefrontSection } from "@/components/storefront/ui/storefront-section";
-import { generateLocalBusinessSchema, generateStoreMetadata, JsonLd, stripHtml } from "@/lib/seo";
+import { generateLocalBusinessSchema, generateStoreMetadata, JsonLd } from "@/lib/seo";
+import { toPlainText } from "@/lib/util.seo-text";
 import { getStoreBySlug } from "@/lib/storefront/get-store-by-slug";
 import { resolveStoreContactChannels } from "@/lib/storefront/util.store-contact";
 import { hasRichTextContent } from "@louez/utils";
@@ -51,9 +52,7 @@ export const generateMetadata = async ({ params }: AboutPageProps): Promise<Meta
     },
     {
       title: t("metaTitle", { name: store.name }),
-      description: store.description
-        ? stripHtml(store.description).slice(0, 160)
-        : t("metaDescription", { name: store.name }),
+      description: toPlainText(store.description) || t("metaDescription", { name: store.name }),
       path: "/about",
       locale,
     },

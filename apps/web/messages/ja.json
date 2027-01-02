@@ -1159,6 +1159,13 @@
         }
       },
       "seo": {
+        "homeResult": {
+          "title": "検索結果でのホームページ",
+          "titleLabel": "タイトル",
+          "descriptionLabel": "説明",
+          "count": "{count} 文字、Google の表示は約 {visible} 文字です。",
+          "automatic": "空欄の場合は自動テキストが使われます。"
+        },
         "verificationHowTo": "このコードはどこで見つけられますか?",
         "shareImage": {
           "title": "画像を共有する",
@@ -5607,7 +5614,7 @@
         "currencyLegacy": "{code}（現在は提供されていません）",
         "locale": "フォールバック言語",
         "localeDescription": "訪問者のブラウザがストアで提供されていないものを要求するときに使用される言語、および Google がストアのインデックスを作成する言語。訪問者は常にブラウザの言語を最初に目にします。",
-        "localeAuto": "プラットフォーム言語 (フランス語)",
+        "localeAuto": "国の言語（{language}）",
         "descriptionLabel": "説明",
         "descriptionPlaceholder": "あなたのビジネスについて説明してください...",
         "sector": "産業部門"
@@ -9580,9 +9587,9 @@
       "clearSearch": "検索をクリア",
       "loadMore": "さらにロードする",
       "metaTitle": "カタログ - {storeName}",
-      "metaDescription": "{storeName}からレンタルする機器。オンラインで予約してください。",
+      "metaDescription": "{storeName}のレンタル機材。オンラインで予約できます。",
       "metaCategoryTitle": "{category} - {storeName}",
-      "metaCategoryDescription": "{category} から {storeName} をレンタルします。オンラインで予約してください。",
+      "metaCategoryDescription": "{storeName}で{category}をレンタル。オンラインで予約できます。",
       "sort": {
         "label": "並べ替え",
         "recommended": "おすすめ",
@@ -9692,8 +9699,8 @@
         "goTo": "画像へ移動 {index}"
       },
       "meta": {
-        "title": "{product} レンタル用 — {store}",
-        "description": "{price} から {store} から {product} をレンタルします。リアルタイムの空き状況をオンラインで予約します。",
+        "title": "{product}のレンタル — {store}",
+        "description": "{store}で{product}を{price}からレンタル。空き状況をリアルタイムで確認し、オンラインで予約できます。",
         "storeNotFound": "ストアが見つかりません",
         "productNotFound": "製品が見つかりません"
       },
@@ -10987,8 +10994,8 @@
     },
     "meta": {
       "storeNotFound": "ストアが見つかりません",
-      "homeTitle": "{store}・機材レンタル",
-      "description": "{store} から機器をレンタルします。オンラインで予約してください。"
+      "homeTitle": "{store}{hasCity, select, yes {（{city}）} other {}}・機材レンタル",
+      "description": "{store}{hasCity, select, yes {（{city}）} other {}}の機材レンタル{hasItems, select, yes {：{items}} other {}}。オンラインで予約できます。"
     },
     "contact": {
       "title": "お問い合わせ {name}",

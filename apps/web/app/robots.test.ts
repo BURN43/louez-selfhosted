@@ -7,10 +7,16 @@ mock.module("next/headers", {
 });
 mock.module("next/server", { namedExports: { connection: async () => {} } });
 interface HostStore {
+  slug: string;
   demoVertical: string | null;
   allowSearchIndexing: boolean;
 }
-const INDEXABLE_STORE: HostStore = { demoVertical: null, allowSearchIndexing: true };
+const INDEXABLE_STORE: HostStore = { slug: "shop", demoVertical: null, allowSearchIndexing: true };
+let standalone = false;
+mock.module("@/lib/deployment", { namedExports: { isStandaloneMode: () => standalone } });
+mock.module("@/lib/seo", {
+  namedExports: { getCanonicalUrl: (_slug: string, path = "") => `https://miete.example${path}` },
+});
 let hostStore: HostStore | null = INDEXABLE_STORE;
 mock.module("@/lib/util.storefront-host", {
   namedExports: {
@@ -23,6 +29,13 @@ mock.module("@/lib/util.storefront-host", {
 afterEach(() => {
   delete process.env.LOUEZ_SEARCH_INDEXING;
   hostStore = INDEXABLE_STORE;
+  standalone = false;
+});
+
+test("a single-shop instance names its sitemap on its own domain, whatever host was asked", async () => {
+  standalone = true;
+  const { default: robots } = await import("./robots");
+  assert.equal((await robots()).sitemap, "https://miete.example/sitemap.xml");
 });
 
 test("without the switch, a storefront's robots.txt allows crawling and names its sitemap", async () => {
@@ -67,7 +80,7 @@ test("a demo store's robots.txt disallows everything and names no sitemap", asyn
 });
 
 test("a store hidden from search engines disallows everything, names no sitemap and no AI crawler", async () => {
-  hostStore = { demoVertical: null, allowSearchIndexing: false };
+  hostStore = { ...INDEXABLE_STORE, allowSearchIndexing: false };
   const { default: robots } = await import("./robots");
   assert.deepEqual(await robots(), { rules: { userAgent: "*", disallow: "/" } });
 });

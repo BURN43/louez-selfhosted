@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 import { cn } from "@louez/utils";
 
-import { usePublicEnv } from "@/components/shared/public-env-provider";
+import { useStorefrontUrl } from "@/hooks/use-storefront-url";
 
 import type {
   OnlineStoreDevice,
@@ -12,6 +12,7 @@ import type {
   OnlineStoreSketchPage,
 } from "../online-store.constants";
 import { useElementSize } from "../use-element-size";
+import { getDisplayHost } from "../util.home-seo-preview";
 import type { OnlineStoreEditorStore, OnlineStoreFormValues } from "../util.online-store-form";
 import { SketchAnnouncementBar } from "./sketch-announcement-bar";
 import { SketchBrowserFrame } from "./sketch-browser-frame";
@@ -51,13 +52,13 @@ export const StorefrontSketch = ({
   store,
   className,
 }: StorefrontSketchProps) => {
-  const { NEXT_PUBLIC_APP_DOMAIN: appDomain } = usePublicEnv();
+  const { getAbsoluteUrl } = useStorefrontUrl(store.slug);
   const reduceMotion = useReducedMotion() ?? false;
   const { ref, width, height } = useElementSize<HTMLDivElement>();
   const { identity, home, contact, legal } = values;
   const p = SKETCH_PALETTE[identity.themeMode];
   const name = identity.name.trim() || store.name;
-  const host = `${store.slug}.${appDomain}`;
+  const host = getDisplayHost(getAbsoluteUrl());
   const logoUrl =
     identity.themeMode === "dark" && identity.darkLogoUrl ? identity.darkLogoUrl : identity.logoUrl;
   const transition = reduceMotion ? { duration: 0 } : SKETCH_TRANSITION;
@@ -65,7 +66,14 @@ export const StorefrontSketch = ({
 
   const content =
     page === "seo" ? (
-      <SketchSeoPage palette={p} device={device} values={values} name={name} host={host} />
+      <SketchSeoPage
+        palette={p}
+        device={device}
+        values={values}
+        store={store}
+        name={name}
+        host={host}
+      />
     ) : (
       <>
         <SketchAnnouncementBar

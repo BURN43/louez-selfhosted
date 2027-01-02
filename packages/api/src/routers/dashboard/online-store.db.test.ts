@@ -456,6 +456,27 @@ describe("online store procedures (database)", { skip: skipWithoutTestDatabase()
     }
   });
 
+  test("the editor saves the home page's search text as plain text and empties it again", async () => {
+    await run(
+      "update",
+      { seo: { homeTitle: " <b>Zelte</b> mieten ", homeDescription: "Zelte und Kocher." } },
+      session(),
+    );
+    const seo = {
+      ...SETTINGS.seo,
+      homeTitle: "Zelte mieten",
+      homeDescription: "Zelte und Kocher.",
+    };
+    assert.deepEqual((await storeRow())?.settings, { ...SETTINGS, seo });
+
+    await run("update", { seo: { homeTitle: "" } }, session());
+    assert.deepEqual((await storeRow())?.settings?.seo, { ...seo, homeTitle: null });
+
+    for (const input of [{ homeTitle: "a".repeat(71) }, { homeDescription: "a".repeat(161) }]) {
+      await rejects(run("update", { seo: input }, session()), "BAD_REQUEST");
+    }
+  });
+
   async function allowsSearchIndexing(storeId = STORE) {
     const [row] = await louezDb.db
       .select({ allowSearchIndexing: louezDb.stores.allowSearchIndexing })

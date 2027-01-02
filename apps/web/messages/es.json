@@ -1159,6 +1159,13 @@
         }
       },
       "seo": {
+        "homeResult": {
+          "title": "Página de inicio en los resultados",
+          "titleLabel": "Título",
+          "descriptionLabel": "Descripción",
+          "count": "{count} caracteres, Google muestra unos {visible}.",
+          "automatic": "Vacío: se usa el texto automático."
+        },
         "verificationHowTo": "¿Dónde encuentro este código?",
         "shareImage": {
           "title": "Imagen para compartir",
@@ -5252,7 +5259,7 @@
         "currencyLegacy": "{code} (ya no se ofrece)",
         "locale": "Idioma de reserva",
         "localeDescription": "Idioma usado cuando el navegador del visitante no pide ninguno de los que ofrece la tienda, y en el que Google indexa tu tienda. El visitante siempre ve primero el idioma de su navegador.",
-        "localeAuto": "Idioma de la plataforma (francés)",
+        "localeAuto": "Idioma del país ({language})",
         "descriptionLabel": "Descripción",
         "descriptionPlaceholder": "Describa su negocio...",
         "sector": "Sector de actividad"
@@ -10987,8 +10994,8 @@
     },
     "meta": {
       "storeNotFound": "Tienda no encontrada",
-      "homeTitle": "{store} · Alquiler de material",
-      "description": "Alquile material en {store}. Reserve en línea."
+      "homeTitle": "{store}{hasCity, select, yes {, {city}} other {}} · Alquiler de material",
+      "description": "Alquile material en {store}{hasCity, select, yes {, {city}} other {}}{hasItems, select, yes {: {items}} other {}}. Reserve en línea."
     },
     "contact": {
       "title": "Contactar con {name}",
@@ -11046,9 +11053,9 @@
       }
     },
     "about": {
-      "title": "About {name}",
-      "metaTitle": "About - {name}",
-      "metaDescription": "{name}: opening hours, address, contact and how renting works.",
+      "title": "Acerca de {name}",
+      "metaTitle": "Sobre nosotros - {name}",
+      "metaDescription": "{name}: horario de apertura, dirección, contacto y cómo funciona el alquiler.",
       "hoursTitle": "Opening hours",
       "noHours": "Hours on request",
       "closed": "Closed",

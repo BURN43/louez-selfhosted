@@ -49,23 +49,22 @@ const toCents = (price: number): number => Math.round(price * 100) / 100;
 
 const offerOf = (input: RentalOffersInput, rate: RentalRate): Record<string, unknown> => {
   const price = toCents(rate.price);
+  const quantity = periodQuantity(rate.periodMinutes);
   const offer: Record<string, unknown> = {
     "@type": "Offer",
     url: input.url,
-    price,
-    priceCurrency: input.currency,
+    // A rate per period is stated in `priceSpecification` alone: as the offer's
+    // own `price`, search engines show it as what the item costs to buy.
+    ...(!quantity && { price, priceCurrency: input.currency }),
     priceValidUntil: input.priceValidUntil,
     // These items are rented out, not sold: the GoodRelations vocabulary is
     // what schema.org uses to say so.
     businessFunction: "http://purl.org/goodrelations/v1#LeaseOut",
     availability: input.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
-    seller: { "@type": "LocalBusiness", name: input.seller.name, url: input.seller.url },
+    seller: { "@type": "Organization", name: input.seller.name, url: input.seller.url },
   };
 
-  const quantity = periodQuantity(rate.periodMinutes);
   if (quantity) {
-    // Without this the price reads as a sale price instead of a rate per
-    // rental period (1 day, 2 hours, …).
     offer.priceSpecification = {
       "@type": "UnitPriceSpecification",
       price,

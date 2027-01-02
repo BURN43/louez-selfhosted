@@ -1159,6 +1159,13 @@
         }
       },
       "seo": {
+        "homeResult": {
+          "title": "Startpagina in zoekresultaten",
+          "titleLabel": "Titel",
+          "descriptionLabel": "Beschrijving",
+          "count": "{count} tekens, Google toont er ongeveer {visible}.",
+          "automatic": "Leeg: de automatische tekst wordt gebruikt."
+        },
         "verificationHowTo": "Waar vind ik deze code?",
         "shareImage": {
           "title": "Deelafbeelding",
@@ -5252,7 +5259,7 @@
         "currencyLegacy": "{code} (niet meer aangeboden)",
         "locale": "Terugvaltaal",
         "localeDescription": "Taal die wordt gebruikt als de browser van de bezoeker geen taal vraagt die de winkel aanbiedt, en waarin Google je winkel indexeert. Een bezoeker ziet altijd eerst zijn browsertaal.",
-        "localeAuto": "Platformtaal (Frans)",
+        "localeAuto": "Landstaal ({language})",
         "descriptionLabel": "Beschrijving",
         "descriptionPlaceholder": "Beschrijf uw bedrijf...",
         "sector": "Bedrijfssector"
@@ -10987,8 +10994,8 @@
     },
     "meta": {
       "storeNotFound": "Winkel niet gevonden",
-      "homeTitle": "{store} · Materiaalverhuur",
-      "description": "Huur materiaal bij {store}. Boek online."
+      "homeTitle": "{store}{hasCity, select, yes {, {city}} other {}} · Materiaalverhuur",
+      "description": "Huur materiaal bij {store}{hasCity, select, yes {, {city}} other {}}{hasItems, select, yes {: {items}} other {}}. Boek online."
     },
     "contact": {
       "title": "Contact opnemen met {name}",
@@ -11046,9 +11053,9 @@
       }
     },
     "about": {
-      "title": "About {name}",
-      "metaTitle": "About - {name}",
-      "metaDescription": "{name}: opening hours, address, contact and how renting works.",
+      "title": "Over {name}",
+      "metaTitle": "Over ons - {name}",
+      "metaDescription": "{name}: openingstijden, adres, contact en hoe huren werkt.",
       "hoursTitle": "Opening hours",
       "noHours": "Hours on request",
       "closed": "Closed",

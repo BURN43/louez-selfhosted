@@ -24,12 +24,15 @@ import {
 } from "@/lib/seo";
 import { getStorefrontUrl } from "@/lib/storefront-url";
 import { loadProductForMetadata, loadProductPage } from "@/lib/storefront/product-page.loader";
+import { cityValues, getStoreCity } from "@/lib/storefront/util.store-seo-text";
 import { buildProductSlugPath, toSearchParams } from "@/lib/storefront/util.legacy-storefront-url";
+import { formatPeriodLabel } from "@/lib/utils/util.period-label";
 import {
   buildCategoryBrowseHref,
   getCategoryToken,
 } from "@/lib/utils/util.category-browse-entries";
 import {
+  getPromotionalPriceEnd,
   getStorefrontPricingSummary,
   getStorefrontRateRows,
 } from "@/lib/utils/util.storefront-pricing";
@@ -57,6 +60,7 @@ export const unstable_dynamicStaleTime = 300;
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
   const { slug, productId } = await params;
   const t = await getTranslations("storefront.product");
+  const tRoot = await getTranslations();
   const locale = await getLocale();
   const { intl: formatLocale } = getConfiguredFormatLocale(locale);
   const { store, product } = await loadProductForMetadata(slug, productId);
@@ -69,9 +73,12 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   }
 
   // The rate the page prints today, promotion included.
-  const { displayPrice } = getStorefrontPricingSummary(product, {
+  const { displayPrice, displayPeriodMinutes } = getStorefrontPricingSummary(product, {
     timezone: store.settings?.timezone,
   });
+
+  const amount = formatCurrency(displayPrice, store.currency, formatLocale);
+  const city = cityValues(getStoreCity(store));
 
   return generateProductMetadata(
     {
@@ -102,11 +109,15 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
     {
       path: getProductPath(product),
       locale,
-      title: t("meta.title", { product: product.name, store: store.name }),
+      title: t("meta.title", { product: product.name, store: store.name, ...city }),
       description: t("meta.description", {
         product: product.name,
         store: store.name,
-        price: formatCurrency(displayPrice, store.currency, formatLocale),
+        // "25 € / day": a rate on its own would read as the price to buy it.
+        price: displayPeriodMinutes
+          ? `${amount} / ${formatPeriodLabel(tRoot, displayPeriodMinutes)}`
+          : amount,
+        ...city,
       }),
     },
   );
@@ -135,7 +146,7 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
     );
   }
   const pricingOptions = { timezone: store.settings.timezone };
-  const { displayPrice } = getStorefrontPricingSummary(product, pricingOptions);
+  const pricing = getStorefrontPricingSummary(product, pricingOptions);
   const storeForSchema = {
     id: store.id,
     name: store.name,
@@ -147,7 +158,8 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
     name: product.name,
     slug: product.slug,
     description: product.description,
-    price: String(displayPrice),
+    price: String(pricing.displayPrice),
+    priceEndsOn: getPromotionalPriceEnd(product, pricing),
     deposit: product.deposit,
     images: product.images,
     quantity: booking.maxQuantity ?? 1,

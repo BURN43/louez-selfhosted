@@ -9,6 +9,7 @@ import { ChevronDown } from "lucide-react";
 import { withForm } from "@/hooks/form/form";
 import { useStorefrontUrl } from "@/hooks/use-storefront-url";
 
+import { HomeSeoFields } from "../fields/home-seo-fields";
 import { LogoUploadField } from "../fields/logo-upload-field";
 import { PanelGroup } from "../panel/panel-group";
 import { PanelSwitchRow } from "../panel/panel-switch-row";
@@ -18,7 +19,7 @@ import type { OnlineStoreSectionProps } from "./online-store-section.types";
 const SEARCH_CONSOLE_URL = "https://search.google.com/search-console";
 
 /**
- * The share image, Search Console ownership and whether search engines may
+ * The home page's search text, the share image, Search Console ownership and whether search engines may
  * index the storefront. For Search Console, the owner adds the storefront URL
  * as a property, picks the HTML tag method and pastes the tag or its token
  * here; the storefront then renders the verification meta on every page.
@@ -36,6 +37,10 @@ export const SeoSection = withForm({
 
     return (
       <>
+        <PanelGroup title={tOnline("homeResult.title")}>
+          <HomeSeoFields form={form} store={store} />
+        </PanelGroup>
+
         <PanelGroup title={tOnline("shareImage.title")}>
           <form.Field name="seo.shareImageUrl">
             {(field) => (

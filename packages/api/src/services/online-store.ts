@@ -154,6 +154,12 @@ export async function updateOnlineStore(actor: SettingsActor, input: UpdateOnlin
       if (seo.googleSiteVerification !== undefined) {
         settings.seo = { ...settings.seo, googleSiteVerification: seo.googleSiteVerification };
       }
+      if (seo.homeTitle !== undefined) {
+        settings.seo = { ...settings.seo, homeTitle: seo.homeTitle };
+      }
+      if (seo.homeDescription !== undefined) {
+        settings.seo = { ...settings.seo, homeDescription: seo.homeDescription };
+      }
       if (seo.shareImageUrl !== undefined) theme.shareImageUrl = seo.shareImageUrl || null;
       if (seo.allowSearchIndexing !== undefined) {
         values.allowSearchIndexing = seo.allowSearchIndexing;

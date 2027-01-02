@@ -30,7 +30,7 @@ export const unstable_dynamicStaleTime = 30;
 export async function generateMetadata({ params }: AccountPageProps): Promise<Metadata> {
   const { slug } = await params;
   const store = await getStoreBySlug(slug);
-  if (!store) return { title: "Boutique introuvable" };
+  if (!store) return { title: (await getTranslations("storefront.meta"))("storeNotFound") };
 
   const t = await getTranslations("storefront.account");
 

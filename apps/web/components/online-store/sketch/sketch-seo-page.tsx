@@ -1,32 +1,41 @@
 import { useTranslations } from "next-intl";
 
-import { cn, stripHtml } from "@louez/utils";
+import { cn } from "@louez/utils";
 
 import type { OnlineStoreDevice } from "../online-store.constants";
-import type { OnlineStoreFormValues } from "../util.online-store-form";
-import { SketchBar } from "./sketch-bar";
+import { previewHomeSeo } from "../util.home-seo-preview";
+import type { OnlineStoreEditorStore, OnlineStoreFormValues } from "../util.online-store-form";
 import type { SketchPalette } from "./sketch-palette";
+import { SketchSearchResult } from "./sketch-search-result";
 
 interface SketchSeoPageProps {
   palette: SketchPalette;
   device: OnlineStoreDevice;
   values: OnlineStoreFormValues;
+  store: OnlineStoreEditorStore;
   name: string;
-  /** The public host, `slug.domain`. */
+  /** The public host. */
   host: string;
 }
 
 /**
  * Not a storefront page but what search engines and messaging apps make of
  * it: a Google result and a share card at their real sizes, both built
- * from the identity and the share image, so the favicon, the tagline and
- * the photo are checked where they end up.
+ * from the same texts and images as the home page, so the favicon, the
+ * title, the description and the photo are checked where they end up.
  */
-export const SketchSeoPage = ({ palette: p, device, values, name, host }: SketchSeoPageProps) => {
+export const SketchSeoPage = ({
+  palette: p,
+  device,
+  values,
+  store,
+  name,
+  host,
+}: SketchSeoPageProps) => {
   const t = useTranslations("dashboard.onlineStore.sketch");
   const { identity, home, seo } = values;
   const phone = device === "phone";
-  const description = stripHtml(identity.tagline).trim() || stripHtml(identity.description).trim();
+  const { title, description } = previewHomeSeo(values, store).shown;
   const icon = identity.faviconUrl ?? identity.logoUrl;
   const image = seo.shareImageUrl ?? home.heroImages[0] ?? null;
 
@@ -44,38 +53,14 @@ export const SketchSeoPage = ({ palette: p, device, values, name, host }: Sketch
         <p className={cn("text-body-s font-medium tracking-wider uppercase", p.textSoft)}>
           {t("googleResult")}
         </p>
-        <div className={cn("flex flex-col gap-m corner-xl edge-s p-xxl", p.line, p.surface)}>
-          <div className="flex items-center gap-l">
-            <span
-              className={cn(
-                "flex size-7 shrink-0 items-center justify-center overflow-hidden corner-full edge-s",
-                p.line,
-                p.fillSoft,
-              )}
-            >
-              {icon ? (
-                <img src={icon} alt="" className="h-full w-full object-contain p-xxs" />
-              ) : (
-                <span className={cn("text-body-s font-heavy", p.textSoft)}>
-                  {name.charAt(0).toUpperCase()}
-                </span>
-              )}
-            </span>
-            <span className="flex min-w-0 flex-col">
-              <span className={cn("truncate text-body-m", p.text)}>{name}</span>
-              <span className={cn("truncate text-body-s", p.textSoft)}>{host}</span>
-            </span>
-          </div>
-          <p className="truncate text-body-xl text-[#1a0dab] dark:text-[#8ab4f8]">{name}</p>
-          {description ? (
-            <p className={cn("line-clamp-2 text-body-m", p.textSoft)}>{description}</p>
-          ) : (
-            <div className="flex flex-col gap-m">
-              <SketchBar className={cn("h-3 w-full", p.fill)} />
-              <SketchBar className={cn("h-3 w-2/3", p.fill)} />
-            </div>
-          )}
-        </div>
+        <SketchSearchResult
+          palette={p}
+          name={name}
+          host={host}
+          icon={icon}
+          title={title}
+          description={description}
+        />
       </section>
 
       <section className="flex flex-col gap-l">
@@ -94,7 +79,7 @@ export const SketchSeoPage = ({ palette: p, device, values, name, host }: Sketch
           </div>
           <div className={cn("flex flex-col gap-xs edge-t-s p-xl", p.line)}>
             <span className={cn("truncate text-body-s uppercase", p.textSoft)}>{host}</span>
-            <span className={cn("truncate text-body-l font-heavy", p.text)}>{name}</span>
+            <span className={cn("truncate text-body-l font-heavy", p.text)}>{title}</span>
             {description ? (
               <span className={cn("line-clamp-1 text-body-m", p.textSoft)}>{description}</span>
             ) : null}

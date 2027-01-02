@@ -17,12 +17,13 @@ import {
   generateLocalBusinessSchema,
   generateStoreMetadata,
   generateWebSiteSchema,
-  stripHtml,
 } from "@/lib/seo";
+import { loadCatalogCategories } from "@/lib/storefront/catalog.queries";
 import { getStoreBySlug } from "@/lib/storefront/get-store-by-slug";
 import { loadHomePage } from "@/lib/storefront/home.queries";
 import { sanitizeRichTextHtml } from "@/lib/util.rich-text";
 import { resolveStoreContactChannels } from "@/lib/storefront/util.store-contact";
+import { buildHomeSeo, listRentableCategoryNames } from "@/lib/storefront/util.store-seo-text";
 import { buildOpeningHoursSpecification } from "@/lib/utils/util.opening-hours";
 import { resolveStoreHeroPresentation } from "@/lib/utils/util.store-hero";
 import { getStorePeriodRules } from "@/lib/utils/util.store-period-rules";
@@ -46,18 +47,22 @@ export const generateMetadata = async ({ params }: StorefrontPageProps): Promise
     return { title: t("storeNotFound") };
   }
 
+  const { categories } = await loadCatalogCategories(store.id);
+
   return generateStoreMetadata(store, {
-    title: t("homeTitle", { store: store.name }),
-    description:
-      stripHtml(store.tagline || "") ||
-      (store.description ? stripHtml(store.description) : t("description", { store: store.name })),
+    ...buildHomeSeo({
+      ...store,
+      categoryNames: listRentableCategoryNames(categories),
+      locale,
+      t,
+    }),
     locale,
   });
 };
 
 const StorefrontPage = async ({ params }: StorefrontPageProps) => {
   const { slug } = await params;
-  const t = await getTranslations("storefront");
+  const [t, locale] = await Promise.all([getTranslations("storefront"), getLocale()]);
   const data = await loadHomePage(slug, {
     others: t("availability.categoryBrowse.others"),
     othersDescription: t("availability.categoryBrowse.othersDescription"),
@@ -93,7 +98,7 @@ const StorefrontPage = async ({ params }: StorefrontPageProps) => {
             openingHoursSpecification: buildOpeningHoursSpecification(settings.businessHours),
             mapUrl: place.details?.mapsUrl,
           }),
-          generateWebSiteSchema(store),
+          generateWebSiteSchema(store, locale),
         ]}
       />
 

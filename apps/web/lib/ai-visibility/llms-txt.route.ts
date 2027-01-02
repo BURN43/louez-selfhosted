@@ -9,7 +9,6 @@ import { createTranslator } from "next-intl";
 import { db, products } from "@louez/db";
 import { formatCurrency, hasRichTextContent, stripHtml } from "@louez/utils";
 
-import { type Locale, defaultLocale, locales } from "@/i18n/config";
 import { canUseAiVisibility } from "@/lib/ai-visibility/entitlement";
 import { countAiCrawl } from "@/lib/ai-visibility/count-ai-crawl";
 import {
@@ -18,6 +17,7 @@ import {
   type LlmsTxtStore,
 } from "@/lib/ai-visibility/util.llms-txt";
 import { getConfiguredFormatLocale } from "@/lib/i18n/configured-format-locale";
+import { resolveStoreLocale } from "@/lib/i18n/store-locale";
 import { isSearchIndexingEnabled } from "@/lib/search-indexing";
 import { getCanonicalUrl, getProductPath } from "@/lib/seo";
 import { getStoreBySlug, type StorefrontStore } from "@/lib/storefront/get-store-by-slug";
@@ -31,9 +31,6 @@ import {
 
 /** Enough for a rental catalog; past it the file sends assistants to the catalog page. */
 const MAX_PRODUCTS = { short: 300, full: 1_000 } as const;
-
-const isLocale = (value: unknown): value is Locale =>
-  typeof value === "string" && (locales as readonly string[]).includes(value);
 
 const notFound = () =>
   new Response("Not found", {
@@ -114,7 +111,7 @@ export async function respondWithLlmsTxt(full: boolean): Promise<Response> {
 
 async function renderLlmsTxt(store: StorefrontStore, full: boolean): Promise<string> {
   const settings = store.settings;
-  const locale = isLocale(settings?.locale) ? settings.locale : defaultLocale;
+  const locale = resolveStoreLocale(settings);
   const messages = (await import(`@/messages/${locale}.json`)).default;
   const t = createTranslator({ locale, messages });
   const tl = createTranslator({ locale, messages, namespace: "storefront.llms" });

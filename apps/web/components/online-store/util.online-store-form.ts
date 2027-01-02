@@ -12,15 +12,18 @@ import {
   type StoreTheme,
 } from "@louez/types";
 import {
+  STORE_SEO_LIMITS,
   type UpdateOnlineStoreClientInput,
   optionalContactEmailSchema,
   optionalHttpUrlSchema,
   updateStoreSeoInputSchema,
 } from "@louez/validations";
 
+import { resolveOwnHomeSeo } from "@/lib/storefront/util.store-seo-text";
 import { resolveStoreContactSettings } from "@/lib/storefront/util.store-contact";
 import { stripHtml } from "@louez/utils";
 
+import { type Locale, defaultLocale } from "@/i18n/config";
 import type { OnlineStoreSection } from "./online-store.constants";
 import { getContrastColor as getWcagContrastColor } from "@/lib/utils/colors";
 import {
@@ -49,7 +52,7 @@ export interface OnlineStoreIdentityValues {
   tagline: string;
   /** Editor HTML. */
   description: string;
-  /** ISO 639-1 code, or "" to follow the visitor's browser. */
+  /** ISO 639-1 code, or "" for the main language of the store's country. */
   locale: string;
   logoUrl: string | null;
   darkLogoUrl: string | null;
@@ -110,6 +113,10 @@ export interface OnlineStoreLegalValues {
 }
 
 export interface OnlineStoreSeoValues {
+  /** The home page's search title, or "" for the automatic one. */
+  homeTitle: string;
+  /** The home page's search description, or "" for the automatic one. */
+  homeDescription: string;
   googleSiteVerification: string;
   shareImageUrl: string | null;
   /** The switch says "hide from search engines": checked when this is false. */
@@ -146,6 +153,15 @@ export interface OnlineStoreEditorStore {
   allowSearchIndexing: boolean;
   settings: StoreSettings | null;
   theme: StoreTheme | null;
+  /** What the automatic search text of the home page is written from, see `previewHomeSeo`. */
+  homeSeo: OnlineStoreHomeSeoSource;
+}
+
+/** The storefront's own language, not the dashboard's, and what the store rents. */
+export interface OnlineStoreHomeSeoSource {
+  locale: Locale;
+  messages: { homeTitle: string; description: string };
+  categoryNames: string[];
 }
 
 // ---------------------------------------------------------------------------
@@ -184,6 +200,12 @@ export const createOnlineStoreFormSchema = (t: OnlineStoreValidationTranslator) 
     .max(255, maxLength(255))
     .refine(acceptedBy(optionalContactEmailSchema), t("email"));
   const optionalPhone = z.string().trim().max(50, maxLength(50));
+  // Counted as the API does, tags aside.
+  const seoText = (max: number) =>
+    z
+      .string()
+      .max(4000, maxLength(max))
+      .refine((value) => stripHtml(value).length <= max, maxLength(max));
 
   return z.object({
     identity: z.object({
@@ -258,6 +280,8 @@ export const createOnlineStoreFormSchema = (t: OnlineStoreValidationTranslator) 
       footerNote: z.string().trim().max(MAX_FOOTER_NOTE_LENGTH, maxLength(MAX_FOOTER_NOTE_LENGTH)),
     }),
     seo: z.object({
+      homeTitle: seoText(STORE_SEO_LIMITS.homeTitle),
+      homeDescription: seoText(STORE_SEO_LIMITS.homeDescription),
       googleSiteVerification: z
         .string()
         .trim()
@@ -301,6 +325,8 @@ export const buildOnlineStoreDefaults = (store: OnlineStoreEditorStore): OnlineS
   for (const network of STORE_SOCIAL_NETWORKS) {
     social[network] = settings?.social?.[network] ?? "";
   }
+
+  const homeSeo = resolveOwnHomeSeo(settings);
 
   return {
     identity: {
@@ -358,6 +384,8 @@ export const buildOnlineStoreDefaults = (store: OnlineStoreEditorStore): OnlineS
       footerNote: settings?.footerNote ?? "",
     },
     seo: {
+      homeTitle: homeSeo.title,
+      homeDescription: homeSeo.description,
       googleSiteVerification: settings?.seo?.googleSiteVerification ?? "",
       shareImageUrl: theme?.shareImageUrl ?? null,
       allowSearchIndexing: store.allowSearchIndexing,
@@ -501,6 +529,10 @@ export const buildOnlineStorePayload = ({
     const share = decideImage(value.seo.shareImageUrl, baseline.seo.shareImageUrl);
     if (isInvalid(share)) return null;
     payload.seo = {
+      ...(value.seo.homeTitle !== baseline.seo.homeTitle ? { homeTitle: value.seo.homeTitle } : {}),
+      ...(value.seo.homeDescription !== baseline.seo.homeDescription
+        ? { homeDescription: value.seo.homeDescription }
+        : {}),
       ...(value.seo.googleSiteVerification !== baseline.seo.googleSiteVerification
         ? { googleSiteVerification: value.seo.googleSiteVerification }
         : {}),
@@ -630,6 +662,11 @@ export const ONLINE_STORE_EMPTY_VALUES: OnlineStoreFormValues = buildOnlineStore
   allowSearchIndexing: true,
   settings: null,
   theme: null,
+  homeSeo: {
+    locale: defaultLocale,
+    messages: { homeTitle: "", description: "" },
+    categoryNames: [],
+  },
 });
 
 /** The schema's type for `withForm` sections; the form validates with the translated one. */

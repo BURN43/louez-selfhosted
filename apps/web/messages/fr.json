@@ -1159,6 +1159,13 @@
         }
       },
       "seo": {
+        "homeResult": {
+          "title": "Page d’accueil dans les résultats",
+          "titleLabel": "Titre",
+          "descriptionLabel": "Description",
+          "count": "{count} caractères, Google en affiche environ {visible}.",
+          "automatic": "Vide : le texte automatique est utilisé."
+        },
         "verificationHowTo": "Où trouver ce code ?",
         "shareImage": {
           "title": "Image de partage",
@@ -5608,7 +5615,7 @@
         "currencyLegacy": "{code} (n’est plus proposée)",
         "locale": "Langue de repli",
         "localeDescription": "Langue utilisée quand le navigateur du visiteur n'en demande aucune que la boutique propose, et dans laquelle Google indexe votre boutique. Un visiteur voit toujours d'abord la langue de son navigateur.",
-        "localeAuto": "Langue de la plateforme (français)",
+        "localeAuto": "Langue du pays ({language})",
         "descriptionLabel": "Description",
         "descriptionPlaceholder": "Décrivez votre activité...",
         "sector": "Secteur d'activité"
@@ -10987,8 +10994,8 @@
     },
     "meta": {
       "storeNotFound": "Boutique introuvable",
-      "homeTitle": "{store} · Location de matériel",
-      "description": "Location de matériel chez {store}. Réservez en ligne."
+      "homeTitle": "{store}{hasCity, select, yes {, {city}} other {}} · Location de matériel",
+      "description": "Location de matériel chez {store}{hasCity, select, yes {, {city}} other {}}{hasItems, select, yes { : {items}} other {}}. Réservez en ligne."
     },
     "contact": {
       "title": "Contacter {name}",

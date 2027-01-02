@@ -1159,6 +1159,13 @@
         }
       },
       "seo": {
+        "homeResult": {
+          "title": "Strona główna w wynikach wyszukiwania",
+          "titleLabel": "Tytuł",
+          "descriptionLabel": "Opis",
+          "count": "Liczba znaków: {count}. Google pokazuje około {visible}.",
+          "automatic": "Puste: używany jest tekst automatyczny."
+        },
         "verificationHowTo": "Gdzie znajdę ten kod?",
         "shareImage": {
           "title": "Obraz udostępniania",
@@ -5252,7 +5259,7 @@
         "currencyLegacy": "{code} (już niedostępna)",
         "locale": "Język zapasowy",
         "localeDescription": "Język używany, gdy przeglądarka odwiedzającego nie prosi o żaden z języków oferowanych przez sklep, oraz język, w którym Google indeksuje Twój sklep. Odwiedzający zawsze widzi najpierw język swojej przeglądarki.",
-        "localeAuto": "Język platformy (francuski)",
+        "localeAuto": "Język kraju ({language})",
         "descriptionLabel": "Opis",
         "descriptionPlaceholder": "Opisz swoją działalność...",
         "sector": "Branża"
@@ -10987,8 +10994,8 @@
     },
     "meta": {
       "storeNotFound": "Nie znaleziono sklepu",
-      "homeTitle": "{store} · Wypożyczalnia sprzętu",
-      "description": "Wypożycz sprzęt w {store}. Zarezerwuj online."
+      "homeTitle": "{store}{hasCity, select, yes {, {city}} other {}} · Wypożyczalnia sprzętu",
+      "description": "Wypożycz sprzęt w {store}{hasCity, select, yes {, {city}} other {}}{hasItems, select, yes {: {items}} other {}}. Zarezerwuj online."
     },
     "contact": {
       "title": "Skontaktuj się z {name}",
