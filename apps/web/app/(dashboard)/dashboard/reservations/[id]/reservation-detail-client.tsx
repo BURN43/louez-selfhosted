@@ -70,6 +70,7 @@ import { useHideMobileTabBar } from "@/hooks/use-mobile-tab-bar-hidden";
 import { useNativeApp } from "@/hooks/use-native-app";
 import { getDashboardReservationBackHref } from "@/lib/dashboard/util.reservation-navigation";
 import { ContractDownloadContext } from "@/lib/document-previews/contract-download-context";
+import { cancelledInvoiceIds } from "@/lib/invoicing/german-document";
 import { invalidateReservationAll } from "@/lib/orpc/invalidation";
 import { apiErrorKey } from "@/lib/orpc/errors";
 import { orpc } from "@/lib/orpc/react";
@@ -99,8 +100,10 @@ import type { ReservationReturn } from "@louez/api/contracts/reservations";
 
 import { ActivityTimelineV2 } from "./activity-timeline-v2";
 import { CancelReturnDialog } from "./cancel-return-dialog";
+import { IssueInvoiceDialog } from "./issue-invoice-dialog";
 import { DepositReturnFollowUpCard } from "./deposit-return-follow-up-card";
 import type { ReservationInvoiceDocument } from "./invoice-documents-card";
+import { SupplementInvoiceDialog } from "./supplement-invoice-dialog";
 import { PartialReturnDialog } from "./partial-return-dialog";
 import { ReservationArchiveDialog } from "./reservation-archive-dialog";
 import { ReservationArchivedBanner } from "./reservation-archived-banner";
@@ -214,6 +217,10 @@ interface ReservationDetailClientProps {
   returnInspection: InspectionData | null;
   defaultPaymentMethod?: PaymentMethod;
   invoices: ReservationInvoiceDocument[];
+  /** Germany: one invoice for the whole booking, previewed before it is issued. */
+  germanInvoicing?: boolean;
+  /** Germany: its invoice stands, so a later charge can follow. */
+  canSupplementInvoice?: boolean;
   canGenerateInvoice: boolean;
   /** "Détails de la location", read with the page. */
   initialItemDetails?: ReservationItemDetailsView[];
@@ -330,6 +337,8 @@ function ReservationDetailView({
   returnInspection,
   defaultPaymentMethod,
   invoices,
+  germanInvoicing = false,
+  canSupplementInvoice = false,
   canGenerateInvoice,
   initialItemDetails,
   customerNote,
@@ -347,6 +356,7 @@ function ReservationDetailView({
   notice,
 }: ReservationDetailClientProps & { reservation: ReservationLike; loadError: React.ReactNode }) {
   const t = useTranslations("dashboard.reservations");
+  const tInvoices = useTranslations("dashboard.invoices");
   const tCommon = useTranslations("common");
   const tErrors = useTranslations("errors");
   const router = useRouter();
@@ -654,6 +664,12 @@ function ReservationDetailView({
     identityUnchecked,
     onPaymentAction: requestPaymentAction,
   });
+  // Germany: the dialog shows the invoice first. Elsewhere each paid payment gets its own.
+  const [issueInvoiceOpen, setIssueInvoiceOpen] = useState(false);
+  const [supplementOpen, setSupplementOpen] = useState(false);
+  const generateInvoice = germanInvoicing
+    ? () => setIssueInvoiceOpen(true)
+    : transitions.generateInvoice;
   const accessLink = useReservationAccessLink(reservationId, status);
   const declineDateChange = useMutation({
     ...reservationsMutations.rejectReturnDateChange(),
@@ -693,7 +709,15 @@ function ReservationDetailView({
     refund,
   };
   // The money list's "Invoice": the latest invoice, never a credit note.
-  const invoiceNumber = invoices.find((invoice) => invoice.type === "invoice")?.number ?? null;
+  const invoiceNumber =
+    invoices.find(
+      (invoice) =>
+        invoice.type === "invoice" &&
+        !(
+          germanInvoicing &&
+          (invoice.kind === "complementary" || cancelledInvoiceIds(invoices).has(invoice.id))
+        ),
+    )?.number ?? null;
   // The outbound leg as the sentence reads it: a delivery when the store brings the gear.
   const outboundDelivers =
     reservation.outboundMethod === "address" ||
@@ -841,7 +865,7 @@ function ReservationDetailView({
         recordPayment({ method: "cash", amount: rentalDue });
         return;
       case "generate-invoice":
-        transitions.generateInvoice();
+        generateInvoice();
         return;
       case "refund":
         requestPaymentAction("refund");
@@ -945,7 +969,7 @@ function ReservationDetailView({
         requestPaymentAction("depositReturn");
         return;
       case "generate-invoice":
-        transitions.generateInvoice();
+        generateInvoice();
         return;
       case "copy-link":
         if (!accessLink.isGeneratingLink) void accessLink.copyLink();
@@ -1253,15 +1277,24 @@ function ReservationDetailView({
           href: `/dashboard/reservations/${reservationId}/preparation-sheet`,
           onSelect: openPreparationSheet,
         },
-        {
-          id: "generate-invoice",
-          icon: <ReceiptText />,
-          label: t("invoiceDocuments.generate"),
-          disabledReason:
-            readOnlyReason ??
-            (canGenerateInvoice ? undefined : t("counter.disabled.nothingToInvoice")),
-          onSelect: transitions.generateInvoice,
-        },
+        // Germany: once the booking's invoice stands, only a later charge can follow.
+        canSupplementInvoice
+          ? {
+              id: "supplement-invoice",
+              icon: <ReceiptText />,
+              label: tInvoices("supplement.action"),
+              disabledReason: readOnlyReason,
+              onSelect: () => setSupplementOpen(true),
+            }
+          : {
+              id: "generate-invoice",
+              icon: <ReceiptText />,
+              label: t("invoiceDocuments.generate"),
+              disabledReason:
+                readOnlyReason ??
+                (canGenerateInvoice ? undefined : t("counter.disabled.nothingToInvoice")),
+              onSelect: generateInvoice,
+            },
         {
           id: "archive",
           icon: <Archive />,
@@ -1545,10 +1578,12 @@ function ReservationDetailView({
             />
             <ReservationDocumentsSection
               invoices={invoices}
+              germanInvoicing={germanInvoicing}
               canGenerateInvoice={canGenerateInvoice}
+              onSupplementInvoice={canSupplementInvoice ? () => setSupplementOpen(true) : undefined}
               generateInCounter={status === "completed"}
               isGeneratingInvoice={transitions.isGeneratingInvoice}
-              onGenerateInvoice={transitions.generateInvoice}
+              onGenerateInvoice={generateInvoice}
               departureInspection={departureInspection}
               returnInspection={returnInspection}
               inspectable={inspectable}
@@ -1787,6 +1822,22 @@ function ReservationDetailView({
           customerName={customerName}
           depositHeld={Number(reservation.depositAmount) > 0}
           onClose={() => setPartialReturnOpen(false)}
+        />
+      ) : null}
+      {germanInvoicing && !readOnly && reservation.customer ? (
+        <IssueInvoiceDialog
+          reservationId={reservationId}
+          customerId={reservation.customer.id}
+          open={issueInvoiceOpen}
+          onOpenChange={setIssueInvoiceOpen}
+        />
+      ) : null}
+      {canSupplementInvoice && !readOnly && reservation.customer ? (
+        <SupplementInvoiceDialog
+          reservationId={reservationId}
+          customerId={reservation.customer.id}
+          open={supplementOpen}
+          onOpenChange={setSupplementOpen}
         />
       ) : null}
       {returnToCancel ? (

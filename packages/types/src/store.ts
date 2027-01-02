@@ -444,6 +444,8 @@ export interface StoreSeoSettings {
 }
 
 export interface StoreSettings {
+  /** Germany: what the store's invoice and cancellation numbers start with. */
+  invoiceNumberPrefixes?: { invoice: string; cancellation: string };
   automaticExtensions?: boolean;
   maxExtensionDays?: number | null;
   reservationMode: "payment" | "request";

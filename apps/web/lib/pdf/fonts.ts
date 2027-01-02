@@ -18,6 +18,17 @@ Font.register({
   ],
 });
 
+/** The storefront's typeface; a letter it lacks (Cyrillic, Greek) is drawn in Inter. */
+export const PDF_BRAND_FONT_FAMILY = ["Archivo", PDF_FONT_FAMILY];
+
+Font.register({
+  family: "Archivo",
+  fonts: [
+    { src: join(fontDirectory, "Archivo-Regular.ttf"), fontWeight: 400 },
+    { src: join(fontDirectory, "Archivo-Bold.ttf"), fontWeight: 700 },
+  ],
+});
+
 // Full CJK coverage includes merchant data and customer names, not just UI labels.
 for (const locale of ["zh", "ja", "ko"] as const) {
   Font.register({

@@ -1,15 +1,57 @@
-import type { RecheckInvoiceTransmissionOutput } from "../../contracts/invoices";
+import type {
+  CorrectInvoiceInput,
+  InvoiceCorrectionDraft,
+  InvoiceCorrectionPreview,
+  InvoiceDraft,
+  InvoiceNumbering,
+  InvoiceSupplementDraft,
+  InvoiceSupplementInput,
+  RecheckInvoiceTransmissionOutput,
+  UpdateInvoiceNumberingInput,
+} from "../../contracts/invoices";
 
 /** The invoices the store issues, lent by the app (apps/web lib/api/invoices-port.ts). */
 export interface InvoicesPort {
   /**
-   * Issues the invoice of each paid payment of the reservation that has none.
-   * Throws `invoiceErrors.invoicingDisabled`.
+   * Issues the invoice of each paid payment of the reservation that has none; in
+   * Germany, the reservation's one invoice. Throws `invoiceErrors.invoicingDisabled`,
+   * `invoiceErrors.notReady`.
    */
   generateForReservation: (input: {
     storeId: string;
     reservationId: string;
   }) => Promise<{ generatedCount: number }>;
+  /** What a German reservation's invoice would say, and what it still misses. */
+  getDraft: (input: { storeId: string; reservationId: string }) => Promise<InvoiceDraft>;
+  /**
+   * Issues the invoice that cancels a German one, its corrections with it. Throws `invoiceErrors.notFound`,
+   * `invoiceErrors.alreadyCancelled`.
+   */
+  cancel: (input: { storeId: string; invoiceId: string }) => Promise<{ number: string }>;
+  getCorrectionDraft: (input: {
+    storeId: string;
+    invoiceId: string;
+  }) => Promise<InvoiceCorrectionDraft>;
+  /** Throws `invoiceErrors.correctionAmount`, and as `cancel` does. */
+  previewCorrection: (
+    input: CorrectInvoiceInput & { storeId: string },
+  ) => Promise<InvoiceCorrectionPreview>;
+  /** Issues the correction that lowers a German invoice. Throws as `previewCorrection` does. */
+  correct: (input: CorrectInvoiceInput & { storeId: string }) => Promise<{ number: string }>;
+  getSupplementDraft: (input: {
+    storeId: string;
+    reservationId: string;
+  }) => Promise<InvoiceSupplementDraft>;
+  previewSupplement: (input: InvoiceSupplementInput & { storeId: string }) => Promise<InvoiceDraft>;
+  /** Issues a later charge beside the booking's invoice. Throws `invoiceErrors.notReady`. */
+  issueSupplement: (
+    input: InvoiceSupplementInput & { storeId: string },
+  ) => Promise<{ number: string }>;
+  getNumbering: (input: { storeId: string }) => Promise<InvoiceNumbering>;
+  /** Throws `invoiceErrors.prefixTaken`, `invoiceErrors.numberTaken`. */
+  updateNumbering: (
+    input: UpdateInvoiceNumberingInput & { storeId: string },
+  ) => Promise<InvoiceNumbering>;
   /**
    * Sends an invoice still to transmit, reads the platform's latest statuses,
    * and answers where the invoice stands. Throws `invoiceErrors.notFound`.

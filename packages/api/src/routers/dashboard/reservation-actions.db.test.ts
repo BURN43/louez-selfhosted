@@ -86,6 +86,7 @@ describe(
         asked.push({ port, input });
         return answer;
       };
+    const unused = async (): Promise<never> => assert.fail("not asked in these tests");
     const ports: ApiPorts = {
       planFeatures: async () => ({ apiAccess: true }),
       runReservationEffects: async () => {},
@@ -97,6 +98,16 @@ describe(
       afterCommit: (event) => void events.push(event),
       invoices: {
         generateForReservation: note("invoices.generate", { generatedCount: 2 }),
+        getDraft: unused,
+        cancel: unused,
+        getCorrectionDraft: unused,
+        previewCorrection: unused,
+        correct: unused,
+        getSupplementDraft: unused,
+        previewSupplement: unused,
+        issueSupplement: unused,
+        getNumbering: unused,
+        updateNumbering: unused,
         recheckTransmission: note("invoices.recheck", { transmissionStatus: "sent" as const }),
       },
       purchaseInvoices: {

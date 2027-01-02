@@ -22,6 +22,10 @@ let polls = 0;
 let poll: () => Promise<void> = async () => {};
 const failures: string[] = [];
 
+// `server-only` exists only in a build; none of these stores has a logo.
+mock.module("@/lib/pdf/image-utils", {
+  namedExports: { readStoreLogoForPdf: async () => null },
+});
 mock.module("@/lib/invoicing/service", {
   namedExports: {
     tryGenerateInvoiceForPayment: async (paymentId: string) => {

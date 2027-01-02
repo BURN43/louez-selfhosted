@@ -59,3 +59,10 @@ test("the menu leaves the hidden modules out", () => {
   }
   assert.ok(withoutAi.includes("visibility") && withoutAi.includes("analyticsSales"));
 });
+
+test("the invoices are listed for a German store only", () => {
+  const keys = (showInvoices?: boolean) =>
+    buildNavigationItems(null, 0, [], showInvoices).map((item) => item.key);
+  assert.equal(keys().includes("invoices"), false);
+  assert.equal(keys(true).includes("invoices"), true);
+});

@@ -6,7 +6,19 @@ import { forgetAiContentReporter } from "@louez/api/services/ai-content-reports"
 import { db, isBillingSyncEnabled, lockStoreProductRows, markBillingDirty } from "@louez/db";
 import * as schema from "@louez/db";
 import type { BillingMark, Transaction } from "@louez/db";
-import { type Column, and, count, eq, gt, inArray, ne, notInArray, or, sql } from "drizzle-orm";
+import {
+  type Column,
+  and,
+  count,
+  eq,
+  gt,
+  gte,
+  inArray,
+  ne,
+  notInArray,
+  or,
+  sql,
+} from "drizzle-orm";
 import { nanoid } from "nanoid";
 
 import { env } from "@/env";
@@ -81,6 +93,24 @@ const countBusinessDocuments = async (storeId: string): Promise<number> => {
   ]);
 
   return (issued[0]?.value ?? 0) + (received[0]?.value ?? 0);
+};
+
+/** § 14b UStG: eight years, from the end of the year an invoice was issued in. */
+const GERMAN_INVOICE_RETENTION_YEARS = 8;
+
+const countRetainedInvoices = async (storeId: string): Promise<number> => {
+  const firstKeptYear = new Date().getUTCFullYear() - GERMAN_INVOICE_RETENTION_YEARS;
+  const [retained] = await db
+    .select({ value: count() })
+    .from(schema.invoices)
+    .where(
+      and(
+        eq(schema.invoices.storeId, storeId),
+        gte(schema.invoices.issueDate, `${firstKeptYear}-01-01`),
+        sql`JSON_EXTRACT(${schema.invoices.en16931Snapshot}, '$.german') IS NOT NULL`,
+      ),
+    );
+  return retained?.value ?? 0;
 };
 
 /**
@@ -199,6 +229,7 @@ const getContext = async (userId: string): Promise<AccountDeletionContext | null
         otherMemberCount: otherMemberRows[0]?.value ?? 0,
         legalRecordCount: await countLegalRecords(store.id),
         businessDocumentCount: await countBusinessDocuments(store.id),
+        retainedInvoiceCount: await countRetainedInvoices(store.id),
       };
     }),
   );

@@ -10,8 +10,11 @@ import { Badge, Button, Tooltip, TooltipContent, TooltipTrigger, toastManager } 
 import { cn, formatCurrency } from "@louez/utils";
 
 import { useFormatLocale } from "@/hooks/use-format-locale";
+import { germanDocumentType } from "@/lib/invoicing/german-document";
 import { reservationsMutations } from "@/lib/queries/reservations.queries";
 
+import { CancelInvoiceButton } from "./cancel-invoice-button";
+import { CorrectInvoiceButton } from "./correct-invoice-dialog";
 import { IN_CARD_BUTTON } from "./split-action";
 
 type TransmissionStatus =
@@ -26,10 +29,13 @@ export interface ReservationInvoiceDocument {
   id: string;
   number: string;
   type: "invoice" | "credit_note";
+  kind: "initial" | "complementary" | "credit_note";
   issueDate: string;
   totalInclTax: string;
   currency: string;
   transmissionStatus: TransmissionStatus;
+  /** The invoice this one corrects or cancels. */
+  precedingInvoiceId: string | null;
 }
 
 const TRANSMISSION_BADGE_VARIANTS = {
@@ -51,6 +57,8 @@ export const InvoiceDocumentRow = ({
   invoice,
   readOnly = false,
   canRecheck = true,
+  german = false,
+  isCancelled = false,
 }: {
   reservationId: string;
   invoice: ReservationInvoiceDocument;
@@ -58,6 +66,9 @@ export const InvoiceDocumentRow = ({
   readOnly?: boolean;
   /** The member may ask the transmission again (`write`). */
   canRecheck?: boolean;
+  /** Issued the German way: sent to no platform, corrected and cancelled by documents of their own. */
+  german?: boolean;
+  isCancelled?: boolean;
 }) => {
   const t = useTranslations("dashboard.reservations.invoiceDocuments");
   const locale = useLocale();
@@ -66,6 +77,7 @@ export const InvoiceDocumentRow = ({
   // Turning until the page shows the new status.
   const [isRefreshing, startRefresh] = useTransition();
   const { mutate, isPending } = useMutation(reservationsMutations.recheckInvoiceTransmission());
+  const lowers = german && invoice.type === "credit_note";
   const isRechecking = isPending || isRefreshing;
 
   const recheck = () =>
@@ -79,10 +91,19 @@ export const InvoiceDocumentRow = ({
 
   return (
     <li className="flex flex-wrap items-center gap-x-m gap-y-xs edge-t-s border-border py-m first:edge-t-none first:pt-zero">
-      <span className="flex min-w-0 flex-1 flex-col">
+      {/* Narrow, the files go beneath: a German number is never cut short. */}
+      <span
+        className={cn(
+          "flex min-w-0 flex-1 flex-col",
+          german && "basis-full @min-[30rem]/docs:basis-0",
+        )}
+      >
         <span className="truncate text-body-m">
           {invoice.number}
-          <span className="text-muted-foreground"> · {t(`types.${invoice.type}`)}</span>
+          <span className="text-muted-foreground">
+            {" "}
+            · {t(`types.${german ? germanDocumentType(invoice) : invoice.type}`)}
+          </span>
         </span>
         <span className="text-body-s text-muted-foreground">
           {new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" }).format(
@@ -90,14 +111,21 @@ export const InvoiceDocumentRow = ({
           )}
           {" · "}
           <span className="tabular-nums">
-            {formatCurrency(Number(invoice.totalInclTax), invoice.currency, formatLocale)}
+            {formatCurrency(
+              Number(invoice.totalInclTax) * (lowers ? -1 : 1),
+              invoice.currency,
+              formatLocale,
+            )}
           </span>
         </span>
       </span>
-      <span className="flex shrink-0 items-center gap-xs">
-        <Badge variant={TRANSMISSION_BADGE_VARIANTS[invoice.transmissionStatus]}>
-          {t(`transmission.${invoice.transmissionStatus}`)}
-        </Badge>
+      <span className={cn("flex items-center gap-xs", german ? "flex-wrap gap-y-l" : "shrink-0")}>
+        {isCancelled ? <Badge variant="expired">{t("cancelled")}</Badge> : null}
+        {german ? null : (
+          <Badge variant={TRANSMISSION_BADGE_VARIANTS[invoice.transmissionStatus]}>
+            {t(`transmission.${invoice.transmissionStatus}`)}
+          </Badge>
+        )}
         {invoice.transmissionStatus !== "not_applicable" ? (
           <Tooltip>
             <TooltipTrigger
@@ -135,6 +163,16 @@ export const InvoiceDocumentRow = ({
           <Download data-slot="icon" />
           {t("download")}
         </Button>
+        {german && !lowers && !isCancelled && !readOnly && canRecheck ? (
+          <>
+            <CorrectInvoiceButton invoiceId={invoice.id} number={invoice.number} />
+            <CancelInvoiceButton
+              reservationId={reservationId}
+              invoiceId={invoice.id}
+              number={invoice.number}
+            />
+          </>
+        ) : null}
       </span>
     </li>
   );

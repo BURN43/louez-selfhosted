@@ -13,21 +13,25 @@ import {
   NotebookPen,
   Pencil,
   Phone,
+  PiggyBank,
   Printer,
   ReceiptText,
   Shield,
 } from "lucide-react";
 
 import type { SignedDocumentView } from "@louez/api/contracts/signing";
+import { depositBalance } from "@louez/api/services/payment-amount";
 import { Badge, Button, Collapsible, CollapsiblePanel } from "@louez/ui";
 import { Kbd } from "@louez/ui/components/kbd";
-import { cn } from "@louez/utils";
+import { cn, getSettledPaymentAmount } from "@louez/utils";
 
 import { AdvisorConversationSheet } from "@/components/dashboard/advisor-conversation-sheet";
 import { PrintButton } from "@/components/dashboard/printing/print-button";
 import { ReservationPartnerCard } from "@/components/dashboard/partners/reservation-partner-card";
 import { SigningLinkDialog } from "@/components/dashboard/signing-link-dialog";
+import { cancelledInvoiceIds } from "@/lib/invoicing/german-document";
 import { orpc } from "@/lib/orpc/react";
+import type { PaymentLike } from "@/lib/reservations/util.payment-status";
 
 import { InvoiceDocumentRow, type ReservationInvoiceDocument } from "./invoice-documents-card";
 import { useReservationPage } from "./reservation-page-context";
@@ -99,7 +103,9 @@ const rowButton = (dataAttr: string) => ({
  */
 export const ReservationDocumentsSection = ({
   invoices,
+  germanInvoicing,
   canGenerateInvoice,
+  onSupplementInvoice,
   /** Generate lives once: on a completed booking the counter's transition offers it. */
   generateInCounter,
   isGeneratingInvoice,
@@ -114,7 +120,10 @@ export const ReservationDocumentsSection = ({
   storeId,
 }: {
   invoices: ReservationInvoiceDocument[];
+  germanInvoicing: boolean;
   canGenerateInvoice: boolean;
+  /** Germany: a later charge beside the booking's invoice; absent while there is none. */
+  onSupplementInvoice?: () => void;
   generateInCounter: boolean;
   isGeneratingInvoice: boolean;
   onGenerateInvoice: () => void;
@@ -131,9 +140,25 @@ export const ReservationDocumentsSection = ({
 }) => {
   const t = useTranslations("dashboard.reservations");
   const tInspection = useTranslations("dashboard.settings.inspection");
+  const tInvoices = useTranslations("dashboard.invoices");
   const tPages = useTranslations("dashboard.aiAssistant.pages");
-  const { reservation, readOnly, canWrite, format, shortcuts, figures } = useReservationPage();
+  const { reservation, readOnly, canWrite, currency, format, shortcuts, figures } =
+    useReservationPage();
   const router = useRouter();
+  const cancelledIds = cancelledInvoiceIds(invoices);
+  const payments: PaymentLike[] = reservation.payments ?? [];
+  const hasDepositStatement =
+    germanInvoicing &&
+    payments.some(
+      (payment) =>
+        payment.status === "completed" &&
+        (payment.type === "deposit" || payment.type === "deposit_capture"),
+    );
+  const depositStillToReturn = Math.max(
+    0,
+    depositBalance(payments, currency).returnable / 100 -
+      getSettledPaymentAmount(payments, "damage", currency),
+  );
   const [invoicesOpen, setInvoicesOpen] = useState(false);
   const [conversationOpen, setConversationOpen] = useState(false);
   // A finished inspection's report, handed to the customer to sign; the dialog
@@ -377,20 +402,29 @@ export const ReservationDocumentsSection = ({
 
         <DocRow
           icon={<ReceiptText />}
-          label={t("counter.documents.invoices", { count: invoices.length })}
+          label={t(
+            germanInvoicing ? "counter.documents.germanInvoices" : "counter.documents.invoices",
+            { count: invoices.length },
+          )}
           detail={
-            invoices.length > 0
-              ? invoices
-                  .map(
-                    (invoice) =>
-                      `${invoice.number} · ${format.money(Number(invoice.totalInclTax))}`,
-                  )
-                  .join(" — ")
-              : canGenerateInvoice
-                ? t("counter.documents.paidNothingInvoiced", {
-                    amount: format.money(figures.rentalPaid),
-                  })
-                : t("invoiceDocuments.empty")
+            // A German booking's documents add up (corrections, later charges): the count says it.
+            germanInvoicing && invoices.length > 1
+              ? undefined
+              : invoices.length > 0
+                ? invoices
+                    .map(
+                      (invoice) =>
+                        `${invoice.number} · ${format.money(
+                          Number(invoice.totalInclTax) *
+                            (germanInvoicing && invoice.type === "credit_note" ? -1 : 1),
+                        )}`,
+                    )
+                    .join(" — ")
+                : canGenerateInvoice && !germanInvoicing
+                  ? t("counter.documents.paidNothingInvoiced", {
+                      amount: format.money(figures.rentalPaid),
+                    })
+                  : t("invoiceDocuments.empty")
           }
           action={
             // Generate and the existing documents side by side: generating never hides them.
@@ -404,6 +438,15 @@ export const ReservationDocumentsSection = ({
                     onClick={onGenerateInvoice}
                   >
                     {t("counter.action.generate")}
+                  </Button>
+                ) : null}
+                {onSupplementInvoice ? (
+                  <Button
+                    {...rowButton("invoice-supplement")}
+                    disabled={!writes}
+                    onClick={onSupplementInvoice}
+                  >
+                    {tInvoices("supplement.action")}
                   </Button>
                 ) : null}
                 {invoices.length > 0 ? (
@@ -434,6 +477,8 @@ export const ReservationDocumentsSection = ({
                       invoice={invoice}
                       readOnly={readOnly}
                       canRecheck={writes}
+                      german={germanInvoicing}
+                      isCancelled={cancelledIds.has(invoice.id)}
                     />
                   ))}
                 </ul>
@@ -441,6 +486,29 @@ export const ReservationDocumentsSection = ({
             </Collapsible>
           ) : null}
         </DocRow>
+
+        {hasDepositStatement ? (
+          <DocRow
+            icon={<PiggyBank />}
+            label={tInvoices("deposit.title")}
+            detail={
+              depositStillToReturn > 0
+                ? tInvoices("deposit.open", { amount: format.money(depositStillToReturn) })
+                : tInvoices("deposit.settled")
+            }
+            action={
+              <Button
+                {...rowButton("deposit-statement")}
+                disabled={readOnly}
+                render={
+                  readOnly ? undefined : <a href={`/api/reservations/${id}/deposit-statement`} />
+                }
+              >
+                {t("invoiceDocuments.download")}
+              </Button>
+            }
+          />
+        ) : null}
 
         {showsInspection ? (
           <DocRow

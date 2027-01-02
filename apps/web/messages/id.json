@@ -1224,7 +1224,8 @@
       "visibilityAi": "Ditemukan oleh AI",
       "analyticsAi": "Kunjungan dari AI",
       "visibilityPartners": "Mitra",
-      "menu": "Menu"
+      "menu": "Menu",
+      "invoices": "Faktur"
     },
     "menu": {
       "groups": {
@@ -2902,7 +2903,8 @@
           "compare": "Bandingkan",
           "preparationSheetDetail": "Barang, unit, dan detail pelanggan, untuk dicetak",
           "editNotes": "Edit catatan internal",
-          "inspectionPhotos": "{count, plural, other {# foto}}"
+          "inspectionPhotos": "{count, plural, other {# foto}}",
+          "germanInvoices": "Faktur ({count})"
         },
         "menu": {
           "markPickedUpNow": "Tandai sudah diambil sekarang",
@@ -3059,7 +3061,10 @@
         "downloadNamed": "Unduh {number}",
         "types": {
           "invoice": "Faktur",
-          "credit_note": "Catatan kredit"
+          "credit_note": "Catatan kredit",
+          "cancellation": "Faktur pembatalan",
+          "supplement": "Tagihan susulan",
+          "correction": "Koreksi faktur"
         },
         "transmission": {
           "not_applicable": "Tidak menular",
@@ -3069,7 +3074,8 @@
           "rejected": "Ditolak",
           "failed": "Transmisi gagal"
         },
-        "recheck": "Segarkan status transmisi"
+        "recheck": "Segarkan status transmisi",
+        "cancelled": "Dibatalkan"
       },
       "periodStart": "Mulai",
       "periodEnd": "Akhir",
@@ -6228,7 +6234,8 @@
         "errors": {
           "statusRequired": "Pilih setidaknya satu status.",
           "noContracts": "Tidak ada reservasi yang cocok dengan rentang tanggal dan status ini.",
-          "exportFailed": "Ekspor gagal. Silakan coba lagi."
+          "exportFailed": "Ekspor gagal. Silakan coba lagi.",
+          "noInvoices": "Tidak ada faktur yang diterbitkan dalam periode ini."
         },
         "customers": {
           "title": "Pelanggan",
@@ -6239,6 +6246,16 @@
           "scopeAll": "Semua pelanggan Anda",
           "scopePeriod": "Dibuat dalam periode",
           "onlyPeriod": "Hanya pelanggan yang dibuat dalam periode"
+        },
+        "invoices": {
+          "title": "Jurnal faktur",
+          "description": "Diterbitkan dalam periode · nomor, pelanggan, tarif PPN, neto, PPN, dan bruto",
+          "button": "Ekspor jurnal faktur"
+        },
+        "invoicePdfs": {
+          "title": "Faktur sebagai PDF",
+          "description": "Diterbitkan dalam periode · semua faktur dan pembatalan",
+          "button": "Ekspor PDF faktur"
         }
       },
       "embed": {
@@ -7311,7 +7328,11 @@
           "confirmFinal": "Hapus akun saya secara permanen",
           "deletedTitle": "Akun dihapus",
           "deletedDescription": "Akun Anda, toko, dan datanya telah dihapus. Hanya catatan penagihan Louez yang tetap diisolasi hingga periode penyimpanan menurut undang-undang berakhir.",
-          "backHome": "Kembali ke rumah"
+          "backHome": "Kembali ke rumah",
+          "invoicesDescription": "Anda telah menerbitkan faktur yang menurut hukum Jerman wajib disimpan selama delapan tahun (§ 14b UStG). Karena itu akun Anda belum dapat dihapus.",
+          "invoicesStore": "{name}: {count} dokumen wajib disimpan",
+          "invoicesExport": "Ekspor faktur",
+          "invoicesThen": "Anda dapat mengunduh ekspor kapan saja, juga untuk diarsipkan di luar akun ini. Jangka waktu dimulai pada akhir tahun penerbitan faktur. Setelah itu akun dapat dihapus di sini."
         },
         "signOut": "Keluar",
         "signOutDescription": "Di perangkat ini",
@@ -8613,6 +8634,7 @@
       "menu": "Menu",
       "productsUnits": "Unit dan label",
       "settingsExtras": "Tambahan",
+      "invoices": "Faktur",
       "settingsPrinters": "Printer"
     },
     "notificationsCenter": {
@@ -9471,6 +9493,161 @@
       },
       "renew": "Tautan baru",
       "retry": "Coba lagi"
+    },
+    "invoices": {
+      "title": "Faktur",
+      "description": "Semua faktur dan pembatalan yang diterbitkan. Buat faktur baru dari reservasi.",
+      "export": "Ekspor",
+      "empty": {
+        "title": "Belum ada faktur",
+        "description": "Buka reservasi dan pilih buat faktur. Tidak ada yang dikirim otomatis.",
+        "action": "Lihat reservasi"
+      },
+      "columns": {
+        "number": "Faktur",
+        "date": "Tanggal",
+        "customer": "Pelanggan",
+        "reservation": "Reservasi",
+        "total": "Jumlah",
+        "files": "Berkas"
+      },
+      "status": {
+        "cancelled": "Dibatalkan",
+        "cancellation": "Pembatalan",
+        "supplement": "Tagihan susulan",
+        "correction": "Koreksi"
+      },
+      "download": "Unduh {number} sebagai {format}",
+      "missing": {
+        "title": "Data untuk faktur belum lengkap",
+        "openCompany": "Buka data perusahaan"
+      },
+      "problems": {
+        "testReservation": "Reservasi uji coba tidak mendapat faktur.",
+        "alreadyInvoiced": "Reservasi ini sudah memiliki faktur. Batalkan dulu jika ada yang salah.",
+        "reservationNotBooked": "Reservasi belum dikonfirmasi atau sudah dibatalkan.",
+        "nothingToInvoice": "Jumlah sewa 0. Tidak ada yang perlu ditagih.",
+        "sellerMissing": "Data perusahaan belum diisi.",
+        "sellerName": "Nama perusahaan belum ada di data perusahaan.",
+        "sellerAddress": "Alamat lengkap belum ada di data perusahaan.",
+        "sellerTaxNumber": "Nomor pajak atau nomor PPN belum ada di data perusahaan.",
+        "customerName": "Nama pelanggan belum ada.",
+        "customerAddress": "Alamat lengkap pelanggan belum ada.",
+        "foreignBusiness": "Pelanggan adalah perusahaan di luar negeri. Berlaku aturan pajak lain: siapkan faktur ini bersama konsultan pajak Anda.",
+        "taxRateMissing": "Setidaknya satu item belum memiliki tarif pajak.",
+        "amountsDiffer": "Jumlah item tidak sama dengan total reservasi. Buka reservasi untuk diedit, lalu simpan lagi.",
+        "invoiceMissing": "Pemesanan ini belum memiliki faktur. Buat faktur dahulu, lalu tagihan susulan."
+      },
+      "issue": {
+        "title": "Buat faktur",
+        "description": "Periksa datanya. Faktur yang sudah diterbitkan tidak dapat diubah, hanya dibatalkan. Tidak ada yang dikirim otomatis ke pelanggan.",
+        "missing": "Faktur belum dapat dibuat:",
+        "customer": "Pelanggan",
+        "period": "Periode layanan",
+        "net": "Neto",
+        "tax": "PPN",
+        "total": "Total",
+        "paid": "Sudah dibayar",
+        "due": "Sisa tagihan",
+        "smallBusiness": "Tanpa PPN, sebagai usaha kecil menurut § 19 UStG.",
+        "otherCharges": "Kerusakan, pembayaran susulan, dan deposit yang ditahan tidak ada di faktur ini. Setelah itu gunakan “Tagih tambahan”.",
+        "confirm": "Terbitkan faktur",
+        "success": "Faktur diterbitkan",
+        "error": "Faktur tidak dapat diterbitkan.",
+        "loadError": "Data faktur tidak dapat dimuat. Silakan coba lagi.",
+        "openCustomer": "Buka pelanggan",
+        "openTaxes": "Buka pajak",
+        "compensation": "Tanpa PPN, sebagai ganti rugi."
+      },
+      "cancel": {
+        "action": "Batalkan faktur",
+        "actionNamed": "Batalkan {number}",
+        "title": "Batalkan faktur {number}?",
+        "description": "Faktur pembatalan dengan nomor sendiri diterbitkan. Faktur ini membatalkan seluruh faktur, termasuk koreksi sebelumnya. Faktur tetap disimpan dan setelah itu Anda dapat membuat yang baru. Tidak ada pembayaran yang dikembalikan.",
+        "confirm": "Terbitkan pembatalan",
+        "success": "Pembatalan {number} diterbitkan",
+        "error": "Faktur tidak dapat dibatalkan."
+      },
+      "numbering": {
+        "action": "Nomor faktur",
+        "title": "Nomor faktur",
+        "description": "Nomor berurutan dan mulai lagi dari 1 setiap tahun. Nomor berikutnya hanya bisa dinaikkan, misalnya jika Anda sudah pernah membuat faktur sebelumnya.",
+        "invoices": "Faktur",
+        "cancellations": "Pembatalan dan koreksi",
+        "prefix": "Awalan",
+        "next": "Nomor berikutnya",
+        "preview": "Berikutnya: {number}",
+        "saved": "Nomor faktur disimpan",
+        "error": "Nomor faktur tidak dapat disimpan.",
+        "invalid": "Awalan terdiri dari 1 sampai 8 huruf atau angka, dan nomor antara 1 dan 999999.",
+        "prefixTaken": "Faktur dan pembatalan memerlukan dua awalan berbeda yang belum dipakai untuk jenis lainnya.",
+        "numberTaken": "Nomor ini sudah dipakai. Pilih yang lebih tinggi."
+      },
+      "preview": "Lanjut ke pratinjau",
+      "correct": {
+        "action": "Kurangi jumlah",
+        "actionNamed": "Kurangi jumlah faktur {number}",
+        "title": "Kurangi faktur {number}",
+        "description": "Anda menerbitkan koreksi faktur, sering disebut nota kredit. Faktur itu sendiri tidak berubah.",
+        "previewDescription": "Periksa datanya. Koreksi yang sudah diterbitkan tidak dapat diubah. Tidak ada yang dikirim otomatis ke pelanggan dan tidak ada uang yang dikembalikan.",
+        "modeLabel": "Apa yang ingin Anda kurangi?",
+        "mode": {
+          "discount": "Diskon untuk seluruh faktur",
+          "lines": "Baris tertentu"
+        },
+        "amount": "Diskon (kurang dari {max})",
+        "lineAmount": "{name} (paling banyak {max})",
+        "reason": "Alasan",
+        "reasonPlaceholder": "Misalnya: mesin rusak selama satu hari",
+        "reasonMissing": "Masukkan alasan. Alasan ini tertulis di koreksi.",
+        "amountMissing": "Masukkan jumlah yang valid, misalnya 25,00.",
+        "tooHigh": "Jumlahnya terlalu tinggi. Untuk menghapus seluruh faktur, batalkan saja.",
+        "before": "Jumlah faktur sejauh ini",
+        "lowered": "Pengurangan",
+        "taxIncluded": "Termasuk PPN",
+        "after": "Jumlah faktur baru",
+        "confirm": "Terbitkan koreksi",
+        "success": "Koreksi faktur {number} diterbitkan",
+        "error": "Koreksi tidak dapat diterbitkan."
+      },
+      "supplement": {
+        "action": "Tagih tambahan",
+        "title": "Buat tagihan susulan",
+        "description": "Untuk semua yang muncul setelah faktur. Faktur tambahan dengan nomor sendiri akan dibuat.",
+        "previewDescription": "Periksa datanya. Faktur yang sudah diterbitkan tidak dapat diubah. Tidak ada yang dikirim otomatis ke pelanggan.",
+        "kindLabel": "Apa yang ingin Anda tagih?",
+        "service": {
+          "title": "Layanan tambahan",
+          "description": "Dikenai pajak seperti sewa, misalnya terlambat kembali, pembersihan, atau kilometer tambahan"
+        },
+        "damage": {
+          "title": "Kerusakan atau kehilangan",
+          "description": "Tanpa PPN, sebagai ganti rugi",
+          "hint": "Ganti rugi sering tidak dikenai PPN, tetapi tidak selalu. Jika Anda memberikan layanan untuknya, PPN bisa berlaku. Jika ragu, tanyakan kepada konsultan pajak Anda."
+        },
+        "newItems": "Baru di pemesanan, belum ditagih",
+        "lineDescription": "Deskripsi",
+        "quantity": "Jumlah",
+        "unitPrice": "Harga satuan",
+        "remove": "Hapus baris",
+        "services": {
+          "late": "Terlambat kembali",
+          "cleaning": "Pembersihan",
+          "km": "Kilometer tambahan"
+        },
+        "addLine": "Tambah baris",
+        "priceWithTax": "Masukkan harga yang dibayar pelanggan, termasuk pajak.",
+        "priceWithoutTax": "Tidak ada PPN yang ditambahkan pada jumlah ini.",
+        "useDeposit": "Potong dari deposit (masih ditahan: {amount})",
+        "incomplete": "Isi deskripsi, jumlah, dan harga setiap baris.",
+        "success": "Tagihan susulan {number} diterbitkan",
+        "error": "Tagihan susulan tidak dapat dibuat."
+      },
+      "deposit": {
+        "title": "Perhitungan deposit",
+        "open": "Masih harus dikembalikan: {amount}",
+        "settled": "Sudah diselesaikan"
+      }
     }
   },
   "storefront": {
@@ -10586,7 +10763,10 @@
         "download": "Unduh",
         "types": {
           "invoice": "Faktur",
-          "credit_note": "Catatan kredit"
+          "credit_note": "Catatan kredit",
+          "cancellation": "Faktur pembatalan",
+          "supplement": "Tagihan susulan",
+          "correction": "Koreksi faktur"
         }
       },
       "paymentPaid": "Sudah dibayar",

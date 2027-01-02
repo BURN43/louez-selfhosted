@@ -10,7 +10,7 @@
 const BOM = '\uFEFF'
 
 const FORMULA_TRIGGER = /^[=+\-@\t\r]/
-const NEGATIVE_NUMBER = /^-\d+(?:\.\d+)?$/
+const NEGATIVE_NUMBER = /^-\d+(?:[.,]\d+)?$/
 
 /**
  * Exported cells carry text typed by customers and merchants. A spreadsheet
@@ -23,18 +23,32 @@ export function neutralizeFormula(field: string): string {
   return `'${field}`
 }
 
-function escapeField(field: string): string {
+function escapeField(field: string, separator: string): string {
   const safe = neutralizeFormula(field)
-  if (safe.includes(',') || safe.includes('"') || safe.includes('\n') || safe.includes('\r')) {
+  if (safe.includes(separator) || safe.includes('"') || safe.includes('\n') || safe.includes('\r')) {
     return `"${safe.replace(/"/g, '""')}"`
   }
   return safe
 }
 
-export function generateCsv(headers: string[], rows: string[][]): string {
-  const lines = [
-    headers.map(escapeField).join(','),
-    ...rows.map((row) => row.map(escapeField).join(',')),
-  ]
+/** `12.50`, as amounts and rates are exported; never an identifier like `1.2.3`. */
+const DECIMAL = /^-?\d+\.\d+$/
+
+/**
+ * With `german`, as a German spreadsheet reads a CSV: semicolons between the
+ * columns and decimal commas. Opened there, a file with commas is one column.
+ */
+export function generateCsv(
+  headers: string[],
+  rows: string[][],
+  { german = false }: { german?: boolean } = {}
+): string {
+  const separator = german ? ';' : ','
+  const toLine = (row: string[]) =>
+    row
+      .map((field) => (german && DECIMAL.test(field) ? field.replace('.', ',') : field))
+      .map((field) => escapeField(field, separator))
+      .join(separator)
+  const lines = [toLine(headers), ...rows.map(toLine)]
   return BOM + lines.join('\r\n')
 }

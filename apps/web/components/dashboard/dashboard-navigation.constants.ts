@@ -4,6 +4,7 @@ import {
   AnalyticsLineIcon,
   CollaboratorsLineIcon,
   CustomersLineIcon,
+  InvoiceLineIcon,
   HomeLineIcon,
   ProductLineIcon,
   ReservationsLineIcon,
@@ -71,6 +72,14 @@ const mainNavigation: NavigationItem[] = [
     menuGroup: "activity",
   },
 ];
+
+/** The invoices a German store issues by hand, one list of them (lib/invoicing/german-service.ts). */
+const invoicesNavigation: NavigationItem = {
+  key: "invoices",
+  href: "/dashboard/invoices",
+  icon: InvoiceLineIcon,
+  menuGroup: "activity",
+};
 
 /** What the assistant produces first, then what configures it. */
 const aiAssistantSubItems: NavigationSubItem[] = [
@@ -185,17 +194,20 @@ const withoutHiddenModules = (
  * height and an uneven rhythm. The order still follows the old sections.
  * `pendingRequestCount` is the requests waiting on the owner, on Réservations.
  * `hiddenModules` are the ones without their service on this instance.
+ * `showInvoices` lists the invoices, for a German store.
  */
 export const buildNavigationItems = (
   aiCredits: NavigationAiCredits | null,
   pendingRequestCount = 0,
   hiddenModules: readonly OptionalModule[] = [],
+  showInvoices = false,
 ): NavigationItem[] =>
   withoutHiddenModules(
     [
       ...mainNavigation.map((item) =>
         item.key === "reservations" ? { ...item, badgeCount: pendingRequestCount } : item,
       ),
+      ...(showInvoices ? [invoicesNavigation] : []),
       buildAiAssistantItem(aiCredits),
       ...catalogNavigation,
       // Purchase invoices (reception) are reachable from Settings → Facturation

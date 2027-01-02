@@ -192,13 +192,13 @@ export interface BuiltInvoiceSnapshots {
 const VAT_EXEMPTION_293_B = "TVA non applicable, art. 293 B du CGI";
 const INSURANCE_VAT_EXEMPTION = "Exonération de TVA — art. 261 C, 2° du CGI";
 
-function toCents(value: string | number | null | undefined): number {
+export function toCents(value: string | number | null | undefined): number {
   const amount = typeof value === "number" ? value : Number(value ?? 0);
   if (!Number.isFinite(amount)) return 0;
   return Math.round(amount * 100);
 }
 
-function fromCents(value: number): string {
+export function fromCents(value: number): string {
   return (value / 100).toFixed(2);
 }
 
@@ -206,7 +206,7 @@ function roundMoney(value: number): number {
   return Math.round(value * 100) / 100;
 }
 
-function sumLineCents(
+export function sumLineCents(
   lines: InvoiceLineSnapshot[],
   field: "totalExclTax" | "taxAmount" | "totalInclTax",
 ): number {
@@ -323,6 +323,15 @@ function createLine(input: {
   };
 }
 
+const FULL_INVOICE_LINE_LABELS = {
+  fr: { delivery: "Livraison", discount: "Remise" },
+  de: { delivery: "Lieferung", discount: "Rabatt" },
+  en: { delivery: "Delivery", discount: "Discount" },
+} as const;
+
+const fullInvoiceLineLabels = (country: string) =>
+  FULL_INVOICE_LINE_LABELS[["FR", "BE"].includes(country) ? "fr" : country === "DE" ? "de" : "en"];
+
 const CHARGE_LINE_LABELS: Record<
   NonNullable<BuildInvoiceSnapshotsAmounts["chargeKind"]>,
   { fr: string; en: string }
@@ -355,7 +364,7 @@ function buildChargeLine(
   });
 }
 
-function buildFullInvoiceLines(source: BuildInvoiceSnapshotsSource): InvoiceLineSnapshot[] {
+export function buildFullInvoiceLines(source: BuildInvoiceSnapshotsSource): InvoiceLineSnapshot[] {
   const taxSettings = source.store.settings?.tax;
   const taxEnabled = taxSettings?.enabled ?? false;
   const displayMode = taxSettings?.displayMode ?? "inclusive";
@@ -364,7 +373,7 @@ function buildFullInvoiceLines(source: BuildInvoiceSnapshotsSource): InvoiceLine
   const discountByRate = new Map<string, { exclTaxCents: number; taxCents: number }>();
   let persistedItemExclTaxCents = 0;
   let persistedItemTaxCents = 0;
-  const useFrenchLabels = ["FR", "BE"].includes(source.legalProfile.country);
+  const labels = fullInvoiceLineLabels(source.legalProfile.country);
 
   for (const item of source.items) {
     const gross = calculateGrossAmounts(item.totalPrice, item.taxRate, taxEnabled, displayMode);
@@ -404,7 +413,7 @@ function buildFullInvoiceLines(source: BuildInvoiceSnapshotsSource): InvoiceLine
     lines.push(
       createLine({
         id: "delivery",
-        description: useFrenchLabels ? "Livraison" : "Delivery",
+        description: labels.delivery,
         quantity: 1,
         exclTaxCents: gross.exclTaxCents,
         taxCents: gross.taxCents,
@@ -439,7 +448,7 @@ function buildFullInvoiceLines(source: BuildInvoiceSnapshotsSource): InvoiceLine
     lines.push(
       createLine({
         id: `discount:${rate}`,
-        description: useFrenchLabels ? "Remise" : "Discount",
+        description: labels.discount,
         quantity: 1,
         exclTaxCents: -discount.exclTaxCents,
         taxCents: -discount.taxCents,
@@ -500,7 +509,7 @@ function getInsuranceLineIds(source: BuildInvoiceSnapshotsSource): Set<string> {
   return new Set(insurance ? [insurance.id] : []);
 }
 
-function toSellerSnapshot(source: BuildInvoiceSnapshotsSource): InvoiceSellerSnapshot {
+export function toSellerSnapshot(source: BuildInvoiceSnapshotsSource): InvoiceSellerSnapshot {
   const profile = source.legalProfile;
   return {
     legalName: profile.legalName,
@@ -523,7 +532,7 @@ function toSellerSnapshot(source: BuildInvoiceSnapshotsSource): InvoiceSellerSna
   };
 }
 
-function toBuyerSnapshot(source: BuildInvoiceSnapshotsSource): InvoiceBuyerSnapshot {
+export function toBuyerSnapshot(source: BuildInvoiceSnapshotsSource): InvoiceBuyerSnapshot {
   const customer = source.customer;
   const hasAddress = Boolean(customer.address && customer.postalCode && customer.city);
   return {

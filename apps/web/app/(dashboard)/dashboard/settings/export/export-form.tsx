@@ -23,6 +23,8 @@ import { useExportDownload } from "./use-export-download";
 
 interface ExportFormProps {
   timezone?: string;
+  /** The store issues invoices: their journal and their PDFs are listed. */
+  hasInvoices?: boolean;
 }
 
 /**
@@ -31,7 +33,7 @@ interface ExportFormProps {
  * rare settings (the contracts' statuses, which customers, their sensitive
  * fields) wait behind « Options ».
  */
-export const ExportForm = ({ timezone }: ExportFormProps) => {
+export const ExportForm = ({ timezone, hasInvoices = false }: ExportFormProps) => {
   const t = useTranslations("dashboard.settings.export");
   const today = formatExportCalendarDate(new Date(), timezone);
   const [preset, setPreset] = useState<PeriodPreset | null>("lastMonth");
@@ -42,6 +44,10 @@ export const ExportForm = ({ timezone }: ExportFormProps) => {
   const [customersOnlyPeriod, setCustomersOnlyPeriod] = useState(false);
   const [includeSensitive, setIncludeSensitive] = useState(false);
   const { download, pending } = useExportDownload();
+
+  const rows = EXPORT_ROWS.filter(
+    ({ kind }) => hasInvoices || (kind !== "invoices" && kind !== "invoicePdfs"),
+  );
 
   const descriptionOf = (kind: (typeof EXPORT_ROWS)[number]["kind"]) =>
     kind === "customers"
@@ -68,7 +74,7 @@ export const ExportForm = ({ timezone }: ExportFormProps) => {
       />
 
       <SettingsSection>
-        {EXPORT_ROWS.map(({ kind, formats }) => (
+        {rows.map(({ kind, formats }) => (
           <SettingsRow
             key={kind}
             label={

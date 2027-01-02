@@ -164,7 +164,11 @@ export const AccountDeletionDialog = ({
         : t("accountDeletion.title");
   const description =
     preview.status === "blocked"
-      ? t("accountDeletion.blockedDescription")
+      ? t(
+          preview.reason === "retained-invoices"
+            ? "accountDeletion.invoicesDescription"
+            : "accountDeletion.blockedDescription",
+        )
       : step === "reason"
         ? t("accountDeletion.reasonDescription")
         : t("accountDeletion.description");
@@ -181,7 +185,34 @@ export const AccountDeletionDialog = ({
           <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
 
-        {preview.status === "blocked" ? (
+        {preview.status === "blocked" && preview.reason === "retained-invoices" ? (
+          <>
+            <DialogPanel className="space-y-xl text-body-m">
+              <ul className="list-disc space-y-m ps-xxl">
+                {preview.stores.map((store) => (
+                  <li key={store.id}>
+                    {t("accountDeletion.invoicesStore", {
+                      count: store.retainedInvoiceCount,
+                      name: store.name,
+                    })}{" "}
+                    <Link
+                      href={dashboardPath(store, "/dashboard/settings/export")}
+                      className="text-primary font-medium underline underline-offset-4"
+                    >
+                      {t("accountDeletion.invoicesExport")}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-muted-foreground">{t("accountDeletion.invoicesThen")}</p>
+            </DialogPanel>
+            <DialogFooter variant="stacked">
+              <DialogClose render={<Button autoFocus variant="outline" size="xl" />}>
+                {t("accountDeletion.close")}
+              </DialogClose>
+            </DialogFooter>
+          </>
+        ) : preview.status === "blocked" ? (
           <>
             {/* No dead end: each store's team, where its members are removed,
                 and the address that has its ownership transferred. */}

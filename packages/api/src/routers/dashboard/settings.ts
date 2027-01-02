@@ -36,6 +36,7 @@ import {
   upsertLegalProfileInput,
   upsertLegalProfileOutput,
 } from "../../contracts/legal-profile";
+import { invoiceNumberingOutput, updateInvoiceNumberingInput } from "../../contracts/invoices";
 import { DEPOSIT_RETURN_DEADLINE_DAYS_MAX } from "../../contracts/deposit-returns";
 import { platformErrors } from "../../platform/errors";
 import {
@@ -69,7 +70,7 @@ import {
   type LegalProfilePreview,
 } from "../../services/legal-profile";
 import { confirmUnderLock, mayWrite, type ProductContext } from "./product-context";
-import { sessionStoreProcedure } from "./session-procedures";
+import { requirePort, sessionStoreProcedure } from "./session-procedures";
 import { settingsActor, settingsUpdated } from "./settings-context";
 
 /**
@@ -555,6 +556,27 @@ const upsertLegalProfileProcedure = storeProcedure
     return { profile, links: links(context, "invoicing") };
   });
 
+/** The number series of a German store's invoices. */
+const getInvoiceNumberingProcedure = sessionStoreProcedure("settings.getInvoiceNumbering", READ)
+  .input(z.object({}))
+  .output(invoiceNumberingOutput)
+  .handler(({ context }) =>
+    requirePort(context.ports.invoices).getNumbering({ storeId: context.actor.storeId }),
+  );
+
+const updateInvoiceNumberingProcedure = sessionStoreProcedure(
+  "settings.updateInvoiceNumbering",
+  WRITE,
+)
+  .input(updateInvoiceNumberingInput)
+  .output(invoiceNumberingOutput)
+  .handler(({ context, input }) =>
+    requirePort(context.ports.invoices).updateNumbering({
+      storeId: context.actor.storeId,
+      ...input,
+    }),
+  );
+
 /** Replays the invoicing setup from its first step: development only. */
 const resetInvoicingSetupProcedure = sessionStoreProcedure("settings.resetInvoicingSetup", WRITE)
   .meta({ sensitive: "destructive" })
@@ -583,4 +605,6 @@ export const dashboardSettingsRouter = {
   searchCompanyRegistry: searchCompanyRegistryProcedure,
   upsertLegalProfile: upsertLegalProfileProcedure,
   resetInvoicingSetup: resetInvoicingSetupProcedure,
+  getInvoiceNumbering: getInvoiceNumberingProcedure,
+  updateInvoiceNumbering: updateInvoiceNumberingProcedure,
 };

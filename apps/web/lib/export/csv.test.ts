@@ -45,3 +45,18 @@ describe("generateCsv", () => {
     assert.equal(csv, '\uFEFFName,\'=Label\r\n"\'=1+1,2","say ""hi"""\r\n-5,plain');
   });
 });
+
+test("a German spreadsheet gets semicolons and decimal commas, and still no formula", () => {
+  const csv = generateCsv(
+    ["Nr", "Betrag", "Kunde"],
+    [
+      ["RE-2027-0001", "-12.50", "=Bau; GmbH"],
+      ["1.2.3", "119.00", "A, B"],
+    ],
+    { german: true },
+  );
+  assert.equal(
+    csv,
+    '\uFEFFNr;Betrag;Kunde\r\nRE-2027-0001;-12,50;"\'=Bau; GmbH"\r\n1.2.3;119,00;A, B',
+  );
+});

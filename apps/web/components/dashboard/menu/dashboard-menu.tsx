@@ -31,7 +31,7 @@ import { MenuStoreStatusSection } from "./menu-store-status-section";
  */
 export const DashboardMenu = () => {
   const t = useTranslations("dashboard.navigation");
-  const { planSlug, aiCredits = null } = useDashboardSidebarData();
+  const { planSlug, aiCredits = null, showInvoices } = useDashboardSidebarData();
   // The same live counts as the sidebar: requests waiting, the AI wallet.
   const { pendingCount } = useReservationPolling();
   const hiddenModules = useHiddenModules();
@@ -44,6 +44,7 @@ export const DashboardMenu = () => {
       toNavigationAiCredits(balanceQuery.data, aiCredits),
       pendingCount,
       hiddenModules,
+      showInvoices,
     ),
   );
 

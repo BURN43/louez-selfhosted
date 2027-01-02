@@ -24,6 +24,7 @@ const createContext = (
       otherMemberCount: 0,
       legalRecordCount: 0,
       businessDocumentCount: 0,
+      retainedInvoiceCount: 0,
     },
   ],
   externalResources: {
@@ -108,6 +109,7 @@ test("discloses business documents to delete and Louez billing records to retain
         otherMemberCount: 0,
         legalRecordCount: 2,
         businessDocumentCount: 4,
+        retainedInvoiceCount: 0,
       },
       {
         id: "store-2",
@@ -115,6 +117,7 @@ test("discloses business documents to delete and Louez billing records to retain
         otherMemberCount: 0,
         legalRecordCount: 1,
         businessDocumentCount: 3,
+        retainedInvoiceCount: 0,
       },
     ],
   });
@@ -140,6 +143,7 @@ test("blocks deletion while an owned store still has another member", async () =
         otherMemberCount: 2,
         legalRecordCount: 0,
         businessDocumentCount: 0,
+        retainedInvoiceCount: 0,
       },
     ],
   });
@@ -243,4 +247,30 @@ test("records only a predefined anonymous departure reason with a successful pur
 
   assert.equal(result.status, "deleted");
   assert.deepEqual(events, ["locked", "external", "database", "reason:missing_features"]);
+});
+
+test("blocks deletion while a store must keep its German invoices, except for a demo", async () => {
+  const context = createContext();
+  context.stores[0].retainedInvoiceCount = 3;
+  const events: string[] = [];
+  const deletion = {
+    userId: "user-1",
+    repository: createRepository(context, events),
+    externalServices: {
+      cleanup: async () => {
+        events.push("external");
+      },
+    } satisfies AccountDeletionExternalServices,
+  };
+  const blocked = {
+    status: "blocked",
+    reason: "retained-invoices",
+    stores: [{ id: "store-1", name: "My store", retainedInvoiceCount: 3 }],
+  };
+  assert.deepEqual(await getAccountDeletionPreview(deletion), blocked);
+  assert.deepEqual(await deleteAccountData(deletion), blocked);
+  assert.deepEqual(events, []);
+
+  const demo = await deleteAccountData({ ...deletion, ignoreRetainedInvoices: true });
+  assert.equal(demo.status, "deleted");
 });

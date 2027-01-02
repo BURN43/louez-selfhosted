@@ -74,6 +74,8 @@ import {
 import { toReservationTotalsAmounts } from "@/lib/reservations/util.reservation-totals-rows";
 import { generateStoreMetadata } from "@/lib/seo";
 import { getStoreBySlug } from "@/lib/storefront/get-store-by-slug";
+import { germanDocumentType } from "@/lib/invoicing/german-document";
+import { isGermanStore } from "@/lib/invoicing/german-store";
 import { getStorefrontUrl } from "@/lib/storefront-url";
 import { formatStoreDate, formatStoreDateRange } from "@/lib/utils/store-date";
 
@@ -150,7 +152,7 @@ export default async function ReservationDetailPage({
     getRequestFormatLocale(),
   ]);
 
-  const [reservation, invoiceRows] = await Promise.all([
+  const [reservation, germanStore, invoiceRows] = await Promise.all([
     db.query.reservations.findFirst({
       where: and(
         eq(reservations.id, reservationId),
@@ -172,11 +174,13 @@ export default async function ReservationDetailPage({
         },
       },
     }),
+    isGermanStore(store.id, store.settings),
     db
       .select({
         id: invoices.id,
         number: invoices.number,
         type: invoices.type,
+        kind: invoices.kind,
         issueDate: invoices.issueDate,
         totalInclTax: invoices.totalInclTax,
         currency: invoices.currency,
@@ -585,8 +589,11 @@ export default async function ReservationDetailPage({
           invoices: invoiceRows.map((invoice) => ({
             id: invoice.id,
             number: invoice.number,
-            type: invoice.type,
-            amount: Number(invoice.totalInclTax),
+            // A German invoice is corrected or cancelled by one of its own, never credited.
+            type: germanStore ? germanDocumentType(invoice) : invoice.type,
+            amount:
+              Number(invoice.totalInclTax) *
+              (germanStore && invoice.type === "credit_note" ? -1 : 1),
             currency: invoice.currency,
             dateLabel: formatStoreDate(
               `${invoice.issueDate}T12:00:00Z`,

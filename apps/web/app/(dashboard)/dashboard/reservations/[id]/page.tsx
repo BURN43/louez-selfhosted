@@ -36,6 +36,8 @@ import { logProviderError } from "@louez/api/platform/sanitize-error";
 import { apiPorts } from "@/lib/api/ports";
 import { getStripeAccountAccess, signedInConnectViewer } from "@/lib/stripe/account-migration";
 
+import { cancelledInvoiceIds, germanDocumentType } from "@/lib/invoicing/german-document";
+import { INVOICEABLE_STATUSES } from "@/lib/invoicing/german-invoice";
 import { isSmsConfigured } from "@/lib/sms";
 import { getCurrentStore } from "@/lib/store-context";
 
@@ -138,17 +140,22 @@ export default async function ReservationDetailPage({ params }: ReservationDetai
         id: invoices.id,
         number: invoices.number,
         type: invoices.type,
+        kind: invoices.kind,
         issueDate: invoices.issueDate,
         totalInclTax: invoices.totalInclTax,
         currency: invoices.currency,
         transmissionStatus: invoices.transmissionStatus,
+        precedingInvoiceId: invoices.precedingInvoiceId,
       })
       .from(invoices)
       .innerJoin(documents, eq(documents.id, invoices.documentId))
       .where(and(eq(invoices.reservationId, id), eq(invoices.storeId, store.id)))
       .orderBy(desc(invoices.issueDate), desc(invoices.createdAt)),
     db
-      .select({ invoicingEnabled: storeLegalProfiles.invoicingEnabled })
+      .select({
+        invoicingEnabled: storeLegalProfiles.invoicingEnabled,
+        country: storeLegalProfiles.country,
+      })
       .from(storeLegalProfiles)
       .where(eq(storeLegalProfiles.storeId, store.id))
       .limit(1)
@@ -208,6 +215,15 @@ export default async function ReservationDetailPage({ params }: ReservationDetai
 
   // Only read the test guide state when this reservation is actually a test one.
   const testReservation = reservationMeta?.isTest ? await getTestReservationState(store) : null;
+
+  // Germany: one invoice for the whole booking, until a cancellation frees it.
+  const germanInvoicing = (legalProfile?.country ?? store.settings?.country) === "DE";
+  const cancelledIds = cancelledInvoiceIds(reservationInvoices);
+  const isGermanInvoiceable =
+    INVOICEABLE_STATUSES.has(reservation.status) && !reservationMeta?.isTest;
+  const hasGermanInvoice = reservationInvoices.some(
+    (invoice) => germanDocumentType(invoice) === "invoice" && !cancelledIds.has(invoice.id),
+  );
 
   // The reservation's own currency, frozen when it was made; the store's for an older one.
   const currency = reservation.currency;
@@ -356,7 +372,13 @@ export default async function ReservationDetailPage({ params }: ReservationDetai
         departureInspection={formattedDepartureInspection}
         returnInspection={formattedReturnInspection}
         invoices={reservationInvoices}
-        canGenerateInvoice={Boolean(legalProfile?.invoicingEnabled && uninvoicedPayment)}
+        germanInvoicing={germanInvoicing}
+        canSupplementInvoice={germanInvoicing && isGermanInvoiceable && hasGermanInvoice}
+        canGenerateInvoice={
+          germanInvoicing
+            ? isGermanInvoiceable && !hasGermanInvoice
+            : Boolean(legalProfile?.invoicingEnabled && uninvoicedPayment)
+        }
         stripeAccess={{
           canRefund: hasPermission(store.role, "write"),
           canOpenStripe: hasPermission(store.role, "manage_settings"),

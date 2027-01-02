@@ -1,8 +1,8 @@
 import type { ExportFormat, ExportType } from "@/lib/export/types";
 import { shiftDay, type DayRange } from "@/lib/utils/util.day-range";
 
-/** What the page exports: the contracts' PDFs, or one of the tables. */
-export type ExportKind = "contracts" | ExportType;
+/** What the page exports: the contracts' or the invoices' PDFs, or one of the tables. */
+export type ExportKind = "contracts" | "invoicePdfs" | ExportType;
 
 /**
  * The exports in the order the page lists them, with the files each one
@@ -10,6 +10,8 @@ export type ExportKind = "contracts" | ExportType;
  */
 export const EXPORT_ROWS = [
   { kind: "payments", formats: ["csv", "json"] },
+  { kind: "invoices", formats: ["csv", "json"] },
+  { kind: "invoicePdfs", formats: ["zip"] },
   { kind: "contracts", formats: ["zip"] },
   { kind: "reservations", formats: ["csv", "json"] },
   { kind: "customers", formats: ["csv", "json"] },

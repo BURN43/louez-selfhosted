@@ -329,11 +329,13 @@ export const DashboardNavigation = ({
   pathname,
   aiCredits = null,
   pendingRequestCount = 0,
+  showInvoices = false,
 }: {
   pathname: string;
   aiCredits?: NavigationAiCredits | null;
   /** Requests waiting on the owner, shown on Réservations. */
   pendingRequestCount?: number;
+  showInvoices?: boolean;
 }) => {
   const hiddenModules = useHiddenModules();
   return (
@@ -341,9 +343,11 @@ export const DashboardNavigation = ({
       <SidebarGroup>
         <SidebarGroupContent>
           <SidebarMenu>
-            {buildNavigationItems(aiCredits, pendingRequestCount, hiddenModules).map((item) => (
-              <DashboardNavItem key={item.href} item={item} pathname={pathname} />
-            ))}
+            {buildNavigationItems(aiCredits, pendingRequestCount, hiddenModules, showInvoices).map(
+              (item) => (
+                <DashboardNavItem key={item.href} item={item} pathname={pathname} />
+              ),
+            )}
           </SidebarMenu>
         </SidebarGroupContent>
       </SidebarGroup>

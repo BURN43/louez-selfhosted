@@ -1224,7 +1224,8 @@
       "visibilityAi": "Bądź widoczny dla AI",
       "analyticsAi": "Wizyty z AI",
       "visibilityPartners": "Partnerzy",
-      "menu": "Menu"
+      "menu": "Menu",
+      "invoices": "Faktury"
     },
     "menu": {
       "groups": {
@@ -2856,7 +2857,8 @@
           "compare": "Porównaj",
           "preparationSheetDetail": "Przedmioty, egzemplarze i dane klienta do wydruku",
           "editNotes": "Edytuj notatki wewnętrzne",
-          "inspectionPhotos": "{count, plural, one {# zdjęcie} few {# zdjęcia} many {# zdjęć} other {# zdjęcia}}"
+          "inspectionPhotos": "{count, plural, one {# zdjęcie} few {# zdjęcia} many {# zdjęć} other {# zdjęcia}}",
+          "germanInvoices": "Faktury ({count})"
         },
         "menu": {
           "markPickedUpNow": "Oznacz jako odebrany teraz",
@@ -3013,7 +3015,10 @@
         "downloadNamed": "Pobierz {number}",
         "types": {
           "invoice": "Faktura",
-          "credit_note": "Nota kredytowa"
+          "credit_note": "Nota kredytowa",
+          "cancellation": "Faktura anulująca",
+          "supplement": "Dopłata",
+          "correction": "Korekta faktury"
         },
         "transmission": {
           "not_applicable": "Nie przesłano",
@@ -3023,7 +3028,8 @@
           "rejected": "Odrzucono",
           "failed": "Przesyłanie nie powiodło się"
         },
-        "recheck": "Odśwież status przesyłki"
+        "recheck": "Odśwież status przesyłki",
+        "cancelled": "Anulowana"
       },
       "periodStart": "Początek",
       "periodEnd": "Koniec",
@@ -6090,7 +6096,8 @@
         "errors": {
           "statusRequired": "Wybierz co najmniej jeden status.",
           "noContracts": "Brak rezerwacji pasujących do tego okresu i statusów.",
-          "exportFailed": "Eksport nie powiódł się. Spróbuj ponownie."
+          "exportFailed": "Eksport nie powiódł się. Spróbuj ponownie.",
+          "noInvoices": "W tym okresie nie wystawiono faktur."
         },
         "customers": {
           "title": "Klienci",
@@ -6101,6 +6108,16 @@
           "scopeAll": "Wszyscy Twoi klienci",
           "scopePeriod": "Utworzeni w okresie",
           "onlyPeriod": "Tylko klienci utworzeni w okresie"
+        },
+        "invoices": {
+          "title": "Rejestr faktur",
+          "description": "Wystawione w okresie · numer, klient, stawka VAT, netto, VAT i brutto",
+          "button": "Eksportuj rejestr faktur"
+        },
+        "invoicePdfs": {
+          "title": "Faktury w PDF",
+          "description": "Wystawione w okresie · wszystkie faktury i anulowania",
+          "button": "Eksportuj faktury PDF"
         }
       },
       "embed": {
@@ -7173,7 +7190,11 @@
           "confirmFinal": "Trwale usuń moje konto",
           "deletedTitle": "Konto usunięte",
           "deletedDescription": "Twoje konto, sklepy i ich dane zostały usunięte. Tylko ewentualne dokumenty rozliczeniowe Louez pozostają odizolowane do końca ustawowego okresu przechowywania.",
-          "backHome": "Wróć na stronę główną"
+          "backHome": "Wróć na stronę główną",
+          "invoicesDescription": "Wystawiono faktury, które prawo niemieckie nakazuje przechowywać przez osiem lat (§ 14b UStG). Dlatego konta nie można jeszcze usunąć.",
+          "invoicesStore": "{name}: dokumenty do zachowania: {count}",
+          "invoicesExport": "Eksportuj faktury",
+          "invoicesThen": "Eksport możesz pobrać w każdej chwili, także do archiwum poza tym kontem. Okres zaczyna się z końcem roku wystawienia faktury. Potem konto można tu usunąć."
         },
         "signOut": "Wyloguj się",
         "signOutDescription": "Na tym urządzeniu",
@@ -8613,6 +8634,7 @@
       "menu": "Menu",
       "productsUnits": "Egzemplarze i etykiety",
       "settingsExtras": "Dodatki",
+      "invoices": "Faktury",
       "settingsPrinters": "Drukarki"
     },
     "notificationsCenter": {
@@ -9471,6 +9493,161 @@
       },
       "renew": "Nowy link",
       "retry": "Spróbuj ponownie"
+    },
+    "invoices": {
+      "title": "Faktury",
+      "description": "Wszystkie wystawione faktury i anulowania. Nowe faktury tworzysz w rezerwacji.",
+      "export": "Eksport",
+      "empty": {
+        "title": "Brak faktur",
+        "description": "Otwórz rezerwację i wybierz utworzenie faktury. Nic nie jest wysyłane automatycznie.",
+        "action": "Zobacz rezerwacje"
+      },
+      "columns": {
+        "number": "Faktura",
+        "date": "Data",
+        "customer": "Klient",
+        "reservation": "Rezerwacja",
+        "total": "Kwota",
+        "files": "Pliki"
+      },
+      "status": {
+        "cancelled": "Anulowana",
+        "cancellation": "Anulowanie",
+        "supplement": "Dopłata",
+        "correction": "Korekta"
+      },
+      "download": "Pobierz {number} jako {format}",
+      "missing": {
+        "title": "Brakuje danych do faktur",
+        "openCompany": "Otwórz dane firmy"
+      },
+      "problems": {
+        "testReservation": "Rezerwacje testowe nie otrzymują faktury.",
+        "alreadyInvoiced": "Ta rezerwacja ma już fakturę. Jeśli coś się nie zgadza, najpierw ją anuluj.",
+        "reservationNotBooked": "Rezerwacja nie jest jeszcze potwierdzona lub została anulowana.",
+        "nothingToInvoice": "Kwota najmu wynosi 0. Nie ma czego fakturować.",
+        "sellerMissing": "Dane firmy nie są jeszcze uzupełnione.",
+        "sellerName": "W danych firmy brakuje nazwy.",
+        "sellerAddress": "W danych firmy brakuje pełnego adresu.",
+        "sellerTaxNumber": "W danych firmy brakuje numeru podatkowego lub numeru VAT.",
+        "customerName": "Brakuje nazwy klienta.",
+        "customerAddress": "Brakuje pełnego adresu klienta.",
+        "foreignBusiness": "Klient jest firmą zagraniczną. Obowiązują inne zasady podatkowe: przygotuj tę fakturę z doradcą podatkowym.",
+        "taxRateMissing": "Co najmniej jedna pozycja nie ma stawki VAT.",
+        "amountsDiffer": "Suma pozycji nie zgadza się z kwotą rezerwacji. Otwórz rezerwację do edycji i zapisz ją ponownie.",
+        "invoiceMissing": "Ta rezerwacja nie ma jeszcze faktury. Najpierw utwórz fakturę, a potem dopłatę."
+      },
+      "issue": {
+        "title": "Utwórz fakturę",
+        "description": "Sprawdź dane. Wystawionej faktury nie można już zmienić, tylko anulować. Nic nie jest automatycznie wysyłane do klienta.",
+        "missing": "Nie można jeszcze utworzyć faktury:",
+        "customer": "Klient",
+        "period": "Okres usługi",
+        "net": "Netto",
+        "tax": "VAT",
+        "total": "Razem",
+        "paid": "Już zapłacono",
+        "due": "Do zapłaty",
+        "smallBusiness": "Bez VAT, jako mały przedsiębiorca według § 19 UStG.",
+        "otherCharges": "Szkody, dopłaty i zatrzymana kaucja nie są na tej fakturze. Użyj potem opcji „Dolicz”.",
+        "confirm": "Wystaw fakturę",
+        "success": "Faktura wystawiona",
+        "error": "Nie udało się wystawić faktury.",
+        "loadError": "Nie udało się wczytać danych faktury. Spróbuj ponownie.",
+        "openCustomer": "Otwórz klienta",
+        "openTaxes": "Otwórz podatki",
+        "compensation": "Bez VAT, jako odszkodowanie."
+      },
+      "cancel": {
+        "action": "Anuluj fakturę",
+        "actionNamed": "Anuluj {number}",
+        "title": "Anulować fakturę {number}?",
+        "description": "Zostanie wystawiona faktura anulująca z własnym numerem. Anuluje całą fakturę wraz z wcześniejszymi korektami. Faktura pozostaje zachowana, a potem możesz utworzyć nową. Żadna płatność nie jest zwracana.",
+        "confirm": "Wystaw anulowanie",
+        "success": "Wystawiono anulowanie {number}",
+        "error": "Nie udało się anulować faktury."
+      },
+      "numbering": {
+        "action": "Numery faktur",
+        "title": "Numery faktur",
+        "description": "Numery są kolejne i co roku zaczynają się od 1. Następny numer można tylko zwiększyć, na przykład jeśli wcześniej wystawiano już faktury.",
+        "invoices": "Faktury",
+        "cancellations": "Anulowania i korekty",
+        "prefix": "Prefiks",
+        "next": "Następny numer",
+        "preview": "Następny: {number}",
+        "saved": "Zapisano numery faktur",
+        "error": "Nie udało się zapisać numerów faktur.",
+        "invalid": "Prefiks ma od 1 do 8 liter lub cyfr, a numer mieści się między 1 a 999999.",
+        "prefixTaken": "Faktury i anulowania potrzebują dwóch różnych prefiksów, nieużytych wcześniej dla drugiego rodzaju.",
+        "numberTaken": "Ten numer jest już zajęty. Wybierz wyższy."
+      },
+      "preview": "Przejdź do podglądu",
+      "correct": {
+        "action": "Obniż kwotę",
+        "actionNamed": "Obniż kwotę faktury {number}",
+        "title": "Obniż fakturę {number}",
+        "description": "Wystawiasz korektę faktury. Sama faktura pozostaje bez zmian.",
+        "previewDescription": "Sprawdź dane. Wystawionej korekty nie można zmienić. Nic nie jest automatycznie wysyłane do klienta i żadne pieniądze nie są zwracane.",
+        "modeLabel": "Co chcesz obniżyć?",
+        "mode": {
+          "discount": "Rabat na całą fakturę",
+          "lines": "Poszczególne pozycje"
+        },
+        "amount": "Rabat (mniej niż {max})",
+        "lineAmount": "{name} (najwyżej {max})",
+        "reason": "Powód",
+        "reasonPlaceholder": "Na przykład: maszyna była zepsuta przez jeden dzień",
+        "reasonMissing": "Podaj powód. Będzie widoczny na korekcie.",
+        "amountMissing": "Wpisz prawidłową kwotę, na przykład 25,00.",
+        "tooHigh": "Kwota jest za wysoka. Aby usunąć całą fakturę, anuluj ją.",
+        "before": "Dotychczasowa kwota faktury",
+        "lowered": "Obniżka",
+        "taxIncluded": "W tym VAT",
+        "after": "Nowa kwota faktury",
+        "confirm": "Wystaw korektę",
+        "success": "Wystawiono korektę {number}",
+        "error": "Nie udało się wystawić korekty."
+      },
+      "supplement": {
+        "action": "Dolicz",
+        "title": "Utwórz dopłatę",
+        "description": "Na wszystko, co dochodzi po fakturze. Powstaje dodatkowa faktura z własnym numerem.",
+        "previewDescription": "Sprawdź dane. Wystawionej faktury nie można zmienić. Nic nie jest automatycznie wysyłane do klienta.",
+        "kindLabel": "Co chcesz doliczyć?",
+        "service": {
+          "title": "Dodatkowa usługa",
+          "description": "Opodatkowana jak najem, na przykład spóźniony zwrot, czyszczenie lub dodatkowe kilometry"
+        },
+        "damage": {
+          "title": "Szkoda lub utrata",
+          "description": "Bez VAT, jako odszkodowanie",
+          "hint": "Odszkodowanie często nie podlega VAT, ale nie zawsze. Jeśli świadczysz za nie usługę, VAT może być należny. W razie wątpliwości zapytaj doradcę podatkowego."
+        },
+        "newItems": "Nowe w rezerwacji, jeszcze nie zafakturowane",
+        "lineDescription": "Opis",
+        "quantity": "Ilość",
+        "unitPrice": "Cena jednostkowa",
+        "remove": "Usuń pozycję",
+        "services": {
+          "late": "Spóźniony zwrot",
+          "cleaning": "Czyszczenie",
+          "km": "Dodatkowe kilometry"
+        },
+        "addLine": "Dodaj pozycję",
+        "priceWithTax": "Wpisz ceny, które płaci klient, razem z podatkiem.",
+        "priceWithoutTax": "Do tych kwot nie dolicza się VAT.",
+        "useDeposit": "Rozlicz z kaucją (nadal zatrzymane: {amount})",
+        "incomplete": "Uzupełnij opis, ilość i cenę każdej pozycji.",
+        "success": "Wystawiono dopłatę {number}",
+        "error": "Nie udało się utworzyć dopłaty."
+      },
+      "deposit": {
+        "title": "Rozliczenie kaucji",
+        "open": "Do zwrotu pozostało: {amount}",
+        "settled": "W pełni rozliczona"
+      }
     }
   },
   "storefront": {
@@ -10586,7 +10763,10 @@
         "download": "Pobierz",
         "types": {
           "invoice": "Faktura",
-          "credit_note": "Nota kredytowa"
+          "credit_note": "Nota kredytowa",
+          "cancellation": "Faktura anulująca",
+          "supplement": "Dopłata",
+          "correction": "Korekta faktury"
         }
       },
       "paymentPaid": "Opłacone",

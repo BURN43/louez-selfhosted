@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 
 import { SettingsPageShell } from "@/components/dashboard/settings-page-shell";
+import { storeIssuesInvoices } from "@/lib/export/invoices";
 import { getCurrentStore } from "@/lib/store-context";
 import { ExportForm } from "./export-form";
 
@@ -16,11 +17,14 @@ export default async function ExportSettingsPage() {
     redirect("/onboarding");
   }
 
-  const t = await getTranslations("dashboard.settings");
+  const [t, hasInvoices] = await Promise.all([
+    getTranslations("dashboard.settings"),
+    storeIssuesInvoices(store.id, store.settings),
+  ]);
 
   return (
     <SettingsPageShell title={t("export.title")} description={t("export.description")}>
-      <ExportForm timezone={store.settings?.timezone} />
+      <ExportForm timezone={store.settings?.timezone} hasInvoices={hasInvoices} />
     </SettingsPageShell>
   );
 }

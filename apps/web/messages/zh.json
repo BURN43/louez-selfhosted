@@ -1224,7 +1224,8 @@
       "visibilityAi": "让 AI 找到你",
       "analyticsAi": "AI 访问",
       "visibilityPartners": "合作伙伴",
-      "menu": "菜单"
+      "menu": "菜单",
+      "invoices": "发票"
     },
     "menu": {
       "groups": {
@@ -2902,7 +2903,8 @@
           "compare": "对比",
           "preparationSheetDetail": "物品、单件和客户信息，供打印",
           "editNotes": "编辑内部备注",
-          "inspectionPhotos": "{count, plural, other {# 张照片}}"
+          "inspectionPhotos": "{count, plural, other {# 张照片}}",
+          "germanInvoices": "发票（{count}）"
         },
         "menu": {
           "markPickedUpNow": "立即标记为已取货",
@@ -3059,7 +3061,10 @@
         "downloadNamed": "下载{number}",
         "types": {
           "invoice": "发票",
-          "credit_note": "贷方票据"
+          "credit_note": "贷方票据",
+          "cancellation": "冲销发票",
+          "supplement": "补收费用",
+          "correction": "发票更正"
         },
         "transmission": {
           "not_applicable": "未传送",
@@ -3069,7 +3074,8 @@
           "rejected": "被拒绝",
           "failed": "传输失败"
         },
-        "recheck": "刷新传输状态"
+        "recheck": "刷新传输状态",
+        "cancelled": "已冲销"
       },
       "periodStart": "开始",
       "periodEnd": "结束",
@@ -6228,7 +6234,8 @@
         "errors": {
           "statusRequired": "至少选择一种状态。",
           "noContracts": "没有符合此日期范围和这些状态的预订。",
-          "exportFailed": "导出失败。请再试一次。"
+          "exportFailed": "导出失败。请再试一次。",
+          "noInvoices": "此期间未开具发票。"
         },
         "customers": {
           "title": "客户",
@@ -6239,6 +6246,16 @@
           "scopeAll": "您的所有客户",
           "scopePeriod": "在此期间创建",
           "onlyPeriod": "仅在此期间创建的客户"
+        },
+        "invoices": {
+          "title": "发票日记账",
+          "description": "期间内开具 · 编号、客户、税率、净额、增值税和总额",
+          "button": "导出发票日记账"
+        },
+        "invoicePdfs": {
+          "title": "发票 PDF",
+          "description": "期间内开具 · 所有发票和冲销发票",
+          "button": "导出发票 PDF"
         }
       },
       "embed": {
@@ -7311,7 +7328,11 @@
           "confirmFinal": "永久删除我的帐户",
           "deletedTitle": "帐户已删除",
           "deletedDescription": "您的帐户、商店及其数据已被删除。只有任何 Louez 计费记录在其法定保留期结束之前保持隔离。",
-          "backHome": "回到家"
+          "backHome": "回到家",
+          "invoicesDescription": "您开具的发票按德国法律须保存八年（§ 14b UStG）。因此您的账户目前无法删除。",
+          "invoicesStore": "{name}：{count} 份需保存的文件",
+          "invoicesExport": "导出发票",
+          "invoicesThen": "您可以随时下载导出文件，也可以将其存档在此账户之外。期限从开具发票当年年末开始计算。之后可在此处删除账户。"
         },
         "signOut": "退出",
         "signOutDescription": "在此设备上",
@@ -8613,6 +8634,7 @@
       "menu": "菜单",
       "productsUnits": "设备和标签",
       "settingsExtras": "附加项目",
+      "invoices": "发票",
       "settingsPrinters": "打印机"
     },
     "notificationsCenter": {
@@ -9471,6 +9493,161 @@
       },
       "renew": "新链接",
       "retry": "重试"
+    },
+    "invoices": {
+      "title": "发票",
+      "description": "所有已开具的发票和冲销发票。请在预订中创建新发票。",
+      "export": "导出",
+      "empty": {
+        "title": "暂无发票",
+        "description": "打开一个预订并选择创建发票。系统不会自动发送任何内容。",
+        "action": "查看预订"
+      },
+      "columns": {
+        "number": "发票",
+        "date": "日期",
+        "customer": "客户",
+        "reservation": "预订",
+        "total": "金额",
+        "files": "文件"
+      },
+      "status": {
+        "cancelled": "已冲销",
+        "cancellation": "冲销",
+        "supplement": "补收费用",
+        "correction": "更正"
+      },
+      "download": "下载 {number}（{format}）",
+      "missing": {
+        "title": "开具发票所需信息不完整",
+        "openCompany": "打开公司资料"
+      },
+      "problems": {
+        "testReservation": "测试预订不开具发票。",
+        "alreadyInvoiced": "该预订已有发票。如有错误，请先冲销。",
+        "reservationNotBooked": "预订尚未确认或已取消。",
+        "nothingToInvoice": "租金为 0，无需开具发票。",
+        "sellerMissing": "公司资料尚未填写。",
+        "sellerName": "公司资料中缺少公司名称。",
+        "sellerAddress": "公司资料中缺少完整地址。",
+        "sellerTaxNumber": "公司资料中缺少税号或增值税号。",
+        "customerName": "缺少客户姓名。",
+        "customerAddress": "缺少客户的完整地址。",
+        "foreignBusiness": "客户是国外企业，适用其他税务规则：请与您的税务顾问一起开具此发票。",
+        "taxRateMissing": "至少有一个项目未设置税率。",
+        "amountsDiffer": "各项目合计与预订总额不一致。请打开预订进行编辑并重新保存。",
+        "invoiceMissing": "此预订还没有发票。请先创建发票，再创建补收费用。"
+      },
+      "issue": {
+        "title": "创建发票",
+        "description": "请核对信息。发票一经开具便无法修改，只能冲销。系统不会自动发送给客户。",
+        "missing": "暂时无法创建发票：",
+        "customer": "客户",
+        "period": "服务期间",
+        "net": "净额",
+        "tax": "增值税",
+        "total": "总额",
+        "paid": "已付",
+        "due": "未付",
+        "smallBusiness": "根据 § 19 UStG 作为小规模经营者，不含增值税。",
+        "otherCharges": "损坏、补缴款项和扣留的押金不在此发票上。之后请使用“补收费用”。",
+        "confirm": "开具发票",
+        "success": "发票已开具",
+        "error": "无法开具发票。",
+        "loadError": "无法加载发票信息，请重试。",
+        "openCustomer": "打开客户",
+        "openTaxes": "打开税务设置",
+        "compensation": "作为损害赔偿，不含增值税。"
+      },
+      "cancel": {
+        "action": "冲销",
+        "actionNamed": "冲销 {number}",
+        "title": "要冲销发票 {number} 吗？",
+        "description": "系统将开具一张带有独立编号的冲销发票。它会取消整张发票，包括之前的更正。原发票会保留，之后您可以创建新发票。此操作不会退款。",
+        "confirm": "开具冲销发票",
+        "success": "已开具冲销发票 {number}",
+        "error": "无法冲销发票。"
+      },
+      "numbering": {
+        "action": "发票编号",
+        "title": "发票编号",
+        "description": "编号连续，每年从 1 重新开始。下一个编号只能调高，例如您之前已经开过发票。",
+        "invoices": "发票",
+        "cancellations": "冲销和更正",
+        "prefix": "前缀",
+        "next": "下一个编号",
+        "preview": "下一个：{number}",
+        "saved": "发票编号已保存",
+        "error": "无法保存发票编号。",
+        "invalid": "前缀为 1 至 8 个字母或数字，编号在 1 到 999999 之间。",
+        "prefixTaken": "发票和冲销发票需要两个不同的前缀，且未被另一类型使用过。",
+        "numberTaken": "该编号已被使用。请选择更大的编号。"
+      },
+      "preview": "继续预览",
+      "correct": {
+        "action": "减少金额",
+        "actionNamed": "减少发票 {number} 的金额",
+        "title": "减少发票 {number}",
+        "description": "您将开具一份发票更正，通常称为贷项通知单。发票本身保持不变。",
+        "previewDescription": "请检查内容。已开具的更正无法再修改。不会自动向客户发送任何内容，也不会退款。",
+        "modeLabel": "您想减少什么？",
+        "mode": {
+          "discount": "整张发票折扣",
+          "lines": "单个项目"
+        },
+        "amount": "折扣（低于 {max}）",
+        "lineAmount": "{name}（最多 {max}）",
+        "reason": "原因",
+        "reasonPlaceholder": "例如：设备故障一天",
+        "reasonMissing": "请填写原因。它会显示在更正上。",
+        "amountMissing": "请输入有效金额，例如 25.00。",
+        "tooHigh": "金额过高。如需取消整张发票，请改为冲销。",
+        "before": "当前发票金额",
+        "lowered": "减少金额",
+        "taxIncluded": "其中增值税",
+        "after": "新发票金额",
+        "confirm": "开具更正",
+        "success": "已开具发票更正 {number}",
+        "error": "无法开具更正。"
+      },
+      "supplement": {
+        "action": "补收费用",
+        "title": "创建补收费用",
+        "description": "用于发票之后新增的一切费用。系统将创建一张带有独立编号的附加发票。",
+        "previewDescription": "请检查内容。已开具的发票无法再修改。不会自动向客户发送任何内容。",
+        "kindLabel": "您想收取什么费用？",
+        "service": {
+          "title": "附加服务",
+          "description": "与租金同样计税，例如逾期归还、清洁或超出公里数"
+        },
+        "damage": {
+          "title": "损坏或丢失",
+          "description": "作为损害赔偿，不含增值税",
+          "hint": "损害赔偿通常不在增值税范围内，但并非总是如此。如果您为此提供服务，可能需要缴纳增值税。如有疑问，请咨询您的税务顾问。"
+        },
+        "newItems": "预订中新增，尚未开票",
+        "lineDescription": "说明",
+        "quantity": "数量",
+        "unitPrice": "单价",
+        "remove": "删除项目",
+        "services": {
+          "late": "逾期归还",
+          "cleaning": "清洁",
+          "km": "超出公里数"
+        },
+        "addLine": "添加项目",
+        "priceWithTax": "请输入客户支付的含税价格。",
+        "priceWithoutTax": "这些金额不加收增值税。",
+        "useDeposit": "从押金中抵扣（仍持有：{amount}）",
+        "incomplete": "请填写每个项目的说明、数量和价格。",
+        "success": "已开具补收费用 {number}",
+        "error": "无法创建补收费用。"
+      },
+      "deposit": {
+        "title": "押金结算单",
+        "open": "仍需退还：{amount}",
+        "settled": "已全部结清"
+      }
     }
   },
   "storefront": {
@@ -10586,7 +10763,10 @@
         "download": "下载",
         "types": {
           "invoice": "发票",
-          "credit_note": "贷方票据"
+          "credit_note": "贷方票据",
+          "cancellation": "冲销发票",
+          "supplement": "补收费用",
+          "correction": "发票更正"
         }
       },
       "paymentPaid": "已付款",

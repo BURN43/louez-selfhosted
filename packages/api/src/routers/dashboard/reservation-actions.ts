@@ -1,6 +1,18 @@
 import {
+  cancelInvoiceInput,
+  cancelInvoiceOutput,
+  correctInvoiceInput,
   generateReservationInvoiceInput,
   generateReservationInvoiceOutput,
+  getInvoiceCorrectionDraftInput,
+  getInvoiceCorrectionDraftOutput,
+  getInvoiceDraftInput,
+  getInvoiceDraftOutput,
+  getInvoiceSupplementDraftInput,
+  getInvoiceSupplementDraftOutput,
+  invoiceSupplementInput,
+  issuedInvoiceOutput,
+  previewInvoiceCorrectionOutput,
   recheckInvoiceTransmissionInput,
   recheckInvoiceTransmissionOutput,
 } from "../../contracts/invoices";
@@ -117,6 +129,98 @@ export const generateInvoice = sessionStoreProcedure("reservations.generateInvoi
     requirePort(context.ports.invoices).generateForReservation({
       storeId: context.actor.storeId,
       reservationId: input.reservationId,
+    }),
+  );
+
+export const getInvoiceDraft = sessionStoreProcedure("reservations.getInvoiceDraft", READ)
+  .input(getInvoiceDraftInput)
+  .output(getInvoiceDraftOutput)
+  .handler(({ context, input }) =>
+    requirePort(context.ports.invoices).getDraft({
+      storeId: context.actor.storeId,
+      reservationId: input.reservationId,
+    }),
+  );
+
+export const cancelInvoice = sessionStoreProcedure("reservations.cancelInvoice", WRITE)
+  .input(cancelInvoiceInput)
+  .output(cancelInvoiceOutput)
+  .handler(({ context, input }) =>
+    requirePort(context.ports.invoices).cancel({
+      storeId: context.actor.storeId,
+      invoiceId: input.invoiceId,
+    }),
+  );
+
+export const getInvoiceCorrectionDraft = sessionStoreProcedure(
+  "reservations.getInvoiceCorrectionDraft",
+  READ,
+)
+  .input(getInvoiceCorrectionDraftInput)
+  .output(getInvoiceCorrectionDraftOutput)
+  .handler(({ context, input }) =>
+    requirePort(context.ports.invoices).getCorrectionDraft({
+      ...input,
+      storeId: context.actor.storeId,
+    }),
+  );
+
+export const previewInvoiceCorrection = sessionStoreProcedure(
+  "reservations.previewInvoiceCorrection",
+  READ,
+)
+  .input(correctInvoiceInput)
+  .output(previewInvoiceCorrectionOutput)
+  .handler(({ context, input }) =>
+    requirePort(context.ports.invoices).previewCorrection({
+      ...input,
+      storeId: context.actor.storeId,
+    }),
+  );
+
+export const correctInvoice = sessionStoreProcedure("reservations.correctInvoice", WRITE)
+  .input(correctInvoiceInput)
+  .output(issuedInvoiceOutput)
+  .handler(({ context, input }) =>
+    requirePort(context.ports.invoices).correct({ ...input, storeId: context.actor.storeId }),
+  );
+
+export const getInvoiceSupplementDraft = sessionStoreProcedure(
+  "reservations.getInvoiceSupplementDraft",
+  READ,
+)
+  .input(getInvoiceSupplementDraftInput)
+  .output(getInvoiceSupplementDraftOutput)
+  .handler(({ context, input }) =>
+    requirePort(context.ports.invoices).getSupplementDraft({
+      ...input,
+      storeId: context.actor.storeId,
+    }),
+  );
+
+export const previewInvoiceSupplement = sessionStoreProcedure(
+  "reservations.previewInvoiceSupplement",
+  READ,
+)
+  .input(invoiceSupplementInput)
+  .output(getInvoiceDraftOutput)
+  .handler(({ context, input }) =>
+    requirePort(context.ports.invoices).previewSupplement({
+      ...input,
+      storeId: context.actor.storeId,
+    }),
+  );
+
+export const issueInvoiceSupplement = sessionStoreProcedure(
+  "reservations.issueInvoiceSupplement",
+  WRITE,
+)
+  .input(invoiceSupplementInput)
+  .output(issuedInvoiceOutput)
+  .handler(({ context, input }) =>
+    requirePort(context.ports.invoices).issueSupplement({
+      ...input,
+      storeId: context.actor.storeId,
     }),
   );
 

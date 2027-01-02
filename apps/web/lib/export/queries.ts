@@ -5,12 +5,15 @@ import {
   products,
   categories,
   customers,
+  invoicePayments,
+  invoices,
   effectiveProductQuantitySql,
   excludeTestReservations,
 } from "@louez/db";
 import { paymentRowStatus, resolveReservationBilling } from "@louez/utils";
-import { eq, and, between, asc, desc } from "drizzle-orm";
+import { eq, and, between, asc, desc, sql } from "drizzle-orm";
 import { queryCustomersExport } from "./customers";
+import { queryInvoiceJournal } from "./invoices";
 import type { ExportParams } from "./types";
 
 // ---------------------------------------------------------------------------
@@ -46,6 +49,7 @@ const PAYMENT_HEADERS = [
   "Notes",
   "Cancelled At",
   "Cancellation Reason",
+  "Invoice #",
 ];
 
 async function queryPaymentsData(storeId: string, params: ExportParams) {
@@ -67,6 +71,12 @@ async function queryPaymentsData(storeId: string, params: ExportParams) {
       notes: payments.notes,
       cancelledAt: payments.cancelledAt,
       cancellationReason: payments.cancellationReason,
+      invoiceNumbers: sql<string | null>`(
+        select group_concat(${invoices.number} order by ${invoices.createdAt} separator ' ')
+        from ${invoicePayments}
+        join ${invoices} on ${invoices.id} = ${invoicePayments.invoiceId}
+        where ${invoicePayments.paymentId} = ${payments.id}
+      )`,
     })
     .from(payments)
     .innerJoin(reservations, eq(payments.reservationId, reservations.id))
@@ -107,6 +117,7 @@ function paymentsToRows(data: Awaited<ReturnType<typeof queryPaymentsData>>): st
     str(row.notes),
     formatIsoDate(row.cancelledAt),
     str(row.cancellationReason),
+    str(row.invoiceNumbers),
   ]);
 }
 
@@ -265,6 +276,80 @@ function productsToRows(data: Awaited<ReturnType<typeof queryProductsData>>): st
 }
 
 // ---------------------------------------------------------------------------
+// Invoices
+// ---------------------------------------------------------------------------
+
+const INVOICE_HEADERS = {
+  en: [
+    "Invoice #",
+    "Type",
+    "Issue Date",
+    "Corrects Invoice #",
+    "Customer",
+    "Reservation #",
+    "Service From",
+    "Service To",
+    "VAT Rate %",
+    "Net",
+    "VAT",
+    "Gross",
+    "Currency",
+  ],
+  de: [
+    "Rechnungsnummer",
+    "Art",
+    "Rechnungsdatum",
+    "Storno/Korrektur zu",
+    "Kunde",
+    "Buchung",
+    "Leistung von",
+    "Leistung bis",
+    "USt-Satz %",
+    "Netto",
+    "USt",
+    "Brutto",
+    "Währung",
+  ],
+};
+const INVOICE_TYPES = {
+  en: {
+    invoice: "Invoice",
+    credit_note: "Credit note",
+    supplement: "Later charge",
+    correction: "Correction",
+    cancellation: "Cancellation",
+  },
+  de: {
+    invoice: "Rechnung",
+    credit_note: "Gutschrift",
+    supplement: "Nachberechnung",
+    correction: "Rechnungskorrektur",
+    cancellation: "Stornorechnung",
+  },
+};
+
+function invoicesToRows(
+  data: Awaited<ReturnType<typeof queryInvoiceJournal>>,
+  language: "de" | "en",
+): string[][] {
+  return data.map((row) => [
+    row.number,
+    INVOICE_TYPES[language][row.document],
+    row.issueDate,
+    row.correctsNumber,
+    row.customer,
+    row.reservationNumber,
+    row.serviceStart,
+    row.serviceEnd,
+    row.taxRate,
+    row.net,
+    row.tax,
+    row.gross,
+    row.currency,
+  ]);
+}
+
+// ---------------------------------------------------------------------------
 // Public API
 // ---------------------------------------------------------------------------
 
@@ -287,6 +372,15 @@ export async function queryExportData(storeId: string, params: ExportParams): Pr
     case "products": {
       const data = await queryProductsData(storeId);
       return { headers: PRODUCT_HEADERS, rows: productsToRows(data), json: data };
+    }
+    case "invoices": {
+      const data = params.days ? await queryInvoiceJournal(storeId, params.days) : [];
+      const language = params.german ? "de" : "en";
+      return {
+        headers: INVOICE_HEADERS[language],
+        rows: invoicesToRows(data, language),
+        json: data,
+      };
     }
     case "customers":
       return queryCustomersExport(storeId, params);

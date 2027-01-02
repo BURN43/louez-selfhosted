@@ -12,7 +12,7 @@ const invoiceRouteParamsSchema = z.object({
 });
 
 export async function GET(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ id: string; invoiceId: string }> },
 ) {
   const parsed = invoiceRouteParamsSchema.safeParse(await params);
@@ -25,6 +25,7 @@ export async function GET(
     .select({
       fileName: documents.fileName,
       fileUrl: documents.fileUrl,
+      snapshot: invoices.en16931Snapshot,
     })
     .from(invoices)
     .innerJoin(documents, eq(documents.id, invoices.documentId))
@@ -37,5 +38,19 @@ export async function GET(
     )
     .limit(1);
   if (!invoice) return new Response("Invoice not found", { status: 404 });
+
+  // The electronic invoice alone; a German PDF carries the same XML inside.
+  if (new URL(request.url).searchParams.get("format") === "xml") {
+    const { xml } = invoice.snapshot;
+    if (typeof xml !== "string") return new Response("Invoice XML not found", { status: 404 });
+    const fileName = invoice.fileName.replace(/\.pdf$/, ".xml").replace(/[^a-zA-Z0-9._-]/g, "-");
+    return new Response(xml, {
+      headers: {
+        "Cache-Control": "private, no-store",
+        "Content-Disposition": `attachment; filename="${fileName}"`,
+        "Content-Type": "application/xml; charset=utf-8",
+      },
+    });
+  }
   return buildPdfResponse(invoice.fileUrl, invoice.fileName);
 }

@@ -114,6 +114,8 @@ export const createDemoReservationDetail = (
           id: `demo-invoice-${index}`,
           number: `FAC-${date.getFullYear()}-${String(1042 + index)}`,
           type: "invoice",
+          kind: "initial",
+          precedingInvoiceId: null,
           issueDate: date.toISOString().slice(0, 10),
           totalInclTax: items.subtotalAmount,
           currency: "EUR",

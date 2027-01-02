@@ -1,4 +1,5 @@
 import type { Locale } from "@/i18n/config";
+import de from "@/messages/invoices/de.json";
 import fr from "@/messages/invoices/fr.json";
 import en from "@/messages/invoices/en.json";
 import zh from "@/messages/invoices/zh.json";
@@ -49,7 +50,7 @@ const messages = {
   it: en,
   nl: en,
   pt: en,
-  de: en,
+  de,
   es: en,
   pl: en,
   zh,

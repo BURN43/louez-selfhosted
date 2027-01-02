@@ -1224,7 +1224,8 @@
       "visibilityAi": "Be found by AI",
       "analyticsAi": "AI visits",
       "visibilityPartners": "Partners",
-      "menu": "Menu"
+      "menu": "Menu",
+      "invoices": "Invoices"
     },
     "menu": {
       "groups": {
@@ -2902,7 +2903,8 @@
           "compare": "Compare",
           "preparationSheetDetail": "Items, their numbers and the customer's details, to print",
           "editNotes": "Edit internal notes",
-          "inspectionPhotos": "{count, plural, one {# photo} other {# photos}}"
+          "inspectionPhotos": "{count, plural, one {# photo} other {# photos}}",
+          "germanInvoices": "Invoices ({count})"
         },
         "menu": {
           "markPickedUpNow": "Mark picked up now",
@@ -3065,7 +3067,10 @@
         "downloadNamed": "Download {number}",
         "types": {
           "invoice": "Invoice",
-          "credit_note": "Credit note"
+          "credit_note": "Credit note",
+          "cancellation": "Cancellation invoice",
+          "supplement": "Later charge",
+          "correction": "Invoice correction"
         },
         "transmission": {
           "not_applicable": "Not transmitted",
@@ -3075,7 +3080,8 @@
           "rejected": "Rejected",
           "failed": "Transmission failed"
         },
-        "recheck": "Refresh transmission status"
+        "recheck": "Refresh transmission status",
+        "cancelled": "Cancelled"
       },
       "periodStart": "Start",
       "periodEnd": "End",
@@ -6229,7 +6235,8 @@
         "errors": {
           "statusRequired": "Select at least one status.",
           "noContracts": "No reservations match this date range and these statuses.",
-          "exportFailed": "Export failed. Please try again."
+          "exportFailed": "Export failed. Please try again.",
+          "noInvoices": "No invoices were issued in this period."
         },
         "customers": {
           "title": "Customers",
@@ -6240,6 +6247,16 @@
           "scopeAll": "All your customers",
           "scopePeriod": "Created over the period",
           "onlyPeriod": "Only customers created over the period"
+        },
+        "invoices": {
+          "title": "Invoice journal",
+          "description": "Issued in the period · number, customer, VAT rate, net, VAT and gross",
+          "button": "Export invoice journal"
+        },
+        "invoicePdfs": {
+          "title": "Invoices as PDF",
+          "description": "Issued in the period · every invoice and cancellation",
+          "button": "Export invoice PDFs"
         }
       },
       "embed": {
@@ -7312,7 +7329,11 @@
           "confirmFinal": "Permanently delete my account",
           "deletedTitle": "Account deleted",
           "deletedDescription": "Your account, stores, and their data have been deleted. Only any Louez billing records remain isolated until their statutory retention period ends.",
-          "backHome": "Back to home"
+          "backHome": "Back to home",
+          "invoicesDescription": "You have issued invoices that German law requires you to keep for eight years (§ 14b UStG). Your account can't be deleted yet.",
+          "invoicesStore": "{name}: {count} documents to keep",
+          "invoicesExport": "Export invoices",
+          "invoicesThen": "You can download the export at any time, also to archive it outside this account. The period starts at the end of the year an invoice was issued in. After that, you can delete your account here."
         },
         "signOut": "Sign out",
         "signOutDescription": "On this device",
@@ -8613,6 +8634,7 @@
       "menu": "Menu",
       "productsUnits": "Units and labels",
       "settingsExtras": "Extras",
+      "invoices": "Invoices",
       "settingsPrinters": "Printers"
     },
     "notificationsCenter": {
@@ -9471,6 +9493,161 @@
       },
       "renew": "New link",
       "retry": "Try again"
+    },
+    "invoices": {
+      "title": "Invoices",
+      "description": "Every invoice and cancellation issued. Create new invoices from the reservation.",
+      "export": "Export",
+      "empty": {
+        "title": "No invoices yet",
+        "description": "Open a reservation and choose “Generate invoice”. Nothing is sent automatically.",
+        "action": "View reservations"
+      },
+      "columns": {
+        "number": "Invoice",
+        "date": "Date",
+        "customer": "Customer",
+        "reservation": "Reservation",
+        "total": "Amount",
+        "files": "Files"
+      },
+      "status": {
+        "cancelled": "Cancelled",
+        "cancellation": "Cancellation",
+        "supplement": "Later charge",
+        "correction": "Correction"
+      },
+      "download": "Download {number} as {format}",
+      "missing": {
+        "title": "Some details are missing for invoices",
+        "openCompany": "Open company details"
+      },
+      "problems": {
+        "testReservation": "Test reservations get no invoice.",
+        "alreadyInvoiced": "This reservation already has an invoice. Cancel it first if something is wrong.",
+        "reservationNotBooked": "The reservation is not confirmed yet, or was cancelled.",
+        "nothingToInvoice": "The rental amount is 0. There is nothing to invoice.",
+        "sellerMissing": "The company details are not filled in yet.",
+        "sellerName": "The company name is missing from the company details.",
+        "sellerAddress": "The full address is missing from the company details.",
+        "sellerTaxNumber": "The tax number or VAT number is missing from the company details.",
+        "customerName": "The customer's name is missing.",
+        "customerAddress": "The customer's full address is missing.",
+        "foreignBusiness": "The customer is a company abroad. Other tax rules apply: please prepare this invoice with your tax advisor.",
+        "taxRateMissing": "At least one item has no tax rate.",
+        "amountsDiffer": "The items do not add up to the reservation's total. Open the reservation for editing and save it again.",
+        "invoiceMissing": "This booking has no invoice yet. Create the invoice first, then the later charge."
+      },
+      "issue": {
+        "title": "Create invoice",
+        "description": "Check the details. An issued invoice can no longer be changed, only cancelled. Nothing is sent to the customer automatically.",
+        "missing": "The invoice cannot be created yet:",
+        "customer": "Customer",
+        "period": "Service period",
+        "net": "Net",
+        "tax": "VAT",
+        "total": "Total",
+        "paid": "Already paid",
+        "due": "Still due",
+        "smallBusiness": "Without VAT, as a small business under § 19 UStG.",
+        "otherCharges": "Damage, later payments and a deposit you keep are not on this invoice. Use “Charge more” for them afterwards.",
+        "confirm": "Issue invoice",
+        "success": "Invoice issued",
+        "error": "The invoice could not be issued.",
+        "loadError": "The invoice details could not be loaded. Please try again.",
+        "openCustomer": "Open customer",
+        "openTaxes": "Open taxes",
+        "compensation": "Without VAT, as compensation for damage."
+      },
+      "cancel": {
+        "action": "Cancel invoice",
+        "actionNamed": "Cancel {number}",
+        "title": "Cancel invoice {number}?",
+        "description": "A cancellation invoice with its own number is issued. It undoes the whole invoice, earlier corrections included. The invoice itself is kept, and you can then create a new one. No payment is refunded.",
+        "confirm": "Issue cancellation",
+        "success": "Cancellation {number} issued",
+        "error": "The invoice could not be cancelled."
+      },
+      "numbering": {
+        "action": "Invoice numbers",
+        "title": "Invoice numbers",
+        "description": "Numbers run on and start again at 1 each year. Only raise the next number, for example if you already wrote invoices before.",
+        "invoices": "Invoices",
+        "cancellations": "Cancellations and corrections",
+        "prefix": "Prefix",
+        "next": "Next number",
+        "preview": "Next: {number}",
+        "saved": "Invoice numbers saved",
+        "error": "The invoice numbers could not be saved.",
+        "invalid": "The prefix has 1 to 8 letters or digits, and the number is between 1 and 999999.",
+        "prefixTaken": "Invoices and cancellations need two different prefixes, neither already used for the other kind.",
+        "numberTaken": "This number is already taken. Choose a higher one."
+      },
+      "preview": "Continue to preview",
+      "correct": {
+        "action": "Lower amount",
+        "actionNamed": "Lower the amount of invoice {number}",
+        "title": "Lower invoice {number}",
+        "description": "You issue an invoice correction, often called a credit note. The invoice itself stays unchanged.",
+        "previewDescription": "Check the details. A correction can't be changed once issued. Nothing is sent to the customer automatically, and no money is refunded.",
+        "modeLabel": "What do you want to lower?",
+        "mode": {
+          "discount": "Discount on the whole invoice",
+          "lines": "Individual lines"
+        },
+        "amount": "Discount (less than {max})",
+        "lineAmount": "{name} (at most {max})",
+        "reason": "Reason",
+        "reasonPlaceholder": "For example: machine was broken for a day",
+        "reasonMissing": "Enter a reason. It is stated on the correction.",
+        "amountMissing": "Enter a valid amount, for example 25.00.",
+        "tooHigh": "The amount is too high. To drop the invoice entirely, cancel it instead.",
+        "before": "Invoice amount so far",
+        "lowered": "Reduction",
+        "taxIncluded": "VAT included",
+        "after": "New invoice amount",
+        "confirm": "Issue correction",
+        "success": "Invoice correction {number} issued",
+        "error": "The correction could not be issued."
+      },
+      "supplement": {
+        "action": "Charge more",
+        "title": "Create a later charge",
+        "description": "For anything that comes up after the invoice. It becomes an additional invoice with its own number.",
+        "previewDescription": "Check the details. An issued invoice can't be changed. Nothing is sent to the customer automatically.",
+        "kindLabel": "What do you want to charge for?",
+        "service": {
+          "title": "Additional service",
+          "description": "Taxed like the rental, for example a late return, cleaning or extra kilometres"
+        },
+        "damage": {
+          "title": "Damage or loss",
+          "description": "Without VAT, as compensation",
+          "hint": "Compensation for damage is often outside the scope of VAT, but not always. If you provide a service for it, VAT may be due. If in doubt, ask your tax adviser."
+        },
+        "newItems": "New in the booking, not invoiced yet",
+        "lineDescription": "Description",
+        "quantity": "Quantity",
+        "unitPrice": "Unit price",
+        "remove": "Remove line",
+        "services": {
+          "late": "Late return",
+          "cleaning": "Cleaning",
+          "km": "Extra kilometres"
+        },
+        "addLine": "Add line",
+        "priceWithTax": "Enter the prices the customer pays, taxes included.",
+        "priceWithoutTax": "No VAT is added to these amounts.",
+        "useDeposit": "Take it from the deposit (still held: {amount})",
+        "incomplete": "Fill in the description, quantity and price of every line.",
+        "success": "Later charge {number} issued",
+        "error": "The later charge could not be created."
+      },
+      "deposit": {
+        "title": "Deposit statement",
+        "open": "Still to return: {amount}",
+        "settled": "Fully settled"
+      }
     }
   },
   "storefront": {
@@ -10586,7 +10763,10 @@
         "download": "Download",
         "types": {
           "invoice": "Invoice",
-          "credit_note": "Credit note"
+          "credit_note": "Credit note",
+          "cancellation": "Cancellation invoice",
+          "supplement": "Later charge",
+          "correction": "Invoice correction"
         }
       },
       "paymentPaid": "Paid",

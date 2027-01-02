@@ -13,6 +13,7 @@ export async function claimInvoiceNumber(
   storeId: string,
   series: InvoiceSeries,
   year: number,
+  format: (sequence: number) => string = (sequence) => formatInvoiceNumber(series, year, sequence),
 ): Promise<string> {
   await tx
     .insert(invoiceSequences)
@@ -46,5 +47,5 @@ export async function claimInvoiceNumber(
     throw new Error("Invoice sequence could not be read after atomic claim");
   }
 
-  return formatInvoiceNumber(series, year, sequence.nextNumber - 1);
+  return format(sequence.nextNumber - 1);
 }

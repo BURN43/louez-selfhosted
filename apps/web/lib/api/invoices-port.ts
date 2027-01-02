@@ -9,9 +9,23 @@ import {
   payments,
   reservations,
   storeLegalProfiles,
+  stores,
 } from "@louez/db";
 
 import { log } from "@/lib/evlog";
+import { getGermanNumbering, updateGermanNumbering } from "@/lib/invoicing/german-numbering";
+import {
+  cancelGermanInvoice,
+  correctGermanInvoice,
+  getGermanCorrectionDraft,
+  getGermanInvoiceDraft,
+  getGermanSupplementDraft,
+  issueGermanInvoice,
+  issueGermanSupplement,
+  previewGermanCorrection,
+  previewGermanSupplement,
+} from "@/lib/invoicing/german-service";
+import { isGermanStore } from "@/lib/invoicing/german-store";
 import { tryGenerateInvoiceForPayment } from "@/lib/invoicing/service";
 import { pollSuperPdpInvoiceEvents } from "@/lib/invoicing/superpdp-events";
 import { tryTransmitInvoiceNow } from "@/lib/invoicing/superpdp-transmission";
@@ -19,6 +33,16 @@ import { tryTransmitInvoiceNow } from "@/lib/invoicing/superpdp-transmission";
 /** The invoices the store issues, for the dashboard's procedures (`ApiPorts.invoices`). */
 export const invoicesPort: InvoicesPort = {
   generateForReservation: async ({ storeId, reservationId }) => {
+    const [store] = await db
+      .select({ settings: stores.settings })
+      .from(stores)
+      .where(eq(stores.id, storeId))
+      .limit(1);
+    if (await isGermanStore(storeId, store?.settings ?? null)) {
+      await issueGermanInvoice(storeId, reservationId);
+      return { generatedCount: 1 };
+    }
+
     const [reservation] = await db
       .select({ id: reservations.id })
       .from(reservations)
@@ -60,6 +84,38 @@ export const invoicesPort: InvoicesPort = {
     }
     return { generatedCount };
   },
+
+  getDraft: ({ storeId, reservationId }) => getGermanInvoiceDraft(storeId, reservationId),
+
+  cancel: async ({ storeId, invoiceId }) => {
+    const { number } = await cancelGermanInvoice(storeId, invoiceId);
+    return { number };
+  },
+
+  getCorrectionDraft: ({ storeId, invoiceId }) => getGermanCorrectionDraft(storeId, invoiceId),
+
+  previewCorrection: ({ storeId, invoiceId, reason, change }) =>
+    previewGermanCorrection(storeId, invoiceId, { reason, ...change }),
+
+  correct: async ({ storeId, invoiceId, reason, change }) => {
+    const { number } = await correctGermanInvoice(storeId, invoiceId, { reason, ...change });
+    return { number };
+  },
+
+  getSupplementDraft: ({ storeId, reservationId }) =>
+    getGermanSupplementDraft(storeId, reservationId),
+
+  previewSupplement: ({ storeId, reservationId, ...input }) =>
+    previewGermanSupplement(storeId, reservationId, input),
+
+  issueSupplement: async ({ storeId, reservationId, ...input }) => {
+    const { number } = await issueGermanSupplement(storeId, reservationId, input);
+    return { number };
+  },
+
+  getNumbering: ({ storeId }) => getGermanNumbering(storeId),
+
+  updateNumbering: updateGermanNumbering,
 
   recheckTransmission: async ({ storeId, invoiceId }) => {
     const own = and(eq(invoices.id, invoiceId), eq(invoices.storeId, storeId));

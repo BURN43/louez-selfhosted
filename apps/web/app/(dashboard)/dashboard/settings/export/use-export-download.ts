@@ -42,23 +42,29 @@ export const useExportDownload = () => {
         for (const status of contractExportStatuses) {
           if (statuses.has(status)) params.append("status", status);
         }
-      } else {
+      } else if (kind !== "invoicePdfs") {
         params.set("type", kind);
         params.set("format", format);
         if (kind === "customers" && includeSensitive) params.set("includeSensitive", "true");
       }
 
-      const url = kind === "contracts" ? "/api/export/contracts" : "/api/export";
+      const url =
+        kind === "contracts"
+          ? "/api/export/contracts"
+          : kind === "invoicePdfs"
+            ? "/api/export/invoices"
+            : "/api/export";
       const response = await fetch(`${url}?${params.toString()}`);
       if (kind === "contracts" && response.status === 404) {
         toastManager.add({ title: t("errors.noContracts"), type: "info" });
         return;
       }
+      if (kind === "invoicePdfs" && response.status === 404) {
+        toastManager.add({ title: t("errors.noInvoices"), type: "info" });
+        return;
+      }
       if (!response.ok) throw new Error(response.statusText);
-      await triggerExportDownload(
-        response,
-        kind === "contracts" ? "contracts.zip" : `export.${format}`,
-      );
+      await triggerExportDownload(response, format === "zip" ? `${kind}.zip` : `export.${format}`);
     },
     onError: () => {
       toastManager.add({ title: t("errors.exportFailed"), type: "error" });

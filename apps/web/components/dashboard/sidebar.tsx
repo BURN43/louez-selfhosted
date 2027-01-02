@@ -96,6 +96,8 @@ export interface DashboardSidebarProps {
   isFromReeent: boolean;
   /** The card gate pauses new reservations and the viewer can open the billing page. */
   reservationsPaused: boolean;
+  /** A German store lists the invoices it issues. */
+  showInvoices?: boolean;
   /** The setup list, shown in compact form while the store is new and a step is left. */
   setup: {
     counts: SetupProgressCounts;
@@ -417,6 +419,7 @@ export const DashboardSidebar = ({
   marketplaceListingUrl,
   isFromReeent,
   reservationsPaused,
+  showInvoices,
   setup,
 }: DashboardSidebarProps) => {
   const tNavigation = useTranslations("dashboard.navigation");
@@ -454,6 +457,7 @@ export const DashboardSidebar = ({
           pathname={pathname}
           aiCredits={liveAiCredits}
           pendingRequestCount={pendingCount}
+          showInvoices={showInvoices}
         />
         {/* Same side inset as the nav rows: the setup block, the store card and
             the active tab line up on one width. */}

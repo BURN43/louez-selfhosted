@@ -79,6 +79,7 @@ export async function purgeExpiredDemoStores(
         userId,
         repository: accountDeletionRepository,
         externalServices: demoExternalServices,
+        ignoreRetainedInvoices: true,
       });
       if (result.status === "deleted") deleted += 1;
       else failed += 1;

@@ -11,7 +11,7 @@ import {
   storeLegalProfiles,
 } from "@louez/db";
 import { isStripeRefundRow, resolveReservationBilling } from "@louez/utils";
-import { and, eq, sql } from "drizzle-orm";
+import { and, eq, ne, sql } from "drizzle-orm";
 import { nanoid } from "nanoid";
 
 import { log } from "@/lib/evlog";
@@ -64,7 +64,11 @@ export async function isStoreInvoiceGenerationEnabled(storeId: string): Promise<
     .select({ storeId: storeLegalProfiles.storeId })
     .from(storeLegalProfiles)
     .where(
-      and(eq(storeLegalProfiles.storeId, storeId), eq(storeLegalProfiles.invoicingEnabled, true)),
+      and(
+        eq(storeLegalProfiles.storeId, storeId),
+        eq(storeLegalProfiles.invoicingEnabled, true),
+        ne(storeLegalProfiles.country, "DE"),
+      ),
     )
     .limit(1);
   return Boolean(profile) && (await isElectronicInvoicingEnabled(storeId));

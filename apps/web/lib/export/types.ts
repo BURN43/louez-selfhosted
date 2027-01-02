@@ -5,7 +5,7 @@ import {
   isValidExportDateRange,
 } from './date-range'
 
-export const exportTypes = ['payments', 'reservations', 'products', 'customers'] as const
+export const exportTypes = ['payments', 'reservations', 'products', 'customers', 'invoices'] as const
 export type ExportType = (typeof exportTypes)[number]
 
 export const exportFormats = ['csv', 'json'] as const
@@ -52,8 +52,18 @@ export type ExportParams = Omit<
 > & {
   startDate?: Date
   endDate?: Date
+  /** The same period as days of the store's calendar. */
+  days?: { startDate: string; endDate: string }
   includeSensitive?: boolean
+  /** A German store: its journal and its CSVs as a German spreadsheet reads them. */
+  german?: boolean
 }
+
+/** The invoices' PDFs: a period, as the tables take it. */
+export const invoiceArchiveParamsSchema = z
+  .object({ startDate: z.iso.date(), endDate: z.iso.date() })
+  .refine((data) => isValidExportDateRange(data.startDate, data.endDate))
+  .refine((data) => isExportDateRangeWithinLimit(data.startDate, data.endDate))
 
 export const contractExportStatuses = [
   'pending',

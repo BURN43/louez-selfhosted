@@ -1224,7 +1224,8 @@
       "visibilityAi": "Gevonden worden door AI",
       "analyticsAi": "AI-bezoeken",
       "visibilityPartners": "Partners",
-      "menu": "Menu"
+      "menu": "Menu",
+      "invoices": "Facturen"
     },
     "menu": {
       "groups": {
@@ -2856,7 +2857,8 @@
           "compare": "Vergelijken",
           "preparationSheetDetail": "Artikelen, eenheden en klantgegevens, om af te drukken",
           "editNotes": "Interne notities bewerken",
-          "inspectionPhotos": "{count, plural, one {# foto} other {# foto's}}"
+          "inspectionPhotos": "{count, plural, one {# foto} other {# foto's}}",
+          "germanInvoices": "Facturen ({count})"
         },
         "menu": {
           "markPickedUpNow": "Nu markeren als opgehaald",
@@ -3013,7 +3015,10 @@
         "downloadNamed": "{number} downloaden",
         "types": {
           "invoice": "Factuur",
-          "credit_note": "Creditnota"
+          "credit_note": "Creditnota",
+          "cancellation": "Annuleringsfactuur",
+          "supplement": "Naberekening",
+          "correction": "Factuurcorrectie"
         },
         "transmission": {
           "not_applicable": "Niet verzonden",
@@ -3023,7 +3028,8 @@
           "rejected": "Afgewezen",
           "failed": "Verzending mislukt"
         },
-        "recheck": "Verzendstatus vernieuwen"
+        "recheck": "Verzendstatus vernieuwen",
+        "cancelled": "Geannuleerd"
       },
       "periodStart": "Begin",
       "periodEnd": "Einde",
@@ -6090,7 +6096,8 @@
         "errors": {
           "statusRequired": "Selecteer ten minste één status.",
           "noContracts": "Geen reserveringen komen overeen met deze periode en statussen.",
-          "exportFailed": "Export mislukt. Probeer het opnieuw."
+          "exportFailed": "Export mislukt. Probeer het opnieuw.",
+          "noInvoices": "In deze periode zijn geen facturen uitgegeven."
         },
         "customers": {
           "title": "Klanten",
@@ -6101,6 +6108,16 @@
           "scopeAll": "Al uw klanten",
           "scopePeriod": "Aangemaakt in de periode",
           "onlyPeriod": "Alleen klanten aangemaakt in de periode"
+        },
+        "invoices": {
+          "title": "Factuurjournaal",
+          "description": "Uitgegeven in de periode · nummer, klant, btw-tarief, netto, btw en bruto",
+          "button": "Factuurjournaal exporteren"
+        },
+        "invoicePdfs": {
+          "title": "Facturen als pdf",
+          "description": "Uitgegeven in de periode · alle facturen en annuleringen",
+          "button": "Factuur-pdf's exporteren"
         }
       },
       "embed": {
@@ -7173,7 +7190,11 @@
           "confirmFinal": "Mijn account definitief verwijderen",
           "deletedTitle": "Account verwijderd",
           "deletedDescription": "Uw account, winkels en hun gegevens zijn verwijderd. Alleen eventuele Louez-facturatiebewijzen blijven geïsoleerd tot het einde van de wettelijke bewaartermijn.",
-          "backHome": "Terug naar home"
+          "backHome": "Terug naar home",
+          "invoicesDescription": "U hebt facturen uitgegeven die u volgens Duits recht acht jaar moet bewaren (§ 14b UStG). Uw account kan daarom nog niet worden verwijderd.",
+          "invoicesStore": "{name}: {count} te bewaren documenten",
+          "invoicesExport": "Facturen exporteren",
+          "invoicesThen": "U kunt de export altijd downloaden, ook om die buiten dit account te archiveren. De termijn begint aan het einde van het jaar waarin een factuur is uitgegeven. Daarna kunt u hier uw account verwijderen."
         },
         "signOut": "Uitloggen",
         "signOutDescription": "Op dit apparaat",
@@ -8613,6 +8634,7 @@
       "menu": "Menu",
       "productsUnits": "Exemplaren en etiketten",
       "settingsExtras": "Extra's",
+      "invoices": "Facturen",
       "settingsPrinters": "Printers"
     },
     "notificationsCenter": {
@@ -9471,6 +9493,161 @@
       },
       "renew": "Nieuwe link",
       "retry": "Opnieuw proberen"
+    },
+    "invoices": {
+      "title": "Facturen",
+      "description": "Alle uitgegeven facturen en annuleringen. Nieuwe facturen maak je vanuit de reservering.",
+      "export": "Exporteren",
+      "empty": {
+        "title": "Nog geen facturen",
+        "description": "Open een reservering en kies voor het maken van een factuur. Er wordt niets automatisch verstuurd.",
+        "action": "Reserveringen bekijken"
+      },
+      "columns": {
+        "number": "Factuur",
+        "date": "Datum",
+        "customer": "Klant",
+        "reservation": "Reservering",
+        "total": "Bedrag",
+        "files": "Bestanden"
+      },
+      "status": {
+        "cancelled": "Geannuleerd",
+        "cancellation": "Annulering",
+        "supplement": "Naberekening",
+        "correction": "Correctie"
+      },
+      "download": "{number} downloaden als {format}",
+      "missing": {
+        "title": "Er ontbreken gegevens voor facturen",
+        "openCompany": "Bedrijfsgegevens openen"
+      },
+      "problems": {
+        "testReservation": "Testreserveringen krijgen geen factuur.",
+        "alreadyInvoiced": "Deze reservering heeft al een factuur. Annuleer die eerst als er iets niet klopt.",
+        "reservationNotBooked": "De reservering is nog niet bevestigd of is geannuleerd.",
+        "nothingToInvoice": "Het huurbedrag is 0. Er is niets te factureren.",
+        "sellerMissing": "De bedrijfsgegevens zijn nog niet ingevuld.",
+        "sellerName": "In de bedrijfsgegevens ontbreekt de bedrijfsnaam.",
+        "sellerAddress": "In de bedrijfsgegevens ontbreekt het volledige adres.",
+        "sellerTaxNumber": "In de bedrijfsgegevens ontbreekt het belastingnummer of btw-nummer.",
+        "customerName": "De naam van de klant ontbreekt.",
+        "customerAddress": "Het volledige adres van de klant ontbreekt.",
+        "foreignBusiness": "De klant is een buitenlands bedrijf. Er gelden andere belastingregels: maak deze factuur met je belastingadviseur.",
+        "taxRateMissing": "Minstens één regel heeft geen btw-tarief.",
+        "amountsDiffer": "De regels komen niet uit op het totaal van de reservering. Open de reservering om te bewerken en sla die opnieuw op.",
+        "invoiceMissing": "Deze boeking heeft nog geen factuur. Maak eerst de factuur en daarna de naberekening."
+      },
+      "issue": {
+        "title": "Factuur maken",
+        "description": "Controleer de gegevens. Een uitgegeven factuur kan niet meer worden gewijzigd, alleen geannuleerd. Er wordt niets automatisch naar de klant gestuurd.",
+        "missing": "De factuur kan nog niet worden gemaakt:",
+        "customer": "Klant",
+        "period": "Leveringsperiode",
+        "net": "Netto",
+        "tax": "Btw",
+        "total": "Totaal",
+        "paid": "Al betaald",
+        "due": "Nog te betalen",
+        "smallBusiness": "Zonder btw, als kleine ondernemer volgens § 19 UStG.",
+        "otherCharges": "Schade, nabetalingen en ingehouden borg staan niet op deze factuur. Gebruik daarvoor daarna ‘Nabereken’.",
+        "confirm": "Factuur uitgeven",
+        "success": "Factuur uitgegeven",
+        "error": "De factuur kon niet worden uitgegeven.",
+        "loadError": "De factuurgegevens konden niet worden geladen. Probeer het opnieuw.",
+        "openCustomer": "Klant openen",
+        "openTaxes": "Belastingen openen",
+        "compensation": "Zonder btw, als schadevergoeding."
+      },
+      "cancel": {
+        "action": "Factuur annuleren",
+        "actionNamed": "{number} annuleren",
+        "title": "Factuur {number} annuleren?",
+        "description": "Er wordt een annuleringsfactuur met een eigen nummer uitgegeven. Die heft de hele factuur op, inclusief eerdere correcties. De factuur zelf blijft bewaard en daarna kunt u een nieuwe maken. Er wordt geen betaling terugbetaald.",
+        "confirm": "Annulering uitgeven",
+        "success": "Annulering {number} uitgegeven",
+        "error": "De factuur kon niet worden geannuleerd."
+      },
+      "numbering": {
+        "action": "Factuurnummers",
+        "title": "Factuurnummers",
+        "description": "De nummers lopen door en beginnen elk jaar weer bij 1. Verhoog het volgende nummer alleen, bijvoorbeeld als je eerder al facturen hebt gemaakt.",
+        "invoices": "Facturen",
+        "cancellations": "Annuleringen en correcties",
+        "prefix": "Voorvoegsel",
+        "next": "Volgend nummer",
+        "preview": "Volgende: {number}",
+        "saved": "Factuurnummers opgeslagen",
+        "error": "De factuurnummers konden niet worden opgeslagen.",
+        "invalid": "Het voorvoegsel heeft 1 tot 8 letters of cijfers en het nummer ligt tussen 1 en 999999.",
+        "prefixTaken": "Facturen en annuleringen hebben twee verschillende voorvoegsels nodig die niet al voor de andere soort zijn gebruikt.",
+        "numberTaken": "Dit nummer is al vergeven. Kies een hoger nummer."
+      },
+      "preview": "Verder naar voorbeeld",
+      "correct": {
+        "action": "Bedrag verlagen",
+        "actionNamed": "Bedrag van factuur {number} verlagen",
+        "title": "Factuur {number} verlagen",
+        "description": "U geeft een factuurcorrectie uit, vaak creditnota genoemd. De factuur zelf blijft ongewijzigd.",
+        "previewDescription": "Controleer de gegevens. Een uitgegeven correctie kan niet meer worden gewijzigd. De klant krijgt niets automatisch toegestuurd en er wordt geen geld terugbetaald.",
+        "modeLabel": "Wat wilt u verlagen?",
+        "mode": {
+          "discount": "Korting op de hele factuur",
+          "lines": "Afzonderlijke regels"
+        },
+        "amount": "Korting (minder dan {max})",
+        "lineAmount": "{name} (hoogstens {max})",
+        "reason": "Reden",
+        "reasonPlaceholder": "Bijvoorbeeld: machine was een dag defect",
+        "reasonMissing": "Geef een reden op. Die staat op de correctie.",
+        "amountMissing": "Voer een geldig bedrag in, bijvoorbeeld 25,00.",
+        "tooHigh": "Het bedrag is te hoog. Moet de hele factuur vervallen, annuleer die dan.",
+        "before": "Factuurbedrag tot nu toe",
+        "lowered": "Verlaging",
+        "taxIncluded": "Waarvan btw",
+        "after": "Nieuw factuurbedrag",
+        "confirm": "Correctie uitgeven",
+        "success": "Factuurcorrectie {number} uitgegeven",
+        "error": "De correctie kon niet worden uitgegeven."
+      },
+      "supplement": {
+        "action": "Nabereken",
+        "title": "Naberekening maken",
+        "description": "Voor alles wat er na de factuur bijkomt. Er ontstaat een extra factuur met een eigen nummer.",
+        "previewDescription": "Controleer de gegevens. Een uitgegeven factuur kan niet meer worden gewijzigd. De klant krijgt niets automatisch toegestuurd.",
+        "kindLabel": "Wat wilt u berekenen?",
+        "service": {
+          "title": "Extra dienst",
+          "description": "Belast zoals de huur, bijvoorbeeld te laat terug, schoonmaak of extra kilometers"
+        },
+        "damage": {
+          "title": "Schade of verlies",
+          "description": "Zonder btw, als schadevergoeding",
+          "hint": "Een schadevergoeding valt vaak buiten de btw, maar niet altijd. Levert u er een dienst voor, dan kan btw verschuldigd zijn. Vraag bij twijfel uw belastingadviseur."
+        },
+        "newItems": "Nieuw in de boeking, nog niet gefactureerd",
+        "lineDescription": "Omschrijving",
+        "quantity": "Aantal",
+        "unitPrice": "Prijs per stuk",
+        "remove": "Regel verwijderen",
+        "services": {
+          "late": "Te laat terug",
+          "cleaning": "Schoonmaak",
+          "km": "Extra kilometers"
+        },
+        "addLine": "Regel toevoegen",
+        "priceWithTax": "Voer de prijzen in die de klant betaalt, inclusief belasting.",
+        "priceWithoutTax": "Over deze bedragen komt geen btw.",
+        "useDeposit": "Verrekenen met de borg (nog in bezit: {amount})",
+        "incomplete": "Vul bij elke regel omschrijving, aantal en prijs in.",
+        "success": "Naberekening {number} uitgegeven",
+        "error": "De naberekening kon niet worden gemaakt."
+      },
+      "deposit": {
+        "title": "Borgafrekening",
+        "open": "Nog terug te betalen: {amount}",
+        "settled": "Volledig afgerekend"
+      }
     }
   },
   "storefront": {
@@ -10597,7 +10774,10 @@
         "download": "Downloaden",
         "types": {
           "invoice": "Factuur",
-          "credit_note": "Creditnota"
+          "credit_note": "Creditnota",
+          "cancellation": "Annuleringsfactuur",
+          "supplement": "Naberekening",
+          "correction": "Factuurcorrectie"
         }
       },
       "paymentPaid": "Betaald",

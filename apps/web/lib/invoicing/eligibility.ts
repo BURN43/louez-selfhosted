@@ -1,4 +1,4 @@
-import { and, eq } from "drizzle-orm";
+import { and, eq, ne } from "drizzle-orm";
 
 import {
   db,
@@ -28,6 +28,8 @@ export async function getPaymentInvoiceGenerationEligibility(
       and(
         eq(storeLegalProfiles.storeId, reservations.storeId),
         eq(storeLegalProfiles.invoicingEnabled, true),
+        // A German invoice covers its reservation, by hand (german-service.ts), never a payment.
+        ne(storeLegalProfiles.country, "DE"),
       ),
     )
     .where(eq(payments.id, paymentId))

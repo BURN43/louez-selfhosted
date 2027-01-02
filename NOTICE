@@ -35,3 +35,10 @@ rustls (HTTPS). Their full license texts are published next to the program as
 Lizenzen.txt. QR codes on labels are drawn with qrcode-generator
 (https://github.com/kazuhikoarase/qrcode-generator), Copyright (c) 2009
 Kazuhiko Arase, licensed under the MIT License.
+
+German invoices carry their electronic invoice (ZUGFeRD / Factur-X) with the
+help of e-invoice-eu (https://github.com/gflohr/e-invoice-eu), licensed under
+the WTFPL. The tests check it against the EN 16931 validation rules
+(https://github.com/ConnectingEurope/eInvoicing-EN16931), licensed under the
+European Union Public Licence (EUPL) 1.2 and included unmodified in
+apps/web/lib/invoicing/fixtures.

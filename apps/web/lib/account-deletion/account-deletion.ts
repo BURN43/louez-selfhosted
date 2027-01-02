@@ -6,6 +6,8 @@ export interface AccountDeletionStoreContext {
   otherMemberCount: number;
   legalRecordCount: number;
   businessDocumentCount: number;
+  /** German invoices the store must still keep (§ 14b UStG). */
+  retainedInvoiceCount: number;
 }
 
 export interface AccountDeletionExternalResources {
@@ -76,6 +78,11 @@ export type AccountDeletionPreview =
         name: string;
         otherMemberCount: number;
       }>;
+    }
+  | {
+      status: "blocked";
+      reason: "retained-invoices";
+      stores: Array<{ id: string; name: string; retainedInvoiceCount: number }>;
     };
 
 interface GetAccountDeletionPreviewInput {
@@ -86,11 +93,28 @@ interface GetAccountDeletionPreviewInput {
 interface DeleteAccountDataInput extends GetAccountDeletionPreviewInput {
   externalServices: AccountDeletionExternalServices;
   reason?: AccountDeletionReason;
+  /** A demo account: its invoices are made up, and nobody has to keep them. */
+  ignoreRetainedInvoices?: boolean;
 }
 
-type SharedStoreBlock = Extract<AccountDeletionPreview, { status: "blocked" }>;
+type AccountDeletionBlock = Extract<AccountDeletionPreview, { status: "blocked" }>;
 
-const getSharedStoreBlock = (context: AccountDeletionContext): SharedStoreBlock | null => {
+const getRetainedInvoicesBlock = (context: AccountDeletionContext): AccountDeletionBlock | null => {
+  const stores = context.stores.filter((store) => store.retainedInvoiceCount > 0);
+  if (stores.length === 0) return null;
+
+  return {
+    status: "blocked",
+    reason: "retained-invoices",
+    stores: stores.map(({ id, name, retainedInvoiceCount }) => ({
+      id,
+      name,
+      retainedInvoiceCount,
+    })),
+  };
+};
+
+const getSharedStoreBlock = (context: AccountDeletionContext): AccountDeletionBlock | null => {
   const sharedStores = context.stores.filter((store) => store.otherMemberCount > 0);
   if (sharedStores.length === 0) return null;
 
@@ -114,8 +138,8 @@ export const getAccountDeletionPreview = async ({
     throw new Error("Account not found");
   }
 
-  const sharedStoreBlock = getSharedStoreBlock(context);
-  if (sharedStoreBlock) return sharedStoreBlock;
+  const block = getSharedStoreBlock(context) ?? getRetainedInvoicesBlock(context);
+  if (block) return block;
 
   return {
     status: "ready",
@@ -144,14 +168,17 @@ export const deleteAccountData = async ({
   repository,
   externalServices,
   reason,
+  ignoreRetainedInvoices = false,
 }: DeleteAccountDataInput) => {
   const context = await repository.getContext(userId);
   if (!context) {
     throw new Error("Account not found");
   }
 
-  const sharedStoreBlock = getSharedStoreBlock(context);
-  if (sharedStoreBlock) return sharedStoreBlock;
+  const block =
+    getSharedStoreBlock(context) ??
+    (ignoreRetainedInvoices ? null : getRetainedInvoicesBlock(context));
+  if (block) return block;
 
   const result = await repository.purgeOwnedData(context, {
     beforePurge: () => externalServices.cleanup(context),

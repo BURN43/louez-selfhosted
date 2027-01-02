@@ -1224,7 +1224,8 @@
       "visibilityAi": "Von KI gefunden werden",
       "analyticsAi": "KI-Besuche",
       "visibilityPartners": "Partner",
-      "menu": "Menü"
+      "menu": "Menü",
+      "invoices": "Rechnungen"
     },
     "menu": {
       "groups": {
@@ -2902,7 +2903,8 @@
           "compare": "Vergleichen",
           "preparationSheetDetail": "Artikel, Geräte und Kundendetails zum Drucken",
           "editNotes": "Interne Notizen bearbeiten",
-          "inspectionPhotos": "{count, plural, one {# Foto} other {# Fotos}}"
+          "inspectionPhotos": "{count, plural, one {# Foto} other {# Fotos}}",
+          "germanInvoices": "Rechnungen ({count})"
         },
         "menu": {
           "markPickedUpNow": "Jetzt als abgeholt markieren",
@@ -3059,7 +3061,10 @@
         "downloadNamed": "{number} herunterladen",
         "types": {
           "invoice": "Rechnung",
-          "credit_note": "Gutschrift"
+          "credit_note": "Gutschrift",
+          "cancellation": "Stornorechnung",
+          "supplement": "Nachberechnung",
+          "correction": "Rechnungskorrektur"
         },
         "transmission": {
           "not_applicable": "Nicht übermittelt",
@@ -3069,7 +3074,8 @@
           "rejected": "Abgelehnt",
           "failed": "Übermittlung fehlgeschlagen"
         },
-        "recheck": "Übermittlungsstatus aktualisieren"
+        "recheck": "Übermittlungsstatus aktualisieren",
+        "cancelled": "Storniert"
       },
       "periodStart": "Beginn",
       "periodEnd": "Ende",
@@ -6090,7 +6096,8 @@
         "errors": {
           "statusRequired": "Wählen Sie mindestens einen Status aus.",
           "noContracts": "Keine Buchungen entsprechen diesem Zeitraum und diesen Status.",
-          "exportFailed": "Export fehlgeschlagen. Bitte versuchen Sie es erneut."
+          "exportFailed": "Export fehlgeschlagen. Bitte versuchen Sie es erneut.",
+          "noInvoices": "In diesem Zeitraum wurden keine Rechnungen ausgestellt."
         },
         "customers": {
           "title": "Kunden",
@@ -6101,6 +6108,16 @@
           "scopeAll": "Alle Ihre Kunden",
           "scopePeriod": "Im Zeitraum erstellt",
           "onlyPeriod": "Nur im Zeitraum erstellte Kunden"
+        },
+        "invoices": {
+          "title": "Rechnungsjournal",
+          "description": "Im Zeitraum ausgestellt · Nummer, Kunde, Steuersatz, Netto, USt und Brutto",
+          "button": "Rechnungsjournal exportieren"
+        },
+        "invoicePdfs": {
+          "title": "Rechnungen als PDF",
+          "description": "Im Zeitraum ausgestellt · alle Rechnungen und Stornorechnungen",
+          "button": "Rechnungs-PDFs exportieren"
         }
       },
       "embed": {
@@ -7173,7 +7190,11 @@
           "confirmFinal": "Mein Konto endgültig löschen",
           "deletedTitle": "Konto gelöscht",
           "deletedDescription": "Ihr Konto, Ihre Shops und deren Daten wurden gelöscht. Nur etwaige Louez-Abrechnungsbelege bleiben bis zum Ende ihrer gesetzlichen Aufbewahrungsfrist isoliert.",
-          "backHome": "Zur Startseite"
+          "backHome": "Zur Startseite",
+          "invoicesDescription": "Sie haben Rechnungen ausgestellt, die Sie nach deutschem Recht acht Jahre aufbewahren müssen (§ 14b UStG). Ihr Konto lässt sich deshalb noch nicht löschen.",
+          "invoicesStore": "{name}: {count} aufzubewahrende Belege",
+          "invoicesExport": "Rechnungen exportieren",
+          "invoicesThen": "Den Export können Sie jederzeit herunterladen, auch als Archiv außerhalb dieses Kontos. Die Frist beginnt am Ende des Jahres, in dem eine Rechnung ausgestellt wurde. Danach ist das Löschen hier möglich."
         },
         "signOut": "Abmelden",
         "signOutDescription": "Auf diesem Gerät",
@@ -8613,6 +8634,7 @@
       "menu": "Menü",
       "productsUnits": "Geräte und Etiketten",
       "settingsExtras": "Extras",
+      "invoices": "Rechnungen",
       "settingsPrinters": "Drucker"
     },
     "notificationsCenter": {
@@ -9471,6 +9493,161 @@
       },
       "renew": "Neuer Link",
       "retry": "Erneut versuchen"
+    },
+    "invoices": {
+      "title": "Rechnungen",
+      "description": "Alle ausgestellten Rechnungen und Stornorechnungen. Neue Rechnungen erstellen Sie in der Buchung.",
+      "export": "Export",
+      "empty": {
+        "title": "Noch keine Rechnungen",
+        "description": "Öffnen Sie eine Buchung und wählen Sie „Rechnung erstellen“. Verschickt wird nichts automatisch.",
+        "action": "Buchungen ansehen"
+      },
+      "columns": {
+        "number": "Rechnung",
+        "date": "Datum",
+        "customer": "Kunde",
+        "reservation": "Buchung",
+        "total": "Betrag",
+        "files": "Dateien"
+      },
+      "status": {
+        "cancelled": "Storniert",
+        "cancellation": "Storno",
+        "supplement": "Nachberechnung",
+        "correction": "Korrektur"
+      },
+      "download": "{number} als {format} herunterladen",
+      "missing": {
+        "title": "Für Rechnungen fehlen noch Angaben",
+        "openCompany": "Firmendaten öffnen"
+      },
+      "problems": {
+        "testReservation": "Testbuchungen bekommen keine Rechnung.",
+        "alreadyInvoiced": "Für diese Buchung gibt es schon eine Rechnung. Stornieren Sie sie zuerst, wenn etwas nicht stimmt.",
+        "reservationNotBooked": "Die Buchung ist noch nicht bestätigt oder wurde storniert.",
+        "nothingToInvoice": "Der Mietbetrag ist 0. Es gibt nichts abzurechnen.",
+        "sellerMissing": "Die Firmendaten sind noch nicht ausgefüllt.",
+        "sellerName": "In den Firmendaten fehlt der Firmenname.",
+        "sellerAddress": "In den Firmendaten fehlt die vollständige Anschrift.",
+        "sellerTaxNumber": "In den Firmendaten fehlt die Steuernummer oder die USt-IdNr.",
+        "customerName": "Beim Kunden fehlt der Name.",
+        "customerAddress": "Beim Kunden fehlt die vollständige Anschrift.",
+        "foreignBusiness": "Der Kunde ist eine Firma im Ausland. Dafür gelten andere Steuerregeln: Bitte erstellen Sie diese Rechnung mit Ihrem Steuerberater.",
+        "taxRateMissing": "Für mindestens eine Position ist kein Steuersatz eingestellt.",
+        "amountsDiffer": "Die Positionen ergeben zusammen nicht den Gesamtbetrag der Buchung. Öffnen Sie die Buchung zum Bearbeiten und speichern Sie sie neu.",
+        "invoiceMissing": "Für diese Buchung gibt es noch keine Rechnung. Erstellen Sie zuerst die Rechnung, danach die Nachberechnung."
+      },
+      "issue": {
+        "title": "Rechnung erstellen",
+        "description": "Prüfen Sie die Angaben. Eine ausgestellte Rechnung lässt sich nicht mehr ändern, nur stornieren. Der Kunde bekommt nichts automatisch zugeschickt.",
+        "missing": "Die Rechnung kann noch nicht erstellt werden:",
+        "customer": "Kunde",
+        "period": "Leistungszeitraum",
+        "net": "Netto",
+        "tax": "Umsatzsteuer",
+        "total": "Gesamtbetrag",
+        "paid": "Bereits bezahlt",
+        "due": "Noch offen",
+        "smallBusiness": "Ohne Umsatzsteuer, als Kleinunternehmer nach § 19 UStG.",
+        "otherCharges": "Schäden, Nachzahlungen und einbehaltene Kaution stehen nicht auf dieser Rechnung. Nutzen Sie dafür anschließend „Nachberechnen“.",
+        "confirm": "Rechnung ausstellen",
+        "success": "Rechnung ausgestellt",
+        "error": "Die Rechnung konnte nicht ausgestellt werden.",
+        "loadError": "Die Rechnungsdaten konnten nicht geladen werden. Bitte versuchen Sie es erneut.",
+        "openCustomer": "Kunde öffnen",
+        "openTaxes": "Steuern öffnen",
+        "compensation": "Ohne Umsatzsteuer, als Schadensersatz."
+      },
+      "cancel": {
+        "action": "Stornieren",
+        "actionNamed": "{number} stornieren",
+        "title": "Rechnung {number} stornieren?",
+        "description": "Es wird eine Stornorechnung mit eigener Nummer ausgestellt. Sie hebt die Rechnung ganz auf, samt bisherigen Korrekturen. Die Rechnung selbst bleibt erhalten, danach können Sie eine neue erstellen. Eine Zahlung wird dadurch nicht erstattet.",
+        "confirm": "Stornorechnung ausstellen",
+        "success": "Stornorechnung {number} ausgestellt",
+        "error": "Die Rechnung konnte nicht storniert werden."
+      },
+      "numbering": {
+        "action": "Rechnungsnummern",
+        "title": "Rechnungsnummern",
+        "description": "Die Nummern laufen fort und beginnen jedes Jahr neu bei 1. Die nächste Nummer lässt sich nur erhöhen, zum Beispiel wenn Sie vorher schon Rechnungen geschrieben haben.",
+        "invoices": "Rechnungen",
+        "cancellations": "Stornorechnungen und Korrekturen",
+        "prefix": "Kürzel",
+        "next": "Nächste Nummer",
+        "preview": "Nächste: {number}",
+        "saved": "Rechnungsnummern gespeichert",
+        "error": "Die Rechnungsnummern konnten nicht gespeichert werden.",
+        "invalid": "Das Kürzel besteht aus 1 bis 8 Buchstaben oder Ziffern, die Nummer liegt zwischen 1 und 999999.",
+        "prefixTaken": "Rechnungen und Stornorechnungen brauchen zwei verschiedene Kürzel, die nicht schon für die andere Art benutzt wurden.",
+        "numberTaken": "Diese Nummer ist schon vergeben. Wählen Sie eine höhere."
+      },
+      "preview": "Weiter zur Vorschau",
+      "correct": {
+        "action": "Betrag mindern",
+        "actionNamed": "Betrag der Rechnung {number} mindern",
+        "title": "Rechnung {number} mindern",
+        "description": "Sie stellen eine Rechnungskorrektur aus, umgangssprachlich eine Gutschrift. Die Rechnung selbst bleibt unverändert.",
+        "previewDescription": "Prüfen Sie die Angaben. Eine ausgestellte Korrektur lässt sich nicht mehr ändern. Der Kunde bekommt nichts automatisch zugeschickt, und es wird kein Geld erstattet.",
+        "modeLabel": "Was möchten Sie mindern?",
+        "mode": {
+          "discount": "Nachlass auf die ganze Rechnung",
+          "lines": "Einzelne Positionen"
+        },
+        "amount": "Nachlass (weniger als {max})",
+        "lineAmount": "{name} (höchstens {max})",
+        "reason": "Grund",
+        "reasonPlaceholder": "Zum Beispiel: Gerät war einen Tag defekt",
+        "reasonMissing": "Geben Sie einen Grund an. Er steht auf der Korrektur.",
+        "amountMissing": "Geben Sie einen gültigen Betrag ein, zum Beispiel 25,00.",
+        "tooHigh": "Der Betrag ist zu hoch. Soll die Rechnung ganz entfallen, stornieren Sie sie stattdessen.",
+        "before": "Rechnungsbetrag bisher",
+        "lowered": "Minderung",
+        "taxIncluded": "Darin Umsatzsteuer",
+        "after": "Neuer Rechnungsbetrag",
+        "confirm": "Korrektur ausstellen",
+        "success": "Rechnungskorrektur {number} ausgestellt",
+        "error": "Die Korrektur konnte nicht ausgestellt werden."
+      },
+      "supplement": {
+        "action": "Nachberechnen",
+        "title": "Nachberechnung erstellen",
+        "description": "Für alles, was nach der Rechnung dazukommt. Es entsteht eine zusätzliche Rechnung mit eigener Nummer.",
+        "previewDescription": "Prüfen Sie die Angaben. Eine ausgestellte Rechnung lässt sich nicht mehr ändern. Der Kunde bekommt nichts automatisch zugeschickt.",
+        "kindLabel": "Was möchten Sie berechnen?",
+        "service": {
+          "title": "Zusätzliche Leistung",
+          "description": "Wird wie die Miete besteuert, zum Beispiel verspätete Rückgabe, Reinigung oder Mehrkilometer"
+        },
+        "damage": {
+          "title": "Schaden oder Verlust",
+          "description": "Ohne Umsatzsteuer, als Schadensersatz",
+          "hint": "Schadensersatz ist oft nicht steuerbar, aber nicht immer. Erbringen Sie dafür eine Leistung, kann Umsatzsteuer anfallen. Fragen Sie im Zweifel Ihren Steuerberater."
+        },
+        "newItems": "Neu in der Buchung, noch nicht berechnet",
+        "lineDescription": "Bezeichnung",
+        "quantity": "Menge",
+        "unitPrice": "Einzelpreis",
+        "remove": "Position entfernen",
+        "services": {
+          "late": "Verspätete Rückgabe",
+          "cleaning": "Reinigung",
+          "km": "Mehrkilometer"
+        },
+        "addLine": "Weitere Position",
+        "priceWithTax": "Geben Sie die Preise ein, die der Kunde zahlt, also inklusive Steuern.",
+        "priceWithoutTax": "Auf diese Beträge kommt keine Umsatzsteuer.",
+        "useDeposit": "Mit der Kaution verrechnen (noch bei Ihnen: {amount})",
+        "incomplete": "Füllen Sie bei jeder Position Bezeichnung, Menge und Preis aus.",
+        "success": "Nachberechnung {number} ausgestellt",
+        "error": "Die Nachberechnung konnte nicht erstellt werden."
+      },
+      "deposit": {
+        "title": "Kautionsabrechnung",
+        "open": "Noch zurückzuzahlen: {amount}",
+        "settled": "Vollständig abgerechnet"
+      }
     }
   },
   "storefront": {
@@ -10586,7 +10763,10 @@
         "download": "Herunterladen",
         "types": {
           "invoice": "Rechnung",
-          "credit_note": "Gutschrift"
+          "credit_note": "Gutschrift",
+          "cancellation": "Stornorechnung",
+          "supplement": "Nachberechnung",
+          "correction": "Rechnungskorrektur"
         }
       },
       "paymentPaid": "Bezahlt",

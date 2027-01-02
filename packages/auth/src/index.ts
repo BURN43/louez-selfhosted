@@ -135,7 +135,9 @@ let _userDeleteHook:
   | ((user: {
       userId: string;
       reason: AccountDeletionReason | null;
-    }) => Promise<{ status: "deleted" } | { status: "blocked"; reason: "shared-store" }>)
+    }) => Promise<
+      { status: "deleted" } | { status: "blocked"; reason: "shared-store" | "retained-invoices" }
+    >)
   | null = null;
 
 export function setSessionHook(hook: (session: SessionCreatedEvent) => Promise<void>) {
@@ -150,7 +152,9 @@ export function setUserDeleteHook(
   hook: (user: {
     userId: string;
     reason: AccountDeletionReason | null;
-  }) => Promise<{ status: "deleted" } | { status: "blocked"; reason: "shared-store" }>,
+  }) => Promise<
+    { status: "deleted" } | { status: "blocked"; reason: "shared-store" | "retained-invoices" }
+  >,
 ) {
   _userDeleteHook = hook;
 }
@@ -255,7 +259,10 @@ export const authInstance = betterAuth({
         });
         if (result.status === "blocked") {
           throw new APIError("CONFLICT", {
-            message: "A shared store blocks account deletion",
+            message:
+              result.reason === "retained-invoices"
+                ? "Invoices that must be kept by law block account deletion"
+                : "A shared store blocks account deletion",
             code: "ACCOUNT_DELETION_BLOCKED",
           });
         }

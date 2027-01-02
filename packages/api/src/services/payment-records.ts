@@ -4,6 +4,7 @@ import {
   type Database,
   type DatabaseOnConnection,
   invoicePayments,
+  invoices,
   markReservation,
   payments,
   reservationActivity,
@@ -19,7 +20,8 @@ import {
   isStripeRefundRow,
   normalizeCurrency,
 } from "@louez/utils";
-import { and, asc, eq } from "drizzle-orm";
+import { and, asc, eq, notExists, or, sql } from "drizzle-orm";
+import { alias } from "drizzle-orm/mysql-core";
 import { nanoid } from "nanoid";
 
 import {
@@ -496,10 +498,12 @@ export interface PaymentCancelCaller extends Pick<
   credential: { kind: string; id: string | null } | null;
 }
 
+const cancellation = alias(invoices, "cancellation");
+
 /**
  * Why a payment cannot be cancelled, whatever anyone answers, read under its
  * reservation's lock: taken through Stripe, already cancelled, not
- * completed, on an invoice or a credit note, or holding up another record. A
+ * completed, on an invoice still standing or a credit note, or holding up another record. A
  * payment whose refund is recorded, and a deposit already given back, wait for
  * that record to be cancelled first: the other way round, the reservation would
  * have given back money it never received.
@@ -520,7 +524,29 @@ async function cancellationRefusal(
   const [invoiced] = await tx
     .select({ id: invoicePayments.id })
     .from(invoicePayments)
-    .where(eq(invoicePayments.paymentId, payment.id))
+    .leftJoin(invoices, eq(invoices.id, invoicePayments.invoiceId))
+    .where(
+      and(
+        eq(invoicePayments.paymentId, payment.id),
+        // An invoice cancelled in full no longer holds the payments it stated.
+        notExists(
+          tx
+            .select({ id: cancellation.id })
+            .from(cancellation)
+            .where(
+              and(
+                eq(cancellation.precedingInvoiceId, invoices.id),
+                eq(cancellation.type, "credit_note"),
+                or(
+                  eq(cancellation.totalInclTax, invoices.totalInclTax),
+                  // A German cancellation undoes the invoice's corrections too: it states the rest.
+                  sql`JSON_EXTRACT(${cancellation.en16931Snapshot}, '$.german.cancels') IS NOT NULL`,
+                ),
+              ),
+            ),
+        ),
+      ),
+    )
     .limit(1);
   if (invoiced) return paymentRecordErrors.invoicedNotCancellable();
 

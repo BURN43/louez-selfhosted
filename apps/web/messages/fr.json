@@ -1224,7 +1224,8 @@
       "visibilityAi": "Être trouvé par les IA",
       "analyticsAi": "Visites des IA",
       "visibilityPartners": "Partenaires",
-      "menu": "Menu"
+      "menu": "Menu",
+      "invoices": "Factures"
     },
     "menu": {
       "groups": {
@@ -2902,7 +2903,8 @@
           "compare": "Comparer",
           "preparationSheetDetail": "Articles, unités et détails du client, à imprimer",
           "editNotes": "Modifier les notes internes",
-          "inspectionPhotos": "{count, plural, one {# photo} other {# photos}}"
+          "inspectionPhotos": "{count, plural, one {# photo} other {# photos}}",
+          "germanInvoices": "Factures ({count})"
         },
         "menu": {
           "markPickedUpNow": "Marquer récupéré maintenant",
@@ -3065,7 +3067,10 @@
         "downloadNamed": "Télécharger {number}",
         "types": {
           "invoice": "Facture",
-          "credit_note": "Avoir"
+          "credit_note": "Avoir",
+          "cancellation": "Facture d'annulation",
+          "supplement": "Facturation complémentaire",
+          "correction": "Correction de facture"
         },
         "transmission": {
           "not_applicable": "Non transmise",
@@ -3075,7 +3080,8 @@
           "rejected": "Rejetée",
           "failed": "Échec de transmission"
         },
-        "recheck": "Actualiser le statut de transmission"
+        "recheck": "Actualiser le statut de transmission",
+        "cancelled": "Annulée"
       },
       "periodStart": "Début",
       "periodEnd": "Fin",
@@ -6229,7 +6235,8 @@
         "errors": {
           "statusRequired": "Sélectionnez au moins un statut.",
           "noContracts": "Aucune réservation ne correspond à cette période et à ces statuts.",
-          "exportFailed": "L'export a échoué. Veuillez réessayer."
+          "exportFailed": "L'export a échoué. Veuillez réessayer.",
+          "noInvoices": "Aucune facture n'a été émise sur cette période."
         },
         "customers": {
           "title": "Clients",
@@ -6240,6 +6247,16 @@
           "scopeAll": "Tous vos clients",
           "scopePeriod": "Créés sur la période",
           "onlyPeriod": "Seulement les clients créés sur la période"
+        },
+        "invoices": {
+          "title": "Journal des factures",
+          "description": "Émises sur la période · numéro, client, taux de TVA, net, TVA et brut",
+          "button": "Exporter le journal des factures"
+        },
+        "invoicePdfs": {
+          "title": "Factures en PDF",
+          "description": "Émises sur la période · toutes les factures et annulations",
+          "button": "Exporter les factures PDF"
         }
       },
       "embed": {
@@ -7312,7 +7329,11 @@
           "confirmFinal": "Supprimer définitivement mon compte",
           "deletedTitle": "Compte supprimé",
           "deletedDescription": "Votre compte, vos boutiques et leurs données ont été supprimés. Seuls les éventuels justificatifs de facturation propres à Louez restent isolés jusqu’à la fin de leur durée légale de conservation.",
-          "backHome": "Retour à l’accueil"
+          "backHome": "Retour à l’accueil",
+          "invoicesDescription": "Vous avez émis des factures que le droit allemand impose de conserver huit ans (§ 14b UStG). Votre compte ne peut donc pas encore être supprimé.",
+          "invoicesStore": "{name} : {count} documents à conserver",
+          "invoicesExport": "Exporter les factures",
+          "invoicesThen": "Vous pouvez télécharger l'export à tout moment, y compris pour l'archiver hors de ce compte. Le délai commence à la fin de l'année d'émission de la facture. Ensuite, la suppression sera possible ici."
         },
         "signOut": "Se déconnecter",
         "signOutDescription": "Sur cet appareil",
@@ -8613,6 +8634,7 @@
       "menu": "Menu",
       "productsUnits": "Unités et étiquettes",
       "settingsExtras": "Options",
+      "invoices": "Factures",
       "settingsPrinters": "Imprimantes"
     },
     "notificationsCenter": {
@@ -9471,6 +9493,161 @@
       },
       "renew": "Nouveau lien",
       "retry": "Réessayer"
+    },
+    "invoices": {
+      "title": "Factures",
+      "description": "Toutes les factures et annulations émises. Créez les nouvelles factures depuis la réservation.",
+      "export": "Exporter",
+      "empty": {
+        "title": "Aucune facture",
+        "description": "Ouvrez une réservation et choisissez « Générer la facture ». Rien n'est envoyé automatiquement.",
+        "action": "Voir les réservations"
+      },
+      "columns": {
+        "number": "Facture",
+        "date": "Date",
+        "customer": "Client",
+        "reservation": "Réservation",
+        "total": "Montant",
+        "files": "Fichiers"
+      },
+      "status": {
+        "cancelled": "Annulée",
+        "cancellation": "Annulation",
+        "supplement": "Facturation complémentaire",
+        "correction": "Correction"
+      },
+      "download": "Télécharger {number} en {format}",
+      "missing": {
+        "title": "Il manque des informations pour facturer",
+        "openCompany": "Ouvrir les données de l'entreprise"
+      },
+      "problems": {
+        "testReservation": "Les réservations de test n'ont pas de facture.",
+        "alreadyInvoiced": "Cette réservation a déjà une facture. Annulez-la d'abord si quelque chose ne va pas.",
+        "reservationNotBooked": "La réservation n'est pas encore confirmée ou a été annulée.",
+        "nothingToInvoice": "Le montant de la location est de 0. Il n'y a rien à facturer.",
+        "sellerMissing": "Les données de l'entreprise ne sont pas encore renseignées.",
+        "sellerName": "Il manque le nom dans les données de l'entreprise.",
+        "sellerAddress": "Il manque l'adresse complète dans les données de l'entreprise.",
+        "sellerTaxNumber": "Il manque le numéro fiscal ou le numéro de TVA dans les données de l'entreprise.",
+        "customerName": "Il manque le nom du client.",
+        "customerAddress": "Il manque l'adresse complète du client.",
+        "foreignBusiness": "Le client est une entreprise à l'étranger. D'autres règles fiscales s'appliquent : préparez cette facture avec votre conseiller fiscal.",
+        "taxRateMissing": "Au moins une ligne n'a pas de taux de TVA.",
+        "amountsDiffer": "Les lignes ne correspondent pas au total de la réservation. Ouvrez la réservation en modification et enregistrez-la à nouveau.",
+        "invoiceMissing": "Cette réservation n'a pas encore de facture. Créez d'abord la facture, puis la facturation complémentaire."
+      },
+      "issue": {
+        "title": "Créer la facture",
+        "description": "Vérifiez les informations. Une facture émise ne peut plus être modifiée, seulement annulée. Rien n'est envoyé automatiquement au client.",
+        "missing": "La facture ne peut pas encore être créée :",
+        "customer": "Client",
+        "period": "Période de prestation",
+        "net": "Net",
+        "tax": "TVA",
+        "total": "Total",
+        "paid": "Déjà payé",
+        "due": "Reste à payer",
+        "smallBusiness": "Sans TVA, en tant que petite entreprise selon le § 19 UStG.",
+        "otherCharges": "Les dommages, suppléments et cautions retenues ne figurent pas sur cette facture. Utilisez ensuite « Facturer un supplément ».",
+        "confirm": "Émettre la facture",
+        "success": "Facture émise",
+        "error": "La facture n'a pas pu être émise.",
+        "loadError": "Les données de la facture n'ont pas pu être chargées. Veuillez réessayer.",
+        "openCustomer": "Ouvrir le client",
+        "openTaxes": "Ouvrir les taxes",
+        "compensation": "Sans TVA, à titre de dédommagement."
+      },
+      "cancel": {
+        "action": "Annuler la facture",
+        "actionNamed": "Annuler {number}",
+        "title": "Annuler la facture {number} ?",
+        "description": "Une facture d'annulation avec son propre numéro est émise. Elle annule toute la facture, corrections comprises. La facture est conservée et vous pourrez en créer une nouvelle. Aucun paiement n'est remboursé.",
+        "confirm": "Émettre l'annulation",
+        "success": "Annulation {number} émise",
+        "error": "La facture n'a pas pu être annulée."
+      },
+      "numbering": {
+        "action": "Numéros de facture",
+        "title": "Numéros de facture",
+        "description": "Les numéros se suivent et repartent de 1 chaque année. Augmentez seulement le prochain numéro, par exemple si vous avez déjà établi des factures.",
+        "invoices": "Factures",
+        "cancellations": "Annulations et corrections",
+        "prefix": "Préfixe",
+        "next": "Prochain numéro",
+        "preview": "Prochain : {number}",
+        "saved": "Numéros de facture enregistrés",
+        "error": "Les numéros de facture n'ont pas pu être enregistrés.",
+        "invalid": "Le préfixe compte 1 à 8 lettres ou chiffres et le numéro est compris entre 1 et 999999.",
+        "prefixTaken": "Les factures et les annulations ont besoin de deux préfixes différents, non utilisés par l'autre type.",
+        "numberTaken": "Ce numéro est déjà attribué. Choisissez-en un plus élevé."
+      },
+      "preview": "Voir l'aperçu",
+      "correct": {
+        "action": "Réduire le montant",
+        "actionNamed": "Réduire le montant de la facture {number}",
+        "title": "Réduire la facture {number}",
+        "description": "Vous émettez une correction de facture, souvent appelée avoir. La facture elle-même ne change pas.",
+        "previewDescription": "Vérifiez les informations. Une correction émise ne peut plus être modifiée. Rien n'est envoyé au client automatiquement et aucun montant n'est remboursé.",
+        "modeLabel": "Que souhaitez-vous réduire ?",
+        "mode": {
+          "discount": "Remise sur toute la facture",
+          "lines": "Lignes séparées"
+        },
+        "amount": "Remise (moins de {max})",
+        "lineAmount": "{name} (au plus {max})",
+        "reason": "Motif",
+        "reasonPlaceholder": "Par exemple : machine en panne pendant un jour",
+        "reasonMissing": "Indiquez un motif. Il figure sur la correction.",
+        "amountMissing": "Saisissez un montant valide, par exemple 25,00.",
+        "tooHigh": "Le montant est trop élevé. Pour supprimer toute la facture, annulez-la plutôt.",
+        "before": "Montant actuel de la facture",
+        "lowered": "Réduction",
+        "taxIncluded": "Dont TVA",
+        "after": "Nouveau montant de la facture",
+        "confirm": "Émettre la correction",
+        "success": "Correction {number} émise",
+        "error": "La correction n'a pas pu être émise."
+      },
+      "supplement": {
+        "action": "Facturer un supplément",
+        "title": "Créer une facturation complémentaire",
+        "description": "Pour tout ce qui s'ajoute après la facture. Une facture supplémentaire est créée avec son propre numéro.",
+        "previewDescription": "Vérifiez les informations. Une facture émise ne peut plus être modifiée. Rien n'est envoyé au client automatiquement.",
+        "kindLabel": "Que souhaitez-vous facturer ?",
+        "service": {
+          "title": "Prestation supplémentaire",
+          "description": "Taxée comme la location, par exemple retour tardif, nettoyage ou kilomètres supplémentaires"
+        },
+        "damage": {
+          "title": "Dommage ou perte",
+          "description": "Sans TVA, à titre de dédommagement",
+          "hint": "Un dédommagement est souvent hors du champ de la TVA, mais pas toujours. Si vous fournissez une prestation en échange, la TVA peut être due. En cas de doute, demandez à votre conseiller fiscal."
+        },
+        "newItems": "Nouveau dans la réservation, pas encore facturé",
+        "lineDescription": "Désignation",
+        "quantity": "Quantité",
+        "unitPrice": "Prix unitaire",
+        "remove": "Supprimer la ligne",
+        "services": {
+          "late": "Retour tardif",
+          "cleaning": "Nettoyage",
+          "km": "Kilomètres supplémentaires"
+        },
+        "addLine": "Ajouter une ligne",
+        "priceWithTax": "Saisissez les prix payés par le client, taxes comprises.",
+        "priceWithoutTax": "Aucune TVA n'est ajoutée à ces montants.",
+        "useDeposit": "Déduire de la caution (encore détenue : {amount})",
+        "incomplete": "Renseignez la désignation, la quantité et le prix de chaque ligne.",
+        "success": "Facturation complémentaire {number} émise",
+        "error": "La facturation complémentaire n'a pas pu être créée."
+      },
+      "deposit": {
+        "title": "Décompte de caution",
+        "open": "Reste à restituer : {amount}",
+        "settled": "Entièrement réglée"
+      }
     }
   },
   "storefront": {
@@ -10586,7 +10763,10 @@
         "download": "Télécharger",
         "types": {
           "invoice": "Facture",
-          "credit_note": "Avoir"
+          "credit_note": "Avoir",
+          "cancellation": "Facture d'annulation",
+          "supplement": "Facturation complémentaire",
+          "correction": "Correction de facture"
         }
       },
       "paymentPaid": "Payé",

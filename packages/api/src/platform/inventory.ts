@@ -122,6 +122,7 @@ const ROUTE = {
   contract: `${API}/reservations/[id]/contract/route.ts`,
   signedDocument: `${API}/reservations/[id]/signed-documents/[documentId]/route.ts`,
   invoice: `${API}/reservations/[id]/invoices/[invoiceId]/route.ts`,
+  depositStatement: `${API}/reservations/[id]/deposit-statement/route.ts`,
   voicePreview: `${API}/voice/preview/route.ts`,
   voiceRecording: `${API}/voice/recording/[conversationId]/route.ts`,
 } as const;
@@ -728,6 +729,60 @@ export const capabilities = [
     id: "reservations.generateInvoice",
     sources: [procedure("reservations", "generateInvoice")],
     kind: "write",
+    plan: { lot: "2e" },
+  },
+  {
+    id: "reservations.getInvoiceDraft",
+    sources: [procedure("reservations", "getInvoiceDraft")],
+    kind: "read",
+    plan: { lot: "2e" },
+  },
+  {
+    id: "reservations.cancelInvoice",
+    sources: [procedure("reservations", "cancelInvoice")],
+    kind: "write",
+    plan: { lot: "2e" },
+  },
+  {
+    id: "reservations.getInvoiceCorrectionDraft",
+    sources: [procedure("reservations", "getInvoiceCorrectionDraft")],
+    kind: "read",
+    plan: { lot: "2e" },
+  },
+  {
+    id: "reservations.previewInvoiceCorrection",
+    sources: [procedure("reservations", "previewInvoiceCorrection")],
+    kind: "read",
+    plan: { lot: "2e" },
+  },
+  {
+    id: "reservations.correctInvoice",
+    sources: [procedure("reservations", "correctInvoice")],
+    kind: "write",
+    plan: { lot: "2e" },
+  },
+  {
+    id: "reservations.getInvoiceSupplementDraft",
+    sources: [procedure("reservations", "getInvoiceSupplementDraft")],
+    kind: "read",
+    plan: { lot: "2e" },
+  },
+  {
+    id: "reservations.previewInvoiceSupplement",
+    sources: [procedure("reservations", "previewInvoiceSupplement")],
+    kind: "read",
+    plan: { lot: "2e" },
+  },
+  {
+    id: "reservations.issueInvoiceSupplement",
+    sources: [procedure("reservations", "issueInvoiceSupplement")],
+    kind: "write",
+    plan: { lot: "2e" },
+  },
+  {
+    id: "reservations.getDepositStatement",
+    sources: [route(ROUTE.depositStatement, "GET")],
+    kind: "read",
     plan: { lot: "2e" },
   },
   {
@@ -1408,6 +1463,18 @@ export const capabilities = [
   {
     id: "settings.updateInspections",
     sources: [procedure("inspections", "updateSettings")],
+    kind: "write",
+    plan: { lot: "6" },
+  },
+  {
+    id: "settings.getInvoiceNumbering",
+    sources: [procedure("settings", "getInvoiceNumbering")],
+    kind: "read",
+    plan: { lot: "6" },
+  },
+  {
+    id: "settings.updateInvoiceNumbering",
+    sources: [procedure("settings", "updateInvoiceNumbering")],
     kind: "write",
     plan: { lot: "6" },
   },

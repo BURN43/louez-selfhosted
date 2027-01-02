@@ -1224,7 +1224,8 @@
       "visibilityAi": "AI に見つけてもらう",
       "analyticsAi": "AIからの訪問",
       "visibilityPartners": "パートナー",
-      "menu": "メニュー"
+      "menu": "メニュー",
+      "invoices": "請求書"
     },
     "menu": {
       "groups": {
@@ -2902,7 +2903,8 @@
           "compare": "比較",
           "preparationSheetDetail": "アイテム、ユニット、顧客情報を印刷",
           "editNotes": "社内メモを編集",
-          "inspectionPhotos": "{count, plural, other {写真 # 枚}}"
+          "inspectionPhotos": "{count, plural, other {写真 # 枚}}",
+          "germanInvoices": "請求書（{count}）"
         },
         "menu": {
           "markPickedUpNow": "今すぐ受け取り済みにする",
@@ -3059,7 +3061,10 @@
         "downloadNamed": "{number} をダウンロード",
         "types": {
           "invoice": "請求書",
-          "credit_note": "クレジットノート"
+          "credit_note": "クレジットノート",
+          "cancellation": "取消請求書",
+          "supplement": "追加請求",
+          "correction": "請求書の訂正"
         },
         "transmission": {
           "not_applicable": "送信されない",
@@ -3069,7 +3074,8 @@
           "rejected": "拒否されました",
           "failed": "送信に失敗しました"
         },
-        "recheck": "送信ステータスをリフレッシュ"
+        "recheck": "送信ステータスをリフレッシュ",
+        "cancelled": "取消済み"
       },
       "periodStart": "スタート",
       "periodEnd": "終了",
@@ -6228,7 +6234,8 @@
         "errors": {
           "statusRequired": "少なくとも 1 つのステータスを選択します。",
           "noContracts": "この日付範囲およびこれらのステータスに一致する予約はありません。",
-          "exportFailed": "エクスポートに失敗しました。もう一度試してください。"
+          "exportFailed": "エクスポートに失敗しました。もう一度試してください。",
+          "noInvoices": "この期間に発行された請求書はありません。"
         },
         "customers": {
           "title": "顧客",
@@ -6239,6 +6246,16 @@
           "scopeAll": "すべての顧客",
           "scopePeriod": "期間内に作成",
           "onlyPeriod": "期間内に作成された顧客のみ"
+        },
+        "invoices": {
+          "title": "請求書台帳",
+          "description": "期間内に発行 · 番号、顧客、税率、税抜、税額、税込",
+          "button": "請求書台帳をエクスポート"
+        },
+        "invoicePdfs": {
+          "title": "請求書のPDF",
+          "description": "期間内に発行 · すべての請求書と取消請求書",
+          "button": "請求書PDFをエクスポート"
         }
       },
       "embed": {
@@ -7311,7 +7328,11 @@
           "confirmFinal": "アカウントを完全に削除する",
           "deletedTitle": "アカウントが削除されました",
           "deletedDescription": "あなたのアカウント、ストア、およびそれらのデータは削除されました。法定保存期間が終了するまで、Louez 請求レコードのみが分離されたままになります。",
-          "backHome": "家に戻る"
+          "backHome": "家に戻る",
+          "invoicesDescription": "ドイツの法律により8年間の保存が必要な請求書を発行しています（§ 14b UStG）。そのため、アカウントはまだ削除できません。",
+          "invoicesStore": "{name}：保存が必要な書類 {count} 件",
+          "invoicesExport": "請求書をエクスポート",
+          "invoicesThen": "エクスポートはいつでもダウンロードでき、このアカウントの外に保管することもできます。期間は請求書を発行した年の末日から始まります。その後、ここで削除できます。"
         },
         "signOut": "サインアウト",
         "signOutDescription": "このデバイスで",
@@ -8613,6 +8634,7 @@
       "menu": "メニュー",
       "productsUnits": "個体とラベル",
       "settingsExtras": "オプション",
+      "invoices": "請求書",
       "settingsPrinters": "プリンター"
     },
     "notificationsCenter": {
@@ -9471,6 +9493,161 @@
       },
       "renew": "新しいリンク",
       "retry": "再試行"
+    },
+    "invoices": {
+      "title": "請求書",
+      "description": "発行済みの請求書と取消請求書の一覧です。新しい請求書は予約から作成します。",
+      "export": "エクスポート",
+      "empty": {
+        "title": "請求書はまだありません",
+        "description": "予約を開いて請求書の作成を選んでください。自動送信は行われません。",
+        "action": "予約を見る"
+      },
+      "columns": {
+        "number": "請求書",
+        "date": "日付",
+        "customer": "顧客",
+        "reservation": "予約",
+        "total": "金額",
+        "files": "ファイル"
+      },
+      "status": {
+        "cancelled": "取消済み",
+        "cancellation": "取消",
+        "supplement": "追加請求",
+        "correction": "訂正"
+      },
+      "download": "{number}を{format}でダウンロード",
+      "missing": {
+        "title": "請求書に必要な情報が不足しています",
+        "openCompany": "会社情報を開く"
+      },
+      "problems": {
+        "testReservation": "テスト予約には請求書を発行しません。",
+        "alreadyInvoiced": "この予約にはすでに請求書があります。誤りがある場合は、先に取り消してください。",
+        "reservationNotBooked": "予約がまだ確定していないか、キャンセルされています。",
+        "nothingToInvoice": "レンタル金額が0です。請求するものがありません。",
+        "sellerMissing": "会社情報がまだ入力されていません。",
+        "sellerName": "会社情報に会社名がありません。",
+        "sellerAddress": "会社情報に完全な住所がありません。",
+        "sellerTaxNumber": "会社情報に税務番号またはVAT番号がありません。",
+        "customerName": "顧客の名前がありません。",
+        "customerAddress": "顧客の完全な住所がありません。",
+        "foreignBusiness": "顧客は国外の企業です。別の税務規則が適用されるため、税理士と一緒に請求書を作成してください。",
+        "taxRateMissing": "税率が設定されていない項目があります。",
+        "amountsDiffer": "項目の合計が予約の合計金額と一致しません。予約を編集画面で開き、もう一度保存してください。",
+        "invoiceMissing": "この予約にはまだ請求書がありません。先に請求書を作成してから、追加請求を作成してください。"
+      },
+      "issue": {
+        "title": "請求書を作成",
+        "description": "内容を確認してください。発行した請求書は変更できず、取消のみ可能です。顧客への自動送信は行われません。",
+        "missing": "まだ請求書を作成できません：",
+        "customer": "顧客",
+        "period": "サービス期間",
+        "net": "税抜",
+        "tax": "付加価値税",
+        "total": "合計",
+        "paid": "支払い済み",
+        "due": "未払い",
+        "smallBusiness": "UStG第19条の小規模事業者として付加価値税なし。",
+        "otherCharges": "損害、追加支払い、差し引いた保証金はこの請求書に含まれません。その後「追加請求する」をご利用ください。",
+        "confirm": "請求書を発行",
+        "success": "請求書を発行しました",
+        "error": "請求書を発行できませんでした。",
+        "loadError": "請求書の情報を読み込めませんでした。もう一度お試しください。",
+        "openCustomer": "顧客を開く",
+        "openTaxes": "税金を開く",
+        "compensation": "損害賠償として付加価値税なし。"
+      },
+      "cancel": {
+        "action": "取り消す",
+        "actionNamed": "{number}を取り消す",
+        "title": "請求書{number}を取り消しますか？",
+        "description": "独自の番号を持つ取消請求書が発行されます。以前の訂正も含めて請求書全体を取り消します。元の請求書は保存され、その後新しい請求書を作成できます。支払いは返金されません。",
+        "confirm": "取消請求書を発行",
+        "success": "取消請求書{number}を発行しました",
+        "error": "請求書を取り消せませんでした。"
+      },
+      "numbering": {
+        "action": "請求書番号",
+        "title": "請求書番号",
+        "description": "番号は連番で、毎年1から始まります。次の番号は大きくすることだけができます（以前に請求書を発行していた場合など）。",
+        "invoices": "請求書",
+        "cancellations": "取消と訂正",
+        "prefix": "接頭辞",
+        "next": "次の番号",
+        "preview": "次：{number}",
+        "saved": "請求書番号を保存しました",
+        "error": "請求書番号を保存できませんでした。",
+        "invalid": "接頭辞は1～8文字の英数字、番号は1～999999で入力してください。",
+        "prefixTaken": "請求書と取消請求書には、もう一方で使われていない異なる接頭辞が必要です。",
+        "numberTaken": "この番号は使用済みです。より大きい番号を選んでください。"
+      },
+      "preview": "プレビューへ進む",
+      "correct": {
+        "action": "金額を減らす",
+        "actionNamed": "請求書 {number} の金額を減らす",
+        "title": "請求書 {number} を減額",
+        "description": "請求書の訂正（一般に貸方票と呼ばれるもの）を発行します。請求書自体は変わりません。",
+        "previewDescription": "内容を確認してください。発行した訂正は変更できません。お客様に自動で送信されることはなく、返金も行われません。",
+        "modeLabel": "何を減額しますか？",
+        "mode": {
+          "discount": "請求書全体の値引き",
+          "lines": "個別の明細"
+        },
+        "amount": "値引き額（{max} 未満）",
+        "lineAmount": "{name}（最大 {max}）",
+        "reason": "理由",
+        "reasonPlaceholder": "例：機械が1日故障していた",
+        "reasonMissing": "理由を入力してください。訂正に記載されます。",
+        "amountMissing": "有効な金額を入力してください。例：25.00",
+        "tooHigh": "金額が高すぎます。請求書全体を取り消す場合は、取消を行ってください。",
+        "before": "これまでの請求額",
+        "lowered": "減額",
+        "taxIncluded": "うち付加価値税",
+        "after": "新しい請求額",
+        "confirm": "訂正を発行",
+        "success": "請求書訂正 {number} を発行しました",
+        "error": "訂正を発行できませんでした。"
+      },
+      "supplement": {
+        "action": "追加請求する",
+        "title": "追加請求を作成",
+        "description": "請求書の後に発生したもののためです。独自の番号を持つ追加の請求書が作成されます。",
+        "previewDescription": "内容を確認してください。発行した請求書は変更できません。お客様に自動で送信されることはありません。",
+        "kindLabel": "何を請求しますか？",
+        "service": {
+          "title": "追加サービス",
+          "description": "レンタルと同じ税率です。例：返却の遅れ、清掃、超過キロ"
+        },
+        "damage": {
+          "title": "損害または紛失",
+          "description": "損害賠償として付加価値税なし",
+          "hint": "損害賠償は課税対象外となることが多いですが、常にそうとは限りません。対価としてサービスを提供する場合、付加価値税がかかることがあります。迷う場合は税理士にご相談ください。"
+        },
+        "newItems": "予約に追加され、まだ請求していないもの",
+        "lineDescription": "内容",
+        "quantity": "数量",
+        "unitPrice": "単価",
+        "remove": "明細を削除",
+        "services": {
+          "late": "返却の遅れ",
+          "cleaning": "清掃",
+          "km": "超過キロ"
+        },
+        "addLine": "明細を追加",
+        "priceWithTax": "お客様が支払う税込価格を入力してください。",
+        "priceWithoutTax": "これらの金額に付加価値税は加算されません。",
+        "useDeposit": "保証金から差し引く（預かり中：{amount}）",
+        "incomplete": "すべての明細の内容、数量、価格を入力してください。",
+        "success": "追加請求 {number} を発行しました",
+        "error": "追加請求を作成できませんでした。"
+      },
+      "deposit": {
+        "title": "保証金の精算",
+        "open": "返金予定：{amount}",
+        "settled": "精算済み"
+      }
     }
   },
   "storefront": {
@@ -10586,7 +10763,10 @@
         "download": "ダウンロード",
         "types": {
           "invoice": "請求書",
-          "credit_note": "クレジットノート"
+          "credit_note": "クレジットノート",
+          "cancellation": "取消請求書",
+          "supplement": "追加請求",
+          "correction": "請求書の訂正"
         }
       },
       "paymentPaid": "支払い済み",

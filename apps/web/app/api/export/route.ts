@@ -43,6 +43,11 @@ export async function GET(request: Request) {
     type: requestParams.type,
     format: requestParams.format,
     ...dateRange,
+    days:
+      requestParams.startDate && requestParams.endDate
+        ? { startDate: requestParams.startDate, endDate: requestParams.endDate }
+        : undefined,
+    german: store.settings?.country === 'DE',
     includeSensitive: requestParams.includeSensitive === 'true',
   }
   const data = await queryExportData(store.id, params)
@@ -63,7 +68,7 @@ export async function GET(request: Request) {
     })
   }
 
-  const csv = generateCsv(data.headers, data.rows)
+  const csv = generateCsv(data.headers, data.rows, { german: params.german })
   return new NextResponse(csv, {
     headers: {
       'Content-Type': 'text/csv; charset=utf-8',

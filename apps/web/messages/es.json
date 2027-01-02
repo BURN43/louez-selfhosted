@@ -1224,7 +1224,8 @@
       "visibilityAi": "Que te encuentren las IA",
       "analyticsAi": "Visitas de IA",
       "visibilityPartners": "Socios",
-      "menu": "Menú"
+      "menu": "Menú",
+      "invoices": "Facturas"
     },
     "menu": {
       "groups": {
@@ -2902,7 +2903,8 @@
           "compare": "Comparar",
           "preparationSheetDetail": "Artículos, unidades y datos del cliente, para imprimir",
           "editNotes": "Editar notas internas",
-          "inspectionPhotos": "{count, plural, one {# foto} other {# fotos}}"
+          "inspectionPhotos": "{count, plural, one {# foto} other {# fotos}}",
+          "germanInvoices": "Facturas ({count})"
         },
         "menu": {
           "markPickedUpNow": "Marcar recogido ahora",
@@ -3059,7 +3061,10 @@
         "downloadNamed": "Descargar {number}",
         "types": {
           "invoice": "Factura",
-          "credit_note": "Nota de crédito"
+          "credit_note": "Nota de crédito",
+          "cancellation": "Factura de anulación",
+          "supplement": "Cargo posterior",
+          "correction": "Corrección de factura"
         },
         "transmission": {
           "not_applicable": "No transmitida",
@@ -3069,7 +3074,8 @@
           "rejected": "Rechazada",
           "failed": "Error de transmisión"
         },
-        "recheck": "Actualizar el estado de transmisión"
+        "recheck": "Actualizar el estado de transmisión",
+        "cancelled": "Anulada"
       },
       "periodStart": "Inicio",
       "periodEnd": "Fin",
@@ -6090,7 +6096,8 @@
         "errors": {
           "statusRequired": "Seleccione al menos un estado.",
           "noContracts": "Ninguna reserva coincide con este período y estos estados.",
-          "exportFailed": "Error en la exportación. Por favor, inténtelo de nuevo."
+          "exportFailed": "Error en la exportación. Por favor, inténtelo de nuevo.",
+          "noInvoices": "No se emitieron facturas en este periodo."
         },
         "customers": {
           "title": "Clientes",
@@ -6101,6 +6108,16 @@
           "scopeAll": "Todos sus clientes",
           "scopePeriod": "Creados en el periodo",
           "onlyPeriod": "Solo los clientes creados en el periodo"
+        },
+        "invoices": {
+          "title": "Diario de facturas",
+          "description": "Emitidas en el periodo · número, cliente, tipo de IVA, neto, IVA y bruto",
+          "button": "Exportar diario de facturas"
+        },
+        "invoicePdfs": {
+          "title": "Facturas en PDF",
+          "description": "Emitidas en el periodo · todas las facturas y anulaciones",
+          "button": "Exportar facturas en PDF"
         }
       },
       "embed": {
@@ -7173,7 +7190,11 @@
           "confirmFinal": "Eliminar mi cuenta definitivamente",
           "deletedTitle": "Cuenta eliminada",
           "deletedDescription": "Tu cuenta, tus tiendas y sus datos se han eliminado. Solo los posibles justificantes de facturación de Louez permanecen aislados hasta el final de su plazo legal de conservación.",
-          "backHome": "Volver al inicio"
+          "backHome": "Volver al inicio",
+          "invoicesDescription": "Ha emitido facturas que la ley alemana obliga a conservar ocho años (§ 14b UStG). Por eso su cuenta aún no se puede eliminar.",
+          "invoicesStore": "{name}: {count} documentos que conservar",
+          "invoicesExport": "Exportar facturas",
+          "invoicesThen": "Puede descargar la exportación cuando quiera, también para archivarla fuera de esta cuenta. El plazo empieza al final del año en que se emitió la factura. Después podrá eliminar la cuenta aquí."
         },
         "signOut": "Cerrar sesión",
         "signOutDescription": "En este dispositivo",
@@ -8613,6 +8634,7 @@
       "menu": "Menú",
       "productsUnits": "Unidades y etiquetas",
       "settingsExtras": "Extras",
+      "invoices": "Facturas",
       "settingsPrinters": "Impresoras"
     },
     "notificationsCenter": {
@@ -9471,6 +9493,161 @@
       },
       "renew": "Nuevo enlace",
       "retry": "Reintentar"
+    },
+    "invoices": {
+      "title": "Facturas",
+      "description": "Todas las facturas y anulaciones emitidas. Crea las nuevas facturas desde la reserva.",
+      "export": "Exportar",
+      "empty": {
+        "title": "Aún no hay facturas",
+        "description": "Abre una reserva y elige crear la factura. No se envía nada automáticamente.",
+        "action": "Ver reservas"
+      },
+      "columns": {
+        "number": "Factura",
+        "date": "Fecha",
+        "customer": "Cliente",
+        "reservation": "Reserva",
+        "total": "Importe",
+        "files": "Archivos"
+      },
+      "status": {
+        "cancelled": "Anulada",
+        "cancellation": "Anulación",
+        "supplement": "Cargo posterior",
+        "correction": "Corrección"
+      },
+      "download": "Descargar {number} en {format}",
+      "missing": {
+        "title": "Faltan datos para facturar",
+        "openCompany": "Abrir datos de la empresa"
+      },
+      "problems": {
+        "testReservation": "Las reservas de prueba no llevan factura.",
+        "alreadyInvoiced": "Esta reserva ya tiene una factura. Anúlala primero si hay algún error.",
+        "reservationNotBooked": "La reserva aún no está confirmada o fue cancelada.",
+        "nothingToInvoice": "El importe del alquiler es 0. No hay nada que facturar.",
+        "sellerMissing": "Los datos de la empresa aún no están completos.",
+        "sellerName": "Falta el nombre en los datos de la empresa.",
+        "sellerAddress": "Falta la dirección completa en los datos de la empresa.",
+        "sellerTaxNumber": "Falta el número fiscal o el número de IVA en los datos de la empresa.",
+        "customerName": "Falta el nombre del cliente.",
+        "customerAddress": "Falta la dirección completa del cliente.",
+        "foreignBusiness": "El cliente es una empresa extranjera. Se aplican otras normas fiscales: prepara esta factura con tu asesor fiscal.",
+        "taxRateMissing": "Al menos una línea no tiene tipo de IVA.",
+        "amountsDiffer": "Las líneas no suman el total de la reserva. Abre la reserva para editarla y guárdala de nuevo.",
+        "invoiceMissing": "Esta reserva aún no tiene factura. Cree primero la factura y después el cargo posterior."
+      },
+      "issue": {
+        "title": "Crear factura",
+        "description": "Revisa los datos. Una factura emitida ya no se puede modificar, solo anular. No se envía nada automáticamente al cliente.",
+        "missing": "La factura aún no se puede crear:",
+        "customer": "Cliente",
+        "period": "Periodo de servicio",
+        "net": "Neto",
+        "tax": "IVA",
+        "total": "Total",
+        "paid": "Ya pagado",
+        "due": "Pendiente",
+        "smallBusiness": "Sin IVA, como pequeña empresa según el § 19 UStG.",
+        "otherCharges": "Los daños, pagos posteriores y la fianza retenida no figuran en esta factura. Use después «Cobrar más».",
+        "confirm": "Emitir factura",
+        "success": "Factura emitida",
+        "error": "No se pudo emitir la factura.",
+        "loadError": "No se pudieron cargar los datos de la factura. Inténtalo de nuevo.",
+        "openCustomer": "Abrir cliente",
+        "openTaxes": "Abrir impuestos",
+        "compensation": "Sin IVA, como indemnización."
+      },
+      "cancel": {
+        "action": "Anular factura",
+        "actionNamed": "Anular {number}",
+        "title": "¿Anular la factura {number}?",
+        "description": "Se emite una factura de anulación con número propio. Anula toda la factura, incluidas las correcciones anteriores. La factura se conserva y después puede crear una nueva. No se reembolsa ningún pago.",
+        "confirm": "Emitir anulación",
+        "success": "Anulación {number} emitida",
+        "error": "No se pudo anular la factura."
+      },
+      "numbering": {
+        "action": "Números de factura",
+        "title": "Números de factura",
+        "description": "Los números son consecutivos y vuelven a empezar en 1 cada año. Solo puedes aumentar el siguiente número, por ejemplo si ya habías hecho facturas antes.",
+        "invoices": "Facturas",
+        "cancellations": "Anulaciones y correcciones",
+        "prefix": "Prefijo",
+        "next": "Siguiente número",
+        "preview": "Siguiente: {number}",
+        "saved": "Números de factura guardados",
+        "error": "No se pudieron guardar los números de factura.",
+        "invalid": "El prefijo tiene de 1 a 8 letras o cifras y el número está entre 1 y 999999.",
+        "prefixTaken": "Las facturas y las anulaciones necesitan dos prefijos distintos que no se hayan usado para el otro tipo.",
+        "numberTaken": "Este número ya está asignado. Elige uno más alto."
+      },
+      "preview": "Continuar a la vista previa",
+      "correct": {
+        "action": "Reducir importe",
+        "actionNamed": "Reducir el importe de la factura {number}",
+        "title": "Reducir la factura {number}",
+        "description": "Emite una corrección de factura, a menudo llamada abono. La factura en sí no cambia.",
+        "previewDescription": "Revise los datos. Una corrección emitida ya no se puede modificar. No se envía nada automáticamente al cliente ni se reembolsa dinero.",
+        "modeLabel": "¿Qué desea reducir?",
+        "mode": {
+          "discount": "Descuento en toda la factura",
+          "lines": "Líneas concretas"
+        },
+        "amount": "Descuento (menos de {max})",
+        "lineAmount": "{name} (máximo {max})",
+        "reason": "Motivo",
+        "reasonPlaceholder": "Por ejemplo: la máquina estuvo averiada un día",
+        "reasonMissing": "Indique un motivo. Aparece en la corrección.",
+        "amountMissing": "Introduzca un importe válido, por ejemplo 25,00.",
+        "tooHigh": "El importe es demasiado alto. Si quiere eliminar toda la factura, anúlela.",
+        "before": "Importe actual de la factura",
+        "lowered": "Reducción",
+        "taxIncluded": "IVA incluido",
+        "after": "Nuevo importe de la factura",
+        "confirm": "Emitir corrección",
+        "success": "Corrección {number} emitida",
+        "error": "No se pudo emitir la corrección."
+      },
+      "supplement": {
+        "action": "Cobrar más",
+        "title": "Crear cargo posterior",
+        "description": "Para todo lo que surja después de la factura. Se crea una factura adicional con número propio.",
+        "previewDescription": "Revise los datos. Una factura emitida ya no se puede modificar. No se envía nada automáticamente al cliente.",
+        "kindLabel": "¿Qué desea cobrar?",
+        "service": {
+          "title": "Servicio adicional",
+          "description": "Con los mismos impuestos que el alquiler, por ejemplo devolución tardía, limpieza o kilómetros extra"
+        },
+        "damage": {
+          "title": "Daño o pérdida",
+          "description": "Sin IVA, como indemnización",
+          "hint": "Una indemnización a menudo no está sujeta al IVA, pero no siempre. Si presta un servicio a cambio, puede haber IVA. En caso de duda, consulte a su asesor fiscal."
+        },
+        "newItems": "Nuevo en la reserva, aún sin facturar",
+        "lineDescription": "Descripción",
+        "quantity": "Cantidad",
+        "unitPrice": "Precio unitario",
+        "remove": "Eliminar línea",
+        "services": {
+          "late": "Devolución tardía",
+          "cleaning": "Limpieza",
+          "km": "Kilómetros extra"
+        },
+        "addLine": "Añadir línea",
+        "priceWithTax": "Introduzca los precios que paga el cliente, impuestos incluidos.",
+        "priceWithoutTax": "A estos importes no se les añade IVA.",
+        "useDeposit": "Descontar de la fianza (aún retenida: {amount})",
+        "incomplete": "Rellene la descripción, la cantidad y el precio de cada línea.",
+        "success": "Cargo posterior {number} emitido",
+        "error": "No se pudo crear el cargo posterior."
+      },
+      "deposit": {
+        "title": "Liquidación de la fianza",
+        "open": "Pendiente de devolver: {amount}",
+        "settled": "Totalmente liquidada"
+      }
     }
   },
   "storefront": {
@@ -10597,7 +10774,10 @@
         "download": "Descargar",
         "types": {
           "invoice": "Factura",
-          "credit_note": "Nota de crédito"
+          "credit_note": "Nota de crédito",
+          "cancellation": "Factura de anulación",
+          "supplement": "Cargo posterior",
+          "correction": "Corrección de factura"
         }
       },
       "paymentPaid": "Pagado",

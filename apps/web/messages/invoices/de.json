@@ -1,0 +1,90 @@
+{
+  "documentType": {
+    "invoice": "Rechnung",
+    "creditNote": "Stornorechnung"
+  },
+  "labels": {
+    "number": "Nr.",
+    "date": "Rechnungsdatum:",
+    "seller": "Rechnungssteller",
+    "buyer": "Rechnung an",
+    "contact": "Ansprechpartner",
+    "companyNumber": "Registernummer",
+    "siret": "SIRET",
+    "vatNumber": "USt-IdNr.",
+    "rcs": "Handelsregister",
+    "shareCapital": "Stammkapital",
+    "precedingInvoice": "Storno zur Rechnung",
+    "payment": "Zahlung",
+    "paymentDate": "Zahlungsdatum",
+    "paymentMethod": "Zahlungsart"
+  },
+  "table": {
+    "description": "Leistung",
+    "quantity": "Menge",
+    "unitPriceExclTax": "Einzelpreis netto",
+    "vatRate": "USt.",
+    "totalExclTax": "Netto"
+  },
+  "vat": {
+    "title": "Umsatzsteuer",
+    "rate": "Satz",
+    "taxableAmount": "Netto",
+    "taxAmount": "Steuer"
+  },
+  "totals": {
+    "exclTax": "Nettobetrag",
+    "tax": "Umsatzsteuer",
+    "inclTax": "Gesamtbetrag"
+  },
+  "german": {
+    "owner": "Inhaber",
+    "taxNumber": "Steuernummer",
+    "reservation": "Buchung",
+    "servicePeriod": "Leistungszeitraum",
+    "position": "Pos.",
+    "gross": "Brutto",
+    "number": "Rechnungsnummer",
+    "cancellationNumber": "Stornonummer",
+    "issueDate": "Datum",
+    "buyerVatNumber": "Ihre USt-IdNr.",
+    "intro": "Vielen Dank für Ihre Buchung. Wir berechnen Ihnen:",
+    "taxAtRate": "Umsatzsteuer {rate} %",
+    "paid": "Bezahlt",
+    "due": "Noch zu zahlen",
+    "paidOn": "{method} am {date}",
+    "dueNow": "Zahlbar sofort ohne Abzug.",
+    "settled": "Der Rechnungsbetrag ist vollständig bezahlt.",
+    "cancelled": "Diese Stornorechnung hebt die Rechnung {number} vom {date} vollständig auf.",
+    "page": "Seite {page} von {total}",
+    "correctionNumber": "Korrekturnummer",
+    "rentalPeriod": "Mietzeitraum",
+    "cancelledWithCorrections": "Diese Stornorechnung hebt die Rechnung {number} vom {date} vollständig auf, samt Rechnungskorrektur {corrections}.",
+    "corrected": "Wir korrigieren die Rechnung {number} vom {date} und mindern ihren Betrag. Grund: {reason}",
+    "supplementIntro": "Nachberechnung zu Ihrer Buchung {reservation}, zusätzlich zur Rechnung {number} vom {date}:",
+    "newTotal": "Rechnung {number} neu"
+  },
+  "methods": {
+    "stripe": "Onlinezahlung",
+    "cash": "Bar",
+    "card": "Karte",
+    "transfer": "Überweisung",
+    "check": "Scheck",
+    "other": "Sonstige Zahlung",
+    "deposit": "Aus der Kaution"
+  },
+  "deposit": {
+    "title": "Kautionsabrechnung",
+    "intro": "So haben wir die Kaution zu Ihrer Buchung abgerechnet:",
+    "entry": "Vorgang",
+    "amount": "Betrag",
+    "received": "Kaution erhalten",
+    "kept": "Einbehalten",
+    "keptUnstated": "Schaden",
+    "seeInvoice": "siehe Rechnung {number}",
+    "returned": "Zurückgezahlt",
+    "open": "Noch zurückzuzahlen",
+    "settled": "Die Kaution ist vollständig abgerechnet.",
+    "noInvoice": "Diese Abrechnung ist keine Rechnung und enthält keine Umsatzsteuer."
+  }
+}

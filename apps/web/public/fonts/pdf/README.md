@@ -7,6 +7,11 @@
 - `Inter-{Regular,Bold}.ttf`: Inter 4.1 bundled by the existing PDF renderer.
   Source: [Inter v4.1](https://github.com/rsms/inter/releases/tag/v4.1).
   License: `OFL.txt` (SIL OFL 1.1).
+- `Archivo-{Regular,Bold}.ttf`: static cuts (wght 400 and 700, wdth 100) of the
+  variable Archivo, made with fonttools `varLib.instancer`; the storefront's
+  typeface on the German invoice. Source:
+  [google/fonts](https://github.com/google/fonts/tree/main/ofl/archivo).
+  License: `Archivo-OFL.txt` (SIL OFL 1.1).
 
 CJK uses a single Medium face for regular and emphasized text. Complete fonts
 are deliberate: PDF data can contain names and equipment descriptions absent
