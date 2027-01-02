@@ -91,7 +91,7 @@ export const ProductFormTemplatesDialog = ({
   const tForm = useTranslations("dashboard.products.form");
   const [open, setOpen] = useState(false);
   // A template leaving unit tracking, with units entered: confirmed first,
-  // as the stock options ask (`useStockOptionChooser`).
+  // as the stock fields ask (`ProductStockFields`).
   const [pendingTemplate, setPendingTemplate] = useState<ProductTemplate | null>(null);
   const current = matchProductTemplate(watchedValues.pricingKind, getStockOption(watchedValues));
   const unitCount = watchedValues.units?.length ?? 0;
@@ -108,7 +108,7 @@ export const ProductFormTemplatesDialog = ({
       });
     }
     form.setFieldValue("pricingKind", template.pricingKind);
-    // Leaving unit tracking drops the units entered so far, as the stock menu does.
+    // Leaving unit tracking drops the units entered so far, as the stock fields do.
     if (template.stock !== "units") {
       form.setFieldValue("units", []);
       form.setFieldValue("bookingAttributeAxes", []);

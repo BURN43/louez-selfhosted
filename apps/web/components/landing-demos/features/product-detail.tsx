@@ -59,12 +59,7 @@ export const ProductDetail = ({
             stockKind="returnable"
             currency="EUR"
           />
-          <ProductInventorySectionView
-            productId={data.product.id}
-            inventoryDetail={data.inventoryDetail}
-            stockKind="returnable"
-            readOnly
-          />
+          <ProductInventorySectionView units={data.inventoryDetail.units} />
           <Card data-demo-target="product-reservations">
             <ProductReservationsSectionBody
               reservationsPage={data.reservationsPage}

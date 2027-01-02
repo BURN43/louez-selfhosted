@@ -68,6 +68,7 @@ const resolvedTent = {
   enforceStrictTiers: false,
   pricingTiers: [],
   combination: null,
+  extraQuantity: null,
 };
 
 const PolicyProbe = () => {

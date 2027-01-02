@@ -54,7 +54,7 @@ export async function loadProductFormProps(store: CurrentStore, id: string) {
         },
       },
       units: {
-        orderBy: (units, { asc }) => [asc(units.identifier)],
+        orderBy: (units, { asc }) => [asc(units.assetNumber), asc(units.identifier)],
       },
     },
   });

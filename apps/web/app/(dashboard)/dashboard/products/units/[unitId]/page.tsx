@@ -57,7 +57,9 @@ const UnitPage = async ({ params }: UnitPageProps) => {
   const label = unit.assetNumber ?? unit.identifier;
   const details = [
     { label: t("storageLocation"), value: unit.storageLocation },
-    { label: tInventory("identifier"), value: unit.identifier },
+    ...(unit.identifier === unit.assetNumber
+      ? []
+      : [{ label: t("stock.ownName"), value: unit.identifier }]),
     ...unitFieldsOf(unit.assetType).map((field) => {
       const value = unit[field];
       return {

@@ -1,18 +1,15 @@
 "use client";
 
-import { type ReactNode, useCallback, useLayoutEffect, useState } from "react";
+import { type ReactNode, useLayoutEffect } from "react";
 
 import { useTranslations } from "next-intl";
 
-import { Settings2 } from "lucide-react";
-
-import { Badge, Button, Tabs, TabsList, TabsTab } from "@louez/ui";
+import { Tabs, TabsList, TabsTab } from "@louez/ui";
 import { cn } from "@louez/utils";
 
 import { ProductForm } from "../../product-form";
-import { getStockOption } from "../../utils/util.product-kind-choices";
+import { StockFold } from "../../components/product-stock-fields";
 import { useProductDetailTab } from "../hooks/use-product-detail-tab";
-import { ProductStockModeSummary } from "./product-stock-mode-summary";
 import { FLAT_TAB_SECTIONS, HIDE_FORM_SECTION_TITLES } from "./product-detail-tabs.constants";
 import {
   phoneProductTab,
@@ -46,17 +43,8 @@ interface ProductDetailTabsProps {
   productId: string;
   /** The Réservations tab: planning and what goes with it. */
   reservations: ReactNode;
-  /** The units' activity, for a product that tracks them, under its inventory. */
+  /** The units' activity, for a product that numbers them, folded under its stock. */
   history: ReactNode | null;
-  /** How many units the inventory lists, beside its name in the switch. */
-  inventoryCount: number;
-  /**
-   * A product tracking units opens Stock on its inventory (live statuses,
-   * service actions); the « Inventaire | Gérer le stock » switch goes from one
-   * to the other. Other products show the stock card directly: its counter
-   * is the inventory.
-   */
-  inventory: ReactNode | null;
   /** The product's figures and its dates: a tab on a phone, where the header has no room. */
   figures: ReactNode;
   /** The product form, edited in place one card per tab. */
@@ -76,30 +64,18 @@ export const ProductDetailTabs = ({
   productId,
   reservations,
   history,
-  inventory,
-  inventoryCount,
   figures,
   formProps,
 }: ProductDetailTabsProps) => {
   const t = useTranslations("dashboard.products");
+  const tAssets = useTranslations("assets");
   const [openTab, setTab, namedTab] = useProductDetailTab({ storeId, productId });
   // Both layouts are in the page and CSS shows one of them, so the server
   // renders a phone's page too. They differ on two points: a phone edits on one
   // page, photos first, and has a tab for the figures.
   const tab = wideProductTab(openTab);
   const phoneTab = phoneProductTab(namedTab);
-  const [editingStock, setEditingStock] = useState(false);
-
-  const go = useCallback(
-    (next: ProductDetailTab, nextEditingStock = false) => {
-      setTab(next);
-      setEditingStock(nextEditingStock);
-    },
-    [setTab],
-  );
-
-  // Older links name the tab by fragment (`#section-pricing`, the stock
-  // editor's `#section-stock`): it opens that tab, then leaves the URL to
+  // Older links name the tab by fragment (`#section-pricing`): it opens that tab, then leaves the URL to
   // `?tab=`, so a later reload does not reopen the fragment's tab. Before
   // paint, so such a link does not show another tab first.
   useLayoutEffect(() => {
@@ -111,12 +87,12 @@ export const ProductDetailTabs = ({
         "",
         window.location.pathname + window.location.search,
       );
-      go(fromHash.tab, fromHash.editingStock);
+      setTab(fromHash);
     };
     sync();
     window.addEventListener("hashchange", sync);
     return () => window.removeEventListener("hashchange", sync);
-  }, [go]);
+  }, [setTab]);
 
   const labels: Record<(typeof PRODUCT_DETAIL_TABS)[number], string> = {
     reservations: t("detail.reservations.title"),
@@ -135,12 +111,6 @@ export const ProductDetailTabs = ({
   const shownOn = (wide: boolean, phone: boolean) =>
     cn(!wide && "md:hidden", !phone && "max-md:hidden");
 
-  // A product tracking units: Stock shows its inventory, then its units'
-  // activity; « Gérer le stock » opens the stock card in a dialog over them.
-  const tracksInventory = inventory !== null;
-  // Under the inventory the form keeps Stock open: its stock card lives in
-  // the dialog, so what shows is the product's delivery mode, reachable on
-  // every product (production showed it on every edit page).
   const visibleSection = tab === "reservations" ? null : (tab as ProductFormSectionKey);
 
   return (
@@ -161,7 +131,7 @@ export const ProductDetailTabs = ({
             type="button"
             aria-pressed={key === phoneTab}
             data-phone-tab={key}
-            onClick={() => go(key === "edit" ? "product" : key)}
+            onClick={() => setTab(key === "edit" ? "product" : key)}
             className="h-12 shrink-0 border-b-3 border-transparent text-body-l text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring aria-pressed:border-foreground aria-pressed:font-semibold aria-pressed:text-foreground max-[22.5rem]:text-body-m"
           >
             {phoneLabels[key]}
@@ -170,7 +140,7 @@ export const ProductDetailTabs = ({
       </div>
 
       <div className="overflow-x-auto max-md:hidden">
-        <Tabs value={tab} onValueChange={(value) => go(value as ProductDetailTab)}>
+        <Tabs value={tab} onValueChange={(value) => setTab(value as ProductDetailTab)}>
           <TabsList>
             {PRODUCT_DETAIL_TABS.map((key) => (
               <TabsTab key={key} value={key} className="grow-0 px-l! pointer-coarse:h-11">
@@ -201,36 +171,6 @@ export const ProductDetailTabs = ({
         </div>
 
         <div className={cn(FLAT_SECTIONS, HIDE_FORM_SECTION_TITLES)}>
-          {tracksInventory ? (
-            <div className={cn("space-y-xxl", shownOn(tab === "stock", phoneTab === "stock"))}>
-              {/* How the stock is followed first: the inventory reads by it. */}
-              <ProductStockModeSummary
-                option={getStockOption({
-                  stockKind: formProps.product?.stockKind ?? undefined,
-                  trackUnits: formProps.product?.trackUnits,
-                })}
-                action={
-                  <Button variant="outline" onClick={() => go("stock", true)}>
-                    <Settings2 data-slot="icon" className="size-4" />
-                    {t("detail.inventory.manageStock")}
-                  </Button>
-                }
-              />
-              <section className="space-y-l" aria-labelledby="product-inventory-title">
-                <h2
-                  id="product-inventory-title"
-                  className="flex items-center gap-m text-body-l font-heavy"
-                >
-                  {t("detail.inventory.title")}
-                  <Badge variant="secondary" size="sm" className="tabular-nums">
-                    {inventoryCount}
-                  </Badge>
-                </h2>
-                {inventory}
-              </section>
-            </div>
-          ) : null}
-
           {/* Keyed by product, as before: going from one product's page to
               another's starts its form afresh, never on the last one's values. */}
           <ProductForm
@@ -238,25 +178,17 @@ export const ProductDetailTabs = ({
             {...formProps}
             visibleSection={visibleSection}
             phoneView={phoneTab === "edit" || phoneTab === "stock" ? phoneTab : null}
-            onRevealField={(place) =>
-              place === "delivery"
-                ? go("stock")
-                : go(place, place === "stock" && inventory !== null)
-            }
-            stockDialog={
-              inventory !== null
-                ? {
-                    open: openTab === "stock" && editingStock,
-                    onOpenChange: (open) => go("stock", open),
-                  }
-                : undefined
-            }
+            onRevealField={(place) => setTab(place === "delivery" ? "stock" : place)}
           />
 
-          {/* The units' activity last: long, it would push the delivery mode
-              out of reach. */}
-          {tracksInventory && history ? (
-            <div className={shownOn(tab === "stock", phoneTab === "figures")}>{history}</div>
+          {/* The units' activity last, folded: few come to read it. */}
+          {history ? (
+            <div className={shownOn(tab === "stock", phoneTab === "figures")}>
+              {/* Right under the form's own fold, as one list. */}
+              <div className="md:-mt-[calc(var(--space-xxl)*2)]">
+                <StockFold title={tAssets("stock.history")}>{history}</StockFold>
+              </div>
+            </div>
           ) : null}
         </div>
       </div>

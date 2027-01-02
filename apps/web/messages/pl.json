@@ -1821,13 +1821,8 @@
         "depositPlaceholder": "200,00",
         "stock": "Stan magazynowy",
         "quantity": "Dostępna ilość",
-        "quantityHelp": "Liczba jednostek dostępnych do wynajmu",
-        "consumableQuantityHelp": "Stan na półce: spada przy każdej potwierdzonej rezerwacji i rośnie po uzupełnieniu.",
-        "stockKindQuestion": "Jak śledzić stan tego produktu?",
-        "stockModeLabel": "Śledzenie stanu",
         "stockOptionBlocked": "Zablokowane przez trwające rezerwacje.",
-        "stockOptionRemovesUnits": "{count, plural, one {Zarejestrowana jednostka zostanie usunięta.} few {# zarejestrowane jednostki zostaną usunięte.} many {# zarejestrowanych jednostek zostanie usuniętych.} other {# zarejestrowanych jednostek zostanie usuniętych.}}",
-        "choiceChange": "Zmień wybór: {choice}",
+        "stockOptionRemovesUnits": "{count, plural, one {Zapisanie usunie numer i dane Twojej sztuki. Liczba zostaje.} few {Zapisanie usunie numery i dane # sztuk. Liczba zostaje.} many {Zapisanie usunie numery i dane # sztuk. Liczba zostaje.} other {Zapisanie usunie numery i dane # sztuk. Liczba zostaje.}}",
         "kindExamples": {
           "title": "Przykłady: {option}",
           "description": "Produkty pasujące do tego wyboru, według branży.",
@@ -1900,10 +1895,6 @@
         "stockKindConsumableSwitchesPricing": "Cena zmieni się na ryczałtową.",
         "stockKindUntracked": "Bez śledzenia stanu",
         "stockKindUntrackedDescription": "Bez ilości do zarządzania. Daty i zasady nadal obowiązują.",
-        "untrackedStockHelp": "Ilość nie jest śledzona ani ograniczana. Daty i zasady rezerwacji nadal obowiązują.",
-        "stockKindChangeBlockedTitle": "Rodzaj zapasu zablokowany",
-        "stockKindChangeBlocked": "Ten produkt znajduje się w poniższych rezerwacjach. Anuluj lub zakończ je przed zmianą rodzaju zapasu.",
-        "stockKindBlockingReservation": "Rezerwacja #{number}",
         "publication": "Publikacja",
         "statusActive": "Aktywny",
         "statusActiveDescription": "Widoczny w sklepie",
@@ -1985,75 +1976,16 @@
           "limitReached": "Produkt może mieć najwyżej {max} stawek."
         },
         "unitTracking": {
-          "toggle": "Śledź pojedyncze jednostki",
-          "toggleDescription": "Zarejestruj każdą jednostkę z unikalnym identyfikatorem, aby wiedzieć dokładnie, która jest wynajmowana",
-          "title": "Identyfikatory",
-          "description": "Zarejestruj każdą jednostkę z unikalnym identyfikatorem",
-          "quantityLabel": "Dostępna ilość",
-          "quantityManagedByTracking": "Zarządzane przez śledzenie jednostek",
-          "activeUnits": "{count, plural, one {# aktywna jednostka} few {# aktywne jednostki} many {# aktywnych jednostek} other {# aktywnych jednostek}}",
-          "trackedUnits": "{count, plural, one {# śledzona jednostka} few {# śledzone jednostki} many {# śledzonych jednostek} other {# śledzonych jednostek}}",
-          "addUnit": "Dodaj jednostkę",
-          "addNotes": "Dodaj notatki",
-          "identifier": "Identyfikator",
-          "identifierPlaceholder": "np. BIKE-01, SN-2024-001",
-          "notes": "Notatki",
-          "notesPlaceholder": "Opcjonalne notatki o tej jednostce (stan, kolor...)",
-          "bulkPrefix": "Prefiks",
-          "bulkPrefixPlaceholder": "np. BIKE-",
-          "bulkGenerate": "Generuj",
-          "bulkPreview": "Podgląd",
-          "deleteConfirm": "Usuń tę jednostkę",
-          "deleteWarning": "Ta jednostka jest obecnie przypisana do aktywnej rezerwacji i nie może zostać usunięta.",
-          "assignedUnit": "Przypisana",
-          "disableConfirm": "Wyłączyć śledzenie jednostek?",
-          "duplicateIdentifier": "Jeden lub więcej identyfikatorów jest zduplikowanych",
-          "identifierRequired": "Identyfikator jest wymagany",
-          "noUnitsRegistered": "Brak zarejestrowanych jednostek",
-          "noUnitsHint": "Dodaj pojedyncze jednostki, aby śledzić, które są wynajmowane",
+          "disableConfirm": "Wyłączyć numery?",
           "cancel": "Anuluj",
           "confirm": "Potwierdź",
-          "bookingAttributesTitle": "Atrybuty rezerwacji",
-          "bookingAttributesDescription": "Dodaj do 3 osi atrybutów (rozmiar, kolor, napięcie...) dla śledzonych kombinacji.",
-          "bookingAttributePlaceholder": "Etykieta atrybutu (np. Rozmiar)",
-          "addAttribute": "Dodaj atrybut",
-          "bookingAttributesEmpty": "Brak skonfigurowanych atrybutów rezerwacji. Wszystkie śledzone jednostki współdzielą domyślną kombinację.",
-          "bookingAttributeValuePlaceholder": "Wartość {label}",
-          "combinationKey": "Kombinacja",
-          "missingAttributesWarning": "{count, plural, one {# egzemplarz nie ma wszystkich wartości wariantów} few {# egzemplarze nie mają wszystkich wartości wariantów} many {# egzemplarzy nie ma wszystkich wartości wariantów} other {# egzemplarza nie ma wszystkich wartości wariantów}}",
-          "manageAttributes": "Zarządzaj atrybutami",
-          "manageAttributesDescription": "Atrybuty pozwalają klientom wybrać konkretne cechy podczas rezerwacji (np. rozmiar, kolor).",
-          "manageAttributesExample": "Przykład: dla wynajmu kajaka dodaj \"Rozmiar\" (S, M, L) i \"Kolor\" (Czerwony, Niebieski). Klient wybierze konkretną kombinację.",
-          "manageAttributesMax": "Dozwolone maksymalnie 3 atrybuty.",
-          "pressEnterToCreate": "Naciśnij Enter, aby utworzyć \"{value}\"",
-          "lifecycleRetired": "Wycofana",
-          "purchasePrice": "Cena zakupu",
-          "purchasePricePlaceholder": "0,00",
-          "purchasedAt": "Data zakupu",
-          "generatorCount": "Liczba",
-          "generatorHint": "Numery referencyjne są generowane automatycznie — można je później edytować.",
-          "applyPurchaseToAll": "Zastosuj do wszystkich jednostek",
-          "purchaseDetails": "Szczegóły zakupu",
-          "unitDetails": "Szczegóły",
-          "unitDetailsInternal": "Widoczne tylko dla Twojego zespołu, nigdy w sklepie.",
-          "existingUnitDetailsHint": "Szczegóły zakupu, notatki i cykl życia są zarządzane w inwentarzu.",
-          "openInventoryDetails": "Otwórz inwentarz",
-          "benefitIdentify": "Oznacz każdy egzemplarz numerem seryjnym lub referencją",
-          "benefitAvailability": "Śledź dostępność i wynajmy każdego egzemplarza",
-          "benefitInventory": "Zapisz cenę i datę zakupu do swojego inwentarza",
           "modeQuantity": "Prosta ilość",
           "modeQuantityDescription": "Wraca po każdym wynajmie. Podaj, ile masz egzemplarzy.",
-          "modeUnits": "Śledzenie egzemplarzy",
-          "modeUnitsDescription": "Każdy egzemplarz ma własny numer, rozmiar lub kolor.",
+          "modeUnits": "Z własnym numerem",
+          "modeUnitsDescription": "Każda sztuka ma własny numer.",
           "variantsTitle": "Warianty",
-          "variantsHelp": "Do 3 wariantów (rozmiar, kolor…). Każdy egzemplarz ma swoją wartość, a klient wybiera przy rezerwacji.",
-          "variantsEmptyHint": "Tworzysz osobny produkt dla każdego rozmiaru? Dodaj zamiast tego wariant „Rozmiar”: każdy egzemplarz ma swój, a klient wybiera przy rezerwacji.",
           "variantPlaceholder": "np. Rozmiar",
-          "addVariant": "Dodaj wariant",
           "variantsMaxReached": "Maksymalnie 3 warianty",
-          "learnMore": "Dowiedz się więcej",
-          "addRefPlaceholder": "Wpisz numer referencyjny i naciśnij Enter",
-          "generateSeries": "Wygeneruj serię",
           "createVariantValue": "Utwórz „{value}” ({axis})",
           "chooseColor": "Wybierz kolor",
           "colorPickerDescription": "Dostosuj kolor lub wpisz wartość szesnastkową.",
@@ -2119,10 +2051,7 @@
           "withdrawVariantConfirm": "Usuń",
           "variantInUseCannotDelete": "„{name}” jest używany przez {count, plural, one {# produkt} few {# produkty} many {# produktów} other {# produktu}}: {products}. Usuń go z tych produktów przed skasowaniem.",
           "addValuePlaceholder": "Nowa wartość…",
-          "noVariants": "Brak wariantów",
-          "variantsCount": "{count, plural, one {# wariant} few {# warianty} many {# wariantów} other {# wariantu}}",
-          "unitImages": "Zdjęcia egzemplarza",
-          "limitReached": "Produkt może mieć najwyżej {max} jednostek. Usuń jedną, aby dodać kolejną."
+          "variantsPick": "Wybierz rozmiar lub kolor"
         },
         "previewTitle": "Podgląd",
         "previewDescription": "Zobacz jak produkt będzie wyglądał w katalogu",
@@ -2337,7 +2266,7 @@
         },
         "create": {
           "priceTitle": "Cena",
-          "copiesTitle": "Egzemplarze",
+          "copiesTitle": "Stan magazynowy",
           "depositHint": "Pobierana przy rezerwacji, zwracana po oddaniu.",
           "promotionTitle": "Promocja",
           "descriptionPlaceholder": "Opisz produkt: stan, co jest w zestawie, warunki użytkowania…",
@@ -2349,7 +2278,7 @@
             "topic": {
               "product": "Karta, która zachęca",
               "price": "Ile płacą Twoi klienci",
-              "stock": "Twoje egzemplarze"
+              "stock": "Twoje sztuki"
             },
             "perRental": "za wypożyczenie, niezależnie od czasu",
             "depositAmount": "Kaucja {amount}, zwracana po oddaniu.",
@@ -2367,7 +2296,7 @@
             },
             "numbered_items": {
               "title": "Numerowane rowery, pianki według rozmiaru",
-              "description": "Każdy egzemplarz ma swój numer"
+              "description": "Każda sztuka ma własny numer"
             },
             "flat_rate": {
               "title": "Dmuchany zamek, fotobudka, nagłośnienie",
@@ -2444,18 +2373,15 @@
         },
         "inventory": {
           "title": "Inwentarz",
-          "manageStock": "Zarządzaj stanem",
-          "consumableBadge": "Materiał zużywalny",
-          "consumableQuantity": "Na półce",
           "quantity": "Ilość",
-          "available": "Dostępne",
-          "noUnits": "Brak zarejestrowanych jednostek",
-          "identifier": "Referencja",
-          "attributes": "Atrybuty",
+          "available": "Wolna",
+          "noUnits": "Obecnie żadna sztuka nie jest w użyciu.",
+          "identifier": "Numer",
+          "attributes": "Rozmiar/kolor",
           "unitStatus": "Status",
           "lifecycle": "Cykl życia",
-          "inDowntime": "W konserwacji",
-          "busyToday": "Zajęta dziś",
+          "inDowntime": "W naprawie",
+          "busyToday": "Wynajęta",
           "active": "Aktywna",
           "retired": "Wycofana"
         },
@@ -2562,52 +2488,8 @@
       }
     },
     "inventory": {
-      "title": "Inwentarz",
-      "description": "Zarządzaj dostępnością, przestojami, wycofaniem i konfliktami rezerwacji jednostek w jednym miejscu.",
-      "productScoped": {
-        "openInventory": "Otwórz inwentarz"
-      },
-      "filters": {
-        "searchPlaceholder": "Szukaj po referencji",
-        "clearSearch": "Wyczyść wyszukiwanie",
-        "product": "Produkt",
-        "allProducts": "Wszystkie produkty",
-        "state": "Stan",
-        "allStates": "Wszystkie stany"
-      },
-      "states": {
-        "available": "Dostępna",
-        "reserved": "Zarezerwowana",
-        "rented_out": "Wynajęta",
-        "overdue": "Po terminie",
-        "in_downtime": "Niedostępna",
-        "retired": "Wycofana"
-      },
-      "empty": {
-        "no-products": {
-          "title": "Brak produktów",
-          "description": "Utwórz produkt, zanim zaczniesz zarządzać jednostkami inwentarza."
-        },
-        "tracked-empty": {
-          "title": "Śledzenie jednostek nie jest jeszcze włączone",
-          "description": "Produkty bez śledzenia jednostek pozostają zarządzane jako stan ilościowy. Włącz śledzenie w produkcie, aby zarządzać każdą jednostką osobno."
-        },
-        "no-results": {
-          "title": "Nie znaleziono pozycji inwentarza",
-          "description": "Zmień produkt, stan lub wyszukiwanie, aby zobaczyć więcej jednostek."
-        },
-        "addProduct": "Dodaj produkt",
-        "chooseProduct": "Wybierz produkt"
-      },
       "table": {
-        "identifier": "Referencja",
-        "product": "Produkt",
-        "state": "Stan",
-        "downtime": "Przestój",
         "notes": "Notatki"
-      },
-      "counters": {
-        "reservedWithoutAssignedUnit": "{count, plural, one {# zarezerwowana bez przypisanej jednostki} few {# zarezerwowane bez przypisanej jednostki} many {# zarezerwowanych bez przypisanej jednostki} other {# zarezerwowanych bez przypisanej jednostki}}"
       },
       "downtimeReasons": {
         "maintenance": "Konserwacja",
@@ -2631,20 +2513,13 @@
         "conflicts": "Ta jednostka ma konflikty przypisania",
         "notes": "Ta jednostka ma notatki wewnętrzne"
       },
-      "bulk": {
-        "bulkProduct": "Stan ilościowy",
-        "trackingDisabled": "Śledzenie jednostek wyłączone",
-        "quantity": "{count, plural, one {# sztuka} few {# sztuki} many {# sztuk} other {# sztuki}}",
-        "availabilityInfo": "Dostępność jest zarządzana ilościowo",
-        "enableTracking": "Włącz śledzenie jednostek"
-      },
       "actions": {
-        "declareDowntime": "Oznacz jako niedostępną",
+        "declareDowntime": "Oddaj do naprawy",
         "editDowntime": "Edytuj niedostępność",
         "closeDowntime": "Zamknij przestój",
-        "backInService": "Przywróć do użytku",
-        "retire": "Wycofaj jednostkę",
-        "reinstate": "Przywróć jednostkę",
+        "backInService": "Znów gotowa",
+        "retire": "Wycofaj",
+        "reinstate": "Przywróć",
         "editDetails": "Edytuj szczegóły",
         "viewHistory": "Historia",
         "editProduct": "Edytuj produkt"
@@ -2668,7 +2543,7 @@
         "bufferConflictConfirm": "Przypisz ponownie mimo to"
       },
       "downtimeDialog": {
-        "title": "Oznacz jako niedostępną",
+        "title": "Oddaj do naprawy",
         "editTitle": "Edytuj niedostępność",
         "description": "Oznacz {identifier} jako niedostępną na czas konserwacji lub naprawy.",
         "successToast": "Przestój dodany",
@@ -2684,19 +2559,19 @@
         "editSubmit": "Zapisz zmiany"
       },
       "retireDialog": {
-        "title": "Wycofaj jednostkę",
+        "title": "Wycofaj",
         "description": "Usuń {identifier} z inwentarza dostępnego do wynajmu.",
-        "confirmationCopy": "Jednostka zachowuje pełną historię i może zostać później przywrócona.",
+        "confirmationCopy": "Wcześniejsze rezerwacje i historia zostają. Możesz później przywrócić tę sztukę.",
         "successToast": "Jednostka wycofana",
         "reason": "Powód",
         "note": "Notatka",
         "notePlaceholder": "Dodaj powód lub kontekst operacyjny",
         "close": "Zamknij",
-        "submit": "Wycofaj jednostkę",
+        "submit": "Wycofaj",
         "reasonPlaceholder": "Wybierz powód"
       },
       "editDialog": {
-        "title": "Edytuj szczegóły jednostki",
+        "title": "Edytuj sztukę",
         "description": "Zaktualizuj notatki i informacje zakupowe dla {identifier}.",
         "successToast": "Szczegóły jednostki zaktualizowane",
         "notes": "Notatki",
@@ -2745,11 +2620,6 @@
       "toasts": {
         "downtimeClosed": "Przestój zamknięty",
         "reinstated": "Jednostka przywrócona"
-      },
-      "pagination": {
-        "previous": "Poprzednia",
-        "next": "Następna",
-        "page": "Strona {page} z {totalPages}"
       }
     },
     "reservations": {
@@ -3790,8 +3660,8 @@
         }
       },
       "unitAssignment": {
-        "title": "Przypisanie jednostek",
-        "assignUnits": "Przypisz jednostki",
+        "title": "Przypisz sztuki",
+        "assignUnits": "Przypisz sztukę",
         "assignedCount": "{assigned} z {total} przypisanych",
         "allAssigned": "Wszystkie jednostki przypisane",
         "toReassign": "{count, plural, one {# jednostka do zmiany} few {# jednostki do zmiany} many {# jednostek do zmiany} other {# jednostki do zmiany}}",
@@ -12137,6 +12007,7 @@
     "tulipContractProductsIncompatible": "Nie wszystkie ubezpieczone produkty Tulip w tej rezerwacji są zgodne z tym typem umowy.",
     "tulipProductTypeDisabled": "Ta kategoria produktów Tulip nie jest włączona dla tego sklepu.",
     "unitAlreadyRetired": "Ta jednostka jest już wycofana",
+    "unitNameTaken": "Inna sztuka tego produktu ma już tę nazwę.",
     "unitNotRetired": "Ta jednostka nie jest wycofana",
     "variantLimitReached": "Ten sklep ma już maksymalną liczbę wariantów (100).",
     "variantValueLimitReached": "Ten wariant ma już maksymalną liczbę wartości (200).",
@@ -13174,13 +13045,14 @@
       "expired": "już wygasły: {count}",
       "action": "Zobacz egzemplarze"
     },
-    "unitsTitle": "Egzemplarze i etykiety",
+    "unitsTitle": "Sztuki i etykiety",
     "unitsDescription": "Znajdź każdy egzemplarz po numerze, rejestracji lub regale i wydrukuj etykiety z kodem QR.",
     "search": "Szukaj: numer, nazwa, rejestracja, regał",
     "showAll": "Pokaż wszystkie",
     "showDue": "Przeglądy do zrobienia",
     "noMatch": "Nie znaleziono egzemplarza.",
-    "noUnits": "Brak egzemplarzy. Otwórz produkt i prowadź stan po sztukach: każdy egzemplarz dostanie własny numer.",
+    "noUnits": "Nie ma jeszcze sztuk z numerem. Otwórz produkt, potem „{tab}”, i włącz „{label}”.",
+    "noUnitsAction": "Otwórz produkt",
     "selectAll": "Zaznacz wszystko ({count})",
     "printLabels": "Drukuj etykiety ({count})",
     "selectUnit": "Zaznacz {unit}",
@@ -13194,13 +13066,44 @@
     "label": "Etykieta",
     "edit": "Edytuj",
     "labelsTitle": "Etykiety",
-    "labelsHint": "W oknie drukowania wybierz 100 % i brak marginesów. Najpierw ustaw rodzaj produktu: od niego zależą litery numeru.",
+    "labelsHint": "W oknie drukowania wybierz 100 % i brak marginesów.",
     "formats": {
       "a4": "Arkusz A4, 24 etykiety (70 × 37 mm)",
       "roll": "Rolka, 62 × 29 mm"
     },
     "publicTitle": "Sprzęt z wypożyczalni",
     "publicText": "Ten kod należy do sprzętu wypożyczalni. Jeśli go znalazłeś, skontaktuj się z firmą, która go wynajęła.",
-    "publicLogin": "Logowanie dla zespołu"
+    "publicLogin": "Logowanie dla zespołu",
+    "stock": {
+      "question": "Ile ich masz?",
+      "questionConsumable": "Ile masz w magazynie?",
+      "alwaysAvailable": "Zawsze dostępne: tu nie trzeba nic liczyć.",
+      "numbersLabel": "Każda sztuka dostaje własny numer",
+      "numbersHelp": "Do przypomnień o przeglądach, etykiet i żeby wiedzieć, która sztuka jest teraz wynajęta.",
+      "numbersOffTitle": "Wyłączyć numery?",
+      "numbersOffDescription": "{count, plural, one {Zapisanie usunie numer i dane Twojej sztuki. Liczba zostaje.} few {Zapisanie usunie numery i dane # sztuk. Liczba zostaje.} many {Zapisanie usunie numery i dane # sztuk. Liczba zostaje.} other {Zapisanie usunie numery i dane # sztuk. Liczba zostaje.}}",
+      "numbersOffConfirm": "Wyłącz",
+      "typeQuestion": "Co to jest?",
+      "devices": "Twoje sztuki",
+      "printLabels": "Drukuj etykiety",
+      "newDevices": "{count, plural, one {1 nowa sztuka dostanie numer przy zapisie{example, select, yes {, na przykład {number}} other {}}.} few {# nowe sztuki dostaną numery przy zapisie{example, select, yes {, na przykład {number}} other {}}.} many {# nowych sztuk dostanie numery przy zapisie{example, select, yes {, na przykład {number}} other {}}.} other {# nowych sztuk dostanie numery przy zapisie{example, select, yes {, na przykład {number}} other {}}.}}",
+      "newDevice": "Nowa sztuka {number}",
+      "more": "Więcej danych",
+      "variantsQuestion": "Czy są różne rozmiary lub kolory?",
+      "variantsHelp": "Wpisz rozmiar lub kolor każdej sztuki. Klient wybierze przy rezerwacji.",
+      "variantsNeedNumbers": "Klient wybierze przy rezerwacji. Każda sztuka dostanie do tego własny numer.",
+      "consumable": "Nie wraca",
+      "consumableHelp": "Na przykład gaz lub tarcze. Liczba spada z każdą rezerwacją, cena jest stała.",
+      "untracked": "Nie licz",
+      "untrackedHelp": "Zawsze dostępne, na przykład instruktaż lub dostawa.",
+      "detailsHint": "Cenę zakupu, notatki i własną nazwę wpisujesz przy sztuce: dotknij jej, potem „Edytuj”.",
+      "removeTitle": "Której sztuki już nie ma?",
+      "removeDescription": "Dotknij sztuki, której już nie masz. Wcześniejsze rezerwacje zostają.",
+      "retired": "Wycofane sztuki ({count})",
+      "history": "Historia",
+      "ownName": "Własna nazwa",
+      "ownNamePlaceholder": "Opcjonalnie, np. „niebieska”",
+      "huUntil": "Przegląd do"
+    }
   }
 }

@@ -1867,13 +1867,8 @@
         "depositPlaceholder": "200.00",
         "stock": "Stok",
         "quantity": "Kuantitas yang tersedia",
-        "quantityHelp": "Jumlah unit yang tersedia untuk disewa",
-        "consumableQuantityHelp": "Stok di rak: akan berkurang pada setiap pemesanan yang dikonfirmasi dan akan dicadangkan saat Anda mengisi ulang.",
-        "stockKindQuestion": "Bagaimana cara melacak stok produk ini?",
-        "stockModeLabel": "Pelacakan stok",
         "stockOptionBlocked": "Dikunci oleh reservasi aktif.",
-        "stockOptionRemovesUnits": "{count,plural,one{Unit yang terdaftar akan dihapus.} other{Itu # unit terdaftar akan dihapus.}}",
-        "choiceChange": "Ubah pilihan: {choice}",
+        "stockOptionRemovesUnits": "{count, plural, other {Saat disimpan, nomor dan data # unit Anda dihapus. Jumlahnya tetap.}}",
         "kindExamples": {
           "title": "Contoh: {option}",
           "description": "Produk yang sesuai dengan pilihan ini, berdasarkan perdagangan.",
@@ -1946,10 +1941,6 @@
         "stockKindConsumableSwitchesPricing": "Penetapan harga akan beralih ke tarif tetap.",
         "stockKindUntracked": "Stok tidak terlacak",
         "stockKindUntrackedDescription": "Tidak ada kuantitas yang perlu dikelola. Tanggal dan aturan pemesanan masih berlaku.",
-        "untrackedStockHelp": "Tidak ada kuantitas yang dilacak atau dibatasi. Tanggal dan aturan pemesanan masih berlaku.",
-        "stockKindChangeBlockedTitle": "Jenis stok terkunci",
-        "stockKindChangeBlocked": "Produk ini digunakan dalam pemesanan berikut. Batalkan atau selesaikan sebelum mengubah jenis stok.",
-        "stockKindBlockingReservation": "Reservasi #{number}",
         "publication": "Publikasi",
         "statusActive": "Aktif",
         "statusActiveDescription": "Terlihat di toko",
@@ -2031,75 +2022,16 @@
           "limitReached": "Satu produk paling banyak memiliki {max} tarif."
         },
         "unitTracking": {
-          "toggle": "Lacak unit individu",
-          "toggleDescription": "Daftarkan setiap unit dengan pengenal unik untuk mengetahui secara pasti unit mana yang disewakan",
-          "title": "Pengidentifikasi",
-          "description": "Daftarkan setiap unit dengan pengenal unik",
-          "quantityLabel": "Kuantitas yang tersedia",
-          "quantityManagedByTracking": "Dikelola oleh pelacakan unit",
-          "activeUnits": "{count,plural,one{# satuan aktif} other{# unit aktif}}",
-          "trackedUnits": "{count,plural,one{# satuan yang dilacak} other{# unit yang dilacak}}",
-          "bookingAttributesTitle": "Atribut pemesanan",
-          "bookingAttributesDescription": "Tambahkan hingga 3 sumbu atribut (ukuran, warna, voltase...) untuk kombinasi terlacak.",
-          "bookingAttributePlaceholder": "Label atribut (misalnya, Ukuran)",
-          "addAttribute": "Tambahkan atribut",
-          "bookingAttributesEmpty": "Tidak ada atribut pemesanan yang dikonfigurasi. Semua unit yang dilacak berbagi kombinasi default.",
-          "bookingAttributeValuePlaceholder": "Nilai {label}",
-          "combinationKey": "Kombinasi",
-          "missingAttributesWarning": "{count,plural,one{# unit tidak memiliki nilai varian} other{# unit tidak memiliki nilai varian}}",
-          "manageAttributes": "Kelola atribut",
-          "manageAttributesDescription": "Atribut memungkinkan pelanggan memilih karakteristik tertentu saat memesan (misalnya ukuran, warna). Setiap unit ditandai dengan nilai atributnya, dan sistem secara otomatis menetapkan unit yang cocok saat checkout.",
-          "manageAttributesExample": "Contoh: untuk rental kayak tambahkan \"Ukuran\" (S, M, L) dan \"Warna\" (Merah, Biru). Pelanggan yang memesan kayak Merah Sedang akan diberikan unit yang cocok dan tersedia.",
-          "manageAttributesMax": "Maksimal 3 atribut diperbolehkan.",
-          "pressEnterToCreate": "Tekan Enter untuk membuat \"{value}\"",
-          "addUnit": "Tambahkan satuan",
-          "addNotes": "Tambahkan catatan",
-          "identifier": "Pengidentifikasi",
-          "identifierPlaceholder": "misalnya, SEPEDA-01, SN-2024-001",
-          "notes": "Catatan",
-          "notesPlaceholder": "Catatan opsional tentang unit ini (kondisi, warna...)",
-          "bulkPrefix": "Awalan",
-          "bulkPrefixPlaceholder": "misalnya, SEPEDA-",
-          "bulkGenerate": "Hasilkan",
-          "bulkPreview": "Pratinjau",
-          "deleteConfirm": "Hapus unit ini",
-          "deleteWarning": "Unit ini saat ini ditetapkan ke reservasi aktif dan tidak dapat dihapus.",
-          "assignedUnit": "Ditugaskan",
-          "disableConfirm": "Nonaktifkan pelacakan unit?",
-          "duplicateIdentifier": "Satu atau lebih pengidentifikasi diduplikasi",
-          "identifierRequired": "Pengidentifikasi diperlukan",
-          "noUnitsRegistered": "Tidak ada unit yang terdaftar",
-          "noUnitsHint": "Tambahkan unit individual untuk melacak unit mana yang disewakan",
+          "disableConfirm": "Matikan nomor?",
           "cancel": "Batalkan",
           "confirm": "Konfirmasikan",
-          "lifecycleRetired": "Pensiunan",
-          "purchasePrice": "Harga pembelian",
-          "purchasePricePlaceholder": "0.00",
-          "purchasedAt": "Tanggal pembelian",
-          "generatorCount": "Berapa banyak",
-          "generatorHint": "Referensi dibuat secara otomatis — Anda dapat mengeditnya setelahnya.",
-          "applyPurchaseToAll": "Berlaku untuk semua unit",
-          "purchaseDetails": "Detail pembelian",
-          "unitDetails": "Detail",
-          "unitDetailsInternal": "Hanya terlihat oleh tim Anda, tidak pernah di toko.",
-          "existingUnitDetailsHint": "Detail pembelian, catatan, dan siklus hidup dikelola dari inventaris.",
-          "openInventoryDetails": "Buka inventaris",
-          "benefitIdentify": "Berikan setiap item nomor seri atau referensi",
-          "benefitAvailability": "Lacak ketersediaan dan persewaan setiap item",
-          "benefitInventory": "Catat harga dan tanggal pembelian untuk inventaris Anda",
           "modeQuantity": "Kuantitas sederhana",
           "modeQuantityDescription": "Kembali setelah setiap persewaan. Masukkan berapa banyak yang Anda miliki.",
-          "modeUnits": "Pelacakan per unit",
-          "modeUnitsDescription": "Setiap item memiliki referensi, ukuran atau warnanya masing-masing.",
+          "modeUnits": "Dengan nomor sendiri",
+          "modeUnitsDescription": "Setiap unit punya nomor sendiri.",
           "variantsTitle": "Varian",
-          "variantsHelp": "Maksimal 3 varian (ukuran, warna…). Setiap unit menetapkan nilainya dan pelanggan memilih salah satu saat memesan.",
-          "variantsEmptyHint": "Membuat satu produk per ukuran? Tambahkan varian \"Ukuran\" sebagai gantinya: setiap unit memiliki variannya sendiri dan pelanggan memilih saat memesan.",
           "variantPlaceholder": "misalnya Ukuran",
-          "addVariant": "Tambahkan varian",
           "variantsMaxReached": "Maksimal 3 varian",
-          "learnMore": "Pelajari lebih lanjut",
-          "addRefPlaceholder": "Ketikkan referensi dan tekan Enter",
-          "generateSeries": "Hasilkan seri",
           "createVariantValue": "Buat \"{value}\" ({axis})",
           "chooseColor": "Pilih warna",
           "colorPickerDescription": "Sesuaikan warnanya atau masukkan nilai heksadesimal.",
@@ -2165,10 +2097,7 @@
           "withdrawVariantConfirm": "Hapus",
           "variantInUseCannotDelete": "\"{name}\" dipakai oleh {count, plural, other {# produk}}: {products}. Hapus dari produk tersebut sebelum menghapus varian ini.",
           "addValuePlaceholder": "Nilai baru…",
-          "noVariants": "Tidak ada varian",
-          "variantsCount": "{count,plural,one{# varian} other{# varian}}",
-          "unitImages": "Foto satuan",
-          "limitReached": "Satu produk paling banyak memiliki {max} satuan. Hapus satu untuk menambahkan yang lain."
+          "variantsPick": "Pilih ukuran atau warna"
         },
         "previewTitle": "Pratinjau",
         "previewDescription": "Berikut tampilan produk Anda di katalog",
@@ -2383,7 +2312,7 @@
         },
         "create": {
           "priceTitle": "Harga",
-          "copiesTitle": "Unit",
+          "copiesTitle": "Stok",
           "depositHint": "Diminta saat pemesanan, dikembalikan setelah barang kembali.",
           "promotionTitle": "Promosi",
           "descriptionPlaceholder": "Jelaskan produk: kondisinya, apa saja yang termasuk, syarat penggunaan…",
@@ -2413,7 +2342,7 @@
             },
             "numbered_items": {
               "title": "Sepeda bernomor, baju selam per ukuran",
-              "description": "Setiap unit punya referensinya sendiri"
+              "description": "Setiap unit punya nomor sendiri"
             },
             "flat_rate": {
               "title": "Istana balon, photobooth, sound system",
@@ -2490,18 +2419,15 @@
         },
         "inventory": {
           "title": "Inventaris",
-          "manageStock": "Kelola stok",
-          "consumableBadge": "Dapat dikonsumsi",
-          "consumableQuantity": "Di rak",
           "quantity": "Kuantitas",
-          "available": "Tersedia",
-          "noUnits": "Tidak ada unit yang terdaftar",
-          "identifier": "Pengidentifikasi",
-          "attributes": "Atribut",
+          "available": "Bebas",
+          "noUnits": "Saat ini tidak ada unit yang dipakai.",
+          "identifier": "Nomor",
+          "attributes": "Ukuran/warna",
           "unitStatus": "Status",
           "lifecycle": "Siklus hidup",
-          "inDowntime": "Dalam pemeliharaan",
-          "busyToday": "Sibuk hari ini",
+          "inDowntime": "Diperbaiki",
+          "busyToday": "Disewa",
           "active": "Aktif",
           "retired": "Pensiunan"
         },
@@ -2608,52 +2534,8 @@
       }
     },
     "inventory": {
-      "title": "Inventaris",
-      "description": "Kelola ketersediaan unit, waktu henti, penghentian, dan konflik penugasan dari satu tempat.",
-      "productScoped": {
-        "openInventory": "Buka inventaris"
-      },
-      "filters": {
-        "searchPlaceholder": "Cari berdasarkan referensi",
-        "clearSearch": "Hapus pencarian",
-        "product": "Produk",
-        "allProducts": "Semua produk",
-        "state": "Negara",
-        "allStates": "Semua negara bagian"
-      },
-      "states": {
-        "available": "Tersedia",
-        "reserved": "Dicadangkan",
-        "rented_out": "Disewakan",
-        "overdue": "Terlambat",
-        "in_downtime": "Di waktu senggang",
-        "retired": "Pensiunan"
-      },
-      "empty": {
-        "no-products": {
-          "title": "Belum ada produk",
-          "description": "Buat produk sebelum mengelola unit inventaris."
-        },
-        "tracked-empty": {
-          "title": "Pelacakan unit belum diaktifkan",
-          "description": "Produk tanpa pelacakan unit tetap tersedia sebagai stok massal. Aktifkan pelacakan pada produk untuk mengelola setiap unit secara terpisah."
-        },
-        "no-results": {
-          "title": "Tidak ada baris inventaris yang ditemukan",
-          "description": "Sesuaikan filter produk, negara bagian, atau pencarian untuk melihat lebih banyak unit."
-        },
-        "addProduct": "Tambahkan produk",
-        "chooseProduct": "Pilih produk"
-      },
       "table": {
-        "identifier": "Referensi",
-        "product": "Produk",
-        "state": "Negara",
-        "downtime": "Waktu henti",
         "notes": "Catatan"
-      },
-      "counters": {
-        "reservedWithoutAssignedUnit": "{count,plural,one{# dipesan tanpa unit yang ditetapkan} other{# dipesan tanpa unit yang ditetapkan}}"
       },
       "downtimeReasons": {
         "maintenance": "Pemeliharaan",
@@ -2677,22 +2559,15 @@
         "conflicts": "Unit ini memiliki konflik penugasan",
         "notes": "Unit ini memiliki catatan internal"
       },
-      "bulk": {
-        "bulkProduct": "Stok massal",
-        "trackingDisabled": "Pelacakan unit dinonaktifkan",
-        "quantity": "{count,plural,one{# barang} other{# item}}",
-        "availabilityInfo": "Ketersediaan dikelola berdasarkan kuantitas",
-        "enableTracking": "Aktifkan pelacakan unit"
-      },
       "actions": {
-        "declareDowntime": "Nyatakan waktu henti",
+        "declareDowntime": "Kirim ke perbaikan",
         "editDowntime": "Edit waktu henti",
         "closeDowntime": "Tutup waktu henti",
-        "backInService": "Aktifkan kembali",
-        "retire": "Unit pensiun",
-        "reinstate": "Aktifkan kembali unit",
+        "backInService": "Siap dipakai lagi",
+        "retire": "Hentikan",
+        "reinstate": "Pakai kembali",
         "editDetails": "Sunting detailnya",
-        "viewHistory": "Sejarah",
+        "viewHistory": "Riwayat",
         "editProduct": "Sunting produk"
       },
       "conflicts": {
@@ -2714,7 +2589,7 @@
         "bufferConflictConfirm": "Tetap tetap tetapkan ulang"
       },
       "downtimeDialog": {
-        "title": "Nyatakan waktu henti",
+        "title": "Kirim ke perbaikan",
         "editTitle": "Edit waktu henti",
         "description": "Tandai {identifier} sebagai tidak tersedia untuk periode pemeliharaan atau perbaikan tertentu.",
         "successToast": "Waktu henti diumumkan",
@@ -2730,19 +2605,19 @@
         "editSubmit": "Simpan perubahan"
       },
       "retireDialog": {
-        "title": "Unit pensiun",
+        "title": "Hentikan",
         "description": "Hapus {identifier} dari inventaris yang dapat disewa.",
-        "confirmationCopy": "Unit ini menyimpan riwayat lengkapnya dan dapat diaktifkan kembali nanti jika diperlukan.",
+        "confirmationCopy": "Pemesanan lama dan riwayat tetap tersimpan. Unit dapat dipakai kembali nanti.",
         "successToast": "Unit pensiun",
         "reason": "Alasan",
         "note": "Catatan",
         "notePlaceholder": "Tambahkan alasan atau konteks operasional",
         "close": "Tutup",
-        "submit": "Unit pensiun",
+        "submit": "Hentikan",
         "reasonPlaceholder": "Pilih alasan"
       },
       "editDialog": {
-        "title": "Edit detail unit",
+        "title": "Ubah unit",
         "description": "Perbarui catatan dan informasi pembelian untuk {identifier}.",
         "successToast": "Detail unit diperbarui",
         "notes": "Catatan",
@@ -2754,7 +2629,7 @@
         "submit": "Simpan perubahan"
       },
       "history": {
-        "title": "Sejarah",
+        "title": "Riwayat",
         "description": "Garis Waktu untuk {identifier}",
         "loading": "Memuat riwayat...",
         "empty": "Belum ada sejarah",
@@ -2791,11 +2666,6 @@
       "toasts": {
         "downtimeClosed": "Waktu henti ditutup",
         "reinstated": "Unit diaktifkan kembali"
-      },
-      "pagination": {
-        "previous": "Sebelumnya",
-        "next": "Selanjutnya",
-        "page": "Halaman {page} dari {totalPages}"
       }
     },
     "reservations": {
@@ -3836,7 +3706,7 @@
         }
       },
       "unitAssignment": {
-        "title": "Penugasan satuan",
+        "title": "Tetapkan unit",
         "optionsLabel": "Pilihan",
         "clearSelection": "Hapus pilihan",
         "autofillHint": "Unit yang disarankan dipilih. Klik Simpan untuk mengonfirmasi.",
@@ -12137,6 +12007,7 @@
     "tulipContractProductsIncompatible": "Produk Tulip yang diasuransikan dalam reservasi ini tidak semuanya kompatibel dengan jenis kontrak ini.",
     "tulipProductTypeDisabled": "Kategori produk Tulip ini tidak diaktifkan untuk toko ini.",
     "unitAlreadyRetired": "Unit ini sudah pensiun",
+    "unitNameTaken": "Unit lain dari produk ini sudah memakai nama ini.",
     "unitNotRetired": "Unit ini belum pensiun",
     "variantLimitReached": "Toko ini sudah memiliki jumlah varian maksimum (100).",
     "variantValueLimitReached": "Varian ini sudah memiliki jumlah nilai maksimum (200).",
@@ -13180,7 +13051,8 @@
     "showAll": "Tampilkan semua",
     "showDue": "Perlu diperiksa",
     "noMatch": "Tidak ada unit yang cocok.",
-    "noUnits": "Belum ada unit. Buka produk dan catat stoknya satu per satu: setiap unit mendapat nomornya sendiri.",
+    "noUnits": "Belum ada unit bernomor. Buka produk, lalu “{tab}”, dan nyalakan “{label}”.",
+    "noUnitsAction": "Buka produk",
     "selectAll": "Pilih semua ({count})",
     "printLabels": "Cetak label ({count})",
     "selectUnit": "Pilih {unit}",
@@ -13194,13 +13066,44 @@
     "label": "Label",
     "edit": "Ubah",
     "labelsTitle": "Label",
-    "labelsHint": "Di jendela cetak, pilih 100 % dan tanpa margin. Tentukan jenis produk lebih dulu: itu menentukan huruf nomornya.",
+    "labelsHint": "Di jendela cetak, pilih 100 % dan tanpa margin.",
     "formats": {
       "a4": "Lembar A4, 24 label (70 × 37 mm)",
       "roll": "Rol, 62 × 29 mm"
     },
     "publicTitle": "Peralatan sewa",
     "publicText": "Kode ini milik peralatan perusahaan penyewaan. Jika Anda menemukannya, hubungi perusahaan yang menyewakannya.",
-    "publicLogin": "Masuk untuk tim"
+    "publicLogin": "Masuk untuk tim",
+    "stock": {
+      "question": "Berapa banyak yang Anda punya?",
+      "questionConsumable": "Berapa banyak stok Anda?",
+      "alwaysAvailable": "Selalu tersedia: tidak ada yang perlu dihitung di sini.",
+      "numbersLabel": "Setiap unit mendapat nomor sendiri",
+      "numbersHelp": "Untuk pengingat uji kelaikan, label, dan agar Anda tahu unit mana yang sedang disewa.",
+      "numbersOffTitle": "Matikan nomor?",
+      "numbersOffDescription": "{count, plural, other {Saat disimpan, nomor dan data # unit Anda dihapus. Jumlahnya tetap.}}",
+      "numbersOffConfirm": "Matikan",
+      "typeQuestion": "Apa ini?",
+      "devices": "Unit Anda",
+      "printLabels": "Cetak label",
+      "newDevices": "{count, plural, other {# unit baru mendapat nomor saat disimpan{example, select, yes {, misalnya {number}} other {}}.}}",
+      "newDevice": "Unit baru {number}",
+      "more": "Data lainnya",
+      "variantsQuestion": "Ada ukuran atau warna berbeda?",
+      "variantsHelp": "Isi ukuran atau warna setiap unit. Pelanggan memilih saat memesan.",
+      "variantsNeedNumbers": "Pelanggan memilih saat memesan. Untuk itu setiap unit mendapat nomor sendiri.",
+      "consumable": "Tidak kembali",
+      "consumableHelp": "Misalnya gas atau mata gerinda. Jumlah berkurang setiap pemesanan, harganya tetap.",
+      "untracked": "Tidak dihitung",
+      "untrackedHelp": "Selalu tersedia, misalnya penjelasan atau pengantaran.",
+      "detailsHint": "Harga beli, catatan, dan nama sendiri diisi pada unitnya: ketuk unit, lalu “Ubah”.",
+      "removeTitle": "Unit mana yang sudah tidak ada?",
+      "removeDescription": "Ketuk unit yang tidak Anda miliki lagi. Pemesanan lama tetap tersimpan.",
+      "retired": "Unit yang dihentikan ({count})",
+      "history": "Riwayat",
+      "ownName": "Nama sendiri",
+      "ownNamePlaceholder": "Opsional, mis. “yang biru”",
+      "huUntil": "Uji kelaikan sampai"
+    }
   }
 }

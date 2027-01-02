@@ -115,8 +115,7 @@ const newProductUnitDetailsSchema = z.object({
 });
 
 // Product unit schema for individual unit tracking
-// Note: identifier min length is NOT enforced here — it's conditionally validated
-// via .superRefine() on the parent schema only when trackUnits is true.
+// A new unit without an identifier goes by its asset number.
 export const productUnitSchema = z.union([
   productUnitBaseSchema.extend({
     id: z.string().min(1),
@@ -520,14 +519,6 @@ export const createProductSchema = (
 
       if (data.trackUnits && data.units) {
         for (let i = 0; i < data.units.length; i++) {
-          if (!data.units[i].identifier || !data.units[i].identifier.trim()) {
-            ctx.addIssue({
-              code: z.ZodIssueCode.custom,
-              message: t('required'),
-              path: ['units', i, 'identifier'],
-            });
-          }
-
           if (axes.length > 0) {
             for (const axis of axes) {
               const value = data.units[i].attributes?.[axis.key];
@@ -703,14 +694,6 @@ export const productSchema = z
 
     if (data.trackUnits && data.units) {
       for (let i = 0; i < data.units.length; i++) {
-        if (!data.units[i].identifier || !data.units[i].identifier.trim()) {
-          ctx.addIssue({
-            code: z.ZodIssueCode.custom,
-            message: 'validation.required',
-            path: ['units', i, 'identifier'],
-          });
-        }
-
         if (axes.length > 0) {
           for (const axis of axes) {
             const value = data.units[i].attributes?.[axis.key];

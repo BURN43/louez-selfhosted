@@ -17,7 +17,6 @@ import { ProductDates, ProductHeader } from "./components/product-header";
 import { productPermissions } from "../util.product-permissions";
 import { ProductDetailTabs } from "./components/product-detail-tabs";
 import { HIDE_SECTION_TITLE } from "./components/product-detail-tabs.constants";
-import { ProductInventorySection } from "./components/product-inventory-section";
 import { ProductReservationsSection } from "./components/product-reservations-section";
 import { ProductStatsSection } from "./components/product-stats-section";
 import { loadProductFormProps } from "./product-form-props";
@@ -203,8 +202,10 @@ export default async function ProductPage({ params }: ProductPageProps) {
             <ProductDates createdAt={product.createdAt} updatedAt={product.updatedAt} />
           </div>
         }
-        formProps={formProps}
-        inventoryCount={inventoryDetail.mode === "tracked" ? inventoryDetail.units.length : 0}
+        formProps={{
+          ...formProps,
+          inventoryUnits: inventoryDetail.mode === "tracked" ? inventoryDetail.units : undefined,
+        }}
         history={
           product.trackUnits ? (
             <ProductActivityFeed
@@ -212,17 +213,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
               locale={locale}
               productId={product.id}
               referenceDate={new Date().toISOString()}
-              embedded
-            />
-          ) : null
-        }
-        inventory={
-          product.trackUnits && product.stockKind !== "untracked" ? (
-            <ProductInventorySection
-              productId={product.id}
-              inventoryDetail={inventoryDetail}
-              stockKind={product.stockKind}
-              variantAxes={formProps.product.bookingAttributeAxes ?? []}
               embedded
             />
           ) : null

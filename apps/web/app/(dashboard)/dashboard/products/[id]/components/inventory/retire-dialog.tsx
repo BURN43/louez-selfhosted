@@ -114,7 +114,7 @@ export const RetireDialog = ({ open, unit, onOpenChange }: RetireDialogProps) =>
           </DialogIcon>
           <DialogTitle>{t("title")}</DialogTitle>
           <DialogDescription>
-            {unit ? t("description", { identifier: unit.identifier }) : ""}
+            {unit ? t("description", { identifier: unit.assetNumber ?? unit.identifier }) : ""}
           </DialogDescription>
         </DialogHeader>
         <DialogPanel>

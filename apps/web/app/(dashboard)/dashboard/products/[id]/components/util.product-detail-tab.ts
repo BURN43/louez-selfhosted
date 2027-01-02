@@ -49,28 +49,23 @@ export const phoneProductTab = (named: ProductDetailTab | null): ProductPhoneTab
 
 /**
  * Older links name a tab by fragment: the old edit page's `#section-*`
- * anchors open the matching card, `#section-stock` the stock editor itself
- * (in its dialog over the inventory, for a product tracking units); `#stock`
- * is the inventory, and the old `#history` lands there too: the units'
- * activity follows it. Any other fragment names no tab.
+ * anchors open the matching card; `#stock` and the old `#history` are the
+ * stock, the units' activity follows it. Any other fragment names no tab.
  */
-export const tabFromHash = (
-  hash: string,
-): { tab: ProductDetailTab; editingStock: boolean } | null => {
+export const tabFromHash = (hash: string): ProductDetailTab | null => {
   switch (hash) {
     case "#reservations":
-      return { tab: "reservations", editingStock: false };
+      return "reservations";
     case "#section-product":
-      return { tab: "product", editingStock: false };
+      return "product";
     case "#section-pricing":
-      return { tab: "pricing", editingStock: false };
+      return "pricing";
     case "#section-stock":
-      return { tab: "stock", editingStock: true };
     case "#stock":
     case "#history":
-      return { tab: "stock", editingStock: false };
+      return "stock";
     case "#section-accessories":
-      return { tab: "accessories", editingStock: false };
+      return "accessories";
     default:
       return null;
   }

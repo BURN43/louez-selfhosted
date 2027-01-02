@@ -94,7 +94,10 @@ async function claimUnitNumbers(
   return sequence.nextNumber - count;
 }
 
-/** Inserts units, all of one store, each with the store's next asset number. */
+/**
+ * Inserts units, all of one store, each with the store's next asset number.
+ * A unit without an identifier goes by that number.
+ */
 export async function createUnits(
   tx: UnitMutationTx,
   mutations: CreateUnitMutation[],
@@ -111,15 +114,22 @@ export async function createUnits(
     .where(inArray(products.id, [...new Set(mutations.map(({ unit }) => unit.productId))]));
   const typeByProductId = new Map(typeRows.map((row) => [row.id, row.assetType]));
 
-  await tx.insert(productUnits).values(
-    mutations.map(({ unit }, index) => ({
-      ...unit,
-      storeId,
-      assetNumber: formatAssetNumber(typeByProductId.get(unit.productId), first + index),
-    })),
-  );
+  const numbered = mutations.map(({ unit, event }, index) => {
+    const assetNumber = formatAssetNumber(typeByProductId.get(unit.productId), first + index);
+    if (unit.identifier) return { unit: { ...unit, storeId, assetNumber }, event };
+    return {
+      unit: { ...unit, storeId, assetNumber, identifier: assetNumber },
+      event: {
+        ...event,
+        identifierSnapshot: assetNumber,
+        payload: { ...event.payload, identifier: assetNumber },
+      },
+    };
+  });
+
+  await tx.insert(productUnits).values(numbered.map(({ unit }) => unit));
   await tx.insert(productUnitEvents).values(
-    mutations.map(({ unit, event }) =>
+    numbered.map(({ unit, event }) =>
       buildUnitEvent({
         productUnitId: unit.id,
         event: {
@@ -131,17 +141,28 @@ export async function createUnits(
   );
 }
 
-/** Puts the letters of the product's new type in front of its units' numbers; the digits stay. */
+/**
+ * Puts the letters of the product's new type in front of its units' numbers;
+ * the digits stay. A unit that goes by its number follows it.
+ */
 export async function relabelUnitNumbers(
   tx: UnitMutationTx,
   productId: string,
   assetType: AssetType | null,
 ) {
+  const relabelled = sql`concat(${assetNumberPrefix(assetType)}, '-', substring_index(${productUnits.assetNumber}, '-', -1))`;
   await tx
     .update(productUnits)
-    .set({
-      assetNumber: sql`concat(${assetNumberPrefix(assetType)}, '-', substring_index(${productUnits.assetNumber}, '-', -1))`,
-    })
+    .set({ identifier: relabelled })
+    .where(
+      and(
+        eq(productUnits.productId, productId),
+        eq(productUnits.identifier, productUnits.assetNumber),
+      ),
+    );
+  await tx
+    .update(productUnits)
+    .set({ assetNumber: relabelled })
     .where(and(eq(productUnits.productId, productId), isNotNull(productUnits.assetNumber)));
 }
 

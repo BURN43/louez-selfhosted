@@ -562,6 +562,60 @@ describe("product units procedures (database)", { skip: skipWithoutTestDatabase(
     );
   });
 
+  test("a unit without a name of its own goes by its number, and follows it to a new type", async () => {
+    const created = await run(
+      "create",
+      {
+        name: "Tipper",
+        price: "40",
+        assetType: "trailer",
+        trackUnits: true,
+        units: [{ identifier: "" }, { identifier: " " }, { identifier: "The blue one" }],
+      },
+      session(),
+    );
+    type Unit = { id: string; identifier: string; assetNumber: string | null };
+    const unnamed = (product: { units: Unit[] }) =>
+      product.units.filter((unit) => unit.identifier !== "The blue one");
+    assert.equal(unnamed(created).length, 2);
+    assert.ok(unnamed(created).every((unit) => unit.identifier === unit.assetNumber));
+    const [event] = await louezDb.db
+      .select({ name: louezDb.productUnitEvents.identifierSnapshot })
+      .from(louezDb.productUnitEvents)
+      .where(orm.eq(louezDb.productUnitEvents.productUnitId, unnamed(created)[0].id));
+    assert.equal(event.name, unnamed(created)[0].assetNumber);
+
+    // The form sends the names it loaded together with the new type.
+    const updated = await run(
+      "update",
+      {
+        id: created.id,
+        assetType: "machine",
+        units: [
+          ...created.units.map(({ id, identifier }: Unit) => ({ id, identifier })),
+          { identifier: "" },
+        ],
+      },
+      session(),
+    );
+    assert.equal(unnamed(updated).length, 3);
+    assert.ok(unnamed(updated).every((unit) => unit.identifier === unit.assetNumber));
+    assert.ok(unnamed(updated).every((unit) => unit.identifier.startsWith("BAU-")));
+    assert.equal(updated.units.length, 4);
+  });
+
+  test("a unit gets a name of its own, free within its product, and loses it again", async () => {
+    const { first } = await trackedProduct();
+    const named = await run("updateUnitDetails", { unitId: first, identifier: "Red" }, session());
+    assert.equal(named.identifier, "Red");
+    await rejects(
+      run("updateUnitDetails", { unitId: first, identifier: "K-2" }, session()),
+      "UNIT_IDENTIFIER_TAKEN",
+    );
+    const cleared = await run("updateUnitDetails", { unitId: first, identifier: null }, session());
+    assert.equal(cleared.identifier, cleared.assetNumber);
+  });
+
   // --- Isolation and rights -------------------------------------------------
 
   test("another store's units and downtimes are not found; a read-only key reads only", async () => {

@@ -19,6 +19,7 @@ import type { ProductAccessoryLinkInput, ProductInput } from "@louez/validations
 
 import type { orpcClient } from "@/lib/orpc/client";
 
+import type { ProductInventoryUnit } from "./[id]/queries";
 import type { ProductFormFieldPlace } from "./utils/util.product-form-field-section";
 
 export interface Category {
@@ -178,12 +179,8 @@ export interface ProductFormProps {
    * name, prices and the rest behind rows, `stock` the stock and the delivery.
    */
   phoneView?: "edit" | "stock" | null;
-  /**
-   * In place, for a product tracking units: the stock card opens in this
-   * dialog (« Gérer le stock ») over the inventory, with its own Annuler /
-   * Enregistrer, instead of taking the Stock tab.
-   */
-  stockDialog?: { open: boolean; onOpenChange: (open: boolean) => void };
+  /** In place: the product's numbered units as they are now, retired ones too. */
+  inventoryUnits?: ProductInventoryUnit[];
   /**
    * In place: a save refused by validation opens the tab holding the first
    * faulty field (`delivery`: the delivery mode under Stock), so the field
@@ -220,5 +217,5 @@ export interface ProductFormComponentApi {
   }>;
   RadioGroup: ComponentType<FormRadioGroupProps>;
   setFieldMeta: (name: any, updater: any) => void;
-  setFieldValue: (name: any, value: any) => void;
+  setFieldValue: (name: any, value: any, options?: { dontUpdateMeta?: boolean }) => void;
 }

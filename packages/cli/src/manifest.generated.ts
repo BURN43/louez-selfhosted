@@ -801,7 +801,7 @@ export const manifest: Manifest = {
             "name": "units",
             "flag": "units",
             "kind": "json",
-            "description": "Individual units (serial numbers, asset tags) when trackUnits is true: the stock is then the number of active units. Each unit needs an identifier, and a value in `attributes` for every key of bookingAttributeAxes."
+            "description": "Individual units (serial numbers, asset tags) when trackUnits is true: the stock is then the number of active units. Each unit needs a value in `attributes` for every key of bookingAttributeAxes. Its identifier is your own name for it, unique within the product: with an empty string, a new unit goes by its asset number."
           },
           {
             "name": "bookingAttributeAxes",
@@ -1058,7 +1058,7 @@ export const manifest: Manifest = {
             "name": "units",
             "flag": "units",
             "kind": "json",
-            "description": "Units to update (with their `id`) or add (without), when trackUnits is true. Units left out stay as they are: removeUnitIds deletes units. Each unit needs an identifier, and a value in `attributes` for every key of bookingAttributeAxes."
+            "description": "Units to update (with their `id`) or add (without), when trackUnits is true. Units left out stay as they are: removeUnitIds deletes units. Each unit needs a value in `attributes` for every key of bookingAttributeAxes. Its identifier is your own name for it, unique within the product: with an empty string, a new unit goes by its asset number."
           },
           {
             "name": "bookingAttributeAxes",
@@ -1997,6 +1997,13 @@ export const manifest: Manifest = {
       "body": {
         "required": false,
         "fields": [
+          {
+            "name": "identifier",
+            "flag": "identifier",
+            "kind": "string",
+            "nullable": true,
+            "description": "Your own name for the unit, unique within the product. null: it goes by its asset number."
+          },
           {
             "name": "notes",
             "flag": "notes",

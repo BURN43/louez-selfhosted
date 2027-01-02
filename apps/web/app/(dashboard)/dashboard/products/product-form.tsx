@@ -12,12 +12,6 @@ import { useTranslations } from "next-intl";
 import type { PricingKind, PricingMode, StockKind } from "@louez/types";
 import {
   Button,
-  Dialog,
-  DialogFooter,
-  DialogHeader,
-  DialogPanel,
-  DialogPopup,
-  DialogTitle,
   DropdownMenuContent,
   DropdownMenuItem,
   StepActions,
@@ -67,7 +61,7 @@ import { ProductFormSectionAccessories } from "./components/product-form-section
 import { ProductFormSectionProduct } from "./components/product-form-section-product";
 import { ProductFormSectionSpecs } from "./components/product-form-section-specs";
 import { ProductFormSectionDelivery } from "./components/product-form-section-delivery";
-import { ProductFormSectionStock } from "./components/product-form-section-stock";
+import { ProductStockFields } from "./components/product-stock-fields";
 import { ProductFormStepPricing } from "./components/product-form-step-pricing";
 import { ProductFormSummaryPanel } from "./components/product-form-summary-panel";
 import { ProductVideoField } from "./components/product-media-fields";
@@ -190,7 +184,7 @@ export function ProductForm({
   canDelete = false,
   visibleSection,
   phoneView = null,
-  stockDialog,
+  inventoryUnits,
   onRevealField,
   isFirstProduct = false,
   storeDelivery,
@@ -198,7 +192,6 @@ export function ProductForm({
 }: ProductFormProps) {
   const router = useRouter();
   const t = useTranslations("dashboard.products.form");
-  const tDetail = useTranslations("dashboard.products.detail");
   const tCommon = useTranslations("common");
   const tValidation = useTranslations("validation");
   const tErrors = useTranslations("errors");
@@ -543,8 +536,7 @@ export function ProductForm({
         description: validationDetails.slice(0, 3).join(" · ") || undefined,
         type: "error",
       });
-      // In place, the faulty field may sit on another tab (or in the stock
-      // dialog): open it first, so the field brought into view is on screen.
+      // In place, the faulty field may sit on another tab: open it first, so the field brought into view is on screen.
       const firstIssue = validationResult.success ? undefined : validationResult.error.issues[0];
       const place = firstIssue ? productFormFieldPlace(String(firstIssue.path[0] ?? "")) : null;
       const fold = firstIssue ? phoneFoldOf(String(firstIssue.path[0] ?? "")) : null;
@@ -595,11 +587,18 @@ export function ProductForm({
         if (product) {
           toastManager.add({ title: t("productUpdated"), type: "success" });
           // Stay on the tab: what was saved becomes the new baseline, and
-          // the page around it (figures, inventory) reloads. Saved from the
-          // stock dialog, it closes on the inventory.
-          form.reset(value);
-          // Only when it is the dialog that saved: closing it opens Stock.
-          if (stockDialogRef.current?.open) stockDialogRef.current.onOpenChange(false);
+          // the page around it (figures, inventory) reloads. The new units
+          // come back with their id: a second save must not add them again.
+          form.reset({
+            ...value,
+            units: saved.units
+              .filter((unit) => unit.lifecycleStatus === "active")
+              .map(({ id, identifier, attributes }) => ({
+                id,
+                identifier,
+                attributes: attributes ?? {},
+              })),
+          });
           router.refresh();
           return;
         }
@@ -762,40 +761,6 @@ export function ProductForm({
     setSaveError(null);
   }, [form]);
 
-  // The stock dialog's Annuler (or Échap) undoes what changed while it was
-  // open, and only that: unsaved changes made in other tabs before it stay.
-  const stockDialogRef = useRef(stockDialog);
-  stockDialogRef.current = stockDialog;
-  const stockSnapshotRef = useRef<{
-    values: Record<string, unknown>;
-    wasDirty: boolean;
-  } | null>(null);
-  const isStockDialogOpen = stockDialog?.open ?? false;
-  useEffect(() => {
-    stockSnapshotRef.current = isStockDialogOpen
-      ? {
-          values: { ...(form.state.values as Record<string, unknown>) },
-          wasDirty: form.state.isDirty,
-        }
-      : null;
-  }, [form, isStockDialogOpen]);
-  const cancelStockDialog = useCallback(() => {
-    const snapshot = stockSnapshotRef.current?.values;
-    if (stockSnapshotRef.current && !stockSnapshotRef.current.wasDirty) {
-      // Nothing was pending when it opened: back to what is saved, and the
-      // save bar stays away.
-      form.reset();
-    } else if (snapshot) {
-      const current = form.state.values as Record<string, unknown>;
-      for (const key of Object.keys({ ...snapshot, ...current })) {
-        if (current[key] !== snapshot[key]) {
-          form.setFieldValue(key as never, snapshot[key] as never);
-        }
-      }
-    }
-    stockDialogRef.current?.onOpenChange(false);
-  }, [form]);
-
   const handleCreateCategory = useCallback(
     async (name: string): Promise<string | null> => {
       const trimmed = name.trim();
@@ -925,22 +890,6 @@ export function ProductForm({
         : t("pricePerWeek");
   const priceLabel =
     watchedValues.pricingKind === "fixed" ? t("fixedPriceLabel") : durationPriceLabel;
-  const stockSection = product ? (
-    <ProductFormSectionStock
-      form={form as unknown as ProductFormComponentApi}
-      canDelete={canDelete}
-      productId={product.id}
-      stockKindChangeBlockers={stockKindChangeBlockers}
-      watchedValues={watchedValues}
-      currency={currency}
-      disabled={isSaving}
-      showValidationErrors={hasUnitsSubmitError || submissionAttempts > 0}
-      prominentMode={isInPlace}
-      // With a stock dialog, the section only ever renders inside it.
-      inDialog={Boolean(stockDialog)}
-    />
-  ) : null;
-
   const accessoriesSection = (
     <div id="section-accessories" className={sectionClass("accessories")}>
       <ProductFormSectionAccessories
@@ -1085,11 +1034,19 @@ export function ProductForm({
                   />
                 </div>
 
-                {stockDialog ? null : (
-                  <div id="section-stock" className={sectionClass("stock")}>
-                    {stockSection}
-                  </div>
-                )}
+                <div id="section-stock" className={sectionClass("stock")}>
+                  <ProductStockFields
+                    form={form as unknown as ProductFormComponentApi}
+                    watchedValues={watchedValues}
+                    inventoryUnits={inventoryUnits}
+                    savedAxes={initialBookingAttributeAxes}
+                    asksType={!product.assetType}
+                    stockKindChangeBlockers={stockKindChangeBlockers}
+                    disabled={isSaving}
+                    showValidationErrors={hasUnitsSubmitError || submissionAttempts > 0}
+                    canDelete={canDelete}
+                  />
+                </div>
 
                 {deliverySection}
 
@@ -1098,57 +1055,13 @@ export function ProductForm({
               </div>
             </div>
 
-            {/* Under the stock dialog the bar would be out of reach: the
-                dialog has its own buttons. */}
             <FloatingSaveBar
-              isDirty={isDirty && !isStockDialogOpen}
+              isDirty={isDirty}
               isLoading={isSaving}
               error={saveError}
               onReset={handleReset}
             />
             {leaveGuard.dialog}
-
-            {stockDialog ? (
-              <Dialog
-                open={stockDialog.open}
-                onOpenChange={(open) =>
-                  open ? stockDialog.onOpenChange(true) : cancelStockDialog()
-                }
-              >
-                <DialogPopup className="sm:max-w-4xl">
-                  {/* A dense data dialog (the stock mode, every unit, the
-                      series): a plain header, no Ciel nor key (DA.md, « En-tête
-                      héros des dialogues »), so the table starts high. */}
-                  <DialogHeader>
-                    <DialogTitle>{tDetail("inventory.manageStock")}</DialogTitle>
-                  </DialogHeader>
-                  {/* The stock section as the dialog's content: no card nor
-                      frame of its own, no title repeating the dialog's. */}
-                  <DialogPanel>
-                    <div id="section-stock">{stockSection}</div>
-                  </DialogPanel>
-                  <DialogFooter>
-                    <Button
-                      data-dismiss
-                      type="button"
-                      variant="outline"
-                      onClick={cancelStockDialog}
-                      disabled={isSaving}
-                    >
-                      {tCommon("cancel")}
-                    </Button>
-                    <Button
-                      type="button"
-                      isPending={isSaving}
-                      disabled={!isDirty}
-                      onClick={() => form.handleSubmit()}
-                    >
-                      {tCommon("save")}
-                    </Button>
-                  </DialogFooter>
-                </DialogPopup>
-              </Dialog>
-            ) : null}
           </form.Form>
         </form.AppForm>
 

@@ -139,7 +139,7 @@ const CART_KEY = getCartStorageKey("shop");
 /** From the opening of a June day to the closing of another, in Paris. */
 const june = (from: number, to: number) => ({
   startDate: new Date(Date.UTC(2030, 5, from, 7)).toISOString(),
-  endDate: new Date(Date.UTC(2030, 5, to, 16)).toISOString(),
+  endDate: new Date(Date.UTC(2030, 5, to, 7)).toISOString(),
 });
 
 const dated = (path: string, from: number, to: number) =>

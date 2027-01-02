@@ -368,13 +368,6 @@ export const BACKLOG_GROUPS: readonly BacklogGroup[] = [
         wave: 2,
       },
       {
-        title: "Attributs manquants : erreur ou avertissement",
-        reason: "decision",
-        needs: "Alert error (le style d'avant) ou warning (le texte dit « Warning »)",
-        files: ["components/dashboard/unit-tracking-editor.tsx:1574 (missingAttributesWarning)"],
-        wave: 2,
-      },
-      {
         title: "Contraste du compteur d'unités",
         reason: "decision",
         needs: "Badge tertiary sur bg-muted : vérifier le contraste, ou un autre fond",

@@ -47,6 +47,7 @@ export type EditableUnit = Pick<
   ProductInventoryUnit,
   | "id"
   | "identifier"
+  | "assetNumber"
   | "notes"
   | "purchasePrice"
   | "purchasedAt"
@@ -69,6 +70,7 @@ export const EditUnitDetailsDialog = ({ open, unit, onOpenChange }: EditUnitDeta
   const router = useRouter();
   const queryClient = useQueryClient();
   const updateMutation = useMutation(orpc.dashboard.products.updateUnitDetails.mutationOptions());
+  const [ownName, setOwnName] = useState("");
   const [notes, setNotes] = useState("");
   const [purchasePrice, setPurchasePrice] = useState("");
   const [purchasedAt, setPurchasedAt] = useState<Date | undefined>();
@@ -82,6 +84,7 @@ export const EditUnitDetailsDialog = ({ open, unit, onOpenChange }: EditUnitDeta
       return;
     }
 
+    setOwnName(unit.identifier === unit.assetNumber ? "" : unit.identifier);
     setNotes(unit.notes ?? "");
     setPurchasePrice(unit.purchasePrice ?? "");
     setPurchasedAt(toDatePickerValue(unit.purchasedAt));
@@ -106,6 +109,7 @@ export const EditUnitDetailsDialog = ({ open, unit, onOpenChange }: EditUnitDeta
     try {
       await updateMutation.mutateAsync({
         unitId: unit.id,
+        identifier: ownName.trim() || null,
         notes,
         purchasePrice: purchasePrice.trim() || null,
         purchasedAt: purchasedAt ?? null,
@@ -133,7 +137,7 @@ export const EditUnitDetailsDialog = ({ open, unit, onOpenChange }: EditUnitDeta
         <DialogHeader sky="lagon" layout="hero" heroKey={<UnitBarcodeFillIcon />}>
           <DialogTitle>{t("title")}</DialogTitle>
           <DialogDescription>
-            {unit ? t("description", { identifier: unit.identifier }) : ""}
+            {unit ? t("description", { identifier: unit.assetNumber ?? unit.identifier }) : ""}
           </DialogDescription>
         </DialogHeader>
         <DialogPanel>
@@ -175,6 +179,16 @@ export const EditUnitDetailsDialog = ({ open, unit, onOpenChange }: EditUnitDeta
                   ) : null}
                 </div>
               ))}
+              <div className="grid gap-m">
+                <Label htmlFor="unit-own-name">{tAssets("stock.ownName")}</Label>
+                <Input
+                  id="unit-own-name"
+                  maxLength={255}
+                  value={ownName}
+                  onChange={(event) => setOwnName(event.target.value)}
+                  placeholder={tAssets("stock.ownNamePlaceholder")}
+                />
+              </div>
             </div>
             <div className="grid gap-m">
               <Label htmlFor="unit-notes">{t("notes")}</Label>

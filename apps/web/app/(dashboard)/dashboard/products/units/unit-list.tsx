@@ -81,7 +81,11 @@ export const UnitList = ({ units, today }: UnitListProps) => {
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-body-m">{unit.productName}</span>
                 <span className="text-muted-foreground block truncate text-body-s">
-                  {[unit.identifier, unit.licensePlate, unit.serialNumber]
+                  {[
+                    unit.identifier === unit.assetNumber ? null : unit.identifier,
+                    unit.licensePlate,
+                    unit.serialNumber,
+                  ]
                     .filter(Boolean)
                     .join(" · ")}
                 </span>

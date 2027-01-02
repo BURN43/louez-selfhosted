@@ -16,7 +16,6 @@ import { PricingLadder } from "./pricing-ladder";
 import { PricingModeControl } from "./pricing-mode-control";
 import { PricingSecondaryOptions } from "./pricing-secondary-options";
 import { PricingSimulator } from "./pricing-curve";
-import { ProductFormCreateStock } from "./product-form-create-stock";
 import type { ProductFormHelpTopic } from "./product-form-help-panel";
 import { ProductFormPricingKindSwitch } from "./product-form-pricing-kind-switch";
 import { ProductFormSectionAccessories } from "./product-form-section-accessories";
@@ -25,6 +24,7 @@ import { ProductFormSectionSpecs } from "./product-form-section-specs";
 import { ProductInfoFields, type ProductInfoFieldsProps } from "./product-info-fields";
 import { ProductMediaFields, type ProductMediaFieldsProps } from "./product-media-fields";
 import { ProductPromotionField } from "./product-promotion-field";
+import { ProductStockFields } from "./product-stock-fields";
 import { usePricingDraft } from "./use-pricing-draft";
 import { getPricingKindImpact } from "../utils/util.product-kind-choices";
 
@@ -306,10 +306,10 @@ export function ProductFormCreateCard(props: ProductFormCreateCardProps) {
         title={t("create.copiesTitle")}
         onEnter={() => onHelpTopicChange("stock")}
       >
-        <ProductFormCreateStock
+        <ProductStockFields
           form={form}
           watchedValues={watchedValues}
-          currency={currency}
+          asksType
           disabled={isSaving}
           showValidationErrors={showUnitValidationErrors}
           canDelete={canDelete}

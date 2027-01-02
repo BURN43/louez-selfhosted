@@ -235,7 +235,7 @@ test("an end date tapped while the calendar checks the new start is kept, and an
 
   const check = callsTo(calls, "get").at(-1);
   assert.ok(check, "the period chosen is checked");
-  assert.match(await check.sent, /2030-06-10T07:00:00\.000Z.*2030-06-14T16:00:00\.000Z/);
+  assert.match(await check.sent, /2030-06-10T07:00:00\.000Z.*2030-06-14T07:00:00\.000Z/);
   check.answer.resolve(periodAnswer(0));
   await answered();
 
@@ -266,7 +266,7 @@ test("start, end, Confirm: three taps on a slow network, and the period is the o
   assert.equal(onApply.mock.callCount(), 1);
   const [period] = onApply.mock.calls[0]?.arguments ?? [];
   assert.equal(period?.start.toISOString(), "2030-06-10T07:00:00.000Z");
-  assert.equal(period?.end.toISOString(), "2030-06-14T16:00:00.000Z");
+  assert.equal(period?.end.toISOString(), "2030-06-14T07:00:00.000Z");
 });
 
 test("a late answer for an earlier period never confirms the newer one", async () => {
@@ -524,15 +524,15 @@ test("on the product page, start, end, Confirm: three taps while the stock is ch
   // The pickup's default return (10–11 June), then the one tapped (10–14 June).
   const asked = await Promise.all(callsTo(calls, "get").map((call) => call.sent));
   assert.equal(asked.length, 2);
-  assert.match(asked[0] ?? "", /2030-06-11T16:00:00\.000Z/);
-  assert.match(asked[1] ?? "", /2030-06-14T16:00:00\.000Z/);
+  assert.match(asked[0] ?? "", /2030-06-11T07:00:00\.000Z/);
+  assert.match(asked[1] ?? "", /2030-06-14T07:00:00\.000Z/);
 
   callsTo(calls, "get")[1]?.answer.resolve(periodAnswer(2));
   await answered();
   assert.equal(onChange.mock.callCount(), 1);
   const [period] = onChange.mock.calls[0]?.arguments ?? [];
   assert.equal(period?.start.toISOString(), "2030-06-10T07:00:00.000Z");
-  assert.equal(period?.end.toISOString(), "2030-06-14T16:00:00.000Z");
+  assert.equal(period?.end.toISOString(), "2030-06-14T07:00:00.000Z");
   assert.deepEqual(
     onOpenChange.mock.calls.map((call) => call.arguments[0]),
     [false],
@@ -587,7 +587,11 @@ const closeTimes = async () => {
 };
 
 const chooseTime = async (time: string) => {
-  const option = [...document.querySelectorAll<HTMLElement>('[role="option"]')].find(
+  // The other field's list may be mounted too, closed: only the open one is the visitor's.
+  const openList = document.querySelector('[data-slot="select-trigger"][aria-expanded="true"]');
+  const list = document.getElementById(openList?.getAttribute("aria-controls") ?? "");
+  assert.ok(list, "a list of times is open");
+  const option = [...list.querySelectorAll<HTMLElement>('[role="option"]')].find(
     (candidate) => candidate.textContent?.trim() === time,
   );
   assert.ok(option, `${time} is offered`);

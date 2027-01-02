@@ -48,6 +48,8 @@ const validProduct = {
   promotion: null,
   taxSettings: { inheritFromStore: true },
   videoUrl: "",
+  assetType: null,
+  specs: {},
   accessories: [],
   trackUnits: false,
   units: [],

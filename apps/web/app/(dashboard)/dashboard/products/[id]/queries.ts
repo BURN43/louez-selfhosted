@@ -527,7 +527,7 @@ export async function getProductInventoryDetail(params: {
     .select()
     .from(productUnits)
     .where(eq(productUnits.productId, productId))
-    .orderBy(asc(productUnits.identifier));
+    .orderBy(asc(productUnits.assetNumber), asc(productUnits.identifier));
 
   if (units.length === 0) {
     return { mode: "tracked", units: [] };

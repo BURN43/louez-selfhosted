@@ -1867,13 +1867,8 @@
         "depositPlaceholder": "200.00",
         "stock": "库存",
         "quantity": "可用数量",
-        "quantityHelp": "可供出租的单位数量",
-        "consumableQuantityHelp": "货架上的库存：每次确认的预订都会减少库存，并在您补货时增加库存。",
-        "stockKindQuestion": "应该如何追踪该产品的库存？",
-        "stockModeLabel": "库存跟踪",
         "stockOptionBlocked": "被活跃预订锁定。",
-        "stockOptionRemovesUnits": "{count,plural,one{已登记的单位将被删除。} other{的 # 注册单位将被删除。}}",
-        "choiceChange": "更改选择：{choice}",
+        "stockOptionRemovesUnits": "{count, plural, other {保存后，# 件设备的编号和信息将被删除。数量保持不变。}}",
         "kindExamples": {
           "title": "示例：{option}",
           "description": "通过贸易，适合这种选择的产品。",
@@ -1946,10 +1941,6 @@
         "stockKindConsumableSwitchesPricing": "定价将改为统一费率。",
         "stockKindUntracked": "未追踪库存",
         "stockKindUntrackedDescription": "没有数量需要管理。日期和预订规则仍然适用。",
-        "untrackedStockHelp": "没有数量被追踪或限制。日期和预订规则仍然适用。",
-        "stockKindChangeBlockedTitle": "库存类型锁定",
-        "stockKindChangeBlocked": "本产品用于以下预订。在更改库存类型之前取消或完成它们。",
-        "stockKindBlockingReservation": "预订#{number}",
         "publication": "出版物",
         "statusActive": "已启用",
         "statusActiveDescription": "商店里可以看到",
@@ -2031,75 +2022,16 @@
           "limitReached": "每个商品最多 {max} 个价格档。"
         },
         "unitTracking": {
-          "toggle": "跟踪各个单位",
-          "toggleDescription": "使用唯一标识符注册每个单元，以准确了解哪一个单元已出租",
-          "title": "标识符",
-          "description": "使用唯一标识符注册每个单元",
-          "quantityLabel": "可用数量",
-          "quantityManagedByTracking": "由单位跟踪管理",
-          "activeUnits": "{count,plural,one{# 活跃单位} other{# 活跃单位}}",
-          "trackedUnits": "{count,plural,one{# 跟踪单元} other{# 跟踪单位}}",
-          "bookingAttributesTitle": "预订属性",
-          "bookingAttributesDescription": "为跟踪组合添加最多 3 个属性轴（尺寸、颜色、电压...）。",
-          "bookingAttributePlaceholder": "属性标签（例如尺寸）",
-          "addAttribute": "添加属性",
-          "bookingAttributesEmpty": "未配置预订属性。所有跟踪的单位共享默认组合。",
-          "bookingAttributeValuePlaceholder": "{label} 值",
-          "combinationKey": "组合",
-          "missingAttributesWarning": "{count,plural,one{# 单位缺少变量值} other{# 单位缺少变量值}}",
-          "manageAttributes": "管理属性",
-          "manageAttributesDescription": "属性允许客户在预订时选择特定特征（例如尺寸、颜色）。每个单元都标有其属性值，系统在结帐时自动分配匹配的单元。",
-          "manageAttributesExample": "示例：对于皮艇租赁，添加“尺寸”（S、M、L）和“颜色”（红色、蓝色）。预订中红色皮划艇的客户将被分配一个匹配的可用单元。",
-          "manageAttributesMax": "最多允许 3 个属性。",
-          "pressEnterToCreate": "按 Enter 键创建“{value}”",
-          "addUnit": "添加单位",
-          "addNotes": "添加注释",
-          "identifier": "标识符",
-          "identifierPlaceholder": "例如，BIKE-01、SN-2024-001",
-          "notes": "注释",
-          "notesPlaceholder": "关于本机的可选注释（状况、颜色...）",
-          "bulkPrefix": "前缀",
-          "bulkPrefixPlaceholder": "例如，自行车-",
-          "bulkGenerate": "生成",
-          "bulkPreview": "预览",
-          "deleteConfirm": "删除该单位",
-          "deleteWarning": "该设备当前已分配给有效预留，无法删除。",
-          "assignedUnit": "已分配",
-          "disableConfirm": "禁用单位跟踪？",
-          "duplicateIdentifier": "一个或多个标识符重复",
-          "identifierRequired": "标识符为必填项",
-          "noUnitsRegistered": "没有注册单位",
-          "noUnitsHint": "添加单个单元以跟踪哪些单元已出租",
+          "disableConfirm": "关闭编号？",
           "cancel": "取消",
           "confirm": "确认",
-          "lifecycleRetired": "退休",
-          "purchasePrice": "购买价格",
-          "purchasePricePlaceholder": "0.00",
-          "purchasedAt": "购买日期",
-          "generatorCount": "有多少",
-          "generatorHint": "参考文献是自动生成的——您可以随后对其进行编辑。",
-          "applyPurchaseToAll": "适用于所有单位",
-          "purchaseDetails": "购买详情",
-          "unitDetails": "详情",
-          "unitDetailsInternal": "仅您的团队可见，绝不会显示在店铺中。",
-          "existingUnitDetailsHint": "采购详细信息、注释和生命周期通过库存进行管理。",
-          "openInventoryDetails": "打开库存",
-          "benefitIdentify": "为每件商品提供序列号或参考号",
-          "benefitAvailability": "跟踪每个项目的可用性和租金",
-          "benefitInventory": "记录库存的购买价格和日期",
           "modeQuantity": "简单数量",
           "modeQuantityDescription": "每次租赁后都会回来。输入您有多少。",
-          "modeUnits": "每单位跟踪",
-          "modeUnitsDescription": "每件商品都有自己的参考、尺寸或颜色。",
+          "modeUnits": "各有编号",
+          "modeUnitsDescription": "每件设备都有自己的编号。",
           "variantsTitle": "变种",
-          "variantsHelp": "最多 3 种变体（尺寸、颜色……）。每个单位都有其价值，客户在预订时选择一个。",
-          "variantsEmptyHint": "为每种尺寸创建一种产品？添加“尺寸”变体：每个单位都有自己的尺寸，客户在预订时选择。",
           "variantPlaceholder": "例如尺寸",
-          "addVariant": "添加变体",
           "variantsMaxReached": "最多 3 种变体",
-          "learnMore": "了解更多",
-          "addRefPlaceholder": "输入参考并按 Enter 键",
-          "generateSeries": "生成一个系列",
           "createVariantValue": "创建“{value}”（{axis}）",
           "chooseColor": "选择颜色",
           "colorPickerDescription": "调整颜色或输入十六进制值。",
@@ -2165,10 +2097,7 @@
           "withdrawVariantConfirm": "移除",
           "variantInUseCannotDelete": "“{name}”正被 {count, plural, other {# 个产品}}使用：{products}。请先从这些产品中移除，再删除它。",
           "addValuePlaceholder": "新价值...",
-          "noVariants": "无变体",
-          "variantsCount": "{count,plural,one{# 变体} other{# 变体}}",
-          "unitImages": "单位照片",
-          "limitReached": "每个商品最多 {max} 个单位。删除一个后才能再添加。"
+          "variantsPick": "选择尺寸或颜色"
         },
         "previewTitle": "预览",
         "previewDescription": "以下是您的产品在目录中的显示方式",
@@ -2383,7 +2312,7 @@
         },
         "create": {
           "priceTitle": "价格",
-          "copiesTitle": "件数",
+          "copiesTitle": "库存",
           "depositHint": "预订时收取，归还后退还。",
           "promotionTitle": "促销",
           "descriptionPlaceholder": "描述商品：状况、包含的物品、使用条件…",
@@ -2395,7 +2324,7 @@
             "topic": {
               "product": "吸引人的商品页面",
               "price": "客户需要支付的金额",
-              "stock": "你的库存"
+              "stock": "您的设备"
             },
             "perRental": "每次租赁，无论时长",
             "depositAmount": "押金 {amount}，归还后退还。",
@@ -2413,7 +2342,7 @@
             },
             "numbered_items": {
               "title": "编号自行车、按尺码的潜水服",
-              "description": "每件物品都有自己的编号"
+              "description": "每件设备都有自己的编号"
             },
             "flat_rate": {
               "title": "充气城堡、拍照亭、音响",
@@ -2490,18 +2419,15 @@
         },
         "inventory": {
           "title": "库存",
-          "manageStock": "管理库存",
-          "consumableBadge": "消耗品",
-          "consumableQuantity": "货架上",
           "quantity": "数量",
-          "available": "可用",
-          "noUnits": "没有注册单位",
-          "identifier": "标识符",
-          "attributes": "属性",
+          "available": "空闲",
+          "noUnits": "目前没有使用中的设备。",
+          "identifier": "编号",
+          "attributes": "尺寸/颜色",
           "unitStatus": "状态",
           "lifecycle": "生命周期",
-          "inDowntime": "维护中",
-          "busyToday": "今天很忙",
+          "inDowntime": "维修中",
+          "busyToday": "已出租",
           "active": "已启用",
           "retired": "退休"
         },
@@ -2608,52 +2534,8 @@
       }
     },
     "inventory": {
-      "title": "库存",
-      "description": "从一处管理设备可用性、停机时间、报废和分配冲突。",
-      "productScoped": {
-        "openInventory": "打开库存"
-      },
-      "filters": {
-        "searchPlaceholder": "通过参考搜索",
-        "clearSearch": "清除搜索",
-        "product": "产品展示",
-        "allProducts": "所有产品",
-        "state": "状态",
-        "allStates": "所有州"
-      },
-      "states": {
-        "available": "可用",
-        "reserved": "保留",
-        "rented_out": "已出租",
-        "overdue": "逾期",
-        "in_downtime": "停机时",
-        "retired": "退休"
-      },
-      "empty": {
-        "no-products": {
-          "title": "还没有产品",
-          "description": "在管理库存单位之前创建产品。"
-        },
-        "tracked-empty": {
-          "title": "尚未启用单位跟踪",
-          "description": "没有单位跟踪的产品仍可作为散装库存。启用产品跟踪以单独管理每个单元。"
-        },
-        "no-results": {
-          "title": "未找到库存行",
-          "description": "调整产品、州或搜索过滤器以查看更多单位。"
-        },
-        "addProduct": "添加产品",
-        "chooseProduct": "选择产品"
-      },
       "table": {
-        "identifier": "参考",
-        "product": "产品展示",
-        "state": "状态",
-        "downtime": "停机时间",
         "notes": "注释"
-      },
-      "counters": {
-        "reservedWithoutAssignedUnit": "{count,plural,one{# 保留但未指定单位} other{# 保留但未指定单位}}"
       },
       "downtimeReasons": {
         "maintenance": "维护保养",
@@ -2677,20 +2559,13 @@
         "conflicts": "该单元存在分配冲突",
         "notes": "该单元有内部注释"
       },
-      "bulk": {
-        "bulkProduct": "散装库存",
-        "trackingDisabled": "单位追踪已禁用",
-        "quantity": "{count,plural,one{# 项目} other{# 项目}}",
-        "availabilityInfo": "可用性按数量管理",
-        "enableTracking": "启用单位跟踪"
-      },
       "actions": {
-        "declareDowntime": "宣布停机",
+        "declareDowntime": "送去维修",
         "editDowntime": "编辑停机时间",
         "closeDowntime": "关闭停机时间",
         "backInService": "恢复使用",
-        "retire": "退休单位",
-        "reinstate": "恢复单位",
+        "retire": "停用",
+        "reinstate": "重新启用",
         "editDetails": "编辑详细信息",
         "viewHistory": "历史",
         "editProduct": "编辑产品"
@@ -2714,7 +2589,7 @@
         "bufferConflictConfirm": "无论如何重新分配"
       },
       "downtimeDialog": {
-        "title": "宣布停机",
+        "title": "送去维修",
         "editTitle": "编辑停机时间",
         "description": "将 {identifier} 标记为在指定的维护或维修期内不可用。",
         "successToast": "宣布停机",
@@ -2730,19 +2605,19 @@
         "editSubmit": "保存更改"
       },
       "retireDialog": {
-        "title": "退休单位",
+        "title": "停用",
         "description": "从可出租库存中删除 {identifier}。",
-        "confirmationCopy": "该单元保留其完整历史记录，并且可以在以后需要时恢复。",
+        "confirmationCopy": "以往的预订和历史记录会保留。之后可以重新启用。",
         "successToast": "单位退休",
         "reason": "原因",
         "note": "注意事项",
         "notePlaceholder": "添加原因或操作上下文",
         "close": "关闭",
-        "submit": "退休单位",
+        "submit": "停用",
         "reasonPlaceholder": "选择原因"
       },
       "editDialog": {
-        "title": "编辑单位详细信息",
+        "title": "编辑设备",
         "description": "更新 {identifier} 的注释和购买信息。",
         "successToast": "单位详细信息已更新",
         "notes": "注释",
@@ -2791,11 +2666,6 @@
       "toasts": {
         "downtimeClosed": "停机时间已关闭",
         "reinstated": "单位恢复"
-      },
-      "pagination": {
-        "previous": "上一页",
-        "next": "下一步",
-        "page": "{totalPages} 的页面 {page}"
       }
     },
     "reservations": {
@@ -3836,11 +3706,11 @@
         }
       },
       "unitAssignment": {
-        "title": "单元分配",
+        "title": "分配设备",
         "optionsLabel": "选项",
         "clearSelection": "清除选择",
         "autofillHint": "建议选择的单位。单击“保存”进行确认。",
-        "assignUnits": "分配单位",
+        "assignUnits": "分配设备",
         "assignedCount": "{total} 的 {assigned} 已分配",
         "allAssigned": "所有分配的单位",
         "toReassign": "{count, plural, other {# 个单元需重新分配}}",
@@ -12137,6 +12007,7 @@
     "tulipContractProductsIncompatible": "此预订中受保的 Tulip 产品并非全部与此合同类型兼容。",
     "tulipProductTypeDisabled": "该商店未启用此 Tulip 产品类别。",
     "unitAlreadyRetired": "该单位已经退役",
+    "unitNameTaken": "该产品的另一件设备已使用此名称。",
     "unitNotRetired": "该单位尚未退役",
     "variantLimitReached": "此店铺的规格数量已达上限（100 个）。",
     "variantValueLimitReached": "此规格的选项值数量已达上限（200 个）。",
@@ -13180,7 +13051,8 @@
     "showAll": "显示全部",
     "showDue": "待检验",
     "noMatch": "没有匹配的设备。",
-    "noUnits": "还没有设备。打开一个产品并逐件登记库存：每件设备都会获得自己的编号。",
+    "noUnits": "还没有带编号的设备。打开一个产品，进入“{tab}”，然后开启“{label}”。",
+    "noUnitsAction": "打开产品",
     "selectAll": "全选（{count}）",
     "printLabels": "打印标签（{count}）",
     "selectUnit": "选择 {unit}",
@@ -13194,13 +13066,44 @@
     "label": "标签",
     "edit": "编辑",
     "labelsTitle": "标签",
-    "labelsHint": "在打印窗口中选择 100 % 且无边距。请先设置产品类型：它决定编号的字母。",
+    "labelsHint": "在打印窗口中选择 100 % 且无边距。",
     "formats": {
       "a4": "A4 纸，24 个标签（70 × 37 mm）",
       "roll": "卷装，62 × 29 mm"
     },
     "publicTitle": "租赁设备",
     "publicText": "此代码属于租赁公司的设备。如果您捡到了它，请联系出租该设备的公司。",
-    "publicLogin": "团队登录"
+    "publicLogin": "团队登录",
+    "stock": {
+      "question": "您有多少件？",
+      "questionConsumable": "库存有多少件？",
+      "alwaysAvailable": "始终可用：这里无需计数。",
+      "numbersLabel": "每件设备都有自己的编号",
+      "numbersHelp": "用于年检提醒和标签，也让您知道哪件设备正在出租。",
+      "numbersOffTitle": "关闭编号？",
+      "numbersOffDescription": "{count, plural, other {保存后，# 件设备的编号和信息将被删除。数量保持不变。}}",
+      "numbersOffConfirm": "关闭",
+      "typeQuestion": "这是什么？",
+      "devices": "您的设备",
+      "printLabels": "打印标签",
+      "newDevices": "{count, plural, other {# 件新设备会在保存时自动获得编号{example, select, yes {，例如 {number}} other {}}。}}",
+      "newDevice": "新设备 {number}",
+      "more": "更多信息",
+      "variantsQuestion": "有不同的尺寸或颜色吗？",
+      "variantsHelp": "请为每件设备填写尺寸或颜色，客户预订时可以选择。",
+      "variantsNeedNumbers": "客户预订时可以选择。为此每件设备都会获得自己的编号。",
+      "consumable": "不会归还",
+      "consumableHelp": "例如燃气或切割片。每次预订后数量减少，价格为固定价。",
+      "untracked": "不计数",
+      "untrackedHelp": "始终可用，例如讲解或送货。",
+      "detailsHint": "购买价格、备注和自定义名称在设备中填写：点击设备，然后点击“编辑”。",
+      "removeTitle": "哪件设备不在了？",
+      "removeDescription": "点击您已不再拥有的设备。以往的预订会保留。",
+      "retired": "已停用的设备（{count}）",
+      "history": "历史",
+      "ownName": "自定义名称",
+      "ownNamePlaceholder": "可选，例如“蓝色那台”",
+      "huUntil": "年检有效期至"
+    }
   }
 }

@@ -49,6 +49,8 @@ test("adding a second L preserves existing sizes, product axes and reservation c
     promotion: null,
     taxSettings: { inheritFromStore: true },
     videoUrl: "",
+    assetType: null,
+    specs: {},
     accessories: [],
     price: "10",
     deposit: "",

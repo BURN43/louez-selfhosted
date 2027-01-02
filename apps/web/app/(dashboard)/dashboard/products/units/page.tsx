@@ -42,8 +42,9 @@ const UnitsPage = async ({ searchParams }: UnitsPageProps) => {
   const productId = first(params.product);
   const due = first(params.due) === "1";
   const timezone = store.settings?.timezone;
-  const [t, units] = await Promise.all([
+  const [t, tForm, units] = await Promise.all([
     getTranslations("assets"),
+    getTranslations("dashboard.products.form"),
     getUnitList({ id: store.id, timezone }, { search, productId, due }),
   ]);
   const filtered = Boolean(search || productId || due);
@@ -93,9 +94,27 @@ const UnitsPage = async ({ searchParams }: UnitsPageProps) => {
       {units.length > 0 ? (
         <UnitList units={units} today={toStoreDate(new Date(), timezone)} />
       ) : (
-        <p className="text-muted-foreground py-xxl text-center text-body-m">
-          {t(filtered ? "noMatch" : "noUnits")}
-        </p>
+        <div className="mx-auto flex max-w-md flex-col items-center gap-l py-xxl text-center">
+          <p className="text-body-l text-pretty">
+            {search || due
+              ? t("noMatch")
+              : t("noUnits", { tab: tForm("stock"), label: t("stock.numbersLabel") })}
+          </p>
+          {search || due ? null : (
+            <Button
+              size="lg"
+              render={
+                <Link
+                  href={
+                    productId ? `/dashboard/products/${productId}?tab=stock` : "/dashboard/products"
+                  }
+                />
+              }
+            >
+              {t("noUnitsAction")}
+            </Button>
+          )}
+        </div>
       )}
     </div>
   );

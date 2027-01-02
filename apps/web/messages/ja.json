@@ -1867,13 +1867,8 @@
         "depositPlaceholder": "200.00",
         "stock": "在庫",
         "quantity": "在庫数",
-        "quantityHelp": "レンタル可能戸数",
-        "consumableQuantityHelp": "棚の在庫: 予約が確認されるたびに在庫が減り、再入荷すると補充されます。",
-        "stockKindQuestion": "この商品の在庫はどのように追跡すればよいですか?",
-        "stockModeLabel": "在庫の管理方法",
         "stockOptionBlocked": "アクティブな予約によりロックされています。",
-        "stockOptionRemovesUnits": "{count,plural,one{登録されているユニットが削除されます。} other{の # 登録されているユニットは削除されます。}}",
-        "choiceChange": "選択肢を変更: {choice}",
+        "stockOptionRemovesUnits": "{count, plural, other {保存すると、# 点の番号と情報が削除されます。数はそのままです。}}",
         "kindExamples": {
           "title": "例: {option}",
           "description": "この選択に適した製品を取引別に示します。",
@@ -1946,10 +1941,6 @@
         "stockKindConsumableSwitchesPricing": "料金は定額料金に切り替わります。",
         "stockKindUntracked": "未追跡在庫",
         "stockKindUntrackedDescription": "管理する数量がありません。日付と予約ルールは引き続き適用されます。",
-        "untrackedStockHelp": "数量の追跡や制限はありません。日付と予約ルールは引き続き適用されます。",
-        "stockKindChangeBlockedTitle": "ストックタイプはロックされています",
-        "stockKindChangeBlocked": "この商品は以下の予約で使用されます。在庫タイプを変更する前に、キャンセルまたは完了してください。",
-        "stockKindBlockingReservation": "予約番号 #{number}",
         "publication": "出版物",
         "statusActive": "アクティブ",
         "statusActiveDescription": "店頭で見られる",
@@ -2031,75 +2022,16 @@
           "limitReached": "1つの商品に設定できる料金は最大{max}件です。"
         },
         "unitTracking": {
-          "toggle": "個々のユニットを追跡する",
-          "toggleDescription": "各ユニットを一意の識別子で登録して、どのユニットがレンタルされているかを正確に把握します",
-          "title": "識別子",
-          "description": "各ユニットを一意の識別子で登録します",
-          "quantityLabel": "在庫数",
-          "quantityManagedByTracking": "ユニット追跡により管理",
-          "activeUnits": "{count,plural,one{# アクティブなユニット} other{# アクティブなユニット}}",
-          "trackedUnits": "{count,plural,one{# 追跡ユニット} other{# 追跡ユニット}}",
-          "bookingAttributesTitle": "予約の属性",
-          "bookingAttributesDescription": "追跡される組み合わせのために最大 3 つの属性軸 (サイズ、色、電圧など) を追加します。",
-          "bookingAttributePlaceholder": "属性ラベル (例: サイズ)",
-          "addAttribute": "属性の追加",
-          "bookingAttributesEmpty": "予約属性が設定されていません。すべての追跡対象ユニットはデフォルトの組み合わせを共有します。",
-          "bookingAttributeValuePlaceholder": "{label}値",
-          "combinationKey": "組み合わせ",
-          "missingAttributesWarning": "{count,plural,one{# ユニットにバリアント値がありません} other{# ユニットにバリアント値がありません}}",
-          "manageAttributes": "属性の管理",
-          "manageAttributesDescription": "属性を使用すると、顧客は予約時に特定の特性 (サイズ、色など) を選択できます。各ユニットにはその属性値がタグ付けされており、システムはチェックアウト時に一致するユニットを自動的に割り当てます。",
-          "manageAttributesExample": "例: カヤックレンタルの場合は、「サイズ」(S、M、L) と「カラー」(レッド、ブルー) を追加します。ミディアム レッド カヤックを予約したお客様には、対応する利用可能なユニットが割り当てられます。",
-          "manageAttributesMax": "最大 3 つの属性が許可されます。",
-          "pressEnterToCreate": "Enterを押して「{value}」を作成します",
-          "addUnit": "ユニットの追加",
-          "addNotes": "メモを追加する",
-          "identifier": "識別子",
-          "identifierPlaceholder": "例: BIKE-01、SN-2024-001",
-          "notes": "注意事項",
-          "notesPlaceholder": "このユニットに関するオプションの注意事項 (状態、色など)",
-          "bulkPrefix": "プレフィックス",
-          "bulkPrefixPlaceholder": "例: バイク-",
-          "bulkGenerate": "生成する",
-          "bulkPreview": "プレビュー",
-          "deleteConfirm": "このユニットを削除する",
-          "deleteWarning": "このユニットは現在アクティブな予約に割り当てられているため、削除できません。",
-          "assignedUnit": "割り当て済み",
-          "disableConfirm": "ユニット追跡を無効にしますか?",
-          "duplicateIdentifier": "1 つ以上の識別子が重複しています",
-          "identifierRequired": "識別子は必須です",
-          "noUnitsRegistered": "ユニットが登録されていません",
-          "noUnitsHint": "個々のユニットを追加して、どのユニットがレンタルされているかを追跡します",
+          "disableConfirm": "番号をオフにしますか？",
           "cancel": "キャンセル",
           "confirm": "確認する",
-          "lifecycleRetired": "退職した",
-          "purchasePrice": "購入価格",
-          "purchasePricePlaceholder": "0.00",
-          "purchasedAt": "購入日",
-          "generatorCount": "何個",
-          "generatorHint": "参照は自動的に生成され、後で編集できます。",
-          "applyPurchaseToAll": "すべてのユニットに適用",
-          "purchaseDetails": "購入詳細",
-          "unitDetails": "詳細",
-          "unitDetailsInternal": "チームにのみ表示され、ストアには表示されません。",
-          "existingUnitDetailsHint": "購入明細、メモ、ライフサイクルは在庫から管理されます。",
-          "openInventoryDetails": "オープンインベントリ",
-          "benefitIdentify": "各アイテムにシリアル番号または参照番号を付けます",
-          "benefitAvailability": "各アイテムの在庫状況とレンタル状況を追跡する",
-          "benefitInventory": "在庫の購入価格と日付を記録します",
           "modeQuantity": "単純な量",
           "modeQuantityDescription": "レンタル後は毎回戻ってきます。いくつ持っているかを入力してください。",
-          "modeUnits": "ユニットごとの追跡",
-          "modeUnitsDescription": "各アイテムには独自の参照、サイズ、色があります。",
+          "modeUnits": "1 点ずつ番号付き",
+          "modeUnitsDescription": "1 点ずつに番号があります。",
           "variantsTitle": "バリエーション",
-          "variantsHelp": "最大 3 つのバリエーション (サイズ、色など)。各ユニットにはその価値が設定されており、顧客は予約時にいずれかを選択します。",
-          "variantsEmptyHint": "サイズごとに 1 つの製品を作成しますか?代わりに「サイズ」バリエーションを追加します。各ユニットには独自のサイズがあり、顧客は予約時に選択します。",
           "variantPlaceholder": "例:サイズ",
-          "addVariant": "バリエーションを追加する",
           "variantsMaxReached": "最大 3 つのバリエーション",
-          "learnMore": "さらに詳しく",
-          "addRefPlaceholder": "参照を入力して Enter キーを押します",
-          "generateSeries": "シリーズを生成する",
           "createVariantValue": "「{value}」({axis})を作成します",
           "chooseColor": "色を選択してください",
           "colorPickerDescription": "色を調整するか、16 進数値を入力します。",
@@ -2165,10 +2097,7 @@
           "withdrawVariantConfirm": "外す",
           "variantInUseCannotDelete": "「{name}」は {count, plural, other {# 件の製品}}で使用されています：{products}。削除する前に、これらの製品から外してください。",
           "addValuePlaceholder": "新しい価値観…",
-          "noVariants": "バリエーションなし",
-          "variantsCount": "{count,plural,one{# 異形} other{# バリエーション}}",
-          "unitImages": "ユニット写真",
-          "limitReached": "1つの商品に登録できるユニットは最大{max}件です。追加するには1件削除してください。"
+          "variantsPick": "サイズや色を選ぶ"
         },
         "previewTitle": "プレビュー",
         "previewDescription": "あなたの商品がカタログにどのように表示されるか",
@@ -2383,7 +2312,7 @@
         },
         "create": {
           "priceTitle": "料金",
-          "copiesTitle": "在庫数",
+          "copiesTitle": "在庫",
           "depositHint": "予約時にお預かりし、返却後にお返しします。",
           "promotionTitle": "プロモーション",
           "descriptionPlaceholder": "商品の説明：状態、付属品、利用条件など…",
@@ -2395,7 +2324,7 @@
             "topic": {
               "product": "魅力的な商品ページ",
               "price": "お客様の支払い額",
-              "stock": "在庫"
+              "stock": "お持ちの機材"
             },
             "perRental": "1回のレンタルごと、期間に関係なく",
             "depositAmount": "保証金 {amount}、返却後に返金されます。",
@@ -2413,7 +2342,7 @@
             },
             "numbered_items": {
               "title": "番号付きの自転車、サイズ別のウェットスーツ",
-              "description": "1点ごとに管理番号があります"
+              "description": "1 点ずつに番号があります"
             },
             "flat_rate": {
               "title": "エアー遊具、フォトブース、音響機材",
@@ -2490,18 +2419,15 @@
         },
         "inventory": {
           "title": "在庫",
-          "manageStock": "在庫の管理",
-          "consumableBadge": "消耗品",
-          "consumableQuantity": "棚の上に",
           "quantity": "数量",
-          "available": "利用可能",
-          "noUnits": "ユニットが登録されていません",
-          "identifier": "識別子",
-          "attributes": "属性",
+          "available": "空き",
+          "noUnits": "現在使用中の機材はありません。",
+          "identifier": "番号",
+          "attributes": "サイズ・色",
           "unitStatus": "ステータス",
           "lifecycle": "ライフサイクル",
-          "inDowntime": "メンテナンス中",
-          "busyToday": "今日は忙しい",
+          "inDowntime": "修理中",
+          "busyToday": "貸出中",
           "active": "アクティブ",
           "retired": "退職した"
         },
@@ -2608,52 +2534,8 @@
       }
     },
     "inventory": {
-      "title": "在庫",
-      "description": "ユニットの可用性、ダウンタイム、廃止、割り当ての競合を 1 か所から管理します。",
-      "productScoped": {
-        "openInventory": "オープンインベントリ"
-      },
-      "filters": {
-        "searchPlaceholder": "参照による検索",
-        "clearSearch": "検索をクリア",
-        "product": "製品",
-        "allProducts": "すべての製品",
-        "state": "州",
-        "allStates": "すべての州"
-      },
-      "states": {
-        "available": "利用可能",
-        "reserved": "予約済み",
-        "rented_out": "貸し出し中",
-        "overdue": "期限を過ぎました",
-        "in_downtime": "ダウンタイム中",
-        "retired": "退職した"
-      },
-      "empty": {
-        "no-products": {
-          "title": "まだ製品はありません",
-          "description": "在庫単位を管理する前に商品を作成してください。"
-        },
-        "tracked-empty": {
-          "title": "ユニット追跡はまだ有効になっていません",
-          "description": "単位追跡のない製品は、引き続きバルク在庫として利用可能です。製品の追跡を有効にして、各ユニットを個別に管理します。"
-        },
-        "no-results": {
-          "title": "在庫行が見つかりません",
-          "description": "製品、状態、または検索フィルターを調整して、より多くのユニットを表示します。"
-        },
-        "addProduct": "製品を追加",
-        "chooseProduct": "製品を選択してください"
-      },
       "table": {
-        "identifier": "参考資料",
-        "product": "製品",
-        "state": "州",
-        "downtime": "ダウンタイム",
         "notes": "注意事項"
-      },
-      "counters": {
-        "reservedWithoutAssignedUnit": "{count,plural,one{# 割り当てられたユニットなしで予約済み} other{# 割り当てられたユニットなしで予約済み}}"
       },
       "downtimeReasons": {
         "maintenance": "メンテナンス",
@@ -2677,22 +2559,15 @@
         "conflicts": "このユニットには割り当ての競合があります",
         "notes": "このユニットには内部メモがあります"
       },
-      "bulk": {
-        "bulkProduct": "バルク在庫",
-        "trackingDisabled": "ユニット追跡が無効になっています",
-        "quantity": "{count,plural,one{# アイテム} other{# アイテム}}",
-        "availabilityInfo": "在庫状況は数量によって管理されます",
-        "enableTracking": "ユニット追跡を有効にする"
-      },
       "actions": {
-        "declareDowntime": "ダウンタイムを宣言する",
+        "declareDowntime": "修理に出す",
         "editDowntime": "ダウンタイムの編集",
         "closeDowntime": "ダウンタイムを閉じる",
         "backInService": "使用を再開",
-        "retire": "ユニットを退役させる",
-        "reinstate": "ユニットを復元する",
+        "retire": "使用を終了",
+        "reinstate": "使用に戻す",
         "editDetails": "詳細の編集",
-        "viewHistory": "歴史",
+        "viewHistory": "履歴",
         "editProduct": "製品の編集"
       },
       "conflicts": {
@@ -2714,7 +2589,7 @@
         "bufferConflictConfirm": "とにかく再割り当て"
       },
       "downtimeDialog": {
-        "title": "ダウンタイムを宣言する",
+        "title": "修理に出す",
         "editTitle": "ダウンタイムの編集",
         "description": "{identifier} を、日付付きのメンテナンスまたは修理期間中は利用できないものとしてマークします。",
         "successToast": "ダウンタイムが宣言されました",
@@ -2730,19 +2605,19 @@
         "editSubmit": "変更を保存する"
       },
       "retireDialog": {
-        "title": "ユニットを退役させる",
+        "title": "使用を終了",
         "description": "{identifier} をレンタル可能な在庫から削除します。",
-        "confirmationCopy": "ユニットには完全な履歴が保存され、必要に応じて後で復元できます。",
+        "confirmationCopy": "過去の予約と履歴は残ります。後で使用に戻せます。",
         "successToast": "部隊が退役",
         "reason": "理由",
         "note": "注記",
         "notePlaceholder": "理由または運用コンテキストを追加する",
         "close": "閉じる",
-        "submit": "ユニットを退役させる",
+        "submit": "使用を終了",
         "reasonPlaceholder": "理由を選択"
       },
       "editDialog": {
-        "title": "ユニットの詳細を編集する",
+        "title": "機材を編集",
         "description": "{identifier} のメモと購入情報を更新。",
         "successToast": "ユニット詳細を更新しました",
         "notes": "注意事項",
@@ -2754,7 +2629,7 @@
         "submit": "変更を保存する"
       },
       "history": {
-        "title": "歴史",
+        "title": "履歴",
         "description": "{identifier}のタイムライン",
         "loading": "履歴を読み込んでいます...",
         "empty": "まだ履歴がありません",
@@ -2791,11 +2666,6 @@
       "toasts": {
         "downtimeClosed": "ダウンタイム終了",
         "reinstated": "ユニットが復帰しました"
-      },
-      "pagination": {
-        "previous": "前へ",
-        "next": "次へ",
-        "page": "ページ {page}/{totalPages}"
       }
     },
     "reservations": {
@@ -3836,11 +3706,11 @@
         }
       },
       "unitAssignment": {
-        "title": "単位の割り当て",
+        "title": "機材の割り当て",
         "optionsLabel": "オプション",
         "clearSelection": "選択をクリア",
         "autofillHint": "推奨されるユニットが選択されました。 「保存」をクリックして確認します。",
-        "assignUnits": "単位の割り当て",
+        "assignUnits": "機材を割り当てる",
         "assignedCount": "{total} の {assigned} が割り当てられました",
         "allAssigned": "すべてのユニットが割り当てられています",
         "toReassign": "{count, plural, other {再割り当てが必要なユニット # 件}}",
@@ -12137,6 +12007,7 @@
     "tulipContractProductsIncompatible": "この予約の保険付き Tulip 製品は、すべてがこの契約タイプと互換性があるわけではありません。",
     "tulipProductTypeDisabled": "この Tulip 製品カテゴリはこのストアでは有効になっていません。",
     "unitAlreadyRetired": "このユニットはすでに退役しています",
+    "unitNameTaken": "この商品の別の機材が同じ呼び名を使っています。",
     "unitNotRetired": "このユニットは退役していません",
     "variantLimitReached": "このストアのバリエーション数は上限（100）に達しています。",
     "variantValueLimitReached": "このバリエーションの値の数は上限（200）に達しています。",
@@ -13174,13 +13045,14 @@
       "expired": "うち期限切れ：{count}",
       "action": "個体を見る"
     },
-    "unitsTitle": "個体とラベル",
+    "unitsTitle": "機材とラベル",
     "unitsDescription": "番号、ナンバー、棚で個体を探し、QR コード付きラベルを印刷します。",
     "search": "番号、名前、ナンバー、棚で検索",
     "showAll": "すべて表示",
     "showDue": "点検が必要",
     "noMatch": "該当する個体がありません。",
-    "noUnits": "まだ個体がありません。商品を開いて在庫を 1 点ずつ登録すると、それぞれに番号が付きます。",
+    "noUnits": "番号付きの機材はまだありません。商品を開き、「{tab}」で「{label}」をオンにしてください。",
+    "noUnitsAction": "商品を開く",
     "selectAll": "すべて選択（{count}）",
     "printLabels": "ラベルを印刷（{count}）",
     "selectUnit": "{unit} を選択",
@@ -13194,13 +13066,44 @@
     "label": "ラベル",
     "edit": "編集",
     "labelsTitle": "ラベル",
-    "labelsHint": "印刷画面で 100 %、余白なしを選んでください。先に商品の種類を設定してください。番号の文字が決まります。",
+    "labelsHint": "印刷画面で 100 %、余白なしを選んでください。",
     "formats": {
       "a4": "A4 シート、24 枚（70 × 37 mm）",
       "roll": "ロール、62 × 29 mm"
     },
     "publicTitle": "レンタル機材",
     "publicText": "このコードはレンタル会社の機材のものです。拾われた方は、貸し出した会社にご連絡ください。",
-    "publicLogin": "スタッフのログイン"
+    "publicLogin": "スタッフのログイン",
+    "stock": {
+      "question": "いくつお持ちですか？",
+      "questionConsumable": "在庫はいくつありますか？",
+      "alwaysAvailable": "いつでも利用できます。数える必要はありません。",
+      "numbersLabel": "1 点ずつに番号を付ける",
+      "numbersHelp": "車検のお知らせやラベルに使えます。どれが貸出中かも分かります。",
+      "numbersOffTitle": "番号をオフにしますか？",
+      "numbersOffDescription": "{count, plural, other {保存すると、# 点の番号と情報が削除されます。数はそのままです。}}",
+      "numbersOffConfirm": "オフにする",
+      "typeQuestion": "これは何ですか？",
+      "devices": "お持ちの機材",
+      "printLabels": "ラベルを印刷",
+      "newDevices": "{count, plural, other {新しい # 点には、保存時に番号が付きます{example, select, yes {（例：{number}）} other {}}。}}",
+      "newDevice": "新しい機材 {number}",
+      "more": "その他の情報",
+      "variantsQuestion": "サイズや色の違いはありますか？",
+      "variantsHelp": "1 点ずつサイズや色を入力してください。お客様は予約時に選べます。",
+      "variantsNeedNumbers": "お客様は予約時に選べます。そのため 1 点ずつに番号が付きます。",
+      "consumable": "戻ってこない",
+      "consumableHelp": "ガスや切断砥石など。予約のたびに数が減り、料金は定額です。",
+      "untracked": "数えない",
+      "untrackedHelp": "いつでも利用できます。説明や配送など。",
+      "detailsHint": "購入価格、メモ、呼び名は機材ごとに入力します。機材をタップして「編集」を選んでください。",
+      "removeTitle": "なくなったのはどれですか？",
+      "removeDescription": "もうお持ちでない機材をタップしてください。過去の予約は残ります。",
+      "retired": "使用終了の機材（{count}）",
+      "history": "履歴",
+      "ownName": "呼び名",
+      "ownNamePlaceholder": "任意（例：青いの）",
+      "huUntil": "車検期限"
+    }
   }
 }

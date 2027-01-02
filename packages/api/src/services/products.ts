@@ -1689,7 +1689,8 @@ async function saveUnits(
   const updates: UpdateUnitMutation[] = params.unitsToUpdate.flatMap((unit) => {
     const existing = unit.id ? params.unitsById.get(unit.id) : undefined;
     if (!unit.id || !existing) return [];
-    const identifier = unit.identifier.trim();
+    // Left empty, the name stays as it is.
+    const identifier = unit.identifier.trim() || existing.identifier;
     const attributes = resolveUnitAttributes(axes, unit);
     const combinationKey = buildCombinationKey(axes, attributes);
     const changes: Record<string, { from: unknown; to: unknown }> = {};
@@ -1706,7 +1707,12 @@ async function saveUnits(
     return [
       {
         unitId: unit.id,
-        values: { identifier, attributes, combinationKey },
+        // The name only when it changes: a new product type may just have renumbered it.
+        values: {
+          ...(changes.identifier ? { identifier } : {}),
+          attributes,
+          combinationKey,
+        },
         event: {
           storeId,
           type: "updated" as const,

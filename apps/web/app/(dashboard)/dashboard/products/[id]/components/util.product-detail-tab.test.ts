@@ -28,9 +28,9 @@ test("each product of each store has its own key", () => {
 });
 
 test("old fragments still name their tab", () => {
-  assert.deepEqual(tabFromHash("#section-pricing"), { tab: "pricing", editingStock: false });
-  assert.deepEqual(tabFromHash("#section-stock"), { tab: "stock", editingStock: true });
-  assert.deepEqual(tabFromHash("#history"), { tab: "stock", editingStock: false });
+  assert.equal(tabFromHash("#section-pricing"), "pricing");
+  assert.equal(tabFromHash("#section-stock"), "stock");
+  assert.equal(tabFromHash("#history"), "stock");
   assert.equal(tabFromHash(""), null);
   assert.equal(tabFromHash("#something-else"), null);
 });

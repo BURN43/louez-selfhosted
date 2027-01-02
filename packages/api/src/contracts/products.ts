@@ -98,7 +98,7 @@ const TIERS_DESCRIPTION = [
 
 const UNITS_DESCRIPTION = [
   "Individual units (serial numbers, asset tags) when trackUnits is true: the stock is then the number of active units.",
-  "Each unit needs an identifier, and a value in `attributes` for every key of bookingAttributeAxes.",
+  "Each unit needs a value in `attributes` for every key of bookingAttributeAxes. Its identifier is your own name for it, unique within the product: with an empty string, a new unit goes by its asset number.",
 ].join(" ");
 
 /**
@@ -252,7 +252,7 @@ export type CreateProductInput = z.infer<typeof createProductInput>;
 const UPDATE_UNITS_DESCRIPTION = [
   "Units to update (with their `id`) or add (without), when trackUnits is true.",
   "Units left out stay as they are: removeUnitIds deletes units.",
-  "Each unit needs an identifier, and a value in `attributes` for every key of bookingAttributeAxes.",
+  "Each unit needs a value in `attributes` for every key of bookingAttributeAxes. Its identifier is your own name for it, unique within the product: with an empty string, a new unit goes by its asset number.",
 ].join(" ");
 
 /**

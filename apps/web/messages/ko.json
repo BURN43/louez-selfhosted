@@ -1867,13 +1867,8 @@
         "depositPlaceholder": "200.00",
         "stock": "재고",
         "quantity": "사용 가능 수량",
-        "quantityHelp": "임대 가능 유닛 수",
-        "consumableQuantityHelp": "선반에 있는 재고: 예약이 확정될 때마다 재고가 줄어들고 재입고되면 백업됩니다.",
-        "stockKindQuestion": "이 제품의 재고를 어떻게 추적해야 합니까?",
-        "stockModeLabel": "재고 관리 방식",
         "stockOptionBlocked": "활성 예약으로 인해 잠겼습니다.",
-        "stockOptionRemovesUnits": "{count,plural,one{등록된 유닛이 제거됩니다.} other{는 # 등록된 유닛이 제거됩니다.}}",
-        "choiceChange": "선택 변경: {choice}",
+        "stockOptionRemovesUnits": "{count, plural, other {저장하면 장비 #개의 번호와 정보가 삭제됩니다. 수량은 그대로입니다.}}",
         "kindExamples": {
           "title": "예: {option}",
           "description": "이 선택에 적합한 제품, 거래별.",
@@ -1946,10 +1941,6 @@
         "stockKindConsumableSwitchesPricing": "가격은 정액 요금으로 전환됩니다.",
         "stockKindUntracked": "추적되지 않는 주식",
         "stockKindUntrackedDescription": "관리할 수량이 없습니다. 날짜와 예약 규정은 계속 적용됩니다.",
-        "untrackedStockHelp": "수량은 추적되거나 제한되지 않습니다. 날짜와 예약 규정은 계속 적용됩니다.",
-        "stockKindChangeBlockedTitle": "주식 유형이 잠겼습니다.",
-        "stockKindChangeBlocked": "본 상품은 아래와 같은 예약에 사용됩니다. 재고 유형을 변경하기 전에 취소하거나 완료하세요.",
-        "stockKindBlockingReservation": "예약 #{number}",
         "publication": "출판",
         "statusActive": "활성",
         "statusActiveDescription": "매장에서 볼 수 있음",
@@ -2031,75 +2022,16 @@
           "limitReached": "상품 하나에 요금은 최대 {max}개까지입니다."
         },
         "unitTracking": {
-          "toggle": "개별 단위 추적",
-          "toggleDescription": "각 유닛을 고유 식별자로 등록하여 어느 유닛이 임대되었는지 정확히 알 수 있습니다.",
-          "title": "식별자",
-          "description": "고유 식별자로 각 장치를 등록합니다.",
-          "quantityLabel": "사용 가능 수량",
-          "quantityManagedByTracking": "단위 추적으로 관리됨",
-          "activeUnits": "{count,plural,one{# 활성 유닛} other{# 활성 단위}}",
-          "trackedUnits": "{count,plural,one{# 추적된 단위} other{# 추적된 단위}}",
-          "bookingAttributesTitle": "예약 속성",
-          "bookingAttributesDescription": "추적된 조합에 대해 최대 3개의 속성 축(크기, 색상, 전압...)을 추가합니다.",
-          "bookingAttributePlaceholder": "속성 라벨(예: 크기)",
-          "addAttribute": "속성 추가",
-          "bookingAttributesEmpty": "구성된 예약 속성이 없습니다. 모든 추적 장치는 기본 조합을 공유합니다.",
-          "bookingAttributeValuePlaceholder": "{label} 값",
-          "combinationKey": "조합",
-          "missingAttributesWarning": "{count,plural,one{# 단위에 변형 값이 누락되었습니다.} other{# 단위에 변형 값이 누락되었습니다.}}",
-          "manageAttributes": "속성 관리",
-          "manageAttributesDescription": "속성을 통해 고객은 예약 시 특정 특성(예: 크기, 색상)을 선택할 수 있습니다. 각 유닛에는 해당 속성 값이 태그로 지정되며 결제 시 시스템이 자동으로 일치하는 유닛을 할당합니다.",
-          "manageAttributesExample": "예: 카약 대여의 경우 '크기'(S, M, L) 및 '색상'(빨간색, 파란색)을 추가하세요. 미디엄 레드(Medium Red) 카약을 예약한 고객에게는 일치하는 이용 가능한 유닛이 배정됩니다.",
-          "manageAttributesMax": "최대 3개의 속성이 허용됩니다.",
-          "pressEnterToCreate": "Enter를 눌러 \"{value}\"를 만듭니다.",
-          "addUnit": "단위 추가",
-          "addNotes": "메모 추가",
-          "identifier": "식별자",
-          "identifierPlaceholder": "예: BIKE-01, SN-2024-001",
-          "notes": "메모",
-          "notesPlaceholder": "이 제품에 대한 선택 사항 참고 사항(상태, 색상...)",
-          "bulkPrefix": "접두사",
-          "bulkPrefixPlaceholder": "예: 자전거-",
-          "bulkGenerate": "생성",
-          "bulkPreview": "미리보기",
-          "deleteConfirm": "이 장치 삭제",
-          "deleteWarning": "이 장치는 현재 활성 예약에 할당되어 있으며 제거할 수 없습니다.",
-          "assignedUnit": "할당됨",
-          "disableConfirm": "단위 추적을 비활성화하시겠습니까?",
-          "duplicateIdentifier": "하나 이상의 식별자가 중복되었습니다.",
-          "identifierRequired": "식별자가 필요합니다",
-          "noUnitsRegistered": "등록된 단위가 없습니다.",
-          "noUnitsHint": "어떤 유닛이 임대되었는지 추적하려면 개별 유닛을 추가하세요.",
+          "disableConfirm": "번호를 끌까요?",
           "cancel": "취소",
           "confirm": "확인",
-          "lifecycleRetired": "은퇴",
-          "purchasePrice": "구매 가격",
-          "purchasePricePlaceholder": "0.00",
-          "purchasedAt": "구매일",
-          "generatorCount": "얼마나 많은",
-          "generatorHint": "참조는 자동으로 생성되며 나중에 편집할 수 있습니다.",
-          "applyPurchaseToAll": "모든 유닛에 적용",
-          "purchaseDetails": "구매내역",
-          "unitDetails": "세부정보",
-          "unitDetailsInternal": "팀에게만 표시되며 스토어에는 표시되지 않습니다.",
-          "existingUnitDetailsHint": "구매 세부 정보, 메모 및 수명 주기는 재고에서 관리됩니다.",
-          "openInventoryDetails": "인벤토리 열기",
-          "benefitIdentify": "각 품목에 일련번호나 참조 정보를 제공하세요.",
-          "benefitAvailability": "각 항목의 가용성 및 대여 추적",
-          "benefitInventory": "재고의 구매 가격과 날짜를 기록하세요.",
           "modeQuantity": "단순 수량",
           "modeQuantityDescription": "매 대여 후에 다시 돌아옵니다. 얼마나 가지고 있는지 입력하세요.",
-          "modeUnits": "단위당 추적",
-          "modeUnitsDescription": "각 항목에는 고유한 참조, 크기 또는 색상이 있습니다.",
+          "modeUnits": "장비마다 번호",
+          "modeUnitsDescription": "장비마다 번호가 있습니다.",
           "variantsTitle": "변형",
-          "variantsHelp": "최대 3가지 변형(크기, 색상…) 각 단위는 그 가치를 설정하고 고객은 예약 시 하나를 선택합니다.",
-          "variantsEmptyHint": "크기별로 하나의 제품을 만드시겠습니까? 대신 '크기' 변형을 추가하세요. 각 단위는 고유한 특성을 가지며 고객이 예약 시 선택합니다.",
           "variantPlaceholder": "예를 들어 크기",
-          "addVariant": "변형 추가",
           "variantsMaxReached": "최대 3개 변형",
-          "learnMore": "자세히 알아보기",
-          "addRefPlaceholder": "참조를 입력하고 Enter를 누르세요.",
-          "generateSeries": "시리즈 생성",
           "createVariantValue": "\"{value}\"({axis}) 생성",
           "chooseColor": "색상을 선택하세요",
           "colorPickerDescription": "색상을 조정하거나 16진수 값을 입력하세요.",
@@ -2165,10 +2097,7 @@
           "withdrawVariantConfirm": "제거",
           "variantInUseCannotDelete": "\"{name}\"은(는) {count, plural, other {# 개 제품}}에서 사용 중입니다: {products}. 삭제하기 전에 해당 제품에서 제거하세요.",
           "addValuePlaceholder": "새로운 가치…",
-          "noVariants": "변형 없음",
-          "variantsCount": "{count,plural,one{# 변형} other{# 변형}}",
-          "unitImages": "유닛 사진",
-          "limitReached": "상품 하나에 유닛은 최대 {max}개까지입니다. 추가하려면 하나를 삭제하세요."
+          "variantsPick": "크기나 색상 선택"
         },
         "previewTitle": "미리보기",
         "previewDescription": "귀하의 제품이 카탈로그에 표시되는 방식은 다음과 같습니다.",
@@ -2383,7 +2312,7 @@
         },
         "create": {
           "priceTitle": "가격",
-          "copiesTitle": "수량",
+          "copiesTitle": "재고",
           "depositHint": "예약 시 받고, 반납 후 돌려드립니다.",
           "promotionTitle": "프로모션",
           "descriptionPlaceholder": "상품을 설명하세요: 상태, 포함 품목, 이용 조건…",
@@ -2395,7 +2324,7 @@
             "topic": {
               "product": "눈길을 끄는 상품 페이지",
               "price": "고객이 지불하는 금액",
-              "stock": "보유 수량"
+              "stock": "내 장비"
             },
             "perRental": "대여 1회당, 기간과 무관",
             "depositAmount": "보증금 {amount}, 반납 후 돌려드려요.",
@@ -2413,7 +2342,7 @@
             },
             "numbered_items": {
               "title": "번호가 매겨진 자전거, 사이즈별 슈트",
-              "description": "물품마다 고유 번호가 있어요"
+              "description": "장비마다 번호가 있습니다"
             },
             "flat_rate": {
               "title": "에어바운스, 포토부스, 음향 장비",
@@ -2490,18 +2419,15 @@
         },
         "inventory": {
           "title": "재고",
-          "manageStock": "재고 관리",
-          "consumableBadge": "소모품",
-          "consumableQuantity": "선반에",
           "quantity": "수량",
-          "available": "가능",
-          "noUnits": "등록된 단위가 없습니다.",
-          "identifier": "식별자",
-          "attributes": "속성",
+          "available": "비어 있음",
+          "noUnits": "현재 사용 중인 장비가 없습니다.",
+          "identifier": "번호",
+          "attributes": "크기/색상",
           "unitStatus": "상태",
           "lifecycle": "수명주기",
-          "inDowntime": "유지보수 중",
-          "busyToday": "오늘은 바빠",
+          "inDowntime": "수리 중",
+          "busyToday": "대여 중",
           "active": "활성",
           "retired": "은퇴"
         },
@@ -2608,52 +2534,8 @@
       }
     },
     "inventory": {
-      "title": "재고",
-      "description": "장치 가용성, 가동 중지 시간, 폐기 및 할당 충돌을 한 곳에서 관리하세요.",
-      "productScoped": {
-        "openInventory": "인벤토리 열기"
-      },
-      "filters": {
-        "searchPlaceholder": "참조로 검색",
-        "clearSearch": "검색 지우기",
-        "product": "제품",
-        "allProducts": "모든 제품",
-        "state": "상태",
-        "allStates": "모든 주"
-      },
-      "states": {
-        "available": "가능",
-        "reserved": "예약됨",
-        "rented_out": "임대",
-        "overdue": "연체",
-        "in_downtime": "다운타임 중",
-        "retired": "은퇴"
-      },
-      "empty": {
-        "no-products": {
-          "title": "아직 제품이 없습니다",
-          "description": "재고 단위를 관리하기 전에 상품을 생성하세요."
-        },
-        "tracked-empty": {
-          "title": "단위 추적이 아직 활성화되지 않았습니다.",
-          "description": "단위 추적이 없는 제품은 대량 재고로 계속 제공됩니다. 각 제품을 별도로 관리하려면 제품 추적을 활성화하세요."
-        },
-        "no-results": {
-          "title": "인벤토리 행을 찾을 수 없습니다.",
-          "description": "더 많은 제품을 보려면 제품, 주 또는 검색 필터를 조정하세요."
-        },
-        "addProduct": "제품 추가",
-        "chooseProduct": "제품을 선택하세요"
-      },
       "table": {
-        "identifier": "참고자료",
-        "product": "제품",
-        "state": "상태",
-        "downtime": "다운타임",
         "notes": "메모"
-      },
-      "counters": {
-        "reservedWithoutAssignedUnit": "{count,plural,one{# 할당된 단위 없이 예약됨} other{# 할당된 단위 없이 예약됨}}"
       },
       "downtimeReasons": {
         "maintenance": "유지보수",
@@ -2677,22 +2559,15 @@
         "conflicts": "이 단위에는 할당 충돌이 있습니다.",
         "notes": "이 장치에는 내부 메모가 있습니다."
       },
-      "bulk": {
-        "bulkProduct": "대량 재고",
-        "trackingDisabled": "단위 추적이 비활성화되었습니다.",
-        "quantity": "{count,plural,one{# 아이템} other{# 아이템}}",
-        "availabilityInfo": "가용성은 수량에 따라 관리됩니다.",
-        "enableTracking": "단위 추적 활성화"
-      },
       "actions": {
-        "declareDowntime": "다운타임 선언",
+        "declareDowntime": "수리 보내기",
         "editDowntime": "다운타임 수정",
         "closeDowntime": "다운타임 종료",
         "backInService": "다시 사용하기",
-        "retire": "유닛 은퇴",
-        "reinstate": "장치 복원",
+        "retire": "사용 종료",
+        "reinstate": "다시 사용",
         "editDetails": "세부정보 수정",
-        "viewHistory": "역사",
+        "viewHistory": "기록",
         "editProduct": "제품 수정"
       },
       "conflicts": {
@@ -2714,7 +2589,7 @@
         "bufferConflictConfirm": "무시하고 재할당"
       },
       "downtimeDialog": {
-        "title": "다운타임 선언",
+        "title": "수리 보내기",
         "editTitle": "다운타임 수정",
         "description": "{identifier}를 지정된 유지 관리 또는 수리 기간 동안 사용할 수 없는 것으로 표시하세요.",
         "successToast": "다운타임 선언",
@@ -2730,19 +2605,19 @@
         "editSubmit": "변경사항 저장"
       },
       "retireDialog": {
-        "title": "유닛 은퇴",
+        "title": "사용 종료",
         "description": "임대 가능한 인벤토리에서 {identifier}를 제거합니다.",
-        "confirmationCopy": "장치는 전체 기록을 유지하며 필요한 경우 나중에 복원할 수 있습니다.",
+        "confirmationCopy": "지난 예약과 기록은 그대로 남습니다. 나중에 다시 사용할 수 있습니다.",
         "successToast": "부대 퇴역",
         "reason": "이유",
         "note": "참고",
         "notePlaceholder": "이유 또는 운영 컨텍스트를 추가하세요.",
         "close": "닫기",
-        "submit": "유닛 은퇴",
+        "submit": "사용 종료",
         "reasonPlaceholder": "사유 선택"
       },
       "editDialog": {
-        "title": "단위 세부정보 편집",
+        "title": "장비 수정",
         "description": "{identifier}에 대한 메모 및 구매 정보를 업데이트하세요.",
         "successToast": "단위 세부정보가 업데이트되었습니다.",
         "notes": "메모",
@@ -2754,7 +2629,7 @@
         "submit": "변경사항 저장"
       },
       "history": {
-        "title": "역사",
+        "title": "기록",
         "description": "{identifier}의 타임라인",
         "loading": "기록 로드 중...",
         "empty": "아직 기록이 없습니다.",
@@ -2791,11 +2666,6 @@
       "toasts": {
         "downtimeClosed": "다운타임 종료",
         "reinstated": "장치가 복원됨"
-      },
-      "pagination": {
-        "previous": "이전",
-        "next": "다음",
-        "page": "{totalPages}의 페이지 {page}"
       }
     },
     "reservations": {
@@ -3836,11 +3706,11 @@
         }
       },
       "unitAssignment": {
-        "title": "단위 할당",
+        "title": "장비 배정",
         "optionsLabel": "옵션",
         "clearSelection": "선택 취소",
         "autofillHint": "추천 단위가 선택되었습니다. 저장을 클릭하여 확인하세요.",
-        "assignUnits": "단위 할당",
+        "assignUnits": "장비 배정",
         "assignedCount": "{total}의 {assigned}가 할당됨",
         "allAssigned": "할당된 모든 단위",
         "toReassign": "{count, plural, other {재배정할 유닛 #개}}",
@@ -12137,6 +12007,7 @@
     "tulipContractProductsIncompatible": "본 예약의 Tulip 보험 상품은 모두 이 계약 유형과 호환되지 않습니다.",
     "tulipProductTypeDisabled": "이 Tulip 제품 카테고리는 이 매장에서 활성화되지 않습니다.",
     "unitAlreadyRetired": "이 장치는 이미 폐기되었습니다.",
+    "unitNameTaken": "이 제품의 다른 장비가 이미 이 이름을 쓰고 있습니다.",
     "unitNotRetired": "이 장치는 폐기되지 않았습니다.",
     "variantLimitReached": "이 스토어의 옵션 수가 이미 최대치(100개)입니다.",
     "variantValueLimitReached": "이 옵션의 값 수가 이미 최대치(200개)입니다.",
@@ -13180,7 +13051,8 @@
     "showAll": "모두 표시",
     "showDue": "점검 필요",
     "noMatch": "일치하는 장비가 없습니다.",
-    "noUnits": "아직 장비가 없습니다. 제품을 열고 재고를 하나씩 등록하면 각 장비에 번호가 부여됩니다.",
+    "noUnits": "번호가 있는 장비가 아직 없습니다. 제품을 열고 ‘{tab}’에서 ‘{label}’를 켜세요.",
+    "noUnitsAction": "제품 열기",
     "selectAll": "모두 선택 ({count})",
     "printLabels": "라벨 인쇄 ({count})",
     "selectUnit": "{unit} 선택",
@@ -13194,13 +13066,44 @@
     "label": "라벨",
     "edit": "수정",
     "labelsTitle": "라벨",
-    "labelsHint": "인쇄 창에서 100 %와 여백 없음을 선택하세요. 먼저 제품 종류를 정하세요. 번호의 글자가 정해집니다.",
+    "labelsHint": "인쇄 창에서 100 %와 여백 없음을 선택하세요.",
     "formats": {
       "a4": "A4 용지, 라벨 24개 (70 × 37 mm)",
       "roll": "롤, 62 × 29 mm"
     },
     "publicTitle": "대여 장비",
     "publicText": "이 코드는 대여 업체 장비의 것입니다. 발견하셨다면 장비를 대여한 업체에 연락해 주세요.",
-    "publicLogin": "직원 로그인"
+    "publicLogin": "직원 로그인",
+    "stock": {
+      "question": "몇 개 가지고 계신가요?",
+      "questionConsumable": "재고가 몇 개인가요?",
+      "alwaysAvailable": "항상 이용 가능합니다. 셀 필요가 없습니다.",
+      "numbersLabel": "장비마다 번호 붙이기",
+      "numbersHelp": "검사 알림과 라벨에 쓰이며, 지금 어떤 장비가 대여 중인지 알 수 있습니다.",
+      "numbersOffTitle": "번호를 끌까요?",
+      "numbersOffDescription": "{count, plural, other {저장하면 장비 #개의 번호와 정보가 삭제됩니다. 수량은 그대로입니다.}}",
+      "numbersOffConfirm": "끄기",
+      "typeQuestion": "무엇인가요?",
+      "devices": "내 장비",
+      "printLabels": "라벨 인쇄",
+      "newDevices": "{count, plural, other {새 장비 #개는 저장할 때 번호를 받습니다{example, select, yes {(예: {number})} other {}}.}}",
+      "newDevice": "새 장비 {number}",
+      "more": "추가 정보",
+      "variantsQuestion": "크기나 색상이 여러 가지인가요?",
+      "variantsHelp": "장비마다 크기나 색상을 입력하세요. 고객이 예약할 때 선택합니다.",
+      "variantsNeedNumbers": "고객이 예약할 때 선택합니다. 이를 위해 장비마다 번호가 붙습니다.",
+      "consumable": "돌아오지 않음",
+      "consumableHelp": "예: 가스, 절단석. 예약할 때마다 수량이 줄고 가격은 고정입니다.",
+      "untracked": "세지 않음",
+      "untrackedHelp": "항상 이용 가능합니다. 예: 사용 교육, 배송.",
+      "detailsHint": "구입 가격, 메모, 나만의 이름은 장비에서 입력합니다. 장비를 누른 뒤 ‘수정’을 누르세요.",
+      "removeTitle": "어떤 장비가 없어졌나요?",
+      "removeDescription": "더 이상 없는 장비를 누르세요. 지난 예약은 그대로 남습니다.",
+      "retired": "사용 종료 장비({count})",
+      "history": "기록",
+      "ownName": "나만의 이름",
+      "ownNamePlaceholder": "선택 사항, 예: 파란 것",
+      "huUntil": "검사 유효일"
+    }
   }
 }

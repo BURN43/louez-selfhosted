@@ -13,7 +13,7 @@ import {
 } from "@louez/db";
 import type { BookingAttributeAxis } from "@louez/types";
 import { buildCombinationKey } from "@louez/utils";
-import { and, eq, inArray } from "drizzle-orm";
+import { and, eq, inArray, ne } from "drizzle-orm";
 import { nanoid } from "nanoid";
 import type { z } from "zod";
 
@@ -182,6 +182,7 @@ async function lockUnit(tx: Transaction, storeId: string, ref: UnitRef) {
   const [unit] = await tx
     .select({
       id: productUnits.id,
+      assetNumber: productUnits.assetNumber,
       identifier: productUnits.identifier,
       notes: productUnits.notes,
       attributes: productUnits.attributes,
@@ -698,6 +699,26 @@ export async function updateUnitDetails(actor: ProductActor, input: UpdateUnitDe
       const updates: Partial<typeof productUnits.$inferInsert> = {};
       const changes: Record<string, { from: unknown; to: unknown }> = {};
 
+      if (input.identifier !== undefined) {
+        const identifier =
+          normalizeNullableText(input.identifier) ?? unit.assetNumber ?? unit.identifier;
+        if (identifier !== unit.identifier) {
+          const [taken] = await tx
+            .select({ id: productUnits.id })
+            .from(productUnits)
+            .where(
+              and(
+                eq(productUnits.productId, ref.productId),
+                eq(productUnits.identifier, identifier),
+                ne(productUnits.id, unit.id),
+              ),
+            )
+            .limit(1);
+          if (taken) throw productUnitErrors.identifierTaken(identifier);
+          updates.identifier = identifier;
+          changes.identifier = { from: unit.identifier, to: identifier };
+        }
+      }
       if (input.notes !== undefined) {
         const notes = normalizeNullableText(input.notes);
         if (notes !== unit.notes) {
@@ -750,7 +771,7 @@ export async function updateUnitDetails(actor: ProductActor, input: UpdateUnitDe
             storeId,
             type: "updated",
             actorUserId: actor.userId,
-            identifierSnapshot: unit.identifier,
+            identifierSnapshot: updates.identifier ?? unit.identifier,
             payload: { changes },
           },
         },
@@ -763,6 +784,7 @@ export async function updateUnitDetails(actor: ProductActor, input: UpdateUnitDe
   const details = await readAfterCommit(async () => {
     const [row] = await db
       .select({
+        identifier: productUnits.identifier,
         notes: productUnits.notes,
         purchasePrice: productUnits.purchasePrice,
         purchasedAt: productUnits.purchasedAt,

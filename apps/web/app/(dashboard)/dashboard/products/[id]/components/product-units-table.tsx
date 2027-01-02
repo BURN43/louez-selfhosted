@@ -6,12 +6,15 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Info, QrCode } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { ChevronRight, Info, Printer } from "lucide-react";
+import { useFormatter, useTranslations } from "next-intl";
 
 import {
   Badge,
   Button,
+  Collapsible,
+  CollapsiblePanel,
+  CollapsibleTrigger,
   Popover,
   PopoverContent,
   PopoverTrigger,
@@ -26,7 +29,6 @@ import {
 } from "@louez/ui";
 import type { UnitAttributes } from "@louez/types";
 
-import { HomeEmptyState } from "@/components/dashboard/home/home-empty-state";
 import { UnitCheckBadges } from "@/components/dashboard/unit-check-badges";
 import { useStoreTimezone } from "@/contexts/store-context";
 import { formatWrittenDate } from "@/lib/utils/store-date";
@@ -34,7 +36,7 @@ import { useFormatLocale } from "@/hooks/use-format-locale";
 import { invalidateProductInventory } from "@/lib/orpc/invalidation";
 import { orpc } from "@/lib/orpc/react";
 
-import { cn, toStoreDate } from "@louez/utils";
+import { cn, toStoreDate, unitFieldsOf } from "@louez/utils";
 
 import type { ProductInventoryUnit } from "../queries";
 import { DowntimeDialog } from "./inventory/downtime-dialog";
@@ -48,7 +50,6 @@ import { UnitRowActions } from "./inventory/unit-row-actions";
 import { formatUnitAttributes, getApiErrorMessage } from "./inventory/util.inventory-format";
 
 interface ProductUnitsTableProps {
-  productId: string;
   units: ProductInventoryUnit[];
   readOnly?: boolean;
   /** The product's variants, to show each unit's values by their name. */
@@ -70,7 +71,6 @@ function isUnitAttributes(value: unknown): value is UnitAttributes {
 }
 
 export const ProductUnitsTable = ({
-  productId,
   units,
   readOnly = false,
   variantAxes = [],
@@ -78,10 +78,11 @@ export const ProductUnitsTable = ({
   const { intl: formatLocale } = useFormatLocale();
   const timezone = useStoreTimezone();
   const t = useTranslations("dashboard.products.detail.inventory");
-  const tUnits = useTranslations("dashboard.products.form.unitTracking");
   const tInventory = useTranslations("dashboard.inventory");
   const tErrors = useTranslations("errors");
   const tAssets = useTranslations("assets");
+  const tStock = useTranslations("assets.stock");
+  const format = useFormatter();
   const router = useRouter();
   const queryClient = useQueryClient();
   const closeDowntimeMutation = useMutation(
@@ -143,26 +144,15 @@ export const ProductUnitsTable = ({
     }
   };
 
-  if (units.length === 0) {
-    return (
-      <HomeEmptyState
-        compact
-        illustration="units"
-        title={t("noUnits")}
-        description={tUnits("noUnitsHint")}
-      />
-    );
-  }
-
   // The notes column (conflicts, notes) only when one unit has something.
   const showsIndicators = units.some((unit) => unit.hasConflicts || Boolean(unit.notes));
 
-  // The units in service first, in their order; those retired from the fleet
-  // after them, quieter.
-  const orderedUnits = [
-    ...units.filter((unit) => unit.lifecycleStatus !== "retired"),
-    ...units.filter((unit) => unit.lifecycleStatus === "retired"),
-  ];
+  // The units in service; those retired are folded under them.
+  const activeUnits = units.filter((unit) => unit.lifecycleStatus !== "retired");
+  const retiredUnits = units.filter((unit) => unit.lifecycleStatus === "retired");
+  const fields = unitFieldsOf(units[0]?.assetType);
+  const showsPlate = fields.includes("licensePlate");
+  const showsHu = fields.includes("huUntil");
   // No variants on the product nor attributes on any unit: no empty column.
   const showsVariants =
     variantAxes.length > 0 ||
@@ -176,18 +166,26 @@ export const ProductUnitsTable = ({
   const hasStarted = (unit: ProductInventoryUnit) =>
     Boolean(unit.currentDowntime && new Date(unit.currentDowntime.startsAt) <= now);
 
+  // The name is the whole line's link: a tap anywhere on it opens the unit.
   const renderIdentifier = (unit: ProductInventoryUnit) => (
     <div className="flex items-center gap-m">
       <Link
         href={`/dashboard/products/units/${unit.id}`}
-        className="inline-flex min-h-11 flex-col justify-center hover:underline sm:min-h-0"
+        className="flex flex-col outline-none after:absolute after:inset-0 focus-visible:underline"
       >
-        {unit.assetNumber}
-        <span className="text-muted-foreground text-body-s font-regular">{unit.identifier}</span>
+        {unit.assetNumber ?? unit.identifier}
+        {unit.assetNumber && unit.identifier !== unit.assetNumber ? (
+          <span className="text-muted-foreground text-body-s font-regular">{unit.identifier}</span>
+        ) : null}
       </Link>
       {pendingUnitId === unit.id ? <Spinner className="text-muted-foreground h-3.5 w-3.5" /> : null}
     </div>
   );
+
+  const renderHu = (unit: ProductInventoryUnit) =>
+    unit.huUntil
+      ? format.dateTime(new Date(unit.huUntil), { dateStyle: "medium", timeZone: "UTC" })
+      : null;
 
   // The product's variants by their name, as tags (not the stored key:
   // « shoe-size: 36 »).
@@ -225,7 +223,9 @@ export const ProductUnitsTable = ({
         <span className="text-muted-foreground flex flex-wrap items-center gap-x-s gap-y-xs text-body-s">
           <Badge variant="expired">{t("retired")}</Badge>
           {unit.retirementReason ? tInventory(`retirementReasons.${unit.retirementReason}`) : null}
-          {unit.retiredAt ? ` · ${formatWrittenDate(unit.retiredAt, timezone, "day", formatLocale)}` : ""}
+          {unit.retiredAt
+            ? ` · ${formatWrittenDate(unit.retiredAt, timezone, "day", formatLocale)}`
+            : ""}
         </span>
       );
     }
@@ -265,11 +265,6 @@ export const ProductUnitsTable = ({
           <DowntimeNote note={downtime.note} label={tInventory("downtimeDialog.note")} />
         ) : null}
         <UnitCheckBadges unit={unit} today={today} />
-        {unit.storageLocation ? (
-          <span>
-            {tAssets("storageLocation")}: {unit.storageLocation}
-          </span>
-        ) : null}
       </span>
     );
   };
@@ -319,99 +314,93 @@ export const ProductUnitsTable = ({
     />
   );
 
-  return (
+  const head = (label: string, className?: string) => (
+    <TableHead className={cn("text-muted-foreground h-9 text-body-s font-medium", className)}>
+      {label}
+    </TableHead>
+  );
+
+  const renderUnits = (listed: ProductInventoryUnit[]) => (
     <>
-      <div className="mb-m flex justify-end">
-        <Button
-          variant="outline"
-          className="max-sm:h-11"
-          render={<Link href={`/dashboard/products/units?product=${productId}`} />}
-        >
-          <QrCode className="size-4" />
-          {tAssets("labelsTitle")}
-        </Button>
-      </div>
-      {/* Phone: one unit per line — its identifier (and its notes), under it
-          its variants and status, its menu on the right. */}
-      <ul className="divide-y corner-s edge-s sm:hidden">
-        {orderedUnits.map((unit) => (
-          <li
-            key={unit.id}
-            className={cn(
-              "flex items-start gap-m py-l ps-l pe-s",
-              unit.lifecycleStatus === "retired" && "bg-muted/40",
-            )}
-          >
-            <div className="min-w-0 flex-1 space-y-m">
-              <div className="flex items-center justify-between gap-m text-body-m font-medium">
+      {/* Phone: one unit per line, its number, under it its plate, its place
+          and its status, its menu on the right. */}
+      <ul className="divide-y corner-l edge-s sm:hidden">
+        {listed.map((unit) => (
+          <li key={unit.id} className="relative flex items-start gap-m py-l ps-l pe-s">
+            <div className="min-w-0 flex-1 space-y-s">
+              <div className="flex items-center justify-between gap-m text-body-l font-medium tabular-nums">
                 {renderIdentifier(unit)}
                 {unit.hasConflicts || unit.notes ? (
-                  <span className="-my-m">
+                  <span className="relative z-1 -my-m">
                     <IndicatorsCell row={unit} />
                   </span>
                 ) : null}
               </div>
-              <div className="text-muted-foreground flex flex-wrap items-center gap-s text-body-m">
+              <dl className="text-muted-foreground flex flex-wrap gap-x-l gap-y-xs text-body-m empty:hidden">
+                {[
+                  showsPlate && unit.licensePlate
+                    ? [tAssets("record.licensePlate"), unit.licensePlate]
+                    : null,
+                  showsHu && unit.huUntil ? [tStock("huUntil"), renderHu(unit)] : null,
+                  unit.storageLocation ? [tAssets("storageLocation"), unit.storageLocation] : null,
+                ]
+                  .filter((entry) => entry !== null)
+                  .map(([label, value]) => (
+                    <div key={label} className="flex gap-xs">
+                      <dt>{label}:</dt>
+                      <dd className="text-foreground">{value}</dd>
+                    </div>
+                  ))}
+              </dl>
+              <div className="flex flex-wrap items-center gap-s text-body-m">
                 {renderVariants(unit)}
                 {renderStatus(unit)}
               </div>
-              {renderQuickAction(unit)}
+              <div className="relative z-1 w-fit empty:hidden">{renderQuickAction(unit)}</div>
             </div>
-            <div className="-mt-xs shrink-0">{renderActions(unit)}</div>
+            <div className="relative z-1 -mt-xs shrink-0">{renderActions(unit)}</div>
           </li>
         ))}
       </ul>
 
-      {/* Columns sized to what they hold — identifier, variants, status
-          (with why and until when), notes when any — the menu at the end. */}
       <div className={cn(LIST_TABLE_FRAME, "max-sm:hidden")}>
         <Table>
           <TableHeader className="bg-muted">
             <TableRow className="hover:bg-transparent">
-              <TableHead className="text-muted-foreground h-9 w-40 ps-xl text-body-s font-medium">
-                {t("identifier")}
-              </TableHead>
-              {showsVariants ? (
-                <TableHead className="text-muted-foreground h-9 text-body-s font-medium">
-                  {variantAxes.length > 0 ? tUnits("variantsTitle") : t("attributes")}
-                </TableHead>
-              ) : null}
-              <TableHead className="text-muted-foreground h-9 text-body-s font-medium">
-                {t("unitStatus")}
-              </TableHead>
-              {showsIndicators ? (
-                <TableHead className="text-muted-foreground h-9 w-20 text-center text-body-s font-medium">
-                  {tInventory("table.notes")}
-                </TableHead>
-              ) : null}
+              {head(t("identifier"), "ps-xl")}
+              {showsVariants ? head(t("attributes")) : null}
+              {showsPlate ? head(tAssets("record.licensePlate")) : null}
+              {showsHu ? head(tStock("huUntil")) : null}
+              {head(tAssets("storageLocation"))}
+              {head(t("unitStatus"))}
+              {showsIndicators ? head(tInventory("table.notes"), "w-20 text-center") : null}
               <TableHead className="h-9 w-14 min-w-14"></TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
-            {orderedUnits.map((unit) => (
-              <TableRow
-                key={unit.id}
-                className={cn(
-                  "last:edge-b-none",
-                  unit.lifecycleStatus === "retired" && "bg-muted/40 text-muted-foreground",
-                )}
-              >
-                <TableCell className="py-s ps-xl font-medium tabular-nums">
+            {listed.map((unit) => (
+              <TableRow key={unit.id} className="relative cursor-pointer last:edge-b-none">
+                <TableCell className="h-14 py-s ps-xl font-medium tabular-nums">
                   {renderIdentifier(unit)}
                 </TableCell>
                 {showsVariants ? (
                   <TableCell className="text-muted-foreground">
-                    {renderVariants(unit) ?? "—"}
+                    {renderVariants(unit) ?? "–"}
                   </TableCell>
                 ) : null}
+                {showsPlate ? <TableCell>{unit.licensePlate || "–"}</TableCell> : null}
+                {showsHu ? <TableCell>{renderHu(unit) ?? "–"}</TableCell> : null}
+                <TableCell>{unit.storageLocation || "–"}</TableCell>
                 <TableCell>{renderStatus(unit)}</TableCell>
                 {showsIndicators ? (
                   <TableCell className="text-center">
-                    <IndicatorsCell row={unit} />
+                    <span className="relative z-1">
+                      <IndicatorsCell row={unit} />
+                    </span>
                   </TableCell>
                 ) : null}
                 <TableCell className="py-s pe-m">
-                  <div className="flex items-center justify-end gap-s">
+                  <div className="relative z-1 flex items-center justify-end gap-s">
                     {renderQuickAction(unit)}
                     {renderActions(unit, true)}
                   </div>
@@ -421,6 +410,42 @@ export const ProductUnitsTable = ({
           </TableBody>
         </Table>
       </div>
+    </>
+  );
+
+  return (
+    <section className="space-y-m">
+      <div className="flex flex-wrap items-center justify-between gap-m">
+        <h3 className="text-body-l font-heavy">{tStock("devices")}</h3>
+        {activeUnits.length > 0 && !readOnly ? (
+          <Button
+            variant="outline"
+            className="max-sm:h-11"
+            render={
+              <Link
+                href={`/dashboard/products/units/labels?ids=${activeUnits.map(({ id }) => id).join(",")}`}
+              />
+            }
+          >
+            <Printer className="size-4" />
+            {tStock("printLabels")}
+          </Button>
+        ) : null}
+      </div>
+      {activeUnits.length > 0 ? (
+        renderUnits(activeUnits)
+      ) : (
+        <p className="text-muted-foreground text-body-m">{t("noUnits")}</p>
+      )}
+      {retiredUnits.length > 0 ? (
+        <Collapsible>
+          <CollapsibleTrigger className="group text-muted-foreground hover:text-foreground flex min-h-11 items-center gap-s text-body-m">
+            <ChevronRight className="size-4 transition-transform group-data-panel-open:rotate-90" />
+            {tStock("retired", { count: retiredUnits.length })}
+          </CollapsibleTrigger>
+          <CollapsiblePanel>{renderUnits(retiredUnits)}</CollapsiblePanel>
+        </Collapsible>
+      ) : null}
 
       {!readOnly && (
         <>
@@ -462,7 +487,7 @@ export const ProductUnitsTable = ({
           />
         </>
       )}
-    </>
+    </section>
   );
 };
 
@@ -482,7 +507,7 @@ function DowntimeNote({ note, label }: { note: string; label: string }) {
             size="icon-xs"
             touch
             aria-label={label}
-            className="text-muted-foreground hover:text-foreground"
+            className="text-muted-foreground hover:text-foreground relative z-1"
           />
         }
       >

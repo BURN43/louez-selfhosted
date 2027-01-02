@@ -186,6 +186,9 @@ const unitText = (max: number) => z.string().trim().max(max).nullable().optional
 /** Partial: a field left out is unchanged, null clears it. */
 export const updateUnitDetailsInput = z.object({
   unitId: idSchema,
+  identifier: unitText(255).describe(
+    "Your own name for the unit, unique within the product. null: it goes by its asset number.",
+  ),
   notes: z.string().max(1000).nullable().optional(),
   purchasePrice: moneySchema.nullable().optional().describe('What the unit cost, e.g. "450.00".'),
   purchasedAt: z.coerce.date().nullable().optional(),
@@ -213,6 +216,7 @@ export const updateUnitDetailsInput = z.object({
 });
 export const updateUnitDetailsOutput = z.object({
   unitId: z.string(),
+  identifier: z.string(),
   assetNumber: z.string().nullable(),
   licensePlate: z.string().nullable(),
   vin: z.string().nullable(),
@@ -234,6 +238,12 @@ export const productUnitErrors = {
       message: `This store has no unit ${id}. A product's units are in products_get (units[].id).`,
       i18nKey: "errors.notFound",
       details: { id },
+    }),
+  identifierTaken: (identifier: string) =>
+    apiError("CONFLICT", "UNIT_IDENTIFIER_TAKEN", {
+      message: `Another unit of this product already goes by "${identifier}".`,
+      i18nKey: "errors.unitNameTaken",
+      details: { identifier },
     }),
   downtimeNotFound: (id: string) =>
     apiError("NOT_FOUND", "DOWNTIME_NOT_FOUND", {

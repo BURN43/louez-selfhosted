@@ -1821,13 +1821,8 @@
         "depositPlaceholder": "200,00",
         "stock": "Voorraad",
         "quantity": "Beschikbare hoeveelheid",
-        "quantityHelp": "Aantal beschikbare eenheden voor verhuur",
-        "consumableQuantityHelp": "Voorraad in het schap: die daalt bij elke bevestigde reservering en stijgt wanneer u aanvult.",
-        "stockKindQuestion": "Hoe wil je de voorraad van dit product volgen?",
-        "stockModeLabel": "Voorraadbeheer",
         "stockOptionBlocked": "Vergrendeld door lopende reserveringen.",
-        "stockOptionRemovesUnits": "{count, plural, one {De geregistreerde eenheid wordt verwijderd.} other {De # geregistreerde eenheden worden verwijderd.}}",
-        "choiceChange": "Keuze wijzigen: {choice}",
+        "stockOptionRemovesUnits": "{count, plural, one {Bij het opslaan worden het nummer en de gegevens van uw exemplaar verwijderd. Het aantal blijft.} other {Bij het opslaan worden de nummers en gegevens van uw # exemplaren verwijderd. Het aantal blijft.}}",
         "kindExamples": {
           "title": "Voorbeelden: {option}",
           "description": "Producten die bij deze keuze passen, per branche.",
@@ -1900,10 +1895,6 @@
         "stockKindConsumableSwitchesPricing": "De prijs wordt een vaste prijs.",
         "stockKindUntracked": "Voorraad niet volgen",
         "stockKindUntrackedDescription": "Geen hoeveelheid te beheren. Datums en regels blijven gelden.",
-        "untrackedStockHelp": "Er wordt geen hoeveelheid bijgehouden of beperkt. Datums en boekingsregels blijven van toepassing.",
-        "stockKindChangeBlockedTitle": "Voorraadtype vergrendeld",
-        "stockKindChangeBlocked": "Dit product staat in de volgende reserveringen. Annuleer of voltooi ze voordat u het voorraadtype wijzigt.",
-        "stockKindBlockingReservation": "Reservering #{number}",
         "publication": "Publicatie",
         "statusActive": "Actief",
         "statusActiveDescription": "Zichtbaar in de winkel",
@@ -1985,75 +1976,16 @@
           "limitReached": "Een product heeft maximaal {max} tarieven."
         },
         "unitTracking": {
-          "toggle": "Individuele eenheden volgen",
-          "toggleDescription": "Registreer elke eenheid met een unieke identificatie om precies te weten welke verhuurd is",
-          "title": "Identificaties",
-          "description": "Registreer elke eenheid met een unieke identificatie",
-          "quantityLabel": "Beschikbare hoeveelheid",
-          "quantityManagedByTracking": "Beheerd door eenheidtracking",
-          "activeUnits": "{count, plural, one {# actieve eenheid} other {# actieve eenheden}}",
-          "trackedUnits": "{count, plural, one {# gevolgde eenheid} other {# gevolgde eenheden}}",
-          "addUnit": "Eenheid toevoegen",
-          "addNotes": "Notities toevoegen",
-          "identifier": "Identificatie",
-          "identifierPlaceholder": "bijv., BIKE-01, SN-2024-001",
-          "notes": "Notities",
-          "notesPlaceholder": "Optionele notities over deze eenheid (conditie, kleur...)",
-          "bulkPrefix": "Prefix",
-          "bulkPrefixPlaceholder": "bijv., BIKE-",
-          "bulkGenerate": "Genereren",
-          "bulkPreview": "Voorbeeld",
-          "deleteConfirm": "Deze eenheid verwijderen",
-          "deleteWarning": "Deze eenheid is momenteel toegewezen aan een actieve reservering en kan niet worden verwijderd.",
-          "assignedUnit": "Toegewezen",
-          "disableConfirm": "Eenheidtracking uitschakelen?",
-          "duplicateIdentifier": "Een of meer identificaties zijn gedupliceerd",
-          "identifierRequired": "Identificatie is vereist",
-          "noUnitsRegistered": "Geen eenheden geregistreerd",
-          "noUnitsHint": "Voeg individuele eenheden toe om bij te houden welke verhuurd zijn",
+          "disableConfirm": "Nummers uitschakelen?",
           "cancel": "Annuleren",
           "confirm": "Bevestigen",
-          "bookingAttributesTitle": "Boekingskenmerken",
-          "bookingAttributesDescription": "Voeg maximaal 3 kenmerkassen toe (maat, kleur, spanning...) voor gevolgde combinaties.",
-          "bookingAttributePlaceholder": "Kenmerklabel (bijv. Maat)",
-          "addAttribute": "Kenmerk toevoegen",
-          "bookingAttributesEmpty": "Geen boekingskenmerken geconfigureerd. Alle gevolgde eenheden delen de standaardcombinatie.",
-          "bookingAttributeValuePlaceholder": "{label} waarde",
-          "combinationKey": "Combinatie",
-          "missingAttributesWarning": "{count, plural, one {# eenheid mist variantwaarden} other {# eenheden missen variantwaarden}}",
-          "manageAttributes": "Kenmerken beheren",
-          "manageAttributesDescription": "Met kenmerken kunnen klanten specifieke eigenschappen kiezen bij het boeken (bijv. maat, kleur). Elke eenheid wordt getagd met kenmerkwaarden en het systeem wijst automatisch een passende eenheid toe bij het afrekenen.",
-          "manageAttributesExample": "Voorbeeld: voor een kajakhuurverhuur voegt u \"Maat\" (S, M, L) en \"Kleur\" (Rood, Blauw) toe. Een klant die een Medium Rode kajak boekt, krijgt een passende beschikbare eenheid toegewezen.",
-          "manageAttributesMax": "Maximaal 3 kenmerken toegestaan.",
-          "pressEnterToCreate": "Druk op Enter om \"{value}\" aan te maken",
-          "lifecycleRetired": "Uitgefaseerd",
-          "purchasePrice": "Aankoopprijs",
-          "purchasePricePlaceholder": "0,00",
-          "purchasedAt": "Aankoopdatum",
-          "generatorCount": "Aantal",
-          "generatorHint": "Referenties worden automatisch gegenereerd — daarna aan te passen.",
-          "applyPurchaseToAll": "Toepassen op alle eenheden",
-          "purchaseDetails": "Aankoopgegevens",
-          "unitDetails": "Details",
-          "unitDetailsInternal": "Alleen zichtbaar voor je team, nooit in de winkel.",
-          "existingUnitDetailsHint": "Aankoopdetails, notities en levenscyclus worden beheerd vanuit de inventaris.",
-          "openInventoryDetails": "Inventaris openen",
-          "benefitIdentify": "Geef elk exemplaar een serienummer of referentie",
-          "benefitAvailability": "Volg de beschikbaarheid en verhuur van elk exemplaar",
-          "benefitInventory": "Registreer aankoopprijs en -datum voor je inventaris",
           "modeQuantity": "Eenvoudige hoeveelheid",
           "modeQuantityDescription": "Komt na elke verhuur terug. Geef aan hoeveel je er hebt.",
-          "modeUnits": "Per eenheid volgen",
-          "modeUnitsDescription": "Elk exemplaar heeft een eigen referentie, maat of kleur.",
+          "modeUnits": "Met eigen nummer",
+          "modeUnitsDescription": "Elk exemplaar heeft een eigen nummer.",
           "variantsTitle": "Varianten",
-          "variantsHelp": "Maximaal 3 varianten (maat, kleur…). Elke eenheid draagt haar waarde en de klant kiest bij het boeken.",
-          "variantsEmptyHint": "Maak je per maat een apart product aan? Voeg liever een variant \"Maat\" toe: elke eenheid draagt de hare en de klant kiest bij het boeken.",
           "variantPlaceholder": "bijv. Maat",
-          "addVariant": "Variant toevoegen",
           "variantsMaxReached": "Maximaal 3 varianten",
-          "learnMore": "Meer informatie",
-          "addRefPlaceholder": "Typ een referentie en druk op Enter",
-          "generateSeries": "Reeks genereren",
           "createVariantValue": "\"{value}\" aanmaken ({axis})",
           "chooseColor": "Kies een kleur",
           "colorPickerDescription": "Pas de kleur aan of voer een hexadecimale waarde in.",
@@ -2119,10 +2051,7 @@
           "withdrawVariantConfirm": "Verwijderen",
           "variantInUseCannotDelete": "\"{name}\" wordt gebruikt door {count, plural, one {# product} other {# producten}}: {products}. Verwijder de variant uit die producten voordat u hem wist.",
           "addValuePlaceholder": "Nieuwe waarde…",
-          "noVariants": "Geen varianten",
-          "variantsCount": "{count, plural, one {# variant} other {# varianten}}",
-          "unitImages": "Foto's van de eenheid",
-          "limitReached": "Een product heeft maximaal {max} eenheden. Verwijder er een om een andere toe te voegen."
+          "variantsPick": "Maat of kleur kiezen"
         },
         "previewTitle": "Voorbeeld",
         "previewDescription": "Zo verschijnt uw product in de catalogus",
@@ -2337,7 +2266,7 @@
         },
         "create": {
           "priceTitle": "Prijs",
-          "copiesTitle": "Exemplaren",
+          "copiesTitle": "Voorraad",
           "depositHint": "Gevraagd bij de boeking, terugbetaald na de terugbrenging.",
           "promotionTitle": "Actie",
           "descriptionPlaceholder": "Beschrijf het product: de staat, wat erbij zit, de gebruiksvoorwaarden…",
@@ -2349,7 +2278,7 @@
             "topic": {
               "product": "Een pagina die zin geeft",
               "price": "Wat je klanten betalen",
-              "stock": "Je exemplaren"
+              "stock": "Uw exemplaren"
             },
             "perRental": "per verhuur, ongeacht de duur",
             "depositAmount": "Een borg van {amount}, terug na het inleveren.",
@@ -2367,7 +2296,7 @@
             },
             "numbered_items": {
               "title": "Genummerde fietsen, pakken per maat",
-              "description": "Elk exemplaar heeft zijn referentie"
+              "description": "Elk exemplaar heeft een eigen nummer"
             },
             "flat_rate": {
               "title": "Springkasteel, fotobooth, geluidsinstallatie",
@@ -2444,18 +2373,15 @@
         },
         "inventory": {
           "title": "Inventaris",
-          "manageStock": "Voorraad beheren",
-          "consumableBadge": "Verbruiksartikel",
-          "consumableQuantity": "In het schap",
           "quantity": "Aantal",
-          "available": "Beschikbaar",
-          "noUnits": "Geen eenheden geregistreerd",
-          "identifier": "Identificatie",
-          "attributes": "Kenmerken",
+          "available": "Vrij",
+          "noUnits": "Er is nu geen exemplaar in gebruik.",
+          "identifier": "Nummer",
+          "attributes": "Maat/kleur",
           "unitStatus": "Status",
           "lifecycle": "Levenscyclus",
-          "inDowntime": "In onderhoud",
-          "busyToday": "Vandaag bezet",
+          "inDowntime": "In reparatie",
+          "busyToday": "Verhuurd",
           "active": "Actief",
           "retired": "Uitgefaseerd"
         },
@@ -2562,52 +2488,8 @@
       }
     },
     "inventory": {
-      "title": "Inventaris",
-      "description": "Beheer beschikbaarheid, buitengebruikstelling, uitfasering en reserveringsconflicten van eenheden op één plek.",
-      "productScoped": {
-        "openInventory": "Inventaris openen"
-      },
-      "filters": {
-        "searchPlaceholder": "Zoeken op referentie",
-        "clearSearch": "Zoekopdracht wissen",
-        "product": "Product",
-        "allProducts": "Alle producten",
-        "state": "Status",
-        "allStates": "Alle statussen"
-      },
-      "states": {
-        "available": "Beschikbaar",
-        "reserved": "Gereserveerd",
-        "rented_out": "Verhuurd",
-        "overdue": "Te laat",
-        "in_downtime": "Buiten gebruik",
-        "retired": "Uitgefaseerd"
-      },
-      "empty": {
-        "no-products": {
-          "title": "Nog geen producten",
-          "description": "Maak een product aan voordat je inventariseenheden beheert."
-        },
-        "tracked-empty": {
-          "title": "Eenheidstracking is nog niet ingeschakeld",
-          "description": "Producten zonder eenheidstracking blijven beschikbaar als voorraad op aantal. Schakel tracking in op een product om elke eenheid apart te beheren."
-        },
-        "no-results": {
-          "title": "Geen inventarisregels gevonden",
-          "description": "Pas product, status of zoekopdracht aan om meer eenheden te zien."
-        },
-        "addProduct": "Product toevoegen",
-        "chooseProduct": "Product kiezen"
-      },
       "table": {
-        "identifier": "Referentie",
-        "product": "Product",
-        "state": "Status",
-        "downtime": "Buiten gebruik",
         "notes": "Notities"
-      },
-      "counters": {
-        "reservedWithoutAssignedUnit": "{count, plural, one {# gereserveerd zonder toegewezen eenheid} other {# gereserveerd zonder toegewezen eenheid}}"
       },
       "downtimeReasons": {
         "maintenance": "Onderhoud",
@@ -2631,22 +2513,15 @@
         "conflicts": "Deze eenheid heeft toewijzingsconflicten",
         "notes": "Deze eenheid bevat interne notities"
       },
-      "bulk": {
-        "bulkProduct": "Voorraad op aantal",
-        "trackingDisabled": "Eenheidstracking uitgeschakeld",
-        "quantity": "{count, plural, one {# item} other {# items}}",
-        "availabilityInfo": "Beschikbaarheid wordt per aantal beheerd",
-        "enableTracking": "Eenheidstracking inschakelen"
-      },
       "actions": {
-        "declareDowntime": "Buiten gebruik stellen",
+        "declareDowntime": "In reparatie geven",
         "editDowntime": "Onbeschikbaarheid bewerken",
         "closeDowntime": "Buitengebruikstelling sluiten",
-        "backInService": "Weer in gebruik nemen",
-        "retire": "Eenheid uitfaseren",
-        "reinstate": "Eenheid herstellen",
+        "backInService": "Weer inzetbaar",
+        "retire": "Uit gebruik nemen",
+        "reinstate": "Terughalen",
         "editDetails": "Details bewerken",
-        "viewHistory": "Historie",
+        "viewHistory": "Geschiedenis",
         "editProduct": "Product bewerken"
       },
       "conflicts": {
@@ -2668,7 +2543,7 @@
         "bufferConflictConfirm": "Toch opnieuw toewijzen"
       },
       "downtimeDialog": {
-        "title": "Buiten gebruik stellen",
+        "title": "In reparatie geven",
         "editTitle": "Onbeschikbaarheid bewerken",
         "description": "Markeer {identifier} als niet beschikbaar voor onderhoud of reparatie.",
         "successToast": "Buitengebruikstelling aangemaakt",
@@ -2684,19 +2559,19 @@
         "editSubmit": "Wijzigingen opslaan"
       },
       "retireDialog": {
-        "title": "Eenheid uitfaseren",
+        "title": "Uit gebruik nemen",
         "description": "Verwijder {identifier} uit de verhuurbare inventaris.",
-        "confirmationCopy": "De eenheid behoudt de volledige historie en kan later indien nodig worden hersteld.",
+        "confirmationCopy": "Eerdere boekingen en de geschiedenis blijven bewaard. U kunt het exemplaar later terughalen.",
         "successToast": "Eenheid uitgefaseerd",
         "reason": "Reden",
         "note": "Notitie",
         "notePlaceholder": "Voeg reden of operationele context toe",
         "close": "Sluiten",
-        "submit": "Eenheid uitfaseren",
+        "submit": "Uit gebruik nemen",
         "reasonPlaceholder": "Kies een reden"
       },
       "editDialog": {
-        "title": "Eenheidsdetails bewerken",
+        "title": "Exemplaar bewerken",
         "description": "Werk notities en aankoopinformatie voor {identifier} bij.",
         "successToast": "Eenheidsdetails bijgewerkt",
         "notes": "Notities",
@@ -2708,7 +2583,7 @@
         "submit": "Wijzigingen opslaan"
       },
       "history": {
-        "title": "Historie",
+        "title": "Geschiedenis",
         "description": "Tijdlijn voor {identifier}",
         "loading": "Historie laden...",
         "empty": "Nog geen historie",
@@ -2745,11 +2620,6 @@
       "toasts": {
         "downtimeClosed": "Buitengebruikstelling gesloten",
         "reinstated": "Eenheid hersteld"
-      },
-      "pagination": {
-        "previous": "Vorige",
-        "next": "Volgende",
-        "page": "Pagina {page} van {totalPages}"
       }
     },
     "reservations": {
@@ -3790,8 +3660,8 @@
         }
       },
       "unitAssignment": {
-        "title": "Eenheid toewijzing",
-        "assignUnits": "Eenheden toewijzen",
+        "title": "Exemplaren toewijzen",
+        "assignUnits": "Exemplaar toewijzen",
         "assignedCount": "{assigned} van {total} toegewezen",
         "allAssigned": "Alle eenheden toegewezen",
         "toReassign": "{count, plural, one {# eenheid opnieuw toewijzen} other {# eenheden opnieuw toewijzen}}",
@@ -12137,6 +12007,7 @@
     "tulipContractProductsIncompatible": "De verzekerde Tulip producten in deze reservering zijn niet allemaal compatibel met dit contracttype.",
     "tulipProductTypeDisabled": "Deze Tulip productcategorie is niet ingeschakeld voor deze winkel.",
     "unitAlreadyRetired": "Deze eenheid is al uitgefaseerd",
+    "unitNameTaken": "Een ander exemplaar van dit product heeft deze naam al.",
     "unitNotRetired": "Deze eenheid is niet uitgefaseerd",
     "variantLimitReached": "Deze winkel heeft al het maximale aantal varianten (100).",
     "variantValueLimitReached": "Deze variant heeft al het maximale aantal waarden (200).",
@@ -13180,7 +13051,8 @@
     "showAll": "Alles tonen",
     "showDue": "Keuringen nodig",
     "noMatch": "Geen exemplaar gevonden.",
-    "noUnits": "Nog geen exemplaren. Open een product en houd de voorraad per stuk bij: elk exemplaar krijgt dan een eigen nummer.",
+    "noUnits": "Nog geen exemplaren met een nummer. Open een product, dan ‘{tab}’, en zet ‘{label}’ aan.",
+    "noUnitsAction": "Product openen",
     "selectAll": "Alles selecteren ({count})",
     "printLabels": "Etiketten printen ({count})",
     "selectUnit": "{unit} selecteren",
@@ -13194,13 +13066,44 @@
     "label": "Etiket",
     "edit": "Bewerken",
     "labelsTitle": "Etiketten",
-    "labelsHint": "Kies in het printvenster 100 % en geen marges. Stel eerst de productsoort in: die bepaalt de letters van het nummer.",
+    "labelsHint": "Kies in het printvenster 100 % en geen marges.",
     "formats": {
       "a4": "A4-vel, 24 etiketten (70 × 37 mm)",
       "roll": "Rol, 62 × 29 mm"
     },
     "publicTitle": "Verhuurmateriaal",
     "publicText": "Deze code hoort bij materiaal van een verhuurbedrijf. Hebt u het gevonden, neem dan contact op met het bedrijf waar het gehuurd is.",
-    "publicLogin": "Inloggen voor het team"
+    "publicLogin": "Inloggen voor het team",
+    "stock": {
+      "question": "Hoeveel heeft u ervan?",
+      "questionConsumable": "Hoeveel heeft u op voorraad?",
+      "alwaysAvailable": "Altijd beschikbaar: hier hoeft u niets te tellen.",
+      "numbersLabel": "Elk exemplaar krijgt een eigen nummer",
+      "numbersHelp": "Voor keuringsherinneringen, etiketten en om te weten welk exemplaar nu verhuurd is.",
+      "numbersOffTitle": "Nummers uitschakelen?",
+      "numbersOffDescription": "{count, plural, one {Bij het opslaan worden het nummer en de gegevens van uw exemplaar verwijderd. Het aantal blijft.} other {Bij het opslaan worden de nummers en gegevens van uw # exemplaren verwijderd. Het aantal blijft.}}",
+      "numbersOffConfirm": "Uitschakelen",
+      "typeQuestion": "Wat is het?",
+      "devices": "Uw exemplaren",
+      "printLabels": "Etiketten afdrukken",
+      "newDevices": "{count, plural, one {1 nieuw exemplaar krijgt bij het opslaan een nummer{example, select, yes {, bijvoorbeeld {number}} other {}}.} other {# nieuwe exemplaren krijgen bij het opslaan hun nummer{example, select, yes {, bijvoorbeeld {number}} other {}}.}}",
+      "newDevice": "Nieuw exemplaar {number}",
+      "more": "Meer gegevens",
+      "variantsQuestion": "Zijn er verschillende maten of kleuren?",
+      "variantsHelp": "Vul bij elk exemplaar de maat of kleur in. De klant kiest dan bij het boeken.",
+      "variantsNeedNumbers": "De klant kiest dan bij het boeken. Elk exemplaar krijgt daarvoor een eigen nummer.",
+      "consumable": "Komt niet terug",
+      "consumableHelp": "Bijvoorbeeld gas of slijpschijven. Het aantal daalt met elke boeking, de prijs is een vaste prijs.",
+      "untracked": "Niet tellen",
+      "untrackedHelp": "Altijd beschikbaar, bijvoorbeeld uitleg of bezorging.",
+      "detailsHint": "Aankoopprijs, notities en een eigen naam vult u bij het exemplaar in: tik erop en dan op ‘Bewerken’.",
+      "removeTitle": "Welk exemplaar is weg?",
+      "removeDescription": "Tik op het exemplaar dat u niet meer heeft. Eerdere boekingen blijven bewaard.",
+      "retired": "Uit gebruik genomen ({count})",
+      "history": "Geschiedenis",
+      "ownName": "Eigen naam",
+      "ownNamePlaceholder": "Optioneel, bijv. ‘de blauwe’",
+      "huUntil": "Keuring tot"
+    }
   }
 }
