@@ -207,6 +207,7 @@ const resolvedLine = (
   deliveryMode: "inherit",
   required: Boolean(line.parentLineId),
   requiredQuantity: line.requiredQuantity ?? null,
+  extraQuantity: null,
   requiredAccessories: [],
   pricingMode: "day",
   productPricingMode: "day",
@@ -457,4 +458,65 @@ test("with durations rounded up to whole days, the product page and the cart bil
     [40, 360],
   );
   assert.equal(summarizeCart(items, window, null).subtotal, 400);
+});
+
+const extraInput = (productId: string, choiceGroup: string | null = null) =>
+  kayakInput({
+    productId,
+    productName: productId,
+    deposit: 0,
+    maxQuantity: null,
+    stockKind: "untracked",
+    requiredAccessories: [],
+    extra: { choiceGroup },
+  });
+
+test("an extra replaces itself and the other choices of its group", () => {
+  let lines = addCartLine([], kayakInput({ requiredAccessories: [] }));
+  lines = addCartLine(lines, extraInput("km100", "Kilometres"));
+  lines = addCartLine(lines, extraInput("straps"));
+  lines = addCartLine(lines, extraInput("km300", "kilometres "));
+  lines = addCartLine(lines, extraInput("straps"));
+  assert.deepEqual(
+    lines.map((line) => [line.productId, line.quantity]),
+    [
+      ["kayak", 1],
+      ["km300", 1],
+      ["straps", 1],
+    ],
+  );
+});
+
+test("the last product takes the extras along, and an undo brings them back", () => {
+  const lines = addCartLine(
+    addCartLine([], kayakInput({ requiredAccessories: [] })),
+    extraInput("straps"),
+  );
+  const result = removeCartLine(lines, lines[0].lineId);
+  assert.deepEqual(result.lines, []);
+  assert.equal(restoreCartLines(result.lines, result.removed).length, 2);
+  assert.deepEqual(removeCartLinesByProduct(lines, "kayak"), []);
+  assert.equal(removeCartLine(lines, lines[1].lineId).lines.length, 1);
+});
+
+test("the server sets an extra's quantity, and takes it out when nothing takes it", () => {
+  const lines = addCartLine(
+    addCartLine([], kayakInput({ requiredAccessories: [] })),
+    extraInput("insurance"),
+  );
+  const itemsWith = (extraQuantity: number) =>
+    deriveCartItems({
+      lines,
+      resolution: {
+        lines: [
+          resolvedLine(lines[0]),
+          resolvedLine(lines[1], { extraQuantity, maxQuantity: null }),
+        ],
+      },
+      period,
+      pricingMode: "day",
+    });
+  assert.equal(itemsWith(3)[1].quantity, 3);
+  assert.equal(summarizeCart(itemsWith(3), period, null).count, 1);
+  assert.equal(itemsWith(0).length, 1);
 });

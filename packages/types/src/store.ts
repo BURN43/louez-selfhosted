@@ -1,4 +1,5 @@
 import type { CustomerFormLayout, CustomerProfileSettings } from "./customer";
+import type { ExtraMileage } from "./extra";
 import type { AppliedProductPromotion } from "./product-promotion";
 export interface TimeRange {
   openTime: string; // "HH:mm" e.g. "09:00"
@@ -672,6 +673,8 @@ export interface ProductSnapshot {
   images: string[];
   combinationKey?: string | null;
   selectedAttributes?: UnitAttributes | null;
+  /** A mileage package's terms as they were booked. */
+  mileage?: ExtraMileage | null;
 }
 
 // ============================================================================

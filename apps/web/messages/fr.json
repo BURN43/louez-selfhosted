@@ -4406,6 +4406,17 @@
         "paid": "payé",
         "nothingToday": "Rien aujourd’hui.",
         "nothingAhead": "Rien à partir d’aujourd’hui."
+      },
+      "extraKm": {
+        "title": "Kilomètres supplémentaires",
+        "terms": "Forfait : {km} km inclus, puis {price} par km.",
+        "start": "Compteur au départ",
+        "end": "Compteur au retour",
+        "result": "{driven} km parcourus, {extra} km en plus : {amount}",
+        "none": "{driven} km parcourus, tout est inclus.",
+        "add": "Ajouter une ligne",
+        "lineName": "Kilomètres supplémentaires : {extra} km × {price}",
+        "lineDescription": "Compteur de {start} à {end}, {km} km inclus"
       }
     },
     "customers": {
@@ -8484,6 +8495,57 @@
         "daysLabel": "Jours pour rendre une caution",
         "daysHelp": "Jours calendaires après le retour de la location, de 1 à {max}. Une empreinte bancaire jamais encaissée n'est pas comptée : elle est libérée, pas rendue.",
         "offHelp": "Désactivé par défaut. Le désactiver masque le suivi et ses alertes ; aucun paiement ni historique n'est supprimé."
+      },
+      "extras": {
+        "title": "Options",
+        "description": "Ce que vos clients peuvent ajouter à une location : forfaits kilométriques, assurance, second conducteur, sangles.",
+        "add": "Ajouter une option",
+        "editTitle": "Modifier l'option",
+        "empty": "Aucune option",
+        "emptyDescription": "Partez d'un modèle. Vous fixez tous les prix vous-même.",
+        "saved": "Option enregistrée",
+        "deleted": "Option supprimée",
+        "deleteTitle": "Supprimer cette option ?",
+        "deleteDescription": "Elle ne sera plus proposée. Les réservations existantes la gardent.",
+        "inactive": "Désactivée",
+        "activeLabel": "Proposer dans la boutique",
+        "name": "Nom",
+        "nameRequired": "Saisissez un nom",
+        "descriptionLabel": "Courte description",
+        "descriptionHint": "Visible par vos clients. Ne décrivez que ce que vous proposez vraiment.",
+        "driverHint": "Au paiement, le client saisit le nom du conducteur, rien d'autre.",
+        "driverFieldLabel": "Nom du conducteur supplémentaire",
+        "includedKm": "Kilomètres inclus",
+        "includedKmHint": "Pour toute la location, pas par jour.",
+        "includedKmRequired": "Saisissez les kilomètres inclus",
+        "unlimited": "Kilométrage illimité",
+        "kmIncluded": "{km} km inclus",
+        "extraKmPrice": "Prix du kilomètre supplémentaire",
+        "extraKmPriceHint": "Visible par vos clients. Laissez vide si vous ne facturez rien.",
+        "perExtraKm": "{price} par km supplémentaire",
+        "price": "Prix",
+        "priceRequired": "Saisissez un prix. 0 signifie gratuit.",
+        "priceKind": "Type de prix",
+        "perDay": "par jour",
+        "once": "une fois",
+        "chargePer": "Calcul",
+        "perBooking": "une fois par réservation",
+        "perItem": "par article",
+        "appliesTo": "Proposée pour",
+        "allDevices": "Tous les produits",
+        "someDevices": "Certains produits",
+        "targetsRequired": "Choisissez au moins un produit ou une catégorie",
+        "choiceGroup": "Groupe de choix",
+        "choiceGroupHint": "Vos clients ne peuvent choisir qu'une option d'un même groupe. Laissez vide si elle est indépendante.",
+        "inGroup": "Groupe : {group}",
+        "mileageGroup": "Kilomètres",
+        "templates": {
+          "mileage": "Forfait kilométrique",
+          "insurance": "Assurance / rachat de franchise",
+          "driver": "Conducteur supplémentaire",
+          "straps": "Sangles d'arrimage",
+          "blank": "Autre option"
+        }
       }
     },
     "commandPalette": {
@@ -8679,7 +8741,8 @@
       "analyticsAi": "Visites des IA",
       "visibilityPartners": "Partenaires",
       "menu": "Menu",
-      "productsUnits": "Unités et étiquettes"
+      "productsUnits": "Unités et étiquettes",
+      "settingsExtras": "Options"
     },
     "notificationsCenter": {
       "title": "Notifications",
@@ -11293,6 +11356,16 @@
       "freeAnytime": "Annulation gratuite à tout moment",
       "freeUntilHours": "Annulation gratuite jusqu'à {count} h avant",
       "freeUntilDays": "Annulation gratuite jusqu'à {count} jours avant"
+    },
+    "extras": {
+      "title": "Ajouter des options",
+      "none": "Aucune",
+      "perDay": "{price} par jour",
+      "perItem": "par article",
+      "perItemCount": "par article, {count} articles",
+      "unlimitedKm": "Kilométrage illimité",
+      "includedKm": "{km} km inclus",
+      "extraKm": "{price} par km supplémentaire"
     }
   },
   "onboarding": {
@@ -12155,7 +12228,8 @@
     "documentNotFound": "Document introuvable.",
     "identityCheckDisabled": "Cette boutique ne vérifie pas les pièces d'identité. Activez-le dans les réglages des réservations.",
     "identityCheckNotConfirmed": "Possible seulement pour une réservation confirmée, avant la remise.",
-    "unitHuExpired": "Le contrôle technique (HU) d’une unité attribuée a expiré."
+    "unitHuExpired": "Le contrôle technique (HU) d’une unité attribuée a expiré.",
+    "extraNotAvailable": "« {name} » ne convient plus à cette réservation. Vérifiez vos options."
   },
   "welcome": {
     "hello": "Bienvenue sur Louez, {name}",

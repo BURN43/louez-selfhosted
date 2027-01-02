@@ -37,6 +37,8 @@ interface EditReservationItemsSectionProps {
   /** The reservation's currency, the amounts shown in it. */
   currency: string;
   onOpenCustomItemDialog: () => void;
+  /** The kilometres past a booked package, proposed as a line. */
+  extraKm?: ReactNode;
   onAddProduct: (productId: string) => void;
   onQuantityChange: (itemId: string, quantity: number) => void;
   /** A price the field committed, with the one it showed: an unchanged one types nothing. */
@@ -79,6 +81,7 @@ export function EditReservationItemsSection({
   currencySymbol,
   currency,
   onOpenCustomItemDialog,
+  extraKm,
   onAddProduct,
   onQuantityChange,
   onPriceChange,
@@ -149,6 +152,8 @@ export function EditReservationItemsSection({
             priceLabelByProduct={priceLabelByProduct}
             emphasis="outline"
           />
+
+          {extraKm}
         </div>
       </div>
     </ReadingSection>

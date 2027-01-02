@@ -1,6 +1,6 @@
 import "server-only";
 
-import { and, eq } from "drizzle-orm";
+import { and, eq, isNull } from "drizzle-orm";
 
 import { categories, db, productCategories, products } from "@louez/db";
 
@@ -14,7 +14,11 @@ import {
 } from "@/lib/storefront/util.louez-credit";
 
 const readActiveProducts = async (storeId: string): Promise<TradeProduct[]> => {
-  const activeProductsOf = and(eq(products.storeId, storeId), eq(products.status, "active"));
+  const activeProductsOf = and(
+    eq(products.storeId, storeId),
+    eq(products.status, "active"),
+    isNull(products.extra),
+  );
   const [rows, links] = await Promise.all([
     db.select({ id: products.id, name: products.name }).from(products).where(activeProductsOf),
     db

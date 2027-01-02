@@ -4360,6 +4360,17 @@
         "paid": "pago",
         "nothingToday": "Nada para hoje.",
         "nothingAhead": "Nada a partir de hoje."
+      },
+      "extraKm": {
+        "title": "Quilómetros extra",
+        "terms": "Pacote: {km} km incluídos, depois {price} por km.",
+        "start": "Leitura no levantamento",
+        "end": "Leitura na devolução",
+        "result": "{driven} km percorridos, {extra} km a mais: {amount}",
+        "none": "{driven} km percorridos, tudo incluído.",
+        "add": "Adicionar como linha",
+        "lineName": "Quilómetros extra: {extra} km × {price}",
+        "lineDescription": "Leitura de {start} a {end}, {km} km incluídos"
       }
     },
     "customers": {
@@ -8484,6 +8495,57 @@
         "daysLabel": "Dias para devolver uma caução",
         "daysHelp": "Dias de calendário após o aluguel ser marcado como devolvido, de 1 a {max}. Uma pré-autorização no cartão nunca cobrada não conta: é liberada, não devolvida.",
         "offHelp": "Desativado por padrão. Desativá-lo oculta o acompanhamento e seus alertas; nenhum pagamento nem histórico é excluído."
+      },
+      "extras": {
+        "title": "Extras",
+        "description": "O que os clientes podem juntar ao aluguer: pacotes de quilómetros, seguro, segundo condutor, cintas.",
+        "add": "Adicionar um extra",
+        "editTitle": "Editar extra",
+        "empty": "Ainda sem extras",
+        "emptyDescription": "Comece por um modelo. Todos os preços são definidos por si.",
+        "saved": "Extra guardado",
+        "deleted": "Extra eliminado",
+        "deleteTitle": "Eliminar este extra?",
+        "deleteDescription": "Deixa de ser oferecido. As reservas existentes mantêm-no.",
+        "inactive": "Desligado",
+        "activeLabel": "Oferecer na loja",
+        "name": "Nome",
+        "nameRequired": "Introduza um nome",
+        "descriptionLabel": "Descrição curta",
+        "descriptionHint": "Visível para os clientes. Descreva só o que realmente oferece.",
+        "driverHint": "No pagamento, o cliente indica o nome do condutor, mais nada.",
+        "driverFieldLabel": "Nome do condutor adicional",
+        "includedKm": "Quilómetros incluídos",
+        "includedKmHint": "Para todo o aluguer, não por dia.",
+        "includedKmRequired": "Introduza os quilómetros incluídos",
+        "unlimited": "Quilómetros ilimitados",
+        "kmIncluded": "{km} km incluídos",
+        "extraKmPrice": "Preço por quilómetro extra",
+        "extraKmPriceHint": "Visível para os clientes. Deixe vazio se não cobra nada.",
+        "perExtraKm": "{price} por km extra",
+        "price": "Preço",
+        "priceRequired": "Introduza um preço. 0 significa grátis.",
+        "priceKind": "Tipo de preço",
+        "perDay": "por dia",
+        "once": "uma vez",
+        "chargePer": "Cálculo",
+        "perBooking": "uma vez por reserva",
+        "perItem": "por artigo",
+        "appliesTo": "Oferecido para",
+        "allDevices": "Todos os produtos",
+        "someDevices": "Alguns produtos",
+        "targetsRequired": "Escolha pelo menos um produto ou uma categoria",
+        "choiceGroup": "Grupo de escolha",
+        "choiceGroupHint": "Do mesmo grupo só se pode escolher um extra. Deixe vazio se for independente.",
+        "inGroup": "Grupo: {group}",
+        "mileageGroup": "Quilómetros",
+        "templates": {
+          "mileage": "Pacote de quilómetros",
+          "insurance": "Seguro / redução de responsabilidade",
+          "driver": "Condutor adicional",
+          "straps": "Cintas de amarração",
+          "blank": "Extra próprio"
+        }
       }
     },
     "commandPalette": {
@@ -8679,7 +8741,8 @@
       "analyticsAi": "Visitas de IA",
       "visibilityPartners": "Parceiros",
       "menu": "Menu",
-      "productsUnits": "Unidades e etiquetas"
+      "productsUnits": "Unidades e etiquetas",
+      "settingsExtras": "Extras"
     },
     "notificationsCenter": {
       "title": "Notificações",
@@ -11293,6 +11356,16 @@
       "freeAnytime": "Cancelamento gratuito a qualquer momento",
       "freeUntilHours": "Cancelamento gratuito até {count}h antes",
       "freeUntilDays": "Cancelamento gratuito até {count} dias antes"
+    },
+    "extras": {
+      "title": "Adicionar extras",
+      "none": "Nenhum",
+      "perDay": "{price} por dia",
+      "perItem": "por artigo",
+      "perItemCount": "por artigo, {count} artigos",
+      "unlimitedKm": "Quilómetros ilimitados",
+      "includedKm": "{km} km incluídos",
+      "extraKm": "{price} por km extra"
     }
   },
   "onboarding": {
@@ -12155,7 +12228,8 @@
     "documentNotFound": "Documento não encontrado.",
     "identityCheckDisabled": "Esta loja não verifica documentos. Ative nas definições de reservas.",
     "identityCheckNotConfirmed": "Só é possível numa reserva confirmada, antes da entrega.",
-    "unitHuExpired": "A inspeção técnica (HU) de uma unidade atribuída expirou."
+    "unitHuExpired": "A inspeção técnica (HU) de uma unidade atribuída expirou.",
+    "extraNotAvailable": "“{name}” já não se adequa a esta reserva. Verifique os seus extras."
   },
   "welcome": {
     "hello": "Bem-vindo à Louez, {name}",

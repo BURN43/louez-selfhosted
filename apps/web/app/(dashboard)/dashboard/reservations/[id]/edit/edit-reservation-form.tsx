@@ -87,6 +87,8 @@ import { useTulipLineInsurance } from "../../new/hooks/use-tulip-line-insurance"
 import { insuredQuoteItems, tulipInsuranceDisplay } from "../../new/utils/tulip-line-insurance";
 import { isInsuranceEdited } from "../../util.tulip-line-insurance";
 import type { CustomItemValues } from "../../new/utils/custom-item-form";
+import { ExtraKmCalculator } from "./components/extra-km-calculator";
+import { findBookedMileage } from "./utils/extra-km";
 import { EditReservationItemsSection } from "./components/edit-reservation-items-section";
 import { EditReservationSummarySection } from "./components/edit-reservation-summary-section";
 import { EditReservationDeliveryPolicyAlert } from "./components/edit-reservation-delivery-policy-alert";
@@ -742,6 +744,8 @@ export function EditReservationForm({
     setCustomItemDialog((current) => ({ ...current, open: false }));
     toastManager.add({ title: tForm("customItem.added"), type: "success" });
   };
+
+  const bookedMileage = findBookedMileage(items);
 
   const getRuleWarnings = useCallback((): ReservationValidationWarning[] => {
     if (!startDate || !endDate) return [];
@@ -1466,6 +1470,15 @@ export function EditReservationForm({
                 currency={currency}
                 onOpenCustomItemDialog={() =>
                   setCustomItemDialog((current) => ({ open: true, session: current.session + 1 }))
+                }
+                extraKm={
+                  bookedMileage ? (
+                    <ExtraKmCalculator
+                      mileage={bookedMileage}
+                      currency={currency}
+                      onAdd={handleAddCustomItem}
+                    />
+                  ) : null
                 }
                 onAddProduct={handleAddProduct}
                 onQuantityChange={handleQuantityChange}

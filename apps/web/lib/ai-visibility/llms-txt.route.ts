@@ -3,7 +3,7 @@ import "server-only";
 import { headers } from "next/headers";
 import { connection } from "next/server";
 
-import { and, asc, desc, eq } from "drizzle-orm";
+import { and, asc, desc, eq, isNull } from "drizzle-orm";
 import { createTranslator } from "next-intl";
 
 import { db, products } from "@louez/db";
@@ -58,7 +58,11 @@ const readProducts = (storeId: string, limit: number) =>
       promotion: true,
     },
     with: { pricingTiers: true, category: { columns: { name: true } } },
-    where: and(eq(products.storeId, storeId), eq(products.status, "active")),
+    where: and(
+      eq(products.storeId, storeId),
+      eq(products.status, "active"),
+      isNull(products.extra),
+    ),
     orderBy: [asc(products.displayOrder), desc(products.createdAt)],
     limit,
   });

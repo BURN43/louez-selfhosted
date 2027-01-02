@@ -63,6 +63,7 @@ interface PlanCartLine {
   productName: string;
   productImage: string | null;
   quantity: number;
+  extra?: unknown;
 }
 
 /**
@@ -86,6 +87,7 @@ export const buildCheckoutFieldsPlan = (
         productName: line.productName,
         productImage: line.productImage,
         quantity: line.quantity,
+        ...(line.extra ? { isExtra: true } : {}),
         itemFields: lineAnswer?.productId === line.productId ? lineAnswer.itemFields : [],
       };
     }),

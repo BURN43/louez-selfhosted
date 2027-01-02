@@ -4,7 +4,7 @@ import "server-only";
 
 import { cache } from "react";
 
-import { and, eq, inArray, or } from "drizzle-orm";
+import { and, eq, inArray, isNull, or } from "drizzle-orm";
 
 import {
   db,
@@ -161,6 +161,7 @@ const readActiveProduct = cache((storeId: string, productRef: string) =>
       or(eq(products.slug, productRef), eq(products.id, productRef)),
       eq(products.storeId, storeId),
       eq(products.status, "active"),
+      isNull(products.extra),
     ),
     with: {
       category: true,

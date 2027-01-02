@@ -2,7 +2,20 @@ import "server-only";
 
 import { cache } from "react";
 
-import { and, asc, eq, exists, gte, inArray, like, ne, notExists, or, sql } from "drizzle-orm";
+import {
+  and,
+  asc,
+  eq,
+  exists,
+  gte,
+  inArray,
+  isNull,
+  like,
+  ne,
+  notExists,
+  or,
+  sql,
+} from "drizzle-orm";
 import { z } from "zod";
 
 import { getStorefrontAvailability } from "@louez/api/services";
@@ -231,7 +244,7 @@ export interface CatalogPriceIndex {
 // ---------------------------------------------------------------------------
 
 const activeProductsOf = (storeId: string) =>
-  and(eq(products.storeId, storeId), eq(products.status, "active"));
+  and(eq(products.storeId, storeId), eq(products.status, "active"), isNull(products.extra));
 
 /** The store owns at least this many copies, or does not count them. */
 const hasFleetOf = (quantity: number) =>

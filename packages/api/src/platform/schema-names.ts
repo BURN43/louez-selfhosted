@@ -430,6 +430,7 @@ export const SCHEMA_NAMES = {
     "estimated_damage_cost",
     "event_type",
     "expires_at",
+    "extra",
     "failed_at",
     "failing_since",
     "failure_code",

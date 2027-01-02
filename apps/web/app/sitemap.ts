@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { and, asc, desc, eq } from "drizzle-orm";
+import { and, asc, desc, eq, isNull } from "drizzle-orm";
 import { connection } from "next/server";
 
 import { db, products } from "@louez/db";
@@ -38,7 +38,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [storeProducts, { categories }] = await Promise.all([
     db.query.products.findMany({
       columns: { id: true, slug: true, updatedAt: true },
-      where: and(eq(products.storeId, store.id), eq(products.status, "active")),
+      where: and(
+        eq(products.storeId, store.id),
+        eq(products.status, "active"),
+        isNull(products.extra),
+      ),
       orderBy: [asc(products.displayOrder), desc(products.createdAt)],
       limit: MAX_PRODUCT_URLS,
     }),

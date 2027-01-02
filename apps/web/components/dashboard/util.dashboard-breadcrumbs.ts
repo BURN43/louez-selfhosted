@@ -116,6 +116,10 @@ const staticBreadcrumbRoutes = [
     translationKey: "settingsCustomerFields",
   },
   {
+    href: "/dashboard/settings/extras",
+    translationKey: "settingsExtras",
+  },
+  {
     href: "/dashboard/settings/promo-codes",
     translationKey: "settingsPromoCodes",
   },

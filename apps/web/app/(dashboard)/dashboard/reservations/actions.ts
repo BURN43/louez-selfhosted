@@ -1467,6 +1467,7 @@ export async function createManualReservation(data: CreateReservationData) {
             images: lockedProductsById.get(detail.product.id)?.images ?? [],
             combinationKey: choice.combinationKey,
             selectedAttributes: choice.selectedAttributes,
+            ...(detail.product.extra?.mileage ? { mileage: detail.product.extra.mileage } : {}),
           },
         });
       }
@@ -3664,6 +3665,7 @@ export async function updateReservation(
           itemWrite.values.productSnapshot = {
             ...productSnapshot,
             images: productSnapshot.images.filter((url) => product.images?.includes(url)),
+            ...(product.extra?.mileage ? { mileage: product.extra.mileage } : {}),
           };
         }
 

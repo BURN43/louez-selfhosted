@@ -61,6 +61,7 @@ import {
   gt,
   gte,
   inArray,
+  isNull,
   like,
   lt,
   ne,
@@ -707,7 +708,8 @@ export async function listProducts(
 ) {
   const { storeId } = actor;
   const limit = input.limit ?? PRODUCT_PAGE_DEFAULT;
-  const scope: SQL[] = [eq(products.storeId, storeId)];
+  // Extras have a page of their own.
+  const scope: SQL[] = [eq(products.storeId, storeId), isNull(products.extra)];
 
   const categoryIds = input.categoryIds?.filter(Boolean) ?? [];
   if (categoryIds.length > 0) {

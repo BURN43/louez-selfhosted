@@ -329,7 +329,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
   const state = useMemo(
     (): CartState => ({
       isHydrated,
-      isEmpty: isHydrated && lines.length === 0,
+      isEmpty: isHydrated && items.length === 0,
       items,
       isResolving: isFetching,
       resolutionStatus,
@@ -344,7 +344,6 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     }),
     [
       isHydrated,
-      lines.length,
       items,
       isFetching,
       resolutionStatus,

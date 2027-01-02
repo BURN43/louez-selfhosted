@@ -61,11 +61,13 @@ export const CheckoutDetailsStep = withForm({
                   quantity={line.quantity}
                 >
                   <div className="grid items-start gap-l sm:grid-cols-2">
-                    <div className="sm:col-span-2">
-                      <form.AppField name={toParticipantFieldName(unitKey)}>
-                        {() => <RentalUnitParticipantInput />}
-                      </form.AppField>
-                    </div>
+                    {line.isExtra ? null : (
+                      <div className="sm:col-span-2">
+                        <form.AppField name={toParticipantFieldName(unitKey)}>
+                          {() => <RentalUnitParticipantInput />}
+                        </form.AppField>
+                      </div>
+                    )}
                     {line.itemFields.map((field) => (
                       <div
                         key={field.id}

@@ -1,6 +1,6 @@
 import { convertToModelMessages, stepCountIs, streamText } from 'ai'
 import type { UIMessage } from 'ai'
-import { and, eq, inArray } from 'drizzle-orm'
+import { and, eq, inArray, isNull } from 'drizzle-orm'
 import { cookies } from 'next/headers'
 import { z } from 'zod'
 
@@ -109,7 +109,7 @@ async function buildCartSummary(
     .where(
       and(
         eq(products.storeId, storeId),
-        eq(products.status, 'active'),
+        eq(products.status, 'active'), isNull(products.extra),
         inArray(
           products.id,
           cart.items.map((item) => item.productId),

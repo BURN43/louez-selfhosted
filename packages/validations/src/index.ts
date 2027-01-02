@@ -29,3 +29,4 @@ export * from "./review-booster";
 
 export * from "./product-promotion";
 export * from "./date-change-request";
+export * from "./extras";

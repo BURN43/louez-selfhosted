@@ -134,6 +134,7 @@ async function buildPhoneReservationItems(storeId: string, items: PhoneItemInput
       and(
         eq(products.storeId, storeId),
         eq(products.status, "active"),
+        isNull(products.extra),
         inArray(products.id, productIds),
       ),
     );

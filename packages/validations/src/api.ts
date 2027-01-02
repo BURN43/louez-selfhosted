@@ -171,6 +171,8 @@ export const storefrontCartLineResolutionSchema = z.discriminatedUnion("status",
     deliveryMode: productDeliveryModeSchema,
     required: z.boolean(),
     requiredQuantity: z.number().nullable(),
+    /** Units an extra books, set by its rules (0: it leaves the cart); null for a product. */
+    extraQuantity: z.number().int().min(0).nullable(),
     requiredAccessories: z.array(
       z.object({
         productId: z.string(),

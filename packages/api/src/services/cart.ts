@@ -34,6 +34,8 @@ import {
 } from "./availability";
 import { getCartRequestedQuantity } from "./cart-demand";
 import { resolveLineCombination } from "./combination-resolver";
+import { resolveExtraQuantities } from "./extra-quantities";
+import { loadCartExtraFacts } from "./extras";
 
 type ResolveStorefrontCartParams = StorefrontStoreRef & {
   lines: Array<{
@@ -66,6 +68,8 @@ type CartLineResolution =
       parentLineId?: string;
       required: boolean;
       requiredQuantity: number | null;
+      /** Units an extra books, set by its rules (0: it leaves the cart); null for a product. */
+      extraQuantity: number | null;
       requiredAccessories: Array<{
         productId: string;
         required: true;
@@ -230,6 +234,10 @@ export async function resolveStorefrontCart(
       link,
     ]);
   }
+  const extraQuantities = resolveExtraQuantities(
+    lines,
+    await loadCartExtraFacts(store.id, productIds),
+  );
   const lineById = new Map(lines.map((line) => [line.lineId, line]));
   const availabilityProductIds = [
     ...new Set([...productIds, ...requiredAccessoryLinks.map((link) => link.accessoryProductId)]),
@@ -249,7 +257,7 @@ export async function resolveStorefrontCart(
 
   const resolvedLines: CartLineResolution[] = [];
 
-  for (const line of lines) {
+  for (const [lineIndex, line] of lines.entries()) {
     const product = productsById.get(line.productId);
     if (!product) {
       resolvedLines.push({
@@ -363,6 +371,7 @@ export async function resolveStorefrontCart(
       parentLineId: line.parentLineId,
       required: Boolean(requiredLink),
       requiredQuantity: requiredLink ? Math.max(1, requiredLink.quantity) : null,
+      extraQuantity: extraQuantities[lineIndex] ?? null,
       requiredAccessories: requiredAccessories.map((link) => ({
         productId: link.accessoryProductId,
         required: true,

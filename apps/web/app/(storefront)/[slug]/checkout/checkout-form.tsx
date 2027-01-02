@@ -14,6 +14,7 @@ import { Alert, AlertDescription, AlertTitle, Button } from "@louez/ui";
 import { STORE_NOT_ACCEPTING_RESERVATIONS_ERROR } from "@louez/types";
 import type { CheckoutFieldIssue } from "@louez/validations";
 
+import { CartExtras } from "@/components/storefront/extras/cart-extras";
 import { CartDeliveryPolicyAlert } from "@/components/storefront/cart/cart-delivery-policy-alert";
 import { DatePickerModal } from "@/components/storefront/date-picker-modal";
 import { useCustomerFieldIssueMessage } from "@/components/storefront/customer-fields/use-customer-field-issue-message";
@@ -546,6 +547,8 @@ export const CheckoutForm = ({
     >
       <form.AppForm>
         <form.Form formName="checkout" onKeyDown={stepFlow.handleFormKeyDown}>
+          {stepFlow.currentStep === "contact" && <CartExtras className="mb-xxl" />}
+
           {stepFlow.currentStep === "contact" && (
             <CheckoutContactStep
               form={form}

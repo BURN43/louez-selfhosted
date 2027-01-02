@@ -162,6 +162,8 @@ export interface CheckoutFieldsLine {
   productName: string;
   productImage: string | null;
   quantity: number;
+  /** An extra is for the booking, not for a person: it never asks "for whom". */
+  isExtra?: boolean;
   /** Empty when the line asks nothing; in the owner's layout, each with its width. */
   itemFields: CustomerFieldPublic[];
 }

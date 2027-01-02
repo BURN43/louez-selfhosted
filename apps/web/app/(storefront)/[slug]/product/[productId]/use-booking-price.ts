@@ -9,7 +9,7 @@ import { isFixedPriceProduct, type BilledWindow, type PricingSegment } from "@lo
 import type { RentalPeriodValue } from "@/components/storefront/date-picker/core/types";
 
 import type { ProductPageProduct } from "@/lib/storefront/product-page.loader";
-import type { AccessoryLink } from "@/lib/storefront/storefront.types";
+import type { StorefrontProductPricing } from "@/lib/storefront/storefront.types";
 import { getEffectiveDiscountPercent } from "@/lib/utils/util.discount-visibility";
 import {
   getStorefrontProductPrice,
@@ -28,7 +28,7 @@ import {
 
 /** An accessory line the cart will carry alongside the product. */
 export interface BookingExtra {
-  accessory: AccessoryLink;
+  accessory: StorefrontProductPricing & { id: string; name: string };
   /** Units of the accessory: `requiredQuantity × product quantity` for a required one. */
   quantity: number;
 }

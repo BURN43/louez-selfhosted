@@ -2,7 +2,7 @@ import "server-only";
 
 import { cache } from "react";
 
-import { and, asc, desc, eq, inArray } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, isNull } from "drizzle-orm";
 
 import {
   categories,
@@ -76,7 +76,9 @@ const readFeaturedProductRows = cache(async (storeId: string) => {
   const ids = await db
     .select({ id: products.id })
     .from(products)
-    .where(and(eq(products.storeId, storeId), eq(products.status, "active")))
+    .where(
+      and(eq(products.storeId, storeId), eq(products.status, "active"), isNull(products.extra)),
+    )
     .orderBy(asc(products.displayOrder), desc(products.createdAt))
     .limit(FEATURED_PRODUCTS_LIMIT);
   if (ids.length === 0) return [];
@@ -204,7 +206,9 @@ export const loadCategoryTiles = async (storeId: string): Promise<CategoryTile[]
       })
       .from(products)
       .leftJoin(productCategories, eq(productCategories.productId, products.id))
-      .where(and(eq(products.storeId, storeId), eq(products.status, "active")))
+      .where(
+        and(eq(products.storeId, storeId), eq(products.status, "active"), isNull(products.extra)),
+      )
       .orderBy(asc(products.displayOrder), desc(products.createdAt)),
   ]);
 

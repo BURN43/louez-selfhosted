@@ -227,12 +227,9 @@ export const CheckoutOrderSummary = ({
         {orderedLines.map(({ item, parentName }) => {
           const priceResult = calculateCartItemPrice(item, globalStartDate, globalEndDate);
           const showItemDiscount = isDiscountVisible(getEffectiveDiscountPercent(priceResult));
-          const billingDetail = getStorefrontBillingDetail(
-            item,
-            priceResult,
-            globalStartDate,
-            globalEndDate,
-          );
+          const billingDetail = item.extra
+            ? null
+            : getStorefrontBillingDetail(item, priceResult, globalStartDate, globalEndDate);
           const resolution = lineResolutions[item.lineId];
           const attributes = item.resolvedAttributes ?? item.selectedAttributes;
 
@@ -241,13 +238,15 @@ export const CheckoutOrderSummary = ({
               key={item.lineId}
               className={cn("flex flex-wrap gap-x-l gap-y-m", parentName && "ml-xl edge-l-s pl-l")}
             >
-              <ProductImage
-                src={item.productImage}
-                alt={item.productName}
-                sizes="56px"
-                inset={false}
-                containerClassName="aspect-square size-14 shrink-0 rounded-none"
-              />
+              {item.extra ? null : (
+                <ProductImage
+                  src={item.productImage}
+                  alt={item.productName}
+                  sizes="56px"
+                  inset={false}
+                  containerClassName="aspect-square size-14 shrink-0 rounded-none"
+                />
+              )}
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-xs">
                   <p className="truncate text-body-m font-medium">{item.productName}</p>

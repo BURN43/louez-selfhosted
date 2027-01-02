@@ -84,33 +84,42 @@ export const CartLineItem = ({
       data-slot="cart-line-item"
       data-line-id={item.lineId}
     >
-      <StorefrontLink
-        href={productHref}
-        onClick={onNavigate}
-        className="shrink-0 self-start corner-m focus-visible:outline-ring focus-visible:outline-2 focus-visible:outline-offset-2"
-      >
-        <ProductImage
-          src={item.productImage}
-          alt={item.productName}
-          sizes="104px"
-          inset={false}
-          containerClassName={cn(
-            "aspect-square shrink-0 rounded-none",
-            isRequiredLine ? "size-14" : "size-26",
-          )}
-        />
-      </StorefrontLink>
+      {/* An extra has no page of its own, nor a photo. */}
+      {item.extra ? null : (
+        <StorefrontLink
+          href={productHref}
+          onClick={onNavigate}
+          className="shrink-0 self-start corner-m focus-visible:outline-ring focus-visible:outline-2 focus-visible:outline-offset-2"
+        >
+          <ProductImage
+            src={item.productImage}
+            alt={item.productName}
+            sizes="104px"
+            inset={false}
+            containerClassName={cn(
+              "aspect-square shrink-0 rounded-none",
+              isRequiredLine ? "size-14" : "size-26",
+            )}
+          />
+        </StorefrontLink>
+      )}
 
       <div className="flex min-w-0 flex-1 flex-col gap-m">
         <div className="flex items-start justify-between gap-l">
           <div className="min-w-0">
-            <StorefrontLink
-              href={productHref}
-              onClick={onNavigate}
-              className="relative block text-body-l font-heavy underline-offset-4 hyphens-auto [overflow-wrap:anywhere] before:absolute before:inset-x-0 before:-inset-y-2.5 hover:underline"
-            >
-              {item.productName}
-            </StorefrontLink>
+            {item.extra ? (
+              <p className="text-body-l font-heavy hyphens-auto [overflow-wrap:anywhere]">
+                {item.productName}
+              </p>
+            ) : (
+              <StorefrontLink
+                href={productHref}
+                onClick={onNavigate}
+                className="relative block text-body-l font-heavy underline-offset-4 hyphens-auto [overflow-wrap:anywhere] before:absolute before:inset-x-0 before:-inset-y-2.5 hover:underline"
+              >
+                {item.productName}
+              </StorefrontLink>
+            )}
             {attributes ? (
               <p className="truncate text-body-s text-muted-foreground">{attributes}</p>
             ) : null}
@@ -122,7 +131,9 @@ export const CartLineItem = ({
             {amountDetail ? (
               <p className="text-body-s text-muted-foreground">{amountDetail}</p>
             ) : null}
-            <ProductDeliveryBadge deliveryMode={item.deliveryMode} className="mt-xs" />
+            {item.extra ? null : (
+              <ProductDeliveryBadge deliveryMode={item.deliveryMode} className="mt-xs" />
+            )}
           </div>
           {!isRequiredLine ? (
             <Button
@@ -139,14 +150,19 @@ export const CartLineItem = ({
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-m">
-          <InputQuantity
-            value={item.quantity}
-            onChange={(quantity) => onQuantityChange(item.lineId, quantity)}
-            min={minimumQuantity}
-            max={stepperMax}
-            ariaLabel={t("quantityOf", { name: item.productName })}
-            touch
-          />
+          {/* Its rules give an extra's quantity. */}
+          {item.extra ? (
+            <span />
+          ) : (
+            <InputQuantity
+              value={item.quantity}
+              onChange={(quantity) => onQuantityChange(item.lineId, quantity)}
+              min={minimumQuantity}
+              max={stepperMax}
+              ariaLabel={t("quantityOf", { name: item.productName })}
+              touch
+            />
+          )}
           <Price
             amount={subtotal}
             size="sm"
@@ -156,9 +172,11 @@ export const CartLineItem = ({
           />
         </div>
 
-        <BillingDetail
-          detail={getStorefrontBillingDetail(item, priceResult, globalStartDate, globalEndDate)}
-        />
+        {item.extra ? null : (
+          <BillingDetail
+            detail={getStorefrontBillingDetail(item, priceResult, globalStartDate, globalEndDate)}
+          />
+        )}
         <SeasonalPriceBreakdown segments={seasonalSegments} seasons={item.seasonalPricings} />
 
         {item.unavailableReason ? (

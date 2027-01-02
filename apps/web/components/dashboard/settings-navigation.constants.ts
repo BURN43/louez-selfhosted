@@ -246,6 +246,16 @@ export const SETTINGS_NAVIGATION_ITEMS: SettingsNavigationItem[] = [
     navigation: true,
   },
   {
+    id: "extras",
+    href: "/dashboard/settings/extras",
+    icon: PricingIcon,
+    labelPath: "dashboard.settings.extras.title",
+    descriptionPath: "dashboard.settings.extras.description",
+    searchPaths: ["dashboard.settings.extras"],
+    group: "rental",
+    navigation: true,
+  },
+  {
     id: "promo-codes",
     href: "/dashboard/settings/promo-codes",
     icon: TagIcon,

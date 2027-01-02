@@ -2,6 +2,7 @@
 
 import { type ReactNode, useMemo, useRef, useState } from "react";
 
+import { useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 
@@ -9,6 +10,7 @@ import type { CancellationPolicy } from "@louez/types";
 import { toastManager } from "@louez/ui";
 
 import type { RentalPeriodValue } from "@/components/storefront/date-picker/core/types";
+import { ExtrasPicker } from "@/components/storefront/extras/extras-picker";
 import { useQuickAdd } from "@/components/storefront/product/quick-add-provider";
 import { useProductAvailability } from "@/components/storefront/product/use-product-availability";
 import {
@@ -21,8 +23,10 @@ import {
   shouldOfferExtrasModal,
 } from "@/components/storefront/product/util.complementary-accessories";
 
+import { extrasQueries } from "@/lib/queries/extras.queries";
 import type { ProductPageBooking, ProductPageProduct } from "@/lib/storefront/product-page.loader";
 import type { AccessoryLink, StorefrontCatalogProduct } from "@/lib/storefront/storefront.types";
+import { isSameChoice, toExtraLineInput, toExtraProduct } from "@/lib/storefront/util.extras";
 import { buildQuoteRequestHref } from "@/lib/storefront/util.quote-request";
 import {
   findBlockingRequiredAccessories,
@@ -162,6 +166,30 @@ export const BookingPanel = ({
     [activeExtraIds, offerableOptionalExtras],
   );
 
+  // The store's extras (insurance, kilometres). One the cart holds already, or
+  // whose group it chose from, is changed there and not offered twice.
+  const [chosenExtraIds, setChosenExtraIds] = useState<readonly string[]>([]);
+  const { data: storeExtras } = useQuery(
+    extrasQueries.forCart([{ productId: product.id, quantity: 1 }]),
+  );
+  const offeredExtras = useMemo(
+    () =>
+      (storeExtras ?? [])
+        .filter(
+          (extra) =>
+            !cartItems.some(
+              (item) =>
+                item.extra && (item.productId === extra.id || isSameChoice(item.extra, extra)),
+            ),
+        )
+        .map((extra) => ({ ...extra, quantity: extra.chargePer === "item" ? quantity : 1 })),
+    [cartItems, quantity, storeExtras],
+  );
+  const chosenExtras = useMemo(
+    () => offeredExtras.filter((extra) => chosenExtraIds.includes(extra.id)),
+    [chosenExtraIds, offeredExtras],
+  );
+
   // Required accessories and selected optional extras ride along at their own
   // price, so the panel's total reflects everything the cart will hold.
   const pricedExtras = useMemo(
@@ -174,8 +202,12 @@ export const BookingPanel = ({
         accessory,
         quantity: 1,
       })),
+      ...chosenExtras.map((extra) => ({
+        accessory: toExtraProduct(extra),
+        quantity: extra.quantity,
+      })),
     ],
-    [quantity, requiredAccessories, selectedOptionalExtras],
+    [chosenExtras, quantity, requiredAccessories, selectedOptionalExtras],
   );
   const price = useBookingPrice({ product, period, quantity, extras: pricedExtras });
   const addToCart = useAddToCart({
@@ -249,9 +281,11 @@ export const BookingPanel = ({
       maxQuantity: capacity.maxQuantity,
       selectedAttributes,
       extraIds: activeExtraIds,
+      extraLines: chosenExtras.map(toExtraLineInput),
       openDrawer: !offerModal,
     });
     clearExtras();
+    setChosenExtraIds([]);
 
     if (offerModal) {
       const catalogProduct: StorefrontCatalogProduct = {
@@ -315,6 +349,24 @@ export const BookingPanel = ({
       selectionHint={selectionHint}
       accessories={requiredAccessories}
       selectedOptionalExtras={selectedOptionalExtras}
+      extrasPicker={
+        <ExtrasPicker
+          extras={offeredExtras}
+          selectedIds={new Set(chosenExtraIds)}
+          period={period}
+          onSelect={(chosen) =>
+            setChosenExtraIds([
+              ...chosenExtras
+                .filter((extra) => extra.id !== chosen.id && !isSameChoice(extra, chosen))
+                .map((extra) => extra.id),
+              chosen.id,
+            ])
+          }
+          onRemove={(removed) =>
+            setChosenExtraIds(chosenExtraIds.filter((id) => id !== removed.id))
+          }
+        />
+      }
       price={price}
       isFirstCheck={isFirstCheck}
       ctaLabel={ctaLabel}

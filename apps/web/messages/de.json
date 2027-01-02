@@ -4406,6 +4406,17 @@
         "paid": "bezahlt",
         "nothingToday": "Heute steht nichts an.",
         "nothingAhead": "Ab heute steht nichts an."
+      },
+      "extraKm": {
+        "title": "Mehrkilometer",
+        "terms": "Paket: {km} km enthalten, danach {price} je km.",
+        "start": "Stand bei Abholung",
+        "end": "Stand bei Rückgabe",
+        "result": "{driven} km gefahren, {extra} km zu viel: {amount}",
+        "none": "{driven} km gefahren, alles enthalten.",
+        "add": "Als Position hinzufügen",
+        "lineName": "Mehrkilometer: {extra} km × {price}",
+        "lineDescription": "Stand {start} bis {end}, {km} km enthalten"
       }
     },
     "customers": {
@@ -8484,6 +8495,57 @@
         "daysLabel": "Tage bis zur Rückgabe einer Kaution",
         "daysHelp": "Kalendertage, nachdem die Miete als zurückgegeben markiert wurde, von 1 bis {max}. Eine nie eingezogene Kartenreservierung zählt nicht: Sie wird freigegeben, nicht zurückgegeben.",
         "offHelp": "Standardmäßig aus. Ausschalten blendet die Nachverfolgung und ihre Hinweise aus; keine Zahlung und kein Verlauf wird gelöscht."
+      },
+      "extras": {
+        "title": "Extras",
+        "description": "Was Kunden zur Miete dazubuchen können: Kilometerpakete, Versicherung, zweiter Fahrer, Spanngurte.",
+        "add": "Extra anlegen",
+        "editTitle": "Extra bearbeiten",
+        "empty": "Noch keine Extras",
+        "emptyDescription": "Starten Sie mit einer Vorlage. Alle Preise legen Sie selbst fest.",
+        "saved": "Extra gespeichert",
+        "deleted": "Extra gelöscht",
+        "deleteTitle": "Dieses Extra löschen?",
+        "deleteDescription": "Es wird nicht mehr angeboten. Bestehende Buchungen behalten es.",
+        "inactive": "Aus",
+        "activeLabel": "Im Shop anbieten",
+        "name": "Name",
+        "nameRequired": "Bitte einen Namen eingeben",
+        "descriptionLabel": "Kurzbeschreibung",
+        "descriptionHint": "Das sehen Ihre Kunden. Beschreiben Sie nur, was Sie wirklich anbieten.",
+        "driverHint": "An der Kasse wird der Name des Fahrers abgefragt, sonst nichts.",
+        "driverFieldLabel": "Name des zusätzlichen Fahrers",
+        "includedKm": "Enthaltene Kilometer",
+        "includedKmHint": "Für die gesamte Miete, nicht pro Tag.",
+        "includedKmRequired": "Bitte die enthaltenen Kilometer eingeben",
+        "unlimited": "Unbegrenzte Kilometer",
+        "kmIncluded": "{km} km enthalten",
+        "extraKmPrice": "Preis je Mehrkilometer",
+        "extraKmPriceHint": "Das sehen Ihre Kunden. Leer lassen, wenn Sie nichts berechnen.",
+        "perExtraKm": "{price} je Mehrkilometer",
+        "price": "Preis",
+        "priceRequired": "Bitte einen Preis eingeben. 0 heißt kostenlos.",
+        "priceKind": "Preisart",
+        "perDay": "pro Tag",
+        "once": "einmalig",
+        "chargePer": "Berechnung",
+        "perBooking": "einmal pro Buchung",
+        "perItem": "pro Gerät",
+        "appliesTo": "Angeboten für",
+        "allDevices": "Alle Geräte",
+        "someDevices": "Bestimmte Geräte",
+        "targetsRequired": "Bitte mindestens ein Gerät oder eine Kategorie wählen",
+        "choiceGroup": "Auswahlgruppe",
+        "choiceGroupHint": "Aus derselben Gruppe können Kunden nur ein Extra wählen. Leer lassen, wenn es für sich steht.",
+        "inGroup": "Gruppe: {group}",
+        "mileageGroup": "Kilometer",
+        "templates": {
+          "mileage": "Kilometerpaket",
+          "insurance": "Versicherung / Haftungsreduzierung",
+          "driver": "Zusätzlicher Fahrer",
+          "straps": "Spanngurte",
+          "blank": "Eigenes Extra"
+        }
       }
     },
     "commandPalette": {
@@ -8679,7 +8741,8 @@
       "analyticsAi": "KI-Besuche",
       "visibilityPartners": "Partner",
       "menu": "Menü",
-      "productsUnits": "Geräte und Etiketten"
+      "productsUnits": "Geräte und Etiketten",
+      "settingsExtras": "Extras"
     },
     "notificationsCenter": {
       "title": "Benachrichtigungen",
@@ -11293,6 +11356,16 @@
       "freeAnytime": "Jederzeit kostenlos stornierbar",
       "freeUntilHours": "Kostenlose Stornierung bis {count} Std. vorher",
       "freeUntilDays": "Kostenlose Stornierung bis {count} Tage vorher"
+    },
+    "extras": {
+      "title": "Extras dazubuchen",
+      "none": "Keine Auswahl",
+      "perDay": "{price} pro Tag",
+      "perItem": "pro Gerät",
+      "perItemCount": "pro Gerät, {count} Geräte",
+      "unlimitedKm": "Unbegrenzte Kilometer",
+      "includedKm": "{km} km enthalten",
+      "extraKm": "{price} je Mehrkilometer"
     }
   },
   "onboarding": {
@@ -12155,7 +12228,8 @@
     "documentNotFound": "Dokument nicht gefunden.",
     "identityCheckDisabled": "Die Ausweisprüfung ist ausgeschaltet. Sie lässt sich in den Buchungseinstellungen einschalten.",
     "identityCheckNotConfirmed": "Das geht nur bei einer bestätigten Buchung vor der Übergabe.",
-    "unitHuExpired": "Die HU eines zugewiesenen Geräts ist abgelaufen."
+    "unitHuExpired": "Die HU eines zugewiesenen Geräts ist abgelaufen.",
+    "extraNotAvailable": "„{name}“ passt nicht mehr zu dieser Buchung. Bitte prüfen Sie Ihre Extras."
   },
   "welcome": {
     "hello": "Willkommen bei Louez, {name}",

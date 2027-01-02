@@ -31,6 +31,7 @@ const storedCartLineSchema = z.object({
   selectedAttributes: z.record(z.string(), z.string()).optional(),
   parentLineId: z.string().min(1).optional(),
   requiredQuantity: z.number().int().min(1).optional(),
+  extra: z.object({ choiceGroup: z.string().nullable() }).optional(),
 });
 
 /**
@@ -117,6 +118,7 @@ export const toCartLineIntent = (line: StoredCartLine): CartLineIntent => ({
   selectedAttributes: line.selectedAttributes,
   parentLineId: line.parentLineId,
   requiredQuantity: line.requiredQuantity,
+  extra: line.extra,
 });
 
 export const toStoredCartLine = (line: CartLineIntent): StoredCartLine => ({
@@ -133,6 +135,7 @@ export const toStoredCartLine = (line: CartLineIntent): StoredCartLine => ({
   selectedAttributes: line.selectedAttributes,
   parentLineId: line.parentLineId,
   requiredQuantity: line.requiredQuantity,
+  extra: line.extra,
 });
 
 export interface RestoredCart {

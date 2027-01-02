@@ -34,6 +34,8 @@
     "./services/contract-terms": "./src/services/contract-terms.ts",
     "./services/document-numbers": "./src/services/document-numbers.ts",
     "./services/customer-fields": "./src/services/customer-fields.ts",
+    "./services/extra-quantities": "./src/services/extra-quantities.ts",
+    "./services/extras": "./src/services/extras.ts",
     "./services/customer-fields-online": "./src/services/customer-fields-online.ts",
     "./services/customer-profile-fields": "./src/services/customer-profile-fields.ts",
     "./services/customer-reservation-status": "./src/services/customer-reservation-status.ts",

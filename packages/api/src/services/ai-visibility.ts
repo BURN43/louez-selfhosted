@@ -10,7 +10,7 @@ import {
 } from "@louez/db";
 import type { BusinessHours } from "@louez/types";
 import { stripHtml } from "@louez/utils";
-import { and, eq, gte, inArray, isNotNull, lte, sql } from "drizzle-orm";
+import { and, eq, gte, inArray, isNotNull, isNull, lte, sql } from "drizzle-orm";
 
 import {
   AI_READINESS_ITEM_KEYS,
@@ -132,7 +132,9 @@ export async function getAiVisibility(
         complete: sql<number>`COALESCE(SUM(CASE WHEN COALESCE(JSON_LENGTH(${products.images}), 0) > 0 AND ${products.price} > 0 THEN 1 ELSE 0 END), 0)`,
       })
       .from(products)
-      .where(and(eq(products.storeId, storeId), eq(products.status, "active"))),
+      .where(
+        and(eq(products.storeId, storeId), eq(products.status, "active"), isNull(products.extra)),
+      ),
     db
       .select({
         assistant: pageViews.aiAssistant,

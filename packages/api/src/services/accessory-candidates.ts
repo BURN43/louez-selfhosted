@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, ne } from 'drizzle-orm';
+import { and, asc, desc, eq, isNull, ne } from 'drizzle-orm';
 
 import { db, products } from '@louez/db';
 
@@ -19,7 +19,7 @@ export async function getAccessoryCandidates({
 }: AccessoryCandidatesParams) {
   const conditions = [
     eq(products.storeId, storeId),
-    eq(products.status, 'active'),
+    eq(products.status, 'active'), isNull(products.extra),
   ];
   if (excludeProductId) {
     conditions.push(ne(products.id, excludeProductId));

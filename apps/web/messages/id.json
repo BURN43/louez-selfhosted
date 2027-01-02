@@ -4406,6 +4406,17 @@
         "paid": "lunas",
         "nothingToday": "Tidak ada untuk hari ini.",
         "nothingAhead": "Tidak ada mulai hari ini."
+      },
+      "extraKm": {
+        "title": "Kilometer tambahan",
+        "terms": "Paket: termasuk {km} km, lalu {price} per km.",
+        "start": "Angka saat pengambilan",
+        "end": "Angka saat pengembalian",
+        "result": "Menempuh {driven} km, lebih {extra} km: {amount}",
+        "none": "Menempuh {driven} km, semua termasuk.",
+        "add": "Tambahkan sebagai baris",
+        "lineName": "Kilometer tambahan: {extra} km × {price}",
+        "lineDescription": "Angka {start} sampai {end}, termasuk {km} km"
       }
     },
     "customers": {
@@ -8484,6 +8495,57 @@
         "daysLabel": "Hari untuk mengembalikan deposit",
         "daysHelp": "Hari kalender setelah sewa ditandai dikembalikan, dari 1 hingga {max}. Penahanan di kartu yang tidak pernah ditagih tidak dihitung: penahanan itu dilepas, bukan dikembalikan.",
         "offHelp": "Nonaktif secara default. Menonaktifkannya menyembunyikan pemantauan dan pengingatnya; tidak ada pembayaran atau riwayat yang dihapus."
+      },
+      "extras": {
+        "title": "Tambahan",
+        "description": "Yang dapat ditambahkan pelanggan ke sewa: paket kilometer, asuransi, pengemudi kedua, tali pengikat.",
+        "add": "Tambah item tambahan",
+        "editTitle": "Edit item tambahan",
+        "empty": "Belum ada item tambahan",
+        "emptyDescription": "Mulai dari templat. Semua harga Anda tentukan sendiri.",
+        "saved": "Item tambahan disimpan",
+        "deleted": "Item tambahan dihapus",
+        "deleteTitle": "Hapus item tambahan ini?",
+        "deleteDescription": "Tidak lagi ditawarkan. Reservasi yang ada tetap menyimpannya.",
+        "inactive": "Nonaktif",
+        "activeLabel": "Tawarkan di toko",
+        "name": "Nama",
+        "nameRequired": "Masukkan nama",
+        "descriptionLabel": "Deskripsi singkat",
+        "descriptionHint": "Dilihat pelanggan. Jelaskan hanya yang benar-benar Anda tawarkan.",
+        "driverHint": "Saat checkout, pelanggan mengisi nama pengemudi, tidak ada yang lain.",
+        "driverFieldLabel": "Nama pengemudi tambahan",
+        "includedKm": "Kilometer termasuk",
+        "includedKmHint": "Untuk seluruh masa sewa, bukan per hari.",
+        "includedKmRequired": "Masukkan kilometer yang termasuk",
+        "unlimited": "Kilometer tanpa batas",
+        "kmIncluded": "Termasuk {km} km",
+        "extraKmPrice": "Harga per kilometer tambahan",
+        "extraKmPriceHint": "Dilihat pelanggan. Kosongkan jika tidak ada biaya.",
+        "perExtraKm": "{price} per km tambahan",
+        "price": "Harga",
+        "priceRequired": "Masukkan harga. 0 berarti gratis.",
+        "priceKind": "Jenis harga",
+        "perDay": "per hari",
+        "once": "sekali",
+        "chargePer": "Perhitungan",
+        "perBooking": "sekali per reservasi",
+        "perItem": "per barang",
+        "appliesTo": "Ditawarkan untuk",
+        "allDevices": "Semua produk",
+        "someDevices": "Produk tertentu",
+        "targetsRequired": "Pilih minimal satu produk atau kategori",
+        "choiceGroup": "Grup pilihan",
+        "choiceGroupHint": "Dari grup yang sama hanya satu yang dapat dipilih. Kosongkan jika berdiri sendiri.",
+        "inGroup": "Grup: {group}",
+        "mileageGroup": "Kilometer",
+        "templates": {
+          "mileage": "Paket kilometer",
+          "insurance": "Asuransi / pengurangan tanggung jawab",
+          "driver": "Pengemudi tambahan",
+          "straps": "Tali pengikat",
+          "blank": "Tambahan sendiri"
+        }
       }
     },
     "commandPalette": {
@@ -8679,7 +8741,8 @@
       "analyticsAi": "Kunjungan dari AI",
       "visibilityPartners": "Mitra",
       "menu": "Menu",
-      "productsUnits": "Unit dan label"
+      "productsUnits": "Unit dan label",
+      "settingsExtras": "Tambahan"
     },
     "notificationsCenter": {
       "title": "Pemberitahuan",
@@ -11293,6 +11356,16 @@
       "freeAnytime": "Pembatalan gratis kapan saja",
       "freeUntilHours": "Pembatalan gratis hingga {count} jam sebelumnya",
       "freeUntilDays": "Pembatalan gratis hingga {count} hari sebelumnya"
+    },
+    "extras": {
+      "title": "Tambahkan ekstra",
+      "none": "Tidak ada",
+      "perDay": "{price} per hari",
+      "perItem": "per barang",
+      "perItemCount": "per barang, {count} barang",
+      "unlimitedKm": "Kilometer tanpa batas",
+      "includedKm": "Termasuk {km} km",
+      "extraKm": "{price} per km tambahan"
     }
   },
   "onboarding": {
@@ -12155,7 +12228,8 @@
     "documentNotFound": "Dokumen tidak ditemukan.",
     "identityCheckDisabled": "Toko ini tidak memeriksa identitas. Aktifkan di pengaturan reservasi.",
     "identityCheckNotConfirmed": "Hanya untuk reservasi terkonfirmasi sebelum serah terima.",
-    "unitHuExpired": "Uji kelaikan (HU) unit yang ditetapkan sudah kedaluwarsa."
+    "unitHuExpired": "Uji kelaikan (HU) unit yang ditetapkan sudah kedaluwarsa.",
+    "extraNotAvailable": "“{name}” tidak lagi sesuai dengan reservasi ini. Periksa item tambahan Anda."
   },
   "welcome": {
     "hello": "Selamat datang di Louez, {name}",

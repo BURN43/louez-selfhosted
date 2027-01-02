@@ -1,5 +1,5 @@
 import { tool } from 'ai'
-import { and, eq, inArray, like, sql } from 'drizzle-orm'
+import { and, eq, inArray, isNull, like, sql } from 'drizzle-orm'
 import { z } from 'zod'
 
 import {
@@ -63,7 +63,7 @@ export function createAdvisorTools(ctx: AdvisorChatContext) {
       execute: async ({ search, categoryId }) => {
         const conditions = [
           eq(products.storeId, ctx.storeId),
-          eq(products.status, 'active'),
+          eq(products.status, 'active'), isNull(products.extra),
         ]
         if (categoryId) conditions.push(eq(products.categoryId, categoryId))
         if (search) conditions.push(like(products.name, `%${search}%`))
@@ -116,7 +116,7 @@ export function createAdvisorTools(ctx: AdvisorChatContext) {
             and(
               eq(products.storeId, ctx.storeId),
               eq(products.id, productId),
-              eq(products.status, 'active'),
+              eq(products.status, 'active'), isNull(products.extra),
             ),
           )
           .limit(1)
@@ -238,7 +238,7 @@ export function createAdvisorTools(ctx: AdvisorChatContext) {
           .where(
             and(
               eq(products.storeId, ctx.storeId),
-              eq(products.status, 'active'),
+              eq(products.status, 'active'), isNull(products.extra),
               inArray(products.id, productIds),
             ),
           )

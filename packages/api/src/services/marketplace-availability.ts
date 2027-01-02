@@ -1,4 +1,4 @@
-import { and, eq, inArray } from "drizzle-orm";
+import { and, eq, inArray, isNull } from "drizzle-orm";
 
 import {
   buildReservationAvailabilityPredicate,
@@ -194,6 +194,7 @@ async function loadCalendarProduct(params: {
       eq(products.id, params.input.productId),
       eq(products.storeId, params.store.id),
       eq(products.status, "active"),
+      isNull(products.extra),
     ),
     columns: {
       id: true,

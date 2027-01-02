@@ -4406,6 +4406,17 @@
         "paid": "已付",
         "nothingToday": "今天没有安排。",
         "nothingAhead": "今天起没有安排。"
+      },
+      "extraKm": {
+        "title": "超出里程",
+        "terms": "套餐：含 {km} 公里，之后每公里 {price}。",
+        "start": "取车时读数",
+        "end": "还车时读数",
+        "result": "行驶 {driven} 公里，超出 {extra} 公里：{amount}",
+        "none": "行驶 {driven} 公里，全部包含。",
+        "add": "添加为明细",
+        "lineName": "超出里程：{extra} 公里 × {price}",
+        "lineDescription": "读数 {start} 至 {end}，含 {km} 公里"
       }
     },
     "customers": {
@@ -8484,6 +8495,57 @@
         "daysLabel": "退还押金的天数",
         "daysHelp": "租赁标记为已归还后的自然日天数，1 至 {max} 天。从未扣款的银行卡预授权不计入：它会被释放，而不是退还。",
         "offHelp": "默认关闭。关闭后将隐藏跟进及其提醒，不会删除任何付款或历史记录。"
+      },
+      "extras": {
+        "title": "附加项目",
+        "description": "客户可以为租赁添加的内容：里程套餐、保险、第二驾驶员、捆绑带。",
+        "add": "添加附加项目",
+        "editTitle": "编辑附加项目",
+        "empty": "还没有附加项目",
+        "emptyDescription": "从模板开始。所有价格由您自行设定。",
+        "saved": "附加项目已保存",
+        "deleted": "附加项目已删除",
+        "deleteTitle": "删除此附加项目？",
+        "deleteDescription": "将不再提供。现有预订会保留它。",
+        "inactive": "已关闭",
+        "activeLabel": "在商店中提供",
+        "name": "名称",
+        "nameRequired": "请输入名称",
+        "descriptionLabel": "简短说明",
+        "descriptionHint": "客户可以看到。只描述您真正提供的内容。",
+        "driverHint": "结账时客户只需填写驾驶员姓名。",
+        "driverFieldLabel": "额外驾驶员姓名",
+        "includedKm": "包含里程",
+        "includedKmHint": "指整个租期，而不是每天。",
+        "includedKmRequired": "请输入包含的里程",
+        "unlimited": "不限里程",
+        "kmIncluded": "含 {km} 公里",
+        "extraKmPrice": "超出每公里价格",
+        "extraKmPriceHint": "客户可以看到。不收费请留空。",
+        "perExtraKm": "超出每公里 {price}",
+        "price": "价格",
+        "priceRequired": "请输入价格。0 表示免费。",
+        "priceKind": "价格类型",
+        "perDay": "每天",
+        "once": "一次性",
+        "chargePer": "计算方式",
+        "perBooking": "每次预订一次",
+        "perItem": "每件",
+        "appliesTo": "适用于",
+        "allDevices": "所有产品",
+        "someDevices": "指定产品",
+        "targetsRequired": "请至少选择一个产品或类别",
+        "choiceGroup": "选择组",
+        "choiceGroupHint": "同一组中客户只能选择一项。如果独立，请留空。",
+        "inGroup": "组：{group}",
+        "mileageGroup": "里程",
+        "templates": {
+          "mileage": "里程套餐",
+          "insurance": "保险 / 责任减免",
+          "driver": "额外驾驶员",
+          "straps": "捆绑带",
+          "blank": "自定义项目"
+        }
       }
     },
     "commandPalette": {
@@ -8679,7 +8741,8 @@
       "analyticsAi": "AI 访问",
       "visibilityPartners": "合作伙伴",
       "menu": "菜单",
-      "productsUnits": "设备和标签"
+      "productsUnits": "设备和标签",
+      "settingsExtras": "附加项目"
     },
     "notificationsCenter": {
       "title": "通知",
@@ -11293,6 +11356,16 @@
       "freeAnytime": "随时免费取消",
       "freeUntilHours": "最晚可在租期开始前 {count} 小时免费取消",
       "freeUntilDays": "最晚可在租期开始前 {count} 天免费取消"
+    },
+    "extras": {
+      "title": "添加附加项目",
+      "none": "不选择",
+      "perDay": "每天 {price}",
+      "perItem": "每件",
+      "perItemCount": "每件，共 {count} 件",
+      "unlimitedKm": "不限里程",
+      "includedKm": "含 {km} 公里",
+      "extraKm": "超出每公里 {price}"
     }
   },
   "onboarding": {
@@ -12155,7 +12228,8 @@
     "documentNotFound": "未找到文件。",
     "identityCheckDisabled": "本店未启用证件查验。请在预订设置中开启。",
     "identityCheckNotConfirmed": "仅适用于交付前的已确认预订。",
-    "unitHuExpired": "已分配设备的车辆年检 (HU) 已过期。"
+    "unitHuExpired": "已分配设备的车辆年检 (HU) 已过期。",
+    "extraNotAvailable": "“{name}”不再适用于此预订。请检查您的附加项目。"
   },
   "welcome": {
     "hello": "欢迎来到 Louez，{name}",

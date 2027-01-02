@@ -137,6 +137,7 @@ const ORPC = {
   categories: `${ROUTERS}/categories.ts`,
   customerFields: `${ROUTERS}/customer-fields.ts`,
   customers: `${ROUTERS}/customers.ts`,
+  extras: `${ROUTERS}/extras.ts`,
   handoffs: `${ROUTERS}/handoffs.ts`,
   inbox: `${ROUTERS}/inbox.ts`,
   integrations: `${ROUTERS}/integrations.ts`,
@@ -186,6 +187,7 @@ const AI_CONTENT_REPORT = "A person reports what an AI showed them in the dashbo
 const PASSWORD = "Password and passkeys stay with Better Auth, in the browser";
 const TEST_RESERVATION = "Dashboard onboarding, human session only";
 const VISIBILITY_GUIDE = "Dashboard guide, human session only";
+const EXTRAS = "Extras are set up in the dashboard, by a signed-in person";
 const PARTNER_LINKS =
   "Partner links: dashboard session only; writes need manage_settings, like promo codes";
 
@@ -1145,6 +1147,22 @@ export const capabilities = [
     kind: "write",
     plan: { lot: "0c" },
     migrated: true,
+  },
+
+  // --- Extras: products offered next to others, dashboard session only ------
+  {
+    id: "products.listExtras",
+    sources: [procedure("extras", "list")],
+    kind: "read",
+    plan: { exclude: EXTRAS },
+    actors: ["session"],
+  },
+  {
+    id: "products.saveExtra",
+    sources: [procedure("extras", "save")],
+    kind: "write",
+    plan: { exclude: EXTRAS },
+    actors: ["session"],
   },
 
   // --- Customers (4) ------------------------------------------------------

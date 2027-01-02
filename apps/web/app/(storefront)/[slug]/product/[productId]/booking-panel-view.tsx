@@ -58,6 +58,8 @@ export interface BookingPanelViewProps {
   accessories: AccessoryLink[];
   /** Optional accessories selected in the complementary section below. */
   selectedOptionalExtras?: AccessoryLink[];
+  /** The store's extras, right above the price they change. */
+  extrasPicker?: ReactNode;
   price: BookingPrice;
   isFirstCheck?: boolean;
   ctaLabel: string;
@@ -94,6 +96,7 @@ export const BookingPanelView = ({
   selectionHint,
   accessories,
   selectedOptionalExtras = [],
+  extrasPicker,
   price,
   isFirstCheck,
   ctaLabel,
@@ -239,6 +242,8 @@ export const BookingPanelView = ({
             </a>
           </div>
         ) : null}
+
+        {extrasPicker}
 
         <PriceSummary
           price={price}

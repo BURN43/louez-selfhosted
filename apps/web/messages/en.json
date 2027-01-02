@@ -4406,6 +4406,17 @@
         "paid": "paid",
         "nothingToday": "Nothing today.",
         "nothingAhead": "Nothing from today on."
+      },
+      "extraKm": {
+        "title": "Extra kilometres",
+        "terms": "Package: {km} km included, then {price} per km.",
+        "start": "Reading at pickup",
+        "end": "Reading at return",
+        "result": "{driven} km driven, {extra} km extra: {amount}",
+        "none": "{driven} km driven, all included.",
+        "add": "Add as a line",
+        "lineName": "Extra kilometres: {extra} km × {price}",
+        "lineDescription": "Reading {start} to {end}, {km} km included"
       }
     },
     "customers": {
@@ -8484,6 +8495,57 @@
         "daysLabel": "Days to give a deposit back",
         "daysHelp": "Calendar days after the rental is marked returned, from 1 to {max}. A card hold that was never captured isn't counted: it's released, not returned.",
         "offHelp": "Off by default. Turning it off hides the follow-up and its alerts; no payment or history is deleted."
+      },
+      "extras": {
+        "title": "Extras",
+        "description": "What customers can add to a rental: kilometre packages, insurance, a second driver, straps.",
+        "add": "Add an extra",
+        "editTitle": "Edit extra",
+        "empty": "No extras yet",
+        "emptyDescription": "Start from a template. You set every price yourself.",
+        "saved": "Extra saved",
+        "deleted": "Extra deleted",
+        "deleteTitle": "Delete this extra?",
+        "deleteDescription": "It is no longer offered. Existing bookings keep it.",
+        "inactive": "Off",
+        "activeLabel": "Offered in the shop",
+        "name": "Name",
+        "nameRequired": "Enter a name",
+        "descriptionLabel": "Short description",
+        "descriptionHint": "Shown to customers. Describe only what you really offer.",
+        "driverHint": "At checkout, customers enter the driver's name. Nothing else is asked.",
+        "driverFieldLabel": "Name of the additional driver",
+        "includedKm": "Included kilometres",
+        "includedKmHint": "For the whole rental, not per day.",
+        "includedKmRequired": "Enter the included kilometres",
+        "unlimited": "Unlimited kilometres",
+        "kmIncluded": "{km} km included",
+        "extraKmPrice": "Price per extra kilometre",
+        "extraKmPriceHint": "Shown to customers. Leave empty if you charge none.",
+        "perExtraKm": "{price} per extra km",
+        "price": "Price",
+        "priceRequired": "Enter a price. 0 means free.",
+        "priceKind": "Price type",
+        "perDay": "per day",
+        "once": "one-off",
+        "chargePer": "Counted",
+        "perBooking": "once per booking",
+        "perItem": "per item",
+        "appliesTo": "Offered for",
+        "allDevices": "All products",
+        "someDevices": "Selected products",
+        "targetsRequired": "Choose at least one product or category",
+        "choiceGroup": "Choice group",
+        "choiceGroupHint": "Customers can choose only one extra of the same group. Leave empty if it stands alone.",
+        "inGroup": "Group: {group}",
+        "mileageGroup": "Kilometres",
+        "templates": {
+          "mileage": "Kilometre package",
+          "insurance": "Insurance / reduced liability",
+          "driver": "Additional driver",
+          "straps": "Lashing straps",
+          "blank": "Own extra"
+        }
       }
     },
     "commandPalette": {
@@ -8679,7 +8741,8 @@
       "analyticsAi": "AI visits",
       "visibilityPartners": "Partners",
       "menu": "Menu",
-      "productsUnits": "Units and labels"
+      "productsUnits": "Units and labels",
+      "settingsExtras": "Extras"
     },
     "notificationsCenter": {
       "title": "Notifications",
@@ -11293,6 +11356,16 @@
       "freeAnytime": "Free cancellation anytime",
       "freeUntilHours": "Free cancellation up to {count}h before",
       "freeUntilDays": "Free cancellation up to {count} days before"
+    },
+    "extras": {
+      "title": "Add extras",
+      "none": "None",
+      "perDay": "{price} per day",
+      "perItem": "per item",
+      "perItemCount": "per item, {count} items",
+      "unlimitedKm": "Unlimited kilometres",
+      "includedKm": "{km} km included",
+      "extraKm": "{price} per extra km"
     }
   },
   "onboarding": {
@@ -12155,7 +12228,8 @@
     "documentNotFound": "Document not found.",
     "identityCheckDisabled": "This store does not check identity documents. Turn it on in the reservation settings.",
     "identityCheckNotConfirmed": "Only a confirmed reservation, before pickup, can be marked.",
-    "unitHuExpired": "The roadworthiness test (HU) of an assigned unit has expired."
+    "unitHuExpired": "The roadworthiness test (HU) of an assigned unit has expired.",
+    "extraNotAvailable": "“{name}” does not fit this booking any more. Please check your extras."
   },
   "welcome": {
     "hello": "Welcome to Louez, {name}",

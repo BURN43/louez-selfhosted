@@ -1,4 +1,4 @@
-import { and, asc, eq, gt, gte, inArray, isNotNull, or, sql } from "drizzle-orm";
+import { and, asc, eq, gt, gte, inArray, isNotNull, isNull, or, sql } from "drizzle-orm";
 
 import {
   categories,
@@ -479,7 +479,9 @@ export async function listStoreSnapshots(params: CatalogListParams): Promise<{
       latitude: toNullableNumber(row.latitude),
       longitude: toNullableNumber(row.longitude),
       logoUrl: row.logoUrl === null ? null : toAbsoluteUrl(row.logoUrl, params.mediaBaseUrl),
-      heroImages: (row.theme?.heroImages ?? []).map((url) => toAbsoluteUrl(url, params.mediaBaseUrl)),
+      heroImages: (row.theme?.heroImages ?? []).map((url) =>
+        toAbsoluteUrl(url, params.mediaBaseUrl),
+      ),
       currency: row.settings?.currency ?? "EUR",
       timezone: row.settings?.timezone ?? "Europe/Paris",
       channel: {
@@ -603,6 +605,7 @@ export async function listProductSnapshots(params: CatalogListParams): Promise<{
     .where(
       and(
         eq(products.status, "active"),
+        isNull(products.extra),
         eq(stores.onboardingCompleted, true),
         excludeDemoStores(),
         // A store its owner hid from search engines serves reeent no product.

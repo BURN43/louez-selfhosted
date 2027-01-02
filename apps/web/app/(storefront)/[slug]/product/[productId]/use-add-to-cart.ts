@@ -25,6 +25,8 @@ export interface AddToCartSelection {
   selectedAttributes: Record<string, string>;
   /** Optional accessories the customer ticked. */
   extraIds: ReadonlySet<string>;
+  /** The store's extras chosen with it (`ExtrasPicker`). */
+  extraLines?: CartLineInput[];
   /** Override whether the cart drawer opens immediately after this add. */
   openDrawer?: boolean;
 }
@@ -70,6 +72,8 @@ export const useAddToCart = ({ product, accessories, openDrawer = true }: UseAdd
           );
         }
       }
+
+      lines.push(...(selection.extraLines ?? []));
 
       const startDate = selection.period.start.toISOString();
       const endDate = selection.period.end.toISOString();

@@ -93,7 +93,13 @@ export async function evaluateMarketplaceChecklist(
       price: products.price,
     })
     .from(products)
-    .where(and(eq(products.storeId, params.storeId), eq(products.status, "active")));
+    .where(
+      and(
+        eq(products.storeId, params.storeId),
+        eq(products.status, "active"),
+        isNull(products.extra),
+      ),
+    );
   const latitude = store.latitude === null ? Number.NaN : Number(store.latitude);
   const longitude = store.longitude === null ? Number.NaN : Number(store.longitude);
   const addressAndGeolocation =

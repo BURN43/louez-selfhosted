@@ -4360,6 +4360,17 @@
         "paid": "betaald",
         "nothingToday": "Vandaag niets.",
         "nothingAhead": "Vanaf vandaag niets."
+      },
+      "extraKm": {
+        "title": "Extra kilometers",
+        "terms": "Pakket: {km} km inbegrepen, daarna {price} per km.",
+        "start": "Stand bij ophalen",
+        "end": "Stand bij inleveren",
+        "result": "{driven} km gereden, {extra} km extra: {amount}",
+        "none": "{driven} km gereden, alles inbegrepen.",
+        "add": "Als regel toevoegen",
+        "lineName": "Extra kilometers: {extra} km × {price}",
+        "lineDescription": "Stand {start} tot {end}, {km} km inbegrepen"
       }
     },
     "customers": {
@@ -8484,6 +8495,57 @@
         "daysLabel": "Dagen om een borg terug te geven",
         "daysHelp": "Kalenderdagen nadat de huur als ingeleverd is gemarkeerd, van 1 tot {max}. Een reservering op de kaart die nooit is geïnd telt niet mee: die wordt vrijgegeven, niet teruggegeven.",
         "offHelp": "Standaard uit. Uitzetten verbergt de opvolging en de meldingen; er wordt geen betaling of geschiedenis verwijderd."
+      },
+      "extras": {
+        "title": "Extra's",
+        "description": "Wat klanten bij een huur kunnen bijboeken: kilometerpakketten, verzekering, tweede bestuurder, spanbanden.",
+        "add": "Extra toevoegen",
+        "editTitle": "Extra bewerken",
+        "empty": "Nog geen extra's",
+        "emptyDescription": "Begin met een sjabloon. Alle prijzen bepaalt u zelf.",
+        "saved": "Extra opgeslagen",
+        "deleted": "Extra verwijderd",
+        "deleteTitle": "Deze extra verwijderen?",
+        "deleteDescription": "Hij wordt niet meer aangeboden. Bestaande boekingen houden hem.",
+        "inactive": "Uit",
+        "activeLabel": "Aanbieden in de shop",
+        "name": "Naam",
+        "nameRequired": "Vul een naam in",
+        "descriptionLabel": "Korte beschrijving",
+        "descriptionHint": "Zichtbaar voor klanten. Beschrijf alleen wat u echt aanbiedt.",
+        "driverHint": "Bij het afrekenen vult de klant de naam van de bestuurder in, verder niets.",
+        "driverFieldLabel": "Naam van de extra bestuurder",
+        "includedKm": "Inbegrepen kilometers",
+        "includedKmHint": "Voor de hele huur, niet per dag.",
+        "includedKmRequired": "Vul de inbegrepen kilometers in",
+        "unlimited": "Onbeperkte kilometers",
+        "kmIncluded": "{km} km inbegrepen",
+        "extraKmPrice": "Prijs per extra kilometer",
+        "extraKmPriceHint": "Zichtbaar voor klanten. Laat leeg als u niets rekent.",
+        "perExtraKm": "{price} per extra km",
+        "price": "Prijs",
+        "priceRequired": "Vul een prijs in. 0 betekent gratis.",
+        "priceKind": "Soort prijs",
+        "perDay": "per dag",
+        "once": "eenmalig",
+        "chargePer": "Berekening",
+        "perBooking": "eenmaal per boeking",
+        "perItem": "per artikel",
+        "appliesTo": "Aangeboden voor",
+        "allDevices": "Alle producten",
+        "someDevices": "Bepaalde producten",
+        "targetsRequired": "Kies minstens één product of categorie",
+        "choiceGroup": "Keuzegroep",
+        "choiceGroupHint": "Uit dezelfde groep kan een klant maar één extra kiezen. Laat leeg als hij op zichzelf staat.",
+        "inGroup": "Groep: {group}",
+        "mileageGroup": "Kilometers",
+        "templates": {
+          "mileage": "Kilometerpakket",
+          "insurance": "Verzekering / beperkte aansprakelijkheid",
+          "driver": "Extra bestuurder",
+          "straps": "Spanbanden",
+          "blank": "Eigen extra"
+        }
       }
     },
     "commandPalette": {
@@ -8679,7 +8741,8 @@
       "analyticsAi": "AI-bezoeken",
       "visibilityPartners": "Partners",
       "menu": "Menu",
-      "productsUnits": "Exemplaren en etiketten"
+      "productsUnits": "Exemplaren en etiketten",
+      "settingsExtras": "Extra's"
     },
     "notificationsCenter": {
       "title": "Meldingen",
@@ -11293,6 +11356,16 @@
       "freeAnytime": "Altijd gratis annuleren",
       "freeUntilHours": "Gratis annuleren tot {count} uur vooraf",
       "freeUntilDays": "Gratis annuleren tot {count} dagen vooraf"
+    },
+    "extras": {
+      "title": "Extra's bijboeken",
+      "none": "Geen",
+      "perDay": "{price} per dag",
+      "perItem": "per artikel",
+      "perItemCount": "per artikel, {count} artikelen",
+      "unlimitedKm": "Onbeperkte kilometers",
+      "includedKm": "{km} km inbegrepen",
+      "extraKm": "{price} per extra km"
     }
   },
   "onboarding": {
@@ -12155,7 +12228,8 @@
     "documentNotFound": "Document niet gevonden.",
     "identityCheckDisabled": "Deze winkel controleert geen identiteitsbewijzen. Zet het aan in de reserveringsinstellingen.",
     "identityCheckNotConfirmed": "Dit kan alleen bij een bevestigde reservering, vóór de overdracht.",
-    "unitHuExpired": "De voertuigkeuring (HU) van een toegewezen exemplaar is verlopen."
+    "unitHuExpired": "De voertuigkeuring (HU) van een toegewezen exemplaar is verlopen.",
+    "extraNotAvailable": "‘{name}’ past niet meer bij deze boeking. Controleer uw extra's."
   },
   "welcome": {
     "hello": "Welkom bij Louez, {name}",

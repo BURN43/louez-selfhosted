@@ -7,6 +7,8 @@ import {
   MARKETPLACE_CHANNEL_UNPUBLISHED_ERROR,
   validateRequiredAccessoryLines,
 } from "@louez/api/services";
+import { resolveExtraQuantities, type CartExtraFacts } from "@louez/api/services/extra-quantities";
+import { loadCartExtraFacts } from "@louez/api/services/extras";
 import { saveCustomerFieldValues } from "@louez/api/services/customer-fields";
 import { saveReservationItemDetails } from "@louez/api/services/customer-fields-online";
 import { saveCustomerProfileValues } from "@louez/api/services/customer-profile-fields";
@@ -174,6 +176,8 @@ interface PreparedReservation {
   /** Unbilled evening pickup, as the store's rule decides it for the window. */
   pickupDayUnbilled: boolean;
   catalog: PricingCatalog;
+  /** The cart's extras: a mileage package keeps its terms on its line. */
+  extras: CartExtraFacts["extras"];
   cart: PricedCart;
   delivery: ResolvedDelivery;
   insurance: TulipInsuranceResolution;
@@ -425,6 +429,20 @@ const prepareReservation = async (
     });
   }
 
+  // An extra is booked as its rules say, never as the browser does: how many
+  // units, for which products, one of its group.
+  const extraFacts = await loadCartExtraFacts(store.id, productIds);
+  const extraQuantities = resolveExtraQuantities(items, extraFacts);
+  const wrongExtra = items.find((item, index) => {
+    const quantity = extraQuantities[index];
+    return quantity !== null && quantity !== item.quantity;
+  });
+  if (wrongExtra) {
+    return failReservation("errors.extraNotAvailable", {
+      name: catalog.get(wrongExtra.productId)?.name ?? "",
+    });
+  }
+
   const hasDurationProduct = [...catalog.values()].some(
     (product) => product.pricingKind === "duration",
   );
@@ -559,6 +577,7 @@ const prepareReservation = async (
       window,
       pickupDayUnbilled,
       catalog,
+      extras: extraFacts.extras,
       cart,
       delivery,
       insurance,
@@ -722,7 +741,7 @@ type LockedProductImages = ReadonlyMap<string, Pick<typeof products.$inferSelect
  * transaction: a photo the product dropped meanwhile may be deleted already.
  */
 const buildProductSnapshot = (
-  catalog: PricingCatalog,
+  { catalog, extras }: Pick<PreparedReservation, "catalog" | "extras">,
   lockedProducts: LockedProductImages,
   item: CreateReservationRequest["items"][number],
   choice: LineChoice,
@@ -732,6 +751,7 @@ const buildProductSnapshot = (
   images: lockedProducts.get(item.productId)?.images?.slice(0, 1) ?? [],
   combinationKey: choice.combinationKey,
   selectedAttributes: choice.selectedAttributes,
+  ...(extras.get(item.productId)?.mileage ? { mileage: extras.get(item.productId)?.mileage } : {}),
 });
 
 /** The `reservations` row for this checkout, id and number aside. */
@@ -828,7 +848,7 @@ const buildReservationItemValues = (
       quantity: item.quantity,
       // Its prices, breakdown (the promotion included, slice 9) and tax figures, as every creator stores them.
       ...catalogueLineValues(prepared.catalog.get(line.productId), line, tax),
-      productSnapshot: buildProductSnapshot(prepared.catalog, lockedProducts, item, choice),
+      productSnapshot: buildProductSnapshot(prepared, lockedProducts, item, choice),
       combinationKey: choice.combinationKey,
       selectedAttributes: choice.selectedAttributes,
     };

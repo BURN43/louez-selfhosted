@@ -4406,6 +4406,17 @@
         "paid": "支払済",
         "nothingToday": "今日の予定はありません。",
         "nothingAhead": "今日以降の予定はありません。"
+      },
+      "extraKm": {
+        "title": "超過距離",
+        "terms": "パック：{km} km込み、以降1 kmあたり{price}。",
+        "start": "受け取り時のメーター",
+        "end": "返却時のメーター",
+        "result": "走行{driven} km、超過{extra} km：{amount}",
+        "none": "走行{driven} km、すべて込みです。",
+        "add": "明細に追加",
+        "lineName": "超過距離：{extra} km × {price}",
+        "lineDescription": "メーター{start}～{end}、{km} km込み"
       }
     },
     "customers": {
@@ -8484,6 +8495,57 @@
         "daysLabel": "デポジットを返却するまでの日数",
         "daysHelp": "レンタルが返却済みになってからの暦日数（1〜{max}日）。請求されなかったカードの仮押さえは含まれません。返却ではなく解除されます。",
         "offHelp": "初期設定はオフです。オフにすると追跡とその通知が非表示になりますが、支払いや履歴は削除されません。"
+      },
+      "extras": {
+        "title": "オプション",
+        "description": "レンタルに追加できるもの：走行距離パック、保険、追加ドライバー、固定ベルトなど。",
+        "add": "オプションを追加",
+        "editTitle": "オプションを編集",
+        "empty": "オプションはまだありません",
+        "emptyDescription": "テンプレートから始められます。料金はすべてご自身で設定します。",
+        "saved": "オプションを保存しました",
+        "deleted": "オプションを削除しました",
+        "deleteTitle": "このオプションを削除しますか？",
+        "deleteDescription": "今後は表示されません。既存の予約には残ります。",
+        "inactive": "オフ",
+        "activeLabel": "ショップで提供する",
+        "name": "名前",
+        "nameRequired": "名前を入力してください",
+        "descriptionLabel": "短い説明",
+        "descriptionHint": "お客様に表示されます。実際に提供する内容だけを書いてください。",
+        "driverHint": "購入手続きで運転者の名前だけを入力してもらいます。",
+        "driverFieldLabel": "追加ドライバーの名前",
+        "includedKm": "含まれる距離",
+        "includedKmHint": "1日あたりではなく、レンタル全体の距離です。",
+        "includedKmRequired": "含まれる距離を入力してください",
+        "unlimited": "走行距離無制限",
+        "kmIncluded": "{km} km込み",
+        "extraKmPrice": "超過1 kmあたりの料金",
+        "extraKmPriceHint": "お客様に表示されます。請求しない場合は空欄にしてください。",
+        "perExtraKm": "超過1 kmあたり{price}",
+        "price": "料金",
+        "priceRequired": "料金を入力してください。0は無料です。",
+        "priceKind": "料金の種類",
+        "perDay": "1日ごと",
+        "once": "1回のみ",
+        "chargePer": "計算方法",
+        "perBooking": "予約ごとに1回",
+        "perItem": "1点ごと",
+        "appliesTo": "対象",
+        "allDevices": "すべての商品",
+        "someDevices": "特定の商品",
+        "targetsRequired": "商品またはカテゴリーを1つ以上選んでください",
+        "choiceGroup": "選択グループ",
+        "choiceGroupHint": "同じグループからは1つだけ選べます。単独の場合は空欄にしてください。",
+        "inGroup": "グループ：{group}",
+        "mileageGroup": "走行距離",
+        "templates": {
+          "mileage": "走行距離パック",
+          "insurance": "保険・免責軽減",
+          "driver": "追加ドライバー",
+          "straps": "固定ベルト",
+          "blank": "独自のオプション"
+        }
       }
     },
     "commandPalette": {
@@ -8679,7 +8741,8 @@
       "analyticsAi": "AIからの訪問",
       "visibilityPartners": "パートナー",
       "menu": "メニュー",
-      "productsUnits": "個体とラベル"
+      "productsUnits": "個体とラベル",
+      "settingsExtras": "オプション"
     },
     "notificationsCenter": {
       "title": "通知",
@@ -11293,6 +11356,16 @@
       "freeAnytime": "いつでもキャンセル無料",
       "freeUntilHours": "開始{count}時間前までキャンセル無料",
       "freeUntilDays": "開始{count}日前までキャンセル無料"
+    },
+    "extras": {
+      "title": "オプションを追加",
+      "none": "選択しない",
+      "perDay": "1日{price}",
+      "perItem": "1点ごと",
+      "perItemCount": "1点ごと、{count}点",
+      "unlimitedKm": "走行距離無制限",
+      "includedKm": "{km} km込み",
+      "extraKm": "超過1 kmあたり{price}"
     }
   },
   "onboarding": {
@@ -12155,7 +12228,8 @@
     "documentNotFound": "書類が見つかりません。",
     "identityCheckDisabled": "このストアでは本人確認が無効です。予約設定で有効にしてください。",
     "identityCheckNotConfirmed": "引き渡し前の確定済み予約でのみ可能です。",
-    "unitHuExpired": "割り当てた個体の車検 (HU) が切れています。"
+    "unitHuExpired": "割り当てた個体の車検 (HU) が切れています。",
+    "extraNotAvailable": "「{name}」はこの予約に合わなくなりました。オプションを確認してください。"
   },
   "welcome": {
     "hello": "Louez へようこそ、{name}さん",

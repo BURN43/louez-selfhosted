@@ -4360,6 +4360,17 @@
         "paid": "zapłacono",
         "nothingToday": "Dziś nic.",
         "nothingAhead": "Od dziś nic."
+      },
+      "extraKm": {
+        "title": "Dodatkowe kilometry",
+        "terms": "Pakiet: {km} km w cenie, potem {price} za km.",
+        "start": "Stan przy odbiorze",
+        "end": "Stan przy zwrocie",
+        "result": "Przejechano {driven} km, ponad pakiet {extra} km: {amount}",
+        "none": "Przejechano {driven} km, wszystko w cenie.",
+        "add": "Dodaj jako pozycję",
+        "lineName": "Dodatkowe kilometry: {extra} km × {price}",
+        "lineDescription": "Stan od {start} do {end}, {km} km w cenie"
       }
     },
     "customers": {
@@ -8484,6 +8495,57 @@
         "daysLabel": "Dni na zwrot kaucji",
         "daysHelp": "Dni kalendarzowe od oznaczenia wynajmu jako zwróconego, od 1 do {max}. Blokada na karcie, która nigdy nie została pobrana, nie jest liczona: jest zwalniana, a nie zwracana.",
         "offHelp": "Domyślnie wyłączone. Wyłączenie ukrywa śledzenie i jego alerty; żadna płatność ani historia nie zostaje usunięta."
+      },
+      "extras": {
+        "title": "Dodatki",
+        "description": "Co klienci mogą dodać do wynajmu: pakiety kilometrów, ubezpieczenie, drugi kierowca, pasy.",
+        "add": "Dodaj dodatek",
+        "editTitle": "Edytuj dodatek",
+        "empty": "Brak dodatków",
+        "emptyDescription": "Zacznij od szablonu. Wszystkie ceny ustalasz samodzielnie.",
+        "saved": "Dodatek zapisany",
+        "deleted": "Dodatek usunięty",
+        "deleteTitle": "Usunąć ten dodatek?",
+        "deleteDescription": "Nie będzie już oferowany. Istniejące rezerwacje go zachowają.",
+        "inactive": "Wyłączony",
+        "activeLabel": "Oferuj w sklepie",
+        "name": "Nazwa",
+        "nameRequired": "Podaj nazwę",
+        "descriptionLabel": "Krótki opis",
+        "descriptionHint": "Widoczny dla klientów. Opisz tylko to, co naprawdę oferujesz.",
+        "driverHint": "Przy zamówieniu klient podaje imię i nazwisko kierowcy, nic więcej.",
+        "driverFieldLabel": "Imię i nazwisko dodatkowego kierowcy",
+        "includedKm": "Kilometry w cenie",
+        "includedKmHint": "Na cały wynajem, nie na dzień.",
+        "includedKmRequired": "Podaj liczbę kilometrów w cenie",
+        "unlimited": "Kilometry bez limitu",
+        "kmIncluded": "{km} km w cenie",
+        "extraKmPrice": "Cena za dodatkowy kilometr",
+        "extraKmPriceHint": "Widoczna dla klientów. Zostaw puste, jeśli nic nie naliczasz.",
+        "perExtraKm": "{price} za dodatkowy km",
+        "price": "Cena",
+        "priceRequired": "Podaj cenę. 0 oznacza bezpłatnie.",
+        "priceKind": "Rodzaj ceny",
+        "perDay": "za dzień",
+        "once": "jednorazowo",
+        "chargePer": "Naliczanie",
+        "perBooking": "raz na rezerwację",
+        "perItem": "za sztukę",
+        "appliesTo": "Oferowany dla",
+        "allDevices": "Wszystkie produkty",
+        "someDevices": "Wybrane produkty",
+        "targetsRequired": "Wybierz co najmniej jeden produkt lub kategorię",
+        "choiceGroup": "Grupa wyboru",
+        "choiceGroupHint": "Z jednej grupy można wybrać tylko jeden dodatek. Zostaw puste, jeśli jest niezależny.",
+        "inGroup": "Grupa: {group}",
+        "mileageGroup": "Kilometry",
+        "templates": {
+          "mileage": "Pakiet kilometrów",
+          "insurance": "Ubezpieczenie / ograniczenie odpowiedzialności",
+          "driver": "Dodatkowy kierowca",
+          "straps": "Pasy mocujące",
+          "blank": "Własny dodatek"
+        }
       }
     },
     "commandPalette": {
@@ -8679,7 +8741,8 @@
       "analyticsAi": "Wizyty z AI",
       "visibilityPartners": "Partnerzy",
       "menu": "Menu",
-      "productsUnits": "Egzemplarze i etykiety"
+      "productsUnits": "Egzemplarze i etykiety",
+      "settingsExtras": "Dodatki"
     },
     "notificationsCenter": {
       "title": "Powiadomienia",
@@ -11293,6 +11356,16 @@
       "freeAnytime": "Bezpłatne anulowanie w dowolnym momencie",
       "freeUntilHours": "Bezpłatne anulowanie do {count} godz. przed",
       "freeUntilDays": "Bezpłatne anulowanie do {count} dni przed"
+    },
+    "extras": {
+      "title": "Dodaj do wynajmu",
+      "none": "Bez wyboru",
+      "perDay": "{price} za dzień",
+      "perItem": "za sztukę",
+      "perItemCount": "za sztukę, sztuk: {count}",
+      "unlimitedKm": "Kilometry bez limitu",
+      "includedKm": "{km} km w cenie",
+      "extraKm": "{price} za dodatkowy km"
     }
   },
   "onboarding": {
@@ -12155,7 +12228,8 @@
     "documentNotFound": "Nie znaleziono dokumentu.",
     "identityCheckDisabled": "Ten sklep nie sprawdza dokumentów. Włącz to w ustawieniach rezerwacji.",
     "identityCheckNotConfirmed": "Możliwe tylko dla potwierdzonej rezerwacji, przed wydaniem.",
-    "unitHuExpired": "Badanie techniczne (HU) przypisanego egzemplarza wygasło."
+    "unitHuExpired": "Badanie techniczne (HU) przypisanego egzemplarza wygasło.",
+    "extraNotAvailable": "„{name}” nie pasuje już do tej rezerwacji. Sprawdź dodatki."
   },
   "welcome": {
     "hello": "Witaj w Louez, {name}",

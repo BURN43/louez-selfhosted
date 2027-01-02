@@ -82,6 +82,12 @@ export interface CartLineIntent {
   parentLineId?: string;
   /** Units of this accessory required per unit of the parent line. */
   requiredQuantity?: number;
+  /** Set on an extra: its rules give its quantity, and one line of a group stands. */
+  extra?: CartLineExtra;
+}
+
+export interface CartLineExtra {
+  choiceGroup: string | null;
 }
 
 /** A displayed cart line: the intent completed by the server resolution. */
@@ -106,7 +112,7 @@ export type AddCartLineInput = Omit<CartLineInput, "pricingMode"> & {
 };
 
 export interface CartSummary {
-  /** Units across every line, required accessories included. */
+  /** Units across every line, required accessories included; an extra is no article. */
   count: number;
   subtotal: number;
   originalSubtotal: number;
@@ -257,12 +263,28 @@ const attachRequiredAccessoryLines = (
   return nextLines;
 };
 
+const isSameExtraChoice = (line: CartLineIntent, input: AddCartLineInput): boolean =>
+  Boolean(line.extra) &&
+  (line.productId === input.productId ||
+    (Boolean(input.extra?.choiceGroup) &&
+      line.extra?.choiceGroup?.trim().toLowerCase() ===
+        input.extra?.choiceGroup?.trim().toLowerCase()));
+
+/** An extra is never rented on its own: the last product takes them along. */
+const withoutLoneExtras = (lines: CartLineIntent[]): CartLineIntent[] =>
+  lines.every((line) => line.extra) ? [] : lines;
+
 /**
- * Adds a line. Same product + same selection merges into the existing
+ * Adds a line. An extra replaces itself and the other choices of its group.
+ * Same product + same selection merges into the existing
  * free-standing line, capped at what is available; a new line is dropped
  * when nothing is left for it. Required accessories follow the parent.
  */
-export const addCartLine = (lines: CartLineIntent[], input: AddCartLineInput): CartLineIntent[] => {
+export const addCartLine = (
+  current: CartLineIntent[],
+  input: AddCartLineInput,
+): CartLineIntent[] => {
+  const lines = input.extra ? current.filter((line) => !isSameExtraChoice(line, input)) : current;
   const { requiredAccessories = [], ...lineInput } = input;
   const selectionSignature = buildSelectionSignature(input.selectedAttributes);
   const pricingKind = lineInput.pricingKind ?? "duration";
@@ -337,13 +359,11 @@ export const removeCartLine = (lines: CartLineIntent[], lineId: string): RemoveC
     return { lines, removed: [] };
   }
 
-  const isRemoved = (line: CartLineIntent) =>
-    line.lineId === lineId || line.parentLineId === lineId;
+  const kept = withoutLoneExtras(
+    lines.filter((line) => line.lineId !== lineId && line.parentLineId !== lineId),
+  );
 
-  return {
-    lines: lines.filter((line) => !isRemoved(line)),
-    removed: lines.filter(isRemoved),
-  };
+  return { lines: kept, removed: lines.filter((line) => !kept.includes(line)) };
 };
 
 /** Removes every free-standing line of a product, children included. */
@@ -357,10 +377,12 @@ export const removeCartLinesByProduct = (
       .map((line) => line.lineId),
   );
 
-  return lines.filter(
-    (line) =>
-      !removedLineIds.has(line.lineId) &&
-      !(line.parentLineId && removedLineIds.has(line.parentLineId)),
+  return withoutLoneExtras(
+    lines.filter(
+      (line) =>
+        !removedLineIds.has(line.lineId) &&
+        !(line.parentLineId && removedLineIds.has(line.parentLineId)),
+    ),
   );
 };
 
@@ -488,6 +510,12 @@ const applyResolvedLine = (
       ? (resolved.requiredQuantity ?? line.requiredQuantity)
       : undefined,
     unavailableReason: undefined,
+    ...(resolved.extraQuantity === null
+      ? {}
+      : {
+          extra: line.extra ?? { choiceGroup: null },
+          quantity: resolved.extraQuantity,
+        }),
   };
 
   if (!stillRequired) {
@@ -542,19 +570,20 @@ export const deriveCartItems = ({
     rule: pickupDayUnbilledRule,
   });
 
-  const items = lines.map(
-    (line): CartItem => ({
-      ...(timezone ? { timezone } : {}),
-      ...(durationRounding ? { durationRounding } : {}),
-      ...applyResolvedLine(line, resolvedByLineId.get(line.lineId), lines),
-      startDate: effectivePeriod.startDate,
-      endDate: effectivePeriod.endDate,
-      pricingMode,
-      pickupDayUnbilled,
-    }),
-  );
+  const items = lines.map((line): CartItem => ({
+    ...(timezone ? { timezone } : {}),
+    ...(durationRounding ? { durationRounding } : {}),
+    ...applyResolvedLine(line, resolvedByLineId.get(line.lineId), lines),
+    startDate: effectivePeriod.startDate,
+    endDate: effectivePeriod.endDate,
+    pricingMode,
+    pickupDayUnbilled,
+  }));
 
-  return reconcileSharedCartLineQuantities(items);
+  // An extra nothing in the cart takes any more is neither shown nor sent.
+  return reconcileSharedCartLineQuantities(
+    items.filter((item) => !item.extra || item.quantity > 0),
+  );
 };
 
 export const summarizeCart = (
@@ -571,7 +600,7 @@ export const summarizeCart = (
   const deposit = items.reduce((sum, item) => sum + item.deposit * item.quantity, 0);
 
   return {
-    count: items.reduce((sum, item) => sum + item.quantity, 0),
+    count: items.reduce((sum, item) => (item.extra ? sum : sum + item.quantity), 0),
     subtotal,
     originalSubtotal,
     totalSavings: originalSubtotal - subtotal,

@@ -44,6 +44,7 @@ import type {
   PricingBreakdown,
   ProductImageHistory,
   ProductSnapshot,
+  ProductExtra,
   ProductSpecs,
   ProductTaxSettings,
   PromoCodeSnapshot,
@@ -1755,6 +1756,10 @@ export const products = mysqlTable(
     // Unit tracking: when true, individual units can be registered with identifiers
     // and assigned to reservations to track exactly which units are rented out
     trackUnits: boolean("track_units").notNull().default(false),
+
+    // Set on an extra (insurance, mileage package, second driver): offered next
+    // to the products it applies to, never listed on its own. Null on a product.
+    extra: json("extra").$type<ProductExtra>(),
 
     // Booking attributes (advanced mode with trackUnits=true)
     // Example: [{ key: 'size', label: 'Size', position: 0 }, ...]

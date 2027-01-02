@@ -4406,6 +4406,17 @@
         "paid": "결제 완료",
         "nothingToday": "오늘은 일정이 없습니다.",
         "nothingAhead": "오늘 이후 일정이 없습니다."
+      },
+      "extraKm": {
+        "title": "초과 주행거리",
+        "terms": "패키지: {km} km 포함, 이후 1km당 {price}.",
+        "start": "수령 시 계기판",
+        "end": "반납 시 계기판",
+        "result": "{driven} km 주행, {extra} km 초과: {amount}",
+        "none": "{driven} km 주행, 모두 포함되었습니다.",
+        "add": "항목으로 추가",
+        "lineName": "초과 주행거리: {extra} km × {price}",
+        "lineDescription": "계기판 {start}~{end}, {km} km 포함"
       }
     },
     "customers": {
@@ -8484,6 +8495,57 @@
         "daysLabel": "보증금 반환까지의 일수",
         "daysHelp": "임대가 반납 처리된 후의 달력 기준 일수로, 1일부터 {max}일까지입니다. 청구되지 않은 카드 보류는 포함되지 않습니다. 반환이 아니라 해제됩니다.",
         "offHelp": "기본적으로 꺼져 있습니다. 끄면 추적과 알림이 숨겨지며, 결제나 기록은 삭제되지 않습니다."
+      },
+      "extras": {
+        "title": "추가 옵션",
+        "description": "고객이 대여에 추가할 수 있는 항목: 주행거리 패키지, 보험, 추가 운전자, 고정 벨트.",
+        "add": "추가 옵션 만들기",
+        "editTitle": "추가 옵션 수정",
+        "empty": "추가 옵션이 없습니다",
+        "emptyDescription": "템플릿으로 시작하세요. 모든 가격은 직접 정합니다.",
+        "saved": "추가 옵션이 저장되었습니다",
+        "deleted": "추가 옵션이 삭제되었습니다",
+        "deleteTitle": "이 추가 옵션을 삭제할까요?",
+        "deleteDescription": "더 이상 제공되지 않습니다. 기존 예약에는 그대로 남습니다.",
+        "inactive": "꺼짐",
+        "activeLabel": "상점에서 제공",
+        "name": "이름",
+        "nameRequired": "이름을 입력하세요",
+        "descriptionLabel": "짧은 설명",
+        "descriptionHint": "고객에게 표시됩니다. 실제로 제공하는 내용만 적으세요.",
+        "driverHint": "결제 시 운전자 이름만 입력받습니다.",
+        "driverFieldLabel": "추가 운전자 이름",
+        "includedKm": "포함된 주행거리",
+        "includedKmHint": "하루가 아닌 전체 대여 기간 기준입니다.",
+        "includedKmRequired": "포함된 주행거리를 입력하세요",
+        "unlimited": "주행거리 무제한",
+        "kmIncluded": "{km} km 포함",
+        "extraKmPrice": "초과 1km당 가격",
+        "extraKmPriceHint": "고객에게 표시됩니다. 청구하지 않으면 비워 두세요.",
+        "perExtraKm": "초과 1km당 {price}",
+        "price": "가격",
+        "priceRequired": "가격을 입력하세요. 0은 무료입니다.",
+        "priceKind": "가격 유형",
+        "perDay": "하루당",
+        "once": "1회",
+        "chargePer": "계산 방식",
+        "perBooking": "예약당 1회",
+        "perItem": "품목당",
+        "appliesTo": "적용 대상",
+        "allDevices": "모든 제품",
+        "someDevices": "일부 제품",
+        "targetsRequired": "제품이나 카테고리를 하나 이상 선택하세요",
+        "choiceGroup": "선택 그룹",
+        "choiceGroupHint": "같은 그룹에서는 하나만 선택할 수 있습니다. 단독이면 비워 두세요.",
+        "inGroup": "그룹: {group}",
+        "mileageGroup": "주행거리",
+        "templates": {
+          "mileage": "주행거리 패키지",
+          "insurance": "보험 / 책임 경감",
+          "driver": "추가 운전자",
+          "straps": "고정 벨트",
+          "blank": "직접 만들기"
+        }
       }
     },
     "commandPalette": {
@@ -8679,7 +8741,8 @@
       "analyticsAi": "AI 방문",
       "visibilityPartners": "파트너",
       "menu": "메뉴",
-      "productsUnits": "장비 및 라벨"
+      "productsUnits": "장비 및 라벨",
+      "settingsExtras": "추가 옵션"
     },
     "notificationsCenter": {
       "title": "알림",
@@ -11293,6 +11356,16 @@
       "freeAnytime": "언제든지 무료 취소",
       "freeUntilHours": "시작 {count}시간 전까지 무료 취소",
       "freeUntilDays": "시작 {count}일 전까지 무료 취소"
+    },
+    "extras": {
+      "title": "추가 옵션 선택",
+      "none": "선택 안 함",
+      "perDay": "하루 {price}",
+      "perItem": "품목당",
+      "perItemCount": "품목당, {count}개",
+      "unlimitedKm": "주행거리 무제한",
+      "includedKm": "{km} km 포함",
+      "extraKm": "초과 1km당 {price}"
     }
   },
   "onboarding": {
@@ -12155,7 +12228,8 @@
     "documentNotFound": "문서를 찾을 수 없습니다.",
     "identityCheckDisabled": "이 스토어는 신분증을 확인하지 않습니다. 예약 설정에서 켜세요.",
     "identityCheckNotConfirmed": "인도 전 확정된 예약에서만 가능합니다.",
-    "unitHuExpired": "배정된 장비의 차량 검사 (HU)가 만료되었습니다."
+    "unitHuExpired": "배정된 장비의 차량 검사 (HU)가 만료되었습니다.",
+    "extraNotAvailable": "“{name}”은(는) 더 이상 이 예약에 맞지 않습니다. 추가 옵션을 확인하세요."
   },
   "welcome": {
     "hello": "Louez에 오신 것을 환영합니다, {name}님",
