@@ -29,7 +29,9 @@ export async function getAddressAutocomplete(
   params: GetAddressAutocompleteParams,
 ): Promise<{ suggestions: AddressSuggestion[] }> {
   const { query, googlePlacesApiKey } = params
-  const apiKey = getGoogleApiKey(googlePlacesApiKey)
+  const apiKey = googlePlacesApiKey ?? process.env.GOOGLE_PLACES_API_KEY
+  // An instance without a key suggests nothing: the address is typed in full.
+  if (!apiKey) return { suggestions: [] }
 
   const response = await fetch('https://places.googleapis.com/v1/places:autocomplete', {
     method: 'POST',
