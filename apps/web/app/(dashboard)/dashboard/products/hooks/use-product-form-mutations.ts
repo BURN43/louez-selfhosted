@@ -8,7 +8,7 @@ import type { ProductImageHistory } from "@louez/types";
 import { collectProductImageUrls } from "@louez/utils";
 
 import { useImageUpload } from "@/hooks/use-image-upload";
-import { apiErrorKey } from "@/lib/orpc/errors";
+import { apiErrorKey, isConnectionError } from "@/lib/orpc/errors";
 import { orpcClient } from "@/lib/orpc/client";
 import { productsQueries } from "@/lib/queries/products.queries";
 
@@ -71,6 +71,7 @@ export function useProductFormMutations({
 
   const getActionErrorMessage = useCallback(
     (error: unknown) => {
+      if (isConnectionError(error)) return tErrors("offlineNotSaved");
       // An input the contract refuses has no key of its own: invalid data.
       const key =
         apiErrorKey(error) ??

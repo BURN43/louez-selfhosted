@@ -11763,6 +11763,7 @@
     "testPaymentBusy": "The simulated payment is already in progress. Try again in a moment.",
     "storeNotAcceptingReservations": "This store isn't taking reservations online right now. {hasContact, select, yes {Contact the store: {contact}} other {Please contact the store directly.}}",
     "generic": "An error occurred",
+    "offlineNotSaved": "No connection. Your change is not saved yet: try again once you are back online.",
     "contractNotSignable": "This contract can no longer be signed.",
     "contractSignatureRequired": "This store requires the customer to sign their contract before pickup.",
     "inspectionRequired": "This store requires an inventory inspection before this step. Record it first, then try again.",

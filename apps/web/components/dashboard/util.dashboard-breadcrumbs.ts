@@ -1,3 +1,5 @@
+import { isBillingOnlyPath } from "@/lib/billing/billing-routes";
+
 type StaticBreadcrumbRoute = {
   href: string;
   translationKey: string;
@@ -157,11 +159,17 @@ const getDashboardPathPrefixes = (pathname: string) => {
 export const getDashboardBreadcrumbItems = (
   pathname: string,
   labels: Record<string, string>,
+  billingEnabled = true,
 ): DashboardBreadcrumbItem[] => {
   const prefixes = getDashboardPathPrefixes(pathname);
   const parents = staticBreadcrumbRoutesByHref.get(prefixes[0] ?? "")?.parents ?? [];
 
-  return [...parents, ...prefixes].flatMap<DashboardBreadcrumbItem>((href) => {
+  // Without billing those pages do not exist: no step of the trail leads there.
+  const shownParents = billingEnabled
+    ? parents
+    : parents.filter((href) => !isBillingOnlyPath(href));
+
+  return [...shownParents, ...prefixes].flatMap<DashboardBreadcrumbItem>((href) => {
     const staticRoute = staticBreadcrumbRoutesByHref.get(href);
 
     if (staticRoute) {

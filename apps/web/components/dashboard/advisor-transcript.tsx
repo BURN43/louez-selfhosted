@@ -17,7 +17,7 @@ import {
   type FactLabel,
   type FactValue,
 } from "@/components/dashboard/util.advisor-conversation";
-import { useStoreTimezone } from "@/contexts/store-context";
+import { useStoreCountry, useStoreTimezone } from "@/contexts/store-context";
 import { formatPhoneForDisplay } from "@/lib/sms/phone";
 
 const LONG_VALUE_LENGTH = 60;
@@ -42,6 +42,7 @@ export const AdvisorCollectedData = ({
   const tCustomers = useTranslations("dashboard.customers");
   const tReservations = useTranslations("dashboard.reservations");
   const tCallback = useTranslations("dashboard.settings.aiAdvisor.conversations.callback");
+  const country = useStoreCountry();
 
   const { summary, facts } = getCollectedDataView(collectedData, { separateCallback });
 
@@ -108,7 +109,7 @@ export const AdvisorCollectedData = ({
                   {fact.label.kind === "known" &&
                   fact.label.key === "callbackNumber" &&
                   fact.value.kind === "text"
-                    ? formatPhoneForDisplay(fact.value.text)
+                    ? formatPhoneForDisplay(fact.value.text, country)
                     : valueOf(fact.value)}
                 </DescriptionDetails>
               </DescriptionItem>

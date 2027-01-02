@@ -6,7 +6,7 @@ import { PurchaseInvoicesTable } from "@/app/(dashboard)/dashboard/purchase-invo
 
 import { SettingsPageShell } from "@/components/dashboard/settings-page-shell";
 import { ElectronicInvoicingNotAvailable } from "@/components/dashboard/electronic-invoicing-not-available";
-import { isElectronicInvoicingEnabled } from "@/lib/invoicing/feature";
+import { isElectronicInvoicingEnabled, isElectronicInvoicingShown } from "@/lib/invoicing/feature";
 import { serverApi } from "@/lib/api/server-api";
 import { getCurrentStore } from "@/lib/store-context";
 
@@ -41,6 +41,11 @@ const InvoicingSettingsPage = async ({ searchParams }: InvoicingSettingsPageProp
     getTranslations("dashboard.settings.invoicing"),
     isElectronicInvoicingEnabled(store.id),
   ]);
+
+  // A French scheme: a store elsewhere has no such page.
+  if (featureEnabled && !(await isElectronicInvoicingShown(store))) {
+    redirect("/dashboard/settings");
+  }
 
   if (!featureEnabled) {
     return (

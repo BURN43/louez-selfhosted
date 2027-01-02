@@ -9,6 +9,7 @@ import { PageHeader, PageHeaderContent, PageHeaderTitle } from "@louez/ui/compon
 import { VisibilityGuide } from "@/components/dashboard/visibility/visibility-guide";
 import { VisibilityNotReady } from "@/components/dashboard/visibility/visibility-not-ready";
 import { env } from "@/env";
+import { getHiddenModules } from "@/lib/hidden-modules";
 import { canUseAiVisibility } from "@/lib/ai-visibility/entitlement";
 import { serverApi } from "@/lib/api/server-api";
 import { getProductPath } from "@/lib/seo";
@@ -29,7 +30,8 @@ export default async function VisibilityPage() {
 
   const t = await getTranslations("dashboard.visibility");
   const api = await serverApi();
-  const aiIncluded = await canUseAiVisibility(store);
+  const aiIncluded =
+    !getHiddenModules().includes("aiVisibility") && (await canUseAiVisibility(store));
   const [checklist, view, aiView, activeProducts] = await Promise.all([
     api.stores.getLaunchChecklist({}),
     api.visibility.get({}),

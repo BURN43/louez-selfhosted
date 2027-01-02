@@ -58,6 +58,12 @@ const TABS = [
   { key: "customers", href: "/dashboard/customers", search: "", icon: CustomersLineIcon },
 ] as const;
 
+/**
+ * Creation forms end on their own bar (Create, Cancel): one bar at the bottom,
+ * the useful one. Product and customer pages keep the tab bar.
+ */
+const FORM_PATHS = new Set(["/dashboard/products/new", "/dashboard/customers/new"]);
+
 const isActivePath = (pathname: string, href: string) =>
   href === "/dashboard"
     ? pathname === "/dashboard"
@@ -98,7 +104,7 @@ export const MobileTabBar = ({ reservationLimits }: { reservationLimits: LimitSt
   // takes the bar's place instead of piling on top of it.
   // A page whose own action bar is the useful one hides it the same way.
   const pageHidesTabBar = useMobileTabBarHidden();
-  const saveBarVisible = useSaveBarVisible() || pageHidesTabBar;
+  const saveBarVisible = useSaveBarVisible() || pageHidesTabBar || FORM_PATHS.has(pathname);
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
   const isAtReservationLimit = reservationLimits.isAtLimit;
   // The sidebar's "credits running low" dot, relayed on Menu (which opens it).

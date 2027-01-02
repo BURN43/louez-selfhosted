@@ -339,6 +339,7 @@ export const CheckoutForm = ({
   const { submit, isSubmitting, serverError, clearServerError } = useCheckoutSubmit({
     storeId,
     storeSlug,
+    storeCountry,
     reservationMode,
     isTestMode: testMode !== null,
     locale,

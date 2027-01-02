@@ -10,6 +10,7 @@ import { cn } from "@louez/utils";
 import { DashboardBreadcrumbLabel } from "@/components/dashboard/dashboard-breadcrumbs-context";
 import { nativeBackLinkProps } from "@/components/native/util.native-back";
 import { isNativeAppRequest } from "@/lib/native/app-context.server";
+import { isSelfHosted } from "@/lib/hosting";
 import { getCurrentStore } from "@/lib/store-context";
 import { getWhatsNewBodyHtml } from "@/lib/whats-new.content";
 import {
@@ -38,6 +39,8 @@ interface WhatsNewEntryPageProps {
  * slug is a 404.
  */
 export default async function WhatsNewEntryPage({ params }: WhatsNewEntryPageProps) {
+  // Louez's product news: an instance its operator hosts does not carry them.
+  if (isSelfHosted()) redirect("/dashboard");
   const store = await getCurrentStore();
 
   if (!store) {

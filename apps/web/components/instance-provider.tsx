@@ -2,6 +2,7 @@
 
 import { createContext, useContext } from 'react'
 
+import type { OptionalModule } from '@/lib/hidden-modules'
 import { UPSTREAM_SOURCE_URL } from '@/lib/source-code'
 
 export interface InstanceConfig {
@@ -18,6 +19,10 @@ export interface InstanceConfig {
   billingEnabled: boolean
   /** Where the running version's source is published (LOUEZ_SOURCE_URL). */
   sourceUrl: string
+  /** The operator hosts the instance itself: nothing of Louez's own news is shown. */
+  selfHosted?: boolean
+  /** Modules whose service is not configured here, left out of the dashboard's menus. */
+  hiddenModules?: readonly OptionalModule[]
 }
 
 // Defaults mirror the platform/cloud deployment so a component rendered
@@ -50,6 +55,13 @@ export function InstanceProvider({
       {children}
     </InstanceConfigContext.Provider>
   )
+}
+
+const NO_MODULES: readonly OptionalModule[] = []
+
+/** The modules the dashboard's menus leave out (none outside the dashboard). */
+export function useHiddenModules(): readonly OptionalModule[] {
+  return useContext(InstanceConfigContext).hiddenModules ?? NO_MODULES
 }
 
 export function useInstanceConfig(): InstanceConfig {

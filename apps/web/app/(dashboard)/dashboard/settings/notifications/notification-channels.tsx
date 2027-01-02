@@ -23,6 +23,7 @@ import { useIsMobile } from "@louez/ui/hooks/use-mobile";
 import { BellIcon, ExternalLinkIcon, WarningIcon } from "@louez/ui/icons";
 import { cn } from "@louez/utils";
 
+import { useHiddenModules } from "@/components/instance-provider";
 import { useInstallPromptEntry } from "@/components/dashboard/install-prompt";
 import { PurchaseEntry } from "@/components/native/purchase-entry";
 import { PhoneInput } from "@/components/ui/phone-input";
@@ -104,6 +105,8 @@ export const NotificationChannels = ({
   const t = useTranslations("dashboard.settings.notifications");
   const [openDrawer, setOpenDrawer] = useState<"sms" | "discord" | null>(null);
   const hasPhone = ownerPhone !== "";
+  // Without an SMS service on this instance, the channel has nothing to set.
+  const smsOffered = !useHiddenModules().includes("sms");
   const hasDiscord = discordWebhookUrl !== "";
 
   const smsStatus = !hasPhone
@@ -122,25 +125,27 @@ export const NotificationChannels = ({
           status={t("channels.emailStatus")}
           detail={t("channels.emailDetail")}
         />
-        <ChannelCard
-          name="SMS"
-          tone={smsStatus.tone}
-          status={smsStatus.label}
-          detail={
-            // No quota (billing off, or an unlimited plan): Infinity, said in words.
-            Number.isFinite(smsQuota.totalAvailable)
-              ? t("channels.smsCredits", {
-                  remaining: smsQuota.remaining,
-                  total: smsQuota.totalAvailable,
-                })
-              : t("channels.smsUnlimited")
-          }
-          action={
-            <Button variant="outline" size="sm" onClick={() => setOpenDrawer("sms")}>
-              {hasPhone ? t("channels.edit") : t("channels.add")}
-            </Button>
-          }
-        />
+        {smsOffered && (
+          <ChannelCard
+            name="SMS"
+            tone={smsStatus.tone}
+            status={smsStatus.label}
+            detail={
+              // No quota (billing off, or an unlimited plan): Infinity, said in words.
+              Number.isFinite(smsQuota.totalAvailable)
+                ? t("channels.smsCredits", {
+                    remaining: smsQuota.remaining,
+                    total: smsQuota.totalAvailable,
+                  })
+                : t("channels.smsUnlimited")
+            }
+            action={
+              <Button variant="outline" size="sm" onClick={() => setOpenDrawer("sms")}>
+                {hasPhone ? t("channels.edit") : t("channels.add")}
+              </Button>
+            }
+          />
+        )}
         <ChannelCard
           name="Discord"
           tone={hasDiscord ? "ready" : "off"}
@@ -214,8 +219,8 @@ const PushChannelCard = () => {
       const registration = await navigator.serviceWorker.ready;
       await registration.showNotification(t("push.confirmTitle"), {
         body: t("push.confirmBody"),
-        icon: "/icons/icon-192.png",
-        badge: "/icons/icon-192.png",
+        icon: "/api/app-icon/192",
+        badge: "/api/app-icon/192",
       });
     } catch {
       /* showNotification can be unavailable: the toast already confirmed */

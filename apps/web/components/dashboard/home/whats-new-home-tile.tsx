@@ -8,6 +8,7 @@ import { Button } from "@louez/ui";
 import { AccentSparklesIcon } from "@louez/ui/icons";
 import { cn } from "@louez/utils";
 
+import { useInstanceConfig } from "@/components/instance-provider";
 import { Ciel } from "@/components/shared/ciel";
 import { cielOfAnnouncement } from "@/app/(dashboard)/dashboard/whats-new/whats-new-entry-window";
 import {
@@ -40,8 +41,9 @@ export const WhatsNewHomeTile = ({
   const t = useTranslations("dashboard.whatsNew");
   const tCommon = useTranslations("common");
   const format = useFormatter();
+  const { selfHosted } = useInstanceConfig();
 
-  if (!latest) {
+  if (!latest || selfHosted) {
     return (
       <div aria-hidden className={cn("border-border corner-xl border border-dashed", className)} />
     );

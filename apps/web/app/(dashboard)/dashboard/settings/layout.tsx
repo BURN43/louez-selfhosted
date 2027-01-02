@@ -5,7 +5,7 @@ import { SettingsNav } from "@/components/dashboard/settings-nav";
 import { StoreSettingsAccess } from "@/components/dashboard/store-settings-access";
 import { getBillingAccess } from "@/lib/billing/billing-access";
 import { legacyBillingApplies } from "@/lib/billing/policy";
-import { isElectronicInvoicingEnabled } from "@/lib/invoicing/feature";
+import { isElectronicInvoicingShown } from "@/lib/invoicing/feature";
 import { isCurrentUserPlatformAdmin } from "@/lib/platform-admin";
 import { getCurrentStore } from "@/lib/store-context";
 
@@ -19,7 +19,7 @@ export default async function SettingsLayout({ children }: { children: React.Rea
   const t = await getTranslations("dashboard.settings");
   const isPlatformAdmin = await isCurrentUserPlatformAdmin();
   const store = await getCurrentStore();
-  const electronicInvoicingEnabled = store ? await isElectronicInvoicingEnabled(store.id) : false;
+  const electronicInvoicingEnabled = store ? await isElectronicInvoicingShown(store) : false;
   const billingAccess = store ? await getBillingAccess(store, isPlatformAdmin) : null;
   const legacyBillingEnabled = store ? await legacyBillingApplies(store.id, new Date()) : false;
   const unfinishedSetups = store

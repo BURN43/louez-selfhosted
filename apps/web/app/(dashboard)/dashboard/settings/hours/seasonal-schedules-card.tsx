@@ -11,6 +11,7 @@ import { Button, Tooltip, TooltipContent, TooltipTrigger } from "@louez/ui";
 
 import { SettingsSection } from "@/components/dashboard/settings-section";
 import { useFormatLocale } from "@/hooks/use-format-locale";
+import { localizeDatePattern } from "@/lib/utils/store-date";
 
 import { SeasonalScheduleDialog } from "./seasonal-schedule-dialog";
 
@@ -108,13 +109,21 @@ export const SeasonalSchedulesCard = ({
                 <div className="min-w-0 space-y-xxs">
                   <p className="truncate text-body-m font-medium">{season.name}</p>
                   <p className="text-muted-foreground text-body-m tabular-nums">
-                    {format(new Date(`${season.startDate}T12:00:00`), "dd MMM yyyy", {
-                      locale: dateLocale,
-                    })}
+                    {format(
+                      new Date(`${season.startDate}T12:00:00`),
+                      localizeDatePattern("dd MMM yyyy", dateLocale?.code),
+                      {
+                        locale: dateLocale,
+                      },
+                    )}
                     {" – "}
-                    {format(new Date(`${season.endDate}T12:00:00`), "dd MMM yyyy", {
-                      locale: dateLocale,
-                    })}
+                    {format(
+                      new Date(`${season.endDate}T12:00:00`),
+                      localizeDatePattern("dd MMM yyyy", dateLocale?.code),
+                      {
+                        locale: dateLocale,
+                      },
+                    )}
                     {" · "}
                     {t("seasonal.openDaysCount", { count: openDays })}
                   </p>

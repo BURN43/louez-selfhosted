@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 
+import { InstanceBrandScope } from "@/components/shared/instance-brand";
 import { GraphicalEditorRoot } from "@/graphical/editor-root";
 
 import { AuthLayoutContent } from "./auth-layout-content";
@@ -12,7 +13,9 @@ const AuthLayout = ({ children }: { children: React.ReactNode }) => {
     <Suspense fallback={null}>
       {/* The Graphical editor, in development only (graphical/editor-root.tsx). */}
       <GraphicalEditorRoot>
-        <AuthLayoutContent>{children}</AuthLayoutContent>
+        <InstanceBrandScope>
+          <AuthLayoutContent>{children}</AuthLayoutContent>
+        </InstanceBrandScope>
       </GraphicalEditorRoot>
     </Suspense>
   );

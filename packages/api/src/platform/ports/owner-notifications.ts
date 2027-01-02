@@ -7,6 +7,6 @@ export interface OwnerNotificationsPort {
   discordWebhookAnswers: (webhookUrl: string) => Promise<boolean>;
   /** Posts the test message to the webhook; false when Discord did not take it. */
   sendDiscordTest: (webhookUrl: string, storeName: string) => Promise<boolean>;
-  /** The number in E.164 (a national one reads as French), or null when it is not one. */
-  normalizePhone: (phone: string) => string | null;
+  /** The number in E.164 (a national one reads as one of `country`), or null when it is not one. */
+  normalizePhone: (phone: string, country: string | undefined) => string | null;
 }

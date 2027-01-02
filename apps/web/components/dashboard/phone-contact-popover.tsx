@@ -18,7 +18,8 @@ import {
 import { useCopyToClipboard } from "@louez/ui/hooks/use-copy-to-clipboard";
 import { cn } from "@louez/utils";
 
-import { formatPhoneForDisplay } from "@/lib/sms/phone";
+import { useStoreCountry } from "@/contexts/store-context";
+import { formatPhoneForDisplay, normalizePhoneNumber } from "@/lib/sms/phone";
 
 interface PhoneContactPopoverProps {
   phone: string;
@@ -42,7 +43,10 @@ export const PhoneContactPopover = ({
   onOpenChange,
 }: PhoneContactPopoverProps) => {
   const t = useTranslations("dashboard.phoneContact");
-  const whatsappPhone = normalizeForWhatsApp(phone);
+  // A number saved without its country code is dialled as one of the store's country.
+  const country = useStoreCountry();
+  const dialled = normalizePhoneNumber(phone, country) ?? phone;
+  const whatsappPhone = normalizeForWhatsApp(dialled);
 
   const { copy } = useCopyToClipboard({
     onCopy: () => toastManager.add({ title: t("copySuccess"), type: "success" }),
@@ -56,7 +60,7 @@ export const PhoneContactPopover = ({
   const actions = [
     {
       key: "call",
-      href: `tel:${phone}`,
+      href: `tel:${dialled}`,
       icon: Phone,
       label: t("call"),
       tooltip: t("callTooltip"),
@@ -74,7 +78,7 @@ export const PhoneContactPopover = ({
       : []),
     {
       key: "sms",
-      href: `sms:${phone}`,
+      href: `sms:${dialled}`,
       icon: MessageSquare,
       label: t("sms"),
       tooltip: t("smsTooltip"),
@@ -96,7 +100,7 @@ export const PhoneContactPopover = ({
               )
         }
       >
-        {children ?? formatPhoneForDisplay(phone)}
+        {children ?? formatPhoneForDisplay(phone, country)}
       </PopoverTrigger>
       <PopoverContent align="start" className="w-64 p-xs *:p-zero">
         <TooltipProvider>

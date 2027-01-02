@@ -344,6 +344,7 @@ const updateOwnerPhoneProcedure = sessionStoreProcedure("settings.updateOwnerPho
       context.actor.storeId,
       input.phone,
       ownerNotificationsPort(context.ports),
+      context.store.settings?.country,
     );
     settingsUpdated(context, "notifications");
     return { phone };

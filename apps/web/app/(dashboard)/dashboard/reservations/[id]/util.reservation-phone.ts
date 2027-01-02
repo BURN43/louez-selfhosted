@@ -20,6 +20,7 @@ export interface HandoverSettled {
   deposit: Date | null;
   contract: Date | null;
   inspection: Date | null;
+  returnInspection: Date | null;
 }
 
 interface RecordedPayment {
@@ -29,22 +30,31 @@ interface RecordedPayment {
   createdAt: Date | string;
 }
 
+interface RecordedInspection {
+  createdAt: Date | string;
+  signedAt?: Date | string | null;
+}
+
 export const readHandoverSettled = ({
   identity,
   payments,
   contractSignedAt,
   inspection,
+  returnInspection,
 }: {
   identity: { createdAt: Date | string; user?: { name?: string | null } | null } | null;
   payments: readonly RecordedPayment[];
   contractSignedAt: Date | string | null;
-  inspection: { createdAt: Date | string; signedAt?: Date | string | null } | null;
+  inspection: RecordedInspection | null;
+  returnInspection: RecordedInspection | null;
 }): HandoverSettled => {
   const lastPaid = (...types: string[]) =>
     payments
       .filter((payment) => types.includes(payment.type) && payment.status === "completed")
       .map((payment) => new Date(payment.paidAt ?? payment.createdAt))
       .reduce<Date | null>((last, date) => (!last || date > last ? date : last), null);
+  const inspectedAt = (recorded: RecordedInspection | null) =>
+    recorded ? new Date(recorded.signedAt ?? recorded.createdAt) : null;
   return {
     identity: identity
       ? { at: new Date(identity.createdAt), by: shortName(identity.user?.name) }
@@ -52,7 +62,8 @@ export const readHandoverSettled = ({
     rental: lastPaid("rental"),
     deposit: lastPaid("deposit", "deposit_capture"),
     contract: contractSignedAt ? new Date(contractSignedAt) : null,
-    inspection: inspection ? new Date(inspection.signedAt ?? inspection.createdAt) : null,
+    inspection: inspectedAt(inspection),
+    returnInspection: inspectedAt(returnInspection),
   };
 };
 
@@ -95,24 +106,32 @@ const ownWords = (point: CounterPoint, { t, money }: CounterFormat, deposit: num
   }
 };
 
+/** A step once done: its time, and a way to open it again. */
+const doneStep = (
+  { t, isToday, time, dateTime }: CounterFormat,
+  point: Pick<CounterPoint, "id" | "icon" | "label" | "action"> & { actionLabel?: string },
+  done: string,
+  at: Date | null,
+): CounterPoint => ({
+  actionLabel: t("counter.action.view"),
+  ...point,
+  detail: at ? t("phone.doneAt", { done, time: isToday(at) ? time(at) : dateTime(at) }) : done,
+  done: true,
+});
+
 /** What is done stays in its place, with its time, and can be opened again. */
 const doneSteps = (
   settled: HandoverSettled,
   figures: CounterMoney,
-  { t, money, isToday, time, dateTime }: CounterFormat,
+  format: CounterFormat,
 ): CounterPoint[] => {
+  const { t, money } = format;
   const { deposit } = figures;
-  const when = (date: Date) => (isToday(date) ? time(date) : dateTime(date));
   const step = (
-    point: Pick<CounterPoint, "id" | "icon" | "label" | "action"> & { actionLabel?: string },
+    point: Parameters<typeof doneStep>[1],
     done: string,
     at: Date | null,
-  ): CounterPoint => ({
-    actionLabel: t("counter.action.view"),
-    ...point,
-    detail: at ? t("phone.doneAt", { done, time: when(at) }) : done,
-    done: true,
-  });
+  ): CounterPoint => doneStep(format, point, done, at);
   return [
     settled.identity &&
       step(
@@ -223,8 +242,28 @@ export const phonePoints = ({
     ];
   }
   // Coming back, the machine is looked at before the money.
-  const inspection = status === "ongoing" ? points.filter((p) => p.id === "inspection") : [];
-  const others = points.filter((point) => !inspection.includes(point));
+  const openInspection = status === "ongoing" ? points.filter((p) => p.id === "inspection") : [];
+  const others = points.filter((point) => !openInspection.includes(point));
+  // Finished, it keeps its row, like the steps before the pickup.
+  const keepsReturn =
+    settled.returnInspection !== null &&
+    (status === "ongoing" || status === "completed") &&
+    !points.some((point) => point.id === "inspection");
+  const inspection = keepsReturn
+    ? [
+        doneStep(
+          format,
+          {
+            id: "inspection",
+            icon: "inspection",
+            label: format.t("counter.point.returnInspection"),
+            action: "start-return-inspection",
+          },
+          format.t("phone.inspectionDone"),
+          settled.returnInspection,
+        ),
+      ]
+    : openInspection;
   return [
     ...points.filter((point) => LEADING.has(point.id)),
     ...inspection,

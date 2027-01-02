@@ -11763,6 +11763,7 @@
     "testPaymentBusy": "Pembayaran simulasi sedang diproses. Coba lagi sebentar lagi.",
     "storeNotAcceptingReservations": "Toko ini sedang tidak menerima reservasi online. {hasContact, select, yes {Hubungi toko: {contact}} other {Silakan hubungi toko secara langsung.}}",
     "generic": "Terjadi kesalahan",
+    "offlineNotSaved": "Tidak ada koneksi. Perubahan belum disimpan: coba lagi setelah koneksi kembali.",
     "contractNotSignable": "Kontrak ini tidak dapat ditandatangani lagi.",
     "contractSignatureRequired": "Toko ini mewajibkan pelanggan menandatangani kontraknya sebelum pengambilan.",
     "inspectionRequired": "Toko ini mewajibkan pemeriksaan persediaan sebelum langkah ini. Catat pemeriksaannya terlebih dahulu, lalu coba lagi.",

@@ -27,6 +27,7 @@ import {
   type NavigationItem,
   TAB_BAR_KEYS,
 } from "@/components/dashboard/dashboard-navigation.constants";
+import { useHiddenModules } from "@/components/instance-provider";
 import { NavSubItemBadge } from "@/components/dashboard/nav-sub-item-badge";
 import { useHoverIntent } from "@/hooks/use-hover-intent";
 import {
@@ -334,12 +335,13 @@ export const DashboardNavigation = ({
   /** Requests waiting on the owner, shown on Réservations. */
   pendingRequestCount?: number;
 }) => {
+  const hiddenModules = useHiddenModules();
   return (
     <SidebarContent className="max-md:px-m ">
       <SidebarGroup>
         <SidebarGroupContent>
           <SidebarMenu>
-            {buildNavigationItems(aiCredits, pendingRequestCount).map((item) => (
+            {buildNavigationItems(aiCredits, pendingRequestCount, hiddenModules).map((item) => (
               <DashboardNavItem key={item.href} item={item} pathname={pathname} />
             ))}
           </SidebarMenu>

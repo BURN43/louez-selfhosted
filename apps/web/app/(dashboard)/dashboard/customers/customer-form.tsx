@@ -118,7 +118,7 @@ export const CustomerForm = ({
           placement="sticky"
           data-under-tab-bar
           className={cn(
-            "z-10 -mx-(--dashboard-gutter) mb-[calc(-1*(var(--dashboard-tabbar-h,0px)+--spacing(2)))] bg-background/95 pb-[calc(var(--dashboard-tabbar-h,0px)+--spacing(3))] backdrop-blur md:static md:mx-zero md:mb-zero md:edge-none md:bg-transparent md:p-zero md:backdrop-blur-none",
+            "z-10 -mx-(--dashboard-gutter) mb-[calc(-1*(var(--dashboard-tabbar-h,0px)+--spacing(2)))] bg-background/95 pb-[calc(max(var(--dashboard-tabbar-h,0px),env(safe-area-inset-bottom,0px))+--spacing(3))] backdrop-blur md:static md:mx-zero md:mb-zero md:edge-none md:bg-transparent md:p-zero md:backdrop-blur-none",
             typing && "pointer-coarse:static",
           )}
         >

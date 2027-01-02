@@ -83,7 +83,7 @@ export const createCheckoutValidator = (
       phone: z
         .string()
         .min(1, t("errors.phoneRequired"))
-        .refine((value) => isValidPhoneFormat(value), t("errors.invalidPhone")),
+        .refine((value) => isValidPhoneFormat(value, options.country), t("errors.invalidPhone")),
       isBusinessCustomer: z.boolean(),
       companyName: z.string(),
       companyNumber: z.string().max(64),

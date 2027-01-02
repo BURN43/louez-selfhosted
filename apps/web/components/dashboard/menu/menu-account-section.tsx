@@ -23,6 +23,7 @@ import { GroupedListSection } from "@/components/dashboard/shared/grouped-list-s
 import { UserAvatar } from "@/components/dashboard/shared/user-avatar";
 import { ThemeToggle } from "@/components/dashboard/theme-toggle";
 import { useInstanceConfig } from "@/components/instance-provider";
+import { usePublicEnv } from "@/components/shared/public-env-provider";
 import { LanguageSwitcher } from "@/components/ui/language-switcher";
 import { useDashboardSidebarData } from "@/contexts/dashboard-sidebar-data-context";
 import { useLegalLinks } from "@/hooks/use-legal-links";
@@ -46,7 +47,9 @@ export const MenuAccountSection = () => {
   const tLegal = useTranslations("dashboard.legalLinks");
   const { userId, userEmail, userImage, isPlatformAdmin } = useDashboardSidebarData();
   // The platform admin area is billing only (app/admin): absent when billing is off.
-  const { billingEnabled } = useInstanceConfig();
+  const { billingEnabled, selfHosted } = useInstanceConfig();
+  // « Help » is the support chat: no key, no chat to open.
+  const { NEXT_PUBLIC_GLEAP_API_KEY: gleapApiKey } = usePublicEnv();
   const { unseenCount } = useWhatsNew();
   const install = useInstallPromptEntry();
   const push = usePushPrimerEntry();
@@ -82,27 +85,31 @@ export const MenuAccountSection = () => {
         {install.visible && (
           <MenuPromptRow icon={DownloadIcon} label={install.label} onOpen={install.open} />
         )}
-        <GroupedListRow
-          render={<Link href={WHATS_NEW_PAGE_PATH} />}
-          icon={WhatsNewLineIcon}
-          trailing={
-            unseenCount > 0 && (
-              /* News is not a task: the sidebar's quiet neutral dot, no count. */
-              <span aria-hidden className="bg-muted-foreground/50 size-2 shrink-0 corner-full" />
-            )
-          }
-          chevron
-        >
-          {tWhatsNew("title")}
-          {unseenCount > 0 && <span className="sr-only">{tWhatsNew("unread")}</span>}
-        </GroupedListRow>
-        <GroupedListRow
-          render={<button type="button" onClick={() => Gleap.open()} />}
-          icon={HelpLineIcon}
-          className="w-full text-left"
-        >
-          {tSidebar("help")}
-        </GroupedListRow>
+        {!selfHosted && (
+          <GroupedListRow
+            render={<Link href={WHATS_NEW_PAGE_PATH} />}
+            icon={WhatsNewLineIcon}
+            trailing={
+              unseenCount > 0 && (
+                /* News is not a task: the sidebar's quiet neutral dot, no count. */
+                <span aria-hidden className="bg-muted-foreground/50 size-2 shrink-0 corner-full" />
+              )
+            }
+            chevron
+          >
+            {tWhatsNew("title")}
+            {unseenCount > 0 && <span className="sr-only">{tWhatsNew("unread")}</span>}
+          </GroupedListRow>
+        )}
+        {gleapApiKey && (
+          <GroupedListRow
+            render={<button type="button" onClick={() => Gleap.open()} />}
+            icon={HelpLineIcon}
+            className="w-full text-left"
+          >
+            {tSidebar("help")}
+          </GroupedListRow>
+        )}
         {legal.links.map((link) => (
           <GroupedListRow
             key={link.id}

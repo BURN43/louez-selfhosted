@@ -49,7 +49,8 @@ import {
 import { cn, formatCurrency } from "@louez/utils";
 
 import { useDashboardRouter } from "@/components/dashboard/dashboard-local-navigation";
-import { useInstanceConfig } from "@/components/instance-provider";
+import { useHiddenModules, useInstanceConfig } from "@/components/instance-provider";
+import type { OptionalModule } from "@/lib/hidden-modules";
 import { useStore } from "@/contexts/store-context";
 import { useDebounce } from "@/hooks/use-debounce";
 import {
@@ -79,6 +80,8 @@ type CommandActionBase = {
   icon: ComponentType<{ className?: string }>;
   keywords: string;
   label: string;
+  /** Left out while this module has no service on the instance. */
+  module?: OptionalModule;
   shortcut?: string;
   value: string;
 };
@@ -142,6 +145,7 @@ export const DashboardCommandPalette = ({
   const { getAbsoluteUrl } = useStorefrontUrl(storeSlug);
   const { dismissFeature } = useWhatsNew();
   const { billingEnabled } = useInstanceConfig();
+  const hiddenModules = useHiddenModules();
 
   // The server can't tell Mac from PC: the shortcut appears once hydrated,
   // never as "Ctrl K" turning into "⌘ K".
@@ -240,6 +244,7 @@ export const DashboardCommandPalette = ({
         billingPagesEnabled,
         electronicInvoicingEnabled,
         isPlatformAdmin,
+        hiddenModules,
       }).map((item) => ({
         ...item,
         content: getSearchableMessageText(messages, item.searchPaths),
@@ -252,6 +257,7 @@ export const DashboardCommandPalette = ({
       billingPagesEnabled,
       isPlatformAdmin,
       electronicInvoicingEnabled,
+      hiddenModules,
       messages,
     ],
   );
@@ -464,6 +470,7 @@ export const DashboardCommandPalette = ({
             "conversations discussions echanges clients conseiller appels transcriptions chats customer calls transcripts",
           icon: ChatIcon,
           kind: "navigate",
+          module: "aiAssistant",
           href: "/dashboard/ai-assistant/conversations",
         },
         {
@@ -472,6 +479,7 @@ export const DashboardCommandPalette = ({
           keywords: "conseiller advisor ia ai vitrine widget chatbot configuration",
           icon: BotIcon,
           kind: "navigate",
+          module: "aiAssistant",
           href: "/dashboard/ai-assistant/advisor",
         },
         {
@@ -480,6 +488,7 @@ export const DashboardCommandPalette = ({
           keywords: "agent vocal voix telephone appels numero voice phone calls number",
           icon: PhoneCallIcon,
           kind: "navigate",
+          module: "aiVoice",
           href: "/dashboard/ai-assistant/voice",
         },
         {
@@ -510,7 +519,11 @@ export const DashboardCommandPalette = ({
     ...commandGroups
       .map((group) => ({
         ...group,
-        items: queryTokens.length > 0 ? group.items.filter(matchesQuery) : group.items,
+        items: group.items.filter(
+          (action: CommandAction) =>
+            !(action.module && hiddenModules.includes(action.module)) &&
+            (queryTokens.length === 0 || matchesQuery(action)),
+        ),
       }))
       .filter((group) => group.items.length > 0),
     ...entityGroups,

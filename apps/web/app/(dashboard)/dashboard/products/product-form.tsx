@@ -258,6 +258,7 @@ export function ProductForm({
       window.removeEventListener("resize", update);
     };
   }, []);
+  const [saveError, setSaveError] = useState<string | null>(null);
   // The store's first live product, just created: its dialog offers the test
   // reservation, then the product list opens.
   const [firstProductId, setFirstProductId] = useState<string | null>(null);
@@ -518,6 +519,7 @@ export function ProductForm({
     }),
     validators: { onDynamic: productFormSchema },
     onSubmitInvalid: ({ value }) => {
+      setSaveError(t("validationError"));
       const validationResult = productFormSchema.safeParse(value);
       const validationDetails = validationResult.success
         ? []
@@ -557,6 +559,7 @@ export function ProductForm({
         clearProductCopyDraft();
       }
 
+      setSaveError(null);
       try {
         const saved = await submitProduct(toProductSaveInput(value, showsDeliveryMode));
         analyticsRef.current?.submitted(meta.intent);
@@ -620,6 +623,7 @@ export function ProductForm({
           const duplicateIndexes = details.duplicateRateTierIndexes ?? [];
           setPendingDuplicateRateTierIndexes(duplicateIndexes);
 
+          setSaveError(t("pricingTiers.duplicateDurationError"));
           toastManager.add({
             title: t("pricingTiers.duplicateDurationError"),
             type: "error",
@@ -627,6 +631,7 @@ export function ProductForm({
           return;
         }
 
+        setSaveError(getActionErrorMessage(error));
         toastManager.add({
           title: getActionErrorMessage(error),
           type: "error",
@@ -747,6 +752,7 @@ export function ProductForm({
 
   const handleReset = useCallback(() => {
     form.reset();
+    setSaveError(null);
   }, [form]);
 
   // The stock dialog's Annuler (or Échap) undoes what changed while it was
@@ -962,7 +968,10 @@ export function ProductForm({
       <>
         <form.AppForm>
           <form.Form>
-            <div className="relative flex gap-[calc(var(--space-xxl)*5/3)]">
+            <div
+              data-squared-fields={isInPlace ? "" : undefined}
+              className="relative flex gap-[calc(var(--space-xxl)*5/3)]"
+            >
               <div className="min-w-0 flex-1 space-y-xxl max-md:space-y-zero">
                 <div id="section-product" className={sectionClass("product")}>
                   <ProductFormSectionProduct
@@ -1073,6 +1082,7 @@ export function ProductForm({
             <FloatingSaveBar
               isDirty={isDirty && !isStockDialogOpen}
               isLoading={isSaving}
+              error={saveError}
               onReset={handleReset}
             />
             {leaveGuard.dialog}

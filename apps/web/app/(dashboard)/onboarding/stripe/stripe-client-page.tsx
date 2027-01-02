@@ -26,7 +26,7 @@ export function OnboardingStripeClientPage() {
   const router = useRouter();
   const t = useTranslations("onboarding.stripe");
   const tCommon = useTranslations("common");
-  const { form, reservationMode, isPending, isNavigating } = useStripeStep();
+  const { form, reservationMode, continueWithoutStripe, isPending, isNavigating } = useStripeStep();
   const { startStripeConnect, isConnecting, hasPendingAccount } = useStripeConnectStart({
     fromReeent: false,
   });
@@ -91,14 +91,16 @@ export function OnboardingStripeClientPage() {
             </Button>
             {reservationMode === "payment" ? (
               <>
-                <form.SubscribeButton
+                <Button
+                  type="button"
                   touch
                   variant="outline"
+                  onClick={continueWithoutStripe}
                   disabled={isConnecting}
-                  isPending={isNavigating}
+                  isPending={isPending}
                 >
                   {t("reeent.later")}
-                </form.SubscribeButton>
+                </Button>
                 <Button
                   type="button"
                   touch

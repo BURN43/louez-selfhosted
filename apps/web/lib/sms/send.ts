@@ -744,7 +744,7 @@ async function sendToCustomer({
   if (!quotaCheck.allowed) return quotaCheck.error;
 
   // Validate and normalize phone number
-  const phoneValidation = validateAndNormalizePhone(customer.phone);
+  const phoneValidation = validateAndNormalizePhone(customer.phone, store.settings?.country);
   if (!phoneValidation.valid || !phoneValidation.normalized) {
     return { success: false, error: phoneValidation.error || "Invalid phone number format" };
   }

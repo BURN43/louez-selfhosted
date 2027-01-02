@@ -1,11 +1,11 @@
 "use client";
 
-import { type CSSProperties, useCallback, useEffect, useRef } from "react";
+import { type CSSProperties, type MouseEvent, useCallback, useEffect, useRef } from "react";
 
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 
-import { Button } from "@louez/ui";
+import { Button, toastManager } from "@louez/ui";
 import {
   ActionBar,
   ActionBarActions,
@@ -28,6 +28,7 @@ import { useLeaveGuard } from "@/hooks/use-leave-guard";
 import { useOnline } from "@/hooks/use-online";
 import { setSaveBarVisible } from "@/hooks/use-save-bar";
 import { isDemoPath } from "@/lib/landing-demos/policy";
+import { isOffline } from "@/lib/orpc/errors";
 
 interface FloatingSaveBarProps {
   /** Whether the form has unsaved changes */
@@ -41,6 +42,8 @@ interface FloatingSaveBarProps {
   isLoading: boolean;
   /** Callback to reset the form to its initial state */
   onReset: () => void;
+  /** Why the last save failed, kept in the phone's bar until the next try. */
+  error?: string | null;
   /** Optional callback for forms without a wrapping <form> element */
   onSubmit?: () => void;
   /** Optional form ID for external submit button */
@@ -94,6 +97,7 @@ export function FloatingSaveBar({
   isDirty,
   changeCount,
   isLoading,
+  error,
   onReset,
   onSubmit,
   formId,
@@ -101,6 +105,7 @@ export function FloatingSaveBar({
   reserveSpace = true,
 }: FloatingSaveBarProps) {
   const t = useTranslations("common");
+  const tErrors = useTranslations("errors");
   const saveShortcut = useKeyboardHotkey("save");
   const isOnline = useOnline();
   const inLandingDemo = isDemoPath(usePathname() ?? "");
@@ -118,6 +123,16 @@ export function FloatingSaveBar({
   const { dialog: leaveDialog } = useLeaveGuard(isDirty && !inLandingDemo, {
     onSave: saveThenSettle,
   });
+
+  // Without network nothing leaves: say so, and keep the changes and the button.
+  const handleSave = (event: MouseEvent<HTMLButtonElement>) => {
+    if (isOffline()) {
+      event.preventDefault();
+      toastManager.add({ title: tErrors("offlineNotSaved"), type: "error" });
+      return;
+    }
+    onSubmit?.();
+  };
 
   // Esc cancels, read through a ref so the listener is set once per open bar.
   const cancelRef = useRef(onReset);
@@ -144,8 +159,8 @@ export function FloatingSaveBar({
     return () => setSaveBarVisible(false);
   }, [isDirty]);
 
-  // Without a network a save only waits, its button spinning: say so, before
-  // and during. Nothing is kept on the device, so the page has to stay open.
+  // Without a network a save cannot leave: say so before it is pressed. Nothing
+  // is kept on the device, so the page has to stay open.
   const status = !isOnline
     ? t("offlineNotSaved")
     : changeCount
@@ -158,11 +173,15 @@ export function FloatingSaveBar({
       {isDirty && !inLandingDemo ? (
         <PhoneActionBar
           note={
-            isOnline ? undefined : (
+            !isOnline ? (
               <span role="status" className="font-semibold text-warning">
                 {status}
               </span>
-            )
+            ) : error && !isLoading ? (
+              <span role="alert" className="font-semibold text-destructive">
+                {error}
+              </span>
+            ) : undefined
           }
         >
           <Button
@@ -178,7 +197,7 @@ export function FloatingSaveBar({
             type={onSubmit || formId ? "button" : "submit"}
             form={formId}
             isPending={isLoading}
-            onClick={onSubmit}
+            onClick={handleSave}
             className={cn("flex-[1.5]", PHONE_BUTTON_SHAPE, PHONE_MAIN_BUTTON, STORE_ACCENT_TONE)}
             data-attr="save-bar.phone-save"
           >
@@ -240,7 +259,7 @@ export function FloatingSaveBar({
             // send an untouched form (it then falls through to the browser).
             disabled={!isDirty}
             data-keyboard-shortcut-save={isDirty ? "" : undefined}
-            onClick={onSubmit}
+            onClick={handleSave}
           >
             {t("save")}
             <Kbd className="hidden sm:inline-flex">{saveShortcut.label}</Kbd>

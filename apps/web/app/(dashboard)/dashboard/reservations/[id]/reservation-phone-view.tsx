@@ -438,6 +438,8 @@ export const ReservationPhoneView = ({
   const unanswered = status === "pending" || status === "quote";
   const points = phonePoints({ status, model, figures, format, settled });
   const next = status === "confirmed" ? points.find((point) => !point.done) : undefined;
+  // Closed with nothing left to do: the line that says so stays, above what was done.
+  const closed = status === "completed" && points.every((point) => point.done);
   const length = format.length(new Date(reservation.startDate), new Date(reservation.endDate));
   const delivers = reservation.outboundMethod === "address";
   const address = [reservation.deliveryAddress, reservation.deliveryCity]
@@ -449,6 +451,13 @@ export const ReservationPhoneView = ({
       : status === "ongoing" && points.length > 0
         ? t("phone.beforeReturn")
         : model.pointsHeading;
+  const quiet =
+    !unanswered && (heading || model.quietNote) ? (
+      <p className="flex items-center gap-s pb-l text-body-l font-semibold">
+        <Check aria-hidden className="size-5 shrink-0" />
+        {heading || model.quietNote}
+      </p>
+    ) : null;
 
   return (
     <div className="md:hidden">
@@ -504,7 +513,9 @@ export const ReservationPhoneView = ({
         {unanswered ? <Amounts length={length} /> : null}
         {points.length > 0 ? (
           <>
-            {heading ? (
+            {closed ? (
+              quiet
+            ) : heading ? (
               <h2 data-phone-title className={cn("mb-m text-body-xl", unanswered && "mt-l")}>
                 {heading}
               </h2>
@@ -515,12 +526,9 @@ export const ReservationPhoneView = ({
               ))}
             </ul>
           </>
-        ) : !unanswered && (heading || model.quietNote) ? (
-          <p className="flex items-center gap-s pb-l text-body-l font-semibold">
-            <Check aria-hidden className="size-5 shrink-0" />
-            {heading || model.quietNote}
-          </p>
-        ) : null}
+        ) : (
+          quiet
+        )}
         {unanswered ? null : (
           <LinkRow
             label={t("payments")}

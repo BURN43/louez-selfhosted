@@ -95,6 +95,7 @@ export const ProductPhoneGallery = ({
             <Badge
               variant="default"
               size="lg"
+              data-photo-label
               className="pointer-events-none absolute start-2.5 top-2.5 corner-xs bg-foreground text-background"
             >
               {t("mainBadge")}

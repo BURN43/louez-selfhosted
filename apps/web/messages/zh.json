@@ -11763,6 +11763,7 @@
     "testPaymentBusy": "模拟付款正在处理中，请稍后重试。",
     "storeNotAcceptingReservations": "该商店目前不接受在线预订。{hasContact, select, yes {商店联系方式：{contact}} other {请直接联系商店。}}",
     "generic": "发生错误",
+    "offlineNotSaved": "没有网络连接。更改尚未保存，请在恢复连接后重试。",
     "contractNotSignable": "此合同已无法签署。",
     "contractSignatureRequired": "该店铺要求客户在取货前签署合同。",
     "inspectionRequired": "该店铺要求在此步骤之前完成设备状况检查。请先记录检查，然后重试。",

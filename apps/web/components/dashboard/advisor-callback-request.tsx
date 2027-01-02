@@ -6,7 +6,8 @@ import { useTranslations } from "next-intl";
 import { Alert, AlertAction, AlertDescription, AlertTitle, Button, toastManager } from "@louez/ui";
 import { useCopyToClipboard } from "@louez/ui/hooks/use-copy-to-clipboard";
 
-import { formatPhoneForDisplay } from "@/lib/sms/phone";
+import { useStoreCountry } from "@/contexts/store-context";
+import { formatPhoneForDisplay, normalizePhoneNumber } from "@/lib/sms/phone";
 
 interface AdvisorCallbackRequestProps {
   message: string | null;
@@ -21,6 +22,7 @@ export const AdvisorCallbackRequest = ({ message, number }: AdvisorCallbackReque
   const t = useTranslations("dashboard.settings.aiAdvisor.conversations.callback");
   const tCommon = useTranslations("common");
   const tPhone = useTranslations("dashboard.phoneContact");
+  const country = useStoreCountry();
 
   const { copy } = useCopyToClipboard({
     onCopy: () => toastManager.add({ title: tPhone("copySuccess"), type: "success" }),
@@ -54,7 +56,7 @@ export const AdvisorCallbackRequest = ({ message, number }: AdvisorCallbackReque
             <div className="space-y-xxs">
               <p className="text-body-s">{t("number")}</p>
               <p className="text-body-m text-foreground font-medium tabular-nums">
-                {formatPhoneForDisplay(number)}
+                {formatPhoneForDisplay(number, country)}
               </p>
             </div>
           )}
@@ -67,7 +69,10 @@ export const AdvisorCallbackRequest = ({ message, number }: AdvisorCallbackReque
             <Copy className="h-4 w-4" />
             {tCommon("copy")}
           </Button>
-          <Button className="h-11 flex-1 sm:flex-none" render={<a href={`tel:${number}`} />}>
+          <Button
+            className="h-11 flex-1 sm:flex-none"
+            render={<a href={`tel:${normalizePhoneNumber(number, country) ?? number}`} />}
+          >
             <PhoneCall className="h-4 w-4" />
             {t("call")}
           </Button>

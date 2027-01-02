@@ -206,3 +206,8 @@ test("covers direct dashboard pages and ignores routes outside the dashboard", (
   ]);
   assert.deepEqual(getDashboardBreadcrumbItems("/onboarding", {}), []);
 });
+
+test("the SMS trail skips the plan's page on an instance without billing", () => {
+  const hrefs = getDashboardBreadcrumbItems("/dashboard/sms", {}, false).map((item) => item.href);
+  assert.deepEqual(hrefs, ["/dashboard/settings", "/dashboard/sms"]);
+});

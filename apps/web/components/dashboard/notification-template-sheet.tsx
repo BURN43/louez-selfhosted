@@ -24,6 +24,7 @@ import { SegmentedControl, SegmentedControlItem } from "@louez/ui/components/seg
 import { cn } from "@louez/utils";
 import { SMS_TEMPLATE_MAX_LENGTH } from "@louez/validations";
 
+import { useInstanceConfig } from "@/components/instance-provider";
 import { replaceSmsVariables } from "./sms-preview";
 import type {
   CustomerNotificationTemplate,
@@ -570,6 +571,7 @@ export function NotificationTemplateSheet({
 }: NotificationTemplateSheetProps) {
   const t = useTranslations("dashboard.settings.notifications.templateSheet");
   const tc = useTranslations("common");
+  const { billingEnabled } = useInstanceConfig();
   const smsVariables: readonly SmsVariable[] =
     eventType === "thank_you_review" ? REVIEW_SMS_VARIABLES : SMS_VARIABLES;
 
@@ -954,7 +956,8 @@ export function NotificationTemplateSheet({
                       </p>
                     </div>
                     <p className="text-muted-foreground text-body-xs">
-                      {store.name} • Propulsé par Louez.io
+                      {store.name}
+                      {billingEnabled && " • Propulsé par Louez.io"}
                     </p>
                   </div>
                 </div>

@@ -11,6 +11,7 @@ import {
   groupNavigationItemsForMenu,
   toNavigationAiCredits,
 } from "@/components/dashboard/util.navigation-menu";
+import { useHiddenModules } from "@/components/instance-provider";
 import { useDashboardSidebarData } from "@/contexts/dashboard-sidebar-data-context";
 import { useReservationPolling } from "@/contexts/reservation-polling-context";
 import { aiCreditsQueries } from "@/lib/queries/ai-credits.queries";
@@ -33,12 +34,17 @@ export const DashboardMenu = () => {
   const { planSlug, aiCredits = null } = useDashboardSidebarData();
   // The same live counts as the sidebar: requests waiting, the AI wallet.
   const { pendingCount } = useReservationPolling();
+  const hiddenModules = useHiddenModules();
   const balanceQuery = useQuery({
     ...aiCreditsQueries.balance(),
     enabled: aiCredits !== null,
   });
   const navigationGroups = groupNavigationItemsForMenu(
-    buildNavigationItems(toNavigationAiCredits(balanceQuery.data, aiCredits), pendingCount),
+    buildNavigationItems(
+      toNavigationAiCredits(balanceQuery.data, aiCredits),
+      pendingCount,
+      hiddenModules,
+    ),
   );
 
   return (

@@ -7,6 +7,8 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import { useInstanceConfig } from "@/components/instance-provider";
+
 import { useDashboardBreadcrumbs } from "./dashboard-breadcrumbs-context";
 import { useDashboardPathname } from "./dashboard-local-navigation";
 import { getDashboardBreadcrumbItems } from "./util.dashboard-breadcrumbs";
@@ -16,8 +18,9 @@ export const DashboardBreadcrumbs = ({ inert = false }: { inert?: boolean }) => 
   const currentPathname = useDashboardPathname();
   const t = useTranslations("dashboard.breadcrumbs");
   const { labels, pathname: providedPathname } = useDashboardBreadcrumbs();
+  const { billingEnabled } = useInstanceConfig();
   const pathname = providedPathname ?? currentPathname;
-  const breadcrumbItems = getDashboardBreadcrumbItems(pathname, labels);
+  const breadcrumbItems = getDashboardBreadcrumbItems(pathname, labels, billingEnabled);
   const homeLabel = t("home");
 
   // Short of room, the sections in between give way first, down to a letter

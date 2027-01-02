@@ -64,6 +64,7 @@ import { useAppForm } from "@/hooks/form/form";
 import { useUnsavedChanges } from "@/hooks/form/use-unsaved-changes";
 import { apiErrorKey } from "@/lib/orpc/errors";
 import { orpc } from "@/lib/orpc/react";
+import { localizeDatePattern } from "@/lib/utils/store-date";
 import { useFormatLocale } from "@/hooks/use-format-locale";
 import { SeasonalSchedulesCard } from "./seasonal-schedules-card";
 import { TimeSlotInput } from "./time-slot-input";
@@ -73,7 +74,9 @@ const MAX_RANGES_PER_DAY = 4;
 /** A closure day as written, on its own calendar day; a date the store saved malformed shows as is. */
 const formatClosureDay = (value: string, locale: Locale) => {
   const day = parseISO(value.slice(0, 10));
-  return isValid(day) ? format(day, "dd MMM yyyy", { locale }) : value;
+  return isValid(day)
+    ? format(day, localizeDatePattern("dd MMM yyyy", locale?.code), { locale })
+    : value;
 };
 
 interface Store {

@@ -108,7 +108,7 @@ export const TopProductsTable = ({
                   onClick={readOnly ? (event) => event.preventDefault() : undefined}
                   aria-disabled={readOnly || undefined}
                   title={product.productName}
-                  className="focus-visible:ring-ring line-clamp-2 corner-s font-medium break-words whitespace-normal hover:underline focus-visible:ring-2 focus-visible:outline-none md:block md:truncate md:line-clamp-none"
+                  className="pointer-coarse:py-l focus-visible:ring-ring line-clamp-2 corner-s font-medium break-words whitespace-normal hover:underline focus-visible:ring-2 focus-visible:outline-none md:block md:truncate md:line-clamp-none"
                 >
                   {product.productName}
                 </Link>

@@ -12,7 +12,7 @@ import {
 
 import { getSuperPdpEnrollment } from "@/app/(dashboard)/dashboard/settings/invoicing/queries";
 import { ElectronicInvoicingNotAvailable } from "@/components/dashboard/electronic-invoicing-not-available";
-import { isElectronicInvoicingEnabled } from "@/lib/invoicing/feature";
+import { isElectronicInvoicingEnabled, isElectronicInvoicingShown } from "@/lib/invoicing/feature";
 import { getCurrentStore } from "@/lib/store-context";
 
 import { getReceivedInvoicesPage } from "./queries";
@@ -55,6 +55,11 @@ const PurchaseInvoicesPage = async ({ searchParams }: PurchaseInvoicesPageProps)
     getTranslations("dashboard.purchaseInvoices"),
     isElectronicInvoicingEnabled(store.id),
   ]);
+
+  // A French scheme: a store elsewhere has no such page.
+  if (featureEnabled && !(await isElectronicInvoicingShown(store))) {
+    redirect("/dashboard/settings");
+  }
 
   if (!featureEnabled) {
     return (

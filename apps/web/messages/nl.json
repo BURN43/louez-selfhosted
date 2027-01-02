@@ -11763,6 +11763,7 @@
     "testPaymentBusy": "De gesimuleerde betaling is al bezig. Probeer het zo meteen opnieuw.",
     "storeNotAcceptingReservations": "Deze winkel neemt op dit moment geen online reserveringen aan. {hasContact, select, yes {Neem contact op met de winkel: {contact}} other {Neem rechtstreeks contact op met de winkel.}}",
     "generic": "Er is een fout opgetreden",
+    "offlineNotSaved": "Geen verbinding. De wijziging is nog niet opgeslagen: probeer het opnieuw zodra de verbinding terug is.",
     "contractNotSignable": "Dit contract kan niet meer worden ondertekend.",
     "contractSignatureRequired": "Deze winkel vereist dat de klant zijn contract ondertekent vóór het ophalen.",
     "inspectionRequired": "Deze winkel vereist een opnameverslag vóór deze stap. Leg het eerst vast en probeer het daarna opnieuw.",

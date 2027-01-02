@@ -12,6 +12,7 @@ import { useTranslations } from "next-intl";
 import { Alert, AlertDescription, Badge, Skeleton } from "@louez/ui";
 
 import type { IntegrationCatalogItem } from "@/lib/integrations/registry/types";
+import { useHiddenModules } from "@/components/instance-provider";
 import { SearchInput } from "@/components/ui/search-input";
 import { orpc } from "@/lib/orpc/react";
 
@@ -203,6 +204,7 @@ export function IntegrationsCatalogView({ canRequest }: { canRequest: boolean })
       ? (catalogQuery.data.integrations as unknown as IntegrationCatalogItem[])
       : [];
 
+  const hiddenModules = useHiddenModules();
   const [search, setSearch] = useState("");
   const [requestOpen, setRequestOpen] = useState(false);
   const [requestTool, setRequestTool] = useState("");
@@ -241,7 +243,10 @@ export function IntegrationsCatalogView({ canRequest }: { canRequest: boolean })
     ...integrations
       .filter(
         (item): item is IntegrationCatalogItem & { category: "calendar" | "insurance" } =>
-          item.category === "calendar" || item.category === "insurance",
+          item.category === "calendar" ||
+          (item.category === "insurance" &&
+            // Switched on earlier, it stays reachable to be switched off.
+            (item.enabled || item.id !== TULIP_INTEGRATION_ID || !hiddenModules.includes("tulip"))),
       )
       .map((item): Entry => {
         const name = resolveMessage(item.nameKey, item.id);

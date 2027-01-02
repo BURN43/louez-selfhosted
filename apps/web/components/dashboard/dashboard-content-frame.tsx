@@ -1,6 +1,11 @@
+"use client";
+
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { LogoIcon, Separator, SidebarInset } from "@louez/ui";
+import { Separator, SidebarInset } from "@louez/ui";
+
+import { BrandMark, useInstanceBrand } from "@/components/shared/instance-brand-provider";
+
 export const DashboardContentFrame = ({
   mobileTrigger,
   phoneTitle,
@@ -20,6 +25,8 @@ export const DashboardContentFrame = ({
   bottomBar?: ReactNode;
   children: ReactNode;
 }) => {
+  const brand = useInstanceBrand();
+
   return (
     <SidebarInset className="min-h-0 min-w-0 overflow-clip">
       {/* The sheet's own top: white like the page, a hairline under it, no
@@ -44,10 +51,10 @@ export const DashboardContentFrame = ({
             <Link
               data-phone-nav
               href="/dashboard"
-              aria-label="Louez"
+              aria-label={brand?.name ?? "Louez"}
               className="touch-target relative focus-visible:ring-ring/40 shrink-0 corner-m outline-hidden focus-visible:ring-[3px] md:hidden group-has-[[data-phone-header-title]]/head:hidden"
             >
-              <LogoIcon size={26} className="size-[26px]" />
+              <BrandMark size={26} className="size-[26px]" />
             </Link>
           )}
           <div className="contents group-has-[[data-phone-header-title]]/head:max-md:hidden">

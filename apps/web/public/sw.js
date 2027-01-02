@@ -24,8 +24,8 @@ self.addEventListener('push', (event) => {
   const title = payload.title || 'Louez';
   const options = {
     body: payload.body || '',
-    icon: '/icons/icon-192.png',
-    badge: '/icons/icon-192.png',
+    icon: '/api/app-icon/192',
+    badge: '/api/app-icon/192',
     tag: payload.tag,
     data: { url: payload.url || '/dashboard' },
   };

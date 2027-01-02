@@ -7,6 +7,7 @@ import { PartyPopper, Share2 } from "lucide-react";
 import { Button } from "@louez/ui";
 import { IconTile } from "@louez/ui/components/icon-tile";
 
+import { useHiddenModules } from "@/components/instance-provider";
 import { DeleteTestReservationButton } from "./delete-test-reservation-button";
 
 interface TestReservationFinishProps {
@@ -23,6 +24,7 @@ export const TestReservationFinish = ({
   hasMarketplaceChannel,
 }: TestReservationFinishProps) => {
   const t = useTranslations("dashboard.testReservation.done");
+  const marketplaceHidden = useHiddenModules().includes("marketplace");
 
   return (
     <div className="space-y-l">
@@ -40,7 +42,7 @@ export const TestReservationFinish = ({
           <Share2 />
           {t("share")}
         </Button>
-        {hasMarketplaceChannel && (
+        {hasMarketplaceChannel && !marketplaceHidden && (
           <Button variant="outline" render={<Link href="/dashboard/settings/marketplace" />}>
             {t("marketplace")}
           </Button>

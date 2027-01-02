@@ -11763,6 +11763,7 @@
     "testPaymentBusy": "O pagamento simulado já está em andamento. Tente novamente em instantes.",
     "storeNotAcceptingReservations": "Esta loja não está aceitando reservas online no momento. {hasContact, select, yes {Entre em contato com a loja: {contact}} other {Entre em contato diretamente com a loja.}}",
     "generic": "Ocorreu um erro",
+    "offlineNotSaved": "Sem conexão. A alteração ainda não foi salva: tente novamente quando a conexão voltar.",
     "contractNotSignable": "Este contrato já não pode ser assinado.",
     "contractSignatureRequired": "Esta loja exige que o cliente assine o contrato antes da retirada.",
     "inspectionRequired": "Esta loja exige uma vistoria antes deste passo. Registre-a primeiro e tente novamente.",

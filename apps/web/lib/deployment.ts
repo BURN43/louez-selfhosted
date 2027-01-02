@@ -1,6 +1,7 @@
 import { isEmailConfigured } from '@louez/email'
 
 import { isBillingEnabled } from '@/lib/billing/mode'
+import { isSelfHosted } from '@/lib/hosting'
 import { getSourceUrl } from '@/lib/source-code'
 
 /**
@@ -39,5 +40,6 @@ export function getInstanceConfig() {
     googleAuthConfigured: isGoogleAuthConfigured(),
     billingEnabled: isBillingEnabled(),
     sourceUrl: getSourceUrl(),
+    selfHosted: isSelfHosted(),
   }
 }

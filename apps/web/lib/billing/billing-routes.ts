@@ -11,7 +11,7 @@ export const BILLING_STATEMENTS_PATH = `${BILLING_SETTINGS_PATH}/statements`;
  * Pages that exist only for platform billing (louez-billing docs/plans/design.md §7.2):
  * plans and invoices, referrals, the per-store admin pricing, the billing settings,
  * and the platform finance area. With
- * LOUEZ_BILLING off the proxy answers 404 for them before any layout runs, so an
+ * LOUEZ_BILLING off the proxy sends them to /dashboard (404 outside it) before any layout runs, so an
  * unsigned visitor gets the same answer as an owner, and each page also checks the mode
  * itself. AI credits have their own switch (`areAiCreditsEnabled`), which needs
  * platform billing too.

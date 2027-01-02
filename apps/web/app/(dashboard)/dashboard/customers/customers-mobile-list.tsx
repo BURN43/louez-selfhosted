@@ -17,7 +17,7 @@ import {
 } from "@louez/ui/components/list";
 
 import { isPlaceholderCustomerEmail } from "@/components/dashboard/util.advisor-conversation";
-import { useStoreTimezone } from "@/contexts/store-context";
+import { useStoreCountry, useStoreTimezone } from "@/contexts/store-context";
 import { useFormatLocale } from "@/hooks/use-format-locale";
 import { useFormatMoney } from "@/hooks/use-format-money";
 import { formatPhoneForDisplay } from "@/lib/sms/phone";
@@ -54,6 +54,7 @@ export const CustomersMobileList = ({
   const t = useTranslations("dashboard.customers");
   const formatMoney = useFormatMoney();
   const timezone = useStoreTimezone();
+  const country = useStoreCountry();
   const { intl: formatLocale } = useFormatLocale();
 
   return (
@@ -64,7 +65,7 @@ export const CustomersMobileList = ({
           const details = [
             isBusiness ? `${customer.firstName} ${customer.lastName}`.trim() : null,
             customer.city,
-            customer.phone ? formatPhoneForDisplay(customer.phone) : null,
+            customer.phone ? formatPhoneForDisplay(customer.phone, country) : null,
           ].filter(Boolean);
           // Shown wider than a phone: the e-mail gives way, the date stays whole.
           const hasEmail = !isPlaceholderCustomerEmail(customer.email);

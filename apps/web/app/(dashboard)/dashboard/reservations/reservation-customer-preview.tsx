@@ -12,6 +12,7 @@ import { formatCurrency } from "@louez/utils";
 
 import { EmailContactPopover } from "@/components/dashboard/email-contact-popover";
 import { PhoneContactPopover } from "@/components/dashboard/phone-contact-popover";
+import { useStoreCountry } from "@/contexts/store-context";
 import { useFormatLocale } from "@/hooks/use-format-locale";
 import { orpc } from "@/lib/orpc/react";
 import { formatPhoneForDisplay } from "@/lib/sms/phone";
@@ -73,6 +74,7 @@ export function ReservationCustomerPreview({
   };
   const name = `${customer.firstName} ${customer.lastName}`.trim();
 
+  const country = useStoreCountry();
   const queryClient = useQueryClient();
   const prefetchDetails = () => void queryClient.prefetchQuery(customerPreviewQuery(customer.id));
   const { data: details, isPending } = useQuery({
@@ -126,7 +128,7 @@ export function ReservationCustomerPreview({
                 onOpenChange={handleMenuOpenChange}
               >
                 <Phone className="size-3.5 shrink-0" />
-                <span className="font-data">{formatPhoneForDisplay(details.phone)}</span>
+                <span className="font-data">{formatPhoneForDisplay(details.phone, country)}</span>
               </PhoneContactPopover>
             )
           )}

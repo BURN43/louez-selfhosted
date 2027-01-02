@@ -74,7 +74,7 @@ export const TopProductsAnalytics = ({ products }: TopProductsAnalyticsProps) =>
               <Link
                 href={`/dashboard/products/${product.productId}`}
                 title={product.productName}
-                className="focus-visible:ring-ring block truncate corner-s font-medium hover:underline focus-visible:ring-2 focus-visible:outline-none"
+                className="pointer-coarse:py-l focus-visible:ring-ring block truncate corner-s font-medium hover:underline focus-visible:ring-2 focus-visible:outline-none"
               >
                 {product.productName}
               </Link>

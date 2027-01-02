@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 
+import { isSelfHosted } from "@/lib/hosting";
 import { getCurrentStore } from "@/lib/store-context";
 
 import { WhatsNewPageContent } from "./whats-new-page-content";
@@ -9,6 +10,8 @@ import { WhatsNewPageContent } from "./whats-new-page-content";
 export const instant = false;
 
 export default async function WhatsNewPage() {
+  // Louez's product news: an instance its operator hosts does not carry them.
+  if (isSelfHosted()) redirect("/dashboard");
   const store = await getCurrentStore();
 
   if (!store) {

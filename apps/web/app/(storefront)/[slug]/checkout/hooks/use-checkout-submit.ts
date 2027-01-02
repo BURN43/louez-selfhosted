@@ -51,6 +51,8 @@ interface CheckoutDeliverySelection {
 interface UseCheckoutSubmitParams {
   storeId: string;
   storeSlug: string;
+  /** ISO-2 country of the store, for a phone typed without its country code. */
+  storeCountry?: string;
   reservationMode: ReservationMode;
   /**
    * A test checkout (lib/test-reservations): no completion event, its failures say
@@ -114,6 +116,7 @@ class SubmitError extends Error {
 export const useCheckoutSubmit = ({
   storeId,
   storeSlug,
+  storeCountry,
   reservationMode,
   isTestMode,
   locale,
@@ -156,6 +159,7 @@ export const useCheckoutSubmit = ({
 
       const payload = buildReservationPayload({
         storeId,
+        storeCountry,
         locale,
         values,
         items,

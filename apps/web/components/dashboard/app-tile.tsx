@@ -1,6 +1,6 @@
-import { LogoIcon } from "@louez/ui";
-
 import { cn } from "@louez/utils";
+
+import { BrandMark } from "@/components/shared/instance-brand-provider";
 
 interface AppTileProps {
   /** Side in px; the corners follow (a home-screen squircle, 22.5%). */
@@ -31,6 +31,6 @@ export const AppTile = ({ size, className }: AppTileProps) => (
   >
     {/* Sized by a `size-` class: menu rows shrink any svg without one to
         16px. */}
-    <LogoIcon className="size-[72%] text-[#100e0b]" />
+    <BrandMark className="size-[72%] text-[#100e0b]" />
   </span>
 );

@@ -169,3 +169,21 @@ test("only the entries of the online store editor are marked as another space", 
   ]);
   assert.equal(opensOnlineStoreEditor("/online-storefront"), false);
 });
+
+test("a module without its service on this instance is left out", () => {
+  const options = {
+    billingEnabled: false,
+    legacyBillingEnabled: false,
+    billingPagesEnabled: false,
+    electronicInvoicingEnabled: false,
+    isPlatformAdmin: false,
+  };
+  const modules = ["review-booster", "marketplace", "tulip"];
+  const all = ids(options);
+  for (const id of modules) assert.ok(all.includes(id), id);
+  const shown = ids({ ...options, hiddenModules: ["reviewBooster", "marketplace", "tulip"] });
+  assert.deepEqual(
+    shown,
+    all.filter((id) => !modules.includes(id)),
+  );
+});

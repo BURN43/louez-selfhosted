@@ -17,6 +17,7 @@ import type {
   NavigationAiCredits,
   NavigationMenuGroup,
 } from "@/components/dashboard/util.navigation-menu";
+import type { OptionalModule } from "@/lib/hidden-modules";
 
 /**
  * The dashboard's places, in one list: the sidebar draws it as its nav (and
@@ -157,30 +158,56 @@ const buildAiAssistantItem = (aiCredits: NavigationAiCredits | null): Navigation
   };
 };
 
+/** The entries that only make sense with a module's service. */
+const MODULE_ENTRIES: Partial<Record<OptionalModule, readonly string[]>> = {
+  aiAssistant: ["aiAssistant"],
+  aiVoice: ["aiVoice"],
+  aiVisibility: ["visibilityAi", "analyticsAi"],
+};
+
+const withoutHiddenModules = (
+  items: NavigationItem[],
+  hiddenModules: readonly OptionalModule[],
+): NavigationItem[] => {
+  const hidden = new Set(hiddenModules.flatMap((module) => MODULE_ENTRIES[module] ?? []));
+  if (hidden.size === 0) return items;
+  return items
+    .filter((item) => !hidden.has(item.key))
+    .map((item) =>
+      item.items ? { ...item, items: item.items.filter((child) => !hidden.has(child.key)) } : item,
+    );
+};
+
 /**
  * The nav is one flat, evenly spaced list. It used to be split into titled
  * sections ("Catalogue", "Gestion"), then into untitled runs with air between
  * them — but every row already names its page, so the grouping only added
  * height and an uneven rhythm. The order still follows the old sections.
  * `pendingRequestCount` is the requests waiting on the owner, on Réservations.
+ * `hiddenModules` are the ones without their service on this instance.
  */
 export const buildNavigationItems = (
   aiCredits: NavigationAiCredits | null,
   pendingRequestCount = 0,
-): NavigationItem[] => [
-  ...mainNavigation.map((item) =>
-    item.key === "reservations" ? { ...item, badgeCount: pendingRequestCount } : item,
-  ),
-  buildAiAssistantItem(aiCredits),
-  ...catalogNavigation,
-  // Purchase invoices (reception) are reachable from Settings → Facturation
-  // électronique while e-invoicing adoption is low; add them back to the nav
-  // once merchants actually live in that inbox.
-  // « Se faire connaître », then its results.
-  visibilityNavigation,
-  ...analyticsNavigation,
-  ...managementNavigation,
-];
+  hiddenModules: readonly OptionalModule[] = [],
+): NavigationItem[] =>
+  withoutHiddenModules(
+    [
+      ...mainNavigation.map((item) =>
+        item.key === "reservations" ? { ...item, badgeCount: pendingRequestCount } : item,
+      ),
+      buildAiAssistantItem(aiCredits),
+      ...catalogNavigation,
+      // Purchase invoices (reception) are reachable from Settings → Facturation
+      // électronique while e-invoicing adoption is low; add them back to the nav
+      // once merchants actually live in that inbox.
+      // « Se faire connaître », then its results.
+      visibilityNavigation,
+      ...analyticsNavigation,
+      ...managementNavigation,
+    ],
+    hiddenModules,
+  );
 
 /** Entries the phone's tab bar already shows, so its "Menu" leaves them out. */
 export const TAB_BAR_KEYS: ReadonlySet<string> = new Set(["home", "reservations", "customers"]);

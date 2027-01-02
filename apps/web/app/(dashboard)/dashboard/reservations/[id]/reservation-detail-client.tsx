@@ -1418,6 +1418,7 @@ function ReservationDetailView({
           payments,
           contractSignedAt: contractSigned ? reservation.signedAt : null,
           inspection: hasDeparture ? departureInspection : null,
+          returnInspection: hasReturn ? returnInspection : null,
         }),
         shortcuts,
         stripeConfigured,

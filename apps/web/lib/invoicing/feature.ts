@@ -1,4 +1,9 @@
+import { eq } from "drizzle-orm";
+
+import { db, storeLegalProfiles } from "@louez/db";
+
 import { env } from "@/env";
+import { isSelfHosted } from "@/lib/hosting";
 import { log } from "@/lib/evlog";
 import { getPostHogServer } from "@/lib/posthog";
 
@@ -27,4 +32,24 @@ export async function isElectronicInvoicingEnabled(storeId: string): Promise<boo
     );
     return true;
   }
+}
+
+/**
+ * Whether the dashboard offers electronic invoicing (the settings entry, the supplier
+ * invoices): a French scheme (approved platforms, its deadlines), nothing to a store
+ * elsewhere. On a self-hosted instance it is left out unless the store is French or
+ * already issues its invoices here. Louez Cloud keeps its rollout as it is.
+ */
+export async function isElectronicInvoicingShown(store: {
+  id: string;
+  settings: { country?: string | null } | null;
+}): Promise<boolean> {
+  if (!(await isElectronicInvoicingEnabled(store.id))) return false;
+  if (!isSelfHosted() || (store.settings?.country || "FR") === "FR") return true;
+  const [profile] = await db
+    .select({ invoicingEnabled: storeLegalProfiles.invoicingEnabled })
+    .from(storeLegalProfiles)
+    .where(eq(storeLegalProfiles.storeId, store.id))
+    .limit(1);
+  return profile?.invoicingEnabled ?? false;
 }

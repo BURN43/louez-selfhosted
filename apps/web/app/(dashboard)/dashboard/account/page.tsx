@@ -32,6 +32,7 @@ import { SignOutButton } from "./sign-out-button";
 import { PasskeySettings } from "@/components/auth/passkey-settings";
 import { getNativeAppContext } from "@/lib/native/app-context.server";
 import { getRequestFormatLocale } from "@/lib/i18n/format-locale.server";
+import { localizeDatePattern } from "@/lib/utils/store-date";
 
 // TODO: Cache Components adoption. Refactor this route so this opt-out can be removed.
 // See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
@@ -107,7 +108,9 @@ export default async function AccountSettingsPage({
           label={t("accountSettings.memberSince")}
           control={
             <span className="text-muted-foreground text-body-m">
-              {format(user.createdAt, "dd MMMM yyyy", { locale: dateLocale })}
+              {format(user.createdAt, localizeDatePattern("dd MMMM yyyy", dateLocale?.code), {
+                locale: dateLocale,
+              })}
             </span>
           }
         />

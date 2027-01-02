@@ -58,9 +58,17 @@ export const useStripeStep = () => {
     updatePreview({ reservationMode });
   }, [reservationMode, updatePreview]);
 
+  // « Later » leaves Stripe unconnected: the store takes requests until it is, never
+  // bookings it has no way to be paid for.
+  const continueWithoutStripe = () => {
+    form.setFieldValue("reservationMode", "request");
+    void form.handleSubmit();
+  };
+
   return {
     form,
     reservationMode,
+    continueWithoutStripe,
     isNavigating,
     isPending: completeOnboardingMutation.isPending || isNavigating,
   };

@@ -11763,6 +11763,7 @@
     "testPaymentBusy": "シミュレーション決済はすでに処理中です。しばらくしてからもう一度お試しください。",
     "storeNotAcceptingReservations": "このストアは現在オンライン予約を受け付けていません。{hasContact, select, yes {ストアの連絡先：{contact}} other {ストアに直接お問い合わせください。}}",
     "generic": "エラーが発生しました",
+    "offlineNotSaved": "接続がありません。変更はまだ保存されていません。接続が戻ったらもう一度お試しください。",
     "contractNotSignable": "この契約はもう署名できません。",
     "contractSignatureRequired": "このストアでは、受け取り前にお客様が契約に署名する必要があります。",
     "inspectionRequired": "このストアでは、この手順の前に状態点検が必要です。先に記録してから、もう一度お試しください。",

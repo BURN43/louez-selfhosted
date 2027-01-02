@@ -71,8 +71,8 @@ export const usePushPrimerEntry = () => {
       const reg = await navigator.serviceWorker.ready;
       await reg.showNotification(t("confirmTitle"), {
         body: t("confirmBody"),
-        icon: "/icons/icon-192.png",
-        badge: "/icons/icon-192.png",
+        icon: "/api/app-icon/192",
+        badge: "/api/app-icon/192",
       });
     } catch {
       /* already confirmed via toast */

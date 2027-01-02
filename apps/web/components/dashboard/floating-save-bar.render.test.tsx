@@ -31,7 +31,7 @@ afterEach(() => {
 });
 
 const calls: string[] = [];
-const show = async (props: { isDirty: boolean; isLoading?: boolean }) => {
+const show = async (props: { isDirty: boolean; isLoading?: boolean; error?: string }) => {
   calls.length = 0;
   const { FloatingSaveBar } = await import("./floating-save-bar");
   const mounted = mount(
@@ -39,6 +39,7 @@ const show = async (props: { isDirty: boolean; isLoading?: boolean }) => {
       <FloatingSaveBar
         isDirty={props.isDirty}
         isLoading={props.isLoading ?? false}
+        error={props.error}
         onReset={() => calls.push("discard")}
         onSubmit={() => calls.push("save")}
       />
@@ -68,4 +69,16 @@ test("without a network the bar says nothing is saved yet, until it is back", as
   online = true;
   act(() => void window.dispatchEvent(new window.Event("online")));
   assert.ok(!bar()?.textContent?.includes(note));
+});
+
+test("without a network pressing save keeps the changes here instead of waiting", async () => {
+  online = false;
+  const bar = await show({ isDirty: true });
+  for (const button of bar()?.querySelectorAll("button") ?? []) act(() => button.click());
+  assert.deepEqual(calls, ["discard"]);
+});
+
+test("a failed save says why in the phone's bar", async () => {
+  const bar = await show({ isDirty: true, error: "Not saved: too many photos" });
+  assert.equal(bar()?.querySelector('[role="alert"]')?.textContent, "Not saved: too many photos");
 });

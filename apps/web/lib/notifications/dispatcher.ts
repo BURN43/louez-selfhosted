@@ -736,7 +736,7 @@ function buildAdminSmsMessage(
  * Send SMS to store owner (admin notification)
  */
 async function sendAdminSms(
-  storeId: string,
+  store: Pick<NotificationContext["store"], "id" | "settings">,
   ownerPhone: string,
   eventType: string,
   message: string,
@@ -753,7 +753,7 @@ async function sendAdminSms(
   }
 
   // Check quota
-  const quota = await getSmsQuotaStatus(storeId);
+  const quota = await getSmsQuotaStatus(store.id);
   if (!quota.allowed) {
     return {
       success: false,
@@ -763,18 +763,18 @@ async function sendAdminSms(
   }
 
   // Validate and normalize phone number
-  const phoneResult = validateAndNormalizePhone(ownerPhone);
+  const phoneResult = validateAndNormalizePhone(ownerPhone, store.settings?.country);
   if (!phoneResult.valid || !phoneResult.normalized) {
     return { success: false, error: phoneResult.error || "Invalid phone number" };
   }
   const formattedPhone = phoneResult.normalized;
 
   // Determine credit source
-  const creditSource = await determineSmsSource(storeId);
+  const creditSource = await determineSmsSource(store.id);
 
   // Once the provider accepts it, it is delivered: its record never makes it go out again.
   return deliverSms({
-    storeId,
+    storeId: store.id,
     reservationId,
     to: formattedPhone,
     message,
@@ -1002,7 +1002,7 @@ export async function sendStoreNotificationChannel(
     if (!ctx.store.ownerPhone) return { skipped: "the store has no owner phone" };
     await beforeSend();
     const smsResult = await sendAdminSms(
-      ctx.store.id,
+      ctx.store,
       ctx.store.ownerPhone,
       eventType,
       buildAdminSmsMessage(eventType, ctx, locale),
@@ -1094,7 +1094,7 @@ export async function dispatchNotification(
     try {
       const message = buildAdminSmsMessage(eventType, ctx, locale);
       const smsResult = await deps.sendAdminSms(
-        ctx.store.id,
+        ctx.store,
         ctx.store.ownerPhone,
         eventType,
         message,
@@ -1305,7 +1305,7 @@ export async function dispatchAdminReminder(
       locale,
     );
     const smsResult = await sendAdminSms(
-      ctx.store.id,
+      ctx.store,
       ctx.store.ownerPhone,
       eventType,
       message,
@@ -1485,7 +1485,7 @@ export async function dispatchAdminDigest(ctx: AdminDigestContext): Promise<Noti
       returns: ctx.returns.length,
       url: ctx.dashboardUrl,
     });
-    const smsResult = await sendAdminSms(ctx.store.id, ctx.store.ownerPhone, "digest", message);
+    const smsResult = await sendAdminSms(ctx.store, ctx.store.ownerPhone, "digest", message);
     result.sms = {
       sent: smsResult.success,
       error: smsResult.error,

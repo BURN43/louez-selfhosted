@@ -48,6 +48,18 @@ test("an instance without a key is not configured, and asks Google nothing", asy
   assert.equal(places.isGooglePlacesConfigured(), true);
 });
 
+test("a place looked up without a key is no error: nothing to report, nothing asked", async (t) => {
+  const error = t.mock.method(console, "error", () => {});
+  env.GOOGLE_PLACES_API_KEY = undefined;
+  assert.deepEqual(await places.lookupPlaceDetails("place"), {
+    details: null,
+    failure: "temporary",
+  });
+  await places.searchPlaces("Ar Mor");
+  assert.equal(error.mock.callCount(), 0);
+  assert.equal(calls, 0);
+});
+
 test("no listing found is an answer, not a failure", async () => {
   for (const body of [
     { status: "ZERO_RESULTS", results: [] },

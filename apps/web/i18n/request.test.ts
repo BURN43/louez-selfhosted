@@ -25,6 +25,11 @@ mock.module("@/lib/storefront/get-store-by-slug", {
   namedExports: { getStoreBySlug: async () => ({ settings: storeSettings }) },
 });
 
+let instanceStore: { settings: { locale?: string | null; country?: string } } | null = null;
+mock.module("@/lib/instance-store.server", {
+  namedExports: { getInstanceStore: async () => instanceStore },
+});
+
 before(async () => {
   ({ proxy } = await import("../proxy"));
   ({ default: configure } = await import("./request"));
@@ -126,4 +131,15 @@ test("a storefront without a chosen language speaks its country's to a crawler",
   } finally {
     storeSettings = { locale: "pl" };
   }
+});
+
+test("a one-store instance's sign-in speaks its store's language to a browser that asks none", async () => {
+  instanceStore = { settings: { locale: null, country: "DE" } };
+  try {
+    assert.equal((await visit("/login")).locale, "de");
+    assert.equal((await visit("/login", "es-ES")).locale, "es", "the browser wins");
+  } finally {
+    instanceStore = null;
+  }
+  assert.equal((await visit("/login")).locale, "fr", "no store yet");
 });

@@ -17,6 +17,8 @@ import { getCheckoutFieldsSubmission } from "./util.checkout-custom-fields";
 interface BuildReservationPayloadInput {
   storeId: string;
   locale: Locale;
+  /** ISO-2 country of the store: a phone typed without its country code is one of its own. */
+  storeCountry?: string;
   values: CheckoutFormValues;
   items: CartItem[];
   /**
@@ -87,6 +89,7 @@ const buildCheckoutFieldsPayload = (
 
 export const buildReservationPayload = ({
   storeId,
+  storeCountry,
   locale,
   values,
   items,
@@ -112,7 +115,7 @@ export const buildReservationPayload = ({
     email: values.email,
     firstName: values.firstName,
     lastName: values.lastName,
-    phone: normalizePhoneNumber(values.phone) ?? values.phone,
+    phone: normalizePhoneNumber(values.phone, storeCountry) ?? values.phone,
     customerType: values.isBusinessCustomer ? "business" : "individual",
     companyName: values.isBusinessCustomer ? values.companyName.trim() : undefined,
     companyNumber: values.isBusinessCustomer ? optionalTrimmed(values.companyNumber) : undefined,

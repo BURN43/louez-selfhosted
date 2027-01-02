@@ -1246,7 +1246,7 @@
         "pending": "ausstehend",
         "customers": "Kunden",
         "newCustomers": "neu",
-        "vsPreviousPeriod": "vs vorherige Periode"
+        "vsPreviousPeriod": "zum vorherigen Zeitraum"
       },
       "chart": {
         "title": "Umsatzentwicklung",
@@ -1351,7 +1351,7 @@
         "toDeliver": "zu übergeben",
         "toRecover": "abzuholen",
         "toProcess": "Zu bearbeiten",
-        "vsLastMonth": "vs letzter Monat",
+        "vsLastMonth": "zum Vormonat",
         "completed": "{count, plural, one {# abgeschlossen} other {# abgeschlossen}}"
       },
       "activity": {
@@ -2474,7 +2474,7 @@
         "viewOnStorefront": "Im Shop ansehen",
         "stats": {
           "revenue": "Umsatz",
-          "vsPrevious30Days": "vs. vorherige 30 Tage",
+          "vsPrevious30Days": "zu den vorherigen 30 Tagen",
           "reservations": "Buchungen",
           "reservationsSubtitle": "{upcoming} bevorstehend · {completed} abgeschlossen",
           "utilization": "Auslastung",
@@ -2821,7 +2821,7 @@
         "phase": {
           "pendingTitle": "Anfrage zu beantworten",
           "paymentTitle": "Zahlung läuft",
-          "received": "Vor {span} eingegangen",
+          "received": "{span} seit Eingang",
           "startsAt": "beginnt {day} um {time}",
           "startsIn": "beginnt {relative} ({day})",
           "pickupIn": "Abholung {relative}",
@@ -4635,7 +4635,7 @@
         "day": "Tag",
         "week": "Woche",
         "month": "Monat",
-        "timeline": "Timeline"
+        "timeline": "Zeitleiste"
       },
       "filterByProduct": "Nach Produkt filtern",
       "allProducts": "Alle Produkte",
@@ -4828,11 +4828,11 @@
       "revenueAbbrev": "Eingänge",
       "reservationsCount": "{count, plural, one {# Buchung} other {# Buchungen}}",
       "paymentsCount": "{count, plural, one {# Zahlung} other {# Zahlungen}}",
-      "vsLastMonth": "vs Vormonat",
+      "vsLastMonth": "zum Vormonat",
       "lastMonth": "letzter Monat",
       "onReservations": "bei {count} Buchungen",
       "sinceBeginning": "seit Beginn",
-      "vsLastPeriod": "vs vorheriger Zeitraum",
+      "vsLastPeriod": "zum vorherigen Zeitraum",
       "occupancySubtitle": "{count, plural, one {# aktive Einheit · nach Buchungsdaten} other {# aktive Einheiten · nach Buchungsdaten}}",
       "upcomingRevenueCount": "{count, plural, =0 {keine zukünftigen Buchungen mit offenem Betrag} one {# zukünftige Buchung mit offenem Betrag} other {# zukünftige Buchungen mit offenem Betrag}}",
       "durationDays": "{days, plural, one {{days, number, ::.0} Tag} other {{days, number, ::.0} Tage}}",
@@ -4850,7 +4850,7 @@
       "conversions": "Bestellungen",
       "conversionRate": "Conversion-Rate",
       "revenue": "Umsatz",
-      "vsPreviousPeriod": "vs vorheriger Zeitraum",
+      "vsPreviousPeriod": "zum vorherigen Zeitraum",
       "period": {
         "7d": "7 Tage",
         "30d": "30 Tage",
@@ -11763,6 +11763,7 @@
     "testPaymentBusy": "Die simulierte Zahlung läuft bereits. Versuche es gleich noch einmal.",
     "storeNotAcceptingReservations": "Dieser Shop nimmt gerade keine Online-Reservierungen an. {hasContact, select, yes {Kontaktieren Sie den Shop: {contact}} other {Bitte kontaktieren Sie den Shop direkt.}}",
     "generic": "Ein Fehler ist aufgetreten",
+    "offlineNotSaved": "Keine Verbindung. Die Änderung ist noch nicht gespeichert. Bitte erneut versuchen, sobald die Verbindung wieder da ist.",
     "contractNotSignable": "Dieser Vertrag kann nicht mehr unterschrieben werden.",
     "contractSignatureRequired": "Dieses Geschäft verlangt, dass der Kunde seinen Vertrag vor der Abholung unterschreibt.",
     "inspectionRequired": "Dieses Geschäft verlangt vor diesem Schritt ein Übergabeprotokoll. Erstellen Sie es zuerst und versuchen Sie es dann erneut.",

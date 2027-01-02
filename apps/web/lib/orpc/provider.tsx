@@ -40,6 +40,9 @@ export function ORPCProvider({ children }: ORPCProviderProps) {
             // Retry failed requests once
             retry: 1,
           },
+          // Offline, a save fails at once with its message and the button
+          // works again. By default it would wait for the network, spinning.
+          mutations: { networkMode: 'always' },
         },
       })
   )

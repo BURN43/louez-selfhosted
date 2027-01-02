@@ -261,12 +261,22 @@ export function validateAndNormalizePhone(
   };
 }
 
-export function isValidPhoneFormat(phone: string): boolean {
-  return validateAndNormalizePhone(phone).valid;
+export function isValidPhoneFormat(
+  phone: string,
+  defaultCountryCode?: string | null,
+): boolean {
+  return validateAndNormalizePhone(phone, defaultCountryCode).valid;
 }
 
-export function formatPhoneForDisplay(phone: string): string {
-  const phoneNumber = parsePhoneNumberValue(phone);
+/**
+ * The number as it is read abroad ("+49 30 123456"). One saved without its
+ * country code belongs to `defaultCountryCode`, the store's own country.
+ */
+export function formatPhoneForDisplay(
+  phone: string,
+  defaultCountryCode?: string | null,
+): string {
+  const phoneNumber = parsePhoneNumberValue(phone, defaultCountryCode);
 
   if (!phoneNumber?.isPossible()) {
     return phone;

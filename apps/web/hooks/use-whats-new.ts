@@ -2,6 +2,7 @@
 
 import { useCallback, useContext, useMemo } from "react";
 
+import { useInstanceConfig } from "@/components/instance-provider";
 import { WhatsNewContext } from "@/components/shared/whats-new-provider";
 
 import {
@@ -41,6 +42,8 @@ export function useWhatsNew(): UseWhatsNew {
     throw new Error("useWhatsNew must be used within a WhatsNewProvider.");
   }
 
+  // Louez's news are not the news of an instance its operator hosts.
+  const { selfHosted } = useInstanceConfig();
   const { dismissFeature, isFeatureDismissed, markSeen, unseenIds } = context;
 
   const markAllSeen = useCallback(() => {
@@ -54,11 +57,11 @@ export function useWhatsNew(): UseWhatsNew {
 
   const isFeatureNew = useCallback(
     (featureId: string) => {
-      if (isFeatureDismissed(featureId)) return false;
+      if (selfHosted || isFeatureDismissed(featureId)) return false;
       const announcement = WHATS_NEW_ANNOUNCEMENTS.find((item) => item.featureId === featureId);
       return announcement !== undefined && isWithinBadgeWindow(announcement);
     },
-    [isFeatureDismissed],
+    [isFeatureDismissed, selfHosted],
   );
 
   return useMemo(

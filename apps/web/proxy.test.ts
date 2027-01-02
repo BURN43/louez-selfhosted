@@ -4,8 +4,8 @@ import { afterEach, before, describe, test } from "node:test";
 import { NextRequest } from "next/server";
 
 // The proxy's share of the self-host gating (louez-billing docs/plans/design.md §7.2):
-// with LOUEZ_BILLING off, billing pages answer 404 before any layout sends the visitor
-// to the login, and no referral cookie is captured.
+// with LOUEZ_BILLING off, billing pages lead back to the dashboard (404 outside it)
+// before any layout runs, and no referral cookie is captured.
 
 process.env.SKIP_ENV_VALIDATION = "true";
 process.env.LOUEZ_MODE = "platform";
@@ -29,7 +29,7 @@ describe("proxy billing gate", () => {
   const visit = (path: string, host = "localhost:3000") =>
     proxy(new NextRequest(new URL(path, `http://${host}`), { headers: { host } }));
 
-  test("billing pages answer 404 when billing is off, for anyone", async () => {
+  test("billing pages lead to the dashboard when billing is off, for anyone", async () => {
     for (const path of [
       "/dashboard/settings/subscription",
       "/dashboard/subscription?plans=1",
@@ -39,11 +39,13 @@ describe("proxy billing gate", () => {
       "/dashboard/settings/referrals",
       "/dashboard/ai-credits",
       "/dashboard/settings/admin",
-      "/admin",
-      "/admin/finance",
     ]) {
       const response = await visit(path);
-      assert.equal(response.status, 404, path);
+      assert.equal(response.status, 307, path);
+      assert.equal(response.headers.get("location"), "http://localhost:3000/dashboard", path);
+    }
+    for (const path of ["/admin", "/admin/finance"]) {
+      assert.equal((await visit(path)).status, 404, path);
     }
   });
 
@@ -51,7 +53,7 @@ describe("proxy billing gate", () => {
     process.env.LOUEZ_MODE = "standalone";
     try {
       for (const path of ["/dashboard/billing", "/dashboard/settings/billing"]) {
-        assert.equal((await visit(path)).status, 404, path);
+        assert.equal((await visit(path)).status, 307, path);
       }
     } finally {
       process.env.LOUEZ_MODE = "platform";

@@ -118,7 +118,6 @@ function logPlacesApiError(
 export async function searchPlaces(query: string): Promise<PlaceSearchLookup> {
   const apiKey = getApiKey()
   if (!apiKey) {
-    console.error('GOOGLE_PLACES_API_KEY is not configured')
     return { ok: false, failure: 'not_configured' }
   }
 
@@ -188,7 +187,7 @@ export async function getPlaceDetails(placeId: string): Promise<PlaceDetails | n
 export async function lookupPlaceDetails(placeId: string): Promise<PlaceLookup> {
   const apiKey = getApiKey()
   if (!apiKey) {
-    console.error('GOOGLE_PLACES_API_KEY is not configured')
+    // Expected on a self-hosted instance: the page goes without Google's reviews.
     return { details: null, failure: 'temporary' }
   }
 

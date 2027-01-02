@@ -49,6 +49,7 @@ import { usePushPrimerEntry } from "@/components/dashboard/push-primer";
 import { ReservationsPausedSidebarItem } from "@/components/dashboard/reservations-paused-sidebar-item";
 import { SidebarLink } from "@/components/dashboard/sidebar-link";
 import { LouezLockup } from "@/components/shared/louez-lockup";
+import { usePublicEnv } from "@/components/shared/public-env-provider";
 import { SourceCodeLink } from "@/components/shared/source-code-link";
 import { StoreSwitcher } from "@/components/dashboard/store-switcher";
 import { ThemeMenuSub } from "@/components/dashboard/theme-toggle";
@@ -194,7 +195,7 @@ const StoreHeader = ({
                 <SidebarLink
                   href={storefront.primaryHref}
                   target="_blank"
-                  className="text-muted-foreground hover:text-foreground hover:bg-foreground/10 focus-visible:ring-ring ease-lagon absolute top-1/2 right-[calc(var(--space-xl)+var(--space-m)+1rem-0.375rem)] flex size-7 -translate-y-1/2 items-center justify-center corner-s transition-colors duration-150 outline-hidden group-data-[collapsible=icon]:hidden focus-visible:ring-2"
+                  className="touch-target text-muted-foreground hover:text-foreground hover:bg-foreground/10 focus-visible:ring-ring ease-lagon absolute top-1/2 right-[calc(var(--space-xl)+var(--space-m)+1rem-0.375rem)] flex size-7 -translate-y-1/2 items-center justify-center corner-s transition-colors duration-150 outline-hidden group-data-[collapsible=icon]:hidden focus-visible:ring-2"
                 />
               }
             >
@@ -388,6 +389,10 @@ const UserMenu = ({
 /** Opens the Gleap widget — a button, not a route, but it reads as a nav row. */
 const HelpButton = () => {
   const t = useTranslations("dashboard.sidebar");
+  const { NEXT_PUBLIC_GLEAP_API_KEY: gleapApiKey } = usePublicEnv();
+
+  // No support chat on this instance: nothing to open.
+  if (!gleapApiKey) return null;
 
   return (
     <SidebarMenuItem>
@@ -415,6 +420,7 @@ export const DashboardSidebar = ({
   setup,
 }: DashboardSidebarProps) => {
   const tNavigation = useTranslations("dashboard.navigation");
+  const { selfHosted } = useInstanceConfig();
   const pathname = useDashboardPathname();
   const install = useInstallPromptEntry();
   const push = usePushPrimerEntry();
@@ -484,7 +490,7 @@ export const DashboardSidebar = ({
               assistant={setup.assistant}
               isOnline={setup.isOnline}
             />
-            <WhatsNewSidebarItem />
+            {!selfHosted && <WhatsNewSidebarItem />}
             <HelpButton />
           </SidebarMenu>
           {/* <ReferralSidebarWidget /> */}

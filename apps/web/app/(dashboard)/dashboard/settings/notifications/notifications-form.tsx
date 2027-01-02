@@ -14,6 +14,7 @@ import { Alert, AlertDescription, AlertTitle } from "@louez/ui";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@louez/ui";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@louez/ui";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@louez/ui";
+import { useHiddenModules } from "@/components/instance-provider";
 import { NotificationTemplateSheet } from "@/components/dashboard/notification-template-sheet";
 import { PurchaseEntry } from "@/components/native/purchase-entry";
 import { SettingsRow, SettingsSection } from "@/components/dashboard/settings-section";
@@ -154,6 +155,7 @@ export const NotificationsForm = ({
   const [settings, setSettings] = useState(initialSettings);
   const [ownerPhone, setOwnerPhone] = useState(initialOwnerPhone || "");
   const [discordWebhookUrl, setDiscordWebhookUrl] = useState(initialWebhookUrl || "");
+  const smsOffered = !useHiddenModules().includes("sms");
   const isSmsConfigured = ownerPhone !== "";
   const isDiscordConnected = discordWebhookUrl !== "";
 
@@ -460,6 +462,7 @@ export const NotificationsForm = ({
       showEmail={group === "reminder" || NOTIFICATION_EVENTS_WITH_OWNER_EMAIL.includes(event.type)}
       showPush={group !== "reminder"}
       onToggle={handleToggle}
+      smsOffered={smsOffered}
       smsUnavailable={smsReason}
       discordUnavailable={discordReason}
       isPending={isTogglePending}
@@ -479,6 +482,7 @@ export const NotificationsForm = ({
         onToggle={handleCustomerToggle}
         onEditTemplate={templateEditor(event.type)}
         editTemplateLabel={t("customerTemplates.title")}
+        smsOffered={smsOffered}
         smsUnavailable={!offersSms ? t("customerEvents.emailOnly") : customerSmsReason}
         isPending={isTogglePending}
       />
@@ -497,7 +501,7 @@ export const NotificationsForm = ({
     <TooltipProvider>
       <div className="space-y-xxl">
         {/* SMS credits concern both tabs: said once, above them. */}
-        {smsLimitReached ? (
+        {!smsOffered ? null : smsLimitReached ? (
           <Alert variant="error">
             <WarningIcon className="h-4 w-4" />
             <AlertTitle>{t("sms.noCreditsLeft")}</AlertTitle>
@@ -563,7 +567,10 @@ export const NotificationsForm = ({
             {/* One table for every event, grouped, instead of three folds. */}
             <SettingsSection title={t("events.title")}>
               <div>
-                <ChannelHeader label={t("events.event")} channels={ADMIN_CHANNEL_HEADERS} />
+                <ChannelHeader
+                  label={t("events.event")}
+                  channels={offeredChannels(ADMIN_CHANNEL_HEADERS, smsOffered)}
+                />
                 <EventGroup title={t("events.reservation.title")} />
                 {reservationEvents.map((event) => adminRow(event, "reservation"))}
                 <EventGroup title={t("events.payment.title")} />
@@ -682,7 +689,7 @@ export const NotificationsForm = ({
               <div>
                 <ChannelHeader
                   label={t("events.event")}
-                  channels={CUSTOMER_CHANNEL_HEADERS}
+                  channels={offeredChannels(CUSTOMER_CHANNEL_HEADERS, smsOffered)}
                   trailingSpacer
                 />
                 <EventGroup title={t("customerEvents.reservationTitle")} />
@@ -791,6 +798,10 @@ const HoursSelect = ({
 const ADMIN_CHANNEL_HEADERS = ["Email", "SMS", "Discord", "Push"];
 const CUSTOMER_CHANNEL_HEADERS = ["Email", "SMS"];
 
+/** The columns of the table: no SMS on an instance without an SMS service. */
+const offeredChannels = (channels: string[], smsOffered: boolean) =>
+  smsOffered ? channels : channels.filter((channel) => channel !== "SMS");
+
 /**
  * Column headings, shown from `sm` up; below, each switch carries its own
  * caption. Why a channel can't be used is said by its card above and by the
@@ -896,6 +907,8 @@ interface NotificationRowProps {
   showEmail?: boolean;
   /** Whether the row has a push column: every event but the reminders. */
   showPush?: boolean;
+  /** Whether this instance sends SMS at all: without it the row has no SMS cell. */
+  smsOffered: boolean;
   /** Why SMS can't be used yet; the cell shows its saved switch, greyed out. */
   smsUnavailable?: string;
   /** Why Discord can't be used yet; the cell shows its saved switch, greyed out. */
@@ -911,6 +924,7 @@ const NotificationRow = ({
   onToggle,
   showEmail = true,
   showPush = false,
+  smsOffered,
   smsUnavailable,
   discordUnavailable,
   isPending,
@@ -921,7 +935,7 @@ const NotificationRow = ({
       <div
         className={cn(
           "grid shrink-0 gap-x-xl sm:flex sm:items-center sm:gap-xxl",
-          showPush ? "grid-cols-4" : "grid-cols-3",
+          ["grid-cols-2", "grid-cols-3", "grid-cols-4"][Number(showPush) + Number(smsOffered)],
         )}
       >
         <ChannelCell channel="Email">
@@ -934,22 +948,24 @@ const NotificationRow = ({
             />
           )}
         </ChannelCell>
-        <ChannelCell channel="SMS">
-          {smsUnavailable ? (
-            <UnavailableChannel
-              reason={smsUnavailable}
-              ariaLabel={`${label} · SMS`}
-              checked={config.sms}
-            />
-          ) : (
-            <Switch
-              aria-label={`${label} · SMS`}
-              checked={config.sms}
-              onCheckedChange={(checked) => onToggle(eventType, "sms", checked)}
-              disabled={isPending}
-            />
-          )}
-        </ChannelCell>
+        {smsOffered && (
+          <ChannelCell channel="SMS">
+            {smsUnavailable ? (
+              <UnavailableChannel
+                reason={smsUnavailable}
+                ariaLabel={`${label} · SMS`}
+                checked={config.sms}
+              />
+            ) : (
+              <Switch
+                aria-label={`${label} · SMS`}
+                checked={config.sms}
+                onCheckedChange={(checked) => onToggle(eventType, "sms", checked)}
+                disabled={isPending}
+              />
+            )}
+          </ChannelCell>
+        )}
         <ChannelCell channel="Discord">
           {discordUnavailable ? (
             <UnavailableChannel
@@ -998,6 +1014,8 @@ interface CustomerNotificationRowProps {
   /** Absent for a message the store cannot customize. */
   onEditTemplate?: () => void;
   editTemplateLabel: string;
+  /** Whether this instance sends SMS at all: without it the row has no SMS cell. */
+  smsOffered: boolean;
   /** Why SMS can't be used for this message; the cell shows its saved switch, greyed out. */
   smsUnavailable?: string;
   isPending?: boolean;
@@ -1011,6 +1029,7 @@ const CustomerNotificationRow = ({
   onToggle,
   onEditTemplate,
   editTemplateLabel,
+  smsOffered,
   smsUnavailable,
   isPending,
 }: CustomerNotificationRowProps) => {
@@ -1027,23 +1046,25 @@ const CustomerNotificationRow = ({
             disabled={isPending}
           />
         </ChannelCell>
-        <ChannelCell channel="SMS">
-          {smsUnavailable ? (
-            <UnavailableChannel
-              reason={smsUnavailable}
-              ariaLabel={`${label} · SMS`}
-              checked={config.sms}
-            />
-          ) : (
-            <Switch
-              data-demo-target={`${eventType}-sms`}
-              aria-label={`${label} · SMS`}
-              checked={config.sms}
-              onCheckedChange={(checked) => onToggle(eventType, "sms", checked)}
-              disabled={isPending}
-            />
-          )}
-        </ChannelCell>
+        {smsOffered && (
+          <ChannelCell channel="SMS">
+            {smsUnavailable ? (
+              <UnavailableChannel
+                reason={smsUnavailable}
+                ariaLabel={`${label} · SMS`}
+                checked={config.sms}
+              />
+            ) : (
+              <Switch
+                data-demo-target={`${eventType}-sms`}
+                aria-label={`${label} · SMS`}
+                checked={config.sms}
+                onCheckedChange={(checked) => onToggle(eventType, "sms", checked)}
+                disabled={isPending}
+              />
+            )}
+          </ChannelCell>
+        )}
         <div className="ml-auto flex sm:ml-zero sm:w-10 sm:justify-center">
           {onEditTemplate && (
             <Tooltip>

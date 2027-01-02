@@ -15,11 +15,11 @@ import {
   DialogPanel,
   DialogPopup,
   DialogTitle,
-  LogoIcon,
   toastManager,
 } from "@louez/ui";
 import { IconTile } from "@louez/ui/components/icon-tile";
 
+import { BrandMark } from "@/components/shared/instance-brand-provider";
 import { PromptBenefits } from "@/components/dashboard/prompt-benefits";
 
 import { useInstallPrompt } from "@/hooks/use-install-prompt";
@@ -117,7 +117,7 @@ export const useInstallPromptEntry = ({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogPopup className="max-w-sm">
         {/* The app's mark on the glass key: the app the sheet installs. */}
-        <DialogHeader sky="lagon" layout="hero" heroKey={<LogoIcon className="text-white" />}>
+        <DialogHeader sky="lagon" layout="hero" heroKey={<BrandMark className="text-white" />}>
           <DialogTitle>{showIosSteps ? t("ios.title") : t("title")}</DialogTitle>
           <DialogDescription>{isWebview ? t("inApp") : t("subtitle")}</DialogDescription>
         </DialogHeader>

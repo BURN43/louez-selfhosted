@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 
 import { getLocale, getTranslations } from "next-intl/server";
 
+import { isStandaloneMode } from "@/lib/deployment";
+import { brandIconUrl, getInstanceBrand } from "@/lib/instance-brand";
 import { getAppName } from "@/lib/instance-branding";
 
 // Localized per request so the installed app's metadata (description, lang)
@@ -21,8 +23,13 @@ const ICON_VERSION = "3";
 // Named after the instance (LOUEZ_INSTANCE_NAME), never after a store: the manifest
 // is the same for every visitor and reads no session.
 export async function GET() {
-  const appName = getAppName();
+  // Reads the request, so what follows is never baked into the build.
   const locale = await getLocale();
+  const appName = getAppName();
+  // A self-hosted instance installs under its store's symbol.
+  const brand = await getInstanceBrand();
+  const iconUrl = (file: string, variant: string) =>
+    brandIconUrl(brand, variant) ?? `/icons/${file}.png?v=${ICON_VERSION}`;
   const t = await getTranslations({
     locale,
     namespace: "dashboard.installPrompt",
@@ -33,7 +40,9 @@ export async function GET() {
     short_name: appName,
     description: t("subtitle"),
     id: "/",
-    start_url: "/",
+    // Only the dashboard links this manifest. On a one-store instance "/" is the
+    // shop, so the installed app opens the dashboard; `id` stays, it is the same app.
+    start_url: isStandaloneMode() ? "/dashboard" : "/",
     scope: "/",
     display: "standalone",
     background_color: BRAND_COLOR,
@@ -43,25 +52,25 @@ export async function GET() {
     categories: ["business", "productivity"],
     icons: [
       {
-        src: `/icons/icon-192.png?v=${ICON_VERSION}`,
+        src: iconUrl("icon-192", "192"),
         sizes: "192x192",
         type: "image/png",
         purpose: "any",
       },
       {
-        src: `/icons/icon-512.png?v=${ICON_VERSION}`,
+        src: iconUrl("icon-512", "512"),
         sizes: "512x512",
         type: "image/png",
         purpose: "any",
       },
       {
-        src: `/icons/maskable-192.png?v=${ICON_VERSION}`,
+        src: iconUrl("maskable-192", "maskable-192"),
         sizes: "192x192",
         type: "image/png",
         purpose: "maskable",
       },
       {
-        src: `/icons/maskable-512.png?v=${ICON_VERSION}`,
+        src: iconUrl("maskable-512", "maskable-512"),
         sizes: "512x512",
         type: "image/png",
         purpose: "maskable",

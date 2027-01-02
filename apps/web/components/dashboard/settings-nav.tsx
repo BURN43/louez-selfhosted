@@ -29,7 +29,7 @@ import { cn } from "@louez/utils";
 
 import { GroupedListRow } from "@/components/dashboard/shared/grouped-list-row";
 import { GroupedListSection } from "@/components/dashboard/shared/grouped-list-section";
-import { useInstanceConfig } from "@/components/instance-provider";
+import { useHiddenModules, useInstanceConfig } from "@/components/instance-provider";
 
 import {
   SETTINGS_NAVIGATION_GROUPS,
@@ -129,6 +129,7 @@ export const SettingsNav = ({
   const t = useTranslations("dashboard.settings.settingsNavigation");
 
   const { billingEnabled } = useInstanceConfig();
+  const hiddenModules = useHiddenModules();
   const availableItems = useMemo(
     () =>
       filterSettingsNavigationItems({
@@ -137,6 +138,7 @@ export const SettingsNav = ({
         billingPagesEnabled,
         electronicInvoicingEnabled,
         isPlatformAdmin,
+        hiddenModules,
       }),
     [
       billingEnabled,
@@ -144,6 +146,7 @@ export const SettingsNav = ({
       billingPagesEnabled,
       isPlatformAdmin,
       electronicInvoicingEnabled,
+      hiddenModules,
     ],
   );
 

@@ -49,6 +49,7 @@ const nothing = readHandoverSettled({
   payments: [],
   contractSignedAt: null,
   inspection: null,
+  returnInspection: null,
 });
 const read = (status: string, m: CounterModel, figures = money(), settled = nothing) =>
   phonePoints({ status, model: m, figures, format, settled });
@@ -136,6 +137,7 @@ test("the handover keeps its order, what is done stays with its time and opens a
       ],
       contractSignedAt: null,
       inspection: null,
+      returnInspection: null,
     }),
   );
   assert.deepEqual(
@@ -158,5 +160,22 @@ test("coming back, the inspection comes before the money", () => {
   assert.deepEqual(
     steps.map((step) => step.id),
     ["inspection", "rental", "deposit"],
+  );
+});
+
+test("the finished return protocol keeps its row, done, until and after the closing", () => {
+  const settled = { ...nothing, returnInspection: new Date("2030-06-01T16:05:00Z") };
+  for (const status of ["ongoing", "completed"]) {
+    const [row] = read(status, model(), money({ rentalDue: 0 }), settled);
+    assert.equal(row?.id, "inspection", status);
+    assert.equal(row?.done, true, status);
+    assert.equal(row?.action, "start-return-inspection", status);
+    assert.match(row?.detail ?? "", /16:05/);
+  }
+  // Still to do, the open point is the only row.
+  const open = read("ongoing", model(point("inspection")), money({ rentalDue: 0 }));
+  assert.deepEqual(
+    open.map((entry) => entry.done),
+    [undefined],
   );
 });

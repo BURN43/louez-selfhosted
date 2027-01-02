@@ -32,7 +32,6 @@ import { ReservationPollingProvider } from "@/components/dashboard/reservation-p
 import { PhoneHeaderTitle } from "@/components/dashboard/phone/phone-header-title";
 import { SettingsSearchFocus } from "@/components/dashboard/settings-search-focus";
 import { DashboardSidebar, type DashboardSidebarProps } from "@/components/dashboard/sidebar";
-import { ReviewPrompt } from "@/components/dashboard/review-prompt";
 import { isV3WelcomeReplay, shouldShowV3Welcome } from "@/components/dashboard/util.v3-welcome";
 import { V3WelcomeDialog } from "@/components/dashboard/v3-welcome-dialog";
 import { WelcomeOverlay } from "@/components/dashboard/welcome-overlay";
@@ -44,6 +43,7 @@ import { parseAiDataConsents } from "@louez/api/contracts/ai-data-consent";
 import { isStorefrontPublic } from "@louez/api/platform/links";
 import { getMarketplaceListingUrl } from "@/lib/marketplace-listing-url.server";
 import { getIntendedReservationMode, isStripeChargeable } from "@/lib/reservation-mode";
+import { InstanceProvider } from "@/components/instance-provider";
 import { DashboardSaveShortcut } from "@/components/shared/dashboard-save-shortcut";
 import { KeyboardShortcutsProvider } from "@/components/shared/keyboard-shortcuts-provider";
 import { WhatsNewProvider } from "@/components/shared/whats-new-provider";
@@ -55,13 +55,14 @@ import { isAIChatConfigured } from "@/lib/ai/provider";
 import { auth } from "@/lib/auth";
 import { getBillingAccess } from "@/lib/billing/billing-access";
 import { legacyBillingApplies } from "@/lib/billing/policy";
+import { getInstanceConfig } from "@/lib/deployment";
+import { getHiddenModules } from "@/lib/hidden-modules";
 import { isSelfHosted } from "@/lib/hosting";
-import { getInstanceName } from "@/lib/instance-branding";
 import { getActiveStoreTitleMetadata } from "@/lib/instance-branding";
 import { parseKeyboardShortcutOverrides } from "@/lib/keyboard-shortcuts";
 import { getStoreLimits, getStorePlan } from "@/lib/plan-limits";
 import { areAiCreditsEnabled } from "@/lib/plans";
-import { isElectronicInvoicingEnabled } from "@/lib/invoicing/feature";
+import { isElectronicInvoicingShown } from "@/lib/invoicing/feature";
 import { isCurrentUserPlatformAdmin } from "@/lib/platform-admin";
 import { getDemoDashboardContext } from "@/lib/demo/demo-dashboard";
 import { getCurrentStore, getUserStores } from "@/lib/store-context";
@@ -173,7 +174,7 @@ export default async function DashboardMainLayout({ children }: { children: Reac
     }),
     getSidebarAiCredits(store.id),
     getMarketplaceListingUrl(store.id),
-    isElectronicInvoicingEnabled(store.id),
+    isElectronicInvoicingShown(store),
     legacyBillingApplies(store.id, new Date()),
     getSetupProgressCounts(store.id),
     storeHasAgentConnection(store.id),
@@ -204,7 +205,9 @@ export default async function DashboardMainLayout({ children }: { children: Reac
   // The web's V3 tour stays out of the app: the app has its own first-launch
   // tour, and it loads every tab ahead of time, so each would open it again.
   const showV3Welcome =
-    !isNativeApp && (replayV3Welcome || shouldShowV3Welcome(userPreferences, isDemo));
+    !isNativeApp &&
+    !isSelfHosted() &&
+    (replayV3Welcome || shouldShowV3Welcome(userPreferences, isDemo));
   // The sidebar's content, which the Menu page (/dashboard/menu) lists too.
   const sidebarData: DashboardSidebarProps = {
     planSlug,
@@ -239,134 +242,133 @@ export default async function DashboardMainLayout({ children }: { children: Reac
   );
 
   return (
-    <KeyboardShortcutsProvider
-      initialShortcuts={parseKeyboardShortcutOverrides(userPreferences?.keyboardShortcuts)}
-    >
-      <WhatsNewProvider initialProgress={parseWhatsNewProgress(userPreferences?.whatsNewProgress)}>
-        <DashboardSaveShortcut />
-        <DashboardThemeShortcut />
-        <PreviousPathnameTracker />
-        <StoreProvider
-          role={store.role}
-          storeId={store.id}
-          currency={settings.currency || "EUR"}
-          country={settings.country}
-          storeSlug={store.slug}
-          storeName={store.name}
-          timezone={settings.timezone}
-          durationRounding={settings.durationRounding}
+    <InstanceProvider config={{ ...getInstanceConfig(), hiddenModules: getHiddenModules() }}>
+      <KeyboardShortcutsProvider
+        initialShortcuts={parseKeyboardShortcutOverrides(userPreferences?.keyboardShortcuts)}
+      >
+        <WhatsNewProvider
+          initialProgress={parseWhatsNewProgress(userPreferences?.whatsNewProgress)}
         >
-          <StoreShareProvider
+          <DashboardSaveShortcut />
+          <DashboardThemeShortcut />
+          <PreviousPathnameTracker />
+          <StoreProvider
+            role={store.role}
+            storeId={store.id}
+            currency={settings.currency || "EUR"}
+            country={settings.country}
             storeSlug={store.slug}
             storeName={store.name}
-            isFromReeent={isFromReeent}
-            listingUrl={marketplaceListingUrl}
-            logoUrl={store.logoUrl}
-            accentColor={store.theme?.primaryColor ?? null}
+            timezone={settings.timezone}
+            durationRounding={settings.durationRounding}
           >
-            <ReservationPollingProvider interval={30000}>
-              {isNativeApp ? (
-                <NativeDashboardBridge
-                  userId={session.user.id}
-                  sessionKey={nativeSessionKey(session.sessionId)}
-                  multiStore={userStores.length > 1}
-                />
-              ) : null}
-              <div
-                data-dashboard-root
-                style={getStoreAccentStyle(store.theme)}
-                className={
-                  demo
-                    ? // The demo bar (h-10) sits above everything: the fixed sidebar starts below it.
-                      "dashboard relative flex flex-col max-md:min-h-svh md:h-svh md:overflow-hidden [&_[data-slot=sidebar-container]]:top-10 [&_[data-slot=sidebar-container]]:h-[calc(100svh-2.5rem)]"
-                    : // On a phone the document scrolls, not a box inside it:
-                      // Safari's floating toolbar (iOS 26) only lets the page
-                      // run on under itself when the page is the document. A
-                      // full-height box ends at the toolbar's top edge and
-                      // leaves a blank band below the tab bar.
-                      "dashboard relative max-md:min-h-svh md:h-svh md:overflow-hidden"
-                }
-              >
-                {demo ? (
-                  <DemoBanner
-                    storefrontUrl={demo.storefrontUrl}
-                    signupUrl={demo.signupUrl}
-                    hoursLeft={demo.hoursLeft}
+            <StoreShareProvider
+              storeSlug={store.slug}
+              storeName={store.name}
+              isFromReeent={isFromReeent}
+              listingUrl={marketplaceListingUrl}
+              logoUrl={store.logoUrl}
+              accentColor={store.theme?.primaryColor ?? null}
+            >
+              <ReservationPollingProvider interval={30000}>
+                {isNativeApp ? (
+                  <NativeDashboardBridge
+                    userId={session.user.id}
+                    sessionKey={nativeSessionKey(session.sessionId)}
+                    multiStore={userStores.length > 1}
                   />
                 ) : null}
-                <AiDataConsentProvider required={isNativeApp} initialFeatures={aiDataFeatures}>
-                  <ChatDockProvider available={showAIChat}>
-                    {/* The ground: flat stone carrying the nav and the frame, the
+                <div
+                  data-dashboard-root
+                  style={getStoreAccentStyle(store.theme)}
+                  className={
+                    demo
+                      ? // The demo bar (h-10) sits above everything: the fixed sidebar starts below it.
+                        "dashboard relative flex flex-col max-md:min-h-svh md:h-svh md:overflow-hidden [&_[data-slot=sidebar-container]]:top-10 [&_[data-slot=sidebar-container]]:h-[calc(100svh-2.5rem)]"
+                      : // On a phone the document scrolls, not a box inside it:
+                        // Safari's floating toolbar (iOS 26) only lets the page
+                        // run on under itself when the page is the document. A
+                        // full-height box ends at the toolbar's top edge and
+                        // leaves a blank band below the tab bar.
+                        "dashboard relative max-md:min-h-svh md:h-svh md:overflow-hidden"
+                  }
+                >
+                  {demo ? (
+                    <DemoBanner
+                      storefrontUrl={demo.storefrontUrl}
+                      signupUrl={demo.signupUrl}
+                      hoursLeft={demo.hoursLeft}
+                    />
+                  ) : null}
+                  <AiDataConsentProvider required={isNativeApp} initialFeatures={aiDataFeatures}>
+                    <ChatDockProvider available={showAIChat}>
+                      {/* The ground: flat stone carrying the nav and the frame, the
                   page a white sheet on it (globals.css, sky-ground). */}
-                    <SidebarProvider
-                      className={
-                        demo
-                          ? "sky-ground min-h-0 flex-1 md:overflow-hidden"
-                          : "sky-ground min-h-0 md:h-full md:overflow-hidden"
-                      }
-                    >
-                      <DashboardBreadcrumbsProvider>
-                        <DashboardSidebarDataProvider value={sidebarData}>
-                          <DashboardSidebar {...sidebarData} />
-                          <DashboardContentFrame
-                            trigger={<DashboardSidebarTrigger />}
-                            phoneTitle={<PhoneHeaderTitle />}
-                            breadcrumbs={<DashboardBreadcrumbs />}
-                            actions={
-                              <DashboardHeaderActions
-                                showAIChat={showAIChat}
-                                reservationLimits={limits.reservationsThisMonth}
-                                isPlatformAdmin={isPlatformAdmin}
-                                legacyBillingEnabled={legacyBillingEnabled}
-                                billingPagesEnabled={billingAccess !== null}
-                                electronicInvoicingEnabled={electronicInvoicingEnabled}
-                              />
-                            }
-                            bottomBar={
-                              isNativeApp ? null : (
-                                <MobileTabBar reservationLimits={limits.reservationsThisMonth} />
-                              )
-                            }
-                          >
-                            {/* The card gate's banner; nothing outside service mode. */}
-                            <Suspense fallback={null}>
-                              <ReservationGateBanner storeId={store.id} role={store.role} />
-                            </Suspense>
-                            {children}
-                          </DashboardContentFrame>
-                          {/* The copilot, beside the page from md, a sheet on a phone. */}
-                          {showAIChat && <ChatDock planSlug={planSlug} />}
-                        </DashboardSidebarDataProvider>
-                      </DashboardBreadcrumbsProvider>
-                    </SidebarProvider>
-                  </ChatDockProvider>
-                </AiDataConsentProvider>
-                {demo ? <DemoGuide storeId={store.id} steps={demo.steps} /> : null}
-                {/* A demo visitor is not welcomed as a new owner. The welcome stands
+                      <SidebarProvider
+                        className={
+                          demo
+                            ? "sky-ground min-h-0 flex-1 md:overflow-hidden"
+                            : "sky-ground min-h-0 md:h-full md:overflow-hidden"
+                        }
+                      >
+                        <DashboardBreadcrumbsProvider>
+                          <DashboardSidebarDataProvider value={sidebarData}>
+                            <DashboardSidebar {...sidebarData} />
+                            <DashboardContentFrame
+                              trigger={<DashboardSidebarTrigger />}
+                              phoneTitle={<PhoneHeaderTitle />}
+                              breadcrumbs={<DashboardBreadcrumbs />}
+                              actions={
+                                <DashboardHeaderActions
+                                  showAIChat={showAIChat}
+                                  reservationLimits={limits.reservationsThisMonth}
+                                  isPlatformAdmin={isPlatformAdmin}
+                                  legacyBillingEnabled={legacyBillingEnabled}
+                                  billingPagesEnabled={billingAccess !== null}
+                                  electronicInvoicingEnabled={electronicInvoicingEnabled}
+                                />
+                              }
+                              bottomBar={
+                                isNativeApp ? null : (
+                                  <MobileTabBar reservationLimits={limits.reservationsThisMonth} />
+                                )
+                              }
+                            >
+                              {/* The card gate's banner; nothing outside service mode. */}
+                              <Suspense fallback={null}>
+                                <ReservationGateBanner storeId={store.id} role={store.role} />
+                              </Suspense>
+                              {children}
+                            </DashboardContentFrame>
+                            {/* The copilot, beside the page from md, a sheet on a phone. */}
+                            {showAIChat && <ChatDock planSlug={planSlug} />}
+                          </DashboardSidebarDataProvider>
+                        </DashboardBreadcrumbsProvider>
+                      </SidebarProvider>
+                    </ChatDockProvider>
+                  </AiDataConsentProvider>
+                  {demo ? <DemoGuide storeId={store.id} steps={demo.steps} /> : null}
+                  {/* A demo visitor is not welcomed as a new owner. The welcome stands
                   outside the Suspense below: a sibling that suspends would hold it
                   back and let the dashboard show first. */}
-                {demo ? null : (
-                  <WelcomeOverlay
-                    storeName={store.name}
-                    firstName={session.user.name?.split(" ")[0] ?? ""}
-                  />
-                )}
-                {showV3Welcome && (
-                  <V3WelcomeDialog key={session.user.id} replay={replayV3Welcome} />
-                )}
-                <Suspense fallback={null}>
-                  <SettingsSearchFocus />
-                  {/* Self-hosted instances only: the cloud never asks. */}
-                  {/* A company's own instance asks its staff nothing about Louez. */}
-                  {isSelfHosted() && !getInstanceName() && !showV3Welcome && !isNativeApp && (
-                    <ReviewPrompt />
+                  {demo ? null : (
+                    <WelcomeOverlay
+                      storeName={store.name}
+                      firstName={session.user.name?.split(" ")[0] ?? ""}
+                    />
                   )}
-                </Suspense>
-              </div>
-            </ReservationPollingProvider>
-          </StoreShareProvider>
-        </StoreProvider>
-      </WhatsNewProvider>
-    </KeyboardShortcutsProvider>
+                  {showV3Welcome && (
+                    <V3WelcomeDialog key={session.user.id} replay={replayV3Welcome} />
+                  )}
+                  <Suspense fallback={null}>
+                    <SettingsSearchFocus />
+                  </Suspense>
+                </div>
+              </ReservationPollingProvider>
+            </StoreShareProvider>
+          </StoreProvider>
+        </WhatsNewProvider>
+      </KeyboardShortcutsProvider>
+    </InstanceProvider>
   );
 }

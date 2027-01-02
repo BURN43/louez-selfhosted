@@ -11763,6 +11763,7 @@
     "testPaymentBusy": "El pago simulado ya está en curso. Vuelve a intentarlo en un momento.",
     "storeNotAcceptingReservations": "Esta tienda no acepta reservas en línea en este momento. {hasContact, select, yes {Ponte en contacto con la tienda: {contact}} other {Ponte en contacto directamente con la tienda.}}",
     "generic": "Ocurrió un error",
+    "offlineNotSaved": "Sin conexión. El cambio aún no se ha guardado: inténtalo de nuevo cuando vuelva la conexión.",
     "contractNotSignable": "Este contrato ya no se puede firmar.",
     "contractSignatureRequired": "Esta tienda exige que el cliente firme su contrato antes de la recogida.",
     "inspectionRequired": "Esta tienda exige un acta de entrega antes de este paso. Regístrala primero y vuelve a intentarlo.",

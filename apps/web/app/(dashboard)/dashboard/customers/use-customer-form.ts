@@ -16,13 +16,14 @@ import {
   type CustomerFieldIssueCode,
   type CustomerFormLayoutItem,
   isPlausibleBirthDate,
-  isPossiblePhoneNumberInput,
 } from "@louez/validations";
 import { z } from "zod";
 
+import { useStoreCountry } from "@/contexts/store-context";
 import { useAppForm } from "@/hooks/form/form";
 import { apiErrorDetails, apiErrorText } from "@/lib/orpc/errors";
 import { customersMutations } from "@/lib/queries/customers.queries";
+import { isValidPhoneFormat } from "@/lib/sms/phone";
 
 import type {
   CustomerEmailOwner,
@@ -67,6 +68,7 @@ export const useCustomerForm = ({
 }: UseCustomerFormParams) => {
   const tValidation = useTranslations("validation");
   const tErrors = useTranslations("errors");
+  const storeCountry = useStoreCountry();
   const [rootError, setRootError] = useState<string | null>(null);
   const [fieldIssues, setFieldIssues] = useState<Record<string, CustomerFieldIssueCode>>({});
   const [emailOwner, setEmailOwner] = useState<CustomerEmailOwner | null>(null);
@@ -91,7 +93,10 @@ export const useCustomerForm = ({
       vatNumber: z.string().max(64),
       phone: z
         .string()
-        .refine((value) => value === "" || isPossiblePhoneNumberInput(value), tValidation("phone")),
+        .refine(
+          (value) => value === "" || isValidPhoneFormat(value, storeCountry),
+          tValidation("phone"),
+        ),
       address: z.string(),
       city: z.string(),
       postalCode: z.string(),

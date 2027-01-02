@@ -8,5 +8,5 @@ export const ownerNotificationsPort: OwnerNotificationsPort = {
   discordWebhookAnswers: validateDiscordWebhook,
   sendDiscordTest: async (webhookUrl, storeName) =>
     (await sendTestDiscordNotification(webhookUrl, storeName)).success,
-  normalizePhone: (phone) => validateAndNormalizePhone(phone).normalized,
+  normalizePhone: (phone, country) => validateAndNormalizePhone(phone, country).normalized,
 };

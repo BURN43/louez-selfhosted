@@ -1,5 +1,7 @@
 import type { ComponentType } from "react";
 
+import type { OptionalModule } from "@/lib/hidden-modules";
+
 import {
   AdminShieldIcon,
   BellIcon,
@@ -62,6 +64,8 @@ export type SettingsNavigationItem = {
   hiddenWithLegacyBilling?: boolean;
   /** Hidden unless the store's electronic-invoicing rollout flag is on. */
   requiresElectronicInvoicing?: boolean;
+  /** Left out while this module has no service on the instance (lib/hidden-modules.ts). */
+  module?: OptionalModule;
   searchPaths: string[];
 };
 
@@ -121,6 +125,7 @@ export const SETTINGS_NAVIGATION_ITEMS: SettingsNavigationItem[] = [
   },
   {
     id: "marketplace",
+    module: "marketplace",
     href: "/dashboard/settings/marketplace",
     icon: GlobeIcon,
     labelPath: "dashboard.settings.salesChannels.title",
@@ -262,6 +267,7 @@ export const SETTINGS_NAVIGATION_ITEMS: SettingsNavigationItem[] = [
   },
   {
     id: "review-booster",
+    module: "reviewBooster",
     href: "/dashboard/settings/review-booster",
     icon: StarIcon,
     labelPath: "dashboard.settings.reviewBooster.title",
@@ -350,6 +356,7 @@ export const SETTINGS_NAVIGATION_ITEMS: SettingsNavigationItem[] = [
   },
   {
     id: "tulip",
+    module: "tulip",
     href: "/dashboard/settings/integrations/tulip",
     icon: ShieldCheckIcon,
     labelPath: "dashboard.settings.integrationsHub.providers.tulip.name",
@@ -447,16 +454,19 @@ export const filterSettingsNavigationItems = ({
   billingPagesEnabled,
   electronicInvoicingEnabled,
   isPlatformAdmin,
+  hiddenModules = [],
 }: {
   billingEnabled: boolean;
   legacyBillingEnabled: boolean;
   billingPagesEnabled: boolean;
   electronicInvoicingEnabled: boolean;
   isPlatformAdmin: boolean;
+  hiddenModules?: readonly OptionalModule[];
 }): SettingsNavigationItem[] =>
   SETTINGS_NAVIGATION_ITEMS.filter(
     (item) =>
       (!item.platformAdminOnly || isPlatformAdmin) &&
+      (!item.module || !hiddenModules.includes(item.module)) &&
       (!item.requiresBilling || billingEnabled) &&
       (!item.requiresLegacyBilling || legacyBillingEnabled) &&
       (!item.requiresBillingPages || billingPagesEnabled) &&

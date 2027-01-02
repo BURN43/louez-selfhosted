@@ -51,12 +51,13 @@ export async function updateOwnerPhone(
   storeId: string,
   phone: string | null,
   port: OwnerNotificationsPort,
+  country: string | undefined,
 ): Promise<string | null> {
   if (!phone || phone.trim() === "") {
     await savePhone(storeId, null);
     return null;
   }
-  const ownerPhone = port.normalizePhone(phone);
+  const ownerPhone = port.normalizePhone(phone, country);
   if (!ownerPhone) throw ownerNotificationsErrors.phoneInvalid();
   await savePhone(storeId, ownerPhone);
   return ownerPhone;

@@ -15,11 +15,25 @@ export function apiErrorKey(error: unknown): string | null {
   return key.startsWith("errors.") ? key.slice("errors.".length) : null;
 }
 
+/** What browsers say when a request never reached the server. */
+const FETCH_FAILURE = /failed to fetch|networkerror|load failed|network request failed/i;
+
+/** The browser knows it has no network (the opposite is never certain). */
+export const isOffline = (): boolean =>
+  typeof navigator !== "undefined" && navigator.onLine === false;
+
+/** The request never reached the server: no network, or the server is out of reach. */
+export function isConnectionError(error: unknown): boolean {
+  if (error instanceof ORPCError) return false;
+  return isOffline() || (error instanceof TypeError && FETCH_FAILURE.test(error.message));
+}
+
 /**
  * The full `errors.*` key to show for an API error: its own when the
  * messages hold it (`has`), else `errors.generic`.
  */
 export function apiErrorMessageKey(error: unknown, has: (key: string) => boolean): string {
+  if (isConnectionError(error)) return "errors.offlineNotSaved";
   const key = apiErrorKey(error);
   return key && has(`errors.${key}`) ? `errors.${key}` : "errors.generic";
 }
@@ -35,6 +49,7 @@ interface ErrorsTranslator {
  * own message, else `fallback`'s (what the screen was doing), else the generic one.
  */
 export function apiErrorText(error: unknown, t: ErrorsTranslator, fallback = "generic"): string {
+  if (isConnectionError(error)) return t("offlineNotSaved");
   const key = apiErrorKey(error);
   if (key && t.has(key)) return t(key);
   return t(t.has(fallback) ? fallback : "generic");

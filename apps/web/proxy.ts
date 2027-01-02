@@ -656,6 +656,13 @@ async function routeRequest(request: NextRequest): Promise<NextResponse> {
   // Billing pages do not exist on an instance that does not bill its stores
   // (LOUEZ_BILLING off). Answered here, before any layout redirects to the login.
   if (!isBillingEnabled() && isBillingOnlyPath(pathname)) {
+    // An old link or bookmark of the dashboard leads home rather than to a dead end.
+    if (pathname.startsWith("/dashboard/") && ["GET", "HEAD"].includes(request.method)) {
+      const home = request.nextUrl.clone();
+      home.pathname = "/dashboard";
+      home.search = "";
+      return withRuntimeSecurityHeaders(NextResponse.redirect(home), pathname, publicEnv);
+    }
     return notFoundResponse(pathname, publicEnv);
   }
 

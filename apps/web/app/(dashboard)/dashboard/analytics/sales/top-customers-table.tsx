@@ -88,7 +88,7 @@ export const TopCustomersTable = ({
                   onClick={readOnly ? (event) => event.preventDefault() : undefined}
                   aria-disabled={readOnly || undefined}
                   title={getDisplayName(customer)}
-                  className="focus-visible:ring-ring block truncate corner-s font-medium hover:underline focus-visible:ring-2 focus-visible:outline-none"
+                  className="pointer-coarse:py-l focus-visible:ring-ring block truncate corner-s font-medium hover:underline focus-visible:ring-2 focus-visible:outline-none"
                 >
                   {getDisplayName(customer)}
                 </Link>

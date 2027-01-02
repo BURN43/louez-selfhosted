@@ -9,6 +9,14 @@ mock.module("next-intl/server", {
   },
 });
 
+let standalone = false;
+mock.module("@/lib/deployment", { namedExports: { isStandaloneMode: () => standalone } });
+
+let logoUrl: string | null = null;
+mock.module("@/lib/instance-store.server", {
+  namedExports: { getInstanceStore: async () => ({ name: "Example", faviconUrl: null, logoUrl }) },
+});
+
 const initial = process.env.LOUEZ_INSTANCE_NAME;
 afterEach(() => {
   if (initial === undefined) delete process.env.LOUEZ_INSTANCE_NAME;
@@ -44,4 +52,27 @@ test("LOUEZ_INSTANCE_NAME names the installed app, cleaned, at request time", as
   process.env.LOUEZ_INSTANCE_NAME = "   ";
   const blank = await fetchManifest();
   assert.equal(Reflect.get(blank.body, "name"), "Louez");
+});
+
+test("on a one-store instance the installed app opens the dashboard, not the shop", async () => {
+  standalone = true;
+  const { body } = await fetchManifest();
+  assert.equal(Reflect.get(body, "start_url"), "/dashboard");
+  assert.equal(Reflect.get(body, "id"), "/");
+  standalone = false;
+});
+
+test("the installed app wears the store's logo when it has one", async () => {
+  const sources = async () => {
+    const icons: unknown = Reflect.get((await fetchManifest()).body, "icons");
+    assert.ok(Array.isArray(icons));
+    return icons.map((icon: { src: string }) => icon.src);
+  };
+  assert.ok((await sources()).every((src) => src.startsWith("/icons/")));
+  logoUrl = "/files/store/logo/logo.png";
+  const branded = await sources();
+  assert.ok(branded.every((src) => src.startsWith("/api/app-icon/")));
+  logoUrl = "/files/store/logo/new.png";
+  assert.notEqual((await sources())[0], branded[0]);
+  logoUrl = null;
 });

@@ -22,3 +22,32 @@
     display: none;
   }
 }
+
+/* A phone page drawn with the store's squared buttons (`data-squared-fields`): its
+   fields and photo label take their corners. From `md` up, the shapes above. */
+@media (max-width: 767px) {
+  .theme-lagon
+    [data-squared-fields]
+    :is(
+      [data-slot="input-control"],
+      [data-slot="select-trigger"],
+      [data-slot="input-group"],
+      [data-slot="combobox-chips"],
+      [data-slot="textarea-control"],
+      [data-slot="rich-text-editor"],
+      [data-slot="input-quantity-group"],
+      [data-slot="badge"][data-photo-label]
+    ),
+  .theme-lagon
+    [data-squared-fields]
+    :is(
+      [data-slot="input-control"],
+      [data-slot="select-trigger"],
+      [data-slot="input-group"],
+      [data-slot="combobox-chips"],
+      [data-slot="textarea-control"],
+      [data-slot="input-quantity-group"]
+    )::before {
+    border-radius: var(--radius-s);
+  }
+}

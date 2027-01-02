@@ -3,6 +3,7 @@ import { cookies, headers } from "next/headers";
 
 import { DEMO_LOCALE_HEADER } from "@/lib/landing-demos/policy";
 import { resolveStoreLocale } from "@/lib/i18n/store-locale";
+import { getInstanceStore } from "@/lib/instance-store.server";
 import { SIGNING_LOCALE_HEADER } from "@/lib/signing/signing-privacy";
 import { getStoreBySlug } from "@/lib/storefront/get-store-by-slug";
 
@@ -21,7 +22,12 @@ import {
  */
 async function getStoreDefaultLocale(headerStore: Headers): Promise<Locale | null> {
   const slug = headerStore.get("x-store-slug");
-  if (!slug) return null;
+  if (!slug) {
+    // No store in the address (the sign-in, the dashboard): a one-store instance
+    // speaks its store's language.
+    const instanceStore = await getInstanceStore();
+    return instanceStore ? resolveStoreLocale(instanceStore.settings) : null;
+  }
 
   const store = await getStoreBySlug(slug);
   return store ? resolveStoreLocale(store.settings) : null;
