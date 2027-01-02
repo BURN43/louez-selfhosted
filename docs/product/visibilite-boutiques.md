@@ -222,8 +222,9 @@ mesure ce qui en vient, et dit au loueur ce qui manque.
   d'un robot connu, par jour, robot et ressource (`page` ou `llms_txt`) dans `store_ai_crawls`.
   Un compteur seulement : ni adresse IP, ni agent complet, ni page.
 - **Réservations venues d'un assistant** : une réservation compte quand l'événement
-  `checkout_completed` de la boutique la nomme (`metadata.reservationId`) dans une visite dont
-  les pages portent un assistant (même onglet ; une visite commencée la veille compte encore).
+  `checkout_completed` de la boutique la nomme (`metadata.reservationId`) avec l'assistant de la
+  visite (`metadata.aiAssistant`). Un rechargement de la page commence une nouvelle visite, sans
+  assistant.
   Hors réservations test, hors événements sans réservation (antérieurs à ce champ), une seule
   fois par réservation. Elle dit que le client est venu par un assistant, pas que l'assistant
   l'a décidé ; rien n'est inventé pour les visites sans référent.

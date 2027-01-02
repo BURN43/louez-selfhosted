@@ -95,5 +95,6 @@ export const buildStoreSitemap = ({
       ? [{ url: url("/terms"), changeFrequency: "yearly" as const, priority: 0.2 }]
       : []),
     { url: url("/legal"), changeFrequency: "yearly", priority: 0.2 },
+    { url: url("/privacy"), changeFrequency: "yearly", priority: 0.2 },
   ];
 };

@@ -141,20 +141,18 @@ const session = (sessionId: string, assistant: "chatgpt" | "perplexity" | "claud
   firstAt: new Date("2026-11-17T10:00:00Z"),
 });
 
-test("a booking takes the assistant of its visit, counts once, and needs a visit from an assistant", () => {
+test("a booking counts once, for the assistant its event names", () => {
   const at = new Date("2026-11-17T11:00:00Z");
   assert.deepEqual(
-    toAiBookings(
-      [
-        { sessionId: "s1", reservationId: "r1", at },
-        // The same reservation reported twice (a reload of the confirmation).
-        { sessionId: "s1", reservationId: "r1", at },
-        { sessionId: "s2", reservationId: "r2", at },
-        // A session no assistant sent.
-        { sessionId: "s9", reservationId: "r9", at },
-      ],
-      [session("s1", "chatgpt"), session("s2", "perplexity")],
-    ),
+    toAiBookings([
+      { reservationId: "r1", assistant: "chatgpt", at },
+      // The same reservation reported twice (a reload of the confirmation).
+      { reservationId: "r1", assistant: "chatgpt", at },
+      { reservationId: "r2", assistant: "perplexity", at },
+      // No assistant, or none we know.
+      { reservationId: "r8", assistant: null, at },
+      { reservationId: "r9", assistant: "someone", at },
+    ]),
     [
       { reservationId: "r1", assistant: "chatgpt", at },
       { reservationId: "r2", assistant: "perplexity", at },

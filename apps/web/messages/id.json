@@ -6691,7 +6691,7 @@
           "help": "Pengunjung memberikan nama, email dan pesannya; Anda membalas langsung dari kotak surat Anda.",
           "recipient": "Alamat penerima",
           "recipientDescription": "Biarkan kosong untuk menerima pesan di {email}.",
-          "recipientEmpty": "Masukkan alamat yang akan menerima pesan.",
+          "recipientEmpty": "Tanpa alamat, pesan ada di “Layanan” > “Permintaan”.",
           "phoneField": "Nomor telepon pengunjung",
           "phoneFieldDescription": "Haruskah formulir meminta nomor telepon?",
           "phoneFieldOptions": {
@@ -9727,7 +9727,8 @@
       },
       "serviceRequest": {
         "title": "Permintaan baru",
-        "summary": "{name} menginginkan penawaran: {services}."
+        "summary": "{name} menginginkan penawaran: {services}.",
+        "message": "{name} menulis kepada Anda lewat formulir kontak."
       }
     },
     "visibility": {
@@ -10308,7 +10309,8 @@
       "services": "Layanan",
       "phone": "Telepon",
       "email": "Email",
-      "kept": "Permintaan yang selesai dihapus otomatis setelah {months} bulan, beserta fotonya."
+      "kept": "Permintaan yang selesai dihapus otomatis setelah {months} bulan, beserta fotonya.",
+      "contactMessage": "Pesan dari formulir kontak"
     },
     "invoices": {
       "title": "Faktur",
@@ -10756,7 +10758,7 @@
         "imageAlt": "{name} — foto {index}",
         "counter": "{current} / {total}",
         "zoom": "Memperbesar",
-        "video": "Putar videonya",
+        "video": "Tonton video di YouTube",
         "goTo": "Buka gambar {index}"
       },
       "meta": {
@@ -11972,7 +11974,8 @@
       "reviews": "Ulasan",
       "account": "Akun",
       "myReservations": "Sewa saya",
-      "about": "Tentang kami"
+      "about": "Tentang kami",
+      "privacy": "Privasi"
     },
     "error": {
       "title": "Ups! Terjadi kesalahan",
@@ -12014,12 +12017,6 @@
         "title": "Kekayaan intelektual",
         "content1": "Semua konten di situs ini (teks, gambar, grafik, logo, ikon, dll.) adalah milik eksklusif {name}, kecuali merek dagang, logo, atau konten milik perusahaan mitra atau penulis lain.",
         "content2": "Setiap reproduksi, distribusi, modifikasi, adaptasi, transmisi ulang atau publikasi, bahkan sebagian, dari elemen-elemen ini dilarang keras tanpa izin tertulis dari {name}."
-      },
-      "personalData": {
-        "title": "Data pribadi",
-        "content1": "Informasi yang dikumpulkan di situs ini dicatat dalam file komputer oleh {name} untuk manajemen reservasi dan hubungan pelanggan.",
-        "content2": "Sesuai dengan Peraturan Perlindungan Data Umum (GDPR), Anda dapat menggunakan hak akses Anda ke data Anda dan memperbaikinya dengan menghubungi",
-        "siteManager": "pengelola situs"
       },
       "rental": {
         "title": "Kontrak sewa, serah terima, dan email",
@@ -12324,6 +12321,60 @@
         "tooLarge": "Ukuran gabungan foto terlalu besar. Hapus beberapa.",
         "generic": "Permintaan tidak dapat dikirim. Data Anda masih ada, silakan coba lagi."
       }
+    },
+    "privacy": {
+      "title": "Kebijakan privasi",
+      "metaDescription": "Data apa yang diproses {name}, untuk apa, dan apa hak Anda.",
+      "short": "Privasi",
+      "reference": "Cara kami menangani data Anda dijelaskan dalam <link>kebijakan privasi</link>.",
+      "controller": "Penanggung jawab data Anda",
+      "visit": {
+        "title": "Kunjungan ke toko",
+        "server": "Saat Anda membuka halaman, server memproses data teknis seperti alamat IP, waktu, halaman, dan browser. Ini diperlukan agar toko berjalan dan aman (Pasal 6(1)(f) GDPR).",
+        "statistics": "Kami menghitung secara anonim halaman mana yang dikunjungi, dengan jenis perangkat apa, dan dari situs mana. Untuk itu kami tidak memakai cookie, tidak menyimpan apa pun di perangkat Anda, dan tidak menyimpan alamat IP Anda."
+      },
+      "device": {
+        "title": "Di perangkat Anda",
+        "text": "Browser hanya mengingat yang dibutuhkan toko untuk Anda: keranjang, pemesanan yang sedang berjalan, filter yang dipilih, bahasa, dan status masuk. Ini tidak memerlukan persetujuan. Anda dapat menghapus data ini di browser kapan saja.",
+        "partner": "Jika Anda datang lewat tautan mitra, cookie mengingat hingga 90 hari mitra mana yang mengirim Anda."
+      },
+      "booking": {
+        "title": "Pemesanan dan akun pelanggan",
+        "data": "Untuk pemesanan, kami menyimpan nama, kontak, dan alamat Anda, barang yang disewa, periode, dan pembayaran. Saat Anda menyetujui syarat sewa, kami juga menyimpan waktu dan alamat IP Anda.",
+        "account": "Di akun pelanggan Anda melihat sewa Anda. Untuk masuk, kami mengirim kode lewat email.",
+        "payment": "Pembayaran online diproses oleh Stripe. Data kartu Anda langsung ke Stripe; kami tidak melihatnya."
+      },
+      "maps": {
+        "title": "Peta dan alamat",
+        "map": "Peta baru dimuat saat Anda mengetuk “Muat peta”. Saat itu alamat IP Anda dikirim ke OpenFreeMap.",
+        "addresses": "Saat Anda mencari alamat pengiriman, server kami mengirim teks yang Anda ketik ke Google. Google tidak menerima alamat IP Anda."
+      },
+      "contact": {
+        "title": "Kontak",
+        "text": "Saat Anda menulis atau menelepon kami, kami memakai data Anda hanya untuk menjawab (Pasal 6(1)(b) dan (f) GDPR).",
+        "kept": "Pesan dari formulir kontak kami hapus otomatis {months} bulan setelah selesai ditangani."
+      },
+      "advisor": {
+        "title": "Penasihat AI",
+        "text": "Kami menyimpan pertanyaan Anda kepada penasihat AI toko. Penyedia AI memprosesnya untuk menjawab Anda. Jangan masukkan data rahasia di sana."
+      },
+      "recipients": {
+        "title": "Siapa yang menerima data Anda",
+        "text": "Data Anda hanya diterima penyedia layanan yang kami perlukan, misalnya untuk hosting, email, dan pembayaran, serta pihak berwenang bila diwajibkan hukum."
+      },
+      "storage": {
+        "title": "Berapa lama kami menyimpan data",
+        "text": "Kami menyimpan data Anda selama diperlukan untuk tujuan tersebut. Kontrak dan faktur wajib kami simpan selama ditentukan hukum."
+      },
+      "rights": {
+        "title": "Hak Anda",
+        "text": "Anda dapat meminta akses ke data Anda, perbaikan, penghapusan, pembatasan, atau pemindahannya, dan menolak pemrosesannya. Cukup kirim pesan kepada kami; kontak kami ada di atas.",
+        "complaint": "Anda juga dapat mengadu ke otoritas perlindungan data."
+      }
+    },
+    "map": {
+      "load": "Muat peta",
+      "notice": "Alamat IP Anda akan dikirim ke OpenFreeMap."
     }
   },
   "onboarding": {

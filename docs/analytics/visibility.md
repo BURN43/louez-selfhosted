@@ -52,8 +52,8 @@ Sans `NEXT_PUBLIC_POSTHOG_KEY`, rien ne part ; la base suffit.
 
 Les outils du guide marquent leurs liens avec `?via=<canal>` (`VISIT_SOURCES`,
 `packages/api/src/contracts/visibility.ts`). La boutique lit le paramètre à la première page de
-l'onglet et le garde pour la visite (`sessionStorage`, `apps/web/contexts/analytics-context.tsx`) ;
-chaque page vue l'envoie à `/api/track`, qui ne garde qu'une valeur de la liste. Le paramètre
+la visite et le garde en mémoire (`apps/web/contexts/analytics-context.tsx`), jamais sur
+l'appareil : un rechargement commence une nouvelle visite (`docs/privacy/storefront.md`). Chaque page vue l'envoie à `/api/track`, qui ne garde qu'une valeur de la liste. Le paramètre
 `ref` reste celui du parrainage (`proxy.ts`). Les URL canoniques ne portent pas `via`.
 
 La page du guide affiche les visites (sessions distinctes) par source sur 28 jours
@@ -61,17 +61,18 @@ La page du guide affiche les visites (sessions distinctes) par source sur 28 jou
 
 ## Assistants IA (`page_views.ai_assistant`, `store_ai_crawls`)
 
-- **Visites** : à la première page de l'onglet, la boutique classe le référent ou le
+- **Visites** : à la première page de la visite, la boutique classe le référent ou le
   `utm_source` du lien (`classifyAiReferral`, `packages/api/src/contracts/ai-visibility.ts`) et
-  garde l'assistant pour la visite (`sessionStorage`) ; `/api/track` n'accepte qu'une valeur
+  garde l'assistant pour la visite (en mémoire) ; `/api/track` n'accepte qu'une valeur
   de `AI_ASSISTANTS`. Il part aussi dans les métadonnées des `storefront_events`
   (`aiAssistant`), donc sur le checkout.
 - **Robots** : le layout de la boutique et les routes `llms.txt` comptent, après la réponse,
   les requêtes dont l'agent porte le jeton d'un robot connu (`AI_CRAWLERS`) : une ligne par
   boutique, jour (UTC), robot et ressource, dont `hits` augmente. Rien d'autre n'est gardé.
 - **Réservations** : `checkout_completed` dont `metadata.reservationId` nomme une réservation
-  non test de la boutique, dans une session dont les pages portent un assistant
-  (`readAiBookings`). Une réservation compte une fois.
+  non test de la boutique et dont `metadata.aiAssistant` nomme un assistant (`readAiBookings`).
+  Une réservation compte une fois. L'événement ne nomme la réservation que dans ce cas, et sous
+  un identifiant à lui : aucune réservation ne mène aux pages d'une visite.
 - Lecture : `visibility.getAi` (28 jours, page IA et résumé) et `visibility.getAiTraffic` (une
   période d'Analyses, découpée comme les ventes, au minuit de la boutique),
   `packages/api/src/services/ai-visibility.ts`.

@@ -13,11 +13,12 @@ import { sendNativePush } from "@/lib/push/expo";
 
 /**
  * Tells a store that a customer asks for an offer: an e-mail and a push to its
- * members. Neither says more than who asks; the rest is in the dashboard.
+ * members. A kept contact message (`isMessage`) only pushes: no mail reached the store.
+ * Neither says more than who asks; the rest is in the dashboard.
  */
 export async function notifyServiceRequest(
   storeId: string,
-  request: { id: string; number: string; name: string },
+  request: { id: string; number: string; name: string; isMessage?: boolean },
 ): Promise<void> {
   // A demo store (lib/demo) sends nothing to anyone.
   if (await isDemoStore(db, storeId)) return;
@@ -29,15 +30,23 @@ export async function notifyServiceRequest(
   if (!store) return;
 
   const locale = getLocaleFromCountry(store.settings?.country);
-  const messages = getEmailTranslations(locale).serviceRequest;
+  const translations = getEmailTranslations(locale);
+  const messages = translations.serviceRequest;
   const url = `/dashboard/services/requests/${request.id}`;
-  const payload = {
-    title: messages.subject,
-    body: messages.body.replace("{name}", request.name).replace("{number}", request.number),
-  };
+  const payload = request.isMessage
+    ? {
+        title: translations.contactMessage.subject
+          .replace("{name}", request.name)
+          .replace("{store}", store.name),
+        body: request.number,
+      }
+    : {
+        title: messages.subject,
+        body: messages.body.replace("{name}", request.name).replace("{number}", request.number),
+      };
   const once = async () => {};
   const sendings = await Promise.allSettled([
-    store.email
+    store.email && !request.isMessage
       ? sendServiceRequestEmail({
           to: store.email,
           storeId,

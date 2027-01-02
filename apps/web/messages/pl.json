@@ -6553,7 +6553,7 @@
           "help": "Odwiedzający podaje imię i nazwisko, e-mail oraz wiadomość; odpowiadasz bezpośrednio ze swojej skrzynki.",
           "recipient": "Adres odbiorczy",
           "recipientDescription": "Pozostaw puste, aby odbierać wiadomości na {email}.",
-          "recipientEmpty": "Podaj adres, który będzie odbierał wiadomości.",
+          "recipientEmpty": "Bez adresu znajdziesz wiadomości w „Usługi” > „Zapytania”.",
           "phoneField": "Numer telefonu odwiedzającego",
           "phoneFieldDescription": "Czy formularz ma prosić o numer telefonu?",
           "phoneFieldOptions": {
@@ -9727,7 +9727,8 @@
       },
       "serviceRequest": {
         "title": "Nowe zapytanie",
-        "summary": "{name} prosi o ofertę: {services}."
+        "summary": "{name} prosi o ofertę: {services}.",
+        "message": "{name} pisze do Ciebie przez formularz kontaktowy."
       }
     },
     "visibility": {
@@ -10308,7 +10309,8 @@
       "services": "Usługi",
       "phone": "Telefon",
       "email": "E-mail",
-      "kept": "Zakończone zapytania są automatycznie usuwane po {months} miesiącach wraz ze zdjęciami."
+      "kept": "Zakończone zapytania są automatycznie usuwane po {months} miesiącach wraz ze zdjęciami.",
+      "contactMessage": "Wiadomość z formularza kontaktowego"
     },
     "invoices": {
       "title": "Faktury",
@@ -10756,7 +10758,7 @@
         "imageAlt": "{name} — zdjęcie {index}",
         "counter": "{current} / {total}",
         "zoom": "Powiększ",
-        "video": "Odtwórz wideo",
+        "video": "Obejrzyj film na YouTube",
         "goTo": "Przejdź do zdjęcia {index}"
       },
       "meta": {
@@ -11972,7 +11974,8 @@
       "reviews": "Opinie",
       "account": "Konto",
       "myReservations": "Moje wypożyczenia",
-      "about": "O nas"
+      "about": "O nas",
+      "privacy": "Prywatność"
     },
     "error": {
       "title": "Ups! Wystąpił błąd",
@@ -12014,12 +12017,6 @@
         "title": "Własność intelektualna",
         "content1": "Cała zawartość tej strony (teksty, obrazy, grafiki, loga, ikony itp.) jest wyłączną własnością {name}, z wyjątkiem znaków towarowych, logo lub treści należących do innych firm partnerskich lub autorów.",
         "content2": "Jakiekolwiek kopiowanie, dystrybucja, modyfikacja, adaptacja, retransmisja lub publikacja, nawet częściowa, tych elementów jest surowo zabroniona bez wyraźnej pisemnej zgody {name}."
-      },
-      "personalData": {
-        "title": "Dane osobowe",
-        "content1": "Informacje zebrane na tej stronie są zapisywane w pliku komputerowym przez {name} do zarządzania rezerwacjami i relacjami z klientami.",
-        "content2": "Zgodnie z Ogólnym Rozporządzeniem o Ochronie Danych (RODO), możesz skorzystać z prawa dostępu do swoich danych i ich poprawiania, kontaktując się z",
-        "siteManager": "administratorem strony"
       },
       "rental": {
         "title": "Umowa najmu, przekazanie i e-maile",
@@ -12324,6 +12321,60 @@
         "tooLarge": "Zdjęcia są razem za duże. Usuń kilka.",
         "generic": "Nie udało się wysłać zapytania. Twoje dane nadal tu są, spróbuj ponownie."
       }
+    },
+    "privacy": {
+      "title": "Polityka prywatności",
+      "metaDescription": "Jakie dane przetwarza {name}, w jakim celu i jakie masz prawa.",
+      "short": "Prywatność",
+      "reference": "Jak postępujemy z Twoimi danymi, opisuje <link>polityka prywatności</link>.",
+      "controller": "Administrator Twoich danych",
+      "visit": {
+        "title": "Wizyta w sklepie",
+        "server": "Gdy otwierasz stronę, serwer przetwarza dane techniczne, takie jak adres IP, godzina, strona i przeglądarka. Jest to potrzebne, aby sklep działał i był bezpieczny (art. 6 ust. 1 lit. f RODO).",
+        "statistics": "Liczymy anonimowo, które strony są odwiedzane, na jakim typie urządzenia i z jakiej witryny. Nie używamy do tego plików cookie, niczego nie zapisujemy na Twoim urządzeniu i nie przechowujemy adresu IP."
+      },
+      "device": {
+        "title": "Na Twoim urządzeniu",
+        "text": "Przeglądarka pamięta tylko to, czego sklep potrzebuje: koszyk, trwającą rezerwację, wybrane filtry, język i logowanie. Nie wymaga to zgody. Możesz w każdej chwili usunąć te dane w przeglądarce.",
+        "partner": "Jeśli trafisz tu przez link partnera, plik cookie pamięta przez maksymalnie 90 dni, który partner Cię skierował."
+      },
+      "booking": {
+        "title": "Rezerwacja i konto klienta",
+        "data": "Do rezerwacji zapisujemy imię i nazwisko, dane kontaktowe i adres, przedmiot najmu, termin i płatności. Gdy akceptujesz warunki najmu, zapisujemy też godzinę i adres IP.",
+        "account": "Na koncie klienta widzisz swoje wynajmy. Do logowania wysyłamy kod e-mailem.",
+        "payment": "Płatności online obsługuje Stripe. Dane karty trafiają bezpośrednio do Stripe, my ich nie widzimy."
+      },
+      "maps": {
+        "title": "Mapy i adresy",
+        "map": "Mapa ładuje się dopiero po dotknięciu „Załaduj mapę”. Wtedy Twój adres IP trafia do OpenFreeMap.",
+        "addresses": "Gdy szukasz adresu dostawy, nasz serwer wysyła wpisany tekst do Google. Google nie otrzymuje Twojego adresu IP."
+      },
+      "contact": {
+        "title": "Kontakt",
+        "text": "Gdy do nas piszesz lub dzwonisz, używamy Twoich danych tylko po to, aby odpowiedzieć (art. 6 ust. 1 lit. b i f RODO).",
+        "kept": "Wiadomości z formularza kontaktowego usuwamy automatycznie po upływie {months} miesięcy od ich załatwienia."
+      },
+      "advisor": {
+        "title": "Doradca AI",
+        "text": "Zapisujemy pytania zadane doradcy AI w sklepie. Dostawca AI przetwarza je, aby odpowiedzieć. Nie podawaj tam poufnych danych."
+      },
+      "recipients": {
+        "title": "Kto otrzymuje Twoje dane",
+        "text": "Dane otrzymują tylko usługodawcy potrzebni nam do działania, na przykład hosting, poczta e-mail i płatności, oraz urzędy, gdy wymaga tego prawo."
+      },
+      "storage": {
+        "title": "Jak długo przechowujemy dane",
+        "text": "Przechowujemy dane tak długo, jak są potrzebne do podanego celu. Umowy i faktury musimy przechowywać tak długo, jak wymaga tego prawo."
+      },
+      "rights": {
+        "title": "Twoje prawa",
+        "text": "Możesz żądać dostępu do danych, ich sprostowania, usunięcia, ograniczenia lub przeniesienia oraz sprzeciwić się ich przetwarzaniu. Wystarczy wiadomość do nas, dane kontaktowe są powyżej.",
+        "complaint": "Możesz też złożyć skargę do organu ochrony danych."
+      }
+    },
+    "map": {
+      "load": "Załaduj mapę",
+      "notice": "Twój adres IP zostanie przekazany do OpenFreeMap."
     }
   },
   "onboarding": {

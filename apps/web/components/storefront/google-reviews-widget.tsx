@@ -106,9 +106,10 @@ export const GoogleReviewsWidget = ({ reviews }: GoogleReviewsWidgetProps) => {
               </p>
 
               <div className="mt-auto flex items-center gap-l">
-                {review.authorPhotoBase64 || review.authorPhotoUrl ? (
+                {/* Only the copy we keep: Google's own address would show it every visitor. */}
+                {review.authorPhotoBase64 ? (
                   <Image
-                    src={review.authorPhotoBase64 ?? review.authorPhotoUrl ?? ""}
+                    src={review.authorPhotoBase64}
                     alt=""
                     width={44}
                     height={44}

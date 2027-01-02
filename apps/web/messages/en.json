@@ -6692,7 +6692,7 @@
           "help": "The visitor gives their name, email and message; you reply straight from your mailbox.",
           "recipient": "Recipient address",
           "recipientDescription": "Leave empty to receive messages at {email}.",
-          "recipientEmpty": "Enter the address that will receive the messages.",
+          "recipientEmpty": "Without an address, you find the messages under “Services” > “Requests”.",
           "phoneField": "Visitor phone number",
           "phoneFieldDescription": "Should the form ask for a phone number?",
           "phoneFieldOptions": {
@@ -9727,7 +9727,8 @@
       },
       "serviceRequest": {
         "title": "New request",
-        "summary": "{name} would like a quote: {services}."
+        "summary": "{name} would like a quote: {services}.",
+        "message": "{name} wrote to you through the contact form."
       }
     },
     "visibility": {
@@ -10308,7 +10309,8 @@
       "services": "Services",
       "phone": "Phone",
       "email": "Email",
-      "kept": "Done requests are deleted automatically after {months} months, with their photos."
+      "kept": "Done requests are deleted automatically after {months} months, with their photos.",
+      "contactMessage": "Message from the contact form"
     },
     "invoices": {
       "title": "Invoices",
@@ -10756,7 +10758,7 @@
         "imageAlt": "{name} — photo {index}",
         "counter": "{current} / {total}",
         "zoom": "Enlarge",
-        "video": "Play the video",
+        "video": "Watch the video on YouTube",
         "goTo": "Go to image {index}"
       },
       "meta": {
@@ -11972,7 +11974,8 @@
       "reviews": "Reviews",
       "account": "Account",
       "myReservations": "My rentals",
-      "about": "About"
+      "about": "About",
+      "privacy": "Privacy"
     },
     "error": {
       "title": "Oops! An error occurred",
@@ -12014,12 +12017,6 @@
         "title": "Intellectual property",
         "content1": "All content on this site (texts, images, graphics, logos, icons, etc.) is the exclusive property of {name}, except for trademarks, logos or content belonging to other partner companies or authors.",
         "content2": "Any reproduction, distribution, modification, adaptation, retransmission or publication, even partial, of these elements is strictly prohibited without the express written consent of {name}."
-      },
-      "personalData": {
-        "title": "Personal data",
-        "content1": "The information collected on this site is recorded in a computer file by {name} for reservation management and customer relations.",
-        "content2": "In accordance with the General Data Protection Regulation (GDPR), you can exercise your right of access to your data and have it corrected by contacting",
-        "siteManager": "the site manager"
       },
       "rental": {
         "title": "Rental contract, handover and emails",
@@ -12324,6 +12321,60 @@
         "tooLarge": "The photos are too large together. Remove some.",
         "generic": "The request could not be sent. Your details are still here, please try again."
       }
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "metaDescription": "Which data {name} processes, why, and what rights you have.",
+      "short": "Privacy",
+      "reference": "How we handle your data is explained in the <link>privacy policy</link>.",
+      "controller": "Responsible for your data",
+      "visit": {
+        "title": "Visiting the shop",
+        "server": "When you open a page, the server processes technical details such as your IP address, the time, the page and your browser. This is needed to run the shop and keep it secure (Art. 6(1)(f) GDPR).",
+        "statistics": "We count anonymously which pages are visited, on which type of device and from which website. We set no cookies for this, store nothing on your device and do not keep your IP address."
+      },
+      "device": {
+        "title": "On your device",
+        "text": "Your browser only remembers what the shop needs to work for you: your cart, a booking in progress, chosen filters, language and sign-in. This needs no consent. You can delete this data in your browser at any time.",
+        "partner": "If you arrive through a partner's link, a cookie remembers for up to 90 days which partner sent you."
+      },
+      "booking": {
+        "title": "Booking and customer account",
+        "data": "For a booking we store your name, contact details and address, what you rent, the dates and the payments. When you accept the rental terms, we also store the time and your IP address.",
+        "account": "Your customer account shows your rentals. To sign in, we email you a code.",
+        "payment": "Stripe handles online payments. Your card details go straight to Stripe; we never see them."
+      },
+      "maps": {
+        "title": "Maps and addresses",
+        "map": "A map only loads when you tap “Load map”. Your IP address is then sent to OpenFreeMap.",
+        "addresses": "When you search for a delivery address, our server sends what you type to Google. Google does not receive your IP address."
+      },
+      "contact": {
+        "title": "Contact",
+        "text": "When you write to us or call, we use your details only to answer you (Art. 6(1)(b) and (f) GDPR).",
+        "kept": "We delete messages from the contact form automatically {months} months after they are done."
+      },
+      "advisor": {
+        "title": "AI advisor",
+        "text": "We store what you ask the shop's AI advisor. An AI provider processes it to answer you. Please do not enter confidential data there."
+      },
+      "recipients": {
+        "title": "Who receives your data",
+        "text": "Your data only goes to service providers we need to operate, such as for hosting, email and payments, and to authorities when the law requires it."
+      },
+      "storage": {
+        "title": "How long we keep data",
+        "text": "We keep your data for as long as we need it for the purpose stated. We must keep contracts and invoices for as long as the law requires."
+      },
+      "rights": {
+        "title": "Your rights",
+        "text": "You can ask to access your data, have it corrected, deleted, restricted or transferred, and object to its processing. A message to us is enough; our contact details are above.",
+        "complaint": "You can also complain to a data protection authority."
+      }
+    },
+    "map": {
+      "load": "Load map",
+      "notice": "This sends your IP address to OpenFreeMap."
     }
   },
   "onboarding": {

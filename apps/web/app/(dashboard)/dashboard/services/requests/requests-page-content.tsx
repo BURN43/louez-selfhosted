@@ -92,10 +92,14 @@ export const RequestsPageContent = ({ timezone }: { timezone: string }) => {
               >
                 <span className="min-w-0 flex-1 space-y-xs">
                   <span className="block truncate text-body-m font-heavy">{request.name}</span>
-                  <span className="block truncate text-body-m">{request.services.join(", ")}</span>
-                  <span className="block text-body-s text-muted-foreground">
-                    {[request.city, wishedFor(request)].join(" · ")}
+                  <span className="block truncate text-body-m">
+                    {request.services.join(", ") || t("contactMessage")}
                   </span>
+                  {request.services.length > 0 ? (
+                    <span className="block text-body-s text-muted-foreground">
+                      {[request.city, wishedFor(request)].join(" · ")}
+                    </span>
+                  ) : null}
                 </span>
                 <span className="shrink-0 text-end text-body-s text-muted-foreground max-sm:hidden">
                   <span className="block tabular-nums">{request.number}</span>

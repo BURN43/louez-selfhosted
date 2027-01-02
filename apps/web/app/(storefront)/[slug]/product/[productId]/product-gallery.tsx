@@ -15,9 +15,8 @@ import { useMissingImages } from "@/hooks/use-missing-images";
 import { canOptimizeImage } from "@/lib/storage/image-optimizer";
 
 const IMAGE_ASPECT_RATIO = 3 / 2;
-const VIDEO_ASPECT_RATIO = 16 / 9;
 
-type GalleryItem = { kind: "image"; src: string } | { kind: "video"; src: string };
+type GalleryItem = { kind: "image" | "video"; src: string };
 
 interface ProductGalleryProps {
   images: string[];
@@ -33,8 +32,9 @@ const prefersReducedMotion = () =>
 
 /**
  * One snap track for every screen, edge to edge on phones; the square
- * thumbnails under it drive the same track. Any slide opens the lightbox,
- * the video included.
+ * thumbnails under it drive the same track. A photo opens the lightbox; the
+ * video, always a YouTube one, is a link: nothing is asked of YouTube before
+ * the visitor goes there.
  */
 export const ProductGallery = ({
   images,
@@ -47,15 +47,14 @@ export const ProductGallery = ({
   const tCommon = useTranslations("common");
 
   const { missingImages, markMissing } = useMissingImages();
-  const items = useMemo<GalleryItem[]>(
-    () => [
-      ...images
-        .filter((src) => !missingImages.has(src))
-        .map((src): GalleryItem => ({ kind: "image", src })),
-      ...(videoUrl ? [{ kind: "video", src: videoUrl } as const] : []),
-    ],
-    [images, missingImages, videoUrl],
+  const photos = useMemo(
+    () => images.filter((src) => !missingImages.has(src)),
+    [images, missingImages],
   );
+  const items: GalleryItem[] = [
+    ...photos.map((src) => ({ kind: "image" as const, src })),
+    ...(videoUrl ? [{ kind: "video" as const, src: videoUrl }] : []),
+  ];
 
   const [selectedIndex, setSelectedIndex] = useState(0);
   // `lightboxIndex` outlives `isLightboxOpen`: the viewer flies back to its
@@ -102,11 +101,6 @@ export const ProductGallery = ({
     setIsLightboxOpen(true);
   };
 
-  const getAspectRatio = useCallback(
-    (item: GalleryItem) => (item.kind === "video" ? VIDEO_ASPECT_RATIO : IMAGE_ASPECT_RATIO),
-    [],
-  );
-
   const syncLightboxIndex = useCallback((index: number) => {
     const track = trackRef.current;
     if (track) track.scrollTo({ left: index * track.clientWidth, behavior: "instant" });
@@ -123,6 +117,22 @@ export const ProductGallery = ({
       />
     );
   }
+
+  const counter = (index: number) => (
+    <span
+      className={cn(
+        "absolute end-3 bottom-3 flex items-center gap-s corner-m px-m py-xs",
+        "bg-foreground text-body-s text-background tabular-nums",
+        items.length === 1 && "lg:hidden",
+      )}
+    >
+      {items.length > 1 ? (
+        t("gallery.counter", { current: index + 1, total: items.length })
+      ) : (
+        <ExpandIcon aria-hidden className="size-4" />
+      )}
+    </span>
+  );
 
   return (
     <div className={cn("flex min-w-0 flex-col gap-1.5 lg:gap-2", className)}>
@@ -141,13 +151,13 @@ export const ProductGallery = ({
             }}
             className="w-full shrink-0 snap-center"
           >
-            <button
-              type="button"
-              onClick={() => openLightbox(index)}
-              aria-label={item.kind === "video" ? t("gallery.video") : t("gallery.zoom")}
-              className="relative block w-full cursor-zoom-in focus-visible:-outline-offset-4"
-            >
-              {item.kind === "image" ? (
+            {item.kind === "image" ? (
+              <button
+                type="button"
+                onClick={() => openLightbox(index)}
+                aria-label={t("gallery.zoom")}
+                className="relative block w-full cursor-zoom-in focus-visible:-outline-offset-4"
+              >
                 <ProductImage
                   src={item.src}
                   alt={itemAlt(index)}
@@ -158,41 +168,22 @@ export const ProductGallery = ({
                   containerClassName="aspect-3/2 w-full rounded-none"
                   onError={() => markMissing(item.src)}
                 />
-              ) : (
-                <span className="relative block aspect-3/2 w-full bg-muted">
-                  <video
-                    src={item.src}
-                    preload="metadata"
-                    muted
-                    playsInline
-                    className="size-full object-cover"
-                  />
-                  <span className="absolute inset-0 flex items-center justify-center">
-                    <span
-                      className={cn(
-                        "flex size-14 items-center justify-center",
-                        "bg-foreground text-background",
-                      )}
-                    >
-                      <PlayIcon aria-hidden className="ml-xxs size-6" />
-                    </span>
-                  </span>
-                </span>
-              )}
-              <span
-                className={cn(
-                  "absolute end-3 bottom-3 flex items-center gap-s corner-m px-m py-xs",
-                  "bg-foreground text-body-s text-background tabular-nums",
-                  items.length === 1 && "lg:hidden",
-                )}
+                {counter(index)}
+              </button>
+            ) : (
+              <a
+                href={/^https?:/.test(item.src) ? item.src : `https://${item.src}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="relative flex aspect-3/2 w-full flex-col items-center justify-center gap-l bg-muted text-body-m font-medium focus-visible:-outline-offset-4"
               >
-                {items.length > 1 ? (
-                  t("gallery.counter", { current: index + 1, total: items.length })
-                ) : (
-                  <ExpandIcon aria-hidden className="size-4" />
-                )}
-              </span>
-            </button>
+                <span className="flex size-14 items-center justify-center bg-foreground text-background">
+                  <PlayIcon aria-hidden className="ml-xxs size-6" />
+                </span>
+                {t("gallery.video")}
+                {counter(index)}
+              </a>
+            )}
           </li>
         ))}
       </ul>
@@ -238,11 +229,11 @@ export const ProductGallery = ({
 
       {lightboxIndex !== null ? (
         <MediaLightbox
-          items={items}
+          items={photos}
           initialIndex={lightboxIndex}
           open={isLightboxOpen}
-          getItemKey={(item, index) => `${item.src}-${index}`}
-          getAspectRatio={getAspectRatio}
+          getItemKey={(src, index) => `${src}-${index}`}
+          getAspectRatio={() => IMAGE_ASPECT_RATIO}
           resolveSource={resolveSource}
           // Swiping in the viewer moves the track underneath, so closing
           // lands on the slide the visitor actually ended on.
@@ -257,35 +248,31 @@ export const ProductGallery = ({
             previous: tCommon("previous"),
             next: tCommon("next"),
           }}
-          renderItem={({ item, index }) =>
-            item.kind === "image" ? (
-              <>
-                {previewSources[index] ? (
-                  <Image
-                    src={previewSources[index]}
-                    alt=""
-                    fill
-                    unoptimized
-                    loading="eager"
-                    draggable={false}
-                    className="object-cover"
-                  />
-                ) : null}
+          renderItem={({ item: src, index }) => (
+            <>
+              {previewSources[index] ? (
                 <Image
-                  src={item.src}
-                  unoptimized={!canOptimizeImage(item.src)}
-                  alt={itemAlt(index)}
+                  src={previewSources[index]}
+                  alt=""
                   fill
-                  sizes="92vw"
-                  draggable={false}
+                  unoptimized
                   loading="eager"
+                  draggable={false}
                   className="object-cover"
                 />
-              </>
-            ) : (
-              <video src={item.src} controls playsInline className="size-full object-contain" />
-            )
-          }
+              ) : null}
+              <Image
+                src={src}
+                unoptimized={!canOptimizeImage(src)}
+                alt={itemAlt(index)}
+                fill
+                sizes="92vw"
+                draggable={false}
+                loading="eager"
+                className="object-cover"
+              />
+            </>
+          )}
         />
       ) : null}
     </div>

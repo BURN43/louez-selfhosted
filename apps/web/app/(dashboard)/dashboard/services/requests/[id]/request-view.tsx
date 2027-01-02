@@ -99,7 +99,11 @@ export const RequestView = ({ initial, timezone, country }: RequestViewProps) =>
         <PageHeaderContent>
           <PageHeaderTitle>{request.name}</PageHeaderTitle>
           <PageHeaderDescription>
-            {request.number} · {receivedAt(request)}
+            {[
+              request.number,
+              receivedAt(request),
+              ...(request.services.length > 0 ? [] : [t("contactMessage")]),
+            ].join(" · ")}
           </PageHeaderDescription>
         </PageHeaderContent>
       </PageHeader>
@@ -176,9 +180,13 @@ export const RequestView = ({ initial, timezone, country }: RequestViewProps) =>
           </ul>
         ) : null}
         <dl className="space-y-m edge-t-s pt-xl">
-          <Fact label={t("services")}>{request.services.join(", ")}</Fact>
-          <Fact label={t("when")}>{wishedFor(request)}</Fact>
-          <Fact label={t("place")}>{place}</Fact>
+          {request.services.length > 0 ? (
+            <>
+              <Fact label={t("services")}>{request.services.join(", ")}</Fact>
+              <Fact label={t("when")}>{wishedFor(request)}</Fact>
+              <Fact label={t("place")}>{place}</Fact>
+            </>
+          ) : null}
           {request.phone ? <Fact label={t("phone")}>{request.phone}</Fact> : null}
           {request.email ? <Fact label={t("email")}>{request.email}</Fact> : null}
         </dl>

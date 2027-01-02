@@ -236,6 +236,9 @@ export const StoreFooter = ({
           <StorefrontLink prefetch={linkPrefetch} href="/legal" className={LINK_CLASS_NAME}>
             {t("legalNotice")}
           </StorefrontLink>
+          <StorefrontLink prefetch={linkPrefetch} href="/privacy" className={LINK_CLASS_NAME}>
+            {t("privacy")}
+          </StorefrontLink>
         </nav>
         {showLanguageSwitcher ? (
           // Phones have it in the menu.

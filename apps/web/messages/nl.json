@@ -6553,7 +6553,7 @@
           "help": "De bezoeker geeft naam, e-mailadres en bericht op; u antwoordt rechtstreeks vanuit uw mailbox.",
           "recipient": "Ontvangstadres",
           "recipientDescription": "Laat leeg om berichten te ontvangen op {email}.",
-          "recipientEmpty": "Geef het adres op dat de berichten ontvangt.",
+          "recipientEmpty": "Zonder adres vindt u de berichten onder ‘Diensten’ > ‘Aanvragen’.",
           "phoneField": "Telefoonnummer van de bezoeker",
           "phoneFieldDescription": "Moet het formulier om een telefoonnummer vragen?",
           "phoneFieldOptions": {
@@ -9727,7 +9727,8 @@
       },
       "serviceRequest": {
         "title": "Nieuwe aanvraag",
-        "summary": "{name} wil graag een offerte: {services}."
+        "summary": "{name} wil graag een offerte: {services}.",
+        "message": "{name} heeft u via het contactformulier geschreven."
       }
     },
     "visibility": {
@@ -10308,7 +10309,8 @@
       "services": "Diensten",
       "phone": "Telefoon",
       "email": "E-mail",
-      "kept": "Afgeronde aanvragen worden na {months} maanden automatisch verwijderd, met de foto’s."
+      "kept": "Afgeronde aanvragen worden na {months} maanden automatisch verwijderd, met de foto’s.",
+      "contactMessage": "Bericht via het contactformulier"
     },
     "invoices": {
       "title": "Facturen",
@@ -10756,7 +10758,7 @@
         "imageAlt": "{name} — foto {index}",
         "counter": "{current} / {total}",
         "zoom": "Vergroten",
-        "video": "Video afspelen",
+        "video": "Video op YouTube bekijken",
         "goTo": "Ga naar afbeelding {index}"
       },
       "meta": {
@@ -11972,7 +11974,8 @@
       "reviews": "Reviews",
       "account": "Account",
       "myReservations": "Mijn huurorders",
-      "about": "Over ons"
+      "about": "Over ons",
+      "privacy": "Privacy"
     },
     "error": {
       "title": "Oeps! Er is een fout opgetreden",
@@ -12014,12 +12017,6 @@
         "title": "Intellectueel eigendom",
         "content1": "Alle inhoud op deze site (teksten, afbeeldingen, grafiek, logo's, pictogrammen, etc.) is het exclusieve eigendom van {name}, met uitzondering van handelsmerken, logo's of inhoud die toebehoort aan andere partnerbedrijven of auteurs.",
         "content2": "Elke reproductie, distributie, wijziging, aanpassing, doorgifte of publicatie, zelfs gedeeltelijk, van deze elementen is strikt verboden zonder de uitdrukkelijke schriftelijke toestemming van {name}."
-      },
-      "personalData": {
-        "title": "Persoonsgegevens",
-        "content1": "De op deze site verzamelde informatie wordt opgeslagen in een computerbestand door {name} voor reserveringsbeheer en klantrelaties.",
-        "content2": "In overeenstemming met de Algemene Verordening Gegevensbescherming (AVG) kunt u uw recht op toegang tot uw gegevens uitoefenen en deze laten corrigeren door contact op te nemen met",
-        "siteManager": "de sitebeheerder"
       },
       "rental": {
         "title": "Huurcontract, overdracht en e-mails",
@@ -12324,6 +12321,60 @@
         "tooLarge": "De foto’s zijn samen te groot. Verwijder er enkele.",
         "generic": "De aanvraag kon niet worden verstuurd. Uw gegevens staan er nog, probeer het opnieuw."
       }
+    },
+    "privacy": {
+      "title": "Privacyverklaring",
+      "metaDescription": "Welke gegevens {name} verwerkt, waarvoor, en welke rechten u hebt.",
+      "short": "Privacy",
+      "reference": "Hoe wij met uw gegevens omgaan, staat in de <link>privacyverklaring</link>.",
+      "controller": "Verantwoordelijk voor uw gegevens",
+      "visit": {
+        "title": "Bezoek aan de winkel",
+        "server": "Als u een pagina opent, verwerkt de server technische gegevens zoals IP-adres, tijdstip, pagina en browser. Dat is nodig om de winkel te laten werken en veilig te houden (art. 6 lid 1 onder f AVG).",
+        "statistics": "Wij tellen anoniem welke pagina's worden bezocht, met welk soort apparaat en vanaf welke website. Daarvoor gebruiken wij geen cookies, slaan wij niets op uw apparaat op en bewaren wij uw IP-adres niet."
+      },
+      "device": {
+        "title": "Op uw apparaat",
+        "text": "Uw browser onthoudt alleen wat de winkel voor u nodig heeft: winkelwagen, lopende boeking, gekozen filters, taal en aanmelding. Daarvoor is geen toestemming nodig. U kunt deze gegevens altijd in uw browser wissen.",
+        "partner": "Komt u via de link van een partner, dan onthoudt een cookie maximaal 90 dagen welke partner u heeft gestuurd."
+      },
+      "booking": {
+        "title": "Boeking en klantaccount",
+        "data": "Voor een boeking bewaren wij uw naam, contactgegevens en adres, wat u huurt, de periode en de betalingen. Als u akkoord gaat met de huurvoorwaarden, bewaren wij ook het tijdstip en uw IP-adres.",
+        "account": "In uw klantaccount ziet u uw huren. Om in te loggen sturen wij u een code per e-mail.",
+        "payment": "Stripe verwerkt online betalingen. Uw kaartgegevens gaan rechtstreeks naar Stripe; wij zien ze niet."
+      },
+      "maps": {
+        "title": "Kaarten en adressen",
+        "map": "Een kaart laadt pas als u op ‘Kaart laden’ tikt. Dan wordt uw IP-adres naar OpenFreeMap gestuurd.",
+        "addresses": "Als u een bezorgadres zoekt, stuurt onze server wat u typt naar Google. Google krijgt uw IP-adres niet."
+      },
+      "contact": {
+        "title": "Contact",
+        "text": "Als u ons schrijft of belt, gebruiken wij uw gegevens alleen om u te antwoorden (art. 6 lid 1 onder b en f AVG).",
+        "kept": "Berichten uit het contactformulier verwijderen wij automatisch {months} maanden nadat ze zijn afgehandeld."
+      },
+      "advisor": {
+        "title": "AI-adviseur",
+        "text": "Wij bewaren wat u de AI-adviseur van de winkel vraagt. Een AI-aanbieder verwerkt het om u te antwoorden. Voer daar geen vertrouwelijke gegevens in."
+      },
+      "recipients": {
+        "title": "Wie uw gegevens krijgt",
+        "text": "Uw gegevens gaan alleen naar dienstverleners die wij nodig hebben, bijvoorbeeld voor hosting, e-mail en betaling, en naar autoriteiten als de wet dat eist."
+      },
+      "storage": {
+        "title": "Hoe lang wij gegevens bewaren",
+        "text": "Wij bewaren uw gegevens zolang wij ze voor het genoemde doel nodig hebben. Contracten en facturen moeten wij zo lang bewaren als de wet voorschrijft."
+      },
+      "rights": {
+        "title": "Uw rechten",
+        "text": "U kunt uw gegevens inzien, laten corrigeren, verwijderen, beperken of overdragen, en bezwaar maken tegen de verwerking. Een bericht aan ons volstaat; onze contactgegevens staan hierboven.",
+        "complaint": "U kunt ook een klacht indienen bij een toezichthouder voor gegevensbescherming."
+      }
+    },
+    "map": {
+      "load": "Kaart laden",
+      "notice": "Daarbij wordt uw IP-adres naar OpenFreeMap gestuurd."
     }
   },
   "onboarding": {

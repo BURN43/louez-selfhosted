@@ -6553,7 +6553,7 @@
           "help": "Il visitatore indica nome, email e messaggio; tu rispondi direttamente dalla tua casella.",
           "recipient": "Indirizzo di ricezione",
           "recipientDescription": "Lascia vuoto per ricevere i messaggi su {email}.",
-          "recipientEmpty": "Indica l'indirizzo che riceverà i messaggi.",
+          "recipientEmpty": "Senza indirizzo, trova i messaggi in «Servizi» > «Richieste».",
           "phoneField": "Telefono del visitatore",
           "phoneFieldDescription": "Il modulo deve chiedere un numero di telefono?",
           "phoneFieldOptions": {
@@ -9727,7 +9727,8 @@
       },
       "serviceRequest": {
         "title": "Nuova richiesta",
-        "summary": "{name} desidera un preventivo: {services}."
+        "summary": "{name} desidera un preventivo: {services}.",
+        "message": "{name} le ha scritto dal modulo di contatto."
       }
     },
     "visibility": {
@@ -10308,7 +10309,8 @@
       "services": "Servizi",
       "phone": "Telefono",
       "email": "E-mail",
-      "kept": "Le richieste concluse vengono eliminate automaticamente dopo {months} mesi, foto comprese."
+      "kept": "Le richieste concluse vengono eliminate automaticamente dopo {months} mesi, foto comprese.",
+      "contactMessage": "Messaggio dal modulo di contatto"
     },
     "invoices": {
       "title": "Fatture",
@@ -10756,7 +10758,7 @@
         "imageAlt": "{name} — foto {index}",
         "counter": "{current} / {total}",
         "zoom": "Ingrandisci",
-        "video": "Riproduci il video",
+        "video": "Guarda il video su YouTube",
         "goTo": "Vai all'immagine {index}"
       },
       "meta": {
@@ -11972,7 +11974,8 @@
       "reviews": "Recensioni",
       "account": "Account",
       "myReservations": "I miei noleggi",
-      "about": "Chi siamo"
+      "about": "Chi siamo",
+      "privacy": "Privacy"
     },
     "error": {
       "title": "Ops! Si è verificato un errore",
@@ -12014,12 +12017,6 @@
         "title": "Proprietà intellettuale",
         "content1": "Tutto il contenuto di questo sito (testi, immagini, grafiche, loghi, icone, ecc.) è proprietà esclusiva di {name}, ad eccezione di marchi, loghi o contenuti appartenenti ad altre società partner o autori.",
         "content2": "Qualsiasi riproduzione, distribuzione, modifica, adattamento, ritrasmissione o pubblicazione, anche parziale, di questi elementi è severamente vietata senza il consenso scritto espresso di {name}."
-      },
-      "personalData": {
-        "title": "Dati personali",
-        "content1": "Le informazioni raccolte su questo sito sono registrate in un file informatico da {name} per la gestione delle prenotazioni e le relazioni con i clienti.",
-        "content2": "In conformità con il Regolamento Generale sulla Protezione dei Dati (GDPR), puoi esercitare il tuo diritto di accesso ai tuoi dati e farli correggere contattando",
-        "siteManager": "il responsabile del sito"
       },
       "rental": {
         "title": "Contratto di noleggio, consegna ed e-mail",
@@ -12324,6 +12321,60 @@
         "tooLarge": "Le foto sono troppo pesanti insieme. Ne rimuova alcune.",
         "generic": "Impossibile inviare la richiesta. I suoi dati sono ancora qui, riprovi."
       }
+    },
+    "privacy": {
+      "title": "Informativa sulla privacy",
+      "metaDescription": "Quali dati tratta {name}, perché e quali diritti ha.",
+      "short": "Privacy",
+      "reference": "Come trattiamo i suoi dati è spiegato nell'<link>informativa sulla privacy</link>.",
+      "controller": "Titolare del trattamento",
+      "visit": {
+        "title": "Visita al negozio",
+        "server": "Quando apre una pagina, il server tratta dati tecnici come indirizzo IP, ora, pagina e browser. È necessario per far funzionare il negozio e tenerlo sicuro (art. 6, par. 1, lett. f GDPR).",
+        "statistics": "Contiamo in forma anonima quali pagine vengono visitate, con quale tipo di dispositivo e da quale sito. Per questo non usiamo cookie, non salviamo nulla sul suo dispositivo e non conserviamo il suo indirizzo IP."
+      },
+      "device": {
+        "title": "Sul suo dispositivo",
+        "text": "Il browser ricorda solo ciò che serve al negozio per lei: carrello, prenotazione in corso, filtri scelti, lingua e accesso. Non serve il consenso. Può cancellare questi dati nel browser in qualsiasi momento.",
+        "partner": "Se arriva dal link di un partner, un cookie ricorda per un massimo di 90 giorni quale partner l'ha inviata."
+      },
+      "booking": {
+        "title": "Prenotazione e account cliente",
+        "data": "Per una prenotazione salviamo nome, contatti e indirizzo, ciò che noleggia, le date e i pagamenti. Quando accetta le condizioni di noleggio, salviamo anche l'ora e il suo indirizzo IP.",
+        "account": "Nell'account cliente vede i suoi noleggi. Per accedere le inviamo un codice via e-mail.",
+        "payment": "I pagamenti online sono gestiti da Stripe. I dati della carta vanno direttamente a Stripe, noi non li vediamo."
+      },
+      "maps": {
+        "title": "Mappe e indirizzi",
+        "map": "Una mappa si carica solo quando tocca «Carica mappa». In quel momento il suo indirizzo IP viene trasmesso a OpenFreeMap.",
+        "addresses": "Quando cerca un indirizzo di consegna, il nostro server invia a Google ciò che digita. Google non riceve il suo indirizzo IP."
+      },
+      "contact": {
+        "title": "Contatto",
+        "text": "Quando ci scrive o ci chiama, usiamo i suoi dati solo per risponderle (art. 6, par. 1, lett. b e f GDPR).",
+        "kept": "Cancelliamo automaticamente i messaggi del modulo di contatto {months} mesi dopo averli gestiti."
+      },
+      "advisor": {
+        "title": "Consulente IA",
+        "text": "Salviamo ciò che chiede al consulente IA del negozio. Un fornitore di IA lo tratta per risponderle. Non inserisca dati riservati."
+      },
+      "recipients": {
+        "title": "Chi riceve i suoi dati",
+        "text": "I suoi dati vanno solo ai fornitori che ci servono per lavorare, ad esempio per hosting, e-mail e pagamenti, e alle autorità quando la legge lo richiede."
+      },
+      "storage": {
+        "title": "Per quanto tempo conserviamo i dati",
+        "text": "Conserviamo i suoi dati finché servono allo scopo indicato. Dobbiamo conservare contratti e fatture per il tempo previsto dalla legge."
+      },
+      "rights": {
+        "title": "I suoi diritti",
+        "text": "Può chiedere l'accesso ai suoi dati, la rettifica, la cancellazione, la limitazione o la portabilità, e opporsi al trattamento. Basta un messaggio: i nostri contatti sono qui sopra.",
+        "complaint": "Può anche presentare reclamo a un'autorità per la protezione dei dati."
+      }
+    },
+    "map": {
+      "load": "Carica mappa",
+      "notice": "Il suo indirizzo IP verrà trasmesso a OpenFreeMap."
     }
   },
   "onboarding": {

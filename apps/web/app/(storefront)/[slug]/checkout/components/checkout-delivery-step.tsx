@@ -78,6 +78,7 @@ export const CheckoutDeliveryStep = withForm({
     // mounted, so moving between legs hides one and reveals the other rather
     // than tearing the map down and rebuilding it.
     const [activeLeg, setActiveLeg] = useState<Leg>("outbound");
+    const [isMapLoaded, setIsMapLoaded] = useState(false);
     const [isMapExpanded, setIsMapExpanded] = useState(false);
 
     // Asking on arrival costs one tap and lets the list open nearest-first.
@@ -268,6 +269,8 @@ export const CheckoutDeliveryStep = withForm({
           summary={legSummary(leg)}
           isExpanded={isMapExpanded}
           onExpandedChange={setIsMapExpanded}
+          isMapLoaded={isMapLoaded}
+          onLoadMap={() => setIsMapLoaded(true)}
           isHidden={isSplit ? activeLeg !== leg : leg !== "outbound"}
         />
       );

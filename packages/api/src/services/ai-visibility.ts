@@ -10,7 +10,7 @@ import {
 } from "@louez/db";
 import type { BusinessHours } from "@louez/types";
 import { stripHtml } from "@louez/utils";
-import { and, eq, gte, inArray, isNotNull, isNull, lte, sql } from "drizzle-orm";
+import { and, eq, gte, isNotNull, isNull, lte, sql } from "drizzle-orm";
 
 import {
   AI_READINESS_ITEM_KEYS,
@@ -220,33 +220,30 @@ async function readAiSessions(storeId: string, start: Date, end: Date): Promise<
 
 /**
  * Reservations made online in [start, end] during a visit from an assistant:
- * the storefront's `checkout_completed` event names the reservation, and its
- * session is one whose pages carry an assistant (from the day before `start`,
- * so a visit begun just before midnight still counts). Test reservations,
- * events without a reservation (recorded before the event named it) and
- * reservations of another store are left out; a reservation counts once.
- * It says a booking happened in a visit from an assistant, not that the
- * assistant caused it.
+ * the storefront's `checkout_completed` event then names both the reservation
+ * and the assistant. Its session id is its own, so no reservation leads to the
+ * pages of a visit. Test reservations and reservations of another store are
+ * left out; a reservation counts once. It says a booking happened in a visit
+ * from an assistant, not that the assistant caused it.
  */
 export async function readAiBookings(
   storeId: string,
   start: Date,
   end: Date,
 ): Promise<AiBooking[]> {
-  const sessions = await readAiSessions(storeId, new Date(start.getTime() - DAY_MS), end);
-  if (sessions.length === 0) return [];
-  const reservationId = sql<string>`JSON_UNQUOTE(JSON_EXTRACT(${storefrontEvents.metadata}, '$.reservationId'))`;
+  const named = (key: "reservationId" | "aiAssistant") =>
+    sql<string>`JSON_UNQUOTE(JSON_EXTRACT(${storefrontEvents.metadata}, ${`$.${key}`}))`;
   const rows = await db
     .select({
-      sessionId: storefrontEvents.sessionId,
       reservationId: reservations.id,
+      assistant: named("aiAssistant"),
       at: storefrontEvents.createdAt,
     })
     .from(storefrontEvents)
     .innerJoin(
       reservations,
       and(
-        eq(reservations.id, reservationId),
+        eq(reservations.id, named("reservationId")),
         eq(reservations.storeId, storeId),
         excludeTestReservations(),
       ),
@@ -257,24 +254,18 @@ export async function readAiBookings(
         eq(storefrontEvents.eventType, "checkout_completed"),
         gte(storefrontEvents.createdAt, start),
         lte(storefrontEvents.createdAt, end),
-        inArray(
-          storefrontEvents.sessionId,
-          sessions.map((session) => session.sessionId),
-        ),
       ),
     );
-  return toAiBookings(rows, sessions);
+  return toAiBookings(rows);
 }
 
-/** Each reservation once, with the assistant of the visit it was made in. Pure. */
+/** Each reservation once, when its event names an assistant. Pure. */
 export function toAiBookings(
-  rows: readonly { sessionId: string; reservationId: string; at: Date }[],
-  sessions: readonly AiSession[],
+  rows: readonly { reservationId: string; assistant: string | null; at: Date }[],
 ): AiBooking[] {
-  const assistantOf = new Map(sessions.map((session) => [session.sessionId, session.assistant]));
   const seen = new Set<string>();
   return rows.flatMap((row) => {
-    const assistant = assistantOf.get(row.sessionId);
+    const assistant = parseAiAssistant(row.assistant);
     if (!assistant || seen.has(row.reservationId)) return [];
     seen.add(row.reservationId);
     return [{ reservationId: row.reservationId, assistant, at: new Date(row.at) }];

@@ -76,5 +76,7 @@ test("the legal notice page offers the source code and the footer links that pag
     "utf8",
   );
   assert.match(page, /<SourceCodeLink /);
-  assert.match(await render(true), /href="\/legal"/);
+  const html = await render(true);
+  assert.match(html, /href="\/legal"/);
+  assert.match(html, /href="\/privacy"[^>]*>Datenschutz</);
 });

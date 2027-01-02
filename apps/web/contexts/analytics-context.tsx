@@ -10,12 +10,8 @@ import {
   type ReactNode,
 } from "react";
 
-import {
-  classifyAiReferral,
-  parseAiAssistant,
-  type AiAssistant,
-} from "@louez/api/contracts/ai-visibility";
-import { parseVisitSource, type VisitSource } from "@louez/api/contracts/visibility";
+import { classifyAiReferral, type AiAssistant } from "@louez/api/contracts/ai-visibility";
+import type { VisitSource } from "@louez/api/contracts/visibility";
 
 import { readVisitSource } from "@/lib/visibility/util.visit-source";
 
@@ -56,17 +52,18 @@ interface PageViewData {
 interface EventData {
   eventType: AnalyticsEventType;
   metadata?: Record<string, unknown>;
-  customerId?: string;
+  /** A booking, kept only when an AI assistant sent the visit: the store counts those. */
+  reservationId?: string;
 }
 
 interface AnalyticsContextValue {
   trackPageView: (data: PageViewData) => void;
   trackEvent: (data: EventData) => void;
-  sessionId: string | null;
 }
 
-interface AnalyticsSession {
-  sessionId: string;
+interface Visit {
+  /** Random, and never tied to a booking or a customer. */
+  id: string;
   device: DeviceType;
   /** The channel of the link the visit came in by (`?via=`), kept for the whole visit. */
   source: VisitSource | null;
@@ -76,15 +73,11 @@ interface AnalyticsSession {
 
 const AnalyticsContext = createContext<AnalyticsContextValue | undefined>(undefined);
 
-const SESSION_STORAGE_KEY = "louez_analytics_session";
-const SOURCE_STORAGE_KEY = "louez_analytics_source";
-const AI_ASSISTANT_STORAGE_KEY = "louez_analytics_ai_assistant";
 const TRACK_ENDPOINT = "/api/track";
 
 const NOOP_ANALYTICS: AnalyticsContextValue = {
   trackPageView: () => {},
   trackEvent: () => {},
-  sessionId: null,
 };
 
 const getDeviceType = (): DeviceType => {
@@ -103,7 +96,7 @@ const getDeviceType = (): DeviceType => {
  * plain HTTP (self-hosted on a LAN, a local preview) must not crash on it.
  * `getRandomValues` does exist there, and `/api/track` only accepts a UUID.
  */
-const createSessionId = (): string => {
+const createVisitId = (): string => {
   if (typeof crypto.randomUUID === "function") return crypto.randomUUID();
   const bytes = crypto.getRandomValues(new Uint8Array(16));
   bytes[6] = (bytes[6] & 0x0f) | 0x40; // version 4
@@ -112,55 +105,36 @@ const createSessionId = (): string => {
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
 };
 
-/** Per-tab session id, created once and kept in sessionStorage. */
-const getOrCreateSessionId = (): string => {
-  try {
-    const stored = sessionStorage.getItem(SESSION_STORAGE_KEY);
-    if (stored) {
-      return stored;
-    }
-    const sessionId = createSessionId();
-    sessionStorage.setItem(SESSION_STORAGE_KEY, sessionId);
-    return sessionId;
-  } catch {
-    return createSessionId();
-  }
-};
+/**
+ * The visit, in the page's memory only: it lasts as long as the visitor moves
+ * around the store and is gone with a reload or the tab. Nothing is written to
+ * the device, so the statistics need no consent (docs/privacy/storefront.md).
+ */
+let currentVisit: Visit | null = null;
 
 /**
- * The visit's source: the first marked link of the tab's session (`?via=`,
- * set by the dashboard's share tools), so the pages after it keep it.
+ * Read on the visit's first page: its link's channel (`?via=`, set by the
+ * dashboard's share tools) and the AI assistant that sent it, from the
+ * referrer or the cited link's `utm_source` (ChatGPT adds one).
  */
-const getOrCaptureVisitSource = (): VisitSource | null => {
-  const fromUrl = readVisitSource(window.location.search);
-  try {
-    const stored = parseVisitSource(sessionStorage.getItem(SOURCE_STORAGE_KEY));
-    if (stored) return stored;
-    if (fromUrl) sessionStorage.setItem(SOURCE_STORAGE_KEY, fromUrl);
-  } catch {
-    // sessionStorage can be unavailable in strict privacy modes.
-  }
-  return fromUrl;
-};
-
-/**
- * The AI assistant the visit came from: read on the tab's first page, from
- * its referrer or the cited link's `utm_source` (ChatGPT adds one), so the
- * pages after it, whose referrer is the store itself, keep it.
- */
-const getOrCaptureAiAssistant = (): AiAssistant | null => {
-  const fromLanding = classifyAiReferral({
-    referrer: document.referrer,
-    utmSource: new URLSearchParams(window.location.search).get("utm_source"),
+const getCurrentVisit = (): Visit =>
+  (currentVisit ??= {
+    id: createVisitId(),
+    device: getDeviceType(),
+    source: readVisitSource(window.location.search),
+    aiAssistant: classifyAiReferral({
+      referrer: document.referrer,
+      utmSource: new URLSearchParams(window.location.search).get("utm_source"),
+    }),
   });
+
+/** The site the visitor came from, without the page: its address can say who they are. */
+const getReferrerOrigin = (): string | undefined => {
   try {
-    const stored = parseAiAssistant(sessionStorage.getItem(AI_ASSISTANT_STORAGE_KEY));
-    if (stored) return stored;
-    if (fromLanding) sessionStorage.setItem(AI_ASSISTANT_STORAGE_KEY, fromLanding);
+    return new URL(document.referrer).origin;
   } catch {
-    // sessionStorage can be unavailable in strict privacy modes.
+    return undefined;
   }
-  return fromLanding;
 };
 
 /**
@@ -198,65 +172,57 @@ export const AnalyticsProvider = ({
   enabled = true,
 }: AnalyticsProviderProps) => {
   // Known only in the browser: read once after mount so server and first
-  // client render agree on "no session yet".
-  const [session, setSession] = useState<AnalyticsSession | null>(null);
+  // client render agree on "no visit yet".
+  const [visit, setVisit] = useState<Visit | null>(null);
 
-  useEffect(() => {
-    setSession({
-      sessionId: getOrCreateSessionId(),
-      device: getDeviceType(),
-      source: getOrCaptureVisitSource(),
-      aiAssistant: getOrCaptureAiAssistant(),
-    });
-  }, []);
+  useEffect(() => setVisit(getCurrentVisit()), []);
 
   const trackPageView = useCallback(
     (data: PageViewData) => {
-      if (!enabled || !session) return;
+      if (!enabled || !visit) return;
 
       sendTrackingBeacon({
         type: "page_view",
         storeSlug,
-        sessionId: session.sessionId,
+        sessionId: visit.id,
         page: data.page,
         productId: data.productId,
         categoryId: data.categoryId,
-        referrer: document.referrer.slice(0, 500) || undefined,
-        device: session.device,
-        source: session.source ?? undefined,
-        aiAssistant: session.aiAssistant ?? undefined,
+        referrer: getReferrerOrigin(),
+        device: visit.device,
+        source: visit.source ?? undefined,
+        aiAssistant: visit.aiAssistant ?? undefined,
       });
     },
-    [enabled, session, storeSlug],
+    [enabled, visit, storeSlug],
   );
 
   const trackEvent = useCallback(
-    (data: EventData) => {
-      if (!enabled || !session) return;
+    ({ eventType, metadata, reservationId }: EventData) => {
+      if (!enabled || !visit) return;
 
+      const namesBooking = Boolean(reservationId && visit.aiAssistant);
       sendTrackingBeacon({
         type: "event",
         storeSlug,
-        sessionId: session.sessionId,
-        customerId: data.customerId,
-        eventType: data.eventType,
-        metadata:
-          channel || session.source || session.aiAssistant
-            ? {
-                ...data.metadata,
-                ...(channel && { channel }),
-                ...(session.source && { source: session.source }),
-                ...(session.aiAssistant && { aiAssistant: session.aiAssistant }),
-              }
-            : data.metadata,
+        // Under the visit's id, a booking would tell whose visit it was.
+        sessionId: namesBooking ? createVisitId() : visit.id,
+        eventType,
+        metadata: {
+          ...metadata,
+          ...(namesBooking && { reservationId }),
+          ...(channel && { channel }),
+          ...(visit.source && { source: visit.source }),
+          ...(visit.aiAssistant && { aiAssistant: visit.aiAssistant }),
+        },
       });
     },
-    [channel, enabled, session, storeSlug],
+    [channel, enabled, visit, storeSlug],
   );
 
   const value = useMemo<AnalyticsContextValue>(
-    () => ({ trackPageView, trackEvent, sessionId: session?.sessionId ?? null }),
-    [trackPageView, trackEvent, session],
+    () => ({ trackPageView, trackEvent }),
+    [trackPageView, trackEvent],
   );
 
   return <AnalyticsContext.Provider value={value}>{children}</AnalyticsContext.Provider>;

@@ -371,7 +371,7 @@ export const ServiceRequestForm = ({
             name: storeName,
             link: (chunks) => (
               <StorefrontLink
-                href="/legal"
+                href="/privacy"
                 target="_blank"
                 className="font-medium text-foreground underline underline-offset-4"
               >

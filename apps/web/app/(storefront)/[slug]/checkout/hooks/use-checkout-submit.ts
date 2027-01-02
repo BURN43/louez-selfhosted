@@ -200,8 +200,8 @@ export const useCheckoutSubmit = ({
       if (!isTestMode) {
         trackEvent({
           eventType: "checkout_completed",
+          reservationId: result.reservationId,
           metadata: {
-            reservationId: result.reservationId,
             itemCount: items.length,
             subtotal,
             total: totals.total,
@@ -233,7 +233,7 @@ export const useCheckoutSubmit = ({
         writePendingCheckout({ storeId, reservationId: result.reservationId, resumable: true });
         trackEvent({
           eventType: "payment_initiated",
-          metadata: { reservationId: result.reservationId, amount: totals.amountDueNow },
+          metadata: { amount: totals.amountDueNow },
         });
         window.location.assign(result.paymentUrl);
         return;

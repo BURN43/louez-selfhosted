@@ -12,14 +12,13 @@ import { createServiceRequest } from "@louez/api/services/service-requests";
 
 import { log } from "@/lib/evlog";
 import { getClientIp } from "@/lib/request";
+import { SERVICE_REQUESTS_PER_STORE, serviceRequestsLimitKey } from "@/lib/service-requests/limits";
 import { notifyServiceRequest } from "@/lib/service-requests/notify";
 import { serviceRequestPhotos } from "@/lib/storage/service-request-photos";
 import { getStoreBySlug } from "@/lib/storefront/get-store-by-slug";
 import type { ServiceRequestFailureCode } from "@/lib/storefront/util.service-request-failure";
 
 const SENDER_LIMIT = { windowMs: 10 * 60_000, max: 10 };
-/** From every sender together: what a store could answer in an hour, and far more. */
-const STORE_LIMIT = { windowMs: 60 * 60_000, max: 60 };
 /** The photos at their largest, and the text around them. */
 const MAX_BYTES = SERVICE_REQUEST_PHOTOS_MAX * SERVICE_REQUEST_PHOTO_BYTES + 256 * 1024;
 
@@ -73,7 +72,10 @@ export async function POST(request: Request) {
     return refuse("invalidData", 400);
   }
 
-  const received = await consumeRateLimit(`service-requests:${store.id}`, STORE_LIMIT);
+  const received = await consumeRateLimit(
+    serviceRequestsLimitKey(store.id),
+    SERVICE_REQUESTS_PER_STORE,
+  );
   if (!received.allowed) return refuse("rateLimited", 429, received.retryAfterSeconds);
 
   try {

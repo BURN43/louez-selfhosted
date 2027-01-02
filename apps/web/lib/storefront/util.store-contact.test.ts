@@ -54,11 +54,12 @@ test("hides a channel whose store field is empty even when toggled on", () => {
   assert.equal(channels.sms, false);
   assert.equal(channels.whatsapp, null);
   assert.equal(channels.email, null);
-  assert.equal(channels.form, null);
+  assert.deepEqual(channels.form, { recipient: null, phoneField: "required" });
   assert.equal(channels.intro, null);
   assert.equal(channels.layout, "single");
   assert.equal(channels.primary, null);
-  assert.equal(hasStoreContactChannels(channels), false);
+  // The form works without a mailbox: its messages are kept in the dashboard.
+  assert.equal(hasStoreContactChannels(channels), true);
 });
 
 test("uses the dedicated WhatsApp number and form recipient over the store fields", () => {

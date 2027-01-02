@@ -9,8 +9,8 @@ test("a legal notice that speaks of personal data is the store's own text, in ev
   const files = readdirSync(folder).filter((name) => name.endsWith(".json"));
   assert.equal(files.length, 13);
   for (const file of files) {
-    const { legal } = JSON.parse(readFileSync(new URL(file, folder), "utf8")).storefront;
-    assert.ok(hasOwnPrivacyText(`<h2>${legal.personalData.title}</h2><p>…</p>`), file);
+    const { privacy } = JSON.parse(readFileSync(new URL(file, folder), "utf8")).storefront;
+    assert.ok(hasOwnPrivacyText(`<h2>${privacy.title}</h2><p>…</p>`), file);
   }
 });
 

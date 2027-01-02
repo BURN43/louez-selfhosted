@@ -4,6 +4,9 @@ import { Maximize2, Navigation, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { cn } from "@louez/utils";
+
+import { MapPlaceholder } from "@/components/storefront/map-on-tap";
+
 import { CheckoutDeliveryLegSummary } from "./checkout-delivery-leg-summary";
 
 import {
@@ -29,6 +32,9 @@ interface CheckoutFulfillmentMapPanelProps {
    * the customer moves between legs.
    */
   isHidden: boolean;
+  /** Whether the customer asked for the map, which comes from another server. */
+  isMapLoaded: boolean;
+  onLoadMap: () => void;
 }
 
 /** The map plus the controls that sit on top of it. */
@@ -43,8 +49,24 @@ export const CheckoutFulfillmentMapPanel = ({
   isExpanded,
   onExpandedChange,
   isHidden,
+  isMapLoaded,
+  onLoadMap,
 }: CheckoutFulfillmentMapPanelProps) => {
   const t = useTranslations("storefront.checkout");
+
+  if (!isMapLoaded) {
+    return (
+      <div hidden={isHidden}>
+        <MapPlaceholder
+          directionsHref={directionsHref}
+          onLoad={onLoadMap}
+          className="min-h-64 corner-xl bg-muted sm:min-h-72 lg:min-h-80"
+        >
+          <CheckoutDeliveryLegSummary summary={summary} />
+        </MapPlaceholder>
+      </div>
+    );
+  }
 
   return (
     <div

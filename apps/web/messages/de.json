@@ -6553,7 +6553,7 @@
           "help": "Der Besucher gibt Name, E-Mail und Nachricht an; Sie antworten direkt aus Ihrem Postfach.",
           "recipient": "Empfängeradresse",
           "recipientDescription": "Leer lassen, um Nachrichten an {email} zu erhalten.",
-          "recipientEmpty": "Geben Sie die Adresse an, die die Nachrichten erhält.",
+          "recipientEmpty": "Ohne Adresse finden Sie die Nachrichten unter „Leistungen“ > „Anfragen“.",
           "phoneField": "Telefonnummer des Besuchers",
           "phoneFieldDescription": "Soll das Formular nach einer Telefonnummer fragen?",
           "phoneFieldOptions": {
@@ -9727,7 +9727,8 @@
       },
       "serviceRequest": {
         "title": "Neue Anfrage",
-        "summary": "{name} möchte ein Angebot: {services}."
+        "summary": "{name} möchte ein Angebot: {services}.",
+        "message": "{name} hat Ihnen über das Kontaktformular geschrieben."
       }
     },
     "visibility": {
@@ -10308,7 +10309,8 @@
       "services": "Leistungen",
       "phone": "Telefon",
       "email": "E-Mail",
-      "kept": "Erledigte Anfragen werden nach {months} Monaten samt Fotos automatisch gelöscht."
+      "kept": "Erledigte Anfragen werden nach {months} Monaten samt Fotos automatisch gelöscht.",
+      "contactMessage": "Nachricht über das Kontaktformular"
     },
     "invoices": {
       "title": "Rechnungen",
@@ -10756,7 +10758,7 @@
         "imageAlt": "{name} — Foto {index}",
         "counter": "{current} / {total}",
         "zoom": "Vergrößern",
-        "video": "Video abspielen",
+        "video": "Video auf YouTube ansehen",
         "goTo": "Zu Bild {index}"
       },
       "meta": {
@@ -11972,7 +11974,8 @@
       "reviews": "Bewertungen",
       "account": "Konto",
       "myReservations": "Meine Mieten",
-      "about": "Über uns"
+      "about": "Über uns",
+      "privacy": "Datenschutz"
     },
     "error": {
       "title": "Ups! Ein Fehler ist aufgetreten",
@@ -12014,12 +12017,6 @@
         "title": "Geistiges Eigentum",
         "content1": "Alle Inhalte dieser Website (Texte, Bilder, Grafiken, Logos, Icons usw.) sind ausschließliches Eigentum von {name}, mit Ausnahme von Marken, Logos oder Inhalten, die anderen Partnerunternehmen oder Autoren gehören.",
         "content2": "Jede Vervielfältigung, Verbreitung, Änderung, Anpassung, Weiterübertragung oder Veröffentlichung, auch teilweise, dieser Elemente ist ohne ausdrückliche schriftliche Zustimmung von {name} streng verboten."
-      },
-      "personalData": {
-        "title": "Personenbezogene Daten",
-        "content1": "{name} speichert die Angaben, die Sie auf dieser Website machen, um Buchungen zu bearbeiten und Ihnen zu antworten.",
-        "content2": "Nach der Datenschutz-Grundverordnung (DSGVO) können Sie Auskunft über Ihre Daten verlangen und sie berichtigen oder löschen lassen. Ansprechpartner:",
-        "siteManager": "der Betreiber dieser Website"
       },
       "rental": {
         "title": "Mietvertrag, Übergabe und E-Mails",
@@ -12324,6 +12321,60 @@
         "tooLarge": "Die Fotos sind zusammen zu groß. Entfernen Sie einige.",
         "generic": "Die Anfrage konnte nicht gesendet werden. Ihre Angaben sind noch da, versuchen Sie es noch einmal."
       }
+    },
+    "privacy": {
+      "title": "Datenschutzerklärung",
+      "metaDescription": "Welche Daten {name} verarbeitet, wofür und welche Rechte Sie haben.",
+      "short": "Datenschutz",
+      "reference": "Wie wir mit Ihren Daten umgehen, steht in der <link>Datenschutzerklärung</link>.",
+      "controller": "Verantwortlich für Ihre Daten",
+      "visit": {
+        "title": "Besuch im Shop",
+        "server": "Wenn Sie eine Seite öffnen, verarbeitet der Server technische Angaben wie IP-Adresse, Uhrzeit, aufgerufene Seite und Browser. Das ist nötig, damit der Shop läuft und sicher bleibt (Art. 6 Abs. 1 Buchst. f DSGVO).",
+        "statistics": "Wir zählen anonym, welche Seiten besucht werden, mit welcher Geräteart und über welche Website. Dafür setzen wir keine Cookies, speichern nichts auf Ihrem Gerät und halten Ihre IP-Adresse nicht fest."
+      },
+      "device": {
+        "title": "Auf Ihrem Gerät",
+        "text": "Ihr Browser merkt sich nur, was der Shop für Sie braucht: Warenkorb, laufende Buchung, gewählte Filter, Sprache und Ihre Anmeldung. Dafür ist keine Einwilligung nötig. Sie können diese Daten jederzeit im Browser löschen.",
+        "partner": "Kommen Sie über den Link eines Partners, merkt sich ein Cookie bis zu 90 Tage, welcher Partner Sie geschickt hat."
+      },
+      "booking": {
+        "title": "Buchung und Kundenkonto",
+        "data": "Für eine Buchung speichern wir Ihren Namen, Ihre Kontaktdaten und Adresse, was Sie mieten, den Zeitraum und die Zahlungen. Wenn Sie den Mietbedingungen zustimmen, speichern wir auch Zeitpunkt und IP-Adresse.",
+        "account": "Im Kundenkonto sehen Sie Ihre Mieten. Zum Anmelden senden wir Ihnen einen Code per E-Mail.",
+        "payment": "Online-Zahlungen wickelt Stripe ab. Ihre Kartendaten gehen direkt an Stripe, wir sehen sie nicht."
+      },
+      "maps": {
+        "title": "Karten und Adressen",
+        "map": "Eine Karte lädt erst, wenn Sie „Karte laden“ antippen. Dann wird Ihre IP-Adresse an OpenFreeMap übertragen.",
+        "addresses": "Bei der Adresssuche für eine Lieferung sendet unser Server Ihre Eingabe an Google. Ihre IP-Adresse erhält Google dabei nicht."
+      },
+      "contact": {
+        "title": "Kontakt",
+        "text": "Wenn Sie uns schreiben oder anrufen, nutzen wir Ihre Angaben nur, um Ihnen zu antworten (Art. 6 Abs. 1 Buchst. b und f DSGVO).",
+        "kept": "Nachrichten aus dem Kontaktformular löschen wir automatisch {months} Monate, nachdem sie erledigt sind."
+      },
+      "advisor": {
+        "title": "KI-Berater",
+        "text": "Was Sie den KI-Berater im Shop fragen, speichern wir. Ein KI-Anbieter verarbeitet es, um Ihnen zu antworten. Geben Sie dort bitte keine vertraulichen Daten ein."
+      },
+      "recipients": {
+        "title": "Wer Ihre Daten erhält",
+        "text": "Ihre Daten erhalten nur Dienstleister, die wir für den Betrieb brauchen, etwa für Hosting, E-Mail und Zahlung, sowie Behörden, wenn das Gesetz es verlangt."
+      },
+      "storage": {
+        "title": "Wie lange wir Daten behalten",
+        "text": "Wir behalten Ihre Daten, solange wir sie für den genannten Zweck brauchen. Verträge und Rechnungen müssen wir so lange aufbewahren, wie das Gesetz es vorschreibt."
+      },
+      "rights": {
+        "title": "Ihre Rechte",
+        "text": "Sie können Auskunft über Ihre Daten verlangen, sie berichtigen, löschen, einschränken oder übertragen lassen und der Verarbeitung widersprechen. Dafür genügt eine Nachricht an uns, die Kontaktdaten stehen oben.",
+        "complaint": "Sie können sich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren."
+      }
+    },
+    "map": {
+      "load": "Karte laden",
+      "notice": "Dabei wird Ihre IP-Adresse an OpenFreeMap übertragen."
     }
   },
   "onboarding": {

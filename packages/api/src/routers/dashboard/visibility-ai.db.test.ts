@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
 import { createRequire } from "node:module";
 import { after, before, beforeEach, describe, mock, test } from "node:test";
 
@@ -214,12 +215,17 @@ describe("AI visibility (database)", { skip: skipWithoutTestDatabase() }, () => 
     isTest,
   });
 
-  const checkout = (sessionId: string, reservationId: string | null, createdAt = RECENT) => ({
+  // Its session is its own: no booking leads to the pages of a visit.
+  const checkout = (reservationId: string | null, aiAssistant: string | null) => ({
     storeId: STORE,
-    sessionId,
+    sessionId: randomUUID(),
     eventType: "checkout_completed" as const,
-    metadata: reservationId ? { reservationId } : { itemCount: 1 },
-    createdAt,
+    metadata: {
+      itemCount: 1,
+      ...(reservationId && { reservationId }),
+      ...(aiAssistant && { aiAssistant }),
+    },
+    createdAt: RECENT,
   });
 
   const aiView = (sessionId: string, aiAssistant: string | null, createdAt = RECENT) => ({
@@ -231,12 +237,6 @@ describe("AI visibility (database)", { skip: skipWithoutTestDatabase() }, () => 
   });
 
   test("a booking counts when made in a visit from an assistant, test ones and others aside", async () => {
-    const A = "00000000-0000-4000-8000-0000000000a1";
-    const B = "00000000-0000-4000-8000-0000000000b1";
-    const DIRECT = "00000000-0000-4000-8000-0000000000c1";
-    await louezDb.db
-      .insert(louezDb.pageViews)
-      .values([aiView(A, "chatgpt"), aiView(B, "perplexity"), aiView(DIRECT, null)]);
     await louezDb.db
       .insert(louezDb.reservations)
       .values([
@@ -245,14 +245,14 @@ describe("AI visibility (database)", { skip: skipWithoutTestDatabase() }, () => 
         reservation("ai_resa_direct_000001"),
       ]);
     await louezDb.db.insert(louezDb.storefrontEvents).values([
-      checkout(A, "ai_resa_chatgpt_00001"),
+      checkout("ai_resa_chatgpt_00001", "chatgpt"),
       // Reported twice: counted once.
-      checkout(A, "ai_resa_chatgpt_00001"),
+      checkout("ai_resa_chatgpt_00001", "chatgpt"),
       // A test reservation, and an event that names no reservation: not counted.
-      checkout(B, "ai_resa_test_00000001"),
-      checkout(B, null),
+      checkout("ai_resa_test_00000001", "perplexity"),
+      checkout(null, "perplexity"),
       // A visit no assistant sent.
-      checkout(DIRECT, "ai_resa_direct_000001"),
+      checkout("ai_resa_direct_000001", null),
     ]);
 
     const bookings = await service.readAiBookings(STORE, OLD, NOW);

@@ -32,6 +32,7 @@ describe("buildStoreSitemap", () => {
         "https://ddm.example.test/contact",
         "https://ddm.example.test/terms",
         "https://ddm.example.test/legal",
+        "https://ddm.example.test/privacy",
       ],
     );
   });

@@ -531,7 +531,7 @@ add(
   "Fichiers lisibles avec dates, produits et montants corrects.",
   "apps/web/lib/reservations/util.calendar-links.ts",
 );
-for (const route of ["/about", "/legal", "/terms", "/embed", "/rental"]) {
+for (const route of ["/about", "/legal", "/privacy", "/terms", "/embed", "/rental"]) {
   add(
     "demande",
     `Page ${route}`,

@@ -67,7 +67,11 @@ export const generateMetadata = async ({ params }: AboutPageProps): Promise<Meta
  */
 const AboutPage = async ({ params }: AboutPageProps) => {
   const { slug } = await params;
-  const [store, t] = await Promise.all([getStoreBySlug(slug), getTranslations("storefront.about")]);
+  const [store, t, tFooter] = await Promise.all([
+    getStoreBySlug(slug),
+    getTranslations("storefront.about"),
+    getTranslations("storefront.footer"),
+  ]);
 
   if (!store) {
     notFound();
@@ -113,6 +117,9 @@ const AboutPage = async ({ params }: AboutPageProps) => {
           </StorefrontLink>
           <StorefrontLink href="/legal" className={LINK_CLASS_NAME}>
             {t("legal")}
+          </StorefrontLink>
+          <StorefrontLink href="/privacy" className={LINK_CLASS_NAME}>
+            {tFooter("privacy")}
           </StorefrontLink>
         </nav>
       </StorefrontSection>

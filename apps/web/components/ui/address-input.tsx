@@ -42,6 +42,8 @@ interface AddressInputProps {
   className?: string;
   ariaInvalid?: boolean;
   showMapPicker?: boolean;
+  /** Storefront: the picker's map loads only once the customer asks for it. */
+  mapOnTap?: boolean;
   onBlur?: () => void;
   onAddressResolved?: (details: AddressDetails) => void;
   /**
@@ -95,6 +97,7 @@ export const AddressInput = ({
   className,
   ariaInvalid,
   showMapPicker = true,
+  mapOnTap,
   onBlur,
   onAddressResolved,
   needsCoordinates = true,
@@ -593,6 +596,7 @@ export const AddressInput = ({
           latitude={latitude ?? null}
           longitude={longitude ?? null}
           onSave={handleModalSave}
+          mapOnTap={mapOnTap}
         />
       )}
     </>

@@ -49,6 +49,7 @@ export const CheckoutDeliveryAddressField = ({
       <AddressInput
         source={addressSource}
         showMapPicker={showMapPicker}
+        mapOnTap
         autoFocus={autoFocus}
         id={fieldId}
         name={fieldId}

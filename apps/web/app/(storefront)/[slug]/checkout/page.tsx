@@ -10,7 +10,7 @@ import {
   listCustomerFieldDefinitions,
 } from "@louez/api/services/customer-fields";
 import { env as authEnv } from "@louez/auth/env";
-import { db, promoCodes, storeLocations, storePartners } from "@louez/db";
+import { db, promoCodes, storeLocations } from "@louez/db";
 import { checkoutPerkView, findCheckoutPartner } from "@louez/api/services/partners";
 import {
   listAskedProfileFields,
@@ -35,6 +35,7 @@ import { generateStoreMetadata } from "@/lib/seo";
 import { getStoreBySlug, type StorefrontStore } from "@/lib/storefront/get-store-by-slug";
 import { getStorePlaceSummary } from "@/lib/storefront/home.queries";
 import { getStorefrontTestMode } from "@/lib/test-reservations/storefront-test-mode";
+import { hasActivePartners } from "@/lib/partners/has-active-partners";
 import { PARTNER_COOKIE, readPartnerCookie } from "@/lib/partners/partner-cookie";
 import { resolveStoreHomeSections } from "@/lib/utils/util.store-home-sections";
 import { getMaxRentalMinutes, getMinRentalMinutes } from "@louez/utils";
@@ -169,16 +170,6 @@ export async function generateMetadata({ params }: CheckoutPageProps): Promise<M
     noIndex: true,
   });
 }
-
-/** True when the store has an active partner: the checkout offers a partner code field. */
-const hasActivePartners = async (storeId: string): Promise<boolean> => {
-  const [row] = await db
-    .select({ id: storePartners.id })
-    .from(storePartners)
-    .where(and(eq(storePartners.storeId, storeId), isNull(storePartners.archivedAt)))
-    .limit(1);
-  return Boolean(row);
-};
 
 /**
  * The partner whose link brought the visitor, within the store's window

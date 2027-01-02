@@ -38,7 +38,7 @@ export const StoreLocation = async ({
           address={address}
           latitude={latitude}
           longitude={longitude}
-          className="h-64 sm:h-80 lg:h-96"
+          className="min-h-64 self-start sm:min-h-80 lg:min-h-96"
         />
       }
     />

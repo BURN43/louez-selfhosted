@@ -34,8 +34,11 @@ export interface StoreContactChannels {
   whatsapp: string | null;
   /** Store email, shown as a write option. */
   email: string | null;
-  /** Whether the contact form is shown; null when it is off or has no recipient. */
-  form: { recipient: string; phoneField: StoreContactPhoneField } | null;
+  /**
+   * The contact form; null when it is off. Without a recipient its messages
+   * are kept in the dashboard, among the requests.
+   */
+  form: { recipient: string | null; phoneField: StoreContactPhoneField } | null;
   /** Plain-text intro of the contact page. */
   intro: string | null;
 }
@@ -80,10 +83,7 @@ export const resolveStoreContactChannels = (store: StoreContactSource): StoreCon
     sms: settings.phone && settings.sms && storePhone !== null,
     whatsapp,
     email,
-    form:
-      settings.form && formRecipient
-        ? { recipient: formRecipient, phoneField: settings.formPhoneField }
-        : null,
+    form: settings.form ? { recipient: formRecipient, phoneField: settings.formPhoneField } : null,
     intro: trimToNull(settings.intro),
   };
 };

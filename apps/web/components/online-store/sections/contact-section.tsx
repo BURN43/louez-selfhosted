@@ -267,6 +267,7 @@ export const ContactSection = withForm({
                         type="email"
                         inputMode="email"
                         placeholder={email || "contact@example.com"}
+                        description={email ? undefined : tContact("form.recipientEmpty")}
                       />
                     )}
                   </form.AppField>

@@ -61,6 +61,20 @@ mock.module("@/lib/service-requests/notify", {
     notifyServiceRequest: async (storeId: string) => void told.push(storeId),
   },
 });
+mock.module("@/lib/customer-auth/rate-limit", {
+  namedExports: {
+    buildRateLimitKey: (...parts: string[]) => parts.join(":"),
+    checkRateLimit: () => ({ allowed: true }),
+  },
+});
+const mailed: string[] = [];
+let sendsMail = false;
+mock.module("@louez/email", { namedExports: { isEmailConfigured: () => sendsMail } });
+mock.module("@/lib/email/send", {
+  namedExports: {
+    sendContactMessageEmail: async ({ to }: { to: string }) => void mailed.push(to),
+  },
+});
 mock.module("@/lib/store-context", {
   namedExports: { getCurrentStore: async () => (signedInTo ? { id: signedInTo } : null) },
 });
@@ -100,6 +114,8 @@ describe(
     beforeEach(async () => {
       files.clear();
       told.length = 0;
+      mailed.length = 0;
+      sendsMail = false;
       signedInTo = null;
       await louezDb.db.delete(louezDb.serviceRequests);
       await louezDb.db.delete(louezDb.apiRateLimits);
@@ -195,6 +211,47 @@ describe(
       assert.equal((await send({ photos: [] })).status, 429);
       const other = await send({ photos: [], headers: { "x-real-ip": "192.0.2.2" } });
       assert.equal(other.status, 200);
+    });
+
+    test("a contact message is kept when nobody would get it by mail, and mailed otherwise", async () => {
+      const { sendContactMessage } = await import("@/app/(storefront)/[slug]/contact/actions");
+      const write = (email: string, website = "") =>
+        sendContactMessage({
+          storeSlug: "requests-0",
+          values: {
+            firstName: "Erika",
+            lastName: "Beispiel",
+            email,
+            phone: "",
+            message: "Is the trailer free on Friday?",
+            website,
+          },
+        });
+
+      // The store has no address; then it has one, but this instance sends no mail.
+      assert.deepEqual(await write("a@example.test"), { ok: true });
+      await louezDb.db
+        .update(louezDb.stores)
+        .set({ email: "store@example.test" })
+        .where(eq(louezDb.stores.id, STORE));
+      assert.deepEqual(await write("b@example.test"), { ok: true });
+      assert.deepEqual(await write("c@example.test", "https://spam.test"), { ok: true });
+
+      const messages = await kept();
+      assert.deepEqual(messages.map(({ email }) => email).sort(), [
+        "a@example.test",
+        "b@example.test",
+      ]);
+      assert.equal(new Set(messages.map(({ number }) => number)).size, 2);
+      assert.deepEqual(messages[0]?.services, []);
+      assert.equal(messages[0]?.name, "Erika Beispiel");
+      assert.deepEqual(told, [STORE, STORE]);
+      assert.deepEqual(mailed, []);
+
+      sendsMail = true;
+      assert.deepEqual(await write("d@example.test"), { ok: true });
+      assert.deepEqual(mailed, ["store@example.test"]);
+      assert.equal((await kept()).length, 2);
     });
 
     test("a photo opens for the store's members only", async () => {

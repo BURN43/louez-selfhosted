@@ -23,6 +23,7 @@ import { Button } from "@louez/ui";
 import { Input } from "@louez/ui";
 import { Label } from "@louez/ui";
 import { Textarea } from "@louez/ui";
+import { MapPlaceholder } from "@/components/storefront/map-on-tap";
 import { AddressPickerMap } from "@/components/ui/address-picker-map";
 import { orpc } from "@/lib/orpc/react";
 
@@ -41,6 +42,8 @@ interface AddressMapModalProps {
     latitude: number | null;
     longitude: number | null;
   }) => void;
+  /** Storefront: the map comes from another server, so the customer asks for it first. */
+  mapOnTap?: boolean;
 }
 
 export function AddressMapModal({
@@ -52,12 +55,14 @@ export function AddressMapModal({
   latitude: initialLatitude,
   longitude: initialLongitude,
   onSave,
+  mapOnTap = false,
 }: AddressMapModalProps) {
   const t = useTranslations("common.addressModal");
   const tCommon = useTranslations("common");
   const queryClient = useQueryClient();
 
   // Local state
+  const [isMapLoaded, setIsMapLoaded] = useState(!mapOnTap);
   const [searchQuery, setSearchQuery] = useState("");
   const [suggestions, setSuggestions] = useState<AddressSuggestion[]>([]);
   const [isSearching, setIsSearching] = useState(false);
@@ -305,11 +310,18 @@ export function AddressMapModal({
             <div className="space-y-s">
               <Label className="text-body-m font-medium">{t("mapLabel")}</Label>
               <p className="text-muted-foreground text-body-s">{t("mapHint")}</p>
-              <AddressPickerMap
-                latitude={latitude}
-                longitude={longitude}
-                onCoordinatesChange={handleCoordinatesChange}
-              />
+              {isMapLoaded ? (
+                <AddressPickerMap
+                  latitude={latitude}
+                  longitude={longitude}
+                  onCoordinatesChange={handleCoordinatesChange}
+                />
+              ) : (
+                <MapPlaceholder
+                  onLoad={() => setIsMapLoaded(true)}
+                  className="min-h-56 corner-m bg-muted"
+                />
+              )}
               {hasCoordinates && (
                 <p className="text-muted-foreground text-body-s">
                   {t("coordinates")}: {latitude?.toFixed(6)}, {longitude?.toFixed(6)}

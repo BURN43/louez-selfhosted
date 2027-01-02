@@ -6692,7 +6692,7 @@
           "help": "Le visiteur indique son nom, son email et son message ; vous répondez directement depuis votre messagerie.",
           "recipient": "Adresse de réception",
           "recipientDescription": "Laissez vide pour recevoir les messages sur {email}.",
-          "recipientEmpty": "Indiquez l'adresse qui recevra les messages.",
+          "recipientEmpty": "Sans adresse, vous trouvez les messages dans « Prestations » > « Demandes ».",
           "phoneField": "Numéro de téléphone du visiteur",
           "phoneFieldDescription": "Faut-il demander un numéro de téléphone dans le formulaire ?",
           "phoneFieldOptions": {
@@ -9727,7 +9727,8 @@
       },
       "serviceRequest": {
         "title": "Nouvelle demande",
-        "summary": "{name} souhaite un devis : {services}."
+        "summary": "{name} souhaite un devis : {services}.",
+        "message": "{name} vous a écrit par le formulaire de contact."
       }
     },
     "visibility": {
@@ -10308,7 +10309,8 @@
       "services": "Prestations",
       "phone": "Téléphone",
       "email": "E-mail",
-      "kept": "Les demandes terminées sont supprimées automatiquement après {months} mois, photos comprises."
+      "kept": "Les demandes terminées sont supprimées automatiquement après {months} mois, photos comprises.",
+      "contactMessage": "Message du formulaire de contact"
     },
     "invoices": {
       "title": "Factures",
@@ -10756,7 +10758,7 @@
         "imageAlt": "{name} — photo {index}",
         "counter": "{current} / {total}",
         "zoom": "Agrandir",
-        "video": "Lire la vidéo",
+        "video": "Voir la vidéo sur YouTube",
         "goTo": "Aller à l'image {index}"
       },
       "meta": {
@@ -11972,7 +11974,8 @@
       "reviews": "Avis",
       "account": "Compte",
       "myReservations": "Mes locations",
-      "about": "À propos"
+      "about": "À propos",
+      "privacy": "Confidentialité"
     },
     "error": {
       "title": "Oups ! Une erreur est survenue",
@@ -12014,12 +12017,6 @@
         "title": "Propriété intellectuelle",
         "content1": "L'ensemble du contenu de ce site (textes, images, graphismes, logos, icônes, etc.) est la propriété exclusive de {name}, à l'exception des marques, logos ou contenus appartenant à d'autres sociétés partenaires ou auteurs.",
         "content2": "Toute reproduction, distribution, modification, adaptation, retransmission ou publication, même partielle, de ces différents éléments est strictement interdite sans l'accord exprès par écrit de {name}."
-      },
-      "personalData": {
-        "title": "Données personnelles",
-        "content1": "Les informations recueillies sur ce site sont enregistrées dans un fichier informatisé par {name} pour la gestion des réservations et la relation client.",
-        "content2": "Conformément au Règlement Général sur la Protection des Données (RGPD), vous pouvez exercer votre droit d'accès aux données vous concernant et les faire rectifier en contactant",
-        "siteManager": "le responsable du site"
       },
       "rental": {
         "title": "Contrat de location, remise et e-mails",
@@ -12324,6 +12321,60 @@
         "tooLarge": "Les photos sont trop lourdes ensemble. Retirez-en quelques-unes.",
         "generic": "La demande n’a pas pu être envoyée. Vos informations sont toujours là, réessayez."
       }
+    },
+    "privacy": {
+      "title": "Politique de confidentialité",
+      "metaDescription": "Quelles données {name} traite, pourquoi, et quels sont vos droits.",
+      "short": "Confidentialité",
+      "reference": "La façon dont nous traitons vos données est expliquée dans la <link>politique de confidentialité</link>.",
+      "controller": "Responsable de vos données",
+      "visit": {
+        "title": "Visite de la boutique",
+        "server": "Quand vous ouvrez une page, le serveur traite des informations techniques : adresse IP, heure, page et navigateur. C'est nécessaire pour faire fonctionner la boutique et la protéger (art. 6, par. 1, f) du RGPD).",
+        "statistics": "Nous comptons de façon anonyme les pages visitées, le type d'appareil et le site d'où vous venez. Pour cela, nous n'utilisons aucun cookie, n'enregistrons rien sur votre appareil et ne conservons pas votre adresse IP."
+      },
+      "device": {
+        "title": "Sur votre appareil",
+        "text": "Votre navigateur retient seulement ce dont la boutique a besoin pour vous servir : panier, réservation en cours, filtres choisis, langue et connexion. Cela ne demande pas de consentement. Vous pouvez effacer ces données à tout moment dans votre navigateur.",
+        "partner": "Si vous arrivez par le lien d'un partenaire, un cookie retient pendant 90 jours au plus quel partenaire vous a envoyé."
+      },
+      "booking": {
+        "title": "Réservation et compte client",
+        "data": "Pour une réservation, nous enregistrons votre nom, vos coordonnées et votre adresse, ce que vous louez, les dates et les paiements. Quand vous acceptez les conditions de location, nous enregistrons aussi l'heure et votre adresse IP.",
+        "account": "Votre compte client affiche vos locations. Pour vous connecter, nous vous envoyons un code par e-mail.",
+        "payment": "Stripe traite les paiements en ligne. Vos données de carte vont directement à Stripe, nous ne les voyons pas."
+      },
+      "maps": {
+        "title": "Cartes et adresses",
+        "map": "Une carte ne se charge que si vous appuyez sur « Charger la carte ». Votre adresse IP est alors transmise à OpenFreeMap.",
+        "addresses": "Quand vous cherchez une adresse de livraison, notre serveur envoie votre saisie à Google. Google ne reçoit pas votre adresse IP."
+      },
+      "contact": {
+        "title": "Contact",
+        "text": "Quand vous nous écrivez ou nous appelez, nous utilisons vos données uniquement pour vous répondre (art. 6, par. 1, b) et f) du RGPD).",
+        "kept": "Nous supprimons automatiquement les messages du formulaire de contact {months} mois après leur traitement."
+      },
+      "advisor": {
+        "title": "Conseiller IA",
+        "text": "Nous enregistrons ce que vous demandez au conseiller IA de la boutique. Un fournisseur d'IA le traite pour vous répondre. N'y saisissez pas de données confidentielles."
+      },
+      "recipients": {
+        "title": "Qui reçoit vos données",
+        "text": "Vos données ne vont qu'aux prestataires nécessaires à notre activité, par exemple pour l'hébergement, les e-mails et les paiements, et aux autorités quand la loi l'exige."
+      },
+      "storage": {
+        "title": "Durée de conservation",
+        "text": "Nous gardons vos données tant que nous en avons besoin pour le but indiqué. Nous devons conserver les contrats et les factures aussi longtemps que la loi l'exige."
+      },
+      "rights": {
+        "title": "Vos droits",
+        "text": "Vous pouvez demander l'accès à vos données, leur rectification, leur effacement, leur limitation ou leur portabilité, et vous opposer à leur traitement. Un message suffit, nos coordonnées sont ci-dessus.",
+        "complaint": "Vous pouvez aussi déposer une plainte auprès d'une autorité de protection des données."
+      }
+    },
+    "map": {
+      "load": "Charger la carte",
+      "notice": "Votre adresse IP sera transmise à OpenFreeMap."
     }
   },
   "onboarding": {

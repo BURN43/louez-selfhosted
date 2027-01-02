@@ -14,6 +14,7 @@ import {
 
 import { LegalPageShell } from "@/components/storefront/shell/legal-page-shell";
 import { LegalSection } from "@/components/storefront/shell/legal-section";
+import { PrivacyReference } from "@/components/storefront/shell/privacy-reference";
 import { EmptyState } from "@/components/storefront/ui/empty-state";
 import { RichText } from "@/components/storefront/ui/rich-text";
 import { generateStoreMetadata } from "@/lib/seo";
@@ -132,6 +133,8 @@ const TermsPage = async ({ params }: TermsPageProps) => {
           </DescriptionList>
         </LegalSection>
       ) : null}
+
+      <PrivacyReference />
     </LegalPageShell>
   );
 };

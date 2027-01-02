@@ -1,3 +1,5 @@
+import { randomUUID } from "node:crypto";
+
 import { db, lockStoreRow, serviceRequests, services, stores } from "@louez/db";
 import { toStoreDate } from "@louez/utils";
 import { and, asc, count, desc, eq, inArray, lt, lte, or, sql, type SQL } from "drizzle-orm";
@@ -21,7 +23,8 @@ import { detectImageType } from "./uploads";
 import { yearlyNumbers } from "./yearly-number";
 
 /**
- * Requests for an offer on a store's services. They hold a customer's name,
+ * Requests for an offer on a store's services, and the contact form's messages
+ * to a store without a mailbox. They hold a customer's name,
  * address and photos of their home: every read filters on the store, and a
  * photo is a storage key that no public URL leads to.
  */
@@ -49,6 +52,54 @@ const findSubmission = async (
     .limit(1);
   return row ? { id: row.id, number: shownServiceRequestNumber(row.number), created: false } : null;
 };
+
+/** Numbers a request and writes it, once per submission. */
+const keepRequest = (
+  request: Omit<typeof serviceRequests.$inferInsert, "id" | "number"> & { id: string },
+  timezone: string | undefined,
+  now: Date,
+) =>
+  db.transaction(async (tx) => {
+    const { id, storeId, submissionKey } = request;
+    // One at a time per store: the number follows the highest one given.
+    await lockStoreRow(tx, storeId);
+    const twin = await findSubmission(tx, storeId, submissionKey);
+    if (twin) return twin;
+    const numbers = yearlyNumbers(serviceRequests.number, timezone, now);
+    const [given] = await tx
+      .select({ highest: numbers.highest })
+      .from(serviceRequests)
+      .where(and(eq(serviceRequests.storeId, storeId), numbers.given));
+    const number = numbers.after(given?.highest);
+    await tx.insert(serviceRequests).values({ ...request, number, createdAt: now, updatedAt: now });
+    return { id, number: shownServiceRequestNumber(number), created: true };
+  });
+
+/**
+ * Keeps a message from the contact form among the requests, for a store that
+ * has no mailbox to send it to. It names no service and no place.
+ */
+export async function keepContactMessage(
+  store: { id: string; timezone?: string },
+  input: { name: string; email: string; phone: string | null; message: string },
+  now = new Date(),
+): Promise<{ id: string; number: string }> {
+  return keepRequest(
+    {
+      ...input,
+      id: nanoid(),
+      storeId: store.id,
+      submissionKey: randomUUID(),
+      services: [],
+      urgency: "flexible",
+      postalCode: "",
+      city: "",
+      photos: [],
+    },
+    store.timezone,
+    now,
+  );
+}
 
 /**
  * Keeps a customer's request, its photos first: none is kept when the request
@@ -103,21 +154,10 @@ export async function createServiceRequest(
       keys.push(key);
       await storage.put(key, bytes, type);
     }
-    const result = await db.transaction(async (tx) => {
-      // One at a time per store: the number follows the highest one given.
-      await lockStoreRow(tx, storeId);
-      const twin = await findSubmission(tx, storeId, input.submissionKey);
-      if (twin) return twin;
-      const numbers = yearlyNumbers(serviceRequests.number, timezone, now);
-      const [given] = await tx
-        .select({ highest: numbers.highest })
-        .from(serviceRequests)
-        .where(and(eq(serviceRequests.storeId, storeId), numbers.given));
-      const number = numbers.after(given?.highest);
-      await tx.insert(serviceRequests).values({
+    const result = await keepRequest(
+      {
         id,
         storeId,
-        number,
         submissionKey: input.submissionKey,
         services: asked,
         message: input.message,
@@ -130,11 +170,10 @@ export async function createServiceRequest(
         city: input.city,
         street: input.street || null,
         photos: keys,
-        createdAt: now,
-        updatedAt: now,
-      });
-      return { id, number: shownServiceRequestNumber(number), created: true };
-    });
+      },
+      timezone,
+      now,
+    );
     if (!result.created) await dropPhotos();
     return result;
   } catch (error) {

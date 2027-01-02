@@ -36,7 +36,7 @@ export const ContactAside = ({
         address={address}
         latitude={latitude}
         longitude={longitude}
-        className={direction === "row" ? "h-64 sm:h-80" : "h-56 sm:h-64"}
+        className={direction === "row" ? "min-h-64 sm:min-h-80" : "min-h-56 sm:min-h-64"}
       />
     ) : null}
     <OpeningHoursCard businessHours={businessHours} timezone={timezone} />

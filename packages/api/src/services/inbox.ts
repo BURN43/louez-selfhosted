@@ -1544,7 +1544,9 @@ const newServiceRequests: Source = async (window, shaper) => {
     return candidate("service_request", row.id, {
       severity: "info",
       occurredAt: row.occurredAt,
-      summary: `${row.name} asks for an offer: ${services}.`,
+      summary: services
+        ? `${row.name} asks for an offer: ${services}.`
+        : `${row.name} wrote through the contact form.`,
       reservation: null,
       details: {
         requestId: row.id,

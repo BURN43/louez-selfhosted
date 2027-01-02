@@ -358,7 +358,11 @@ function describeItem(item: NeedsALookItem, format: DisplayFormat): NeedsALookDi
         ...base,
         title: { key: "serviceRequest.title" },
         line: [name, services].filter(Boolean),
-        sentences: [{ key: "serviceRequest.summary", values: { name, services } }],
+        sentences: [
+          services
+            ? { key: "serviceRequest.summary", values: { name, services } }
+            : { key: "serviceRequest.message", values: { name } },
+        ],
         action: requestId
           ? {
               label: "actions.openRequest",
