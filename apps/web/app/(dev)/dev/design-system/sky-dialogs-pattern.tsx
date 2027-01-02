@@ -54,7 +54,7 @@ export const SkyDialogsPattern = () => (
   <DesignSystemGroup
     id="motifs-dialogues"
     title="En-tête de dialogue Ciel"
-    note="<DialogHeader sky> en héros (layout hero, heroKey) : le Ciel, vivant (DialogCielProvider), occupe tout le haut du dialogue, bord à bord, la clé de verre (heroKey) centrée dessus, son motif une icône Nucleo UI Fill 18 (@louez/ui/icons/fill), puis titre et texte alignés au début. C'est l'en-tête de tout dialogue qui porte un Ciel ; son pied est le pied standard en ligne (la sortie à gauche, l'action à droite), empilé pleine largeur seulement dans le tiroir du téléphone. Sans fournisseur, le ciel est fixe."
+    note="<DialogHeader sky> en héros (layout hero, heroKey) : le Ciel, vivant (DialogCielProvider), occupe tout le haut du dialogue, bord à bord, la clé de verre (heroKey) centrée dessus, son motif une icône pleine (@louez/ui/icons/fill), puis titre et texte alignés au début. C'est l'en-tête de tout dialogue qui porte un Ciel ; son pied est le pied standard en ligne (la sortie à gauche, l'action à droite), empilé pleine largeur seulement dans le tiroir du téléphone. Sans fournisseur, le ciel est fixe."
   >
     <DesignSystemSpecimen label='sky="lagon" | "ambre" | "nuit", layout="hero"'>
       {SKY_DIALOGS.map(({ sky, icon: Icon, trigger, title, description, action }) => (

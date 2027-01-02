@@ -272,7 +272,7 @@ Louez est sous licence **GNU AGPLv3** ([LICENSE](LICENSE)). Vous pouvez l'utilis
 
 « Louez » et le logo Louez sont des marques de Synapsr. La licence couvre le code, pas la marque.
 
-**Ressources tierces.** Le tableau de bord utilise des icônes [Nucleo](https://nucleoapp.com) © Nucleo. Elles ne sont pas couvertes par la licence de ce dépôt et nécessitent une [licence Nucleo](https://nucleoapp.com/license) valide. Les icônes ne sont pas incluses dans le dépôt : elles proviennent des packages npm officiels [`nucleo-glass`](https://www.npmjs.com/package/nucleo-glass) et [`nucleo-ui-outline-18`](https://www.npmjs.com/package/nucleo-ui-outline-18) à l'installation. Ne les extrayez pas et ne les réutilisez pas hors de l'application. Les contributeurs gardent le total sous 100, avec un usage centralisé dans `packages/ui/src/icons/`, et chaque personne qui auto-héberge Louez reste responsable de la conformité de son usage. L'image de détourage inclut [`rembg`](https://github.com/danielgatis/rembg) sous licence MIT et le [modèle `isnet-general-use` de DIS/IS-Net](https://github.com/xuebinqin/DIS) sous licence Apache 2.0. Leurs attributions figurent dans [NOTICE](NOTICE).
+**Ressources tierces.** L'interface utilise les icônes [Phosphor](https://phosphoricons.com), sous [licence MIT](packages/ui/src/icons/THIRD_PARTY_LICENSES.md). L'image de détourage inclut [`rembg`](https://github.com/danielgatis/rembg) sous licence MIT et le [modèle `isnet-general-use` de DIS/IS-Net](https://github.com/xuebinqin/DIS) sous licence Apache 2.0. Leurs attributions figurent dans [NOTICE](NOTICE).
 
 <br>
 

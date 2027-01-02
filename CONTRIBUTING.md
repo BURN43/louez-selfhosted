@@ -79,15 +79,12 @@ key to **every** locale file — an untranslated key is better than a missing on
 
 ## Third-party assets
 
-The dashboard uses [Nucleo](https://nucleoapp.com) icons, which are **not** covered
-by the AGPL and require a valid Nucleo license. Two rules follow:
+The interface uses [Phosphor](https://phosphoricons.com) icons (MIT), from the
+`@phosphor-icons/react` npm package. Re-export every icon from
+`packages/ui/src/icons/` (`index.tsx`, `line.tsx`, `fill.tsx` or `glass.tsx`) under
+the name of its use in the app, and import it from there.
 
-- Never copy Nucleo SVG sources into the repository. They are consumed at install
-  time from the official `nucleo-glass` and `nucleo-ui-outline-18` npm packages.
-- Every icon must be re-exported from `packages/ui/src/icons/` (`glass.tsx` or `index.tsx`) so the total
-  stays auditable and below 100.
-
-Attributions for `rembg` (MIT) and the DIS/IS-Net model (Apache 2.0) are recorded in
+Attributions for Phosphor (MIT), `rembg` (MIT) and the DIS/IS-Net model (Apache 2.0) are recorded in
 [NOTICE](NOTICE). Add any new third-party dependency with a non-permissive license
 to that file, and check it is compatible with the AGPL before introducing it.
 

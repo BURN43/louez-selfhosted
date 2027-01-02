@@ -1,33 +1,18 @@
-// Nucleo Glass icons (https://nucleoapp.com) — the glassmorphism set used for
-// dashboard sidebar navigation. Unlike the monochrome barrels these are
-// multi-layer SVGs (gradient + blur) that ignore `currentColor`; their palette
-// is themed globally through the `--nc-*` CSS variables in styles/globals.css.
-//
-// License (see /NOTICE): © Nucleo, used under https://nucleoapp.com/license —
-// NOT covered by the repository license and requires a valid Nucleo license.
-// The most restrictive standard-license project category is capped at 100
-// icons, so every icon this app uses must be re-exported from this barrel to
-// keep the count auditable. Never copy the SVG sources into the repo; they are
-// consumed from Nucleo's official `nucleo-glass` npm package.
-export {
-  IconBell as NotificationsGlassIcon,
-  IconBot as AiAssistantGlassIcon,
-  IconBox as ProductGlassIcon,
-  IconCalendar as ReservationsGlassIcon,
-  IconCart as CartGlassIcon,
-  IconChartBar as AnalyticsGlassIcon,
-  IconCreditCards as BillingGlassIcon,
-  IconGear as SettingsGlassIcon,
-  IconGrid as MenuGlassIcon,
-  IconHelpChat as HelpGlassIcon,
-  IconHouse as HomeGlassIcon,
-  IconPhone as InstallAppGlassIcon,
-  IconSignal as VisibilityGlassIcon,
-  IconSparkle2 as WhatsNewGlassIcon,
-  // The nav's Équipe: a briefcase, so it no longer mirrors Clients' people.
-  IconSuitcase as CollaboratorsGlassIcon,
-  IconTeam as TeamGlassIcon,
-  IconUsers as CustomersGlassIcon,
-  IconWalletContent as AiCreditsGlassIcon,
-  type IconProps as GlassIconProps,
-} from "nucleo-glass";
+// The two-tone icons of the illustrations (empty states, offer tiles): Phosphor,
+// duotone. They ignore `currentColor`: their ink and their pane are the
+// `--glass-*` tokens of styles/globals.css, which follow the theme.
+import { BellIcon as Bell } from "@phosphor-icons/react/dist/ssr/Bell";
+import { BroadcastIcon as Broadcast } from "@phosphor-icons/react/dist/ssr/Broadcast";
+import { CalendarDotsIcon as CalendarDots } from "@phosphor-icons/react/dist/ssr/CalendarDots";
+import { PackageIcon as Package } from "@phosphor-icons/react/dist/ssr/Package";
+import { SparkleIcon as Sparkle } from "@phosphor-icons/react/dist/ssr/Sparkle";
+
+import { duotoneIcon } from "./icon.phosphor";
+
+export const NotificationsGlassIcon = /* @__PURE__ */ duotoneIcon(Bell);
+export const ProductGlassIcon = /* @__PURE__ */ duotoneIcon(Package);
+export const ReservationsGlassIcon = /* @__PURE__ */ duotoneIcon(CalendarDots);
+export const VisibilityGlassIcon = /* @__PURE__ */ duotoneIcon(Broadcast);
+export const WhatsNewGlassIcon = /* @__PURE__ */ duotoneIcon(Sparkle);
+
+export type { IconProps as GlassIconProps } from "./icon.phosphor";

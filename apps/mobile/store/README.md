@@ -163,7 +163,7 @@ From the app's own code, loaded as is: the tab bar's geometry
 (`src/tab-bar-layout.ts`: island size, padding, notch, create disc, slot
 widths, active pill, badge text, the WebView's bottom inset), the colours of
 `src/theme.ts`, the tab labels and Create sheet strings of
-`src/i18n/dashboard-messages.ts`, the Nucleo tab icons the app generates and
+`src/i18n/dashboard-messages.ts`, the Phosphor tab icons the app generates and
 the Lucide icons of `src/components/lucide-icons.ts`, the scrim of
 `tab-bar-scrim.tsx`, the sheet's paddings and rows of `create-sheet.tsx`.
 

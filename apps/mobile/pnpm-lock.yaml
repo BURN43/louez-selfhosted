@@ -89,15 +89,15 @@ importers:
         specifier: 14.0.1
         version: 14.0.1(patch_hash=f62d9ce80ef47759765f02017dec6841d6a30aa2bd4f6bd747b9a8c6dd35cd88)(react-native@0.88.1(@babel/core@7.29.13)(@react-native/metro-config@0.88.1(@babel/core@7.29.13))(@types/react@19.3.3)(react@19.3.0))(react@19.3.0)
     devDependencies:
+      '@phosphor-icons/react':
+        specifier: ^2.1.10
+        version: 2.1.10(react-dom@19.3.1(react@19.3.0))(react@19.3.0)
       '@types/node':
         specifier: ^24.19.4
         version: 24.19.4
       '@types/react':
         specifier: ^19.3.3
         version: 19.3.3
-      nucleo-ui-outline-18:
-        specifier: ^1.5.0
-        version: 1.5.1(react-dom@19.3.1(react@19.3.0))(react@19.3.0)
       oxfmt:
         specifier: ^0.58.0
         version: 0.58.0
@@ -1328,6 +1328,13 @@ packages:
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [win32]
+
+  '@phosphor-icons/react@2.1.10':
+    resolution: {integrity: sha512-vt8Tvq8GLjheAZZYa+YG/pW7HDbov8El/MANW8pOAz4eGxrwhnbfrQZq0Cp4q8zBEu8NIhHdnr+r8thnfRSNYA==}
+    engines: {node: '>=10'}
+    peerDependencies:
+      react: '>= 16.8'
+      react-dom: '>= 16.8'
 
   '@radix-ui/primitive@1.2.0':
     resolution: {integrity: sha512-KABY+VMIRPJL+Vyzv/335FEhXXD/xDv8BMb1kl48/aXJZMH0LtHCTx5ga5RnxaEP3nZHtmTLf1P9vanmFX46bw==}
@@ -2702,12 +2709,6 @@ packages:
 
   nth-check@2.1.1:
     resolution: {integrity: sha512-lqjrjmaOoAnWfMmBPL+XNnynZh2+swxiX3WUE0s4yEHI6m+AwrK2UZOimIRl3X/4QctVqS8AiZjFqyOGrMXb/w==}
-
-  nucleo-ui-outline-18@1.5.1:
-    resolution: {integrity: sha512-YKEjmGkZg701eKXOcTi3CDkOadIZaGxQfNYQ5YDfFdow7hd24L3FqRhXtYenImLY4Iekdc4D+Qiw8hV93peYXw==}
-    peerDependencies:
-      react: '>=16.8.0'
-      react-dom: '>=16.8.0'
 
   nullthrows@1.1.1:
     resolution: {integrity: sha512-2vPPEi+Z7WqML2jZYddDIfy5Dqb0r2fze2zTxNNknZaFpVHU3mFB3R+DWeJWGVx0ecvttSGlJTI+WG+8Z4cDWw==}
@@ -4555,6 +4556,11 @@ snapshots:
   '@oxlint/binding-win32-x64-msvc@1.98.0':
     optional: true
 
+  '@phosphor-icons/react@2.1.10(react-dom@19.3.1(react@19.3.0))(react@19.3.0)':
+    dependencies:
+      react: 19.3.0
+      react-dom: 19.3.1(react@19.3.0)
+
   '@radix-ui/primitive@1.2.0': {}
 
   '@radix-ui/react-collection@1.2.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.0))(react@19.3.0)':
@@ -6175,12 +6181,6 @@ snapshots:
     dependencies:
       boolbase: 1.0.0
 
-  nucleo-ui-outline-18@1.5.1(react-dom@19.3.1(react@19.3.0))(react@19.3.0):
-    dependencies:
-      react: 19.3.0
-      react-dom: 19.3.1(react@19.3.0)
-      tslib: 2.9.1
-
   nullthrows@1.1.1: {}
 
   ob1@0.87.1:
@@ -6697,7 +6697,8 @@ snapshots:
 
   toqr@0.1.1: {}
 
-  tslib@2.9.1: {}
+  tslib@2.9.1:
+    optional: true
 
   tsx@4.23.15:
     dependencies:

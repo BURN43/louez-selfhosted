@@ -10,9 +10,7 @@
  * `renderChrome()` returns markup for a shadow root: capture.mjs puts it over
  * the page, so the glass blurs the page itself.
  */
-import { createRequire } from "node:module";
-import { readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
 import { MOBILE_DIR, REPO_DIR } from "../config.mjs";
@@ -36,28 +34,18 @@ export async function loadAppModules() {
     lucide: lucide.LUCIDE_ICONS,
     messages: messages.DASHBOARD_MESSAGES,
     injected,
-    tabShapes: readTabShapes(icons.readShapes),
+    tabShapes: readTabShapes(icons),
   };
 }
 
 /**
- * The tab icons, read from nucleo-ui-outline-18 as the app's postinstall
- * does (scripts/generate-tab-icons.mjs): never copied into the repository.
+ * The tab icons, read from @phosphor-icons/react as the app's postinstall
+ * does (scripts/generate-tab-icons.mjs).
  */
-function readTabShapes(readShapes) {
-  const ICONS = {
-    home: "IconHouse3Outline18",
-    reservations: "IconCalendarOutline18",
-    customers: "IconUsersOutline18",
-    menu: "IconGridOutline18",
-  };
-  const require = createRequire(join(REPO_DIR, "packages", "ui", "package.json"));
-  const root = dirname(require.resolve("nucleo-ui-outline-18/package.json"));
+function readTabShapes({ TAB_ICONS, readShapes }) {
+  const from = join(REPO_DIR, "packages", "ui", "package.json");
   return Object.fromEntries(
-    Object.entries(ICONS).map(([tab, name]) => [
-      tab,
-      readShapes(readFileSync(join(root, "dist/components", `${name}.js`), "utf8")),
-    ]),
+    Object.entries(TAB_ICONS).map(([tab, name]) => [tab, readShapes(from, name)]),
   );
 }
 
@@ -71,7 +59,7 @@ const escapeHtml = (value) =>
   );
 
 /** A line icon as LineIcon draws it (src/components/line-icon.tsx). */
-function lineIcon(shapes, { size, viewBox, strokeWidth, color }) {
+function lineIcon(shapes, { size, viewBox, strokeWidth, color, fill = "none" }) {
   const body = shapes
     .map(
       ({ tag, attrs }) =>
@@ -80,7 +68,7 @@ function lineIcon(shapes, { size, viewBox, strokeWidth, color }) {
           .join(" ")}/>`,
     )
     .join("");
-  return `<svg width="${size}" height="${size}" viewBox="0 0 ${viewBox} ${viewBox}" fill="none" stroke="${color}" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${viewBox} ${viewBox}" fill="${fill}" stroke="${color}" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
 }
 
 /** [r, g, b] of a CSS colour the page reports (#rgb, #rrggbb, rgb(), rgba()). */
@@ -277,7 +265,7 @@ function tabBar(app, { device, palette, labels, active, badge, background, creat
     return `
       <div class="slot" style="width:${layout.slotWidth}px">
         <div class="tab-icon">
-          ${lineIcon(app.tabShapes[item], { size: 20, viewBox: 18, strokeWidth: 1.5, color })}
+          ${lineIcon(app.tabShapes[item], { size: 20, viewBox: 256, strokeWidth: 5.33, color, fill: color })}
           ${count ? `<div class="badge" style="background:${palette.badge};color:${palette.onBadge}">${count}</div>` : ""}
         </div>
         <div class="tab-label" style="color:${color}">${escapeHtml(labels[item])}</div>

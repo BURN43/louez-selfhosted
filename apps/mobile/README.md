@@ -20,8 +20,7 @@ pnpm typecheck && pnpm lint && pnpm format:check
 ```
 
 `pnpm install` writes the four tab icons (the dashboard's own, from the
-licensed `nucleo-ui-outline-18` package, which cannot be redistributed in
-this repository) into a gitignored file. EAS build servers do the same at
+`@phosphor-icons/react` package) into a gitignored file. EAS build servers do the same at
 install.
 
 EAS installs from the repository's root, whose workspace leaves this package

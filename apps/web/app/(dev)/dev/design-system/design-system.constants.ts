@@ -318,20 +318,9 @@ export const OTHER_COLOR_GROUPS: readonly TokenGroup[] = [
     ],
   },
   {
-    title: "Verre des illustrations",
-    note: "Nucleo Glass : l'encre et la vitre des icônes de verre (états vides, cartes d'offre). Les --nc-* en sont les alias que lisent les SVG.",
-    tokens: [
-      "--glass-ink-1",
-      "--glass-ink-2",
-      "--glass-pane-1",
-      "--glass-pane-2",
-      "--glass-rim",
-      "--nc-gradient-1-color-1",
-      "--nc-gradient-1-color-2",
-      "--nc-gradient-2-color-1",
-      "--nc-gradient-2-color-2",
-      "--nc-light",
-    ],
+    title: "Illustrations en deux tons",
+    note: "L'encre et la vitre des icônes d'illustration (@louez/ui/icons/glass : états vides, cartes d'offre).",
+    tokens: ["--glass-ink", "--glass-pane"],
   },
   {
     title: "Encres fixes",

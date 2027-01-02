@@ -349,7 +349,7 @@ function SidebarTrigger({ className, onClick, ...props }: React.ComponentProps<t
       }}
       {...props}
     >
-      {/* The nav's own line set (Nucleo UI Outline 18), like the rows it folds. */}
+      {/* The nav's own line set (@louez/ui/icons), like the rows it folds. */}
       <SidebarLineIcon className="cn-rtl-flip size-4.5" />
       <span className="sr-only">Toggle Sidebar</span>
     </Button>
@@ -580,7 +580,7 @@ const sidebarMenuButtonVariants = cva(
     // stone a step darker, and the link says aria-current="page".
     "transition-[background-color,color,box-shadow] duration-150 ease-lagon",
 
-    // --- Icons: Nucleo UI Outline 18 in `currentColor`. Pierre at rest, ink
+    // --- Icons: the line set in `currentColor`. Pierre at rest, ink
     // on hover and on the current page.
     "[&_svg]:text-muted-foreground hover:[&_svg]:text-foreground data-active:[&_svg]:text-primary-ink data-active:hover:[&_svg]:text-primary-ink",
     "[&_svg]:size-4.5 [&_svg]:shrink-0 [&_svg]:transition-colors [&_svg]:duration-150",

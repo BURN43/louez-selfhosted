@@ -16,18 +16,27 @@ interface LineIconProps {
   shapes: readonly IconShape[];
   color: string;
   size: number;
-  /** Side of the icon's drawing (24 for Lucide, 18 for the tab icons). */
+  /** Side of the icon's drawing (24 for Lucide, 256 for the tab icons). */
   viewBox: number;
   strokeWidth: number;
+  /** Phosphor draws its lines as filled outlines: their colour. */
+  fill?: string;
 }
 
-/** A line icon (Lucide, Nucleo) drawn with react-native-svg. */
-export const LineIcon = ({ shapes, color, size, viewBox, strokeWidth }: LineIconProps) => (
+/** A line icon (Lucide, Phosphor) drawn with react-native-svg. */
+export const LineIcon = ({
+  shapes,
+  color,
+  size,
+  viewBox,
+  strokeWidth,
+  fill = "none",
+}: LineIconProps) => (
   <Svg
     width={size}
     height={size}
     viewBox={`0 0 ${viewBox} ${viewBox}`}
-    fill="none"
+    fill={fill}
     stroke={color}
     strokeWidth={strokeWidth}
     strokeLinecap="round"

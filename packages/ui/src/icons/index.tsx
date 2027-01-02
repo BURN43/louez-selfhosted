@@ -1,3 +1,18 @@
+import { BarcodeIcon as Barcode } from "@phosphor-icons/react/dist/ssr/Barcode";
+import { ChatCircleTextIcon as ChatCircleText } from "@phosphor-icons/react/dist/ssr/ChatCircleText";
+import { DropIcon as Drop } from "@phosphor-icons/react/dist/ssr/Drop";
+import { InfinityIcon } from "@phosphor-icons/react/dist/ssr/Infinity";
+import { MapPinIcon as MapPin } from "@phosphor-icons/react/dist/ssr/MapPin";
+import { SealCheckIcon as SealCheck } from "@phosphor-icons/react/dist/ssr/SealCheck";
+import { ShieldCheckIcon as ShieldCheck } from "@phosphor-icons/react/dist/ssr/ShieldCheck";
+import { ShoppingBagIcon as ShoppingBag } from "@phosphor-icons/react/dist/ssr/ShoppingBag";
+import { StackIcon as Stack } from "@phosphor-icons/react/dist/ssr/Stack";
+import { TagIcon as Tag } from "@phosphor-icons/react/dist/ssr/Tag";
+import { TimerIcon as Timer } from "@phosphor-icons/react/dist/ssr/Timer";
+import { TruckIcon as Truck } from "@phosphor-icons/react/dist/ssr/Truck";
+
+import { lineIcon } from "./icon.phosphor";
+
 export {
   ActivitySquare as ActivityIcon,
   Shield as AdminShieldIcon,
@@ -149,21 +164,20 @@ export {
   TriangleAlert as TriangleAlertIcon,
 } from "lucide-react";
 
-export {
-  IconBadgeCheckOutline18 as InstantConfirmationIcon,
-  IconBagPlusOutline18 as BagPlusIcon,
-  IconBarcodeOutline18 as UnitTrackingStockIcon,
-  IconCalendarClockOutline18 as DurationPricingIcon,
-  IconChatBubbleCheckOutline18 as RequestConfirmationIcon,
-  IconCubesOutline18 as QuantityStockIcon,
-  IconDropletOutline18 as ConsumableStockIcon,
-  IconInfinityOutline18 as UntrackedStockIcon,
-  IconMapPinOutline18 as LocalPickupIcon,
-  IconShieldCheckOutline18 as SecurePaymentIcon,
-  IconTagOutline18 as FlatRatePricingIcon,
-  IconTruckFastOutline18 as DeliveryTruckIcon,
-  IconTruckRefreshOutline18 as ReturnTruckIcon,
-} from "nucleo-ui-outline-18";
+export const InstantConfirmationIcon = /* @__PURE__ */ lineIcon(SealCheck);
+export const BagPlusIcon = /* @__PURE__ */ lineIcon(ShoppingBag);
+export const UnitTrackingStockIcon = /* @__PURE__ */ lineIcon(Barcode);
+export const DurationPricingIcon = /* @__PURE__ */ lineIcon(Timer);
+export const RequestConfirmationIcon = /* @__PURE__ */ lineIcon(ChatCircleText);
+export const QuantityStockIcon = /* @__PURE__ */ lineIcon(Stack);
+export const ConsumableStockIcon = /* @__PURE__ */ lineIcon(Drop);
+export const UntrackedStockIcon = /* @__PURE__ */ lineIcon(InfinityIcon);
+export const LocalPickupIcon = /* @__PURE__ */ lineIcon(MapPin);
+export const SecurePaymentIcon = /* @__PURE__ */ lineIcon(ShieldCheck);
+export const FlatRatePricingIcon = /* @__PURE__ */ lineIcon(Tag);
+// The two trips of a delivered rental: the truck drives out, then drives back.
+export const DeliveryTruckIcon = /* @__PURE__ */ lineIcon(Truck);
+export const ReturnTruckIcon = /* @__PURE__ */ lineIcon(Truck, { mirrored: true });
 
 export { GoogleCalendar as GoogleCalendarIcon } from "./icon.google-calendar";
 export { ChatGpt as ChatGptIcon } from "./icon.chatgpt";
@@ -172,6 +186,6 @@ export { Cursor as CursorIcon } from "./icon.cursor";
 export { Grok as GrokIcon } from "./icon.grok";
 export { LeChat as LeChatIcon } from "./icon.le-chat";
 
-// The navigation's line icons (Nucleo UI Outline 18), listed in their own
+// The navigation's line icons (Phosphor), listed in their own
 // barrel so the nav's set stays readable at a glance.
 export * from "./line";

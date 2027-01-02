@@ -21,7 +21,7 @@ import {
 import type { NeedsALookItem, NeedsALookType } from "@/lib/inbox/needs-a-look";
 import type { NeedsALookDisplay } from "@/lib/inbox/needs-a-look-display";
 
-/** Each kind's line icon (Nucleo), in the row's slot: what it is about, read at a glance. */
+/** Each kind's line icon, in the row's slot: what it is about, read at a glance. */
 const NEEDS_A_LOOK_ICONS: Record<NeedsALookType, ComponentType<{ className?: string }>> = {
   refund_unconfirmed: RefundLineIcon,
   refund_undone: RefundLineIcon,

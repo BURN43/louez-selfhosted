@@ -1,11 +1,11 @@
 "use client";
 
-import { type ComponentType, useId } from "react";
+import type { ComponentType } from "react";
 
 import type { GlassIconProps } from "@louez/ui/icons/glass";
 import { cn } from "@louez/utils";
 
-type GlassIcon = ComponentType<GlassIconProps & { uniqueId?: string }>;
+type GlassIcon = ComponentType<GlassIconProps>;
 
 interface GlassIllustrationProps {
   /** The subject of the screen, drawn large. */
@@ -32,17 +32,13 @@ const ICON_SIZES = {
 } as const;
 
 /**
- * The Lagon illustration: Nucleo Glass icons composed at illustration size,
+ * The Lagon illustration: two-tone icons composed at illustration size,
  * one subject and its companions, flat on the page (no halo: the art
  * direction keeps glows out of the interface).
  *
  * It does not move on its own — the composition settles in once with the page
  * and then stays still: a back-office screen is read for minutes, a looping
  * illustration only competes with the content.
- *
- * Every icon gets its own `uniqueId`: Nucleo Glass references gradients by id,
- * and the same icon already sits in the nav with the muted Ardoise tone — a
- * shared id would hand this one the nav's colours.
  */
 export const GlassIllustration = ({
   main: Main,
@@ -50,27 +46,23 @@ export const GlassIllustration = ({
   size = "md",
   className,
 }: GlassIllustrationProps) => {
-  const id = useId();
   const iconSizes = ICON_SIZES[size];
   const [First, Second] = companions;
 
   return (
     <div aria-hidden className={cn("relative shrink-0", BOX_SIZES[size], className)}>
       <Main
-        uniqueId={`${id}-main`}
         size={iconSizes.main}
         className="animate-enter absolute top-1 left-1/2 -translate-x-1/2"
       />
       {First && (
         <First
-          uniqueId={`${id}-first`}
           size={iconSizes.companion}
           className="animate-enter absolute bottom-1 left-0 [animation-delay:80ms]"
         />
       )}
       {Second && (
         <Second
-          uniqueId={`${id}-second`}
           size={iconSizes.companion}
           className="animate-enter absolute top-0 right-0 [animation-delay:120ms]"
         />

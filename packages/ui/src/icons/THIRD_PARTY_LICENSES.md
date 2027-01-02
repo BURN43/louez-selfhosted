@@ -1,7 +1,8 @@
 # Third-party icons
 
-The assistant marks in this folder come from two open icon sets. They are not
-covered by this repository's AGPLv3 license; their own terms below apply.
+The interface icons and the assistant marks in this folder come from open icon
+sets. They are not covered by this repository's AGPLv3 license; their own terms
+below apply.
 
 ## Trademarks
 
@@ -31,6 +32,37 @@ the SVG paths of Lobe Icons
 MIT License
 
 Copyright (c) 2023 LobeHub
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## Phosphor Icons (MIT)
+
+`index.tsx`, `line.tsx`, `fill.tsx` and `glass.tsx` export icons of Phosphor
+Icons (https://phosphoricons.com, https://github.com/phosphor-icons/react),
+from the `@phosphor-icons/react` npm package, under the MIT License. The native
+app's tab bar draws four of them.
+
+```text
+MIT License
+
+Copyright (c) 2020 Phosphor Icons
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

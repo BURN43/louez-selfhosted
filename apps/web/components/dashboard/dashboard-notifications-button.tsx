@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import Link from "next/link";
 
@@ -32,7 +32,7 @@ import {
 } from "@louez/ui";
 import { IconTile } from "@louez/ui/components/icon-tile";
 import { NotificationsLineIcon, SettingsLineIcon } from "@louez/ui/icons";
-// The glass bell stays for the empty panel's illustration only.
+// The two-tone bell stays for the empty panel's illustration only.
 import { NotificationsGlassIcon } from "@louez/ui/icons/glass";
 import { POPUP_GROUP_LABEL, POPUP_ITEM, POPUP_SEPARATOR } from "@louez/ui/lib/popup-styles";
 import { cn } from "@louez/utils";
@@ -151,7 +151,6 @@ export const DashboardNotificationsButton = () => {
   const locale = useLocale();
   // Re-renders every minute so "il y a 2 min" stays true while the menu is open.
   const now = useNow({ updateInterval: 60_000 });
-  const illustrationId = useId();
   const [tab, setTab] = useState<NotificationsTab>("all");
   const [sheetOpen, setSheetOpen] = useState(false);
 
@@ -276,11 +275,7 @@ export const DashboardNotificationsButton = () => {
                 "text-center",
               )}
             >
-              <NotificationsGlassIcon
-                uniqueId={`${illustrationId}-${surface}-empty`}
-                size={56}
-                className="animate-enter"
-              />
+              <NotificationsGlassIcon size={56} className="animate-enter" />
               <div className="flex flex-col items-center gap-xs">
                 <p className="font-medium tracking-xs text-balance">{t("emptyTitle")}</p>
                 <p className="text-muted-foreground text-body-m text-balance">

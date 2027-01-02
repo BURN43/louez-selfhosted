@@ -1,6 +1,6 @@
 "use client";
 
-import { type ComponentType, type ReactNode, useId } from "react";
+import type { ComponentType, ReactNode } from "react";
 
 import {
   EmptyIllustration,
@@ -18,7 +18,7 @@ import { IconTile } from "@louez/ui/components/icon-tile";
 import type { GlassIconProps } from "@louez/ui/icons/glass";
 import { cn } from "@louez/utils";
 
-type GlassIcon = ComponentType<GlassIconProps & { uniqueId?: string }>;
+type GlassIcon = ComponentType<GlassIconProps>;
 
 type HomeEmptyStateProps = {
   title: string;
@@ -38,7 +38,7 @@ type HomeEmptyStateProps = {
       icon?: never;
     }
   | {
-      /** The glass icon of what will fill the card, on the white key. */
+      /** The two-tone icon of what will fill the card, on the white key. */
       icon: GlassIcon;
       illustration?: never;
     }
@@ -47,7 +47,7 @@ type HomeEmptyStateProps = {
 /**
  * The single empty state of the home cards, centred in the card's height: a
  * line drawing of what will fill the card (or, for the states not drawn yet,
- * the dialogs' white key and its glass icon), a title and one line. The
+ * the dialogs' white key and its two-tone icon), a title and one line. The
  * drawing carries its own air, so the words sit close under it and read as
  * one group with it. No sky here: several cards can be empty at once,
  * and a screen gets one at most. An action only when it helps, in a quiet
@@ -61,8 +61,6 @@ export const HomeEmptyState = ({
   action,
   compact = false,
 }: HomeEmptyStateProps) => {
-  const id = useId();
-
   return (
     <EmptyState
       className={cn("max-w-full flex-1", compact ? "py-l" : "py-xxl", illustration && "gap-xs")}
@@ -72,13 +70,13 @@ export const HomeEmptyState = ({
         {illustration ? (
           <EmptyIllustration variant={illustration} className="animate-enter" />
         ) : Icon ? (
-          // The 64px key, its glass icon drawn at 36px.
+          // The 64px key, its two-tone icon drawn at 36px.
           <IconTile
             variant="key"
             size="2xl"
             className="animate-enter [&_svg:not([class*='size-'])]:size-9"
           >
-            <Icon uniqueId={`${id}-icon`} size={36} />
+            <Icon size={36} />
           </IconTile>
         ) : null}
       </EmptyStateMedia>

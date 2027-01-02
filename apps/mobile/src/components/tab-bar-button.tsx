@@ -42,8 +42,10 @@ export const TabBarButton = ({
           shapes={TAB_ICON_SHAPES[tab]}
           color={color}
           size={20}
-          viewBox={18}
-          strokeWidth={1.5}
+          viewBox={256}
+          // The outline is already 16 of 256 wide: this brings the line to the web's 1.5 of 18.
+          strokeWidth={5.33}
+          fill={color}
         />
         {badge && (
           <View style={[styles.badge, { backgroundColor: palette.badge }]}>

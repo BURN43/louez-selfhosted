@@ -272,7 +272,7 @@ Louez is licensed under the **GNU AGPLv3** ([LICENSE](LICENSE)). You can use it,
 
 "Louez" and the Louez logo are trademarks of Synapsr. The license covers the code, not the brand.
 
-**Third-party assets.** The dashboard uses icons from [Nucleo](https://nucleoapp.com) © Nucleo. They are not covered by this repository's license and require a valid [Nucleo license](https://nucleoapp.com/license). The icons are not vendored here: they come from the official [`nucleo-glass`](https://www.npmjs.com/package/nucleo-glass) and [`nucleo-ui-outline-18`](https://www.npmjs.com/package/nucleo-ui-outline-18) npm packages at install time. Don't extract or reuse them outside the app. Contributors keep the total under 100, with usage centralized in `packages/ui/src/icons/`, and self-hosters remain responsible for licensing their use. The background-removal image includes the MIT-licensed [`rembg`](https://github.com/danielgatis/rembg) and the Apache-2.0 [`isnet-general-use` model from DIS/IS-Net](https://github.com/xuebinqin/DIS). Attributions are in [NOTICE](NOTICE).
+**Third-party assets.** The interface uses [Phosphor](https://phosphoricons.com) icons, under the [MIT license](packages/ui/src/icons/THIRD_PARTY_LICENSES.md). The background-removal image includes the MIT-licensed [`rembg`](https://github.com/danielgatis/rembg) and the Apache-2.0 [`isnet-general-use` model from DIS/IS-Net](https://github.com/xuebinqin/DIS). Attributions are in [NOTICE](NOTICE).
 
 <br>
 

@@ -18,7 +18,7 @@ import type { ReservationStatus } from "@/app/(dashboard)/dashboard/reservations
 /**
  * Each status's tile: a chip of the Ciel its status card wears on the
  * detail page (`StatusCover`), with a glyph of the rental's own moment, in
- * the navigation's line family (Nucleo UI Outline 18). A finished or
+ * the navigation's line family. A finished or
  * refused quote is Ardoise, the calm sky, so the list's colour stays with
  * the reservations still in play.
  */
@@ -65,7 +65,7 @@ export function ReservationStatusTile({
         "sky relative overflow-hidden text-white",
         !fill && "size-10 corner-m",
         "[--sky-veil:oklch(0.2_0.02_60/18%)] dark:[--sky-veil:oklch(0.16_0.01_75/28%)]",
-        "[&_svg]:size-5 [&_svg]:drop-shadow-[0_1px_1px_oklch(0_0_0/30%)] [&_svg_[stroke-width]]:stroke-[1.75]",
+        "[&_svg]:size-5 [&_svg]:drop-shadow-[0_1px_1px_oklch(0_0_0/30%)] [&_svg]:[--icon-stroke:1.75]",
         sky,
         className,
       )}

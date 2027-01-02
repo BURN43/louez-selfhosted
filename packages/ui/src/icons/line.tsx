@@ -1,56 +1,84 @@
-// Nucleo UI Outline 18 (https://nucleoapp.com) — the line icons of the
-// dashboard navigation (sidebar rows, phone tab bar, bell, settings nav,
-// header). Single-stroke 18px glyphs drawn in `currentColor`, so a row tints
+// The line icons of the dashboard navigation (sidebar rows, phone tab bar, bell,
+// settings nav, header): Phosphor, regular, in `currentColor`, so a row tints
 // its icon with plain text utilities (pierre at rest, Outremer when current).
-// The Nucleo Glass set (./glass) stays for illustrations only.
-//
-// License (see /NOTICE): © Nucleo, used under https://nucleoapp.com/license —
-// NOT covered by the repository license and requires a valid Nucleo license.
-// The most restrictive standard-license project category is capped at 100
-// icons, so every icon this app uses must be re-exported from a barrel to
-// keep the count auditable. Never copy the SVG sources into the repo; they are
-// consumed from Nucleo's official `nucleo-ui-outline-18` npm package.
-export {
-  IconBellOutline18 as NotificationsLineIcon,
-  // The online advisor: the AI answering on the storefront, a chat bubble with its sparkle.
-  IconChatBubbleSparkleOutline18 as AdvisorLineIcon,
-  IconBox2Outline18 as ProductLineIcon,
-  IconCalendarOutline18 as ReservationsLineIcon,
-  IconChartColumnOutline18 as AnalyticsLineIcon,
-  IconCircleQuestionOutline18 as HelpLineIcon,
-  IconCreditCardOutline18 as BillingLineIcon,
-  IconGearOutline18 as SettingsLineIcon,
-  IconGridOutline18 as MenuLineIcon,
-  IconHouse3Outline18 as HomeLineIcon,
-  // « Se faire connaître »: a megaphone, the plain reading of the section.
-  IconMegaphoneOutline18 as VisibilityLineIcon,
-  IconMsgOutline18 as CommunicationLineIcon,
-  IconShopOutline18 as StoreLineIcon,
-  IconSidebarLeftOutline18 as SidebarLineIcon,
-  IconSparkle2Outline18 as WhatsNewLineIcon,
-  // The nav's Équipe: a briefcase, so it never mirrors Clients' people.
-  IconSuitcaseOutline18 as CollaboratorsLineIcon,
-  IconUsersOutline18 as CustomersLineIcon,
-  // The voice agent: the waveform of the fill set's VoiceFillIcon, in line.
-  IconWaveformLinesOutline18 as VoiceAgentLineIcon,
-  // A reservation's status, the glyph of its tile in the list
-  // (`ReservationStatusTile`): told by the rental's own moments.
-  IconHourglassOutline18 as StatusPendingLineIcon,
-  IconFilePenOutline18 as StatusQuoteLineIcon,
-  IconCalendarCheckOutline18 as StatusConfirmedLineIcon,
-  IconHandHoldingBoxOutline18 as StatusOngoingLineIcon,
-  IconBoxCheckOutline18 as StatusCompletedLineIcon,
-  IconCalendarXmarkOutline18 as StatusCancelledLineIcon,
-  IconCircleXmarkOutline18 as StatusRejectedLineIcon,
-  IconFileXmarkOutline18 as StatusDeclinedLineIcon,
-  // « À vérifier »: each kind of item, by what it is about.
-  IconGavelOutline18 as DisputeLineIcon,
-  IconMoneyRefundOutline18 as RefundLineIcon,
-  IconReceiptOutline18 as CreditNoteLineIcon,
-  IconShieldCheckOutline18 as DepositLineIcon,
-  IconInvoiceOutline18 as InvoiceLineIcon,
-  IconEnvelopeAlertOutline18 as MessageNotSentLineIcon,
-  IconUserPlusOutline18 as InvitationLineIcon,
-  IconHandshakeOutline18 as PartnerLineIcon,
-  type IconProps as LineIconProps,
-} from "nucleo-ui-outline-18";
+// The duotone set (./glass) stays for illustrations only.
+import { BellIcon as Bell } from "@phosphor-icons/react/dist/ssr/Bell";
+import { BriefcaseIcon as Briefcase } from "@phosphor-icons/react/dist/ssr/Briefcase";
+import { CalendarBlankIcon as CalendarBlank } from "@phosphor-icons/react/dist/ssr/CalendarBlank";
+import { CalendarCheckIcon as CalendarCheck } from "@phosphor-icons/react/dist/ssr/CalendarCheck";
+import { CalendarXIcon as CalendarX } from "@phosphor-icons/react/dist/ssr/CalendarX";
+import { ChartBarIcon as ChartBar } from "@phosphor-icons/react/dist/ssr/ChartBar";
+import { ChatCircleIcon as ChatCircle } from "@phosphor-icons/react/dist/ssr/ChatCircle";
+import { ChatCircleDotsIcon as ChatCircleDots } from "@phosphor-icons/react/dist/ssr/ChatCircleDots";
+import { CheckCircleIcon as CheckCircle } from "@phosphor-icons/react/dist/ssr/CheckCircle";
+import { CreditCardIcon as CreditCard } from "@phosphor-icons/react/dist/ssr/CreditCard";
+import { EnvelopeSimpleIcon as EnvelopeSimple } from "@phosphor-icons/react/dist/ssr/EnvelopeSimple";
+import { FileTextIcon as FileText } from "@phosphor-icons/react/dist/ssr/FileText";
+import { FileXIcon as FileX } from "@phosphor-icons/react/dist/ssr/FileX";
+import { GavelIcon as Gavel } from "@phosphor-icons/react/dist/ssr/Gavel";
+import { GearIcon as Gear } from "@phosphor-icons/react/dist/ssr/Gear";
+import { HandArrowUpIcon as HandArrowUp } from "@phosphor-icons/react/dist/ssr/HandArrowUp";
+import { HandCoinsIcon as HandCoins } from "@phosphor-icons/react/dist/ssr/HandCoins";
+import { HandshakeIcon as Handshake } from "@phosphor-icons/react/dist/ssr/Handshake";
+import { HourglassIcon as Hourglass } from "@phosphor-icons/react/dist/ssr/Hourglass";
+import { HouseIcon as House } from "@phosphor-icons/react/dist/ssr/House";
+import { MegaphoneIcon as Megaphone } from "@phosphor-icons/react/dist/ssr/Megaphone";
+import { NotePencilIcon as NotePencil } from "@phosphor-icons/react/dist/ssr/NotePencil";
+import { PackageIcon as Package } from "@phosphor-icons/react/dist/ssr/Package";
+import { QuestionIcon as Question } from "@phosphor-icons/react/dist/ssr/Question";
+import { ReceiptIcon as Receipt } from "@phosphor-icons/react/dist/ssr/Receipt";
+import { ShieldCheckIcon as ShieldCheck } from "@phosphor-icons/react/dist/ssr/ShieldCheck";
+import { SidebarSimpleIcon as SidebarSimple } from "@phosphor-icons/react/dist/ssr/SidebarSimple";
+import { SparkleIcon as Sparkle } from "@phosphor-icons/react/dist/ssr/Sparkle";
+import { SquaresFourIcon as SquaresFour } from "@phosphor-icons/react/dist/ssr/SquaresFour";
+import { StorefrontIcon as Storefront } from "@phosphor-icons/react/dist/ssr/Storefront";
+import { UserPlusIcon as UserPlus } from "@phosphor-icons/react/dist/ssr/UserPlus";
+import { UsersIcon as Users } from "@phosphor-icons/react/dist/ssr/Users";
+import { WaveformIcon as Waveform } from "@phosphor-icons/react/dist/ssr/Waveform";
+import { XCircleIcon as XCircle } from "@phosphor-icons/react/dist/ssr/XCircle";
+
+import { lineIcon } from "./icon.phosphor";
+
+export const NotificationsLineIcon = /* @__PURE__ */ lineIcon(Bell);
+// The online advisor: the AI answering on the storefront, a chat bubble mid-reply.
+export const AdvisorLineIcon = /* @__PURE__ */ lineIcon(ChatCircleDots);
+export const ProductLineIcon = /* @__PURE__ */ lineIcon(Package);
+export const ReservationsLineIcon = /* @__PURE__ */ lineIcon(CalendarBlank);
+export const AnalyticsLineIcon = /* @__PURE__ */ lineIcon(ChartBar);
+export const HelpLineIcon = /* @__PURE__ */ lineIcon(Question);
+export const BillingLineIcon = /* @__PURE__ */ lineIcon(CreditCard);
+export const SettingsLineIcon = /* @__PURE__ */ lineIcon(Gear);
+export const MenuLineIcon = /* @__PURE__ */ lineIcon(SquaresFour);
+export const HomeLineIcon = /* @__PURE__ */ lineIcon(House);
+// « Se faire connaître »: a megaphone, the plain reading of the section.
+export const VisibilityLineIcon = /* @__PURE__ */ lineIcon(Megaphone);
+export const CommunicationLineIcon = /* @__PURE__ */ lineIcon(ChatCircle);
+export const StoreLineIcon = /* @__PURE__ */ lineIcon(Storefront);
+export const SidebarLineIcon = /* @__PURE__ */ lineIcon(SidebarSimple);
+export const WhatsNewLineIcon = /* @__PURE__ */ lineIcon(Sparkle);
+// The nav's Équipe: a briefcase, so it never mirrors Clients' people.
+export const CollaboratorsLineIcon = /* @__PURE__ */ lineIcon(Briefcase);
+export const CustomersLineIcon = /* @__PURE__ */ lineIcon(Users);
+// The voice agent: the waveform of the fill set's VoiceFillIcon, in line.
+export const VoiceAgentLineIcon = /* @__PURE__ */ lineIcon(Waveform);
+// A reservation's status, the glyph of its tile in the list
+// (`ReservationStatusTile`): told by the rental's own moments.
+export const StatusPendingLineIcon = /* @__PURE__ */ lineIcon(Hourglass);
+export const StatusQuoteLineIcon = /* @__PURE__ */ lineIcon(NotePencil);
+export const StatusConfirmedLineIcon = /* @__PURE__ */ lineIcon(CalendarCheck);
+export const StatusOngoingLineIcon = /* @__PURE__ */ lineIcon(HandArrowUp);
+export const StatusCompletedLineIcon = /* @__PURE__ */ lineIcon(CheckCircle);
+export const StatusCancelledLineIcon = /* @__PURE__ */ lineIcon(CalendarX);
+export const StatusRejectedLineIcon = /* @__PURE__ */ lineIcon(XCircle);
+export const StatusDeclinedLineIcon = /* @__PURE__ */ lineIcon(FileX);
+// « À vérifier »: each kind of item, by what it is about.
+export const DisputeLineIcon = /* @__PURE__ */ lineIcon(Gavel);
+export const RefundLineIcon = /* @__PURE__ */ lineIcon(HandCoins);
+export const CreditNoteLineIcon = /* @__PURE__ */ lineIcon(Receipt);
+export const DepositLineIcon = /* @__PURE__ */ lineIcon(ShieldCheck);
+export const InvoiceLineIcon = /* @__PURE__ */ lineIcon(FileText);
+export const MessageNotSentLineIcon = /* @__PURE__ */ lineIcon(EnvelopeSimple);
+export const InvitationLineIcon = /* @__PURE__ */ lineIcon(UserPlus);
+export const PartnerLineIcon = /* @__PURE__ */ lineIcon(Handshake);
+
+export type { IconProps as LineIconProps } from "./icon.phosphor";

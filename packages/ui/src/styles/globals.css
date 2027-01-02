@@ -459,11 +459,6 @@
   --sidebar-current: var(--card);
   --sidebar-border: oklch(1 0 0 / 10%);
 
-  /* Nucleo Glass icons: the solid "origin" layer flips to light so it stays
-     readable on the dark sidebar; the frosted pane keeps its translucent
-     defaults. */
-  --nc-gradient-1-color-1: #fafafa;
-  --nc-gradient-1-color-2: #a1a1aa;
   /* Inks (see the light block): on dark grounds the bright tokens already read. */
   --success-ink: oklch(0.696 0.17 162.48);
   --warning-ink: oklch(0.828 0.189 84.429);
@@ -599,22 +594,11 @@
 
   --radius: var(--radius-m);
 
-  /* Nucleo Glass, kept for the illustrations (empty states, offer tiles):
-     one hue, the ink of the buttons. The ink (#100e0b) seen through a
-     neutral frosted pane, like the original Outremer set was an ink seen
-     through a pane of its own colour. At night the buttons turn to the
-     light ink, and so do the icons, under a dark smoked pane. The
-     navigation draws line icons. */
-  --glass-ink-1: #3d3a37;
-  --glass-ink-2: #100e0b;
-  --glass-pane-1: #f5f4f2f0;
-  --glass-pane-2: #b4b0abd0;
-  --glass-rim: #ffffff;
-  --nc-gradient-1-color-1: var(--glass-ink-1);
-  --nc-gradient-1-color-2: var(--glass-ink-2);
-  --nc-gradient-2-color-1: var(--glass-pane-1);
-  --nc-gradient-2-color-2: var(--glass-pane-2);
-  --nc-light: var(--glass-rim);
+  /* The two-tone illustrations (empty states, offer tiles;
+     @louez/ui/icons/glass): one hue, the ink of the buttons over a pane of
+     stone. Both are steps of the neutral scale, so they turn with the mode. */
+  --glass-ink: var(--neutral-10);
+  --glass-pane: var(--neutral-5);
   /* Edge of an unchecked switch, radio or checkbox (1.4.11 asks 3:1):
      3.6:1 on white, 3.2:1 on stone, 3.3:1 on the dark card. */
   --control: var(--neutral-7);
@@ -651,11 +635,6 @@
   --shadow-raised: 0 0 0 0.5px oklch(1 0 0 / 12%), 0 10px 28px -10px oklch(0 0 0 / 60%);
   --shadow-overlay: 0 0 0 0.5px oklch(1 0 0 / 10%), 0 28px 70px -24px oklch(0 0 0 / 75%);
   --shadow-key: 0 0 0 0.5px oklch(1 0 0 / 16%), 0 10px 24px -12px oklch(0 0 0 / 60%);
-  /* At night: the light ink of the buttons under a dark smoked pane. */
-  --glass-ink-1: #ffffff;
-  --glass-ink-2: #c9c4bd;
-  --glass-pane-1: #7a7672d9;
-  --glass-pane-2: #3a3734c7;
 }
 
 /* Back-office cards: Graphical's "cards, outlined" treatment (role-map.json

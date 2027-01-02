@@ -387,8 +387,7 @@ const DialogHeaderSky = ({
 /**
  * The key of a hero header: frosted glass on the sky (a white wash, the sky
  * blurred behind it, a white hairline and the key's soft fall), the glyph in
- * white: a Nucleo UI Fill 18 icon (`@louez/ui/icons/fill`), 36px, twice its
- * 18px grid, so its edges land on whole pixels. 80px with a 16px corner: close to half the sky's height, so the key
+ * white: a solid icon (`@louez/ui/icons/fill`), 36px. 80px with a 16px corner: close to half the sky's height, so the key
  * is the picture, not a badge on it. 64px on short screens, where the sky is
  * 120px.
  */
