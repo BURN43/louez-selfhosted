@@ -1080,6 +1080,15 @@ export const updateReservationStatusInput = z.object({
     .describe(
       "For a pickup or a return of a reservation left open long after its end, in a store that requires an inspection or a signed contract: true goes past what is missing, and the reservation's history records it. Only a person signed in to the dashboard may: an API key or an agent that sends it is refused as without it.",
     ),
+  expiredHuReason: z
+    .string()
+    .trim()
+    .min(3)
+    .max(500)
+    .optional()
+    .describe(
+      "For a pickup refused with UNIT_HU_EXPIRED: why the unit leaves all the same; the reservation's history records it. Only a person signed in to the dashboard may: an API key or an agent that sends it is refused as without it.",
+    ),
 });
 
 export const cancelReservationInput = z.object({ id: idSchema });
@@ -1583,6 +1592,24 @@ export const reservationErrors = {
           : "Not changed: this store requires a return inspection before the return, and none was finished for this reservation (a draft does not count). The team records it from the reservation's page in the dashboard.",
       i18nKey: "errors.inspectionRequired",
       details: { id, type },
+    }),
+  /** A unit assigned to the reservation has its roadworthiness test (HU) run out: not handed over without a person's reason. */
+  unitHuExpired: (
+    id: string,
+    units: ReadonlyArray<{ unitId: string; label: string; productName: string; until: string }>,
+  ) =>
+    apiError("CONFLICT", "UNIT_HU_EXPIRED", {
+      message: `Not changed: the roadworthiness test (HU) of ${units.map(({ label, until }) => `${label} (${until})`).join(", ")} has run out. Assign another unit or enter the new date with products_update_unit_details. Only a person in the dashboard can hand it over all the same, with a reason.`,
+      i18nKey: "errors.unitHuExpired",
+      details: {
+        id,
+        units: units.map(({ unitId, label, productName, until }) => ({
+          unitId,
+          label,
+          productName,
+          until,
+        })),
+      },
     }),
   /** The store does not mark reservations prepared (`reservationPreparationEnabled`). */
   preparationDisabled: (id: string) =>

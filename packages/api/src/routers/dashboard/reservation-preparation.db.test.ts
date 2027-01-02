@@ -1249,6 +1249,93 @@ describe("reservation preparation (database)", { skip: skipWithoutTestDatabase()
     }
   });
 
+  test("a unit whose roadworthiness test has run out is handed over only with a person's reason, kept in the history", async () => {
+    const { id, itemId } = await reservation("confirmed");
+    const [line] = await louezDb.db
+      .select({ productId: louezDb.reservationItems.productId })
+      .from(louezDb.reservationItems)
+      .where(orm.eq(louezDb.reservationItems.id, itemId));
+    const productId = line?.productId ?? "";
+    await louezDb.db
+      .update(louezDb.products)
+      .set({ assetType: "trailer" })
+      .where(orm.eq(louezDb.products.id, productId));
+    const unitId = nextId("rp_unt");
+    await louezDb.db.insert(louezDb.productUnits).values({
+      id: unitId,
+      productId,
+      identifier: "K-1",
+      assetNumber: "ANH-0007",
+      huUntil: "2020-05-31",
+      inspectionUntil: "2020-05-31",
+    });
+    await louezDb.db.insert(louezDb.reservationItemUnits).values({
+      id: nextId("rp_asg"),
+      reservationItemId: itemId,
+      productUnitId: unitId,
+      identifierSnapshot: "K-1",
+    });
+    const client = reservationsClient(session());
+
+    const refusal = await rejects(
+      client.updateStatus({ id, status: "ongoing" }),
+      "UNIT_HU_EXPIRED",
+    );
+    assert.deepEqual(refusal.data.details?.units, [
+      { unitId, label: "ANH-0007", productName: `Kayak ${productId}`, until: "2020-05-31" },
+    ]);
+    // Never for a key, whatever it says; nor for an empty reason.
+    await rejects(
+      reservationsClient(await apiKey()).updateStatus({
+        id,
+        status: "ongoing",
+        expiredHuReason: "The customer is waiting",
+      }),
+      "UNIT_HU_EXPIRED",
+    );
+    await rejects(
+      client.updateStatus({ id, status: "ongoing", expiredHuReason: "   " }),
+      "BAD_REQUEST",
+    );
+    assert.equal((await rowOf(id)).status, "confirmed");
+
+    await client.updateStatus({ id, status: "ongoing", expiredHuReason: " Towed to the test " });
+    const { activity } = await client.get({ id });
+    const metadata = activity.find((entry) => entry.activityType === "picked_up")?.metadata;
+    assert.equal(metadata?.expiredHuReason, "Towed to the test");
+    assert.deepEqual(metadata?.expiredHuUnits, ["ANH-0007"]);
+  });
+
+  test("a test still valid today, or an inspection (UVV) run out, holds no pickup", async () => {
+    const { toStoreDate } = await import("@louez/utils");
+    const { id, itemId } = await reservation("confirmed");
+    const [line] = await louezDb.db
+      .select({ productId: louezDb.reservationItems.productId })
+      .from(louezDb.reservationItems)
+      .where(orm.eq(louezDb.reservationItems.id, itemId));
+    const productId = line?.productId ?? "";
+    await louezDb.db
+      .update(louezDb.products)
+      .set({ assetType: "trailer" })
+      .where(orm.eq(louezDb.products.id, productId));
+    const unitId = nextId("rp_unt");
+    await louezDb.db.insert(louezDb.productUnits).values({
+      id: unitId,
+      productId,
+      identifier: "K-2",
+      huUntil: toStoreDate(new Date(), undefined),
+      inspectionUntil: "2020-05-31",
+    });
+    await louezDb.db.insert(louezDb.reservationItemUnits).values({
+      id: nextId("rp_asg"),
+      reservationItemId: itemId,
+      productUnitId: unitId,
+      identifierSnapshot: "K-2",
+    });
+    const client = reservationsClient(session());
+    assert.equal((await client.updateStatus({ id, status: "ongoing" })).to, "ongoing");
+  });
+
   test("long after its end, a person in the dashboard closes a reservation without what the store requires, and it is recorded", async () => {
     await setSettings({
       ...settings,

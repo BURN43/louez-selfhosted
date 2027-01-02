@@ -128,6 +128,8 @@ const product = (id: string): ProductPageProduct => ({
   deliveryMode: "inherit",
   trackUnits: false,
   category: null,
+  assetType: null,
+  specs: null,
 });
 
 const TENT = "prd_tent_000000000001";

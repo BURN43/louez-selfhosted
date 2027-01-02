@@ -752,6 +752,27 @@ export const manifest: Manifest = {
             "description": "A YouTube URL, or empty for none."
           },
           {
+            "name": "assetType",
+            "flag": "asset-type",
+            "kind": "string",
+            "enum": [
+              "trailer",
+              "vehicle",
+              "machine",
+              "tool",
+              "other"
+            ],
+            "nullable": true,
+            "description": "What the product is: trailer, vehicle, machine, tool or other; null for not chosen. It decides which specs it can have, which papers its units carry (products_update_unit_details), and the letters of their asset numbers."
+          },
+          {
+            "name": "specs",
+            "flag": "specs",
+            "kind": "json",
+            "nullable": true,
+            "description": "Technical details shown on the product page, as strings, by key; the whole list is replaced. Only keys of the assetType are kept: trailer: grossWeight (kg), emptyWeight (kg), payload (kg), loadArea (text), plug (text), braked (boolean), speed100 (boolean), licence (text); vehicle: seats (number), transmission (text), fuel (text), grossWeight (kg), payload (kg), loadArea (text), minimumAge (number), licence (text); machine: weight (kg), power (text), workingDepth (cm), dimensions (text), transport (text); tool: weight (kg), power (text), dimensions (text), included (text); other: weight (kg), dimensions (text). Booleans are \"true\" or left out. `licence` is a note, never a promise."
+          },
+          {
             "name": "taxSettings",
             "flag": "tax-settings",
             "kind": "json",
@@ -985,6 +1006,27 @@ export const manifest: Manifest = {
             "kind": "string",
             "nullable": true,
             "description": "A YouTube URL; null or empty removes it."
+          },
+          {
+            "name": "assetType",
+            "flag": "asset-type",
+            "kind": "string",
+            "enum": [
+              "trailer",
+              "vehicle",
+              "machine",
+              "tool",
+              "other"
+            ],
+            "nullable": true,
+            "description": "What the product is: trailer, vehicle, machine, tool or other; null for not chosen. It decides which specs it can have, which papers its units carry (products_update_unit_details), and the letters of their asset numbers."
+          },
+          {
+            "name": "specs",
+            "flag": "specs",
+            "kind": "json",
+            "nullable": true,
+            "description": "Technical details shown on the product page, as strings, by key; the whole list is replaced. Only keys of the assetType are kept: trailer: grossWeight (kg), emptyWeight (kg), payload (kg), loadArea (text), plug (text), braked (boolean), speed100 (boolean), licence (text); vehicle: seats (number), transmission (text), fuel (text), grossWeight (kg), payload (kg), loadArea (text), minimumAge (number), licence (text); machine: weight (kg), power (text), workingDepth (cm), dimensions (text), transport (text); tool: weight (kg), power (text), dimensions (text), included (text); other: weight (kg), dimensions (text). Booleans are \"true\" or left out. `licence` is a note, never a promise."
           },
           {
             "name": "taxSettings",
@@ -1942,7 +1984,7 @@ export const manifest: Manifest = {
       "method": "PATCH",
       "path": "/products/units/{unitId}",
       "summary": "Update Unit Details",
-      "description": "Changes a unit's `notes` (up to 1,000 characters), `purchasePrice` (a decimal string with at most 2 decimals, e.g. `\"450.00\"`) or `purchasedAt`. Send only the fields to change; null clears one. A unit's name and variant values change through `PATCH /products/{id}`. Returns the unit's notes and purchase details. A unit's id is in `GET /products/{id}/units`.",
+      "description": "Changes a unit's `notes` (up to 1,000 characters), `purchasePrice` (a decimal string with at most 2 decimals, e.g. `\"450.00\"`), `purchasedAt`, its papers (`licensePlate`, `vin`, `serialNumber`, `huUntil`, `inspectionUntil`, `meterReading`) or `storageLocation`. Send only the fields to change; null clears one. A unit's name and variant values change through `PATCH /products/{id}`. Returns the unit's details. A unit's id is in `GET /products/{id}/units`.",
       "pathParams": [
         {
           "name": "unitId",
@@ -1973,6 +2015,55 @@ export const manifest: Manifest = {
             "flag": "purchased-at",
             "kind": "string",
             "nullable": true
+          },
+          {
+            "name": "licensePlate",
+            "flag": "license-plate",
+            "kind": "string",
+            "nullable": true,
+            "description": "License plate. Internal, like every field here."
+          },
+          {
+            "name": "vin",
+            "flag": "vin",
+            "kind": "string",
+            "nullable": true,
+            "description": "Vehicle identification number."
+          },
+          {
+            "name": "serialNumber",
+            "flag": "serial-number",
+            "kind": "string",
+            "nullable": true,
+            "description": "The maker's serial number."
+          },
+          {
+            "name": "huUntil",
+            "flag": "hu-until",
+            "kind": "string",
+            "nullable": true,
+            "description": "Last valid day of the roadworthiness test (HU/TÜV), YYYY-MM-DD. Trailers and vehicles only: past it, a pickup is refused."
+          },
+          {
+            "name": "inspectionUntil",
+            "flag": "inspection-until",
+            "kind": "string",
+            "nullable": true,
+            "description": "Last valid day of the safety inspection (UVV), YYYY-MM-DD."
+          },
+          {
+            "name": "meterReading",
+            "flag": "meter-reading",
+            "kind": "string",
+            "nullable": true,
+            "description": "Kilometres of a vehicle, operating hours of a machine, e.g. \"1250.5\"."
+          },
+          {
+            "name": "storageLocation",
+            "flag": "storage-location",
+            "kind": "string",
+            "nullable": true,
+            "description": "Shelf or bay where the unit is kept."
           }
         ]
       },
@@ -2799,7 +2890,7 @@ export const manifest: Manifest = {
       "method": "POST",
       "path": "/reservations/{id}/status",
       "summary": "Change Reservation Status",
-      "description": "Changes a reservation's status, with the same effects as in the dashboard:\n\n- `confirmed` confirms a request or a quote: its items leave the stock and the customer gets the acceptance message. For a reservation with insurance, Louez then creates the insurance contract; a failure comes back in `warnings`, and the confirmation stands.\n- `rejected` rejects a request; the customer gets the rejection message, with `rejectionReason`.\n- `ongoing` marks it picked up. Refused with `CONTRACT_UNSIGNED` when the store requires a signed contract and the customer has not signed.\n- `completed` marks it returned.\n- `cancelled` cancels it, as `POST /reservations/{id}/cancel` does.\n\nWhen the store requires inventory inspections (inspection mode `required`), marking it picked up without a finished departure inspection, or returned without a finished return inspection, is refused with `INSPECTION_REQUIRED`, `details.type` saying which; a draft does not count. A reservation with no line of the catalog has nothing to inspect and requires none. The team records or finishes it from the reservation's page in the dashboard.\n\nThe customer's messages go out on the channels the store set for each. On a key set to ask for confirmations (the default), confirming a request or a quote without either flag below, rejecting and cancelling first answer 412 `CONFIRMATION_REQUIRED`, with a preview of the messages and the stock; on a key whose confirmations are off, they run at once.\n\nA confirmation the stock cannot cover answers `RESERVATION_INSUFFICIENT_CAPACITY`, with each short line in `details.shortfalls`. The same request with `allowOverbooking: true` confirms over the stock: its preview lists every shortfall, and the approval holds only while the shortfalls stay as previewed. Lines that fit the stock but not the turnover buffer the store keeps between rentals answer `RESERVATION_TURNOVER_BUFFER_CONFLICT`; `overrideTurnoverBuffer: true` passes it, for this confirmation only, with a preview of those lines and the buffer. Each flag passes only its own refusal, and neither passes `RESERVATION_UNITS_UNAVAILABLE` or a consumable out of stock.\n\nConfirming with either flag, even when nothing is short, is the key's owner's to approve. It needs the approval of the key's owner, whatever the key's confirmation setting: the first call changes nothing and answers 412 `APPROVAL_REQUIRED` with the preview and `data.details.approval.url`, a Louez page where the key's owner, signed in, approves or refuses within 24 hours. `GET /handoffs/{id}`, with the approval's id, says where it stands; read it every 30 seconds or more. Once it is approved, the same request with the approval's id in `Louez-Confirmation` carries it out, once, within an hour and while the store is still as the preview showed. The operation's own refusals (a record not found, a balance exceeded) answer first, so an approval error comes only for a request that is otherwise still valid. A refusal answers 409 `APPROVAL_DECLINED`. For 412 `APPROVAL_INVALID`, check `details.reason` before retrying: `used` means the action already ran; `approver_not_allowed` means someone allowed must act in Louez; `expired` or `state_changed` requires a new preview, requested without `Louez-Confirmation`; `other_request` requires this request's approval, or a new approval. Too many approval requests answers 429 `APPROVALS_FULL`, with `Retry-After`. The guide's \"Approvals\" section describes each answer.\n\nReturns the change, the warnings the dashboard shows (opening hours, notice, durations, insurance), the customer messages that could not go out (`messagesNotSent`: an e-mail on an instance with no e-mail service, an SMS on one with no SMS provider, listed in the inbox) and the reservation's `links.dashboard`.",
+      "description": "Changes a reservation's status, with the same effects as in the dashboard:\n\n- `confirmed` confirms a request or a quote: its items leave the stock and the customer gets the acceptance message. For a reservation with insurance, Louez then creates the insurance contract; a failure comes back in `warnings`, and the confirmation stands.\n- `rejected` rejects a request; the customer gets the rejection message, with `rejectionReason`.\n- `ongoing` marks it picked up. Refused with `CONTRACT_UNSIGNED` when the store requires a signed contract and the customer has not signed.\n- `completed` marks it returned.\n- `cancelled` cancels it, as `POST /reservations/{id}/cancel` does.\n\nWhen the store requires inventory inspections (inspection mode `required`), marking it picked up without a finished departure inspection, or returned without a finished return inspection, is refused with `INSPECTION_REQUIRED`, `details.type` saying which; a draft does not count. A reservation with no line of the catalog has nothing to inspect and requires none. The team records or finishes it from the reservation's page in the dashboard.\n\nA pickup is refused with `UNIT_HU_EXPIRED` when the roadworthiness test (HU) of an assigned unit has run out, `details.units` naming them: assign another unit, or enter the new date. Only a person in the dashboard can pass it, with a reason.\n\nThe customer's messages go out on the channels the store set for each. On a key set to ask for confirmations (the default), confirming a request or a quote without either flag below, rejecting and cancelling first answer 412 `CONFIRMATION_REQUIRED`, with a preview of the messages and the stock; on a key whose confirmations are off, they run at once.\n\nA confirmation the stock cannot cover answers `RESERVATION_INSUFFICIENT_CAPACITY`, with each short line in `details.shortfalls`. The same request with `allowOverbooking: true` confirms over the stock: its preview lists every shortfall, and the approval holds only while the shortfalls stay as previewed. Lines that fit the stock but not the turnover buffer the store keeps between rentals answer `RESERVATION_TURNOVER_BUFFER_CONFLICT`; `overrideTurnoverBuffer: true` passes it, for this confirmation only, with a preview of those lines and the buffer. Each flag passes only its own refusal, and neither passes `RESERVATION_UNITS_UNAVAILABLE` or a consumable out of stock.\n\nConfirming with either flag, even when nothing is short, is the key's owner's to approve. It needs the approval of the key's owner, whatever the key's confirmation setting: the first call changes nothing and answers 412 `APPROVAL_REQUIRED` with the preview and `data.details.approval.url`, a Louez page where the key's owner, signed in, approves or refuses within 24 hours. `GET /handoffs/{id}`, with the approval's id, says where it stands; read it every 30 seconds or more. Once it is approved, the same request with the approval's id in `Louez-Confirmation` carries it out, once, within an hour and while the store is still as the preview showed. The operation's own refusals (a record not found, a balance exceeded) answer first, so an approval error comes only for a request that is otherwise still valid. A refusal answers 409 `APPROVAL_DECLINED`. For 412 `APPROVAL_INVALID`, check `details.reason` before retrying: `used` means the action already ran; `approver_not_allowed` means someone allowed must act in Louez; `expired` or `state_changed` requires a new preview, requested without `Louez-Confirmation`; `other_request` requires this request's approval, or a new approval. Too many approval requests answers 429 `APPROVALS_FULL`, with `Retry-After`. The guide's \"Approvals\" section describes each answer.\n\nReturns the change, the warnings the dashboard shows (opening hours, notice, durations, insurance), the customer messages that could not go out (`messagesNotSent`: an e-mail on an instance with no e-mail service, an SMS on one with no SMS provider, listed in the inbox) and the reservation's `links.dashboard`.",
       "pathParams": [
         {
           "name": "id",
@@ -2849,6 +2940,12 @@ export const manifest: Manifest = {
             "flag": "catch-up",
             "kind": "boolean",
             "description": "For a pickup or a return of a reservation left open long after its end, in a store that requires an inspection or a signed contract: true goes past what is missing, and the reservation's history records it. Only a person signed in to the dashboard may: an API key or an agent that sends it is refused as without it."
+          },
+          {
+            "name": "expiredHuReason",
+            "flag": "expired-hu-reason",
+            "kind": "string",
+            "description": "For a pickup refused with UNIT_HU_EXPIRED: why the unit leaves all the same; the reservation's history records it. Only a person signed in to the dashboard may: an API key or an agent that sends it is refused as without it."
           }
         ]
       },
@@ -5241,6 +5338,7 @@ export const manifest: Manifest = {
             "credit_note_not_issued",
             "dispute_open",
             "unit_conflict",
+            "unit_check_due",
             "overbooking",
             "supplier_invoice",
             "einvoice_rejected",

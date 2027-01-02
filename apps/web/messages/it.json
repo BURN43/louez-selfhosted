@@ -3750,7 +3750,8 @@
             "email_not_configured": "L'invio di e-mail non è configurato"
           }
         },
-        "signedPdfNotKept": "V{version} firmata · PDF non conservato"
+        "signedPdfNotKept": "V{version} firmata · PDF non conservato",
+        "expiredHu": "Consegnata con revisione scaduta: {reason}"
       },
       "archive": {
         "open": "Prenotazioni archiviate",
@@ -8677,7 +8678,8 @@
       "visibilityAi": "Farsi trovare dalle IA",
       "analyticsAi": "Visite dalle IA",
       "visibilityPartners": "Partner",
-      "menu": "Menu"
+      "menu": "Menu",
+      "productsUnits": "Unità ed etichette"
     },
     "notificationsCenter": {
       "title": "Notifiche",
@@ -8989,7 +8991,8 @@
         "invoicingSettings": "Impostazioni di fatturazione",
         "notificationSettings": "Impostazioni delle notifiche",
         "openTeam": "Apri il team",
-        "openPartner": "Apri il partner"
+        "openPartner": "Apri il partner",
+        "openUnit": "Apri unità"
       },
       "facts": {
         "stripeCharge": "Addebito Stripe",
@@ -9080,6 +9083,15 @@
       "partnerPayoutDue": {
         "title": "Commissione da pagare",
         "summary": "Devi {amount} a {partner} per i noleggi conclusi a {month}. Pagalo, poi segna il mese come pagato."
+      },
+      "unitCheckDue": {
+        "title": "Controllo in scadenza",
+        "expiredHu": "Revisione scaduta",
+        "expiredInspection": "Controllo (UVV) scaduto",
+        "dueHu": "Revisione in scadenza",
+        "dueInspection": "Controllo (UVV) in scadenza",
+        "summaryExpired": "{unit}: valido fino al {day}. Faccia il controllo e inserisca la nuova data nell’unità.",
+        "summaryDue": "{unit}: valido fino al {day}. Prenda appuntamento e poi inserisca la nuova data nell’unità."
       }
     },
     "visibility": {
@@ -12142,7 +12154,8 @@
     "inspectionNotSignable": "Questo verbale può essere firmato solo a ispezione conclusa.",
     "documentNotFound": "Documento non trovato.",
     "identityCheckDisabled": "Questo negozio non controlla i documenti. Attivalo nelle impostazioni delle prenotazioni.",
-    "identityCheckNotConfirmed": "Possibile solo per una prenotazione confermata, prima della consegna."
+    "identityCheckNotConfirmed": "Possibile solo per una prenotazione confermata, prima della consegna.",
+    "unitHuExpired": "La revisione (HU) di un’unità assegnata è scaduta."
   },
   "welcome": {
     "hello": "Benvenuto su Louez, {name}",
@@ -13015,5 +13028,105 @@
       "deniedDetail": "Le notifiche sono disattivate. Consentile nelle impostazioni del telefono per riceverle.",
       "openSettings": "Apri impostazioni"
     }
+  },
+  "assets": {
+    "type": "Tipo di prodotto",
+    "types": {
+      "none": "Non scelto",
+      "trailer": "Rimorchio",
+      "vehicle": "Veicolo",
+      "machine": "Macchina edile",
+      "tool": "Piccola attrezzatura",
+      "other": "Altro"
+    },
+    "specs": {
+      "grossWeight": "Massa complessiva",
+      "emptyWeight": "Peso a vuoto",
+      "payload": "Portata",
+      "loadArea": "Piano di carico (L × P × A)",
+      "plug": "Presa",
+      "braked": "Frenato",
+      "speed100": "Omologazione 100 km/h",
+      "licence": "Patente",
+      "seats": "Posti",
+      "transmission": "Cambio",
+      "fuel": "Carburante",
+      "minimumAge": "Età minima",
+      "weight": "Peso",
+      "power": "Potenza",
+      "workingDepth": "Profondità di lavoro",
+      "dimensions": "Misure (L × P × A)",
+      "transport": "Trasporto",
+      "included": "Incluso"
+    },
+    "licenceHint": "Solo un’indicazione per i clienti, per esempio «B, secondo il veicolo trainante».",
+    "licenceNotice": "Patente: indicazione senza garanzia. Verifichi quale patente serve per il suo complesso.",
+    "sectionTitle": "Tipo e dati tecnici",
+    "sectionDescription": "I clienti vedono solo i dati che compila.",
+    "specsTitle": "Dati tecnici",
+    "yes": "Sì",
+    "storageLocation": "Scaffale / posto",
+    "storageLocationPlaceholder": "es. Scaffale 3, capannone B",
+    "record": {
+      "licensePlate": "Targa",
+      "vin": "Numero di telaio (VIN)",
+      "serialNumber": "Numero di serie",
+      "huUntil": "Revisione (HU) fino al",
+      "inspectionUntil": "Controllo (UVV) fino al",
+      "meter_km": "Chilometraggio",
+      "meter_h": "Ore di esercizio"
+    },
+    "huHint": "Ultimo giorno valido. Dopo, la consegna è bloccata.",
+    "checks": {
+      "hu": "Revisione (HU)",
+      "inspection": "Controllo (UVV)"
+    },
+    "checkExpired": "{check}: scadenza superata il {date}",
+    "checkUntil": "{check} fino al {date}",
+    "expiredHu": {
+      "title": "Revisione scaduta",
+      "description": "Senza revisione valida questa unità non può circolare. Assegni un’altra unità o inserisca prima la nuova data.",
+      "expiredOn": "Valida fino al {date}",
+      "reasonLabel": "Motivo per consegnarla comunque",
+      "reasonHint": "Il motivo resta nella cronologia della prenotazione.",
+      "confirm": "Consegna comunque"
+    },
+    "beforeEnd": {
+      "title": "Un controllo scade prima della fine del noleggio",
+      "line": "{check}: valido fino al {date}"
+    },
+    "homeNotice": {
+      "title": "Controlli in scadenza: {count}",
+      "expired": "già scaduti: {count}",
+      "action": "Vedi le unità"
+    },
+    "unitsTitle": "Unità ed etichette",
+    "unitsDescription": "Trovi ogni unità per numero, targa o scaffale e stampi etichette con codice QR.",
+    "search": "Cerca numero, nome, targa, scaffale",
+    "showAll": "Mostra tutto",
+    "showDue": "Controlli in scadenza",
+    "noMatch": "Nessuna unità trovata.",
+    "noUnits": "Ancora nessuna unità. Apra un prodotto e registri le scorte una per una: ogni unità riceve il suo numero.",
+    "selectAll": "Seleziona tutto ({count})",
+    "printLabels": "Stampa etichette ({count})",
+    "selectUnit": "Seleziona {unit}",
+    "bookings": "Prenotazioni",
+    "outNow": "Ora noleggiata",
+    "next": "Prossima",
+    "toReturn": "Vai al rientro",
+    "toPickup": "Vai alla consegna",
+    "noBookings": "Questa unità non è assegnata a nessuna prenotazione in corso o futura.",
+    "recordTitle": "Scheda dell’unità",
+    "label": "Etichetta",
+    "edit": "Modifica",
+    "labelsTitle": "Etichette",
+    "labelsHint": "Nella finestra di stampa scelga 100 % e nessun margine. Imposti prima il tipo di prodotto: decide le lettere del numero.",
+    "formats": {
+      "a4": "Foglio A4, 24 etichette (70 × 37 mm)",
+      "roll": "Rotolo, 62 × 29 mm"
+    },
+    "publicTitle": "Attrezzatura a noleggio",
+    "publicText": "Questo codice appartiene a un’attrezzatura di un noleggio. Se l’ha trovata, contatti l’azienda che l’ha noleggiata.",
+    "publicLogin": "Accesso del team"
   }
 }

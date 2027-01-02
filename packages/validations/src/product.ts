@@ -1,8 +1,8 @@
 import { createProductPromotionSchema, productPromotionSchema } from './product-promotion';
 import { z } from 'zod';
 
-import { PRODUCT_DELIVERY_MODES } from '@louez/types';
-import { getVariantAxisIdentity } from '@louez/utils';
+import { ASSET_TYPES, PRODUCT_DELIVERY_MODES } from '@louez/types';
+import { getVariantAxisIdentity, invalidSpecKeys } from '@louez/utils';
 
 import { AI_ADVISOR_PRODUCT_CONTEXT_MAX_LENGTH } from './ai-advisor';
 import { imageUrlSchema as storedImageUrlSchema } from './image';
@@ -339,6 +339,8 @@ export const createProductSchema = (
         .string()
         .regex(youtubeUrlRegex, t('invalidYoutubeUrl'))
         .or(z.literal('')),
+      assetType: z.enum(ASSET_TYPES).nullable(),
+      specs: z.record(z.string().max(40), z.string()),
       accessories: z.array(
         buildProductAccessoryLinkSchema({
           quantityMin: t('minValue', { min: 1 }),
@@ -388,6 +390,14 @@ export const createProductSchema = (
         .max(3, t('maxItems', { max: 3 })),
     })
     .superRefine((data, ctx) => {
+      for (const key of invalidSpecKeys(data.assetType, data.specs)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: t('invalidData'),
+          path: ['specs', key],
+        });
+      }
+
       if (data.pricingKind === 'fixed') {
         if (!data.price || !isNonNegativeMoneyInput(data.price)) {
           ctx.addIssue({
@@ -611,6 +621,8 @@ export const productFieldsSchema = z.object({
       .regex(youtubeUrlRegex, 'validation.invalidYoutubeUrl')
       .optional()
       .or(z.literal('')),
+    assetType: z.enum(ASSET_TYPES).nullable().optional(),
+    specs: z.record(z.string().max(40), z.string().max(1000)).nullable().optional(),
     accessories: z.array(productAccessoryLinkSchema).optional(),
     // Unit tracking
     trackUnits: z.boolean().optional(),
@@ -625,6 +637,14 @@ export const productFieldsSchema = z.object({
 export const productSchema = z
   .preprocess(ignoreDurationPricingForFixed, productFieldsSchema)
   .superRefine((data, ctx) => {
+    for (const key of invalidSpecKeys(data.assetType, data.specs)) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'validation.invalidData',
+        path: ['specs', key],
+      });
+    }
+
     if (data.pricingKind === 'fixed') {
       if (!data.price || !isNonNegativeMoneyInput(data.price)) {
         ctx.addIssue({

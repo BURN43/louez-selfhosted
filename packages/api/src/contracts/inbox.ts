@@ -39,6 +39,8 @@ export const INBOX_ITEM_TYPES = [
   "dispute_open",
   /** A booking holds a unit that is retired or out of service over its dates. */
   "unit_conflict",
+  /** A unit's roadworthiness test (HU) or safety inspection that runs out within 30 days, or has. */
+  "unit_check_due",
   /** A booking created over the available stock. */
   "overbooking",
   /** A supplier invoice received through electronic invoicing, not handled yet. */

@@ -23,7 +23,7 @@ import { nanoid } from 'nanoid';
 
 import * as schema from '@louez/db';
 import { connectionUrl } from '@louez/db/connection-url';
-import { buildCombinationKey, calculateRateBasedPrice } from '@louez/utils';
+import { buildCombinationKey, calculateRateBasedPrice, formatAssetNumber } from '@louez/utils';
 import type {
   BusinessHours,
   CustomerNotificationSettings,
@@ -1105,6 +1105,7 @@ async function main(): Promise<void> {
     const seasonRows: Array<typeof schema.productSeasonalPricing.$inferInsert> = [];
     const seasonTierRows: Array<typeof schema.productSeasonalPricingTiers.$inferInsert> = [];
     const unitRows: Array<typeof schema.productUnits.$inferInsert> = [];
+    let unitNumber = 0;
     const unitEventRows: Array<typeof schema.productUnitEvents.$inferInsert> = [];
     const downtimeRows: Array<typeof schema.productUnitDowntimes.$inferInsert> = [];
 
@@ -1150,6 +1151,8 @@ async function main(): Promise<void> {
             unitRows.push({
               id: unitId,
               productId,
+              storeId,
+              assetNumber: formatAssetNumber(null, ++unitNumber),
               identifier,
               notes: pick([
                 null,

@@ -3796,7 +3796,8 @@
             "email_not_configured": "未配置电子邮件发送"
           }
         },
-        "signedPdfNotKept": "V{version} 已签署 · 未保留 PDF"
+        "signedPdfNotKept": "V{version} 已签署 · 未保留 PDF",
+        "expiredHu": "年检过期仍交付：{reason}"
       },
       "archive": {
         "open": "已归档的预订",
@@ -8677,7 +8678,8 @@
       "visibilityAi": "让 AI 找到你",
       "analyticsAi": "AI 访问",
       "visibilityPartners": "合作伙伴",
-      "menu": "菜单"
+      "menu": "菜单",
+      "productsUnits": "设备和标签"
     },
     "notificationsCenter": {
       "title": "通知",
@@ -8989,7 +8991,8 @@
         "invoicingSettings": "开票设置",
         "notificationSettings": "通知设置",
         "openTeam": "打开团队",
-        "openPartner": "打开合作伙伴"
+        "openPartner": "打开合作伙伴",
+        "openUnit": "打开设备"
       },
       "facts": {
         "stripeCharge": "Stripe 扣款",
@@ -9080,6 +9083,15 @@
       "partnerPayoutDue": {
         "title": "待付佣金",
         "summary": "您需为 {month} 结束的租赁向 {partner} 支付 {amount}。付款后，请将该月标记为已付。"
+      },
+      "unitCheckDue": {
+        "title": "需要检验",
+        "expiredHu": "车辆年检已过期",
+        "expiredInspection": "检验 (UVV) 已过期",
+        "dueHu": "车辆年检即将到期",
+        "dueInspection": "检验 (UVV) 即将到期",
+        "summaryExpired": "{unit}：有效期至 {day}。请完成检验并在设备上填写新日期。",
+        "summaryDue": "{unit}：有效期至 {day}。请预约检验，然后在设备上填写新日期。"
       }
     },
     "visibility": {
@@ -12142,7 +12154,8 @@
     "inspectionNotSignable": "检查完成后才能签署此报告。",
     "documentNotFound": "未找到文件。",
     "identityCheckDisabled": "本店未启用证件查验。请在预订设置中开启。",
-    "identityCheckNotConfirmed": "仅适用于交付前的已确认预订。"
+    "identityCheckNotConfirmed": "仅适用于交付前的已确认预订。",
+    "unitHuExpired": "已分配设备的车辆年检 (HU) 已过期。"
   },
   "welcome": {
     "hello": "欢迎来到 Louez，{name}",
@@ -13015,5 +13028,105 @@
       "deniedDetail": "通知已关闭。请在手机设置中允许通知以接收提醒。",
       "openSettings": "打开设置"
     }
+  },
+  "assets": {
+    "type": "产品类型",
+    "types": {
+      "none": "未选择",
+      "trailer": "拖车",
+      "vehicle": "车辆",
+      "machine": "工程机械",
+      "tool": "小型工具",
+      "other": "其他"
+    },
+    "specs": {
+      "grossWeight": "总重",
+      "emptyWeight": "空重",
+      "payload": "载重",
+      "loadArea": "装载面积（长 × 宽 × 高）",
+      "plug": "插头",
+      "braked": "带制动",
+      "speed100": "100 km/h 许可",
+      "licence": "驾照",
+      "seats": "座位数",
+      "transmission": "变速箱",
+      "fuel": "燃料",
+      "minimumAge": "最低年龄",
+      "weight": "重量",
+      "power": "功率",
+      "workingDepth": "工作深度",
+      "dimensions": "尺寸（长 × 宽 × 高）",
+      "transport": "运输",
+      "included": "包含"
+    },
+    "licenceHint": "仅供客户参考，例如“B，取决于牵引车”。",
+    "licenceNotice": "驾照：仅供参考，不作保证。请确认您的车组需要哪种驾照。",
+    "sectionTitle": "类型和技术参数",
+    "sectionDescription": "客户只会看到您填写的内容。",
+    "specsTitle": "技术参数",
+    "yes": "是",
+    "storageLocation": "货架/位置",
+    "storageLocationPlaceholder": "例如 3 号货架，B 库",
+    "record": {
+      "licensePlate": "车牌号",
+      "vin": "车架号 (VIN)",
+      "serialNumber": "序列号",
+      "huUntil": "车辆年检 (HU) 有效期至",
+      "inspectionUntil": "检验 (UVV) 有效期至",
+      "meter_km": "里程（公里）",
+      "meter_h": "工作小时"
+    },
+    "huHint": "最后有效日。之后将无法交付。",
+    "checks": {
+      "hu": "车辆年检 (HU)",
+      "inspection": "检验 (UVV)"
+    },
+    "checkExpired": "{check}已于 {date} 过期",
+    "checkUntil": "{check}至 {date}",
+    "expiredHu": {
+      "title": "车辆年检已过期",
+      "description": "没有有效年检，该设备不得上路。请分配其他设备，或先填写新日期。",
+      "expiredOn": "有效期至 {date}",
+      "reasonLabel": "仍然交付的原因",
+      "reasonHint": "原因会保留在预订记录中。",
+      "confirm": "仍然交付"
+    },
+    "beforeEnd": {
+      "title": "有检验在租期结束前到期",
+      "line": "{check}有效期至 {date}"
+    },
+    "homeNotice": {
+      "title": "待检验：{count}",
+      "expired": "其中已过期：{count}",
+      "action": "查看设备"
+    },
+    "unitsTitle": "设备和标签",
+    "unitsDescription": "按编号、车牌或货架查找每台设备，并打印带二维码的标签。",
+    "search": "搜索编号、名称、车牌、货架",
+    "showAll": "显示全部",
+    "showDue": "待检验",
+    "noMatch": "没有匹配的设备。",
+    "noUnits": "还没有设备。打开一个产品并逐件登记库存：每件设备都会获得自己的编号。",
+    "selectAll": "全选（{count}）",
+    "printLabels": "打印标签（{count}）",
+    "selectUnit": "选择 {unit}",
+    "bookings": "预订",
+    "outNow": "正在出租",
+    "next": "下一个",
+    "toReturn": "前往归还",
+    "toPickup": "前往交付",
+    "noBookings": "该设备未分配给任何当前或未来的预订。",
+    "recordTitle": "设备资料",
+    "label": "标签",
+    "edit": "编辑",
+    "labelsTitle": "标签",
+    "labelsHint": "在打印窗口中选择 100 % 且无边距。请先设置产品类型：它决定编号的字母。",
+    "formats": {
+      "a4": "A4 纸，24 个标签（70 × 37 mm）",
+      "roll": "卷装，62 × 29 mm"
+    },
+    "publicTitle": "租赁设备",
+    "publicText": "此代码属于租赁公司的设备。如果您捡到了它，请联系出租该设备的公司。",
+    "publicLogin": "团队登录"
   }
 }

@@ -1096,6 +1096,64 @@ describe("inbox procedures (database)", { skip: skipWithoutTestDatabase() }, () 
     assert.equal(ofType((await list(noProducts())).items, "unit_conflict").length, 0);
   });
 
+  test("a unit's test shows from 30 days before it runs out, again at 7 days and once it has, until the new date", async () => {
+    const { toStoreDate } = await import("@louez/utils");
+    const day = (days: number) => toStoreDate(ahead(days * DAY), SETTINGS.timezone);
+    const productId = nextId("ib_prd");
+    await louezDb.db.insert(louezDb.products).values({
+      id: productId,
+      storeId: STORE,
+      name: "Trailer",
+      price: "10.00",
+      pricingMode: "day",
+      assetType: "trailer",
+    });
+    const unitId = nextId("ib_unt");
+    await louezDb.db.insert(louezDb.productUnits).values({
+      id: unitId,
+      productId,
+      identifier: "K-01",
+      assetNumber: "ANH-0001",
+      huUntil: day(31),
+      updatedAt: ago(90 * DAY),
+    });
+    const due = async (context?: BaseContext) =>
+      ofType((await list(context)).items, "unit_check_due");
+    const valid = (huUntil: string) =>
+      louezDb.db
+        .update(louezDb.productUnits)
+        .set({ huUntil, updatedAt: ago(90 * DAY) })
+        .where(orm.eq(louezDb.productUnits.id, unitId));
+    assert.deepEqual(await due(), []);
+
+    const severities: unknown[] = [];
+    for (const days of [27, 5, -2]) {
+      await valid(day(days));
+      const [item] = await due();
+      assert.equal(item?.id, `unit_check_due:${unitId}:hu`);
+      assert.equal(item?.details.unit, "ANH-0001");
+      severities.push(item?.severity);
+      // Marked as handled, it comes back at the next stage only.
+      await run(
+        "acknowledge",
+        { items: [{ id: item.id, occurredAt: item.occurredAt }] },
+        session(),
+      );
+      assert.deepEqual(await due(), []);
+    }
+    assert.deepEqual(severities, ["info", "warning", "critical"]);
+
+    await valid(day(7));
+    assert.equal((await due()).length, 1);
+    const noProducts = await apiKey({ ...everything, products: "none" });
+    assert.deepEqual(await due(noProducts()), []);
+    await louezDb.db
+      .update(louezDb.productUnits)
+      .set({ lifecycleStatus: "retired" })
+      .where(orm.eq(louezDb.productUnits.id, unitId));
+    assert.deepEqual(await due(), [], "a retired unit needs no test");
+  });
+
   test("a unit conflict counts the store's turnover buffer, as the product page does", async () => {
     await louezDb.db
       .update(louezDb.stores)

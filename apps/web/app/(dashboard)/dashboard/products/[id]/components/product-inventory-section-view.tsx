@@ -51,6 +51,7 @@ export const ProductInventorySectionView = ({
       </div>
     ) : (
       <ProductUnitsTable
+        productId={productId}
         units={inventoryDetail.units}
         readOnly={readOnly}
         variantAxes={variantAxes}

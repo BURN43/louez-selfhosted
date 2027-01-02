@@ -82,6 +82,7 @@ const RELEASE = [
   "0143_reservation_delivery_fee_manual",
   "0144_category_icon",
   "0145_payment_cancellation",
+  "0146_unit_records_and_numbers",
 ];
 
 interface Journal {

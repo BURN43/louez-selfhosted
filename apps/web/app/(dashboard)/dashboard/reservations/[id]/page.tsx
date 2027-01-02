@@ -25,6 +25,7 @@ import { depositReturnDeadlineOf } from "@louez/api/services/deposit-returns";
 import { getReservation, type ReservationReader } from "@louez/api/services/reservations";
 import { getTestReservationState } from "@louez/api/services/test-reservations";
 import { DEFAULT_INSPECTION_SETTINGS, withCustomerNotificationDefaults } from "@louez/types";
+import { toStoreDate } from "@louez/utils";
 
 import { DashboardBreadcrumbLabel } from "@/components/dashboard/dashboard-breadcrumbs-context";
 import { TestReservationGuide } from "@/components/dashboard/test-reservation/test-reservation-guide";
@@ -38,6 +39,7 @@ import { getStripeAccountAccess, signedInConnectViewer } from "@/lib/stripe/acco
 import { isSmsConfigured } from "@/lib/sms";
 import { getCurrentStore } from "@/lib/store-context";
 
+import { ReservationUnitChecks } from "./reservation-unit-checks";
 import { ReservationDetailClient, type StripeAccountsReading } from "./reservation-detail-client";
 import { opensInStripe } from "./util.stripe-refund";
 
@@ -326,6 +328,16 @@ export default async function ReservationDetailPage({ params }: ReservationDetai
         />
       ) : null}
       <ReservationDetailClient
+        notice={
+          canRead ? (
+            <ReservationUnitChecks
+              storeId={store.id}
+              reservationId={id}
+              status={reservation.status}
+              lastDay={toStoreDate(reservation.endDate, storeTimezone)}
+            />
+          ) : null
+        }
         reservationId={id}
         initialReservation={reservation}
         storeId={store.id}

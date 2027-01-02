@@ -3796,7 +3796,8 @@
             "email_not_configured": "El envío de correos no está configurado"
           }
         },
-        "signedPdfNotKept": "V{version} firmada · PDF no conservado"
+        "signedPdfNotKept": "V{version} firmada · PDF no conservado",
+        "expiredHu": "Entregada con la inspección técnica caducada: {reason}"
       },
       "archive": {
         "open": "Reservas archivadas",
@@ -8677,7 +8678,8 @@
       "visibilityAi": "Que te encuentren las IA",
       "analyticsAi": "Visitas de IA",
       "visibilityPartners": "Socios",
-      "menu": "Menú"
+      "menu": "Menú",
+      "productsUnits": "Unidades y etiquetas"
     },
     "notificationsCenter": {
       "title": "Notificaciones",
@@ -8989,7 +8991,8 @@
         "invoicingSettings": "Ajustes de facturación",
         "notificationSettings": "Ajustes de notificaciones",
         "openTeam": "Abrir el equipo",
-        "openPartner": "Abrir el socio"
+        "openPartner": "Abrir el socio",
+        "openUnit": "Abrir unidad"
       },
       "facts": {
         "stripeCharge": "Cargo de Stripe",
@@ -9080,6 +9083,15 @@
       "partnerPayoutDue": {
         "title": "Comisión por pagar",
         "summary": "Debes {amount} a {partner} por los alquileres terminados en {month}. Págale y luego marca el mes como pagado."
+      },
+      "unitCheckDue": {
+        "title": "Inspección pendiente",
+        "expiredHu": "Inspección técnica caducada",
+        "expiredInspection": "Inspección (UVV) caducada",
+        "dueHu": "Inspección técnica próxima a caducar",
+        "dueInspection": "Inspección (UVV) próxima a caducar",
+        "summaryExpired": "{unit}: válida hasta el {day}. Haga la inspección e introduzca la nueva fecha en la unidad.",
+        "summaryDue": "{unit}: válida hasta el {day}. Pida cita y después introduzca la nueva fecha en la unidad."
       }
     },
     "visibility": {
@@ -12142,7 +12154,8 @@
     "inspectionNotSignable": "Este informe solo se puede firmar cuando la inspección esté terminada.",
     "documentNotFound": "Documento no encontrado.",
     "identityCheckDisabled": "Esta tienda no comprueba documentos. Actívalo en los ajustes de reservas.",
-    "identityCheckNotConfirmed": "Solo es posible en una reserva confirmada, antes de la entrega."
+    "identityCheckNotConfirmed": "Solo es posible en una reserva confirmada, antes de la entrega.",
+    "unitHuExpired": "La inspección técnica (HU) de una unidad asignada ha caducado."
   },
   "welcome": {
     "hello": "Bienvenido a Louez, {name}",
@@ -13015,5 +13028,105 @@
       "deniedDetail": "Las notificaciones están desactivadas. Permítalas en los ajustes del teléfono para recibirlas.",
       "openSettings": "Abrir ajustes"
     }
+  },
+  "assets": {
+    "type": "Tipo de producto",
+    "types": {
+      "none": "Sin elegir",
+      "trailer": "Remolque",
+      "vehicle": "Vehículo",
+      "machine": "Máquina de obra",
+      "tool": "Herramienta pequeña",
+      "other": "Otro"
+    },
+    "specs": {
+      "grossWeight": "Masa máxima autorizada",
+      "emptyWeight": "Peso en vacío",
+      "payload": "Carga útil",
+      "loadArea": "Superficie de carga (L × An × Al)",
+      "plug": "Enchufe",
+      "braked": "Con freno",
+      "speed100": "Homologación 100 km/h",
+      "licence": "Permiso de conducir",
+      "seats": "Plazas",
+      "transmission": "Cambio",
+      "fuel": "Combustible",
+      "minimumAge": "Edad mínima",
+      "weight": "Peso",
+      "power": "Potencia",
+      "workingDepth": "Profundidad de trabajo",
+      "dimensions": "Medidas (L × An × Al)",
+      "transport": "Transporte",
+      "included": "Incluido"
+    },
+    "licenceHint": "Solo una indicación para los clientes, por ejemplo «B, según el vehículo tractor».",
+    "licenceNotice": "Permiso de conducir: indicación sin garantía. Compruebe qué permiso necesita para su conjunto.",
+    "sectionTitle": "Tipo y datos técnicos",
+    "sectionDescription": "Los clientes solo ven los datos que usted rellena.",
+    "specsTitle": "Datos técnicos",
+    "yes": "Sí",
+    "storageLocation": "Estante / lugar",
+    "storageLocationPlaceholder": "p. ej. Estante 3, nave B",
+    "record": {
+      "licensePlate": "Matrícula",
+      "vin": "Número de bastidor (VIN)",
+      "serialNumber": "Número de serie",
+      "huUntil": "Inspección técnica (HU) hasta",
+      "inspectionUntil": "Inspección (UVV) hasta",
+      "meter_km": "Kilometraje",
+      "meter_h": "Horas de servicio"
+    },
+    "huHint": "Último día de validez. Después, la entrega queda bloqueada.",
+    "checks": {
+      "hu": "Inspección técnica (HU)",
+      "inspection": "Inspección (UVV)"
+    },
+    "checkExpired": "{check} caducada el {date}",
+    "checkUntil": "{check} hasta el {date}",
+    "expiredHu": {
+      "title": "Inspección técnica caducada",
+      "description": "Sin inspección válida, esta unidad no debe circular. Asigne otra unidad o introduzca primero la nueva fecha.",
+      "expiredOn": "Válida hasta el {date}",
+      "reasonLabel": "Motivo para entregarla de todos modos",
+      "reasonHint": "El motivo queda en el historial de la reserva.",
+      "confirm": "Entregar de todos modos"
+    },
+    "beforeEnd": {
+      "title": "Una inspección caduca antes del final del alquiler",
+      "line": "{check} válida hasta el {date}"
+    },
+    "homeNotice": {
+      "title": "Inspecciones pendientes: {count}",
+      "expired": "ya caducadas: {count}",
+      "action": "Ver unidades"
+    },
+    "unitsTitle": "Unidades y etiquetas",
+    "unitsDescription": "Encuentre cada unidad por número, matrícula o estante e imprima etiquetas con código QR.",
+    "search": "Buscar número, nombre, matrícula, estante",
+    "showAll": "Mostrar todo",
+    "showDue": "Inspecciones pendientes",
+    "noMatch": "Ninguna unidad coincide.",
+    "noUnits": "Aún no hay unidades. Abra un producto y registre sus existencias una a una: cada unidad recibe su propio número.",
+    "selectAll": "Seleccionar todo ({count})",
+    "printLabels": "Imprimir etiquetas ({count})",
+    "selectUnit": "Seleccionar {unit}",
+    "bookings": "Reservas",
+    "outNow": "Alquilada ahora",
+    "next": "Próxima",
+    "toReturn": "Ir a la devolución",
+    "toPickup": "Ir a la entrega",
+    "noBookings": "Esta unidad no está asignada a ninguna reserva actual ni futura.",
+    "recordTitle": "Ficha de la unidad",
+    "label": "Etiqueta",
+    "edit": "Editar",
+    "labelsTitle": "Etiquetas",
+    "labelsHint": "En la ventana de impresión, elija 100 % y sin márgenes. Defina primero el tipo de producto: decide las letras del número.",
+    "formats": {
+      "a4": "Hoja A4, 24 etiquetas (70 × 37 mm)",
+      "roll": "Rollo, 62 × 29 mm"
+    },
+    "publicTitle": "Equipo de alquiler",
+    "publicText": "Este código pertenece a un equipo de una empresa de alquiler. Si lo ha encontrado, contacte con la empresa que lo alquiló.",
+    "publicLogin": "Acceso del equipo"
   }
 }

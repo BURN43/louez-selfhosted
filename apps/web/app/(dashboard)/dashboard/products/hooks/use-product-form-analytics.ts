@@ -19,7 +19,7 @@ import type { ProductTemplateId } from "../utils/util.product-templates";
 export type ProductFormMode = "create" | "product_page";
 
 /** A new product's folded sections (product-form-create-card.tsx). */
-export type ProductFormSectionId = "promotion" | "accessories" | "delivery";
+export type ProductFormSectionId = "specs" | "promotion" | "accessories" | "delivery";
 
 interface ProductFormAnalyticsOptions {
   mode: ProductFormMode;

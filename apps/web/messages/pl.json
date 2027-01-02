@@ -3750,7 +3750,8 @@
             "email_not_configured": "Wysyłka e-maili nie jest skonfigurowana"
           }
         },
-        "signedPdfNotKept": "V{version} podpisana · PDF nie został zachowany"
+        "signedPdfNotKept": "V{version} podpisana · PDF nie został zachowany",
+        "expiredHu": "Wydano mimo wygasłego badania technicznego: {reason}"
       },
       "archive": {
         "open": "Zarchiwizowane rezerwacje",
@@ -8677,7 +8678,8 @@
       "visibilityAi": "Bądź widoczny dla AI",
       "analyticsAi": "Wizyty z AI",
       "visibilityPartners": "Partnerzy",
-      "menu": "Menu"
+      "menu": "Menu",
+      "productsUnits": "Egzemplarze i etykiety"
     },
     "notificationsCenter": {
       "title": "Powiadomienia",
@@ -8989,7 +8991,8 @@
         "invoicingSettings": "Ustawienia fakturowania",
         "notificationSettings": "Ustawienia powiadomień",
         "openTeam": "Otwórz zespół",
-        "openPartner": "Otwórz partnera"
+        "openPartner": "Otwórz partnera",
+        "openUnit": "Otwórz egzemplarz"
       },
       "facts": {
         "stripeCharge": "Obciążenie Stripe",
@@ -9080,6 +9083,15 @@
       "partnerPayoutDue": {
         "title": "Prowizja do zapłaty",
         "summary": "Partnerowi {partner} należy się {amount} za {month}, za wynajmy zakończone w tym miesiącu. Zapłać, a potem oznacz miesiąc jako opłacony."
+      },
+      "unitCheckDue": {
+        "title": "Przegląd do zrobienia",
+        "expiredHu": "Badanie techniczne wygasło",
+        "expiredInspection": "Przegląd (UVV) wygasł",
+        "dueHu": "Badanie techniczne wkrótce wygasa",
+        "dueInspection": "Przegląd (UVV) wkrótce wygasa",
+        "summaryExpired": "{unit}: ważność do {day}. Zrób przegląd i wpisz nową datę przy egzemplarzu.",
+        "summaryDue": "{unit}: ważność do {day}. Umów termin, a potem wpisz nową datę przy egzemplarzu."
       }
     },
     "visibility": {
@@ -12142,7 +12154,8 @@
     "inspectionNotSignable": "Ten protokół można podpisać dopiero po zakończeniu inspekcji.",
     "documentNotFound": "Nie znaleziono dokumentu.",
     "identityCheckDisabled": "Ten sklep nie sprawdza dokumentów. Włącz to w ustawieniach rezerwacji.",
-    "identityCheckNotConfirmed": "Możliwe tylko dla potwierdzonej rezerwacji, przed wydaniem."
+    "identityCheckNotConfirmed": "Możliwe tylko dla potwierdzonej rezerwacji, przed wydaniem.",
+    "unitHuExpired": "Badanie techniczne (HU) przypisanego egzemplarza wygasło."
   },
   "welcome": {
     "hello": "Witaj w Louez, {name}",
@@ -13015,5 +13028,105 @@
       "deniedDetail": "Powiadomienia są wyłączone. Zezwól na nie w ustawieniach telefonu, aby je otrzymywać.",
       "openSettings": "Otwórz ustawienia"
     }
+  },
+  "assets": {
+    "type": "Rodzaj produktu",
+    "types": {
+      "none": "Nie wybrano",
+      "trailer": "Przyczepa",
+      "vehicle": "Pojazd",
+      "machine": "Maszyna budowlana",
+      "tool": "Drobny sprzęt",
+      "other": "Inne"
+    },
+    "specs": {
+      "grossWeight": "Dopuszczalna masa całkowita",
+      "emptyWeight": "Masa własna",
+      "payload": "Ładowność",
+      "loadArea": "Powierzchnia ładunkowa (dł. × szer. × wys.)",
+      "plug": "Wtyczka",
+      "braked": "Z hamulcem",
+      "speed100": "Dopuszczenie do 100 km/h",
+      "licence": "Prawo jazdy",
+      "seats": "Miejsca",
+      "transmission": "Skrzynia biegów",
+      "fuel": "Paliwo",
+      "minimumAge": "Minimalny wiek",
+      "weight": "Waga",
+      "power": "Moc",
+      "workingDepth": "Głębokość robocza",
+      "dimensions": "Wymiary (dł. × szer. × wys.)",
+      "transport": "Transport",
+      "included": "W zestawie"
+    },
+    "licenceHint": "Tylko wskazówka dla klientów, na przykład „B, zależnie od pojazdu ciągnącego”.",
+    "licenceNotice": "Prawo jazdy: wskazówka bez gwarancji. Sprawdź, jakiej kategorii potrzebujesz dla swojego zestawu.",
+    "sectionTitle": "Rodzaj i dane techniczne",
+    "sectionDescription": "Klienci widzą tylko dane, które uzupełnisz.",
+    "specsTitle": "Dane techniczne",
+    "yes": "Tak",
+    "storageLocation": "Regał / miejsce",
+    "storageLocationPlaceholder": "np. Regał 3, hala B",
+    "record": {
+      "licensePlate": "Numer rejestracyjny",
+      "vin": "Numer nadwozia (VIN)",
+      "serialNumber": "Numer seryjny",
+      "huUntil": "Badanie techniczne (HU) do",
+      "inspectionUntil": "Przegląd (UVV) do",
+      "meter_km": "Przebieg (km)",
+      "meter_h": "Motogodziny"
+    },
+    "huHint": "Ostatni dzień ważności. Potem wydanie jest zablokowane.",
+    "checks": {
+      "hu": "Badanie techniczne (HU)",
+      "inspection": "Przegląd (UVV)"
+    },
+    "checkExpired": "{check}: termin minął {date}",
+    "checkUntil": "{check} do {date}",
+    "expiredHu": {
+      "title": "Badanie techniczne wygasło",
+      "description": "Bez ważnego badania ten egzemplarz nie może wyjechać na drogę. Przypisz inny egzemplarz albo najpierw wpisz nową datę.",
+      "expiredOn": "Ważne do {date}",
+      "reasonLabel": "Powód wydania mimo to",
+      "reasonHint": "Powód zostaje w historii rezerwacji.",
+      "confirm": "Wydaj mimo to"
+    },
+    "beforeEnd": {
+      "title": "Przegląd wygasa przed końcem wynajmu",
+      "line": "{check}: ważność do {date}"
+    },
+    "homeNotice": {
+      "title": "Przeglądy do zrobienia: {count}",
+      "expired": "już wygasły: {count}",
+      "action": "Zobacz egzemplarze"
+    },
+    "unitsTitle": "Egzemplarze i etykiety",
+    "unitsDescription": "Znajdź każdy egzemplarz po numerze, rejestracji lub regale i wydrukuj etykiety z kodem QR.",
+    "search": "Szukaj: numer, nazwa, rejestracja, regał",
+    "showAll": "Pokaż wszystkie",
+    "showDue": "Przeglądy do zrobienia",
+    "noMatch": "Nie znaleziono egzemplarza.",
+    "noUnits": "Brak egzemplarzy. Otwórz produkt i prowadź stan po sztukach: każdy egzemplarz dostanie własny numer.",
+    "selectAll": "Zaznacz wszystko ({count})",
+    "printLabels": "Drukuj etykiety ({count})",
+    "selectUnit": "Zaznacz {unit}",
+    "bookings": "Rezerwacje",
+    "outNow": "Teraz wynajęty",
+    "next": "Następna",
+    "toReturn": "Do zwrotu",
+    "toPickup": "Do wydania",
+    "noBookings": "Ten egzemplarz nie jest przypisany do żadnej bieżącej ani przyszłej rezerwacji.",
+    "recordTitle": "Dane egzemplarza",
+    "label": "Etykieta",
+    "edit": "Edytuj",
+    "labelsTitle": "Etykiety",
+    "labelsHint": "W oknie drukowania wybierz 100 % i brak marginesów. Najpierw ustaw rodzaj produktu: od niego zależą litery numeru.",
+    "formats": {
+      "a4": "Arkusz A4, 24 etykiety (70 × 37 mm)",
+      "roll": "Rolka, 62 × 29 mm"
+    },
+    "publicTitle": "Sprzęt z wypożyczalni",
+    "publicText": "Ten kod należy do sprzętu wypożyczalni. Jeśli go znalazłeś, skontaktuj się z firmą, która go wynajęła.",
+    "publicLogin": "Logowanie dla zespołu"
   }
 }

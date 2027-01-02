@@ -612,6 +612,12 @@ export function ActivityTimelineV2({
       extras.push({ text: t(`contract.methods.${contractSignatureMethod}`) });
     if (isPickupWithoutSignature)
       extras.push({ text: t("activity.contractUnsigned"), tone: "text-warning" });
+    // Handed over although a unit's roadworthiness test had run out: the reason given.
+    if (typeof activity.metadata?.expiredHuReason === "string")
+      extras.push({
+        text: t("activity.expiredHu", { reason: activity.metadata.expiredHuReason }),
+        tone: "text-warning",
+      });
     if (isInspectionSkipped)
       extras.push({ text: t("activity.inspectionSkipped"), tone: "text-warning" });
     if (preparationClearedReason)

@@ -588,6 +588,38 @@ describe("every other kind, every clause", () => {
         amount: 24,
         currency: "EUR",
       }),
+      item("unit_check_due", {
+        unitId: "unit_1",
+        unit: "ANH-0007",
+        productName: "Trailer",
+        check: "hu",
+        validUntil: "2026-10-31",
+        expired: true,
+      }),
+      item("unit_check_due", {
+        unitId: "unit_1",
+        unit: "ANH-0007",
+        productName: "Trailer",
+        check: "hu",
+        validUntil: "2026-10-31",
+        expired: false,
+      }),
+      item("unit_check_due", {
+        unitId: "unit_1",
+        unit: "ANH-0007",
+        productName: "Trailer",
+        check: "inspection",
+        validUntil: "2026-10-31",
+        expired: true,
+      }),
+      item("unit_check_due", {
+        unitId: "unit_1",
+        unit: "ANH-0007",
+        productName: "Trailer",
+        check: "inspection",
+        validUntil: "2026-10-31",
+        expired: false,
+      }),
     ];
     assert.deepEqual(
       [...new Set(samples.map((sample) => sample.type))].sort(),
@@ -721,6 +753,24 @@ describe("any item gives a row and never throws", () => {
     assert.match(sentences[0], /Camping Les Pins/);
     assert.match(sentences[0], /10\/2026/);
     assert.equal(display.action?.href, "/dashboard/visibility/partners/partner_1");
+  });
+
+  test("a test that ran out names the unit and its last valid day, and opens the unit", () => {
+    const { display, title, sentences } = read(
+      item("unit_check_due", {
+        unitId: "unit_1",
+        unit: "ANH-0007",
+        productName: "Trailer",
+        check: "hu",
+        validUntil: "2026-10-31",
+        expired: true,
+      }),
+      "en",
+    );
+    assert.equal(title, "Roadworthiness test expired");
+    assert.deepEqual(display.line, ["ANH-0007", "Trailer"]);
+    assert.match(sentences[0], /^ANH-0007: valid until .*31/);
+    assert.equal(display.action?.href, "/dashboard/products/units/unit_1");
   });
 
   test("a kind the dashboard does not know reads as something to check, with the neutral sentence", () => {

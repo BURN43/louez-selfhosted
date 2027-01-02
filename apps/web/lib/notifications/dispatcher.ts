@@ -11,6 +11,7 @@ import { formatSupplementalMessage } from "@/lib/i18n/supplemental-messages";
  * Supports: fr, en, de, es, it, nl, pl, pt, zh, ja, ru, id, ko
  */
 
+import type { DueUnitCheck } from "@louez/api/services";
 import { db, isDemoStore } from "@louez/db";
 import { stores, pushSubscriptions, storeMembers } from "@louez/db";
 import { eq } from "drizzle-orm";
@@ -41,6 +42,7 @@ import {
   sendReminderReturnAdminEmail,
   sendReminderDigestAdminEmail,
   sendSupplierInvoiceReceivedEmail,
+  sendUnitCheckReminderEmail,
 } from "@/lib/email/send";
 import type { DigestEntry } from "@/lib/email/templates";
 import type { ReservationEmailPlacesSource } from "@/lib/email/templates/components/util.reservation-email-places";
@@ -1181,6 +1183,74 @@ export async function dispatchSupplierInvoiceReceived(
     dashboardUrl: `${env.NEXT_PUBLIC_APP_URL}/dashboard/purchase-invoices`,
     locale,
   });
+}
+
+/**
+ * Units whose roadworthiness test or safety inspection runs out soon, or has:
+ * an e-mail to the store and a push to its members. Like a supplier invoice,
+ * it has no configurable event type: a missed test stops a rental. Throws
+ * when the e-mail did not go, so its caller tries again.
+ */
+export async function dispatchUnitCheckReminder(
+  storeId: string,
+  checks: DueUnitCheck[],
+): Promise<void> {
+  // A demo store (lib/demo) sends nothing to anyone.
+  if (await isDemoStore(db, storeId)) return;
+  const [store] = await db
+    .select({
+      id: stores.id,
+      name: stores.name,
+      email: stores.email,
+      settings: stores.settings,
+    })
+    .from(stores)
+    .where(eq(stores.id, storeId))
+    .limit(1);
+  if (!store) return;
+
+  const locale = getLocaleFromCountry(store.settings?.country);
+  const messages = getEmailTranslations(locale).unitCheckReminder;
+  // A calendar day, not an instant: read and written in UTC.
+  const day = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" });
+  const lines = checks.map((check) => ({
+    label: `${check.assetNumber ?? check.identifier} ${check.productName}`,
+    kind: check.kind,
+    stage: check.stage,
+    until: day.format(new Date(check.until)),
+  }));
+  const url = "/dashboard/products/units?due=1";
+
+  if (store.email) {
+    await sendUnitCheckReminderEmail({
+      to: store.email,
+      store,
+      checks: lines,
+      dashboardUrl: `${env.NEXT_PUBLIC_APP_URL}${url}`,
+      locale,
+    });
+  }
+
+  const payload = {
+    title: messages.title,
+    body: lines
+      .map(({ label, kind, stage, until }) => {
+        const state = stage === "expired" ? messages.expired : messages.validUntil;
+        return `${label}: ${messages[kind]}, ${state.replace("{date}", until)}`;
+      })
+      .join("\n"),
+  };
+  const once = async () => {};
+  const pushes = await Promise.allSettled([
+    pushToBrowsers(storeId, { ...payload, url }, once),
+    sendNativePush(
+      { ...payload, ttl: 86_400, data: { storeId, event: "unit_check_due", url } },
+      once,
+    ),
+  ]);
+  if (pushes.some(({ status }) => status === "rejected")) {
+    log.error("notifications", "Push delivery failed");
+  }
 }
 
 // ============================================================================

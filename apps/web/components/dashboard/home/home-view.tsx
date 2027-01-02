@@ -63,6 +63,8 @@ export interface HomeViewProps {
   nextStep: ReactNode;
   /** Banners of the page: above everything, and under the work on a phone. */
   notices?: ReactNode;
+  /** What cannot wait, above everything else on every screen. */
+  alert?: ReactNode;
   /** The member may answer requests (`write`). */
   canWrite: boolean;
   /** Start of the store's today and "now", both server-side. */
@@ -99,6 +101,7 @@ export const HomeView = ({
   isFromReeent,
   nextStep,
   notices,
+  alert,
   canWrite,
   today,
   now,
@@ -120,6 +123,7 @@ export const HomeView = ({
     // the same gutter as on their sides: the frame's own bottom padding
     // (24px) is brought back to it (16px).
     <div className="@container/home md:-mb-[calc(var(--space-xxl)-var(--dashboard-gutter))]">
+      <div className="mb-xl empty:hidden sm:mb-xxl">{alert}</div>
       {/* On a phone the work comes first: what is late, today by the clock, the
           requests. The week is the bookings' calendar, the address the menu's. */}
       <div className="flex flex-col md:hidden">

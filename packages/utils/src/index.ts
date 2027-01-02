@@ -24,6 +24,9 @@ export * from "./util.variant-identity";
 export * from "./availability";
 export * from "./stock-capacity";
 
+// Product types, their technical details, and their units' papers and numbers
+export * from "./assets";
+
 // Permissions
 export { hasPermission, type Permission, type MemberRole } from "./permissions";
 

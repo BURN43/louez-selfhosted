@@ -9,6 +9,8 @@ import {
   productUnitSchema,
   rateTierSchema,
 } from "@louez/validations";
+import { ASSET_TYPES } from "@louez/types";
+import { SPEC_FIELDS } from "@louez/utils";
 import { z } from "zod";
 
 import { answerPageInput } from "../platform/answer-pages";
@@ -75,6 +77,14 @@ const durationUnitSchema = z.enum(["minute", "hour", "day", "week"]);
 const fields = productFieldsSchema.shape;
 
 // --- Write input -------------------------------------------------------------
+
+/** `trailer: grossWeight (kg), plug…` for each type. */
+const SPECS_HELP = ASSET_TYPES.map(
+  (type) =>
+    `${type}: ${SPEC_FIELDS[type]
+      .map(({ key, kind, unit }) => `${key} (${unit ?? kind})`)
+      .join(", ")}`,
+).join("; ");
 
 const TIERS_DESCRIPTION = [
   "Degressive rates (prix dégressifs) of a duration product, on top of the base rate.",
@@ -184,6 +194,12 @@ const productWriteShape = {
     "The dashboard's record of each photo's versions; sending it replaces every version. Read the versions in imageVersions of products_get, and switch with products_use_image_version.",
   ),
   videoUrl: fields.videoUrl.describe("A YouTube URL, or empty for none."),
+  assetType: fields.assetType.describe(
+    "What the product is: trailer, vehicle, machine, tool or other; null for not chosen. It decides which specs it can have, which papers its units carry (products_update_unit_details), and the letters of their asset numbers.",
+  ),
+  specs: fields.specs.describe(
+    `Technical details shown on the product page, as strings, by key; the whole list is replaced. Only keys of the assetType are kept: ${SPECS_HELP}. Booleans are "true" or left out. \`licence\` is a note, never a promise.`,
+  ),
   taxSettings: fields.taxSettings.describe(
     "{ inheritFromStore: true } uses the store's VAT rate; { inheritFromStore: false, customRate: 5.5 } sets one for this product.",
   ),
@@ -317,6 +333,8 @@ export const productSchema = z.object({
     z.object({
       id: z.string(),
       identifier: z.string(),
+      /** The store's own number for the unit, unique in the store (`ANH-0007`). */
+      assetNumber: z.string().nullable(),
       attributes: z.record(z.string(), z.string()),
       /** active, or retired (out of the stock for good). */
       lifecycleStatus: z.string(),
@@ -353,6 +371,10 @@ export const productSchema = z.object({
     }),
   ),
   videoUrl: z.string().nullable(),
+  /** What the product is; null when not chosen. */
+  assetType: z.enum(ASSET_TYPES).nullable(),
+  /** The filled technical details shown on its page, by key. */
+  specs: z.record(z.string(), z.string()).nullable(),
   taxSettings: z
     .object({ inheritFromStore: z.boolean(), customRate: z.number().optional() })
     .nullable(),

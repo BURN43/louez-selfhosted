@@ -85,6 +85,7 @@ import { depositReturnDeadlineOf, listOverdueDepositReturns } from "./deposit-re
 import { IMAGE_JOB_KINDS, imageOperationOf } from "./product-images";
 import { getLaunchChecklist } from "./launch";
 import { readDuePartnerMonths } from "./partner-space";
+import { listDueUnitChecks } from "./unit-checks";
 import { findConflictingAssignments, loadStoreUnitWindows } from "./unit-conflicts";
 
 /**
@@ -155,6 +156,7 @@ export const INBOX_ITEM_DOMAINS: Record<InboxItemType, readonly ApiDomain[]> = {
   credit_note_not_issued: ["payments", "reservations"],
   dispute_open: ["payments", "reservations"],
   unit_conflict: ["reservations", "products"],
+  unit_check_due: ["products"],
   overbooking: ["reservations"],
   supplier_invoice: ["integrations"],
   einvoice_rejected: ["reservations"],
@@ -2383,6 +2385,40 @@ const duePartnerPayouts: Source = async (window, shaper) => {
   );
 };
 
+const CHECK_NAMES = { hu: "roadworthiness test (HU)", inspection: "safety inspection" } as const;
+
+/**
+ * A unit's test or inspection that runs out within 30 days: once more at 7
+ * days, and once it has run out, whatever was marked handled before.
+ */
+const dueUnitChecks: Source = async (window, shaper) => {
+  const { store, urls } = shaper.reader;
+  const due = await listDueUnitChecks(
+    { id: window.storeId, timezone: store.settings?.timezone },
+    window.now,
+  );
+  return due.map((check) => {
+    const expired = check.stage === "expired";
+    return candidate("unit_check_due", `${check.unitId}:${check.kind}`, {
+      severity: expired ? "critical" : check.stage === "due_7" ? "warning" : "info",
+      occurredAt: check.since,
+      summary: `The ${CHECK_NAMES[check.kind]} of ${check.assetNumber ?? check.identifier} (${check.productName}) ${expired ? "ran out after" : "is valid until"} ${check.until}.`,
+      reservation: null,
+      details: {
+        unitId: check.unitId,
+        productId: check.productId,
+        productName: check.productName,
+        unit: check.assetNumber ?? check.identifier,
+        check: check.kind,
+        validUntil: check.until,
+        expired,
+      },
+      tools: ["products_update_unit_details"],
+      links: dashboardPageLinks(urls, store, `/dashboard/products/units/${check.unitId}`),
+    });
+  });
+};
+
 const SOURCES: Record<InboxItemType, Source> = {
   booking_request: bookingRequests,
   date_change_request: dateChangeRequests,
@@ -2398,6 +2434,7 @@ const SOURCES: Record<InboxItemType, Source> = {
   credit_note_not_issued: unissuedCreditNotes,
   dispute_open: openDisputes,
   unit_conflict: unitConflicts,
+  unit_check_due: dueUnitChecks,
   overbooking: overbookings,
   supplier_invoice: supplierInvoices,
   einvoice_rejected: rejectedEinvoices,
@@ -2417,6 +2454,7 @@ const COMPUTED: ReadonlySet<InboxItemType> = new Set([
   "billing_gate_closed",
   "store_not_live",
   "partner_payout_due",
+  "unit_check_due",
 ]);
 
 // --- Reading -----------------------------------------------------------------

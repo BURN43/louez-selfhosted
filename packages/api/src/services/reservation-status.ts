@@ -33,6 +33,7 @@ import {
   getSettledPaymentAmount,
   isReservationCatchUp,
   normalizeCurrency,
+  toStoreDate,
 } from "@louez/utils";
 import { and, asc, eq } from "drizzle-orm";
 
@@ -61,6 +62,7 @@ import {
 } from "./reservation-effects";
 import { readMissingInspection } from "./reservation-inspection";
 import { readContractState } from "./signed-documents";
+import { getReservationUnitRecords, unitChecksEndingBefore } from "./unit-checks";
 import { validateReservationContract } from "./reservation-contract-validation";
 import { recordTestReservationEvent, testReservationAnalytics } from "./test-reservations";
 import {
@@ -225,6 +227,12 @@ export interface StatusChangeRequest {
    * for any other caller, change or date.
    */
   catchUp?: boolean;
+  /**
+   * For a pickup with a unit whose roadworthiness test (HU) has run out: hands
+   * it over all the same, for this reason, kept in the history. Only a person
+   * in the dashboard; ignored for any other caller or change.
+   */
+  expiredHuReason?: string;
 }
 
 /** Whether this request closes an old reservation past what the store requires. */
@@ -690,6 +698,21 @@ export async function changeStoreReservationStatus(
           };
         }
 
+        // A unit whose roadworthiness test has run out does not leave the
+        // store, unless a person says why.
+        const expiredHu =
+          to === "ongoing" && !catchUp
+            ? unitChecksEndingBefore(
+                await getReservationUnitRecords({ storeId, reservationId: id }, tx),
+                toStoreDate(new Date(), locked.snapshot.store.settings?.timezone),
+              ).filter(({ kind }) => kind === "hu")
+            : [];
+        const expiredHuReason =
+          caller.credential.kind === "session" ? request.expiredHuReason?.trim() : undefined;
+        if (expiredHu.length > 0 && !expiredHuReason) {
+          return { kind: "refused", error: reservationErrors.unitHuExpired(id, expiredHu) };
+        }
+
         // Checks before the confirmation, so a caller is never asked to
         // confirm what cannot happen: the card gate, then the stock and the
         // consumables.
@@ -773,6 +796,10 @@ export async function changeStoreReservationStatus(
               ...(pickedUpUnsigned ? { contractUnsigned: true } : {}),
               // Closed long after its end without the inspection the store requires.
               ...(missingInspection ? { inspectionSkipped: missingInspection } : {}),
+              // Handed over with its roadworthiness test run out: which units, and why.
+              ...(expiredHu.length > 0
+                ? { expiredHuUnits: expiredHu.map(({ label }) => label), expiredHuReason }
+                : {}),
               ...(warnings.length > 0
                 ? { validationWarnings: warnings, validationWarningsCount: warnings.length }
                 : {}),

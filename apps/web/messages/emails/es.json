@@ -465,5 +465,16 @@
     "firstPayout": "Stripe aplica un plazo al primer pago de una cuenta nueva, a menudo de 7 a 14 días según tu país y tu actividad; la fecha aparece en tu panel de Stripe.",
     "payoutsPending": "Stripe aún debe validar tu cuenta bancaria para tus transferencias.",
     "cta": "Ver mis ajustes de pago"
+  },
+  "unitCheckReminder": {
+    "subject": "Inspecciones que caducan pronto",
+    "title": "Inspecciones que caducan pronto",
+    "body": "Estas unidades de {storeName} necesitan una nueva inspección.",
+    "hu": "Inspección técnica (HU)",
+    "inspection": "Inspección de seguridad (UVV)",
+    "validUntil": "válida hasta el {date}",
+    "expired": "caducada, era válida hasta el {date}",
+    "cta": "Ver unidades",
+    "footer": "Cuando la inspección esté hecha, indique la nueva fecha en la unidad."
   }
 }

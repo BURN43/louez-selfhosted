@@ -4,10 +4,12 @@ import type { ComponentType, ReactNode } from "react";
 import type { FormRadioGroupProps } from "@/components/form/form-radio-group";
 import type { StockKindChangeBlocker } from "@louez/db";
 import type {
+  AssetType,
   PricingKind,
   PricingMode,
   ProductDeliveryMode,
   ProductImageHistory,
+  ProductSpecs,
   ProductTaxSettings,
   StockKind,
   TaxSettings,
@@ -131,6 +133,8 @@ export interface Product {
   images: string[] | null;
   imageHistory?: ProductImageHistory[] | null;
   videoUrl: string | null;
+  assetType?: AssetType | null;
+  specs?: ProductSpecs | null;
   taxSettings?: ProductTaxSettings | null;
   promotion?: ProductPromotion | null;
   enforceStrictTiers?: boolean;

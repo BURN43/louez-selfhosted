@@ -3803,7 +3803,8 @@
             "email_not_configured": "Email sending is not configured"
           }
         },
-        "signedPdfNotKept": "V{version} signed · PDF not kept"
+        "signedPdfNotKept": "V{version} signed · PDF not kept",
+        "expiredHu": "Handed over with an expired roadworthiness test: {reason}"
       },
       "archive": {
         "open": "Archived reservations",
@@ -8677,7 +8678,8 @@
       "visibilityAi": "Be found by AI",
       "analyticsAi": "AI visits",
       "visibilityPartners": "Partners",
-      "menu": "Menu"
+      "menu": "Menu",
+      "productsUnits": "Units and labels"
     },
     "notificationsCenter": {
       "title": "Notifications",
@@ -8989,7 +8991,8 @@
         "invoicingSettings": "Invoicing settings",
         "notificationSettings": "Notification settings",
         "openTeam": "Open team",
-        "openPartner": "Open the partner"
+        "openPartner": "Open the partner",
+        "openUnit": "Open unit"
       },
       "facts": {
         "stripeCharge": "Stripe charge",
@@ -9080,6 +9083,15 @@
       "partnerPayoutDue": {
         "title": "Commission to pay",
         "summary": "You owe {partner} {amount} for the rentals that ended in {month}. Pay them, then mark the month as paid."
+      },
+      "unitCheckDue": {
+        "title": "Inspection due",
+        "expiredHu": "Roadworthiness test expired",
+        "expiredInspection": "Inspection expired",
+        "dueHu": "Roadworthiness test due soon",
+        "dueInspection": "Inspection due soon",
+        "summaryExpired": "{unit}: valid until {day}. Have it tested and enter the new date on the unit.",
+        "summaryDue": "{unit}: valid until {day}. Book an appointment and enter the new date on the unit afterwards."
       }
     },
     "visibility": {
@@ -12142,7 +12154,8 @@
     "inspectionNotSignable": "This report can't be signed until the inspection is finished.",
     "documentNotFound": "Document not found.",
     "identityCheckDisabled": "This store does not check identity documents. Turn it on in the reservation settings.",
-    "identityCheckNotConfirmed": "Only a confirmed reservation, before pickup, can be marked."
+    "identityCheckNotConfirmed": "Only a confirmed reservation, before pickup, can be marked.",
+    "unitHuExpired": "The roadworthiness test (HU) of an assigned unit has expired."
   },
   "welcome": {
     "hello": "Welcome to Louez, {name}",
@@ -13015,5 +13028,105 @@
       "deniedDetail": "Notifications are turned off. Allow them in your phone's settings to receive them.",
       "openSettings": "Open settings"
     }
+  },
+  "assets": {
+    "type": "Product type",
+    "types": {
+      "none": "Not chosen",
+      "trailer": "Trailer",
+      "vehicle": "Vehicle",
+      "machine": "Construction machine",
+      "tool": "Small tool",
+      "other": "Other"
+    },
+    "specs": {
+      "grossWeight": "Gross weight",
+      "emptyWeight": "Empty weight",
+      "payload": "Payload",
+      "loadArea": "Load area (L × W × H)",
+      "plug": "Plug",
+      "braked": "Braked",
+      "speed100": "100 km/h approval",
+      "licence": "Driving licence",
+      "seats": "Seats",
+      "transmission": "Transmission",
+      "fuel": "Fuel",
+      "minimumAge": "Minimum age",
+      "weight": "Weight",
+      "power": "Power",
+      "workingDepth": "Working depth",
+      "dimensions": "Dimensions (L × W × H)",
+      "transport": "Transport",
+      "included": "Included"
+    },
+    "licenceHint": "A hint for customers only, for example “B, depending on the towing vehicle”.",
+    "licenceNotice": "Driving licence: a hint without guarantee. Please check which licence you need for your combination.",
+    "sectionTitle": "Type and technical details",
+    "sectionDescription": "Customers only see the details you fill in.",
+    "specsTitle": "Technical details",
+    "yes": "Yes",
+    "storageLocation": "Shelf / place",
+    "storageLocationPlaceholder": "e.g. Shelf 3, hall B",
+    "record": {
+      "licensePlate": "License plate",
+      "vin": "Vehicle ID number (VIN)",
+      "serialNumber": "Serial number",
+      "huUntil": "Roadworthiness test (HU) until",
+      "inspectionUntil": "Inspection (UVV) until",
+      "meter_km": "Mileage (km)",
+      "meter_h": "Operating hours"
+    },
+    "huHint": "The last day it is valid. After that day the unit cannot be handed over.",
+    "checks": {
+      "hu": "Roadworthiness test (HU)",
+      "inspection": "Inspection (UVV)"
+    },
+    "checkExpired": "{check} expired on {date}",
+    "checkUntil": "{check} until {date}",
+    "expiredHu": {
+      "title": "Roadworthiness test expired",
+      "description": "This unit must not go on the road without a valid test. Assign another unit, or enter the new date first.",
+      "expiredOn": "Valid until {date}",
+      "reasonLabel": "Reason for handing it over anyway",
+      "reasonHint": "The reason is kept in the booking’s history.",
+      "confirm": "Hand over anyway"
+    },
+    "beforeEnd": {
+      "title": "A test runs out before the rental ends",
+      "line": "{check} valid until {date}"
+    },
+    "homeNotice": {
+      "title": "Inspections due: {count}",
+      "expired": "already expired: {count}",
+      "action": "View units"
+    },
+    "unitsTitle": "Units and labels",
+    "unitsDescription": "Find every unit by number, license plate or shelf, and print labels with a QR code.",
+    "search": "Search number, name, plate, shelf",
+    "showAll": "Show all",
+    "showDue": "Inspections due",
+    "noMatch": "No unit matches.",
+    "noUnits": "No units yet. Open a product and track its stock unit by unit: each unit then gets its own number.",
+    "selectAll": "Select all ({count})",
+    "printLabels": "Print labels ({count})",
+    "selectUnit": "Select {unit}",
+    "bookings": "Bookings",
+    "outNow": "Out now",
+    "next": "Next",
+    "toReturn": "Go to return",
+    "toPickup": "Go to pickup",
+    "noBookings": "This unit is not assigned to any current or coming booking.",
+    "recordTitle": "Unit record",
+    "label": "Label",
+    "edit": "Edit",
+    "labelsTitle": "Labels",
+    "labelsHint": "In the print window, choose 100 % and no margins. Set the product type first: it decides the letters of the number.",
+    "formats": {
+      "a4": "A4 sheet, 24 labels (70 × 37 mm)",
+      "roll": "Roll, 62 × 29 mm"
+    },
+    "publicTitle": "Rental equipment",
+    "publicText": "This code belongs to a rental company’s equipment. If you found the item, please contact the company you rented it from.",
+    "publicLogin": "Team sign-in"
   }
 }

@@ -111,6 +111,7 @@ const TITLES: Record<NeedsALookItem["type"], string> = {
   invitation_not_sent: "invitationNotSent.title",
   operation_unknown: "operationUnknown.title",
   partner_payout_due: "partnerPayoutDue.title",
+  unit_check_due: "unitCheckDue.title",
 };
 
 /** Said when a sentence would miss one of its values: nothing wrong, nothing blank. */
@@ -346,6 +347,32 @@ function describeItem(item: NeedsALookItem, format: DisplayFormat): NeedsALookDi
         action: toCustomer
           ? viewBooking(reservationId)
           : { label: "actions.notificationSettings", href: "/dashboard/settings/notifications" },
+      };
+    }
+    case "unit_check_due": {
+      const unitId = text(d.unitId);
+      const unit = text(d.unit) ?? "";
+      const check = d.check === "hu" ? "Hu" : "Inspection";
+      const validUntil = text(d.validUntil);
+      return {
+        ...base,
+        title: {
+          key: d.expired === true ? `unitCheckDue.expired${check}` : `unitCheckDue.due${check}`,
+        },
+        line: [unit, text(d.productName)].filter((part): part is string => Boolean(part)),
+        sentences: [
+          {
+            key: d.expired === true ? "unitCheckDue.summaryExpired" : "unitCheckDue.summaryDue",
+            // A day on the store's calendar: noon keeps it the same day in its time zone.
+            values: { unit, day: validUntil ? dayOf(`${validUntil}T12:00:00Z`) : "" },
+          },
+        ],
+        action: unitId
+          ? {
+              label: "actions.openUnit",
+              href: `/dashboard/products/units/${encodeURIComponent(unitId)}`,
+            }
+          : null,
       };
     }
     case "partner_payout_due": {

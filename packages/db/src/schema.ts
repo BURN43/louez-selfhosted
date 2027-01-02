@@ -30,6 +30,7 @@ import type {
   AdvisorValidatedCart,
   AiAdvisorSettings,
   AiPhoneSettings,
+  AssetType,
   BookingAttributeAxis,
   CustomerNotificationSettings,
   EmailSettings,
@@ -43,6 +44,7 @@ import type {
   PricingBreakdown,
   ProductImageHistory,
   ProductSnapshot,
+  ProductSpecs,
   ProductTaxSettings,
   PromoCodeSnapshot,
   ReservationBillingSnapshot,
@@ -1734,6 +1736,11 @@ export const products = mysqlTable(
 
     // Video URL (YouTube)
     videoUrl: text("video_url"),
+
+    // What the product is (trailer, machine...) and the technical details its
+    // page shows. Null: not chosen. @louez/utils assets.ts holds the fields.
+    assetType: varchar("asset_type", { length: 20 }).$type<AssetType>(),
+    specs: json("specs").$type<ProductSpecs>(),
 
     // Tax settings (product-specific)
     taxSettings: json("tax_settings").$type<ProductTaxSettings>(),
@@ -3971,12 +3978,34 @@ export const productUnits = mysqlTable(
     purchasePrice: decimal("purchase_price", { precision: 10, scale: 2 }),
     purchasedAt: timestamp("purchased_at", { mode: "date" }),
 
+    // The store's own number for the unit (ANH-0007), given by createUnits and
+    // unique in the store. The product's store is repeated here to hold it.
+    storeId: varchar("store_id", { length: 21 }),
+    assetNumber: varchar("asset_number", { length: 20 }),
+
+    // The unit's papers, never shown to customers. Both dates are the last
+    // valid day on the store's calendar.
+    licensePlate: varchar("license_plate", { length: 20 }),
+    vin: varchar("vin", { length: 30 }),
+    serialNumber: varchar("serial_number", { length: 100 }),
+    huUntil: date("hu_until", { mode: "string" }),
+    inspectionUntil: date("inspection_until", { mode: "string" }),
+    // Kilometres of a vehicle, operating hours of a machine
+    meterReading: decimal("meter_reading", { precision: 10, scale: 1 }),
+
+    // Shelf or bay, as the store calls it
+    storageLocation: varchar("storage_location", { length: 100 }),
+
     // Metadata
     createdAt: timestamp("created_at", { mode: "date" }).defaultNow().notNull(),
     updatedAt: timestamp("updated_at", { mode: "date" }).defaultNow().notNull(),
   },
   (table) => ({
     productIdx: index("product_units_product_idx").on(table.productId),
+    uniqueAssetNumberPerStore: unique("product_units_store_asset_number_unique").on(
+      table.storeId,
+      table.assetNumber,
+    ),
     // Enforce unique identifier per product (same identifier can exist on different products)
     uniqueIdentifierPerProduct: unique("product_units_unique_identifier").on(
       table.productId,
@@ -3991,6 +4020,39 @@ export const productUnits = mysqlTable(
       table.productId,
       table.lifecycleStatus,
       table.combinationKey,
+    ),
+  }),
+);
+
+/** The next running number of each store's units: a deleted unit's number is never given again. */
+export const unitNumberSequences = mysqlTable("unit_number_sequences", {
+  storeId: varchar("store_id", { length: 21 }).primaryKey(),
+  nextNumber: int("next_number").notNull(),
+});
+
+/**
+ * The reminders sent to a store before a unit's roadworthiness test (HU) or
+ * safety inspection runs out: one per date and stage, claimed before it is
+ * sent so that two cron runs never send it twice.
+ */
+export const unitCheckReminders = mysqlTable(
+  "unit_check_reminders",
+  {
+    id: id(),
+    productUnitId: varchar("product_unit_id", { length: 21 })
+      .notNull()
+      .references(() => productUnits.id, { onDelete: "cascade" }),
+    kind: varchar("kind", { length: 20 }).$type<"hu" | "inspection">().notNull(),
+    until: date("until", { mode: "string" }).notNull(),
+    stage: varchar("stage", { length: 20 }).$type<"due_30" | "due_7" | "expired">().notNull(),
+    createdAt: timestamp("created_at", { mode: "date" }).defaultNow().notNull(),
+  },
+  (table) => ({
+    occurrenceUnique: unique("unit_check_reminders_occurrence_unique").on(
+      table.productUnitId,
+      table.kind,
+      table.until,
+      table.stage,
     ),
   }),
 );

@@ -3796,7 +3796,8 @@
             "email_not_configured": "Der E-Mail-Versand ist nicht eingerichtet"
           }
         },
-        "signedPdfNotKept": "V{version} unterschrieben · PDF nicht aufbewahrt"
+        "signedPdfNotKept": "V{version} unterschrieben · PDF nicht aufbewahrt",
+        "expiredHu": "Trotz abgelaufener HU übergeben: {reason}"
       },
       "archive": {
         "open": "Archivierte Buchungen",
@@ -8677,7 +8678,8 @@
       "visibilityAi": "Von KI gefunden werden",
       "analyticsAi": "KI-Besuche",
       "visibilityPartners": "Partner",
-      "menu": "Menü"
+      "menu": "Menü",
+      "productsUnits": "Geräte und Etiketten"
     },
     "notificationsCenter": {
       "title": "Benachrichtigungen",
@@ -8989,7 +8991,8 @@
         "invoicingSettings": "Rechnungseinstellungen",
         "notificationSettings": "Benachrichtigungseinstellungen",
         "openTeam": "Team öffnen",
-        "openPartner": "Partner öffnen"
+        "openPartner": "Partner öffnen",
+        "openUnit": "Gerät öffnen"
       },
       "facts": {
         "stripeCharge": "Stripe-Zahlung",
@@ -9080,6 +9083,15 @@
       "partnerPayoutDue": {
         "title": "Provision zu zahlen",
         "summary": "Sie schulden {partner} {amount} für die Mieten, die im {month} endeten. Zahlen Sie den Betrag und markieren Sie den Monat dann als bezahlt."
+      },
+      "unitCheckDue": {
+        "title": "Prüfung fällig",
+        "expiredHu": "TÜV/HU abgelaufen",
+        "expiredInspection": "Prüfung (UVV) abgelaufen",
+        "dueHu": "TÜV/HU läuft bald ab",
+        "dueInspection": "Prüfung (UVV) läuft bald ab",
+        "summaryExpired": "{unit}: gültig bis {day}. Bitte prüfen lassen und das neue Datum beim Gerät eintragen.",
+        "summaryDue": "{unit}: gültig bis {day}. Bitte Termin machen und danach das neue Datum beim Gerät eintragen."
       }
     },
     "visibility": {
@@ -12142,7 +12154,8 @@
     "inspectionNotSignable": "Dieses Protokoll kann erst nach Abschluss der Prüfung unterschrieben werden.",
     "documentNotFound": "Dokument nicht gefunden.",
     "identityCheckDisabled": "Die Ausweisprüfung ist ausgeschaltet. Sie lässt sich in den Buchungseinstellungen einschalten.",
-    "identityCheckNotConfirmed": "Das geht nur bei einer bestätigten Buchung vor der Übergabe."
+    "identityCheckNotConfirmed": "Das geht nur bei einer bestätigten Buchung vor der Übergabe.",
+    "unitHuExpired": "Die HU eines zugewiesenen Geräts ist abgelaufen."
   },
   "welcome": {
     "hello": "Willkommen bei Louez, {name}",
@@ -13015,5 +13028,105 @@
       "deniedDetail": "Benachrichtigungen sind deaktiviert. Erlauben Sie sie in den Einstellungen Ihres Telefons, um sie zu erhalten.",
       "openSettings": "Einstellungen öffnen"
     }
+  },
+  "assets": {
+    "type": "Produktart",
+    "types": {
+      "none": "Nicht gewählt",
+      "trailer": "Anhänger",
+      "vehicle": "Fahrzeug",
+      "machine": "Baumaschine",
+      "tool": "Kleingerät",
+      "other": "Sonstiges"
+    },
+    "specs": {
+      "grossWeight": "Zulässiges Gesamtgewicht",
+      "emptyWeight": "Leergewicht",
+      "payload": "Zuladung",
+      "loadArea": "Ladefläche (L × B × H)",
+      "plug": "Stecker",
+      "braked": "Gebremst",
+      "speed100": "100-km/h-Zulassung",
+      "licence": "Führerschein",
+      "seats": "Sitzplätze",
+      "transmission": "Getriebe",
+      "fuel": "Kraftstoff",
+      "minimumAge": "Mindestalter",
+      "weight": "Gewicht",
+      "power": "Leistung",
+      "workingDepth": "Arbeitstiefe",
+      "dimensions": "Maße (L × B × H)",
+      "transport": "Transport",
+      "included": "Im Lieferumfang"
+    },
+    "licenceHint": "Nur ein Hinweis für Kunden, zum Beispiel „B, je nach Zugfahrzeug“.",
+    "licenceNotice": "Führerschein: Hinweis ohne Gewähr. Bitte prüfen Sie, welche Klasse Sie für Ihr Gespann brauchen.",
+    "sectionTitle": "Produktart und technische Angaben",
+    "sectionDescription": "Kunden sehen nur die Angaben, die Sie ausfüllen.",
+    "specsTitle": "Technische Angaben",
+    "yes": "Ja",
+    "storageLocation": "Regal/Platz",
+    "storageLocationPlaceholder": "z. B. Regal 3, Halle B",
+    "record": {
+      "licensePlate": "Kennzeichen",
+      "vin": "Fahrgestellnummer (FIN)",
+      "serialNumber": "Seriennummer",
+      "huUntil": "TÜV/HU bis",
+      "inspectionUntil": "Prüfung (UVV) bis",
+      "meter_km": "Kilometerstand",
+      "meter_h": "Betriebsstunden"
+    },
+    "huHint": "Letzter gültiger Tag. Danach ist die Übergabe gesperrt.",
+    "checks": {
+      "hu": "TÜV/HU",
+      "inspection": "Prüfung (UVV)"
+    },
+    "checkExpired": "{check} abgelaufen am {date}",
+    "checkUntil": "{check} bis {date}",
+    "expiredHu": {
+      "title": "TÜV/HU abgelaufen",
+      "description": "Ohne gültige HU darf dieses Gerät nicht auf die Straße. Weisen Sie ein anderes Gerät zu oder tragen Sie zuerst das neue Datum ein.",
+      "expiredOn": "Gültig bis {date}",
+      "reasonLabel": "Grund, warum es trotzdem übergeben wird",
+      "reasonHint": "Der Grund bleibt im Verlauf der Buchung stehen.",
+      "confirm": "Trotzdem übergeben"
+    },
+    "beforeEnd": {
+      "title": "Eine Prüfung läuft vor Mietende ab",
+      "line": "{check} gültig bis {date}"
+    },
+    "homeNotice": {
+      "title": "Fällige Prüfungen: {count}",
+      "expired": "davon abgelaufen: {count}",
+      "action": "Geräte ansehen"
+    },
+    "unitsTitle": "Geräte und Etiketten",
+    "unitsDescription": "Jedes Gerät nach Nummer, Kennzeichen oder Regal finden und Etiketten mit QR-Code drucken.",
+    "search": "Nummer, Name, Kennzeichen, Regal suchen",
+    "showAll": "Alle anzeigen",
+    "showDue": "Fällige Prüfungen",
+    "noMatch": "Kein Gerät gefunden.",
+    "noUnits": "Noch keine Geräte. Öffnen Sie ein Produkt und erfassen Sie den Bestand einzeln: Dann bekommt jedes Gerät eine eigene Nummer.",
+    "selectAll": "Alle auswählen ({count})",
+    "printLabels": "Etiketten drucken ({count})",
+    "selectUnit": "{unit} auswählen",
+    "bookings": "Buchungen",
+    "outNow": "Gerade vermietet",
+    "next": "Nächste",
+    "toReturn": "Zur Rückgabe",
+    "toPickup": "Zur Übergabe",
+    "noBookings": "Dieses Gerät ist keiner laufenden oder kommenden Buchung zugewiesen.",
+    "recordTitle": "Gerätedaten",
+    "label": "Etikett",
+    "edit": "Bearbeiten",
+    "labelsTitle": "Etiketten",
+    "labelsHint": "Im Druckfenster 100 % und keine Ränder wählen. Legen Sie zuerst die Produktart fest: Sie bestimmt die Buchstaben der Nummer.",
+    "formats": {
+      "a4": "A4-Bogen, 24 Etiketten (70 × 37 mm)",
+      "roll": "Rolle, 62 × 29 mm"
+    },
+    "publicTitle": "Mietgerät",
+    "publicText": "Dieser Code gehört zu einem Gerät einer Vermietung. Wenn Sie es gefunden haben, melden Sie sich bitte bei der Firma, bei der es gemietet wurde.",
+    "publicLogin": "Anmeldung für das Team"
   }
 }

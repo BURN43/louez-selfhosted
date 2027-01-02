@@ -21,6 +21,7 @@ import type { ProductFormHelpTopic } from "./product-form-help-panel";
 import { ProductFormPricingKindSwitch } from "./product-form-pricing-kind-switch";
 import { ProductFormSectionAccessories } from "./product-form-section-accessories";
 import { ProductFormSectionDelivery } from "./product-form-section-delivery";
+import { ProductFormSectionSpecs } from "./product-form-section-specs";
 import { ProductInfoFields, type ProductInfoFieldsProps } from "./product-info-fields";
 import { ProductMediaFields, type ProductMediaFieldsProps } from "./product-media-fields";
 import { ProductPromotionField } from "./product-promotion-field";
@@ -90,7 +91,7 @@ const Block = ({
  * simulator, then the VAT; how many, and how the stock is followed. The words
  * that explained each field live in the help column, for the part being
  * filled (product-form-help-panel.tsx). What fewer products need is folded:
- * the promotion, the accessories, the delivery mode.
+ * the type and its technical details, the promotion, the accessories, the delivery mode.
  */
 export function ProductFormCreateCard(props: ProductFormCreateCardProps) {
   const {
@@ -113,6 +114,7 @@ export function ProductFormCreateCard(props: ProductFormCreateCardProps) {
     onHelpTopicChange,
   } = props;
   const t = useTranslations("dashboard.products.form");
+  const tAssets = useTranslations("assets");
   const draft = usePricingDraft(form, watchedValues, onRateTiersEdit);
   const pricingKind = watchedValues.pricingKind ?? "duration";
   // On a flat rate, what « À la durée » would change: said in words under the
@@ -316,6 +318,11 @@ export function ProductFormCreateCard(props: ProductFormCreateCardProps) {
 
       {/* What fewer products need, folded. */}
       <div className="flex flex-col gap-s">
+        {folded(
+          "specs",
+          tAssets("sectionTitle"),
+          <ProductFormSectionSpecs form={form} disabled={isSaving} bare />,
+        )}
         {folded(
           "promotion",
           t("create.promotionTitle"),

@@ -68,6 +68,8 @@ export const getDemoProductPage = (
         ? [...(source.images ?? []), "/demo/velo/city-front.webp"]
         : (source.images ?? []),
     videoUrl: null,
+    assetType: null,
+    specs: null,
     price: source.price,
     deposit: source.deposit ?? "0",
     pricingKind: "duration",

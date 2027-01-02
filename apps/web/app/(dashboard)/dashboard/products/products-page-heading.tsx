@@ -3,7 +3,7 @@
 import type { MouseEventHandler } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { Lock, Plus } from "lucide-react";
+import { Lock, Plus, QrCode } from "lucide-react";
 import { Button } from "@louez/ui";
 import {
   PageHeader,
@@ -26,6 +26,7 @@ export const ProductsPageHeading = ({
   onAddProduct?: MouseEventHandler<HTMLAnchorElement>;
 }) => {
   const t = useTranslations("dashboard.products");
+  const tAssets = useTranslations("assets");
   return (
     // The title and its action stay on one row, the add button shrinking to
     // an icon on a phone, as before the PageHeader.
@@ -35,6 +36,15 @@ export const ProductsPageHeading = ({
         <PageHeaderDescription className="sm:text-body-l">{t("description")}</PageHeaderDescription>
       </PageHeaderContent>
       <PageHeaderActions className="flex-nowrap">
+        <Button
+          variant="outline"
+          className="max-sm:size-11 max-sm:p-zero"
+          aria-label={tAssets("unitsTitle")}
+          render={<Link href="/dashboard/products/units" />}
+        >
+          <QrCode className="size-4" />
+          <span className="max-sm:hidden">{tAssets("unitsTitle")}</span>
+        </Button>
         {isAtLimit ? (
           <>
             <Button

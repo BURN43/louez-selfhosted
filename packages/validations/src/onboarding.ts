@@ -52,6 +52,7 @@ export const RESERVED_SLUGS = [
   "partner",
   "sign",
   "styles",
+  "u",
 
   // Brand protection
   "louez",

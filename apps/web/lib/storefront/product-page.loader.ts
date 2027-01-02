@@ -17,12 +17,14 @@ import {
   products,
 } from "@louez/db";
 import type {
+  AssetType,
   BookingAttributeAxis,
   BusinessHours,
   CombinationAvailability,
   PricingKind,
   PricingMode,
   ProductDeliveryMode,
+  ProductSpecs,
   StockKind,
   StoreHomeSections,
   StoreSettings,
@@ -103,6 +105,9 @@ export interface ProductPageProduct {
   description: string | null;
   images: string[];
   videoUrl: string | null;
+  assetType: AssetType | null;
+  /** The filled technical details, by key. */
+  specs: ProductSpecs | null;
   price: string;
   promotion?: ProductPromotion | null;
   deposit: string | null;
@@ -470,6 +475,8 @@ export const loadProductPage = cache(
         description: product.description,
         images: product.images ?? [],
         videoUrl: product.videoUrl ?? null,
+        assetType: product.assetType,
+        specs: product.specs ?? null,
         price: product.price,
         promotion: product.promotion,
         deposit: product.deposit,

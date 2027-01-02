@@ -3750,7 +3750,8 @@
             "email_not_configured": "E-mail verzenden is niet ingesteld"
           }
         },
-        "signedPdfNotKept": "V{version} ondertekend · pdf niet bewaard"
+        "signedPdfNotKept": "V{version} ondertekend · pdf niet bewaard",
+        "expiredHu": "Meegegeven met verlopen voertuigkeuring: {reason}"
       },
       "archive": {
         "open": "Gearchiveerde reserveringen",
@@ -8677,7 +8678,8 @@
       "visibilityAi": "Gevonden worden door AI",
       "analyticsAi": "AI-bezoeken",
       "visibilityPartners": "Partners",
-      "menu": "Menu"
+      "menu": "Menu",
+      "productsUnits": "Exemplaren en etiketten"
     },
     "notificationsCenter": {
       "title": "Meldingen",
@@ -8989,7 +8991,8 @@
         "invoicingSettings": "Factuurinstellingen",
         "notificationSettings": "Meldingsinstellingen",
         "openTeam": "Team openen",
-        "openPartner": "Partner openen"
+        "openPartner": "Partner openen",
+        "openUnit": "Exemplaar openen"
       },
       "facts": {
         "stripeCharge": "Stripe-betaling",
@@ -9080,6 +9083,15 @@
       "partnerPayoutDue": {
         "title": "Commissie te betalen",
         "summary": "Je bent {partner} {amount} verschuldigd voor de huur die in {month} is afgelopen. Betaal hem en markeer de maand daarna als betaald."
+      },
+      "unitCheckDue": {
+        "title": "Keuring nodig",
+        "expiredHu": "Voertuigkeuring verlopen",
+        "expiredInspection": "Keuring (UVV) verlopen",
+        "dueHu": "Voertuigkeuring verloopt binnenkort",
+        "dueInspection": "Keuring (UVV) verloopt binnenkort",
+        "summaryExpired": "{unit}: geldig tot {day}. Laat het keuren en vul de nieuwe datum in bij het exemplaar.",
+        "summaryDue": "{unit}: geldig tot {day}. Maak een afspraak en vul daarna de nieuwe datum in bij het exemplaar."
       }
     },
     "visibility": {
@@ -12142,7 +12154,8 @@
     "inspectionNotSignable": "Dit rapport kan pas worden ondertekend als de inspectie is afgerond.",
     "documentNotFound": "Document niet gevonden.",
     "identityCheckDisabled": "Deze winkel controleert geen identiteitsbewijzen. Zet het aan in de reserveringsinstellingen.",
-    "identityCheckNotConfirmed": "Dit kan alleen bij een bevestigde reservering, vóór de overdracht."
+    "identityCheckNotConfirmed": "Dit kan alleen bij een bevestigde reservering, vóór de overdracht.",
+    "unitHuExpired": "De voertuigkeuring (HU) van een toegewezen exemplaar is verlopen."
   },
   "welcome": {
     "hello": "Welkom bij Louez, {name}",
@@ -13015,5 +13028,105 @@
       "deniedDetail": "Meldingen zijn uitgeschakeld. Sta ze toe in de instellingen van uw telefoon om ze te ontvangen.",
       "openSettings": "Instellingen openen"
     }
+  },
+  "assets": {
+    "type": "Productsoort",
+    "types": {
+      "none": "Niet gekozen",
+      "trailer": "Aanhanger",
+      "vehicle": "Voertuig",
+      "machine": "Bouwmachine",
+      "tool": "Klein gereedschap",
+      "other": "Overig"
+    },
+    "specs": {
+      "grossWeight": "Maximaal totaalgewicht",
+      "emptyWeight": "Leeggewicht",
+      "payload": "Laadvermogen",
+      "loadArea": "Laadvlak (L × B × H)",
+      "plug": "Stekker",
+      "braked": "Geremd",
+      "speed100": "100 km/u-goedkeuring",
+      "licence": "Rijbewijs",
+      "seats": "Zitplaatsen",
+      "transmission": "Versnellingsbak",
+      "fuel": "Brandstof",
+      "minimumAge": "Minimumleeftijd",
+      "weight": "Gewicht",
+      "power": "Vermogen",
+      "workingDepth": "Werkdiepte",
+      "dimensions": "Afmetingen (L × B × H)",
+      "transport": "Vervoer",
+      "included": "Inbegrepen"
+    },
+    "licenceHint": "Alleen een aanwijzing voor klanten, bijvoorbeeld ‘B, afhankelijk van het trekkende voertuig’.",
+    "licenceNotice": "Rijbewijs: aanwijzing zonder garantie. Controleer welk rijbewijs u voor uw combinatie nodig hebt.",
+    "sectionTitle": "Soort en technische gegevens",
+    "sectionDescription": "Klanten zien alleen de gegevens die u invult.",
+    "specsTitle": "Technische gegevens",
+    "yes": "Ja",
+    "storageLocation": "Stelling / plaats",
+    "storageLocationPlaceholder": "bijv. Stelling 3, hal B",
+    "record": {
+      "licensePlate": "Kenteken",
+      "vin": "Chassisnummer (VIN)",
+      "serialNumber": "Serienummer",
+      "huUntil": "Voertuigkeuring (HU) tot",
+      "inspectionUntil": "Keuring (UVV) tot",
+      "meter_km": "Kilometerstand",
+      "meter_h": "Draaiuren"
+    },
+    "huHint": "Laatste geldige dag. Daarna is de overdracht geblokkeerd.",
+    "checks": {
+      "hu": "Voertuigkeuring (HU)",
+      "inspection": "Keuring (UVV)"
+    },
+    "checkExpired": "{check} verlopen op {date}",
+    "checkUntil": "{check} tot {date}",
+    "expiredHu": {
+      "title": "Voertuigkeuring verlopen",
+      "description": "Zonder geldige keuring mag dit exemplaar de weg niet op. Wijs een ander exemplaar toe of vul eerst de nieuwe datum in.",
+      "expiredOn": "Geldig tot {date}",
+      "reasonLabel": "Reden om het toch mee te geven",
+      "reasonHint": "De reden blijft in de geschiedenis van de boeking staan.",
+      "confirm": "Toch meegeven"
+    },
+    "beforeEnd": {
+      "title": "Een keuring verloopt vóór het einde van de huur",
+      "line": "{check} geldig tot {date}"
+    },
+    "homeNotice": {
+      "title": "Keuringen nodig: {count}",
+      "expired": "al verlopen: {count}",
+      "action": "Exemplaren bekijken"
+    },
+    "unitsTitle": "Exemplaren en etiketten",
+    "unitsDescription": "Vind elk exemplaar op nummer, kenteken of stelling en print etiketten met QR-code.",
+    "search": "Zoek nummer, naam, kenteken, stelling",
+    "showAll": "Alles tonen",
+    "showDue": "Keuringen nodig",
+    "noMatch": "Geen exemplaar gevonden.",
+    "noUnits": "Nog geen exemplaren. Open een product en houd de voorraad per stuk bij: elk exemplaar krijgt dan een eigen nummer.",
+    "selectAll": "Alles selecteren ({count})",
+    "printLabels": "Etiketten printen ({count})",
+    "selectUnit": "{unit} selecteren",
+    "bookings": "Boekingen",
+    "outNow": "Nu verhuurd",
+    "next": "Volgende",
+    "toReturn": "Naar de retour",
+    "toPickup": "Naar de overdracht",
+    "noBookings": "Dit exemplaar is aan geen lopende of komende boeking toegewezen.",
+    "recordTitle": "Gegevens van het exemplaar",
+    "label": "Etiket",
+    "edit": "Bewerken",
+    "labelsTitle": "Etiketten",
+    "labelsHint": "Kies in het printvenster 100 % en geen marges. Stel eerst de productsoort in: die bepaalt de letters van het nummer.",
+    "formats": {
+      "a4": "A4-vel, 24 etiketten (70 × 37 mm)",
+      "roll": "Rol, 62 × 29 mm"
+    },
+    "publicTitle": "Verhuurmateriaal",
+    "publicText": "Deze code hoort bij materiaal van een verhuurbedrijf. Hebt u het gevonden, neem dan contact op met het bedrijf waar het gehuurd is.",
+    "publicLogin": "Inloggen voor het team"
   }
 }

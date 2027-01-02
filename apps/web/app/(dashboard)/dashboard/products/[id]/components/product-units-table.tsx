@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Info } from "lucide-react";
+import { Info, QrCode } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import {
@@ -26,13 +27,14 @@ import {
 import type { UnitAttributes } from "@louez/types";
 
 import { HomeEmptyState } from "@/components/dashboard/home/home-empty-state";
+import { UnitCheckBadges } from "@/components/dashboard/unit-check-badges";
 import { useStoreTimezone } from "@/contexts/store-context";
 import { formatWrittenDate } from "@/lib/utils/store-date";
 import { useFormatLocale } from "@/hooks/use-format-locale";
 import { invalidateProductInventory } from "@/lib/orpc/invalidation";
 import { orpc } from "@/lib/orpc/react";
 
-import { cn } from "@louez/utils";
+import { cn, toStoreDate } from "@louez/utils";
 
 import type { ProductInventoryUnit } from "../queries";
 import { DowntimeDialog } from "./inventory/downtime-dialog";
@@ -46,6 +48,7 @@ import { UnitRowActions } from "./inventory/unit-row-actions";
 import { formatUnitAttributes, getApiErrorMessage } from "./inventory/util.inventory-format";
 
 interface ProductUnitsTableProps {
+  productId: string;
   units: ProductInventoryUnit[];
   readOnly?: boolean;
   /** The product's variants, to show each unit's values by their name. */
@@ -67,6 +70,7 @@ function isUnitAttributes(value: unknown): value is UnitAttributes {
 }
 
 export const ProductUnitsTable = ({
+  productId,
   units,
   readOnly = false,
   variantAxes = [],
@@ -77,6 +81,7 @@ export const ProductUnitsTable = ({
   const tUnits = useTranslations("dashboard.products.form.unitTracking");
   const tInventory = useTranslations("dashboard.inventory");
   const tErrors = useTranslations("errors");
+  const tAssets = useTranslations("assets");
   const router = useRouter();
   const queryClient = useQueryClient();
   const closeDowntimeMutation = useMutation(
@@ -165,6 +170,7 @@ export const ProductUnitsTable = ({
       Boolean(formatUnitAttributes(isUnitAttributes(unit.attributes) ? unit.attributes : null)),
     );
   const now = new Date();
+  const today = toStoreDate(now, timezone);
   // A downtime is « current » once it has started; one still to come is the
   // next: the unit is available until then.
   const hasStarted = (unit: ProductInventoryUnit) =>
@@ -172,7 +178,13 @@ export const ProductUnitsTable = ({
 
   const renderIdentifier = (unit: ProductInventoryUnit) => (
     <div className="flex items-center gap-m">
-      <span>{unit.identifier}</span>
+      <Link
+        href={`/dashboard/products/units/${unit.id}`}
+        className="inline-flex min-h-11 flex-col justify-center hover:underline sm:min-h-0"
+      >
+        {unit.assetNumber}
+        <span className="text-muted-foreground text-body-s font-regular">{unit.identifier}</span>
+      </Link>
       {pendingUnitId === unit.id ? <Spinner className="text-muted-foreground h-3.5 w-3.5" /> : null}
     </div>
   );
@@ -252,6 +264,12 @@ export const ProductUnitsTable = ({
         {downtime?.note ? (
           <DowntimeNote note={downtime.note} label={tInventory("downtimeDialog.note")} />
         ) : null}
+        <UnitCheckBadges unit={unit} today={today} />
+        {unit.storageLocation ? (
+          <span>
+            {tAssets("storageLocation")}: {unit.storageLocation}
+          </span>
+        ) : null}
       </span>
     );
   };
@@ -303,6 +321,16 @@ export const ProductUnitsTable = ({
 
   return (
     <>
+      <div className="mb-m flex justify-end">
+        <Button
+          variant="outline"
+          className="max-sm:h-11"
+          render={<Link href={`/dashboard/products/units?product=${productId}`} />}
+        >
+          <QrCode className="size-4" />
+          {tAssets("labelsTitle")}
+        </Button>
+      </div>
       {/* Phone: one unit per line — its identifier (and its notes), under it
           its variants and status, its menu on the right. */}
       <ul className="divide-y corner-s edge-s sm:hidden">

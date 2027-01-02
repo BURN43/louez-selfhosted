@@ -33,6 +33,7 @@ import type { BookingAttributeAxis, UnitAttributes } from "@louez/types";
 import {
   buildCombinationKey,
   canonicalizeAttributes,
+  cleanSpecs,
   DEFAULT_COMBINATION_KEY,
   getSortedAxes,
   isPooledCombinationKey,
@@ -89,7 +90,13 @@ import {
   shouldValidateTrackedUnitCapacity,
 } from "./product-unit-capacity";
 import { syncProductCombinationKeys } from "./variant-axes";
-import { createUnits, deleteUnits, updateUnits, type UpdateUnitMutation } from "./unit-mutations";
+import {
+  createUnits,
+  deleteUnits,
+  relabelUnitNumbers,
+  updateUnits,
+  type UpdateUnitMutation,
+} from "./unit-mutations";
 import { raiseConfirmation, type ConfirmationRefusal } from "../platform/confirmation";
 
 /**
@@ -551,6 +558,7 @@ function toUnit(unit: LoadedProduct["units"][number]): Product["units"][number] 
   return {
     id: unit.id,
     identifier: unit.identifier,
+    assetNumber: unit.assetNumber,
     attributes: (unit.attributes as Record<string, string> | null) ?? {},
     lifecycleStatus: unit.lifecycleStatus,
   };
@@ -593,6 +601,8 @@ async function toProduct(product: LoadedProduct, currency: string): Promise<Prod
     images: product.images ?? [],
     imageVersions: productImageVersions(product.images ?? [], product.imageHistory ?? []),
     videoUrl: product.videoUrl,
+    assetType: product.assetType,
+    specs: product.specs ?? null,
     taxSettings: product.taxSettings ?? null,
     promotion: product.promotion ?? null,
     position: product.displayOrder ?? 0,
@@ -889,6 +899,8 @@ export async function createProduct(actor: ProductActor, input: CreateProductInp
       images: data.images || [],
       imageHistory: data.imageHistory || [],
       videoUrl: data.videoUrl || null,
+      assetType: data.assetType ?? null,
+      specs: cleanSpecs(data.assetType, data.specs),
       taxSettings: data.taxSettings || null,
       promotion: data.promotion,
       enforceStrictTiers: pricing.enforceStrictTiers,
@@ -1032,6 +1044,8 @@ function storedAsInput(product: LoadedProduct): Record<string, unknown> {
     promotion: product.promotion ?? null,
     taxSettings: product.taxSettings ?? undefined,
     videoUrl: product.videoUrl ?? "",
+    assetType: product.assetType,
+    specs: product.specs ?? {},
     accessories: product.accessories.map((link) => ({
       accessoryId: link.accessoryId,
       required: link.required,
@@ -1390,6 +1404,8 @@ export async function updateProduct(
           images: data.images || [],
           imageHistory: data.imageHistory || [],
           videoUrl: data.videoUrl || null,
+          assetType: data.assetType ?? null,
+          specs: cleanSpecs(data.assetType, data.specs),
           taxSettings: data.taxSettings || null,
           promotion: data.promotion,
           enforceStrictTiers: pricing.enforceStrictTiers,
@@ -1434,6 +1450,9 @@ export async function updateProduct(
         });
       }
 
+      if ((data.assetType ?? null) !== product.assetType) {
+        await relabelUnitNumbers(tx, product.id, data.assetType ?? null);
+      }
       if (syncUnits && (trackUnits || product.trackUnits)) {
         await saveUnits(tx, {
           actor,
@@ -2040,6 +2059,8 @@ export async function duplicateProduct(
       status: "draft",
       images: product.images,
       videoUrl: product.videoUrl,
+      assetType: product.assetType,
+      specs: product.specs,
       taxSettings: product.taxSettings,
       enforceStrictTiers: product.pricingKind === "fixed" ? false : product.enforceStrictTiers,
       trackUnits: false,

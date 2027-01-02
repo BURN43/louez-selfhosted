@@ -154,6 +154,7 @@ const DASHBOARD_ROUTES = [
   "/register", // a redirect to /signup
   "/change-password", // a temporary password's mandatory change
   "/oauth", // the OAuth consent page of agent connections
+  "/u", // the address on a unit's label
   "/active-store", // the confirmation of a dashboard link naming another store
   "/dashboard",
   "/onboarding",

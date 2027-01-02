@@ -1,5 +1,7 @@
 import { Suspense } from "react";
 
+import { HomeUnitChecks } from "@/components/dashboard/home/home-unit-checks";
+
 import { auth } from "@/lib/auth";
 import { getCurrentStore, type StoreWithFullData, hasPermission } from "@/lib/store-context";
 import { getMarketplaceChannelState, getMarketplaceCohortStatus } from "@louez/api/services";
@@ -392,6 +394,7 @@ interface DashboardContentProps {
   >;
   /** The zone the store got from its country, as long as nobody has confirmed it. */
   timezoneToConfirm: { country: string; timezone: string } | null;
+  timezone: string | undefined;
 }
 
 async function DashboardContent({
@@ -416,6 +419,7 @@ async function DashboardContent({
   preparationEnabled,
   stripeMigration,
   timezoneToConfirm,
+  timezone,
 }: DashboardContentProps) {
   const [
     metrics,
@@ -538,6 +542,11 @@ async function DashboardContent({
         paymentsSetup={paymentsSetup}
         isFromReeent={isFromReeent}
         nextStep={<HomeNextStep choice={nextSteps} {...nextStepProps} />}
+        alert={
+          <Suspense fallback={null}>
+            <HomeUnitChecks store={{ id: storeId, timezone }} />
+          </Suspense>
+        }
         notices={
           <>
             {/* The offer of the store's own Stripe account streams in: Stripe never holds the home back. */}
@@ -632,6 +641,7 @@ export default async function DashboardHomePage() {
       multiLocationEnabled={Boolean(settings?.delivery?.multiLocationEnabled)}
       preparationEnabled={settings?.reservationPreparationEnabled === true}
       stripeMigration={store}
+      timezone={settings?.timezone}
       timezoneToConfirm={
         settings?.country && settings.timezone && !settings.timezoneConfirmed
           ? { country: settings.country, timezone: settings.timezone }

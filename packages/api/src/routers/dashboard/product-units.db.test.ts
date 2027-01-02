@@ -444,12 +444,15 @@ describe("product units procedures (database)", { skip: skipWithoutTestDatabase(
       { unitId: first, notes: " Blue ", purchasePrice: "450,5", purchasedAt: JUNE_1 },
       session(),
     );
-    assert.deepEqual(updated, {
-      unitId: first,
-      notes: "Blue",
-      purchasePrice: "450.50",
-      purchasedAt: JUNE_1,
-    });
+    assert.deepEqual(
+      {
+        unitId: updated.unitId,
+        notes: updated.notes,
+        purchasePrice: updated.purchasePrice,
+        purchasedAt: updated.purchasedAt,
+      },
+      { unitId: first, notes: "Blue", purchasePrice: "450.50", purchasedAt: JUNE_1 },
+    );
     const cleared = await run(
       "updateUnitDetails",
       { unitId: first, purchasePrice: null },
@@ -463,6 +466,100 @@ describe("product units procedures (database)", { skip: skipWithoutTestDatabase(
     await run("updateUnitDetails", { unitId: first, notes: "Blue" }, session());
     assert.equal((await eventTypes(first)).length, before);
     assert.deepEqual(events, []);
+  });
+
+  test("a unit's papers and its shelf are kept with it", async () => {
+    const { first } = await trackedProduct();
+    const papers = {
+      licensePlate: "AB-CD 123",
+      vin: "WVWZZZ1JZXW000001",
+      serialNumber: null,
+      huUntil: "2030-07-31",
+      inspectionUntil: null,
+      meterReading: "1250.5",
+      storageLocation: "Shelf 3",
+    };
+    const saved = await run(
+      "updateUnitDetails",
+      { unitId: first, ...papers, storageLocation: " Shelf 3 ", meterReading: "1250,5" },
+      session(),
+    );
+    assert.deepEqual({ ...saved, ...papers }, saved);
+    const before = (await eventTypes(first)).length;
+    await run("updateUnitDetails", { unitId: first, ...papers }, session());
+    assert.equal((await eventTypes(first)).length, before, "an unchanged save records nothing");
+    await rejects(
+      run("updateUnitDetails", { unitId: first, huUntil: "2030-02-30" }, session()),
+      "BAD_REQUEST",
+    );
+  });
+
+  // --- Asset numbers --------------------------------------------------------
+
+  const numbersOf = (product: { units: Array<{ assetNumber: string | null }> }) =>
+    product.units.map((unit) => unit.assetNumber ?? "").sort();
+  const digits = (number: string) => Number(number.split("-")[1]);
+
+  test("units created at the same time each get their own number, never one given before", async () => {
+    const { product } = await trackedProduct();
+    const last = digits(numbersOf(product)[1]);
+    const created = await Promise.all(
+      ["Trailer A", "Trailer B", "Trailer C", "Trailer D"].map((name) =>
+        run(
+          "create",
+          {
+            name,
+            price: "40",
+            assetType: "trailer",
+            trackUnits: true,
+            units: [{ identifier: "1" }, { identifier: "2" }],
+          },
+          session(),
+        ),
+      ),
+    );
+    const numbers = created.flatMap(numbersOf).sort();
+    assert.ok(
+      numbers.every((number) => /^ANH-\d{4}$/.test(number)),
+      numbers.join(),
+    );
+    assert.deepEqual(
+      numbers.map(digits),
+      Array.from({ length: 8 }, (_, index) => last + 1 + index),
+    );
+
+    // The last unit deleted, its number is not given to the next one.
+    await run("delete", { id: created[3].id }, session());
+    const next = await trackedProduct();
+    assert.equal(digits(numbersOf(next.product)[0]), last + 9);
+
+    // Another store counts on its own.
+    const theirs = await trackedProduct(OTHER_STORE);
+    assert.ok(digits(numbersOf(theirs.product)[0]) < last + 9);
+  });
+
+  test("a product's type changes the letters of its units' numbers, and keeps its own details", async () => {
+    const { product } = await trackedProduct();
+    const before = numbersOf(product);
+    assert.ok(before.every((number) => number.startsWith("GER-")));
+    const updated = await run(
+      "update",
+      {
+        id: product.id,
+        assetType: "trailer",
+        specs: { grossWeight: "750", plug: " 7-pin ", seats: "5", licence: "" },
+      },
+      session(),
+    );
+    assert.deepEqual(
+      numbersOf(updated),
+      before.map((number) => number.replace("GER", "ANH")),
+    );
+    assert.deepEqual(updated.specs, { grossWeight: "750", plug: "7-pin" });
+    await rejects(
+      run("update", { id: product.id, specs: { grossWeight: "heavy" } }, session()),
+      "PRODUCT_INVALID",
+    );
   });
 
   // --- Isolation and rights -------------------------------------------------

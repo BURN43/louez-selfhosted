@@ -26,6 +26,7 @@ import { isBillingEnabled } from "@/lib/billing/mode";
 import { isPlanOfferEmailTick, queuePlanOfferEmails } from "@/lib/billing/plan-offer-email";
 import { isBillingSyncEnabled } from "@/lib/billing-sync/config";
 import { processReminders } from "@/lib/reminders/automation";
+import { processUnitCheckReminders } from "@/lib/reminders/unit-checks";
 import { processReviewRequests } from "@/lib/review-booster/automation";
 import { runTestReservationsPurge } from "@/lib/test-reservations/lifecycle";
 import { purgeExpiredDemoStores } from "@/lib/demo/cleanup";
@@ -243,6 +244,16 @@ async function handleCron(request: Request) {
     // Automatic reminders: every minute
     tasks.push("reminders");
     results.reminders = await processReminders();
+
+    // Units whose test or inspection runs out: once an hour
+    if (minute === 20) {
+      const checks = await runIsolatedTasks(
+        [{ task: "unit-checks", key: "unitChecks", run: () => processUnitCheckReminders(now) }],
+        taskLogs,
+      );
+      tasks.push(...checks.tasks);
+      Object.assign(results, checks.results);
+    }
 
     // Calendar sync: every minute
     tasks.push("calendar-sync");

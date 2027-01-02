@@ -8,3 +8,4 @@ export * from "./reservation";
 export * from "./customer";
 
 export * from "./product-promotion";
+export * from "./asset";

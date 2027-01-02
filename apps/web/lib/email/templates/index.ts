@@ -48,6 +48,7 @@ export { PaymentRequestEmail } from "./payment-request";
 export { DepositAuthorizationRequestEmail } from "./deposit-authorization-request";
 export { QuoteSentEmail } from "./quote-sent";
 export { SupplierInvoiceReceivedEmail } from "./supplier-invoice-received";
+export { UnitCheckReminderEmail, type UnitCheckReminderLine } from "./unit-check-reminder";
 export {
   PartnerNotificationEmail,
   getPartnerNotificationSubject,

@@ -23,6 +23,7 @@ export const NEEDS_A_LOOK_TYPES = [
   "invitation_not_sent",
   "operation_unknown",
   "partner_payout_due",
+  "unit_check_due",
 ] as const satisfies readonly InboxItemType[];
 
 export type NeedsALookType = (typeof NEEDS_A_LOOK_TYPES)[number];
@@ -36,7 +37,7 @@ export const NEEDS_A_LOOK_GROUPS = {
   deposits: ["deposit_unconfirmed", "deposit_release_failed", "deposit_return_overdue"],
   invoicing: ["credit_note_not_issued", "einvoice_rejected"],
   messages: ["message_not_sent", "invitation_not_sent"],
-  other: ["partner_payout_due", "operation_unknown"],
+  other: ["unit_check_due", "partner_payout_due", "operation_unknown"],
 } as const satisfies Record<string, readonly NeedsALookType[]>;
 
 export type NeedsALookGroup = keyof typeof NEEDS_A_LOOK_GROUPS;

@@ -60,6 +60,8 @@ export interface StatusStockOverrides {
 /** Everything a status change may go past, with `catchUp` for a reservation that ended long ago. */
 export interface StatusOverrides extends StatusStockOverrides {
   catchUp?: boolean;
+  /** Why a unit leaves with its roadworthiness test run out. */
+  expiredHuReason?: string;
 }
 
 const FLAG_OF = {

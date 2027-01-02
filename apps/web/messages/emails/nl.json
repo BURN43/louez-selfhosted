@@ -465,5 +465,16 @@
     "firstPayout": "Stripe houdt de eerste uitbetaling van een nieuw account enige tijd aan, vaak 7 tot 14 dagen afhankelijk van uw land en activiteit; de datum staat in uw Stripe-dashboard.",
     "payoutsPending": "Stripe moet uw bankrekening nog valideren voor uw uitbetalingen.",
     "cta": "Mijn betalingsinstellingen bekijken"
+  },
+  "unitCheckReminder": {
+    "subject": "Keuringen verlopen binnenkort",
+    "title": "Keuringen verlopen binnenkort",
+    "body": "Deze exemplaren van {storeName} hebben een nieuwe keuring nodig.",
+    "hu": "Voertuigkeuring (HU)",
+    "inspection": "Veiligheidskeuring (UVV)",
+    "validUntil": "geldig tot en met {date}",
+    "expired": "verlopen, was geldig tot en met {date}",
+    "cta": "Exemplaren bekijken",
+    "footer": "Vul na de keuring de nieuwe datum in bij het exemplaar."
   }
 }

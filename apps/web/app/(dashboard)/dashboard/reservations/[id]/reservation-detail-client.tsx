@@ -3,7 +3,14 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useNow, useTranslations } from "next-intl";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { type ComponentProps, useContext, useEffect, useRef, useState } from "react";
+import {
+  type ComponentProps,
+  type ReactNode,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import {
   AlertCircle,
   ArrowDownLeft,
@@ -187,6 +194,8 @@ interface ReservationDateRequest {
 }
 
 interface ReservationDetailClientProps {
+  /** What the page warns about above the reservation, read on the server. */
+  notice?: ReactNode;
   reservationId: string;
   initialReservation: ReservationLike;
   storeSlug: string;
@@ -335,6 +344,7 @@ function ReservationDetailView({
   dateRequest = null,
   onBack,
   onPreviewEmail,
+  notice,
 }: ReservationDetailClientProps & { reservation: ReservationLike; loadError: React.ReactNode }) {
   const t = useTranslations("dashboard.reservations");
   const tCommon = useTranslations("common");
@@ -1476,6 +1486,8 @@ function ReservationDetailView({
             />
           </div>
         ) : null}
+
+        {notice}
 
         {phonePage ? (
           <ReservationPhoneView

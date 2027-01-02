@@ -3796,7 +3796,8 @@
             "email_not_configured": "이메일 발송이 설정되지 않았습니다"
           }
         },
-        "signedPdfNotKept": "V{version} 서명됨 · PDF 미보관"
+        "signedPdfNotKept": "V{version} 서명됨 · PDF 미보관",
+        "expiredHu": "차량 검사 만료 상태로 인도: {reason}"
       },
       "archive": {
         "open": "보관된 예약",
@@ -8677,7 +8678,8 @@
       "visibilityAi": "AI에 노출되기",
       "analyticsAi": "AI 방문",
       "visibilityPartners": "파트너",
-      "menu": "메뉴"
+      "menu": "메뉴",
+      "productsUnits": "장비 및 라벨"
     },
     "notificationsCenter": {
       "title": "알림",
@@ -8989,7 +8991,8 @@
         "invoicingSettings": "청구 설정",
         "notificationSettings": "알림 설정",
         "openTeam": "팀 열기",
-        "openPartner": "파트너 열기"
+        "openPartner": "파트너 열기",
+        "openUnit": "장비 열기"
       },
       "facts": {
         "stripeCharge": "Stripe 청구",
@@ -9080,6 +9083,15 @@
       "partnerPayoutDue": {
         "title": "지급할 수수료",
         "summary": "{partner}에 지급할 금액: {amount} ({month}에 끝난 대여분). 지급한 후 해당 월을 지급 완료로 표시하세요."
+      },
+      "unitCheckDue": {
+        "title": "점검 필요",
+        "expiredHu": "차량 검사 만료",
+        "expiredInspection": "점검 (UVV) 만료",
+        "dueHu": "차량 검사 곧 만료",
+        "dueInspection": "점검 (UVV) 곧 만료",
+        "summaryExpired": "{unit}: {day}까지 유효. 점검을 받고 장비에 새 날짜를 입력하세요.",
+        "summaryDue": "{unit}: {day}까지 유효. 점검을 예약한 뒤 장비에 새 날짜를 입력하세요."
       }
     },
     "visibility": {
@@ -12142,7 +12154,8 @@
     "inspectionNotSignable": "점검이 완료된 후에만 이 보고서에 서명할 수 있습니다.",
     "documentNotFound": "문서를 찾을 수 없습니다.",
     "identityCheckDisabled": "이 스토어는 신분증을 확인하지 않습니다. 예약 설정에서 켜세요.",
-    "identityCheckNotConfirmed": "인도 전 확정된 예약에서만 가능합니다."
+    "identityCheckNotConfirmed": "인도 전 확정된 예약에서만 가능합니다.",
+    "unitHuExpired": "배정된 장비의 차량 검사 (HU)가 만료되었습니다."
   },
   "welcome": {
     "hello": "Louez에 오신 것을 환영합니다, {name}님",
@@ -13015,5 +13028,105 @@
       "deniedDetail": "알림이 꺼져 있습니다. 알림을 받으려면 휴대폰 설정에서 허용해 주세요.",
       "openSettings": "설정 열기"
     }
+  },
+  "assets": {
+    "type": "제품 종류",
+    "types": {
+      "none": "선택 안 함",
+      "trailer": "트레일러",
+      "vehicle": "차량",
+      "machine": "건설 기계",
+      "tool": "소형 공구",
+      "other": "기타"
+    },
+    "specs": {
+      "grossWeight": "총중량",
+      "emptyWeight": "공차 중량",
+      "payload": "적재량",
+      "loadArea": "적재 공간 (길이 × 너비 × 높이)",
+      "plug": "플러그",
+      "braked": "브레이크 장착",
+      "speed100": "100 km/h 승인",
+      "licence": "운전면허",
+      "seats": "좌석",
+      "transmission": "변속기",
+      "fuel": "연료",
+      "minimumAge": "최소 연령",
+      "weight": "무게",
+      "power": "출력",
+      "workingDepth": "작업 깊이",
+      "dimensions": "크기 (길이 × 너비 × 높이)",
+      "transport": "운반",
+      "included": "포함 품목"
+    },
+    "licenceHint": "고객을 위한 참고 정보입니다. 예: “B, 견인차에 따라 다름”.",
+    "licenceNotice": "운전면허: 보증 없는 참고 정보입니다. 필요한 면허를 직접 확인하세요.",
+    "sectionTitle": "종류 및 기술 정보",
+    "sectionDescription": "입력한 정보만 고객에게 표시됩니다.",
+    "specsTitle": "기술 정보",
+    "yes": "예",
+    "storageLocation": "선반/위치",
+    "storageLocationPlaceholder": "예: 선반 3, B동",
+    "record": {
+      "licensePlate": "차량 번호판",
+      "vin": "차대 번호 (VIN)",
+      "serialNumber": "일련번호",
+      "huUntil": "차량 검사 (HU) 유효일",
+      "inspectionUntil": "점검 (UVV) 유효일",
+      "meter_km": "주행 거리 (km)",
+      "meter_h": "가동 시간"
+    },
+    "huHint": "마지막 유효일입니다. 이후에는 인도가 차단됩니다.",
+    "checks": {
+      "hu": "차량 검사 (HU)",
+      "inspection": "점검 (UVV)"
+    },
+    "checkExpired": "{check}: {date} 만료됨",
+    "checkUntil": "{check}: {date}까지",
+    "expiredHu": {
+      "title": "차량 검사 만료",
+      "description": "유효한 검사 없이는 도로를 주행할 수 없습니다. 다른 장비를 배정하거나 새 날짜를 먼저 입력하세요.",
+      "expiredOn": "{date}까지 유효",
+      "reasonLabel": "그래도 인도하는 이유",
+      "reasonHint": "이유는 예약 기록에 남습니다.",
+      "confirm": "그래도 인도"
+    },
+    "beforeEnd": {
+      "title": "대여 종료 전에 만료되는 점검이 있습니다",
+      "line": "{check}: {date}까지 유효"
+    },
+    "homeNotice": {
+      "title": "점검 필요: {count}",
+      "expired": "이미 만료: {count}",
+      "action": "장비 보기"
+    },
+    "unitsTitle": "장비 및 라벨",
+    "unitsDescription": "번호, 번호판 또는 선반으로 장비를 찾고 QR 코드 라벨을 인쇄하세요.",
+    "search": "번호, 이름, 번호판, 선반 검색",
+    "showAll": "모두 표시",
+    "showDue": "점검 필요",
+    "noMatch": "일치하는 장비가 없습니다.",
+    "noUnits": "아직 장비가 없습니다. 제품을 열고 재고를 하나씩 등록하면 각 장비에 번호가 부여됩니다.",
+    "selectAll": "모두 선택 ({count})",
+    "printLabels": "라벨 인쇄 ({count})",
+    "selectUnit": "{unit} 선택",
+    "bookings": "예약",
+    "outNow": "현재 대여 중",
+    "next": "다음",
+    "toReturn": "반납으로 이동",
+    "toPickup": "인도로 이동",
+    "noBookings": "이 장비는 현재 또는 예정된 예약에 배정되지 않았습니다.",
+    "recordTitle": "장비 정보",
+    "label": "라벨",
+    "edit": "수정",
+    "labelsTitle": "라벨",
+    "labelsHint": "인쇄 창에서 100 %와 여백 없음을 선택하세요. 먼저 제품 종류를 정하세요. 번호의 글자가 정해집니다.",
+    "formats": {
+      "a4": "A4 용지, 라벨 24개 (70 × 37 mm)",
+      "roll": "롤, 62 × 29 mm"
+    },
+    "publicTitle": "대여 장비",
+    "publicText": "이 코드는 대여 업체 장비의 것입니다. 발견하셨다면 장비를 대여한 업체에 연락해 주세요.",
+    "publicLogin": "직원 로그인"
   }
 }

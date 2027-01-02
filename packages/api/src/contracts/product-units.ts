@@ -180,15 +180,47 @@ const moneySchema = z
   .trim()
   .regex(/^\d+([.,]\d{1,2})?$/, "An amount is a decimal string with at most 2 decimals.");
 
+const unitDateSchema = z.iso.date();
+const unitText = (max: number) => z.string().trim().max(max).nullable().optional();
+
 /** Partial: a field left out is unchanged, null clears it. */
 export const updateUnitDetailsInput = z.object({
   unitId: idSchema,
   notes: z.string().max(1000).nullable().optional(),
   purchasePrice: moneySchema.nullable().optional().describe('What the unit cost, e.g. "450.00".'),
   purchasedAt: z.coerce.date().nullable().optional(),
+  licensePlate: unitText(20).describe("License plate. Internal, like every field here."),
+  vin: unitText(30).describe("Vehicle identification number."),
+  serialNumber: unitText(100).describe("The maker's serial number."),
+  huUntil: unitDateSchema
+    .nullable()
+    .optional()
+    .describe(
+      "Last valid day of the roadworthiness test (HU/TÜV), YYYY-MM-DD. Trailers and vehicles only: past it, a pickup is refused.",
+    ),
+  inspectionUntil: unitDateSchema
+    .nullable()
+    .optional()
+    .describe("Last valid day of the safety inspection (UVV), YYYY-MM-DD."),
+  meterReading: z
+    .string()
+    .trim()
+    .regex(/^\d{1,9}([.,]\d)?$/, "A reading is a decimal string with at most 1 decimal.")
+    .nullable()
+    .optional()
+    .describe('Kilometres of a vehicle, operating hours of a machine, e.g. "1250.5".'),
+  storageLocation: unitText(100).describe("Shelf or bay where the unit is kept."),
 });
 export const updateUnitDetailsOutput = z.object({
   unitId: z.string(),
+  assetNumber: z.string().nullable(),
+  licensePlate: z.string().nullable(),
+  vin: z.string().nullable(),
+  serialNumber: z.string().nullable(),
+  huUntil: z.string().nullable(),
+  inspectionUntil: z.string().nullable(),
+  meterReading: z.string().nullable(),
+  storageLocation: z.string().nullable(),
   notes: z.string().nullable(),
   purchasePrice: z.string().nullable(),
   purchasedAt: z.date().nullable(),

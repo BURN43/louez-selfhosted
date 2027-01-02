@@ -28,6 +28,7 @@ it("a field with an error opens the phone's row that holds it", () => {
   assert.equal(phoneFoldOf("name"), null);
   assert.equal(phoneFoldOf("deposit"), null);
   assert.equal(phoneFoldOf("description"), "description");
+  assert.equal(phoneFoldOf("specs"), "specs");
   assert.equal(phoneFoldOf("rateTiers"), "pricing");
   assert.equal(phoneFoldOf("accessories"), "accessories");
   assert.equal(phoneFoldOf("units"), null);

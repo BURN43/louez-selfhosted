@@ -3814,7 +3814,8 @@
             "email_not_configured": "L'envoi d'e-mails n'est pas configuré"
           }
         },
-        "signedPdfNotKept": "V{version} signée · PDF non conservé"
+        "signedPdfNotKept": "V{version} signée · PDF non conservé",
+        "expiredHu": "Remise malgré un contrôle technique expiré : {reason}"
       },
       "archive": {
         "open": "Réservations archivées",
@@ -8677,7 +8678,8 @@
       "visibilityAi": "Être trouvé par les IA",
       "analyticsAi": "Visites des IA",
       "visibilityPartners": "Partenaires",
-      "menu": "Menu"
+      "menu": "Menu",
+      "productsUnits": "Unités et étiquettes"
     },
     "notificationsCenter": {
       "title": "Notifications",
@@ -8989,7 +8991,8 @@
         "invoicingSettings": "Réglages de facturation",
         "notificationSettings": "Réglages des notifications",
         "openTeam": "Ouvrir l'équipe",
-        "openPartner": "Ouvrir le partenaire"
+        "openPartner": "Ouvrir le partenaire",
+        "openUnit": "Ouvrir l’unité"
       },
       "facts": {
         "stripeCharge": "Paiement Stripe",
@@ -9080,6 +9083,15 @@
       "partnerPayoutDue": {
         "title": "Commission à payer",
         "summary": "Vous devez {amount} à {partner} pour les locations terminées en {month}. Payez-le, puis marquez le mois comme payé."
+      },
+      "unitCheckDue": {
+        "title": "Contrôle à refaire",
+        "expiredHu": "Contrôle technique expiré",
+        "expiredInspection": "Contrôle (UVV) expiré",
+        "dueHu": "Contrôle technique bientôt à refaire",
+        "dueInspection": "Contrôle (UVV) bientôt à refaire",
+        "summaryExpired": "{unit} : valable jusqu’au {day}. Faites-la contrôler et indiquez la nouvelle date sur l’unité.",
+        "summaryDue": "{unit} : valable jusqu’au {day}. Prenez rendez-vous, puis indiquez la nouvelle date sur l’unité."
       }
     },
     "visibility": {
@@ -12142,7 +12154,8 @@
     "inspectionNotSignable": "Ce rapport ne peut être signé qu'une fois l'état des lieux terminé.",
     "documentNotFound": "Document introuvable.",
     "identityCheckDisabled": "Cette boutique ne vérifie pas les pièces d'identité. Activez-le dans les réglages des réservations.",
-    "identityCheckNotConfirmed": "Possible seulement pour une réservation confirmée, avant la remise."
+    "identityCheckNotConfirmed": "Possible seulement pour une réservation confirmée, avant la remise.",
+    "unitHuExpired": "Le contrôle technique (HU) d’une unité attribuée a expiré."
   },
   "welcome": {
     "hello": "Bienvenue sur Louez, {name}",
@@ -13015,5 +13028,105 @@
       "deniedDetail": "Les notifications sont refusées. Autorisez-les dans les réglages du téléphone pour les recevoir.",
       "openSettings": "Ouvrir les réglages"
     }
+  },
+  "assets": {
+    "type": "Type de produit",
+    "types": {
+      "none": "Non choisi",
+      "trailer": "Remorque",
+      "vehicle": "Véhicule",
+      "machine": "Engin de chantier",
+      "tool": "Petit matériel",
+      "other": "Autre"
+    },
+    "specs": {
+      "grossWeight": "Poids total autorisé",
+      "emptyWeight": "Poids à vide",
+      "payload": "Charge utile",
+      "loadArea": "Surface de chargement (L × l × H)",
+      "plug": "Prise",
+      "braked": "Freinée",
+      "speed100": "Homologation 100 km/h",
+      "licence": "Permis de conduire",
+      "seats": "Places",
+      "transmission": "Boîte de vitesses",
+      "fuel": "Carburant",
+      "minimumAge": "Âge minimum",
+      "weight": "Poids",
+      "power": "Puissance",
+      "workingDepth": "Profondeur de travail",
+      "dimensions": "Dimensions (L × l × H)",
+      "transport": "Transport",
+      "included": "Inclus"
+    },
+    "licenceHint": "Une simple indication pour les clients, par exemple « B, selon le véhicule tracteur ».",
+    "licenceNotice": "Permis de conduire : indication sans garantie. Vérifiez quel permis il vous faut pour votre attelage.",
+    "sectionTitle": "Type et détails techniques",
+    "sectionDescription": "Les clients ne voient que les détails que vous remplissez.",
+    "specsTitle": "Détails techniques",
+    "yes": "Oui",
+    "storageLocation": "Étagère / emplacement",
+    "storageLocationPlaceholder": "ex. Étagère 3, hall B",
+    "record": {
+      "licensePlate": "Plaque d’immatriculation",
+      "vin": "Numéro de châssis (VIN)",
+      "serialNumber": "Numéro de série",
+      "huUntil": "Contrôle technique (HU) jusqu’au",
+      "inspectionUntil": "Contrôle (UVV) jusqu’au",
+      "meter_km": "Kilométrage",
+      "meter_h": "Heures de fonctionnement"
+    },
+    "huHint": "Le dernier jour de validité. Après ce jour, la remise est bloquée.",
+    "checks": {
+      "hu": "Contrôle technique (HU)",
+      "inspection": "Contrôle (UVV)"
+    },
+    "checkExpired": "{check} expiré le {date}",
+    "checkUntil": "{check} jusqu’au {date}",
+    "expiredHu": {
+      "title": "Contrôle technique expiré",
+      "description": "Sans contrôle valable, cette unité ne doit pas prendre la route. Attribuez une autre unité, ou indiquez d’abord la nouvelle date.",
+      "expiredOn": "Valable jusqu’au {date}",
+      "reasonLabel": "Raison de la remise malgré tout",
+      "reasonHint": "La raison reste dans l’historique de la réservation.",
+      "confirm": "Remettre quand même"
+    },
+    "beforeEnd": {
+      "title": "Un contrôle expire avant la fin de la location",
+      "line": "{check} valable jusqu’au {date}"
+    },
+    "homeNotice": {
+      "title": "Contrôles à refaire : {count}",
+      "expired": "déjà expirés : {count}",
+      "action": "Voir les unités"
+    },
+    "unitsTitle": "Unités et étiquettes",
+    "unitsDescription": "Retrouvez chaque unité par numéro, plaque ou étagère, et imprimez des étiquettes avec QR code.",
+    "search": "Chercher numéro, nom, plaque, étagère",
+    "showAll": "Tout afficher",
+    "showDue": "Contrôles à refaire",
+    "noMatch": "Aucune unité trouvée.",
+    "noUnits": "Pas encore d’unité. Ouvrez un produit et suivez son stock unité par unité : chaque unité reçoit alors son numéro.",
+    "selectAll": "Tout sélectionner ({count})",
+    "printLabels": "Imprimer les étiquettes ({count})",
+    "selectUnit": "Sélectionner {unit}",
+    "bookings": "Réservations",
+    "outNow": "En location",
+    "next": "Prochaine",
+    "toReturn": "Aller au retour",
+    "toPickup": "Aller au retrait",
+    "noBookings": "Cette unité n’est attribuée à aucune réservation en cours ou à venir.",
+    "recordTitle": "Fiche de l’unité",
+    "label": "Étiquette",
+    "edit": "Modifier",
+    "labelsTitle": "Étiquettes",
+    "labelsHint": "Dans la fenêtre d’impression, choisissez 100 % et aucune marge. Définissez d’abord le type de produit : il décide des lettres du numéro.",
+    "formats": {
+      "a4": "Planche A4, 24 étiquettes (70 × 37 mm)",
+      "roll": "Rouleau, 62 × 29 mm"
+    },
+    "publicTitle": "Matériel de location",
+    "publicText": "Ce code appartient au matériel d’un loueur. Si vous avez trouvé cet objet, contactez l’entreprise qui l’a loué.",
+    "publicLogin": "Connexion de l’équipe"
   }
 }

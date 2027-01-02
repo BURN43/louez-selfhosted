@@ -116,6 +116,25 @@ function describeConflicts(conflicts: UnitConflict[]) {
   return ` ${count} reservation(s) hold it then: they keep this unit until you move them to another one.`;
 }
 
+const UNIT_TEXT_DETAILS = [
+  "licensePlate",
+  "vin",
+  "serialNumber",
+  "huUntil",
+  "inspectionUntil",
+  "storageLocation",
+] as const;
+
+const unitRecordColumns = {
+  licensePlate: productUnits.licensePlate,
+  vin: productUnits.vin,
+  serialNumber: productUnits.serialNumber,
+  huUntil: productUnits.huUntil,
+  inspectionUntil: productUnits.inspectionUntil,
+  meterReading: productUnits.meterReading,
+  storageLocation: productUnits.storageLocation,
+};
+
 /** Where a unit is: its product never changes, so this read may come before the locks. */
 async function findUnit(storeId: string, unitId: string): Promise<UnitRef> {
   const [row] = await db
@@ -172,6 +191,7 @@ async function lockUnit(tx: Transaction, storeId: string, ref: UnitRef) {
       retirementNote: productUnits.retirementNote,
       purchasePrice: productUnits.purchasePrice,
       purchasedAt: productUnits.purchasedAt,
+      ...unitRecordColumns,
     })
     .from(productUnits)
     .where(and(eq(productUnits.id, ref.id), eq(productUnits.productId, ref.productId)))
@@ -666,7 +686,7 @@ export async function reinstateUnit(actor: ProductActor, unitId: string) {
   return { unitId: ref.id };
 }
 
-/** Changes a unit's notes and purchase details: a field left out is unchanged, null clears it. */
+/** Changes a unit's notes, purchase details, papers and storage location: a field left out is unchanged, null clears it. */
 export async function updateUnitDetails(actor: ProductActor, input: UpdateUnitDetailsInput) {
   const { storeId } = actor;
   const ref = await findUnit(storeId, input.unitId);
@@ -702,6 +722,22 @@ export async function updateUnitDetails(actor: ProductActor, input: UpdateUnitDe
           };
         }
       }
+      for (const field of UNIT_TEXT_DETAILS) {
+        if (input[field] === undefined) continue;
+        const value = normalizeNullableText(input[field]);
+        if (value !== unit[field]) {
+          updates[field] = value;
+          changes[field] = { from: unit[field], to: value };
+        }
+      }
+      if (input.meterReading !== undefined) {
+        const reading = normalizeMoney(input.meterReading);
+        const meterReading = reading === null ? null : Number(reading).toFixed(1);
+        if (meterReading !== unit.meterReading) {
+          updates.meterReading = meterReading;
+          changes.meterReading = { from: unit.meterReading, to: meterReading };
+        }
+      }
 
       changed = Object.keys(changes).length > 0;
       if (!changed) return;
@@ -730,6 +766,8 @@ export async function updateUnitDetails(actor: ProductActor, input: UpdateUnitDe
         notes: productUnits.notes,
         purchasePrice: productUnits.purchasePrice,
         purchasedAt: productUnits.purchasedAt,
+        assetNumber: productUnits.assetNumber,
+        ...unitRecordColumns,
       })
       .from(productUnits)
       .where(eq(productUnits.id, ref.id));

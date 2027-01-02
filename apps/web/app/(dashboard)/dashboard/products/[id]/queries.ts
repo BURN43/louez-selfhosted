@@ -21,6 +21,7 @@ import {
   stores,
   users,
 } from "@louez/db";
+import type { AssetType } from "@louez/types";
 import {
   type GetUnitDowntimesInput,
   type GetUnitTimelineInput,
@@ -472,6 +473,15 @@ export type ProductInventoryDetail =
         notes: string | null;
         purchasePrice: string | null;
         purchasedAt: Date | null;
+        assetType: AssetType | null;
+        assetNumber: string | null;
+        licensePlate: string | null;
+        vin: string | null;
+        serialNumber: string | null;
+        huUntil: string | null;
+        inspectionUntil: string | null;
+        meterReading: string | null;
+        storageLocation: string | null;
         currentDowntime: InventoryDowntimeSummary | null;
         isBusyToday: boolean;
         hasConflicts: boolean;
@@ -526,7 +536,11 @@ export async function getProductInventoryDetail(params: {
   const unitIds = units.map((unit) => unit.id);
   const now = new Date();
 
-  const [store, openDowntimes] = await Promise.all([
+  const [product, store, openDowntimes] = await Promise.all([
+    db.query.products.findFirst({
+      where: and(eq(products.id, productId), eq(products.storeId, storeId)),
+      columns: { assetType: true },
+    }),
     db.query.stores.findFirst({
       where: eq(stores.id, storeId),
       columns: { settings: true },
@@ -594,6 +608,15 @@ export async function getProductInventoryDetail(params: {
         notes: unit.notes,
         purchasePrice: unit.purchasePrice,
         purchasedAt: unit.purchasedAt,
+        assetType: product?.assetType ?? null,
+        assetNumber: unit.assetNumber,
+        licensePlate: unit.licensePlate,
+        vin: unit.vin,
+        serialNumber: unit.serialNumber,
+        huUntil: unit.huUntil,
+        inspectionUntil: unit.inspectionUntil,
+        meterReading: unit.meterReading,
+        storageLocation: unit.storageLocation,
         currentDowntime: downtime
           ? {
               id: downtime.id,

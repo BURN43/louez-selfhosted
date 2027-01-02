@@ -414,7 +414,7 @@ export const updateUnitDetails = storeProcedure
     mcp: {
       name: "products_update_unit_details",
       title: "Update Unit Details",
-      description: `Change a unit's notes, purchase price or purchase date. Send only the fields to change; null clears one. A unit's name and variant values change through products_update. ${UNIT_HELP} Returns the unit's details.`,
+      description: `Change a unit's notes, purchase price, purchase date, papers (license plate, VIN, serial number, test and inspection dates, meter reading) or storage location. Send only the fields to change; null clears one. A unit's name and variant values change through products_update. ${UNIT_HELP} Returns the unit's details.`,
       bundle: "catalog",
       effect: "overwrite",
       annotations: { idempotentHint: true },
@@ -423,7 +423,7 @@ export const updateUnitDetails = storeProcedure
   .route({
     method: "PATCH",
     path: "/products/units/{unitId}",
-    description: `Changes a unit's \`notes\` (up to 1,000 characters), \`purchasePrice\` (a decimal string with at most 2 decimals, e.g. \`"450.00"\`) or \`purchasedAt\`. Send only the fields to change; null clears one. A unit's name and variant values change through \`PATCH /products/{id}\`. Returns the unit's notes and purchase details. ${REST_UNIT_ID}`,
+    description: `Changes a unit's \`notes\` (up to 1,000 characters), \`purchasePrice\` (a decimal string with at most 2 decimals, e.g. \`"450.00"\`), \`purchasedAt\`, its papers (\`licensePlate\`, \`vin\`, \`serialNumber\`, \`huUntil\`, \`inspectionUntil\`, \`meterReading\`) or \`storageLocation\`. Send only the fields to change; null clears one. A unit's name and variant values change through \`PATCH /products/{id}\`. Returns the unit's details. ${REST_UNIT_ID}`,
   })
   .input(updateUnitDetailsInput)
   .output(updateUnitDetailsOutput)

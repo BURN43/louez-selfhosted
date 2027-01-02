@@ -38,6 +38,7 @@ import {
 } from "@/lib/utils/util.storefront-pricing";
 
 import { ProductRentalInformation } from "@/components/storefront/product/product-rental-information";
+import { ProductSpecs } from "@/components/storefront/product/product-specs";
 import { BookingPanel } from "./booking-panel";
 import { ComplementaryAccessories } from "./complementary-accessories";
 import { ProductExtrasProvider } from "./product-extras-context";
@@ -199,6 +200,7 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
   const information = (
     <>
       <ProductDescription html={sanitizeRichTextHtml(product.description) || null} />
+      <ProductSpecs assetType={product.assetType} specs={product.specs} />
       <ProductRentalInformation store={store} deliveryMode={product.deliveryMode} />
     </>
   );
@@ -252,6 +254,7 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
                   tone="card"
                 />
                 <ProductDescription html={sanitizeRichTextHtml(product.description) || null} />
+                <ProductSpecs assetType={product.assetType} specs={product.specs} />
               </div>
             )
           }

@@ -35,6 +35,10 @@ import { isReservationGateRefusal } from "@/lib/billing/reservation-gate-error";
 import { isContractSignatureRequiredRefusal } from "@/lib/reservations/contract-signature-refusal";
 import { readInspectionRequiredRefusal } from "@/lib/reservations/inspection-required-refusal";
 import {
+  type ExpiredHuUnit,
+  readUnitHuExpiredRefusal,
+} from "@/lib/reservations/unit-hu-expired-refusal";
+import {
   CONFIRMED_ANYWAY_EVENT,
   overridesAfter,
   readStatusStockRefusal,
@@ -58,6 +62,7 @@ import type { StoreTargetStatus } from "@louez/api/contracts/reservations";
 
 import { InspectionPromptDialog } from "./[id]/inspection-prompt-dialog";
 import { PickupConfirmDialog } from "./[id]/pickup-confirm-dialog";
+import { ExpiredHuDialog } from "./expired-hu-dialog";
 import { RejectRequestDialog } from "./[id]/reject-request-dialog";
 import { ReturnConfirmDialog } from "./[id]/return-confirm-dialog";
 import { getPickupChecklist, type PickupChecklist } from "./[id]/util.pickup-checklist";
@@ -202,6 +207,14 @@ interface ConfirmDialogsProps {
     sent: StatusStockOverrides;
   } | null;
   setStockRefusal: (stockRefusal: ConfirmDialogsProps["stockRefusal"]) => void;
+  /** A pickup refused for a roadworthiness test that ran out, until a reason is given. */
+  expiredHu: {
+    reservation: ActionableReservation;
+    units: ExpiredHuUnit[];
+    sent: StatusOverrides;
+  } | null;
+  closeExpiredHu: () => void;
+  handOverExpiredHu: (reason: string) => Promise<void>;
   handleConfirmAnyway: () => Promise<void>;
   /** "Confirmer le retrait" / "Confirmer le retour", as on the reservation's page. */
   pickup: ReservationMoneyState | null;
@@ -239,6 +252,7 @@ export function useReservationActions({
 
   const [loadingAction, setLoadingAction] = useState<string | null>(null);
   const [stockRefusal, setStockRefusal] = useState<ConfirmDialogsProps["stockRefusal"]>(null);
+  const [expiredHu, setExpiredHu] = useState<ConfirmDialogsProps["expiredHu"]>(null);
   const [cancelDialogOpen, setCancelDialogOpen] = useState(false);
   const [rejectDialogOpen, setRejectDialogOpen] = useState(false);
   const [gateDialogOpen, setGateDialogOpen] = useState(false);
@@ -423,6 +437,7 @@ export function useReservationActions({
       }
       const refusal = readStatusStockRefusal(error);
       const missingInspection = readInspectionRequiredRefusal(error);
+      const expiredUnits = readUnitHuExpiredRefusal(error);
       if (isReservationGateRefusal(error)) setGateDialogOpen(true);
       else if (isContractSignatureRequiredRefusal(error))
         toastManager.add({ title: tErrors("contractSignatureRequired"), type: "error" });
@@ -435,6 +450,7 @@ export function useReservationActions({
           catchUp: isReservationCatchUp(new Date(reservation.endDate), new Date()),
           onSkip: () => void changeStatus(reservation, newStatus, { catchUp: true }),
         });
+      else if (expiredUnits) setExpiredHu({ reservation, units: expiredUnits, sent: overrides });
       // The stock, or the turnover buffer, is short: the store may confirm
       // anyway, from the dialog.
       else if (refusal) setStockRefusal({ reservation, refusal, sent: overrides });
@@ -545,6 +561,13 @@ export function useReservationActions({
     void readReservationMoneyState(queryClient, pickup.reservation, currency)
       .then(setPickup)
       .catch(() => undefined);
+  };
+
+  const handOverExpiredHu = async (expiredHuReason: string) => {
+    if (!expiredHu) return;
+    const { reservation, sent } = expiredHu;
+    setExpiredHu(null);
+    await changeStatus(reservation, "ongoing", { ...sent, expiredHuReason });
   };
 
   const handleConfirmAnyway = async () => {
@@ -681,6 +704,9 @@ export function useReservationActions({
       stockRefusal,
       setStockRefusal,
       handleConfirmAnyway,
+      expiredHu,
+      closeExpiredHu: () => setExpiredHu(null),
+      handOverExpiredHu,
       pickup,
       returning,
       closePickup: () => setPickup(null),
@@ -717,6 +743,9 @@ export function ReservationConfirmDialogs({
   stockRefusal,
   setStockRefusal,
   handleConfirmAnyway,
+  expiredHu,
+  closeExpiredHu,
+  handOverExpiredHu,
   pickup,
   returning,
   closePickup,
@@ -848,6 +877,13 @@ export function ReservationConfirmDialogs({
       </AlertDialog>
 
       <ReservationGateDialog open={gateDialogOpen} onOpenChange={setGateDialogOpen} />
+
+      <ExpiredHuDialog
+        units={expiredHu?.units ?? null}
+        onClose={closeExpiredHu}
+        onConfirm={handOverExpiredHu}
+        isPending={loadingAction?.endsWith("-ongoing") ?? false}
+      />
 
       <ReservationOverbookingDialog
         open={stockRefusal !== null}

@@ -44,6 +44,10 @@ import {
 import { isContractSignatureRequiredRefusal } from "@/lib/reservations/contract-signature-refusal";
 import { readInspectionRequiredRefusal } from "@/lib/reservations/inspection-required-refusal";
 import {
+  type ExpiredHuUnit,
+  readUnitHuExpiredRefusal,
+} from "@/lib/reservations/unit-hu-expired-refusal";
+import {
   CONFIRMED_ANYWAY_EVENT,
   overridesAfter,
   readStatusStockRefusal,
@@ -55,6 +59,7 @@ import { readUnitConflictRefusal } from "@/lib/reservations/unit-conflict-refusa
 
 import { InspectionPromptDialog } from "./inspection-prompt-dialog";
 import { PickupConfirmDialog } from "./pickup-confirm-dialog";
+import { ExpiredHuDialog } from "../expired-hu-dialog";
 import { RejectRequestDialog } from "./reject-request-dialog";
 import { ReturnConfirmDialog } from "./return-confirm-dialog";
 import { useReservationMoney } from "./use-reservation-money";
@@ -168,6 +173,11 @@ export const useReservationTransitions = (input: ReservationTransitionsInput) =>
   const [stockRefusal, setStockRefusal] = useState<{
     refusal: StatusStockRefusal;
     sent: StatusStockOverrides;
+  } | null>(null);
+  // A pickup refused for a roadworthiness test that ran out, until a reason is given.
+  const [expiredHu, setExpiredHu] = useState<{
+    units: ExpiredHuUnit[];
+    sent: StatusOverrides;
   } | null>(null);
   const [cancelDialogOpen, setCancelDialogOpen] = useState(false);
   const [acceptDialogOpen, setAcceptDialogOpen] = useState(false);
@@ -318,6 +328,7 @@ export const useReservationTransitions = (input: ReservationTransitionsInput) =>
       }
       const refusal = readStatusStockRefusal(error);
       const missingInspection = readInspectionRequiredRefusal(error);
+      const expiredUnits = readUnitHuExpiredRefusal(error);
       if (isReservationGateRefusal(error)) setGateDialogOpen(true);
       else if (isContractSignatureRequiredRefusal(error))
         toastManager.add({ title: tErrors("contractSignatureRequired"), type: "error" });
@@ -325,7 +336,7 @@ export const useReservationTransitions = (input: ReservationTransitionsInput) =>
       else if (missingInspection) {
         toastManager.add({ title: tErrors("inspectionRequired"), type: "error" });
         setInspectionPromptOpen(missingInspection);
-      }
+      } else if (expiredUnits) setExpiredHu({ units: expiredUnits, sent: overrides });
       // The stock changed since the read-ahead: the store may still confirm anyway.
       else if (refusal) setStockRefusal({ refusal, sent: overrides });
       else {
@@ -698,6 +709,17 @@ export const useReservationTransitions = (input: ReservationTransitionsInput) =>
       />
 
       <ReservationGateDialog open={gateDialogOpen} onOpenChange={setGateDialogOpen} />
+
+      <ExpiredHuDialog
+        units={expiredHu?.units ?? null}
+        onClose={() => setExpiredHu(null)}
+        isPending={isLoading}
+        onConfirm={async (expiredHuReason) => {
+          const sent = expiredHu?.sent;
+          if (await changeStatus("ongoing", undefined, { ...sent, expiredHuReason }))
+            setExpiredHu(null);
+        }}
+      />
 
       <ReservationOverbookingDialog
         open={stockRefusal !== null}

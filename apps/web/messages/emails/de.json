@@ -465,5 +465,16 @@
     "firstPayout": "Stripe hält die erste Auszahlung eines neuen Kontos eine Zeit lang zurück, oft 7 bis 14 Tage je nach Land und Tätigkeit; das Datum finden Sie in Ihrem Stripe-Dashboard.",
     "payoutsPending": "Stripe muss Ihr Bankkonto für Ihre Auszahlungen noch bestätigen.",
     "cta": "Meine Zahlungseinstellungen ansehen"
+  },
+  "unitCheckReminder": {
+    "subject": "Prüfungen laufen bald ab",
+    "title": "Prüfungen laufen bald ab",
+    "body": "Diese Geräte von {storeName} brauchen eine neue Prüfung.",
+    "hu": "TÜV/HU",
+    "inspection": "Prüfung (UVV)",
+    "validUntil": "gültig bis {date}",
+    "expired": "abgelaufen, war gültig bis {date}",
+    "cta": "Geräte ansehen",
+    "footer": "Nach der Prüfung bitte das neue Datum beim Gerät eintragen."
   }
 }

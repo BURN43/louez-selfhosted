@@ -6,6 +6,7 @@ import { Fragment, useEffect, useState, useTransition } from "react";
 
 import { AlertTriangle, Check, ChevronsUpDown, Info } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useRouter } from "next/navigation";
 
 import { toastManager } from "@louez/ui";
 import { Button } from "@louez/ui";
@@ -92,6 +93,7 @@ export function UnitAssignmentSelector({
   const tErrors = useTranslations("errors");
   const tCommon = useTranslations("common");
   const queryClient = useQueryClient();
+  const router = useRouter();
 
   const formatWarning = (warning: ActionWarning) => {
     const key = warning.key.replace("errors.", "");
@@ -361,6 +363,8 @@ export function UnitAssignmentSelector({
             input: { reservationItemId },
           }),
         });
+        // The warning about units whose inspection runs out is rendered by the server.
+        router.refresh();
         await invalidateReservationAll(queryClient, reservationId);
       },
     }),

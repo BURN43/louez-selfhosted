@@ -65,6 +65,7 @@ import {
 import { ProductFormPublicationCard } from "./components/product-form-publication-card";
 import { ProductFormSectionAccessories } from "./components/product-form-section-accessories";
 import { ProductFormSectionProduct } from "./components/product-form-section-product";
+import { ProductFormSectionSpecs } from "./components/product-form-section-specs";
 import { ProductFormSectionDelivery } from "./components/product-form-section-delivery";
 import { ProductFormSectionStock } from "./components/product-form-section-stock";
 import { ProductFormStepPricing } from "./components/product-form-step-pricing";
@@ -201,6 +202,7 @@ export function ProductForm({
   const tCommon = useTranslations("common");
   const tValidation = useTranslations("validation");
   const tErrors = useTranslations("errors");
+  const tAssets = useTranslations("assets");
   const currencySymbol = getCurrencySymbol(currency);
 
   const isEditMode = !!product;
@@ -228,7 +230,7 @@ export function ProductForm({
       !onPhone && "max-md:hidden",
     );
   };
-  const phoneFold = (fold: "pricing" | "accessories", label: string) =>
+  const phoneFold = (fold: "specs" | "pricing" | "accessories", label: string) =>
     isInPlace && phoneView === "edit" ? (
       <ProductPhoneFold
         label={label}
@@ -435,9 +437,10 @@ export function ProductForm({
         ["status", t("publication")],
         ["stockKind", t("stock")],
         ["units", t("stock")],
+        ["specs", tAssets("sectionTitle")],
         ["videoUrl", t("video")],
       ]),
-    [t],
+    [t, tAssets],
   );
 
   const onRevealFieldRef = useRef(onRevealField);
@@ -508,6 +511,8 @@ export function ProductForm({
       taxSettings: product?.taxSettings ?? { inheritFromStore: true },
       promotion: product?.promotion ?? null,
       videoUrl: product?.videoUrl || "",
+      assetType: product?.assetType ?? null,
+      specs: product?.specs ?? {},
       accessories: product?.accessories ?? [],
       trackUnits: product?.trackUnits || false,
       units: initialUnits,
@@ -701,6 +706,8 @@ export function ProductForm({
       ((s.fieldMeta as Record<string, { errors?: unknown[] } | undefined>)[name]?.errors?.length ??
         0) > 0;
     const sections: ProductFormSectionId[] = [];
+    if (Object.keys(s.fieldMeta).some((name) => name.startsWith("specs.") && hasError(name)))
+      sections.push("specs");
     if (hasError("promotion")) sections.push("promotion");
     if (hasError("accessories")) sections.push("accessories");
     if (hasError("deliveryMode")) sections.push("delivery");
@@ -1029,6 +1036,20 @@ export function ProductForm({
                     imageHistory={imageHistory}
                     selectImageVersion={media.selectImageVersion}
                     deleteImageVersion={media.deleteImageVersion}
+                  />
+                </div>
+
+                {phoneFold("specs", tAssets("sectionTitle"))}
+                <div
+                  id="section-specs"
+                  className={cn(
+                    sectionClass("product"),
+                    isInPlace && !phoneFolds.has("specs") && "max-md:hidden",
+                  )}
+                >
+                  <ProductFormSectionSpecs
+                    form={form as unknown as ProductFormComponentApi}
+                    disabled={isSaving}
                   />
                 </div>
 

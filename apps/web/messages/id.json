@@ -3796,7 +3796,8 @@
             "email_not_configured": "Pengiriman email belum dikonfigurasi"
           }
         },
-        "signedPdfNotKept": "V{version} ditandatangani · PDF tidak disimpan"
+        "signedPdfNotKept": "V{version} ditandatangani · PDF tidak disimpan",
+        "expiredHu": "Diserahkan dengan uji kelaikan kedaluwarsa: {reason}"
       },
       "archive": {
         "open": "Reservasi yang diarsipkan",
@@ -8677,7 +8678,8 @@
       "visibilityAi": "Ditemukan oleh AI",
       "analyticsAi": "Kunjungan dari AI",
       "visibilityPartners": "Mitra",
-      "menu": "Menu"
+      "menu": "Menu",
+      "productsUnits": "Unit dan label"
     },
     "notificationsCenter": {
       "title": "Pemberitahuan",
@@ -8989,7 +8991,8 @@
         "invoicingSettings": "Pengaturan faktur",
         "notificationSettings": "Pengaturan notifikasi",
         "openTeam": "Buka tim",
-        "openPartner": "Buka mitra"
+        "openPartner": "Buka mitra",
+        "openUnit": "Buka unit"
       },
       "facts": {
         "stripeCharge": "Tagihan Stripe",
@@ -9080,6 +9083,15 @@
       "partnerPayoutDue": {
         "title": "Komisi yang harus dibayar",
         "summary": "Anda berutang {amount} kepada {partner} untuk sewa yang selesai pada {month}. Bayar mitra, lalu tandai bulan itu sebagai dibayar."
+      },
+      "unitCheckDue": {
+        "title": "Perlu diperiksa",
+        "expiredHu": "Uji kelaikan kedaluwarsa",
+        "expiredInspection": "Pemeriksaan (UVV) kedaluwarsa",
+        "dueHu": "Uji kelaikan segera berakhir",
+        "dueInspection": "Pemeriksaan (UVV) segera berakhir",
+        "summaryExpired": "{unit}: berlaku sampai {day}. Lakukan pemeriksaan dan isi tanggal baru pada unit.",
+        "summaryDue": "{unit}: berlaku sampai {day}. Buat janji, lalu isi tanggal baru pada unit."
       }
     },
     "visibility": {
@@ -12142,7 +12154,8 @@
     "inspectionNotSignable": "Laporan ini baru dapat ditandatangani setelah inspeksi selesai.",
     "documentNotFound": "Dokumen tidak ditemukan.",
     "identityCheckDisabled": "Toko ini tidak memeriksa identitas. Aktifkan di pengaturan reservasi.",
-    "identityCheckNotConfirmed": "Hanya untuk reservasi terkonfirmasi sebelum serah terima."
+    "identityCheckNotConfirmed": "Hanya untuk reservasi terkonfirmasi sebelum serah terima.",
+    "unitHuExpired": "Uji kelaikan (HU) unit yang ditetapkan sudah kedaluwarsa."
   },
   "welcome": {
     "hello": "Selamat datang di Louez, {name}",
@@ -13015,5 +13028,105 @@
       "deniedDetail": "Notifikasi dinonaktifkan. Izinkan di pengaturan ponsel Anda untuk menerimanya.",
       "openSettings": "Buka pengaturan"
     }
+  },
+  "assets": {
+    "type": "Jenis produk",
+    "types": {
+      "none": "Belum dipilih",
+      "trailer": "Trailer",
+      "vehicle": "Kendaraan",
+      "machine": "Mesin konstruksi",
+      "tool": "Alat kecil",
+      "other": "Lainnya"
+    },
+    "specs": {
+      "grossWeight": "Berat total",
+      "emptyWeight": "Berat kosong",
+      "payload": "Muatan",
+      "loadArea": "Area muat (P × L × T)",
+      "plug": "Steker",
+      "braked": "Dengan rem",
+      "speed100": "Izin 100 km/jam",
+      "licence": "SIM",
+      "seats": "Kursi",
+      "transmission": "Transmisi",
+      "fuel": "Bahan bakar",
+      "minimumAge": "Usia minimum",
+      "weight": "Berat",
+      "power": "Daya",
+      "workingDepth": "Kedalaman kerja",
+      "dimensions": "Ukuran (P × L × T)",
+      "transport": "Pengangkutan",
+      "included": "Termasuk"
+    },
+    "licenceHint": "Hanya petunjuk bagi pelanggan, misalnya “B, tergantung kendaraan penarik”.",
+    "licenceNotice": "SIM: petunjuk tanpa jaminan. Periksa SIM yang Anda perlukan untuk rangkaian Anda.",
+    "sectionTitle": "Jenis dan data teknis",
+    "sectionDescription": "Pelanggan hanya melihat data yang Anda isi.",
+    "specsTitle": "Data teknis",
+    "yes": "Ya",
+    "storageLocation": "Rak / tempat",
+    "storageLocationPlaceholder": "mis. Rak 3, gudang B",
+    "record": {
+      "licensePlate": "Pelat nomor",
+      "vin": "Nomor rangka (VIN)",
+      "serialNumber": "Nomor seri",
+      "huUntil": "Uji kelaikan (HU) sampai",
+      "inspectionUntil": "Pemeriksaan (UVV) sampai",
+      "meter_km": "Jarak tempuh (km)",
+      "meter_h": "Jam operasi"
+    },
+    "huHint": "Hari terakhir berlaku. Setelah itu penyerahan diblokir.",
+    "checks": {
+      "hu": "Uji kelaikan (HU)",
+      "inspection": "Pemeriksaan (UVV)"
+    },
+    "checkExpired": "{check} kedaluwarsa pada {date}",
+    "checkUntil": "{check} sampai {date}",
+    "expiredHu": {
+      "title": "Uji kelaikan kedaluwarsa",
+      "description": "Tanpa uji yang berlaku, unit ini tidak boleh di jalan. Tetapkan unit lain atau isi tanggal baru lebih dulu.",
+      "expiredOn": "Berlaku sampai {date}",
+      "reasonLabel": "Alasan tetap diserahkan",
+      "reasonHint": "Alasan disimpan dalam riwayat pemesanan.",
+      "confirm": "Tetap serahkan"
+    },
+    "beforeEnd": {
+      "title": "Ada pemeriksaan yang berakhir sebelum sewa selesai",
+      "line": "{check} berlaku sampai {date}"
+    },
+    "homeNotice": {
+      "title": "Perlu diperiksa: {count}",
+      "expired": "sudah kedaluwarsa: {count}",
+      "action": "Lihat unit"
+    },
+    "unitsTitle": "Unit dan label",
+    "unitsDescription": "Temukan setiap unit lewat nomor, pelat, atau rak, dan cetak label dengan kode QR.",
+    "search": "Cari nomor, nama, pelat, rak",
+    "showAll": "Tampilkan semua",
+    "showDue": "Perlu diperiksa",
+    "noMatch": "Tidak ada unit yang cocok.",
+    "noUnits": "Belum ada unit. Buka produk dan catat stoknya satu per satu: setiap unit mendapat nomornya sendiri.",
+    "selectAll": "Pilih semua ({count})",
+    "printLabels": "Cetak label ({count})",
+    "selectUnit": "Pilih {unit}",
+    "bookings": "Pemesanan",
+    "outNow": "Sedang disewa",
+    "next": "Berikutnya",
+    "toReturn": "Ke pengembalian",
+    "toPickup": "Ke penyerahan",
+    "noBookings": "Unit ini tidak ditetapkan ke pemesanan saat ini atau mendatang.",
+    "recordTitle": "Data unit",
+    "label": "Label",
+    "edit": "Ubah",
+    "labelsTitle": "Label",
+    "labelsHint": "Di jendela cetak, pilih 100 % dan tanpa margin. Tentukan jenis produk lebih dulu: itu menentukan huruf nomornya.",
+    "formats": {
+      "a4": "Lembar A4, 24 label (70 × 37 mm)",
+      "roll": "Rol, 62 × 29 mm"
+    },
+    "publicTitle": "Peralatan sewa",
+    "publicText": "Kode ini milik peralatan perusahaan penyewaan. Jika Anda menemukannya, hubungi perusahaan yang menyewakannya.",
+    "publicLogin": "Masuk untuk tim"
   }
 }

@@ -3750,7 +3750,8 @@
             "email_not_configured": "O envio de e-mails não está configurado"
           }
         },
-        "signedPdfNotKept": "V{version} assinada · PDF não conservado"
+        "signedPdfNotKept": "V{version} assinada · PDF não conservado",
+        "expiredHu": "Entregue com a inspeção técnica expirada: {reason}"
       },
       "archive": {
         "open": "Reservas arquivadas",
@@ -8677,7 +8678,8 @@
       "visibilityAi": "Ser encontrado pelas IA",
       "analyticsAi": "Visitas de IA",
       "visibilityPartners": "Parceiros",
-      "menu": "Menu"
+      "menu": "Menu",
+      "productsUnits": "Unidades e etiquetas"
     },
     "notificationsCenter": {
       "title": "Notificações",
@@ -8989,7 +8991,8 @@
         "invoicingSettings": "Configurações de faturamento",
         "notificationSettings": "Configurações de notificações",
         "openTeam": "Abrir equipe",
-        "openPartner": "Abrir o parceiro"
+        "openPartner": "Abrir o parceiro",
+        "openUnit": "Abrir unidade"
       },
       "facts": {
         "stripeCharge": "Cobrança Stripe",
@@ -9080,6 +9083,15 @@
       "partnerPayoutDue": {
         "title": "Comissão a pagar",
         "summary": "Você deve {amount} a {partner} pelos aluguéis terminados em {month}. Pague o parceiro e depois marque o mês como pago."
+      },
+      "unitCheckDue": {
+        "title": "Inspeção a fazer",
+        "expiredHu": "Inspeção técnica expirada",
+        "expiredInspection": "Inspeção (UVV) expirada",
+        "dueHu": "Inspeção técnica a expirar em breve",
+        "dueInspection": "Inspeção (UVV) a expirar em breve",
+        "summaryExpired": "{unit}: válida até {day}. Faça a inspeção e indique a nova data na unidade.",
+        "summaryDue": "{unit}: válida até {day}. Marque a inspeção e indique depois a nova data na unidade."
       }
     },
     "visibility": {
@@ -12142,7 +12154,8 @@
     "inspectionNotSignable": "Este relatório só pode ser assinado depois de concluída a inspeção.",
     "documentNotFound": "Documento não encontrado.",
     "identityCheckDisabled": "Esta loja não verifica documentos. Ative nas definições de reservas.",
-    "identityCheckNotConfirmed": "Só é possível numa reserva confirmada, antes da entrega."
+    "identityCheckNotConfirmed": "Só é possível numa reserva confirmada, antes da entrega.",
+    "unitHuExpired": "A inspeção técnica (HU) de uma unidade atribuída expirou."
   },
   "welcome": {
     "hello": "Bem-vindo à Louez, {name}",
@@ -13015,5 +13028,105 @@
       "deniedDetail": "As notificações estão desativadas. Autorize-as nas configurações do celular para recebê-las.",
       "openSettings": "Abrir configurações"
     }
+  },
+  "assets": {
+    "type": "Tipo de produto",
+    "types": {
+      "none": "Não escolhido",
+      "trailer": "Reboque",
+      "vehicle": "Veículo",
+      "machine": "Máquina de construção",
+      "tool": "Ferramenta pequena",
+      "other": "Outro"
+    },
+    "specs": {
+      "grossWeight": "Peso bruto",
+      "emptyWeight": "Peso em vazio",
+      "payload": "Carga útil",
+      "loadArea": "Área de carga (C × L × A)",
+      "plug": "Ficha",
+      "braked": "Com travão",
+      "speed100": "Homologação 100 km/h",
+      "licence": "Carta de condução",
+      "seats": "Lugares",
+      "transmission": "Caixa de velocidades",
+      "fuel": "Combustível",
+      "minimumAge": "Idade mínima",
+      "weight": "Peso",
+      "power": "Potência",
+      "workingDepth": "Profundidade de trabalho",
+      "dimensions": "Medidas (C × L × A)",
+      "transport": "Transporte",
+      "included": "Incluído"
+    },
+    "licenceHint": "Apenas uma indicação para os clientes, por exemplo «B, conforme o veículo trator».",
+    "licenceNotice": "Carta de condução: indicação sem garantia. Verifique que carta precisa para o seu conjunto.",
+    "sectionTitle": "Tipo e dados técnicos",
+    "sectionDescription": "Os clientes só veem os dados que preencher.",
+    "specsTitle": "Dados técnicos",
+    "yes": "Sim",
+    "storageLocation": "Prateleira / lugar",
+    "storageLocationPlaceholder": "p. ex. Prateleira 3, pavilhão B",
+    "record": {
+      "licensePlate": "Matrícula",
+      "vin": "Número de quadro (VIN)",
+      "serialNumber": "Número de série",
+      "huUntil": "Inspeção técnica (HU) até",
+      "inspectionUntil": "Inspeção (UVV) até",
+      "meter_km": "Quilometragem",
+      "meter_h": "Horas de funcionamento"
+    },
+    "huHint": "Último dia válido. Depois, a entrega fica bloqueada.",
+    "checks": {
+      "hu": "Inspeção técnica (HU)",
+      "inspection": "Inspeção (UVV)"
+    },
+    "checkExpired": "{check} expirada em {date}",
+    "checkUntil": "{check} até {date}",
+    "expiredHu": {
+      "title": "Inspeção técnica expirada",
+      "description": "Sem inspeção válida, esta unidade não pode circular. Atribua outra unidade ou indique primeiro a nova data.",
+      "expiredOn": "Válida até {date}",
+      "reasonLabel": "Motivo para entregar mesmo assim",
+      "reasonHint": "O motivo fica no histórico da reserva.",
+      "confirm": "Entregar mesmo assim"
+    },
+    "beforeEnd": {
+      "title": "Uma inspeção expira antes do fim do aluguer",
+      "line": "{check} válida até {date}"
+    },
+    "homeNotice": {
+      "title": "Inspeções a fazer: {count}",
+      "expired": "já expiradas: {count}",
+      "action": "Ver unidades"
+    },
+    "unitsTitle": "Unidades e etiquetas",
+    "unitsDescription": "Encontre cada unidade por número, matrícula ou prateleira e imprima etiquetas com código QR.",
+    "search": "Procurar número, nome, matrícula, prateleira",
+    "showAll": "Mostrar tudo",
+    "showDue": "Inspeções a fazer",
+    "noMatch": "Nenhuma unidade encontrada.",
+    "noUnits": "Ainda não há unidades. Abra um produto e registe o stock unidade a unidade: cada uma recebe o seu número.",
+    "selectAll": "Selecionar tudo ({count})",
+    "printLabels": "Imprimir etiquetas ({count})",
+    "selectUnit": "Selecionar {unit}",
+    "bookings": "Reservas",
+    "outNow": "Alugada agora",
+    "next": "Próxima",
+    "toReturn": "Ir para a devolução",
+    "toPickup": "Ir para a entrega",
+    "noBookings": "Esta unidade não está atribuída a nenhuma reserva atual ou futura.",
+    "recordTitle": "Ficha da unidade",
+    "label": "Etiqueta",
+    "edit": "Editar",
+    "labelsTitle": "Etiquetas",
+    "labelsHint": "Na janela de impressão, escolha 100 % e sem margens. Defina primeiro o tipo de produto: decide as letras do número.",
+    "formats": {
+      "a4": "Folha A4, 24 etiquetas (70 × 37 mm)",
+      "roll": "Rolo, 62 × 29 mm"
+    },
+    "publicTitle": "Equipamento de aluguer",
+    "publicText": "Este código pertence ao equipamento de uma empresa de aluguer. Se o encontrou, contacte a empresa que o alugou.",
+    "publicLogin": "Acesso da equipa"
   }
 }

@@ -3796,7 +3796,8 @@
             "email_not_configured": "メール送信が設定されていません"
           }
         },
-        "signedPdfNotKept": "V{version} 署名済み · PDF未保存"
+        "signedPdfNotKept": "V{version} 署名済み · PDF未保存",
+        "expiredHu": "車検切れのまま引き渡し：{reason}"
       },
       "archive": {
         "open": "アーカイブ済みの予約",
@@ -8677,7 +8678,8 @@
       "visibilityAi": "AI に見つけてもらう",
       "analyticsAi": "AIからの訪問",
       "visibilityPartners": "パートナー",
-      "menu": "メニュー"
+      "menu": "メニュー",
+      "productsUnits": "個体とラベル"
     },
     "notificationsCenter": {
       "title": "通知",
@@ -8989,7 +8991,8 @@
         "invoicingSettings": "請求書の設定",
         "notificationSettings": "通知の設定",
         "openTeam": "チームを開く",
-        "openPartner": "パートナーを開く"
+        "openPartner": "パートナーを開く",
+        "openUnit": "個体を開く"
       },
       "facts": {
         "stripeCharge": "Stripe の請求",
@@ -9080,6 +9083,15 @@
       "partnerPayoutDue": {
         "title": "支払う紹介料",
         "summary": "{month}に終了したレンタル分として、{partner} に {amount} を支払う必要があります。支払い後、その月を支払い済みにしてください。"
+      },
+      "unitCheckDue": {
+        "title": "点検が必要",
+        "expiredHu": "車検の期限切れ",
+        "expiredInspection": "点検 (UVV) の期限切れ",
+        "dueHu": "車検の期限が近づいています",
+        "dueInspection": "点検 (UVV) の期限が近づいています",
+        "summaryExpired": "{unit}：有効期限 {day}。点検を受けて、個体に新しい日付を入力してください。",
+        "summaryDue": "{unit}：有効期限 {day}。点検を予約し、その後、個体に新しい日付を入力してください。"
       }
     },
     "visibility": {
@@ -12142,7 +12154,8 @@
     "inspectionNotSignable": "この報告書は点検の完了後に署名できます。",
     "documentNotFound": "書類が見つかりません。",
     "identityCheckDisabled": "このストアでは本人確認が無効です。予約設定で有効にしてください。",
-    "identityCheckNotConfirmed": "引き渡し前の確定済み予約でのみ可能です。"
+    "identityCheckNotConfirmed": "引き渡し前の確定済み予約でのみ可能です。",
+    "unitHuExpired": "割り当てた個体の車検 (HU) が切れています。"
   },
   "welcome": {
     "hello": "Louez へようこそ、{name}さん",
@@ -13015,5 +13028,105 @@
       "deniedDetail": "通知がオフになっています。受け取るには端末の設定で許可してください。",
       "openSettings": "設定を開く"
     }
+  },
+  "assets": {
+    "type": "商品の種類",
+    "types": {
+      "none": "未選択",
+      "trailer": "トレーラー",
+      "vehicle": "車両",
+      "machine": "建設機械",
+      "tool": "小型工具",
+      "other": "その他"
+    },
+    "specs": {
+      "grossWeight": "総重量",
+      "emptyWeight": "空車重量",
+      "payload": "積載量",
+      "loadArea": "荷台（長さ × 幅 × 高さ）",
+      "plug": "プラグ",
+      "braked": "ブレーキ付き",
+      "speed100": "100 km/h 認可",
+      "licence": "運転免許",
+      "seats": "座席数",
+      "transmission": "変速機",
+      "fuel": "燃料",
+      "minimumAge": "最低年齢",
+      "weight": "重量",
+      "power": "出力",
+      "workingDepth": "作業深さ",
+      "dimensions": "寸法（長さ × 幅 × 高さ）",
+      "transport": "運搬",
+      "included": "付属品"
+    },
+    "licenceHint": "お客様向けの目安です。例：「B、けん引車による」。",
+    "licenceNotice": "運転免許：目安であり保証ではありません。必要な免許はご自身でご確認ください。",
+    "sectionTitle": "種類と技術情報",
+    "sectionDescription": "入力した項目だけがお客様に表示されます。",
+    "specsTitle": "技術情報",
+    "yes": "はい",
+    "storageLocation": "棚・場所",
+    "storageLocationPlaceholder": "例：棚 3、B 棟",
+    "record": {
+      "licensePlate": "ナンバープレート",
+      "vin": "車台番号 (VIN)",
+      "serialNumber": "シリアル番号",
+      "huUntil": "車検 (HU) 期限",
+      "inspectionUntil": "点検 (UVV) 期限",
+      "meter_km": "走行距離 (km)",
+      "meter_h": "稼働時間"
+    },
+    "huHint": "最後の有効日です。その後は引き渡しできません。",
+    "checks": {
+      "hu": "車検 (HU)",
+      "inspection": "点検 (UVV)"
+    },
+    "checkExpired": "{check}：{date} に期限切れ",
+    "checkUntil": "{check}：{date} まで",
+    "expiredHu": {
+      "title": "車検の期限切れ",
+      "description": "有効な車検がないと公道を走れません。別の個体を割り当てるか、先に新しい日付を入力してください。",
+      "expiredOn": "有効期限 {date}",
+      "reasonLabel": "それでも引き渡す理由",
+      "reasonHint": "理由は予約の履歴に残ります。",
+      "confirm": "それでも引き渡す"
+    },
+    "beforeEnd": {
+      "title": "レンタル終了前に期限が切れる点検があります",
+      "line": "{check}：有効期限 {date}"
+    },
+    "homeNotice": {
+      "title": "点検が必要：{count}",
+      "expired": "うち期限切れ：{count}",
+      "action": "個体を見る"
+    },
+    "unitsTitle": "個体とラベル",
+    "unitsDescription": "番号、ナンバー、棚で個体を探し、QR コード付きラベルを印刷します。",
+    "search": "番号、名前、ナンバー、棚で検索",
+    "showAll": "すべて表示",
+    "showDue": "点検が必要",
+    "noMatch": "該当する個体がありません。",
+    "noUnits": "まだ個体がありません。商品を開いて在庫を 1 点ずつ登録すると、それぞれに番号が付きます。",
+    "selectAll": "すべて選択（{count}）",
+    "printLabels": "ラベルを印刷（{count}）",
+    "selectUnit": "{unit} を選択",
+    "bookings": "予約",
+    "outNow": "貸出中",
+    "next": "次回",
+    "toReturn": "返却へ",
+    "toPickup": "引き渡しへ",
+    "noBookings": "この個体は現在または今後の予約に割り当てられていません。",
+    "recordTitle": "個体の情報",
+    "label": "ラベル",
+    "edit": "編集",
+    "labelsTitle": "ラベル",
+    "labelsHint": "印刷画面で 100 %、余白なしを選んでください。先に商品の種類を設定してください。番号の文字が決まります。",
+    "formats": {
+      "a4": "A4 シート、24 枚（70 × 37 mm）",
+      "roll": "ロール、62 × 29 mm"
+    },
+    "publicTitle": "レンタル機材",
+    "publicText": "このコードはレンタル会社の機材のものです。拾われた方は、貸し出した会社にご連絡ください。",
+    "publicLogin": "スタッフのログイン"
   }
 }
