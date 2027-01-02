@@ -16,6 +16,8 @@ const buttonVariants = cva(
   [
     // structure & layout
     "group/button relative inline-flex shrink-0 items-center justify-center corner-m",
+    // a finger gets 44px around a smaller button (an `inline` link takes it back)
+    "touch-target",
     // cursor & interaction
     "cursor-pointer select-none",
     // border & background
@@ -114,7 +116,7 @@ const buttonVariants = cva(
         // A text link inside a sentence or a row: no box, the label's own
         // height, no inset.
         inline:
-          "h-auto gap-xs p-zero in-[.theme-lagon]:h-auto in-[.theme-lagon]:px-zero in-[.theme-lagon]:text-body-m",
+          "pointer-coarse:after:hidden h-auto gap-xs p-zero in-[.theme-lagon]:h-auto in-[.theme-lagon]:px-zero in-[.theme-lagon]:text-body-m",
         // A floating action button: a 56px round icon button over the page.
         // The twin keeps its lift against the back office's flat variants.
         fab: "size-14 corner-full p-zero shadow-overlay [&_svg:not([class*='size-'])]:size-6 in-[.theme-lagon]:shadow-overlay",

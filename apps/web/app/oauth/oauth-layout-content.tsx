@@ -11,7 +11,7 @@ export const OAuthLayoutContent = async ({ children }: { children: React.ReactNo
   return (
     <NextIntlClientProvider messages={messages}>
       <LagonThemeRoot />
-      <div className="dashboard theme-lagon bg-background min-h-screen px-xl py-[calc(var(--space-xxl)*4/3)] sm:py-[calc(var(--space-xxl)*2)]">
+      <div className="dashboard theme-lagon bg-background min-h-dvh px-xl py-[calc(var(--space-xxl)*4/3)] sm:py-[calc(var(--space-xxl)*2)]">
         <div className="mx-auto w-full max-w-lg space-y-xxl">
           <Logo className="text-foreground" />
           {children}

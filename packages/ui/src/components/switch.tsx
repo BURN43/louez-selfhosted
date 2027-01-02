@@ -11,7 +11,7 @@ function Switch({ className, ...props }: SwitchPrimitive.Root.Props) {
   return (
     <SwitchPrimitive.Root
       className={cn(
-        "inline-flex h-[calc(var(--thumb-size)+2px)] w-[calc(var(--thumb-size)*2-2px)] shrink-0 items-center [--thumb-size:--spacing(5)]",
+        "touch-target relative inline-flex h-[calc(var(--thumb-size)+2px)] w-[calc(var(--thumb-size)*2-2px)] shrink-0 items-center [--thumb-size:--spacing(5)]",
         "corner-full p-px",
         "transition-[background-color,box-shadow] duration-200 outline-none",
         "focus-visible:ring-ring focus-visible:ring-offset-background",

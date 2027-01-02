@@ -47,7 +47,7 @@ export const PurchaseInvoicesDialog = ({ children }: PurchaseInvoicesDialogProps
             <SyncPurchaseInvoicesButton />
           </DialogHeader>
 
-          <DialogPanel className="max-h-[60vh] overflow-y-auto">{children}</DialogPanel>
+          <DialogPanel className="max-h-[60dvh] overflow-y-auto">{children}</DialogPanel>
 
           <DialogFooter>
             <Button variant="ghost" size="sm" render={<a href="/dashboard/purchase-invoices" />}>

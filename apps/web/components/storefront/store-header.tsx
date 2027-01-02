@@ -96,7 +96,7 @@ export const StoreHeader = ({
                 href={websiteUrl}
                 rel="noopener noreferrer"
                 aria-label={t("header.backToWebsite")}
-                className="flex h-9 shrink-0 items-center gap-s corner-full edge-s border-border text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none max-md:w-9 max-md:justify-center md:px-l md:text-body-m md:font-medium"
+                className="touch-target relative flex h-9 shrink-0 items-center gap-s corner-full edge-s border-border text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none max-md:w-9 max-md:justify-center md:px-l md:text-body-m md:font-medium"
               >
                 <ArrowLeftIcon aria-hidden className="size-4" />
                 <span className="hidden md:inline">{t("header.backToWebsite")}</span>

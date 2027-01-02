@@ -88,14 +88,14 @@ export function CustomerEmailPreview({
               <CustomerEmailPreviewRenderer
                 context={contextQuery.data}
                 preview={preview}
-                frameClassName="h-[60vh]"
+                frameClassName="h-[60dvh]"
               />
             ) : contextQuery.isError ? (
-              <div className="flex h-[60vh] items-center justify-center corner-m edge-s border-dashed p-xxl text-center">
+              <div className="flex h-[60dvh] items-center justify-center corner-m edge-s border-dashed p-xxl text-center">
                 <FieldError className="text-body-s">{t("previewError")}</FieldError>
               </div>
             ) : (
-              <Skeleton className="h-[60vh] w-full corner-m" />
+              <Skeleton className="h-[60dvh] w-full corner-m" />
             )}
           </DialogPanel>
           <DialogFooter>

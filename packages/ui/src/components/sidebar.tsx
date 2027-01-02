@@ -312,10 +312,10 @@ function Sidebar({
         data-slot="sidebar-container"
         data-side={side}
         className={cn(
-          "fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) data-[side=left]:left-0 data-[side=left]:group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)] data-[side=right]:right-0 data-[side=right]:group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)] md:flex",
+          "fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) data-[side=left]:left-[env(safe-area-inset-left,0px)] data-[side=left]:group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)] data-[side=right]:right-[env(safe-area-inset-right,0px)] data-[side=right]:group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)] md:flex",
           // Adjust the padding for floating and inset variants.
           variant === "floating" || variant === "inset"
-            ? "p-m group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4))+2px)]"
+            ? "p-m pb-[max(var(--space-m),env(safe-area-inset-bottom,0px))] group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4))+2px)]"
             : "group-data-[collapsible=icon]:w-(--sidebar-width-icon) group-data-[side=left]:edge-r-s group-data-[side=right]:edge-l-s",
           className,
         )}
@@ -512,7 +512,7 @@ function SidebarGroupAction({
           "group-data-[collapsible=icon]:hidden",
           "after:absolute after:-inset-2",
           "focus-visible:ring-2",
-          "md:after:hidden",
+          "md:not-pointer-coarse:after:hidden",
           "[&>svg]:size-4 [&>svg]:shrink-0",
           className,
         ),
@@ -593,7 +593,7 @@ const sidebarMenuButtonVariants = cva(
     // icon alone, its name in the tooltip (or the section's flyout). The
     // labels under the icons were dropped: they cost a wide rail and were cut
     // in German, Russian, Polish, Spanish and Dutch.
-    "group-has-data-[sidebar=menu-action]/menu-item:pr-[calc(var(--space-xxl)*4/3)] group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:size-10! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-zero!",
+    "group-has-data-[sidebar=menu-action]/menu-item:pr-[calc(var(--space-xxl)*4/3)] group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:size-10! pointer-coarse:group-data-[collapsible=icon]:size-11! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-zero!",
     // Alone in its disc the icon takes 20px; the label stays for screen
     // readers only.
     "group-data-[collapsible=icon]:[&_svg]:size-5 [&>span:last-child]:truncate group-data-[collapsible=icon]:[&>span:last-child]:sr-only",
@@ -606,7 +606,7 @@ const sidebarMenuButtonVariants = cva(
       },
       size: {
         // 36px rows for 14px labels, the height of the back office's controls.
-        default: "h-9 text-body-m",
+        default: "h-9 text-body-m pointer-coarse:h-11",
         sm: "h-7 text-body-s",
         lg: "h-12 text-body-m",
       },
@@ -702,10 +702,10 @@ function SidebarMenuAction({
           "peer-data-[size=sm]/menu-button:top-1",
           "after:absolute after:-inset-2",
           "focus-visible:ring-2",
-          "md:after:hidden",
+          "md:not-pointer-coarse:after:hidden",
           "[&>svg]:size-4 [&>svg]:shrink-0",
           showOnHover &&
-            "peer-data-active/menu-button:text-foreground group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 aria-expanded:opacity-100 md:opacity-0",
+            "peer-data-active/menu-button:text-foreground group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 aria-expanded:opacity-100 md:not-pointer-coarse:opacity-0",
           className,
         ),
       },

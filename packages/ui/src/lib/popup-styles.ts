@@ -28,7 +28,7 @@ export const POPUP_WRAPPER_MOTION =
 
 /** One row of a list. Highlight = keyboard or pointer, same wash. */
 export const POPUP_ITEM =
-  "relative flex min-h-9 sm:min-h-8 cursor-default select-none items-center gap-l corner-l px-l py-s text-left text-body-m font-medium text-foreground/85 outline-none transition-colors duration-100 ease-lagon data-highlighted:bg-accent data-highlighted:text-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground data-highlighted:[&_svg:not([class*='text-'])]:text-foreground";
+  "relative flex min-h-9 sm:min-h-8 pointer-coarse:min-h-11 cursor-default select-none items-center gap-l corner-l px-l py-s text-left text-body-m font-medium text-foreground/85 outline-none transition-colors duration-100 ease-lagon data-highlighted:bg-accent data-highlighted:text-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground data-highlighted:[&_svg:not([class*='text-'])]:text-foreground";
 
 /** The chosen entry of a select or combobox (Base UI `data-selected`). */
 export const POPUP_ITEM_SELECTED = "data-selected:text-primary data-selected:font-semibold";

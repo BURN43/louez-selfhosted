@@ -203,8 +203,8 @@ export function CustomerCombobox({
           its own scroll container on top of this one. */}
       <CommandList
         className={cn(
-          "max-h-[min(calc(var(--available-height,100vh)-8rem),22rem)]",
-          isMobile && "max-h-[50vh]",
+          "max-h-[min(calc(var(--available-height,100dvh)-8rem),22rem)]",
+          isMobile && "max-h-[50dvh]",
         )}
       >
         <CommandGroup>
@@ -298,7 +298,7 @@ export function CustomerCombobox({
     <Popover open={open} onOpenChange={handleOpenChange}>
       <PopoverTrigger render={trigger}>{triggerChildren}</PopoverTrigger>
       <PopoverContent
-        className="max-h-[calc(100vh-2rem)] w-[calc(100vw-2rem)] max-w-(--available-width) p-zero pt-m *:p-zero sm:w-[max(var(--anchor-width),25rem)]"
+        className="max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] max-w-(--available-width) p-zero pt-m *:p-zero sm:w-[max(var(--anchor-width),25rem)]"
         align="start"
         // A list that drops from its field: under it, or above when the room is
         // there, never beside it. The list shortens to the room it has.

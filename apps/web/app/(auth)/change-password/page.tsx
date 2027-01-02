@@ -50,7 +50,7 @@ const ChangePasswordPage = async ({
   // The sign-in's frame: the lockup over a centred column, a sky beside it.
   return (
     <AuthLagonScope>
-      <main className="flex min-h-screen p-m">
+      <main className="flex min-h-dvh p-m">
         <div className="bg-background flex flex-1 flex-col items-center p-xxl lg:p-[calc(var(--space-xxl)*2)]">
           <LouezLockup className="w-full" />
           <div className="my-auto w-full max-w-md py-xxl">

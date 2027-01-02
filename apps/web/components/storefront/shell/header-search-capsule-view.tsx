@@ -55,8 +55,7 @@ export const HeaderSearchCapsuleView = ({
           onChange={(event) => onQueryChange(event.target.value)}
           aria-label={t("search")}
           placeholder={t("searchPlaceholder")}
-          // 16 px under `md`, or iOS zooms the page on focus.
-          className="min-w-0 flex-1 bg-transparent text-body-l outline-none placeholder:text-muted-foreground md:text-body-m"
+          className="h-full min-w-0 flex-1 bg-transparent text-body-l outline-none placeholder:text-muted-foreground md:text-body-m"
         />
         {query ? (
           <button
@@ -64,7 +63,7 @@ export const HeaderSearchCapsuleView = ({
             onClick={onClear}
             aria-label={t("clearSearch")}
             className={cn(
-              "flex size-8 shrink-0 items-center justify-center",
+              "touch-target relative flex size-8 shrink-0 items-center justify-center",
               "corner-full",
               "text-muted-foreground transition-colors",
               "hover:bg-muted hover:text-foreground",
@@ -99,7 +98,7 @@ export const HeaderSearchCapsuleView = ({
         shape="round"
         tone="primary"
         variant="solid"
-        className="ms-xs transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+        className="touch-target relative ms-xs transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
       >
         <SearchIcon aria-hidden className="size-4" />
       </IconTile>

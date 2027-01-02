@@ -7,7 +7,7 @@ import { NextIntlClientProvider } from "next-intl";
 
 import { WhatsNewContext } from "@/components/shared/whats-new-provider";
 import { useAppForm } from "@/hooks/form/form";
-import { mount } from "@/lib/testing/dom";
+import { mount, settle } from "@/lib/testing/dom";
 import messages from "@/messages/en.json";
 
 import { ProductImageGallery } from "../[id]/components/product-image-gallery";
@@ -88,12 +88,22 @@ const failImage = (container: HTMLElement, src: string) => {
   });
 };
 
-const MediaFields = ({ removed }: { removed: number[] }) => {
-  const form = useAppForm({ defaultValues: { images: [KEPT, GONE], videoUrl: "" } });
+const MediaFields = ({
+  removed,
+  images = [KEPT, GONE],
+  onReorder = noop,
+  onReplace = noop,
+}: {
+  removed: number[];
+  images?: string[];
+  onReorder?: (images: string[]) => void;
+  onReplace?: (index: number, file: File) => void;
+}) => {
+  const form = useAppForm({ defaultValues: { images, videoUrl: "" } });
   return (
     <ProductMediaFields
       form={form as never}
-      imagesPreviews={[KEPT, GONE]}
+      imagesPreviews={images}
       isDragging={false}
       isUploadingImages={false}
       handleImageUpload={noop}
@@ -102,8 +112,9 @@ const MediaFields = ({ removed }: { removed: number[] }) => {
       handleDragLeave={noop}
       handleDrop={noop}
       removeImage={(index) => removed.push(index)}
-      reorderImages={noop}
+      reorderImages={onReorder}
       recropImage={noop}
+      replaceImage={onReplace}
       canRecrop
       imageEnhance={imageEnhance}
       imageHistory={[]}
@@ -130,6 +141,81 @@ test("the form names a photo that no longer loads, leaves it out of the count, a
     `[aria-label="${copy.removeImage}"]`,
   );
   act(() => removeButtons[1]?.click());
+  assert.deepEqual(removed, [1]);
+});
+
+const FIVE = [1, 2, 3, 4, 5].map((n) => `https://images.test/${n}.jpg`);
+
+const openActions = async (position: number) => {
+  const name = copy.imageActions.replace("{position}", String(position));
+  const trigger = document.querySelector<HTMLElement>(`[aria-label="${name}"]`);
+  assert.ok(trigger, `photo ${position} has its actions button`);
+  await act(async () => trigger.click());
+  await settle();
+};
+
+const press = async (role: string, label: string) => {
+  const item = [...document.querySelectorAll<HTMLElement>(role)].find(
+    (node) => node.textContent === label,
+  );
+  assert.ok(item, `${label} is offered`);
+  await act(async () => item.click());
+  await settle();
+};
+const MENU_ITEM = '[role="menuitem"]';
+
+test("five photos: the limit is explained, and each one can still be replaced", async () => {
+  const replaced: [number, string][] = [];
+  const container = render(
+    <MediaFields
+      removed={[]}
+      images={FIVE}
+      onReplace={(index, file) => replaced.push([index, file.name])}
+    />,
+  );
+  assert.ok(container.textContent?.includes(copy.imagesLimitReached.replace("{max}", "5")));
+
+  await openActions(4);
+  await press(MENU_ITEM, copy.imageReplace);
+  const input = container.querySelector<HTMLInputElement>(
+    `input[aria-label="${copy.imageReplace}"]`,
+  );
+  assert.ok(input);
+  const file = new window.File(["x"], "new.png", { type: "image/png" });
+  Object.defineProperty(input, "files", { value: [file], configurable: true });
+  act(() => {
+    input.dispatchEvent(new window.Event("change", { bubbles: true }) as unknown as Event);
+  });
+  assert.deepEqual(replaced, [[3, "new.png"]]);
+});
+
+test("the actions menu orders the photos", async () => {
+  const orders: string[][] = [];
+  render(<MediaFields removed={[]} images={FIVE} onReorder={(next) => orders.push(next)} />);
+  const [a, b, c, d, e] = FIVE;
+
+  await openActions(3);
+  await press(MENU_ITEM, copy.imageSetMain);
+  await openActions(3);
+  await press(MENU_ITEM, copy.imageMoveForward);
+  await openActions(3);
+  await press(MENU_ITEM, copy.imageMoveBack);
+  assert.deepEqual(orders, [
+    [c, a, b, d, e],
+    [a, c, b, d, e],
+    [a, b, d, c, e],
+  ]);
+});
+
+test("the actions menu asks before it deletes a photo", async () => {
+  const removed: number[] = [];
+  render(<MediaFields removed={removed} images={FIVE} />);
+
+  await openActions(2);
+  await press(MENU_ITEM, copy.removeImage);
+  assert.deepEqual(removed, []);
+  assert.ok(document.body.textContent?.includes(copy.imageDeleteTitle));
+  await press('[role="alertdialog"] button', copy.removeImage);
   assert.deepEqual(removed, [1]);
 });
 

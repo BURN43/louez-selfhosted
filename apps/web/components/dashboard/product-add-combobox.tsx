@@ -194,8 +194,8 @@ export function ProductAddCombobox({
       <CommandList
         className={cn(
           "max-h-[max(12rem,min(26rem,calc(var(--available-height)-8rem)))] not-empty:pt-zero",
-          isMobile && "max-h-[50vh]",
-          !isMobile && presentation === "dialog" && "max-h-[min(30rem,60vh)]",
+          isMobile && "max-h-[50dvh]",
+          !isMobile && presentation === "dialog" && "max-h-[min(30rem,60dvh)]",
         )}
       >
         <CommandGroup>

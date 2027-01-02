@@ -75,9 +75,17 @@ const NATIVE_APP_VIEWPORT: Viewport = {
   interactiveWidget: "resizes-content",
 };
 
+// A browser or the installed web app: edge to edge, so the `env(safe-area-inset-*)`
+// the bars and layers count on are real under a notch and a home indicator.
+const BROWSER_VIEWPORT: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
 export async function generateViewport(): Promise<Viewport> {
   const nativeApp = await getNativeAppContext();
-  return nativeApp.isNativeApp ? NATIVE_APP_VIEWPORT : {};
+  return nativeApp.isNativeApp ? NATIVE_APP_VIEWPORT : BROWSER_VIEWPORT;
 }
 
 // Read at request time, so the prebuilt image honors LOUEZ_INSTANCE_NAME and

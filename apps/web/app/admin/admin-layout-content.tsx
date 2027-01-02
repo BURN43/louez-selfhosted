@@ -52,7 +52,7 @@ export const AdminLayoutContent = async ({ children }: { children: React.ReactNo
           disableTransitionOnChange
         >
           <LagonThemeRoot />
-          <div className="theme-lagon bg-muted min-h-screen">
+          <div className="theme-lagon bg-muted min-h-dvh">
             <AdminHeader userEmail={session.user.email || ""} userImage={session.user.image} />
             <main className="mx-auto max-w-7xl px-xl py-[calc(var(--space-xxl)*4/3)] sm:px-xxl lg:px-[calc(var(--space-xxl)*4/3)]">
               {children}

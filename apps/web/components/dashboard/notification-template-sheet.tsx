@@ -773,7 +773,7 @@ export function NotificationTemplateSheet({
       <DialogPopup
         initialFocus={autoFocus}
         finalFocus={autoFocus}
-        className="sm:max-w-4xl p-zero gap-zero max-h-[90vh] overflow-hidden"
+        className="sm:max-w-4xl p-zero gap-zero max-h-[90dvh] overflow-hidden"
       >
         {/* A plain header: the message's name and what is edited, the
             Email / SMS switch on the same line. */}

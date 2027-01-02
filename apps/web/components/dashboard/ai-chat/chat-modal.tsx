@@ -23,7 +23,7 @@ export const ChatModal = ({ open, onOpenChange, chat, access }: ChatModalProps) 
     <DialogPopup
       showCloseButton={false}
       bottomStickOnMobile
-      className="dashboard flex h-[min(80vh,720px)] w-full flex-col overflow-hidden sm:max-w-2xl"
+      className="dashboard flex h-[min(80dvh,720px)] w-full flex-col overflow-hidden sm:max-w-2xl"
     >
       <ChatSurface
         chat={chat}

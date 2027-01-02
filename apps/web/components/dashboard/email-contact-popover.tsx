@@ -91,7 +91,7 @@ export const EmailContactPopover = ({
           children
             ? className
             : cn(
-                "text-body-m underline-offset-4",
+                "text-body-m underline-offset-4 pointer-coarse:min-h-11",
                 "cursor-pointer text-muted-foreground",
                 "hover:text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
                 className,

@@ -7,7 +7,7 @@ export const instant = false;
 
 const AdminLayout = ({ children }: { children: React.ReactNode }) => {
   return (
-    <Suspense fallback={<div className="theme-lagon min-h-screen bg-muted" />}>
+    <Suspense fallback={<div className="theme-lagon min-h-dvh bg-muted" />}>
       <AdminLayoutContent>{children}</AdminLayoutContent>
     </Suspense>
   );

@@ -83,7 +83,7 @@ export function InvitationContent({
   const getInitial = (value: string) => value.charAt(0).toUpperCase();
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background p-xl">
+    <div className="min-h-dvh flex items-center justify-center bg-background p-xl">
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
           <div className="flex justify-center mb-xl">

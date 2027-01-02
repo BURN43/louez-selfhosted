@@ -11,7 +11,7 @@ export const NotFoundContent = async () => {
 
   return (
     // Louez's own 404 wears Lagon, like the sign-in: its type, its blue, AA buttons (audit AA 2026-11-30).
-    <div className="dashboard theme-lagon flex min-h-screen items-center justify-center bg-background p-xl">
+    <div className="dashboard theme-lagon flex min-h-dvh items-center justify-center bg-background p-xl">
       <LagonThemeRoot />
       <div className="text-center max-w-md">
         {/* Kept at its 80px (40px icon) over the 2xl step (64px): drop the

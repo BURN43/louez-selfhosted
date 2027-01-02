@@ -10,7 +10,7 @@ export const instant = false;
 const ActiveStoreLayout = ({ children }: { children: React.ReactNode }) => (
   <>
     <LagonThemeRoot />
-    <div className="dashboard theme-lagon bg-background min-h-screen px-xl py-[calc(var(--space-xxl)*4/3)] sm:py-[calc(var(--space-xxl)*2)]">
+    <div className="dashboard theme-lagon bg-background min-h-dvh px-xl py-[calc(var(--space-xxl)*4/3)] sm:py-[calc(var(--space-xxl)*2)]">
       <div className="mx-auto w-full max-w-md space-y-xxl">
         <Logo className="text-foreground" />
         <Suspense>{children}</Suspense>

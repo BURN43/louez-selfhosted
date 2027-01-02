@@ -31,7 +31,7 @@ const PasswordAlertPage = async () => {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-xl items-center px-xl py-[calc(var(--space-xxl)*2)]">
+    <main className="mx-auto flex min-h-dvh w-full max-w-xl items-center px-xl py-[calc(var(--space-xxl)*2)]">
       <PasswordAlertCard email={session.user.email} available={canRemovePassword()} />
     </main>
   );

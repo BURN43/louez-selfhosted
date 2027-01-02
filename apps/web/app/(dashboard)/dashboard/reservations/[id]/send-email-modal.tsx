@@ -479,7 +479,7 @@ export function SendEmailModal({
                   context={previewContext}
                   customMessage={customMessage}
                   customSubject={customSubject}
-                  frameClassName="h-[52vh] min-h-72"
+                  frameClassName="h-[52dvh] min-h-72"
                   reservationId={reservationId}
                   templateId={selectedTemplate}
                 />

@@ -180,6 +180,7 @@ export function ProductFormCreateCard(props: ProductFormCreateCardProps) {
           removeImage={props.removeImage}
           reorderImages={props.reorderImages}
           recropImage={props.recropImage}
+          replaceImage={props.replaceImage}
           canRecrop={props.canRecrop}
           imageEnhance={props.imageEnhance}
           imageHistory={props.imageHistory}

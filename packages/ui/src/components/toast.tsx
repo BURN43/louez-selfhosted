@@ -45,15 +45,18 @@ function ToastProvider({ children, position = "bottom-right", ...props }: ToastP
 }
 
 const VIEWPORT_POSITION_CLASSES: Record<ToastPosition, string> = {
-  "top-left": "top-4 sm:top-8 left-4 sm:left-8 bottom-auto right-auto",
-  "top-center": "top-4 sm:top-8 left-1/2 -translate-x-1/2 bottom-auto right-auto",
-  "top-right": "top-4 sm:top-8 right-4 sm:right-8 bottom-auto left-auto",
+  "top-left":
+    "top-[calc(env(safe-area-inset-top,0px)+--spacing(4))] sm:top-[calc(env(safe-area-inset-top,0px)+--spacing(8))] left-4 sm:left-8 bottom-auto right-auto",
+  "top-center":
+    "top-[calc(env(safe-area-inset-top,0px)+--spacing(4))] sm:top-[calc(env(safe-area-inset-top,0px)+--spacing(8))] left-1/2 -translate-x-1/2 bottom-auto right-auto",
+  "top-right":
+    "top-[calc(env(safe-area-inset-top,0px)+--spacing(4))] sm:top-[calc(env(safe-area-inset-top,0px)+--spacing(8))] right-4 sm:right-8 bottom-auto left-auto",
   "bottom-left":
-    "bottom-[calc(var(--dashboard-tabbar-h,0px)+--spacing(4))] sm:bottom-8 left-4 sm:left-8 top-auto right-auto",
+    "bottom-[calc(max(var(--dashboard-tabbar-h,0px),env(safe-area-inset-bottom,0px))+--spacing(4))] sm:bottom-[calc(env(safe-area-inset-bottom,0px)+--spacing(8))] left-4 sm:left-8 top-auto right-auto",
   "bottom-center":
-    "bottom-[calc(var(--dashboard-tabbar-h,0px)+--spacing(4))] sm:bottom-8 left-1/2 -translate-x-1/2 top-auto right-auto",
+    "bottom-[calc(max(var(--dashboard-tabbar-h,0px),env(safe-area-inset-bottom,0px))+--spacing(4))] sm:bottom-[calc(env(safe-area-inset-bottom,0px)+--spacing(8))] left-1/2 -translate-x-1/2 top-auto right-auto",
   "bottom-right":
-    "bottom-[calc(var(--dashboard-tabbar-h,0px)+--spacing(4))] sm:bottom-8 right-4 sm:right-8 top-auto left-auto",
+    "bottom-[calc(max(var(--dashboard-tabbar-h,0px),env(safe-area-inset-bottom,0px))+--spacing(4))] sm:bottom-[calc(env(safe-area-inset-bottom,0px)+--spacing(8))] right-4 sm:right-8 top-auto left-auto",
 };
 
 function Toasts({ position = "bottom-right" }: { position: ToastPosition }) {

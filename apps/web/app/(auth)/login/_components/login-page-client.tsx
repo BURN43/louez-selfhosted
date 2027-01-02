@@ -97,7 +97,7 @@ export const LoginPageClient = ({
   // figures, how joining reeent works; on phones the panel follows the form.
   if (signupOrigin === REEENT_SIGNUP_ORIGIN) {
     return (
-      <div className="bg-background grid min-h-screen lg:grid-cols-2">
+      <div className="bg-background grid min-h-dvh lg:grid-cols-2">
         <main className="relative flex flex-col items-center px-4 pt-11 pb-7 lg:justify-center lg:px-16 lg:pt-12 lg:pb-24">
           <div className="w-full max-w-[420px] space-y-4">
             {referralBanner}
@@ -114,7 +114,7 @@ export const LoginPageClient = ({
 
   return (
     <AuthLagonScope>
-      <div className="flex min-h-screen p-m">
+      <div className="flex min-h-dvh p-m">
         {/* --legal-line-clearance under lg: room for the legal line (absolute, up to 3 lines on a
           phone) so it never covers the form when its links row and errors make it taller
           (iPhone SE, zoom 200 %). The step sits in the middle of the column (my-auto); the lockup

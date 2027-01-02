@@ -138,7 +138,7 @@ export const HeroImagesField = ({
                 variant="destructive"
                 size="icon-xs"
                 aria-label={t("removeImage")}
-                className="absolute top-1 right-1 opacity-0 transition-opacity focus-visible:opacity-100 group-hover:opacity-100"
+                className="absolute top-1 right-1 opacity-0 transition-opacity focus-visible:opacity-100 group-hover:opacity-100 pointer-coarse:opacity-100"
                 onClick={() => remove(image)}
               >
                 <X aria-hidden />

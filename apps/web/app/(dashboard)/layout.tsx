@@ -36,7 +36,7 @@ export const instant = false;
 
 const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-background" />}>
+    <Suspense fallback={<div className="min-h-dvh bg-background" />}>
       {/* The Graphical editor, in development only (graphical/editor-root.tsx);
           the content's ThemeProvider hands it the color mode. */}
       <GraphicalEditorRoot>

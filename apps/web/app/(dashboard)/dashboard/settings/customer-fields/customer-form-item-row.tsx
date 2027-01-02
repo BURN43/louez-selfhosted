@@ -88,7 +88,7 @@ export const CustomerFormItemRow = ({ scope, item, index }: CustomerFormItemRowP
               ref={handleRef}
               type="button"
               aria-label={t("field.drag")}
-              className="text-muted-foreground hover:bg-well-hover hover:text-foreground focus-visible:ring-ring flex size-6 pointer-coarse:size-8 cursor-grab touch-none items-center justify-center corner-s outline-none focus-visible:ring-2 active:cursor-grabbing"
+              className="text-muted-foreground hover:bg-well-hover hover:text-foreground focus-visible:ring-ring touch-target relative flex size-6 pointer-coarse:size-8 cursor-grab touch-none items-center justify-center corner-s outline-none focus-visible:ring-2 active:cursor-grabbing"
             >
               <GripVertical className="size-4" />
             </button>
@@ -111,7 +111,7 @@ export const CustomerFormItemRow = ({ scope, item, index }: CustomerFormItemRowP
                       data-no-drag
                       aria-label={t("field.delete")}
                       onClick={() => requestDelete(item.definition.id)}
-                      className="text-muted-foreground hover:bg-destructive/10 hover:text-destructive focus-visible:ring-ring flex size-6 pointer-coarse:size-8 items-center justify-center rounded-full outline-none focus-visible:ring-2"
+                      className="text-muted-foreground hover:bg-destructive/10 hover:text-destructive focus-visible:ring-ring touch-target relative flex size-6 pointer-coarse:size-8 items-center justify-center rounded-full outline-none focus-visible:ring-2"
                     />
                   }
                 >

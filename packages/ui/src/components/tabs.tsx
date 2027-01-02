@@ -70,6 +70,8 @@ function TabsTab({ className, ...props }: TabsPrimitive.Tab.Props) {
     <TabsPrimitive.Tab
       className={cn(
         UNDERLINE_HOVER,
+        // A 44px target under a finger; `after` already draws the underline.
+        "pointer-coarse:before:absolute pointer-coarse:before:inset-x-0 pointer-coarse:before:top-1/2 pointer-coarse:before:h-11 pointer-coarse:before:-translate-y-1/2",
         "relative flex h-9 shrink-0 grow items-center justify-center gap-s",
         "corner-s edge-s px-[calc(var(--spacing)*2.5_-_1px)]",
         "whitespace-nowrap font-medium text-body-l",

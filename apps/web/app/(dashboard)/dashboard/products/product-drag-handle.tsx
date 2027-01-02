@@ -61,7 +61,7 @@ export const ProductDragHandle = ({
       title={title}
       onClick={blocked ? onBlockedClick : undefined}
       className={cn(
-        "flex size-7 items-center justify-center",
+        "touch-target relative flex size-7 items-center justify-center",
         "corner-s",
         "text-muted-foreground/85 cursor-grab touch-none outline-none",
         "group-hover/row:text-muted-foreground",

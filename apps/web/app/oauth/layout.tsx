@@ -7,7 +7,7 @@ export const instant = false;
 
 const OAuthLayout = ({ children }: { children: React.ReactNode }) => {
   return (
-    <Suspense fallback={<div className="dashboard theme-lagon bg-background min-h-screen" />}>
+    <Suspense fallback={<div className="dashboard theme-lagon bg-background min-h-dvh" />}>
       <OAuthLayoutContent>{children}</OAuthLayoutContent>
     </Suspense>
   );

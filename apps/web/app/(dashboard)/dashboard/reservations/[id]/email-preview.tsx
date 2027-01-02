@@ -155,7 +155,7 @@ export function EmailPreviewDialog({
         </DialogHeader>
 
         <DialogPanel>
-          <EmailPreview {...previewProps} enabled={open} frameClassName="h-[45vh]" />
+          <EmailPreview {...previewProps} enabled={open} frameClassName="h-[45dvh]" />
         </DialogPanel>
 
         <DialogFooter>

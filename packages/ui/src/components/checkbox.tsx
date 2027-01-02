@@ -11,7 +11,7 @@ function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) {
   return (
     <CheckboxPrimitive.Root
       className={cn(
-        "relative inline-flex size-4.5 shrink-0 items-center justify-center",
+        "touch-target relative inline-flex size-4.5 shrink-0 items-center justify-center",
         "corner-s edge-s",
         "border-control bg-background shadow-none outline-none ring-ring transition-shadow",
         "not-dark:bg-clip-padding",

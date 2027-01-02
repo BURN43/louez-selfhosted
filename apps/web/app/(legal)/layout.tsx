@@ -8,7 +8,7 @@ export const instant = false;
 
 const LegalLayout = ({ children }: { children: React.ReactNode }) => {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-background" />}>
+    <Suspense fallback={<div className="min-h-dvh bg-background" />}>
       <LegalLayoutContent>{children}</LegalLayoutContent>
     </Suspense>
   );

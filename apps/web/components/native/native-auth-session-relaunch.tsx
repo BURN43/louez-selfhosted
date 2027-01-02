@@ -42,7 +42,7 @@ export const NativeAuthSessionRelaunch = ({
   return (
     <>
       <DashboardBreadcrumbLabel label={t("title")} />
-      <div className="flex min-h-[50vh] items-center justify-center">
+      <div className="flex min-h-[50dvh] items-center justify-center">
         <Card className="w-full max-w-md">
           <CardHeader className="text-center">
             <CardTitle className="flex items-center justify-center gap-m">

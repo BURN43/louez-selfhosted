@@ -60,7 +60,7 @@
     :not(:has([data-dashboard-header]:not([hidden], [hidden] *))),
     [data-native-header-hidden] > *
   )
-  :is(.min-h-screen, .min-h-svh) {
+  :is(.min-h-screen, .min-h-dvh, .min-h-svh) {
   min-height: calc(100vh - var(--louez-native-top-inset, 0px));
 }
 
@@ -382,7 +382,7 @@
       :not(:has([data-dashboard-header]:not([hidden], [hidden] *))),
       [data-native-header-hidden] > *
     )
-    :is(.min-h-screen, .min-h-svh) {
+    :is(.min-h-screen, .min-h-dvh, .min-h-svh) {
     min-height: 0;
   }
 }

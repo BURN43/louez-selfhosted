@@ -62,7 +62,7 @@ export const DashboardLayoutContent = async ({ children }: { children: React.Rea
               disableTransitionOnChange
             >
               <LagonThemeRoot />
-              <div className="theme-lagon min-h-screen bg-background text-foreground print:min-h-0">
+              <div className="theme-lagon min-h-dvh bg-background text-foreground print:min-h-0">
                 {children}
               </div>
               <NewVersionNotice audience="dashboard" />
@@ -99,7 +99,7 @@ export const DashboardLayoutContent = async ({ children }: { children: React.Rea
         nav (packages/ui/src/styles/globals.css, docs/design/DA.md). */}
       <LagonThemeRoot />
       {/* A page's height on paper: no blank page after a printed sheet. */}
-      <div className="theme-lagon bg-background text-foreground min-h-screen print:min-h-0">
+      <div className="theme-lagon bg-background text-foreground min-h-dvh print:min-h-0">
         <DialogCielProvider>{children}</DialogCielProvider>
       </div>
       <SwRegister />

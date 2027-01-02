@@ -22,12 +22,15 @@ const Select = SelectPrimitive.Root;
 function SelectTrigger({
   className,
   size = "default",
-  touch = false,
+  touch = size !== "sm",
   children,
   ...props
 }: SelectPrimitive.Trigger.Props & {
   size?: "sm" | "default" | "lg";
-  /** On a touch screen, grows the trigger to a 44px target. No change with a mouse. */
+  /**
+   * On a touch screen, grows the trigger to a 44px target; on by default,
+   * except for a `sm` trigger. No change with a mouse.
+   */
   touch?: boolean;
 }) {
   const controlsDisabled = useControlsDisabled();

@@ -1376,3 +1376,81 @@
 .root {
   isolation: isolate;
 }
+
+/* iOS zooms the page when a focused field is set under 16px, at any screen
+   width: on a touch screen, whatever takes text reads at 16px at least, and
+   keeps a larger inherited size. Unlayered on purpose: it outranks every
+   text utility (`text-body-m`, `sm:text-body-m`) a field carries. A mouse
+   keeps the field's own size. Pinch zoom stays on. */
+@media (pointer: coarse) {
+  :is(
+    input:not(
+      [type="checkbox"],
+      [type="radio"],
+      [type="range"],
+      [type="color"],
+      [type="file"],
+      [type="button"],
+      [type="submit"],
+      [type="reset"],
+      [type="image"],
+      [type="hidden"]
+    ),
+    textarea,
+    select,
+    [contenteditable]:not([contenteditable="false"]),
+    [role="textbox"],
+    [role="searchbox"]
+  ) {
+    font-size: max(16px, 1em);
+  }
+}
+
+/* On a touch screen, a control drawn smaller than 44px answers on 44px: its
+   `::after` widens the target around its centre and paints nothing. For a
+   positioned control (`relative`, `absolute`) whose `::after` is free. */
+@utility touch-target {
+  @media (pointer: coarse) {
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: max(100%, 44px);
+      height: max(100%, 44px);
+      translate: -50% -50%;
+    }
+  }
+}
+
+/* Edge to edge (`viewport-fit=cover`): the page and the layers fixed over it
+   keep clear of the notch, on the side in landscape and above when nothing
+   else does. Bars at the bottom pad themselves above the home indicator. The
+   native app places its own layers (apps/web/app/styles/native-app.css). */
+:root:not([data-native-app]) {
+  & body {
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+
+  &
+    :is(
+      [data-slot="dialog-viewport"],
+      [data-slot="sheet-viewport"],
+      [data-slot="drawer-viewport"],
+      [data-slot="command-dialog-viewport"],
+      [data-slot="action-bar"]:is([data-placement="fixed"], [data-placement="floating"])
+    ) {
+    left: env(safe-area-inset-left, 0px);
+    right: env(safe-area-inset-right, 0px);
+  }
+
+  &
+    :is(
+      [data-slot="dialog-viewport"],
+      [data-slot="sheet-viewport"],
+      [data-slot="command-dialog-viewport"]
+    ) {
+    top: env(safe-area-inset-top, 0px);
+  }
+}

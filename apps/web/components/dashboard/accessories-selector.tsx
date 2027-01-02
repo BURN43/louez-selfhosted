@@ -127,7 +127,7 @@ function AccessoryRow({
         type="button"
         aria-label={`${tProducts("reorder")} — ${product.name}`}
         disabled={disabled}
-        className="text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 -ms-m flex size-8 shrink-0 cursor-grab touch-none items-center justify-center corner-s outline-none focus-visible:ring-2 active:cursor-grabbing disabled:cursor-default"
+        className="text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 touch-target relative -ms-m flex size-8 shrink-0 cursor-grab touch-none items-center justify-center corner-s outline-none focus-visible:ring-2 active:cursor-grabbing disabled:cursor-default"
       >
         <GripVertical className="size-4" />
       </button>

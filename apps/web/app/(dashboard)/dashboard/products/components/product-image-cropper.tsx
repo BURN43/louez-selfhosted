@@ -119,7 +119,7 @@ export function ProductImageCropper({
         <div className="relative w-full">
           <Cropper.Viewport
             wheel="zoom"
-            className="h-[38vh] min-h-56 w-full p-xl sm:h-[44vh] lg:h-[50vh]"
+            className="h-[38dvh] min-h-56 w-full p-xl sm:h-[44dvh] lg:h-[50dvh]"
           >
             <Cropper.Image
               alt={alt}

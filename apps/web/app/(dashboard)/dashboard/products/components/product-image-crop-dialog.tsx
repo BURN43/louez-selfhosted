@@ -255,7 +255,8 @@ export function ProductImageCropDialog({
       >
         <DialogHeader>
           <div className="min-w-0 space-y-m">
-            <DialogTitle>{t(headerCopy.titleKey)}</DialogTitle>
+            {/* Clear of the phone sheet's 44px close button. */}
+            <DialogTitle className="max-sm:pe-10">{t(headerCopy.titleKey)}</DialogTitle>
             <DialogDescription>{t(headerCopy.descriptionKey)}</DialogDescription>
             {/* Under the description rather than in the header's top-right,
                 where it ran into the close button. */}
@@ -359,7 +360,7 @@ export function ProductImageCropDialog({
               {/* The editor's canvas, still empty: the photo drops into a frame
                   that is already there instead of arriving with the frame. */}
               {view === "loading" && (
-                <div className="flex min-h-[40vh] flex-1 items-center justify-center bg-stage lg:min-h-[55vh]">
+                <div className="flex min-h-[40dvh] flex-1 items-center justify-center bg-stage lg:min-h-[55dvh]">
                   <Spinner className="size-6 text-stage-foreground/70" />
                 </div>
               )}
@@ -695,10 +696,10 @@ function ChoiceStepBody({
             stretches to match, never the preview. */}
         <div
           className={cn(
-            "relative aspect-4/3 max-h-[38vh] w-full overflow-hidden",
+            "relative aspect-4/3 max-h-[38dvh] w-full overflow-hidden",
             "corner-l edge-s",
             "bg-muted",
-            "lg:max-h-[46vh] lg:self-start",
+            "lg:max-h-[46dvh] lg:self-start",
           )}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -857,7 +858,7 @@ function ProcessingBody({
     <div className="grid gap-xl sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] sm:items-stretch sm:gap-xxl">
       <div
         className={cn(
-          "relative aspect-4/3 max-h-[32vh] w-full overflow-hidden",
+          "relative aspect-4/3 max-h-[32dvh] w-full overflow-hidden",
           "corner-l edge-s",
           "bg-muted",
         )}

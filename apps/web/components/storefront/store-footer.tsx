@@ -39,12 +39,12 @@ interface StoreFooterProps {
 }
 
 const LINK_CLASS_NAME =
-  "inline-flex min-h-11 items-center text-body-m text-foreground/60 transition-colors hover:text-foreground sm:min-h-9";
+  "inline-flex min-h-11 items-center text-body-m text-foreground/60 transition-colors hover:text-foreground sm:not-pointer-coarse:min-h-9";
 const HEADING_CLASS_NAME = "text-body-s font-heavy tracking-wider text-foreground uppercase";
 /** Pulled back by the icon's inset so the glyphs line up with the rows above. */
 const SOCIAL_LIST_CLASS_NAME = "-ms-l flex flex-wrap items-center sm:-ms-l";
 const SOCIAL_LINK_CLASS_NAME =
-  "flex size-11 items-center justify-center corner-full text-foreground/60 transition-colors hover:text-foreground sm:size-9";
+  "flex size-11 items-center justify-center corner-full text-foreground/60 transition-colors hover:text-foreground sm:not-pointer-coarse:size-9";
 
 /**
  * Footer on the muted band: contact, navigation, legal, account. Two columns
@@ -231,7 +231,8 @@ export const StoreFooter = ({
             </nav>
           </div>
 
-          <div className="flex flex-col gap-m">
+          {/* « Geschäftsbedingungen » is wider than a column of a 320px phone. */}
+          <div className="flex min-w-0 flex-col gap-m wrap-anywhere hyphens-auto">
             <p className={HEADING_CLASS_NAME}>{t("legalInfo")}</p>
             {legalLinks}
           </div>

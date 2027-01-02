@@ -111,10 +111,7 @@ export default async function PartnerSpacePage({
 
   return (
     <div
-      className={cn(
-        "bg-background text-foreground min-h-screen",
-        getStoreThemeClassName(theme.mode),
-      )}
+      className={cn("bg-background text-foreground min-h-dvh", getStoreThemeClassName(theme.mode))}
     >
       {themeStyle ? <style>{themeStyle}</style> : null}
       {/* As on the storefront: the store's mode on <html> too, so what opens

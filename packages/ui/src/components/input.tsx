@@ -14,7 +14,7 @@ type InputProps = Omit<InputPrimitive.Props & React.RefAttributes<HTMLInputEleme
   nativeInput?: boolean;
   /**
    * On a touch screen, grows the control to a 44px target (its border
-   * included). No change with a mouse.
+   * included); on by default, except for a `sm` field. No change with a mouse.
    */
   touch?: boolean;
 };
@@ -24,7 +24,7 @@ function Input({
   size = "default",
   unstyled = false,
   nativeInput = false,
-  touch = false,
+  touch = size !== "sm",
   style,
   ...props
 }: InputProps) {

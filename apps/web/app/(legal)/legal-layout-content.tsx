@@ -10,7 +10,7 @@ export const LegalLayoutContent = async ({ children }: { children: React.ReactNo
     <NextIntlClientProvider messages={messages}>
       {/* Legal pages, account deletion: the back office's palette and type, like the sign-in (audit AA 2026-11-30). */}
       <LagonThemeRoot />
-      <div className="dashboard theme-lagon min-h-screen bg-background">{children}</div>
+      <div className="dashboard theme-lagon min-h-dvh bg-background">{children}</div>
     </NextIntlClientProvider>
   );
 };

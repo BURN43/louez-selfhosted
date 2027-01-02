@@ -22,7 +22,7 @@ export const AuthLayoutContent = async ({ children }: { children: React.ReactNod
   const pages = (
     <NextIntlClientProvider messages={messages}>
       {/* No `.theme-lagon` here: each page wears it (AuthLagonScope) but the sign-in from reeent. */}
-      <div className="dashboard min-h-screen bg-background">{children}</div>
+      <div className="dashboard min-h-dvh bg-background">{children}</div>
       <KlibonTag />
     </NextIntlClientProvider>
   );

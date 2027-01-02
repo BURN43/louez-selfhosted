@@ -147,7 +147,7 @@ const StoreHeader = ({
         <SidebarLink
           href="/dashboard"
           aria-label={tNavigation("home")}
-          className="flex min-w-0 items-center"
+          className="touch-target relative flex min-w-0 items-center"
         >
           <LouezLockup
             className="group-data-[collapsible=icon]:h-8"
@@ -453,9 +453,9 @@ export const DashboardSidebar = ({
             the active tab line up on one width. */}
         <SidebarFooter className="md:px-xxs">
           {/* Utilities, not destinations: in the rail they stay bare icons in
-              a centred 40px square, their name in the tooltip. Stated from
+              a centred 40px square (44px under a finger), their name in the tooltip. Stated from
               here (descendant selector) so it outranks the tile defaults. */}
-          <SidebarMenu className="gap-xs group-data-[collapsible=icon]:[&_[data-sidebar=menu-button]]:mx-auto group-data-[collapsible=icon]:[&_[data-sidebar=menu-button]]:size-10! group-data-[collapsible=icon]:[&_[data-sidebar=menu-button]]:py-zero! group-data-[collapsible=icon]:[&_[data-sidebar=menu-button]>span:last-child]:sr-only">
+          <SidebarMenu className="gap-xs group-data-[collapsible=icon]:[&_[data-sidebar=menu-button]]:mx-auto group-data-[collapsible=icon]:[&_[data-sidebar=menu-button]]:size-10! pointer-coarse:group-data-[collapsible=icon]:[&_[data-sidebar=menu-button]]:size-11! group-data-[collapsible=icon]:[&_[data-sidebar=menu-button]]:py-zero! group-data-[collapsible=icon]:[&_[data-sidebar=menu-button]>span:last-child]:sr-only">
             {/* Prod's nudges: rows like the utilities, a dot on the icon
                 and a × to put them away. */}
             {install.visible && (

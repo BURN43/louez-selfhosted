@@ -26,6 +26,7 @@ import {
   readBlobAsDataUrl,
   readFileAsDataUrl,
 } from "../utils/product-image-crop";
+import { MAX_PRODUCT_IMAGES } from "../utils/product-images";
 import {
   useProductImageEnhance,
   type ProductImageOperation,
@@ -41,8 +42,6 @@ interface UseProductFormMediaParams {
   imageEnhanceEnabled?: boolean;
   imageBackgroundRemovalEnabled?: boolean;
 }
-
-const MAX_PRODUCT_IMAGES = 5;
 
 interface PreparedUploadImage {
   id: string;
@@ -287,6 +286,12 @@ export function useProductFormMedia({
               ...orderedUploadedUrls,
             );
             form.setFieldValue("images", updatedImages);
+            // A new photo in the place of another: the old one leaves with its
+            // versions. A recrop (`sourceUrl`) joins them instead.
+            const replacedUrl = imagesPreviews[options.replaceIndex];
+            if (replacedUrl && !preparedImages.some((prepared) => prepared.sourceUrl)) {
+              nextImageHistory = removeProductImageHistory(nextImageHistory, replacedUrl);
+            }
           } else {
             form.setFieldValue("images", [...imagesPreviews, ...orderedUploadedUrls]);
           }
@@ -384,6 +389,59 @@ export function useProductFormMedia({
       }
     },
     [imagesPreviews.length, t, uploadPreparedImages],
+  );
+
+  /** Puts a new file in the place of a photo, at the photo limit too. */
+  const replaceImage = useCallback(
+    async (index: number, file: File) => {
+      if (!imagesPreviews[index]) return;
+
+      const issue = getImageUploadIssue(file, "product");
+      if (issue) {
+        toastManager.add({
+          title: issue === "tooLarge" ? t("imageSizeError") : t("imageError"),
+          type: "error",
+        });
+        return;
+      }
+
+      setIsPreparingSession(true);
+      try {
+        const id = createCandidateId(index);
+        const dataUrl = await readFileAsDataUrl(file);
+        const mimeType = file.type.toLowerCase();
+
+        if (!isCropSupportedMime(mimeType)) {
+          await uploadPreparedImages([{ id, order: 0, dataUrl }], {
+            mode: "replace",
+            replaceIndex: index,
+          });
+          return;
+        }
+
+        setCropQueueItems([
+          {
+            id,
+            order: 0,
+            mimeType,
+            originalDataUrl: dataUrl,
+            crop: null,
+            resultMode: "original",
+          },
+        ]);
+        setPassthroughQueueItems([]);
+        setCropSessionMode("replace");
+        setReplaceImageIndex(index);
+        setSelectedCropIndex(0);
+        setIsCropDialogOpen(true);
+      } catch (error) {
+        console.error("Image replace error:", error);
+        toastManager.add({ title: t("imageUploadError"), type: "error" });
+      } finally {
+        setIsPreparingSession(false);
+      }
+    },
+    [imagesPreviews, t, uploadPreparedImages],
   );
 
   const handleImageUpload = useCallback(
@@ -960,7 +1018,8 @@ export function useProductFormMedia({
     currentCropItem,
     // A recropped image is already in the form: it goes straight to the editor,
     // the intent step only makes sense for freshly uploaded photos.
-    isFreshCropSession: cropSessionMode === "append",
+    isFreshCropSession:
+      cropSessionMode === "append" || (currentCropItem !== null && !currentCropItem.sourceUrl),
     cropAiSession,
     retryCropAiSession,
     resolveCropAiReviewItem,
@@ -979,6 +1038,7 @@ export function useProductFormMedia({
     selectImageVersion,
     deleteImageVersion,
     recropImage,
+    replaceImage,
     setSelectedCropIndex,
     setCropValue,
     applyCurrentCropAndProceed,

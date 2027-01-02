@@ -41,7 +41,7 @@ export const DashboardContentFrame = ({
               data-phone-nav
               href="/dashboard"
               aria-label="Louez"
-              className="focus-visible:ring-ring/40 shrink-0 corner-m outline-hidden focus-visible:ring-[3px] md:hidden"
+              className="touch-target relative focus-visible:ring-ring/40 shrink-0 corner-m outline-hidden focus-visible:ring-[3px] md:hidden"
             >
               <LogoIcon size={26} className="size-[26px]" />
             </Link>

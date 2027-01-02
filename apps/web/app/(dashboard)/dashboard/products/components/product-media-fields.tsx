@@ -65,12 +65,15 @@ import { extractYouTubeVideoId, getYouTubeThumbnailUrl } from "@/lib/youtube";
 import type { ProductImageEnhanceControls } from "../hooks/use-product-image-enhance";
 import type { ProductFormComponentApi } from "../types";
 import { PRODUCT_IMAGE_ASPECT_RATIO } from "../utils/product-image-crop";
+import { MAX_PRODUCT_IMAGES, moveProductImage } from "../utils/product-images";
+import { ProductImageActionsMenu } from "./product-image-actions-menu";
 import { ProductImageAiLearnMoreDialog } from "./product-image-ai-learn-more";
 import {
   ProductImageAiInlineStatus,
   ProductImageAiTileProgress,
 } from "./product-image-ai-progress";
 import { ProductImageCreditsAlert } from "./product-image-credits-hint";
+import { ProductImageDeleteDialog } from "./product-image-delete-dialog";
 import { ProductImageHistoryDrawer } from "./product-image-history-drawer";
 import { ProductImageSortableItem } from "./product-image-sortable-item";
 
@@ -95,6 +98,8 @@ export interface ProductMediaFieldsProps {
   removeImage: (index: number) => void;
   reorderImages: (images: string[]) => void;
   recropImage: (index: number) => void;
+  /** Puts a new file in the place of a photo. */
+  replaceImage: (index: number, file: File) => void;
   canRecrop: boolean;
   imageEnhance: ProductImageEnhanceControls;
   imageHistory: ProductImageHistory[];
@@ -116,6 +121,7 @@ export function ProductMediaFields({
   removeImage,
   reorderImages,
   recropImage,
+  replaceImage,
   canRecrop,
   imageEnhance,
   imageHistory,
@@ -142,6 +148,32 @@ export function ProductMediaFields({
   const thumbnailsRef = useRef(new Map<string, HTMLImageElement>());
   const { missingImages, markMissing } = useMissingImages();
   const missingCount = imagesPreviews.filter((preview) => missingImages.has(preview)).length;
+
+  const isAtImageLimit = imagesPreviews.length >= MAX_PRODUCT_IMAGES;
+
+  // One picker for every photo: which one it replaces is set as it opens.
+  const replaceInputRef = useRef<HTMLInputElement>(null);
+  const replaceIndexRef = useRef<number | null>(null);
+  const [imageToDelete, setImageToDelete] = useState<string | null>(null);
+
+  const pickReplacement = (index: number) => {
+    replaceIndexRef.current = index;
+    replaceInputRef.current?.click();
+  };
+
+  const handleReplacementPicked = (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    const index = replaceIndexRef.current;
+    event.target.value = "";
+    replaceIndexRef.current = null;
+    if (file && index !== null) replaceImage(index, file);
+  };
+
+  const confirmImageDeletion = () => {
+    const index = imageToDelete === null ? -1 : imagesPreviews.indexOf(imageToDelete);
+    setImageToDelete(null);
+    if (index !== -1) removeImage(index);
+  };
 
   const openLightbox = (index: number) => {
     setLightboxIndex(index);
@@ -279,7 +311,7 @@ export function ProductMediaFields({
                   <div className="flex items-center gap-m">
                     <Label>{t("photos")}</Label>
                     <span className="text-muted-foreground text-body-s tabular-nums">
-                      {imagesPreviews.length - missingCount}/5
+                      {imagesPreviews.length - missingCount}/{MAX_PRODUCT_IMAGES}
                     </span>
                     <NewFeatureBadge featureId="product-image-ai" />
                   </div>
@@ -304,23 +336,52 @@ export function ProductMediaFields({
                       "remove-background",
                     );
 
-                    // Nothing to view, crop or enhance: removing it is the way out,
-                    // so the button does not wait for a hover.
-                    if (missingImages.has(preview)) {
+                    const isMissing = missingImages.has(preview);
+                    const actionsMenu = (
+                      <ProductImageActionsMenu
+                        index={index}
+                        count={imagesPreviews.length}
+                        disabled={isUploadingImages || imageEnhance.isRunning}
+                        enhanceLabel={enhanceActionTitle}
+                        onEnhance={
+                          canEnhance && !isMissing
+                            ? () => imageEnhance.enhanceImage(preview)
+                            : undefined
+                        }
+                        removeBackgroundLabel={removeBackgroundActionTitle}
+                        onRemoveBackground={
+                          imageEnhance.backgroundRemovalEnabled && canRemoveBackground && !isMissing
+                            ? () => imageEnhance.removeBackground(preview)
+                            : undefined
+                        }
+                        onRecrop={canRecrop && !isMissing ? () => recropImage(index) : undefined}
+                        onReplace={() => pickReplacement(index)}
+                        onMove={(to) => reorderImages(moveProductImage(imagesPreviews, index, to))}
+                        onDelete={() => setImageToDelete(preview)}
+                      />
+                    );
+
+                    // Nothing to view, crop or enhance: replacing or removing it is
+                    // the way out, so the buttons do not wait for a hover.
+                    if (isMissing) {
                       return (
                         <ProductImageSortableItem key={preview} preview={preview} index={index}>
                           <div className="flex size-full flex-col items-center justify-center gap-s p-s text-center text-muted-foreground">
                             <ImageOff className="size-4" />
                             <span className="text-body-s font-medium">{t("imageMissing")}</span>
                           </div>
-                          <div data-no-image-drag className="absolute top-1.5 right-1.5 z-10">
+                          <div
+                            data-no-image-drag
+                            className="absolute top-1.5 right-1.5 z-10 flex gap-xs pointer-coarse:top-0.5 pointer-coarse:right-0.5"
+                          >
                             <TileActionButton
                               label={t("removeImage")}
                               onClick={() => removeImage(index)}
-                              className="hover:text-destructive"
+                              className="hover:text-destructive pointer-coarse:hidden"
                             >
                               <X className="size-3" />
                             </TileActionButton>
+                            {actionsMenu}
                           </div>
                         </ProductImageSortableItem>
                       );
@@ -350,19 +411,22 @@ export function ProductMediaFields({
                         />
                         <div
                           className={cn(
-                            "pointer-events-none absolute inset-x-0 top-0 h-12 bg-linear-to-b from-black/40 to-transparent opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100",
+                            "pointer-events-none absolute inset-x-0 top-0 h-12 bg-linear-to-b from-black/40 to-transparent opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 pointer-coarse:opacity-100",
                             isSortingImages &&
-                              "opacity-0 group-focus-within:opacity-0 group-hover:opacity-0",
+                              "opacity-0 group-focus-within:opacity-0 group-hover:opacity-0 pointer-coarse:opacity-0",
                           )}
                         />
                         <div
                           data-no-image-drag
                           className={cn(
                             "absolute top-1.5 right-1.5 z-10 flex gap-xs",
+                            // A finger has the menu alone, always there; its actions
+                            // are the hover buttons' and more.
+                            "pointer-coarse:top-0.5 pointer-coarse:right-0.5",
                             "opacity-0 transition-opacity",
-                            "group-focus-within:opacity-100 group-hover:opacity-100",
+                            "group-focus-within:opacity-100 group-hover:opacity-100 pointer-coarse:opacity-100",
                             isSortingImages &&
-                              "pointer-events-none opacity-0 group-focus-within:opacity-0 group-hover:opacity-0",
+                              "pointer-events-none opacity-0 group-focus-within:opacity-0 group-hover:opacity-0 pointer-coarse:opacity-0",
                           )}
                         >
                           {/* Always rendered: without AI it opens the promo dialog. */}
@@ -370,7 +434,7 @@ export function ProductMediaFields({
                             label={enhanceActionTitle}
                             onClick={() => imageEnhance.enhanceImage(preview)}
                             disabled={imageEnhance.isRunning || !canEnhance}
-                            className=""
+                            className="pointer-coarse:hidden"
                           >
                             <WandSparkles className="size-3" />
                           </TileActionButton>
@@ -379,7 +443,7 @@ export function ProductMediaFields({
                               label={removeBackgroundActionTitle}
                               onClick={() => imageEnhance.removeBackground(preview)}
                               disabled={imageEnhance.isRunning || !canRemoveBackground}
-                              className=""
+                              className="pointer-coarse:hidden"
                             >
                               <Eraser className="size-3" />
                             </TileActionButton>
@@ -388,6 +452,7 @@ export function ProductMediaFields({
                             <TileActionButton
                               label={t("recropImage")}
                               onClick={() => recropImage(index)}
+                              className="pointer-coarse:hidden"
                             >
                               <Crop className="size-3" />
                             </TileActionButton>
@@ -395,10 +460,11 @@ export function ProductMediaFields({
                           <TileActionButton
                             label={t("removeImage")}
                             onClick={() => removeImage(index)}
-                            className="hover:text-destructive"
+                            className="hover:text-destructive pointer-coarse:hidden"
                           >
                             <X className="size-3" />
                           </TileActionButton>
+                          {actionsMenu}
                         </div>
                         {index === 0 && (
                           <Badge
@@ -478,7 +544,7 @@ export function ProductMediaFields({
                     );
                   })}
 
-                  {imagesPreviews.length < 5 && (
+                  {!isAtImageLimit && (
                     <label
                       className={cn(
                         "group/add max-w-[calc(50%-6px)] w-full flex aspect-4/3 flex-col items-center justify-center gap-s",
@@ -545,6 +611,21 @@ export function ProductMediaFields({
                 </div>
               </DragDropProvider>
 
+              <input
+                ref={replaceInputRef}
+                type="file"
+                accept={IMAGE_UPLOAD_MIME_TYPES.join(",")}
+                className="hidden"
+                aria-label={t("imageReplace")}
+                onChange={handleReplacementPicked}
+              />
+
+              {isAtImageLimit && (
+                <p className="text-muted-foreground text-body-s">
+                  {t("imagesLimitReached", { max: MAX_PRODUCT_IMAGES })}
+                </p>
+              )}
+
               {!showPhotosLabel && batchImageActions}
 
               {missingCount > 0 && (
@@ -557,9 +638,9 @@ export function ProductMediaFields({
 
               <ProductImageCreditsAlert credits={imageEnhance.credits} />
 
-              {!showPhotosLabel && (
+              {!showPhotosLabel && !isAtImageLimit && (
                 <p className="text-muted-foreground text-body-s">
-                  {t("imagesHint", { count: 5 - imagesPreviews.length })}
+                  {t("imagesHint", { count: MAX_PRODUCT_IMAGES - imagesPreviews.length })}
                 </p>
               )}
               {field.state.meta.errors.length > 0 && (
@@ -570,6 +651,12 @@ export function ProductMediaFields({
             </div>
           )}
         </form.Field>
+
+        <ProductImageDeleteDialog
+          open={imageToDelete !== null}
+          onOpenChange={(next) => !next && setImageToDelete(null)}
+          onConfirm={confirmImageDeletion}
+        />
 
         <ProductImageAiLearnMoreDialog
           operation="enhance"
@@ -952,12 +1039,12 @@ function ProductVideoField({
               <Play className="size-4 fill-white text-white" />
             </span>
           </div>
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-12 bg-linear-to-b from-black/40 to-transparent opacity-0 transition-opacity group-focus-within/video:opacity-100 group-hover/video:opacity-100" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-12 bg-linear-to-b from-black/40 to-transparent opacity-0 transition-opacity group-focus-within/video:opacity-100 group-hover/video:opacity-100 pointer-coarse:opacity-100" />
           <div
             className={cn(
-              "absolute top-1.5 right-1.5 flex gap-xs",
+              "absolute top-1.5 right-1.5 flex gap-xs pointer-coarse:gap-m",
               "opacity-0 transition-opacity",
-              "group-focus-within/video:opacity-100 group-hover/video:opacity-100",
+              "group-focus-within/video:opacity-100 group-hover/video:opacity-100 pointer-coarse:opacity-100",
             )}
           >
             <TileActionButton label={t("editVideo")} onClick={openDialog}>

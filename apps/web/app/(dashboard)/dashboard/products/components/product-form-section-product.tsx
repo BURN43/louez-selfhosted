@@ -45,6 +45,7 @@ export function ProductFormSectionProduct(props: ProductFormSectionProductProps)
           removeImage={props.removeImage}
           reorderImages={props.reorderImages}
           recropImage={props.recropImage}
+          replaceImage={props.replaceImage}
           canRecrop={props.canRecrop}
           imageEnhance={props.imageEnhance}
           imageHistory={props.imageHistory}

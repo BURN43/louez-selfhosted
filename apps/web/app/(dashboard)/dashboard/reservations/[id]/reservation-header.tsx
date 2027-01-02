@@ -155,7 +155,7 @@ const ReservationNumber = ({ value }: { value: string }) => {
           render={
             <button
               type="button"
-              className="-mx-xs cursor-copy corner-m px-xs text-start outline-none transition-colors hover:bg-muted focus-visible:ring-1 focus-visible:ring-ring/50"
+              className="relative touch-target -mx-xs cursor-copy corner-m px-xs text-start outline-none transition-colors hover:bg-muted focus-visible:ring-1 focus-visible:ring-ring/50"
               data-attr="reservation-detail.copy-number"
               onClick={() => void copy(value)}
             />

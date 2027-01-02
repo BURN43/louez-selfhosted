@@ -123,7 +123,7 @@ export default async function StripeCallbackPage({
       <DashboardBreadcrumbLabel
         label={isActive ? t("callback.successTitle") : t("callback.incompleteTitle")}
       />
-      <div className="flex min-h-[60vh] items-center justify-center py-xxl">
+      <div className="flex min-h-[60dvh] items-center justify-center py-xxl">
         <StripeConnectedCard active={isActive} currency={store.settings?.currency || "EUR"} />
       </div>
     </>

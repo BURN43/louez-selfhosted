@@ -50,7 +50,7 @@ const Label = ({ children, className, helper, helperAriaLabel, render, ...props 
             aria-label={accessibleHelperLabel}
             render={
               <button
-                className="focus-visible:ring-ring inline-flex shrink-0 cursor-help corner-full outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+                className="touch-target focus-visible:ring-ring relative inline-flex shrink-0 cursor-help corner-full outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
                 type="button"
               />
             }

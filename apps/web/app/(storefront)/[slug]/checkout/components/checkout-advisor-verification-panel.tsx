@@ -210,7 +210,7 @@ export const CheckoutAdvisorVerificationPanel = ({
               aria-relevant="additions text"
               aria-label={t("transcriptLabel")}
               tabIndex={0}
-              className="max-h-[min(60vh,420px)] overflow-y-auto pr-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
+              className="max-h-[min(60dvh,420px)] overflow-y-auto pr-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
             >
               {isChecking ? (
                 <div className="flex items-center gap-m py-xxl text-body-m text-muted-foreground">

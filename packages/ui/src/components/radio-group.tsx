@@ -23,7 +23,7 @@ function Radio({ className, ...props }: RadioPrimitive.Root.Props) {
   return (
     <RadioPrimitive.Root
       className={cn(
-        "relative inline-flex size-4.5 shrink-0 items-center justify-center",
+        "touch-target relative inline-flex size-4.5 shrink-0 items-center justify-center",
         "corner-full edge-s",
         "border-control bg-background shadow-none outline-none transition-shadow",
         "not-dark:bg-clip-padding",

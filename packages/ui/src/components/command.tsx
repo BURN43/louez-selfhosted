@@ -47,8 +47,8 @@ function CommandDialogViewport({ className, ...props }: CommandDialogPrimitive.V
     <CommandDialogPrimitive.Viewport
       className={cn(
         "fixed inset-0 z-50 flex flex-col items-center",
-        "px-xl py-[max(var(--spacing)*4,4vh)]",
-        "sm:py-[10vh]",
+        "px-xl py-[max(var(--spacing)*4,4dvh)]",
+        "sm:py-[10dvh]",
         className,
       )}
       data-slot="command-dialog-viewport"

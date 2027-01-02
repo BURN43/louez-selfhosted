@@ -8,6 +8,6 @@ import { LagonThemeRoot } from "@/components/dashboard/lagon-theme-root";
 export const AuthLagonScope = ({ children }: { children: React.ReactNode }) => (
   <>
     <LagonThemeRoot />
-    <div className="theme-lagon min-h-screen bg-background">{children}</div>
+    <div className="theme-lagon min-h-dvh bg-background">{children}</div>
   </>
 );

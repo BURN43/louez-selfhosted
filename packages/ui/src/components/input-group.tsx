@@ -16,7 +16,7 @@ function InputGroup({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="input-group"
       role="group"
       className={cn(
-        "group/input-group relative flex min-h-9 w-full min-w-0 items-center",
+        "group/input-group relative flex min-h-9 pointer-coarse:min-h-11 w-full min-w-0 items-center",
         "corner-m edge-s",
         "text-body-l",
         "border-input ring-ring/24 bg-background transition-shadow outline-none",

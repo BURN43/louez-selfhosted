@@ -948,6 +948,7 @@ export function ProductForm({
                     removeImage={media.removeImage}
                     reorderImages={media.reorderImages}
                     recropImage={media.recropImage}
+                    replaceImage={media.replaceImage}
                     canRecrop={true}
                     imageEnhance={media.imageEnhance}
                     imageHistory={imageHistory}
@@ -1164,6 +1165,7 @@ export function ProductForm({
                 removeImage={media.removeImage}
                 reorderImages={media.reorderImages}
                 recropImage={media.recropImage}
+                replaceImage={media.replaceImage}
                 canRecrop={false}
                 imageEnhance={media.imageEnhance}
                 imageHistory={imageHistory}

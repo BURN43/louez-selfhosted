@@ -240,7 +240,7 @@ export function AddressMapModal({
 
   return (
     <Dialog mobileVariant="dialog" open={open} onOpenChange={onOpenChange}>
-      <DialogPopup className="flex max-h-[90vh] flex-col overflow-hidden sm:max-w-[700px]">
+      <DialogPopup className="flex max-h-[90dvh] flex-col overflow-hidden sm:max-w-[700px]">
         <DialogHeader>
           <DialogTitle>{t("title")}</DialogTitle>
           <DialogDescription>{t("description")}</DialogDescription>

@@ -28,7 +28,7 @@ export default function DashboardError({
   }, [error]);
 
   return (
-    <div className="flex min-h-[50vh] flex-col items-center justify-center p-xl">
+    <div className="flex min-h-[50dvh] flex-col items-center justify-center p-xl">
       <QueryErrorState onRetry={handleRetry} className="w-full max-w-md" />
       {process.env.NODE_ENV === "development" && (
         <div className="w-full max-w-md corner-m bg-muted p-l text-body-s font-data text-muted-foreground overflow-auto">

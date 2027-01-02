@@ -34,7 +34,7 @@ export const OnlineStoreRail = ({ section, invalidSections }: OnlineStoreRailPro
     <nav
       aria-label={t("railLabel")}
       className={cn(
-        "flex shrink-0 flex-wrap gap-xs",
+        "flex shrink-0 flex-wrap gap-xs pointer-coarse:gap-m",
         "edge-b-s px-m py-m",
         "lg:w-56 lg:flex-nowrap lg:flex-col lg:overflow-y-auto lg:edge-r-s lg:edge-b-none lg:px-l lg:py-xl",
       )}
@@ -51,7 +51,7 @@ export const OnlineStoreRail = ({ section, invalidSections }: OnlineStoreRailPro
             data-leave-guard="off"
             aria-current={active ? "page" : undefined}
             className={cn(
-              "relative flex shrink-0 items-center gap-l",
+              "touch-target relative flex shrink-0 items-center gap-l",
               "corner-m px-l py-m",
               "text-body-m font-medium",
               "transition-colors",

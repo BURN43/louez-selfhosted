@@ -407,8 +407,11 @@
   }
 
   /* The tab bar floats over the scroll area: bars that stick to its bottom
-     edge (form actions, inspection wizard) stop above the island instead. */
-  :root:has([data-mobile-tabbar]) [data-dashboard-content] .sticky.bottom-0 {
+     edge (form actions, inspection wizard) stop above the island instead. One
+     that runs under it by its own padding (`data-under-tab-bar`) stays put. */
+  :root:has([data-mobile-tabbar])
+    [data-dashboard-content]
+    .sticky.bottom-0:not([data-under-tab-bar]) {
     bottom: var(--dashboard-tabbar-h);
   }
 

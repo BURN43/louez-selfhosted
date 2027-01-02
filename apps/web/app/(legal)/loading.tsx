@@ -1,5 +1,5 @@
 const LegalLoading = () => {
-  return <div className="min-h-screen bg-background" />;
+  return <div className="min-h-dvh bg-background" />;
 };
 
 export default LegalLoading;

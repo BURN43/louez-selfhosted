@@ -43,7 +43,7 @@ export const DashboardBreadcrumbs = ({ inert = false }: { inert?: boolean }) => 
           {pathname !== "/dashboard" && !inert ? (
             <Link
               href="/dashboard"
-              className="hover:text-foreground block truncate transition-colors"
+              className="hover:text-foreground block truncate transition-colors pointer-coarse:py-l"
             >
               {homeLabel}
             </Link>
@@ -82,7 +82,7 @@ export const DashboardBreadcrumbs = ({ inert = false }: { inert?: boolean }) => 
                 ) : (
                   <Link
                     href={item.href}
-                    className="hover:text-foreground block truncate transition-colors"
+                    className="hover:text-foreground block truncate transition-colors pointer-coarse:py-l"
                   >
                     {label}
                   </Link>
